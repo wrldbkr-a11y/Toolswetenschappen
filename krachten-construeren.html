@@ -303,12 +303,14 @@ function toPx(scale, p){
   return { x: ORIGIN.x + p.x*scale, y: ORIGIN.y - p.y*scale };
 }
 
-function ensureMarker(svg, color, id){
+function ensureMarker(svg, color, id, groot){
   let defs = svg.querySelector('defs');
   if(!defs){ defs = el('defs'); svg.appendChild(defs); }
   if(svg.querySelector('#'+id)) return;
-  const m = el('marker', {id, markerWidth:'9', markerHeight:'9', refX:'7', refY:'4', orient:'auto', markerUnits:'userSpaceOnUse'});
-  const p = el('path', {d:'M0,0 L8,4 L0,8 Z', fill:color});
+  const m = groot
+    ? el('marker', {id, markerWidth:'17', markerHeight:'13', refX:'14', refY:'6', orient:'auto', markerUnits:'userSpaceOnUse'})
+    : el('marker', {id, markerWidth:'9', markerHeight:'9', refX:'7', refY:'4', orient:'auto', markerUnits:'userSpaceOnUse'});
+  const p = el('path', {d: groot ? 'M0,0 L15,6 L0,12 L3,6 Z' : 'M0,0 L8,4 L0,8 Z', fill:color});
   m.appendChild(p); defs.appendChild(m);
 }
 
@@ -317,11 +319,17 @@ function renderDescriptor(svg, scale, d, animate){
   const g = el('g', {class: animate ? 'appear' : ''});
 
   if(d.t === 'vec'){
-    ensureMarker(svg, d.color, 'arrow-'+d.colorId);
-    const p1 = toPx(scale, d.from), p2 = toPx(scale, d.to);
+    const markerId = 'arrow-'+d.colorId+'-groot'; // overal grote, duidelijke pijlpunten
+    ensureMarker(svg, d.color, markerId, true);
+    let p1 = toPx(scale, d.from), p2 = toPx(scale, d.to);
+    if(d.offPx){ // pijl evenwijdig verschuiven (in pixels), zodat ze geen andere pijl bedekt
+      const dx = p2.x-p1.x, dy = p2.y-p1.y, len = Math.hypot(dx,dy)||1;
+      const ox = (-dy/len)*d.offPx, oy = (dx/len)*d.offPx;
+      p1 = {x:p1.x+ox, y:p1.y+oy}; p2 = {x:p2.x+ox, y:p2.y+oy};
+    }
     const lineAttrs = {
       x1:p1.x, y1:p1.y, x2:p2.x, y2:p2.y,
-      stroke:d.color, 'stroke-width':3, 'marker-end':'url(#arrow-'+d.colorId+')',
+      stroke:d.color, 'stroke-width':3, 'marker-end':'url(#'+markerId+')',
       'stroke-linecap':'round', class: animate ? 'draw-line':''
     };
     if(d.dashed) lineAttrs['stroke-dasharray'] = '9 6';
@@ -472,8 +480,8 @@ function renderDescriptor(svg, scale, d, animate){
     const c = el('circle', {cx:p.x, cy:p.y, r:3.2, fill:'var(--ink)'});
     g.appendChild(c);
     if(d.label){
-      const t = el('text', {x:p.x-10, y:p.y+4, fill:'var(--ink-soft)', 'font-family':"Inter, system-ui, sans-serif",
-        'font-size':12.5, 'font-weight':700, 'text-anchor':'end',
+      const t = el('text', {x:p.x+9, y:p.y-9, fill:'var(--ink-soft)', 'font-family':"Inter, system-ui, sans-serif",
+        'font-size':12.5, 'font-weight':700, 'text-anchor':'start', // rechtsboven, niet onder de pijlpunt van Fr
         stroke:'#fbfcfe', 'stroke-width':3.5, 'paint-order':'stroke fill'});
       t.textContent = d.label;
       g.appendChild(t);
@@ -507,7 +515,7 @@ const TOPICS = {
   method:'Kop-staartmethode',
   intro:'Twee krachten grijpen aan in hetzelfde punt en werken langs dezelfde rechte, in dezelfde zin. Om de resultante te construeren, verschuif je één kracht evenwijdig met zichzelf tot ze in het verlengde van de andere ligt (kop-staartmethode).',
   gen(){
-    const F1 = randInt(3,6), F2 = randInt(2,5), th = randChoice([0,18,-14,26]);
+    const F1 = randInt(4,6), F2 = randInt(2,F1-1), th = randChoice([0,18,-14,26]); // F₂ is altijd de kleinste
     const p1 = polar(F1, th);
     const p2given = polar(F2, th);
     const p2 = add(p1, polar(F2, th));
@@ -517,13 +525,13 @@ const TOPICS = {
     return [
       { text:`Teken <b><span class="vn">F</span>₁</b> (${d.F1} N) en <b><span class="vn">F</span>₂</b> (${d.F2} N) allebei vanuit hetzelfde aangrijpingspunt O — zo grijpen ze in werkelijkheid ook aan. Beide liggen op dezelfde rechte, in dezelfde zin.`,
         add:[
-          {t:'vec', from:{x:0,y:0}, to:d.p1, color:'var(--f1)', colorId:'f1', label:`F₁ (${d.F1} N)`, normalAngle:d.th, side:1},
-          {t:'vec', from:{x:0,y:0}, to:d.p2given, color:'var(--f2)', colorId:'f2', label:`F₂ (${d.F2} N)`, normalAngle:d.th, side:-1}
+          {t:'vec', from:{x:0,y:0}, to:d.p1, color:'var(--f2)', colorId:'f2', label:`F₁ (${d.F1} N)`, normalAngle:d.th, side:1},
+          {t:'vec', from:{x:0,y:0}, to:d.p2given, color:'var(--f1)', colorId:'f1', label:`F₂ (${d.F2} N)`, normalAngle:d.th, side:-1}
         ] },
       { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resultante.`,
         add:[ {t:'helper', from:d.p2given, to:d.p2} ] },
       { text:`Verbind de staart van <span class="vn">F</span>₁ met het einde van de hulplijn. Dat is de resultante <b><span class="vn">F</span>r</b> — teken ze in een andere kleur.`,
-        add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1} ] },
+        add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1, offPx:7} ] },
       { text:`Omdat beide krachten dezelfde zin hebben, tel je gewoon de groottes op: <b>Fr = F₁ + F₂</b>. Richting van Fr = richting van F₁ en F₂.`, add:[] },
     ];
   },
@@ -552,7 +560,7 @@ const TOPICS = {
       { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resultante.`,
         add:[ {t:'helper', from:d.p2given, to:d.p2} ] },
       { text:`Verbind de staart van <span class="vn">F</span>₁ met het einde van de hulplijn: dat is <b><span class="vn">F</span>r</b>. Merk op dat Fr korter is dan F₁ alleen.`,
-        add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1} ] },
+        add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1, offPx:7} ] },
       { text:`Bij tegengestelde zin trek je de groottes van elkaar af: <b>Fr = F₁ − F₂</b>. De richting van Fr volgt die van de grootste kracht (hier F₁).`, add:[] },
     ];
   },
@@ -747,7 +755,7 @@ function renderHeader(){
 function buildLegend(){
   const topic = TOPICS[state.topicId];
   const map = {
-    '1.1':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed']],
+    '1.1':[['<span class="vn">F</span>₁','var(--f2)'],['<span class="vn">F</span>₂ (kleinste)','var(--f1)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed']],
     '1.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed']],
     '2.1':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
     '2.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
