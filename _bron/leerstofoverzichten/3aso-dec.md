@@ -64,3 +64,5 @@
 | **Hoofdstuk 3** | **Periodiek systeem van de elementen (p. 70-76)** |
 | LPD9C De leerlingen gebruiken het PSE om eigenschappen van atomen af te leiden. |  |
 |  | - Ik kan noteren dat de elementen in eenzelfde groep dezelfde chemische eigenschappen hebben en dus op eenzelfde manier reageren. - Ik kan met behulp van het PSE  noteren wat het verband is tussen het groepsnummer en het periode nummer en de eigenschappen van het atoom. - Ik kan met behulp van het PSE de opbouw van een atoom noteren en omgekeerd. - Ik kan uitleggen wat een hoge of lage elektronegatieve waarde betekent voor een element. - Ik kan uitleggen wat de edelgasconfiguratie is. - Ik kan noteren welke categorieën van elementen er zijn en waar deze elementen zich in het PSE bevinden. |
+| **Hoofdstuk 4** | **Ionvorming (p. 77)** |
+| Lesdoelen | - Ik leg uit wanneer een ion gevormd wordt. - Ik benoem een ion en geef de notatie weer. |
