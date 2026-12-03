@@ -238,3 +238,6 @@ samenv = kader('Samenvatting', '''<p><b>SI</b>: m, kg, s, N. Wetenschappelijke n
 pagina('cursus-zwaartekracht-wrijving-veer.html', 'Fysica 3de jaar · Thema 2 Krachten · Hoofdstuk 1, 3, 5 en 6', 'Zwaartekracht, wrijving en veerkracht',
        'Werk dit deel samen met de tools <a href="rekenen-fysica.html">Rekenen in de fysica</a> en <a href="krachten.html">Zwaartekracht, wrijving en veerkracht</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.',
        LD, VK, delen, oefs, samenv, C, eerste=False)
+
+# ---- Hoofdstuk 7 Krachtmoment
+exec(open(B_ + 'nw3_moment.py', encoding='utf-8').read())

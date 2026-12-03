@@ -27,12 +27,12 @@ ORG.append(dict(id='fysica-3nw', vak='Fysica', kleur='#2F6FB0', jaar='3de jaar',
              H(4, 'Zwaartekracht', 'zwaarteveld, massa, gewicht, normaalkracht', 'jun', 'cursus-zwaartekracht-wrijving-veer.html#deel2'),
              H(5, 'Wrijvingskracht', 'statische en dynamische wrijving', 'jun', 'cursus-zwaartekracht-wrijving-veer.html#deel6'),
              H(6, 'Veerkracht', 'veerconstante, wet van Hooke', 'jun', 'cursus-zwaartekracht-wrijving-veer.html#deel8'),
-             H(7, 'Krachtmoment', 'hefbomen, momentenbalans, evenwicht', 'jun')]),
+             H(7, 'Krachtmoment', 'hefbomen, momentenbalans, evenwicht', 'jun', 'cursus-krachtmoment.html')]),
    dict(nr='Thema 4', titel='Snelheid', icoon='grafiek', vraag='Hoe beschrijf je hoe snel iets beweegt?',
         idee='Een beweging beschrijf je met positie, tijd en snelheid. Een grafiek toont de hele beweging in één beeld.',
         kent='km/h, afstand en tijd; krachten en beweging (thema 2)',
-        hfd=[H(1, 'Basisbegrippen van een beweging', 'positie, verplaatsing, tijdsverloop', 'jun'),
-             H(2, 'Snelheid', 'gemiddelde snelheid, ERB, x(t)- en v(t)-grafiek', 'jun')])]))
+        hfd=[H(1, 'Basisbegrippen van een beweging', 'positie, verplaatsing, tijdsverloop', 'jun', 'cursus-snelheid.html'),
+             H(2, 'Snelheid', 'gemiddelde snelheid, ERB, x(t)- en v(t)-grafiek', 'jun', 'cursus-snelheid.html#deel3')])]))
 
 # ------------------------------------------------------------------ FYSICA 4NW
 ORG.append(dict(id='fysica-4nw', vak='Fysica', kleur='#2F6FB0', jaar='4de jaar', richting='Natuurwetenschappen (4NW)',
