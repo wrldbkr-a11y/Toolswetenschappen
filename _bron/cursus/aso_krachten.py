@@ -41,7 +41,7 @@ lesdoelen = '''<p>Na dit thema kan je:</p><ul class="doelen">
 voorkennis = '''<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul>
 <li>Met een <b>lat</b> een lengte meten in cm en mm.</li>
 <li>Rekenen met <b>kommagetallen</b> en een <b>rekenmachine</b> gebruiken.</li>
-<li>Een formule invullen: in v = s / t vul je de getallen in plaats van de letters in.</li></ul>'''
+<li>Een formule invullen: in A = l · b (oppervlakte van een rechthoek) vul je de getallen in plaats van de letters in.</li></ul>'''
 
 # ---------- hoofdstuk 1: rekenen ----------
 h1 = kader('Ken dit · SI-eenheden', '''<p>Elke <b>grootheid</b> heeft een symbool en een <b>SI-eenheid</b>:</p>

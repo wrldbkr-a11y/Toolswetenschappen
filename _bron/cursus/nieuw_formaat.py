@@ -41,8 +41,11 @@ def ken(s):
     return re.sub(r'<div class="kader"><div class="kop">([^<]*)</div>', f, s)
 
 def voor_tool(s, extra):
-    i = s.rfind('<a class="toolknop"')
-    return s[:i] + extra + s[i:] if i >= 0 else s + extra
+    # vóór de laatste groep toolknoppen (knoppen die vlak na elkaar staan, blijven samen)
+    groepen = list(re.finditer(r'(?:<a class="toolknop"[^>]*>.*?</a>[ \t\n]*)+', s, re.S))
+    if not groepen: return s + extra
+    i = groepen[-1].start()
+    return s[:i] + extra + s[i:]
 
 def deel(inh, d, nr):
     inh = ken(stappenplannen(inh))

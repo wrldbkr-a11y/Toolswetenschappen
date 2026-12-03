@@ -204,7 +204,8 @@ voorkennis = '''<p>Voor dit hoofdstuk heb je deze leerstof uit vorige jaren nodi
 <ul class="doelen">
 <li>Een atoom bestaat uit een <b>kern</b> met <b>protonen</b> en <b>neutronen</b>, en <b>elektronen</b> rond de kern.</li>
 <li>Gelijke ladingen <b>stoten elkaar af</b>, tegengestelde ladingen <b>trekken elkaar aan</b>.</li>
-<li>Machten van tien: 10⁻⁹ = 0,000 000 001 en het voorvoegsel <b>nano</b> (n) betekent 10⁻⁹.</li></ul>'''
+<li>Machten van tien: 10⁻⁹ = 0,000 000 001 en het voorvoegsel <b>nano</b> (n) betekent 10⁻⁹.</li>
+<li>Elektrische stroom, spanning, geleiders en isolatoren (4de jaar).</li></ul>'''
 
 d11 = f'''<h3>1.1.1 De elementaire lading</h3>
 <p>Alle materie bestaat uit atomen. Een atoom heeft een positief geladen kern met protonen en neutronen. Rond de kern bewegen negatief geladen elektronen (figuur 1.1).</p>

@@ -69,7 +69,7 @@ f_gem = schema(S(R('R1', '4 Ω'), P(R('R2', '6 Ω'), R('R3', '12 Ω'))), '12 V')
 doelen = ['de <b>wet van Ohm</b> kennen en gebruiken in oefeningen over gemengde schakelingen;',
           'de formules van de <b>substitutieweerstand</b> gebruiken om de substitutieweerstand van een gemengde schakeling te bepalen;',
           'de formules van de <b>stroom- en spanningsverdeling</b> bij serie- en parallelschakelingen gebruiken om U, I en R te bepalen van weerstanden in een gemengde schakeling.']
-voork = vk('<b>Spanning</b> U in volt (V), <b>stroomsterkte</b> I in ampère (A), <b>weerstand</b> R in ohm (Ω).', 'Een <b>ampèremeter</b> staat in serie, een <b>voltmeter</b> staat parallel over het onderdeel.', 'Formules omvormen: als a = b · c, dan b = a / c.')
+voork = vk('<b>Spanning</b> U in volt (V), <b>stroomsterkte</b> I in ampère (A), <b>weerstand</b> R in ohm (Ω).', 'Een <b>ampèremeter</b> staat in serie, een <b>voltmeter</b> staat parallel over het onderdeel.', 'Serie- en parallelschakeling: hoe stroom en spanning zich verdelen (4de jaar).', 'Breuken optellen: 1/R₁ + 1/R₂ (wiskunde).', 'Formules omvormen: als a = b · c, dan b = a / c.')
 
 d1 = f'''{kader('Wet van Ohm', '<p>Bij een ohmse weerstand (bij constante temperatuur) is de stroomsterkte recht evenredig met de spanning:</p><p style="text-align:center;font-size:1.2em"><b>U = R · I</b></p><p>Omvormen: <b>I = U / R</b> en <b>R = U / I</b>.</p>')}
 <p>Voorbeeld: over een weerstand van 100 Ω staat 6 V. Dan is I = 6 V / 100 Ω = 0,06 A = 60 mA. Verdubbel je de spanning, dan verdubbelt de stroom.</p>

@@ -157,7 +157,10 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 voorkennis = '''<ul class="doelen">
 <li>De wet van Coulomb: <i>F</i> = <i>k</i> · |<i>Q</i>₁| · |<i>Q</i>₂| / <i>r</i>² (hoofdstuk 2).</li>
 <li>Geleiders hebben vrije elektronen; in isolatoren treedt polarisatie op (hoofdstuk 1).</li>
-<li>Het zwaarteveld: elke massa ondervindt bij het aardoppervlak een kracht <i>F</i> = <i>m</i> · <i>g</i>, met <i>g</i> = 9,81 N/kg.</li></ul>'''
+<li>Het zwaarteveld: elke massa ondervindt bij het aardoppervlak een kracht <i>F</i> = <i>m</i> · <i>g</i>, met <i>g</i> = 9,81 N/kg.</li>
+<li>Krachten samenstellen als vectoren: kop-staartmethode, parallellogrammethode en Pythagoras (3de jaar).</li>
+<li>Spanning <i>U</i> in volt (4de jaar).</li>
+<li>Voorvoegsels: µ (micro) = 10⁻⁶, n (nano) = 10⁻⁹. Afstanden in m.</li></ul>'''
 
 d31 = f'''<p>Een lading verandert de ruimte rond zich: elke andere lading in die ruimte ondervindt een kracht. Die ruimte noemen we een <b>elektrisch veld</b>. De lading die het veld maakt, is de <b>bronlading</b> <i>Q</i>. Om het veld te meten, gebruik je een kleine positieve <b>proeflading</b> <i>q</i>.</p>
 <p>Je kent dit al van het zwaarteveld: <i>g</i> = <i>F</i> / <i>m</i> zegt hoeveel newton er per kilogram werkt. Het elektrisch veld zegt hoeveel newton er per coulomb werkt.</p>
@@ -176,7 +179,7 @@ d31 = f'''<p>Een lading verandert de ruimte rond zich: elke andere lading in die
 <p>Tussen twee evenwijdige, tegengesteld geladen platen is het veld overal <b>even groot en even gericht</b>: een <b>homogeen veld</b>. De grootte vind je met <i>E</i> = <i>F</i> / <i>q</i>.</p>
 {vb('Elektron in een homogeen veld', '<p>Tussen twee platen is <i>E</i> = 2,0 · 10⁴ N/C, naar rechts. Welke kracht werkt er op een elektron?</p><p><i>F</i> = |<i>q</i>| · <i>E</i> = 1,602 · 10⁻¹⁹ · 2,0 · 10⁴ = 3,2 · 10⁻¹⁵ N. Het elektron is negatief: de kracht wijst naar <b>links</b>, tegen het veld in.</p>')}
 {kader('Let op: veld of kracht?', '<p>Verdubbel je de <b>proeflading</b>, dan verdubbelt de <b>kracht</b>, maar het <b>veld</b> blijft gelijk. Verdubbel je de <b>bronlading</b>, dan verdubbelen veld én kracht. Verdubbel je de <b>afstand</b> tot een puntlading, dan worden veld en kracht 4 keer kleiner.</p>')}
-{tool(TOOL, 'Tool: tabbladen Bron- en proeflading en Puntlading')}
+{tool(TOOL + '#coulomb', 'Tool: 1a Bron- en proeflading')} {tool(TOOL + '#punt', 'Tool: 1b Puntlading')}
 {denk('denk_1', 'In punt P meet je met een proeflading van +1 nC een veld van 500 N/C. Je vervangt de proeflading door een lading van −3 nC. Hoe groot is het veld nu in P? En de kracht?', [
   ('Veld', 'Het veld hangt niet af van de proeflading: nog altijd 500 N/C, met dezelfde zin.'), ('Kracht', '<i>F</i> = |<i>q</i>| · <i>E</i> = 3 · 10⁻⁹ · 500 = 1,5 · 10⁻⁶ N.'), ('Zin', 'De lading is negatief: de kracht wijst tegen het veld in.')], 'E = 500 N/C (onveranderd); F = 1,5 · 10⁻⁶ N, tegen het veld in.')}'''
 
@@ -191,7 +194,7 @@ d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 {figuur(fig_bol(), 'Geladen geleidende bol: veldlijnen en de grootte van het veld in functie van de afstand tot het middelpunt.')}
 {figuur(fig_homogeen(), 'Homogeen veld tussen twee evenwijdige geladen platen.')}
 {figuur(fig_grafieken(), 'De grootte van het veld: bij een puntlading daalt ze met 1/r², tussen twee platen is ze constant.')}
-{tool(TOOL, 'Tool: tabbladen Meerdere ladingen, Geleidende bol en Homogeen veld')}
+{tool(TOOL + '#meer', 'Tool: 2a Meerdere ladingen')} {tool(TOOL + '#bol', 'Tool: 2b Geleidende bol')} {tool(TOOL + '#homogeen', 'Tool: 2c Homogeen veld')}
 
 <h3>3.2.3 Geleiders en isolatoren in een elektrisch veld</h3>
 <p>Breng je een <b>geleider</b> in een elektrisch veld, dan verschuiven de vrije elektronen (influentie). Ze verschuiven tot het veld dat ze zelf maken, het uitwendige veld binnenin precies opheft (figuur 3.7).</p>
@@ -204,7 +207,7 @@ d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 <li><b>Tram</b>: een tram van de MIVB heeft een metalen koetswerk. Tijdens een onweer zit je er veiliger in dan onder een boom.</li>
 <li><b>Microgolfoven</b>: de wanden en het metalen rooster in de deur houden de microgolven binnen. De gaatjes zijn veel kleiner dan de golflengte.</li>
 <li><b>Coaxkabel</b>: een metalen mantel rond de binnengeleider schermt het signaal af van storende velden van buiten.</li></ul>
-{tool(TOOL, 'Tool: tabblad Geleiders en isolatoren')}
+{tool(TOOL + '#faraday', 'Tool: 3 Geleiders en isolatoren')} {tool(TOOL + '#oefen3', 'Tool: Oefenen (rekenen en redeneren)')}
 {kader('Brussel · onweer', '<p>Onder een onweerswolk is het elektrisch veld aan de grond veel sterker dan bij mooi weer. De negatieve onderkant van de wolk maakt de grond positief (influentie, hoofdstuk 1): het veld wijst dan van de grond <b>naar boven</b>, naar de wolk. Het KMI in Ukkel registreert de ontladingen die volgen.</p>')}
 {denk('denk_2', 'Waarom is het gevaarlijk om tijdens een onweer op het grasveld van het Jubelpark te staan, maar veilig om in een auto te zitten?', [
   ('Grasveld', 'Je bent het hoogste punt in de buurt en je lichaam geleidt: de bliksem kan via jou naar de aarde gaan.'), ('Auto', 'Het metalen koetswerk is een kooi van Faraday: de lading loopt over de buitenkant naar de aarde.'), ('Binnenin', 'Het veld in de auto is nul; er gaat geen stroom door je lichaam.')], 'In de auto ben je beschermd door de kooi van Faraday.')}'''

@@ -168,27 +168,27 @@ d2 = f'''<p>Een kracht heeft niet alleen een <b>grootte</b>, maar ook een <b>ric
   ('Vergelijk', 'Met een kleinere schaalwaarde wordt de pijl langer. De kracht zelf blijft even groot.')], 'De buur tekent een pijl van 7,0 cm, jij een pijl van 3,5 cm. Het is dezelfde kracht.')}'''
 
 d3 = f'''<p>Werken er twee of meer krachten in hetzelfde aangrijpingspunt, dan kan je ze vervangen door <b>één kracht</b> die hetzelfde effect heeft: de <b>resulterende kracht F<sub>r</sub></b> (of krachtensom). Dat noem je krachten <b>samenstellen</b>.</p>
-<h3>Zelfde richting, zelfde zin</h3>
+<h3>Krachten met dezelfde zin</h3>
 {figuur(fig_zelfde, 'Kop-staartmethode: teken F₂ verder vanaf de kop van F₁. F<sub>r</sub> loopt van het begin van F₁ tot de kop van F₂.')}
 <p>Tel de groottes op: <b>F<sub>r</sub> = F₁ + F₂</b>. F<sub>r</sub> heeft dezelfde richting en zin als de twee krachten.</p>
 <p><b>Voorbeeld.</b> Twee leerlingen duwen een kast naar rechts, met 40 N en 30 N. F<sub>r</sub> = 40 N + 30 N = <b>70 N naar rechts</b>.</p>
-{tool('krachten-construeren.html#1.1', 'Stap voor stap: zelfde zin')}
-<h3>Zelfde richting, tegengestelde zin</h3>
+{tool('krachten-construeren.html#1.1', 'In de tool: Krachten met dezelfde zin')}
+<h3>Krachten met tegengestelde zin</h3>
 {figuur(fig_tegen, 'Ook hier kop-staart: F₂ begint aan de kop van F₁ en wijst terug. F<sub>r</sub> loopt van het begin van F₁ tot de kop van F₂.')}
 <p>Trek de kleinste grootte af van de grootste: <b>F<sub>r</sub> = F₁ − F₂</b> (F₁ is de grootste). F<sub>r</sub> heeft dezelfde richting en de <b>zin van de grootste kracht</b>.</p>
 <p><b>Voorbeeld.</b> Een fietser trapt met een kracht van 60 N naar voor. Wind en wrijving werken samen met 25 N naar achter. F<sub>r</sub> = 60 N − 25 N = <b>35 N naar voor</b>.</p>
 <p><b>Voorbeeld.</b> Een sleepboot op het kanaal in Brussel trekt een schip met 8000 N naar het noorden. De stroming en het water werken met 3000 N naar het zuiden. F<sub>r</sub> = 8000 N − 3000 N = <b>5000 N naar het noorden</b>.</p>
 {figuur(fig_evenwicht, 'Zijn de twee tegengestelde krachten even groot, dan is de resulterende kracht nul.')}
 <p>Zijn de tegengestelde krachten <b>even groot</b>, dan is <b>F<sub>r</sub> = 0</b>. De krachten zijn in <b>evenwicht</b>: bv. een boek op tafel (de zwaartekracht naar beneden en de kracht van de tafel naar boven) of twee even sterke teams bij touwtrekken.</p>
-{tool('krachten-construeren.html#1.2', 'Stap voor stap: tegengestelde zin')}
-<h3>Verschillende richting</h3>
+{tool('krachten-construeren.html#1.2', 'In de tool: Krachten met tegengestelde zin')}
+<h3>Loodrecht en niet-loodrecht op elkaar staande krachten</h3>
 {figuur(fig_lood, 'Twee loodrechte krachten: het parallellogram is een rechthoek. Bereken F<sub>r</sub> met Pythagoras.')}
 <p>Gebruik de <b>parallellogrammethode</b>: teken beide krachten vanuit hetzelfde punt O. Teken met je geodriehoek door de kop van elke kracht een hulplijn evenwijdig met de andere kracht. De <b>diagonaal vanuit O</b> is F<sub>r</sub>. Meet de lengte en zet om met de schaal. Meet ook de hoek als je de richting moet geven.</p>
 <p>Staan de krachten <b>loodrecht</b> op elkaar, dan kan je F<sub>r</sub> ook berekenen met de <b>stelling van Pythagoras</b>: <b>F<sub>r</sub> = √(F₁² + F₂²)</b>. Bv. 40 N en 30 N: F<sub>r</sub> = √(1600 + 900) = √2500 = 50 N.</p>
 {figuur(fig_schuin, 'Twee schuine krachten van 50 N met een hoek van 60°: F<sub>r</sub> meet je op de tekening.')}
 <p>Staan de krachten <b>niet loodrecht</b>, dan bepaal je F<sub>r</sub> met de tekening. F<sub>r</sub> is dan kleiner dan F₁ + F₂: de krachten werken maar voor een deel samen.</p>
-{tool('krachten-construeren.html#2.1', 'Stap voor stap: loodrechte krachten')} {tool('krachten-construeren.html#2.2', 'Stap voor stap: schuine krachten')}
-{kader('Overzicht: krachten samenstellen', '<p><b>Zelfde richting, zelfde zin</b>: F<sub>r</sub> = F₁ + F₂, zelfde zin.<br><b>Zelfde richting, tegengestelde zin</b>: F<sub>r</sub> = F₁ − F₂, zin van de grootste. Even groot: F<sub>r</sub> = 0 (evenwicht).<br><b>Loodrecht</b>: parallellogram, F<sub>r</sub> = √(F₁² + F₂²).<br><b>Schuin</b>: parallellogram, F<sub>r</sub> meten op de tekening.</p>')}
+{tool('krachten-construeren.html#2.1', 'In de tool: Loodrecht op elkaar staande krachten')} {tool('krachten-construeren.html#2.2', 'In de tool: Niet-loodrecht op elkaar staande krachten')}
+{kader('Overzicht: krachten samenstellen', '<p><b>Zelfde richting, zelfde zin</b>: F<sub>r</sub> = F₁ + F₂, zelfde zin.<br><b>Zelfde richting, tegengestelde zin</b>: F<sub>r</sub> = F₁ − F₂, zin van de grootste. Even groot: F<sub>r</sub> = 0 (evenwicht).<br><b>Loodrecht</b>: parallellogram, F<sub>r</sub> = √(F₁² + F₂²).<br><b>Niet-loodrecht</b>: parallellogram, F<sub>r</sub> meten op de tekening.</p>')}
 {denk('denk_3', 'Nora en Ilias trekken aan hetzelfde touw, elk met 100 N, maar in tegengestelde zin. Hoe groot is de resulterende kracht? Gebeurt er dan niets met het touw?', [
   ('Bereken F<sub>r</sub>', '100 N − 100 N = 0 N: de krachten zijn in evenwicht.'),
   ('Dynamisch effect?', 'Nee: het touw beweegt niet, want F<sub>r</sub> = 0.'),
@@ -207,7 +207,8 @@ d4 = f'''<p><b>Ontbinden</b> is het omgekeerde van samenstellen: je vervangt é�
 <tr><td>Een lamp aan twee kabels</td><td>Je ontbindt de zwaartekracht op de lamp in de richting van elke kabel. De kabel die het steilst hangt, moet het meest dragen.</td></tr>
 <tr><td>Natte was aan een waslijn</td><td>Hangt de waslijn bijna horizontaal, dan zijn de krachten in de lijn veel groter dan het gewicht van de was. Daarom kan een strak gespannen waslijn knappen.</td></tr></table>
 <p>De gegeven richtingen hoeven dus niet loodrecht te zijn (de lamp, de waslijn): je kan een kracht volgens elke twee richtingen ontbinden met dezelfde methode.</p>
-{tool('krachten-construeren.html#3.1', 'Stap voor stap: loodrechte componenten')} {tool('krachten-construeren.html#3.2', 'Stap voor stap: schuine componenten')}
+<p><b>Zo ontbind je een kracht.</b> De gegeven richtingen zijn gestippelde lijnen door het aangrijpingspunt. Teken vanaf de <b>kop van F</b> hulplijnen evenwijdig met de gegeven richtingen. Teken de componenten vanuit het <b>aangrijpingspunt</b> tot de snijpunten. Meet hun lengte en reken om met de schaal.</p>
+{tool('krachten-construeren.html#3.1', 'In de tool: Loodrecht op elkaar staande componenten')} {tool('krachten-construeren.html#3.2', 'In de tool: Niet-loodrecht op elkaar staande componenten')}
 {denk('denk_5', 'Je trekt een slee met een touw. Eerst hou je het touw bijna horizontaal, daarna trek je het touw steil omhoog, telkens met 50 N. Wanneer gaat de slee het best vooruit?', [
   ('Ontbind de kracht', 'Ontbind je trekkracht in een horizontale en een verticale component.'),
   ('Bijna horizontaal', 'Bijna de hele kracht is horizontaal: een grote component vooruit.'),

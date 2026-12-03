@@ -58,7 +58,7 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 <li>de analogie uitleggen tussen de potentiële gravitationele energie <i>E</i><sub>pot,g</sub> = <i>m</i>·<i>g</i>·<i>h</i> en <i>E</i><sub>pot,E</sub> = <i>Q</i>·<i>E</i>·<i>d</i>;</li>
 <li>het verband uitleggen tussen potentiële elektrische energie en de arbeid verricht door het elektrisch veld;</li>
 <li>de potentiële elektrische energie op een plaats in een homogeen veld berekenen voor een positieve en een negatieve lading (op de negatieve plaat is ze 0);</li>
-<li>verwoorden dat de elektrische potentiaal in een punt de potentiële energie per lading is (de potentiële energie van een testlading van +1 C);</li>
+<li>verwoorden dat de elektrische potentiaal in een punt de potentiële energie per lading is (de potentiële energie van een proeflading van +1 C);</li>
 <li>de elektrische potentiaal op een plaats in een homogeen veld berekenen;</li>
 <li>het verband uitleggen tussen elektrisch veld, elektrische energie en elektrische potentiaal, de grafieken tekenen en hun vorm uitleggen;</li>
 <li>verwoorden wat een equipotentiaaloppervlak is en het in een homogeen veld tekenen;</li>
@@ -69,9 +69,10 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 
 voorkennis = '''<ul class="doelen">
 <li>Potentiële gravitationele energie: <i>E</i><sub>pot</sub> = <i>m</i>·<i>g</i>·<i>h</i>; kinetische energie: <i>E</i><sub>kin</sub> = ½·<i>m</i>·<i>v</i>².</li>
-<li>Arbeid: <i>W</i> = <i>F</i>·<i>s</i> als kracht en verplaatsing dezelfde zin hebben.</li>
+<li>Arbeid: <i>W</i> = <i>F</i> · Δ<i>x</i> als kracht en verplaatsing dezelfde zin hebben.</li>
 <li>Behoud van energie: valt een voorwerp, dan wordt potentiële energie omgezet in kinetische energie.</li>
-<li>Homogeen veld tussen twee platen; <i>F</i> = |<i>q</i>|·<i>E</i> (hoofdstuk 3).</li></ul>'''
+<li>Homogeen veld tussen twee platen: <i>E</i> = <i>U</i> / <i>d</i> en <i>F</i> = |<i>q</i>| · <i>E</i> (hoofdstuk 3).</li>
+<li>Spanning <i>U</i> in volt (4de jaar).</li></ul>'''
 
 d41 = f'''<p>Til je een steen op, dan verricht je arbeid tegen de zwaartekracht in. Die energie zit opgeslagen als <b>potentiële gravitationele energie</b>. Laat je de steen los, dan verricht de zwaartekracht arbeid en wordt die energie kinetische energie. In een homogeen elektrisch veld gebeurt precies hetzelfde met een lading (figuur 4.1).</p>
 {figuur(fig_analogie(), 'Analogie tussen het zwaarteveld en een homogeen elektrisch veld. De negatieve plaat speelt de rol van de grond.')}
@@ -88,7 +89,7 @@ d41 = f'''<p>Til je een steen op, dan verricht je arbeid tegen de zwaartekracht 
 
 d42 = f'''<h3>4.2.1 De elektrische potentiaal</h3>
 <p>De potentiële energie hangt af van de lading die je in het veld brengt. Deel je ze door die lading, dan krijg je een grootheid die alleen nog van het <b>veld</b> en de <b>plaats</b> afhangt: de potentiaal.</p>
-{defi('Elektrische potentiaal', '<p>De <b>elektrische potentiaal</b> <i>V</i> in een punt is de potentiële elektrische energie per eenheid van lading in dat punt. Het is de potentiële energie die een testlading van +1 C daar zou hebben.</p>')}
+{defi('Elektrische potentiaal', '<p>De <b>elektrische potentiaal</b> <i>V</i> in een punt is de potentiële elektrische energie per eenheid van lading in dat punt. Het is de potentiële energie die een proeflading van +1 C daar zou hebben.</p>')}
 {vgl('<i>V</i> = <i>E</i><sub>pot,E</sub> / <i>Q</i> &nbsp;&nbsp; (eenheid volt: 1 V = 1 J/C)')}
 <p>In een homogeen veld volgt daaruit, met <i>V</i> = 0 op de negatieve plaat:</p>
 {vgl('<i>V</i> = <i>E</i> · <i>d</i>')}
@@ -98,7 +99,7 @@ d42 = f'''<h3>4.2.1 De elektrische potentiaal</h3>
 <h3>4.2.2 Equipotentiaaloppervlakken</h3>
 {defi('Equipotentiaaloppervlak', '<p>Een <b>equipotentiaaloppervlak</b> is een oppervlak waarop elk punt dezelfde potentiaal heeft. Het staat overal <b>loodrecht</b> op de veldlijnen. Een lading verplaatsen langs zo’n oppervlak kost geen arbeid.</p>')}
 {figuur(fig_equi(), 'Equipotentiaalvlakken in een homogeen veld: vlakken evenwijdig aan de platen, op gelijke afstanden.')}
-{tool(TOOL, 'Tool: tabblad Energie en potentiaal')}'''
+{tool('potentiaal.html#energie', 'Tool Potentiaal: tabblad Energie en potentiaal')}'''
 
 d43 = f'''{defi('Spanning', '<p>De <b>spanning</b> of het <b>potentiaalverschil</b> tussen twee punten A en B is het verschil van hun potentiaal: <i>U</i><sub>AB</sub> = <i>V</i><sub>A</sub> − <i>V</i><sub>B</sub>. Eenheid: volt (V).</p>')}
 {vgl('<i>U</i><sub>AB</sub> = <i>V</i><sub>A</sub> − <i>V</i><sub>B</sub>')}

@@ -70,7 +70,7 @@ C['coulomb'] = dict(delen=[
      ('Samen', 'op één lijn: 0,90 − 0,22 = 0,67 N naar rechts. <i>Waarom aftrekken?</i> De krachten hebben een tegengestelde zin.')]),
    [('Waarom mag je bij twee loodrechte krachten de stelling van Pythagoras gebruiken?', 'De twee krachten en de resulterende kracht vormen een rechthoekige driehoek (de helft van het parallellogram).'),
     ('Kan de resulterende kracht op een lading nul zijn terwijl er andere ladingen in de buurt zijn? Geef een voorbeeld.', 'Ja. Bv. een lading precies in het midden tussen twee gelijke ladingen: de twee krachten zijn even groot en tegengesteld.')],
-   ([('Twee krachten van 3 N en 4 N loodrecht: resultante?', '5 N')],
+   ([('Twee krachten van 3 N en 4 N loodrecht: resulterende kracht?', '5 N')],
     [('Krachten op één lijn tegengesteld: hoe combineer je?', 'aftrekken'), ('Methode bij krachten die niet op één lijn liggen?', 'parallellogrammethode')],
     [('Superpositie in een zin?', 'elke kracht apart, dan vectorieel optellen')]),
    steun='Coulombkracht: teken de ladingen → zin (afstoten of aantrekken) → grootte met k · |Q₁| · |Q₂| / r² → samenstellen.')],
