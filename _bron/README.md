@@ -125,7 +125,7 @@ Leerlingen krijgen een ingevulde naslag; wisbordvragen per deel (`aso_wisbord.py
 
 ## Voorkennis, "Weet je nog?" en "Voorspel eerst" (fysicatools)
 
-`herhaal.py` zet in 22 fysicatools een vak Voorkennis, drie herhaalvragen over vorige lessen en, bij vijf simulaties, een voorspelvraag. De inhoud staat per tool in `DATA` bovenaan het script. Draai het als laatste, na `aso/bouw_3aso.py` en `ev/potentiaal.py`:
+`herhaal.py` zet in 22 fysicatools en in de chemie- en biologietools van het 3de jaar een vak Voorkennis, drie herhaalvragen over vorige lessen en, bij vijf simulaties, een voorspelvraag. De inhoud staat per tool in `DATA` bovenaan het script. Draai het als laatste, na `aso/bouw_3aso.py` en `ev/potentiaal.py`:
 
 ```
 python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bron/lesdoelen/nw_lesdoelen.py && python3 _bron/herhaal.py

@@ -334,7 +334,7 @@ body = body.replace('__SPEEKSEL__', img('speekselklieren.jpg')).replace('__HORMO
 pagina('biologie-klieren.html', 'Reactie door klieren', 'Biologie · 3de jaar · thema 3 · hoofdstuk 3 en 4',
   'Klieren maken stoffen en geven ze af. Sommige via een afvoerbuis, andere rechtstreeks aan het bloed.',
   'LPD 6B: De leerlingen vergelijken de bouw en werking van exocriene en endocriene klieren.',
-  ['Een <b>effector</b> voert een reactie uit op een prikkel (hoofdstuk 1).', 'Spieren zijn effectoren (hoofdstuk 2). Klieren zijn ook effectoren.'],
+  ['Een <b>effector</b> voert een reactie uit op een prikkel (hoofdstuk 1).', 'Spieren zijn effectoren (hoofdstuk 2). Klieren zijn ook effectoren. Het schema: prikkel → receptor → verwerking → effector → effect.'],
   ('Lesdoelen hoofdstuk 3 · p. 84–95', ['Ik leg het verschil uit tussen excretie- en secretieproducten.', 'Ik leg uit welke kliertypes bij de mens voorkomen.', 'Ik geef twee voorbeelden van exocriene klieren, hun klierafscheidingen en hun functie.', 'Ik geef twee voorbeelden van endocriene klieren, hun klierafscheidingen en hun functie.']),
   [('lesA','3.1–3.2','Soorten klieren','excretie, secretie'),('lesB','3.3','Exocriene klieren','zweet en speeksel'),('lesC','3.4','Endocriene klieren','hormonen'),('lesD','4','Andere organismen','dieren en planten'),('lesE','✎','Oefenen','alle lesdoelen')],
   body, css, js)

@@ -1018,7 +1018,7 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
 body.bord .hh{display:none}
 @media print{.hh-wjn,.hh-vs{display:none}}
 </style>
-<script type="application/json" id="hh-data">{"vk": ["F<sub>z<\/sub> = m · g, gewicht en normaalkracht (3de jaar, <a href=\"krachten.html\">Krachten<\/a>).", "Oppervlakte en volume omzetten: cm² en m², cm³ en m³ (3de jaar, <a href=\"rekenen-fysica.html\">Rekenen in de fysica<\/a>).", "Massadichtheid ρ = m / V (chemie).", "Deeltjesmodel en aggregatietoestanden (chemie).", "Krachtenbalans en resulterende kracht (3de jaar).", "Een formule omvormen (<a href=\"formuleredeneertool.html\">Formules omvormen<\/a>)."], "wjn": [["Hoe groot is de zwaartekracht op een tas van 2 kg?", ["19,6 N", "2 N", "0,2 N"], 0, "F<sub>z<\/sub> = m · g = 2 kg · 9,81 N/kg = 19,6 N."], ["Hoeveel cm² is 1 m²?", ["10 000 cm²", "100 cm²", "1000 cm²"], 0, "1 m² = 100 cm · 100 cm = 10 000 cm²."], ["Een boek ligt op tafel. Welke kracht oefent het boek uit op de tafel?", ["het gewicht F<sub>G<\/sub>", "de zwaartekracht F<sub>z<\/sub>", "de normaalkracht F<sub>N<\/sub>"], 0, "Het gewicht werkt op de steun. De zwaartekracht werkt op het boek zelf, de normaalkracht ook."]], "vs": []}</script>
+<script type="application/json" id="hh-data">{"vk": ["F<sub>z<\/sub> = m · g, gewicht en normaalkracht (3de jaar, <a href=\"krachten.html\">Krachten<\/a>).", "Oppervlakte en volume omzetten: cm² en m², cm³ en m³ (3de jaar, <a href=\"rekenen-fysica.html\">Rekenen in de fysica<\/a>).", "Massadichtheid ρ = m / V (chemie).", "Deeltjesmodel en aggregatietoestanden (chemie).", "Krachtenbalans en resulterende kracht (3de jaar).", "Een formule omvormen (<a href=\"formuleredeneertool.html\">Formules omvormen<\/a>)."], "wjn": [["Hoe groot is de zwaartekracht op een tas van 2 kg?", ["19,6 N", "2 N", "0,2 N"], 0, "F<sub>z<\/sub> = m · g = 2 kg · 9,81 N/kg = 19,6 N."], ["Hoeveel cm² is 1 m²?", ["10 000 cm²", "100 cm²", "1000 cm²"], 0, "1 m² = 100 cm · 100 cm = 10 000 cm²."], ["Een boek ligt op tafel. Welke kracht oefent het boek uit op de tafel?", ["het gewicht F<sub>G<\/sub>", "de zwaartekracht F<sub>z<\/sub>", "de normaalkracht F<sub>N<\/sub>"], 0, "Het gewicht werkt op de steun. De zwaartekracht werkt op het boek zelf, de normaalkracht ook."]], "vs": [], "vkd": []}</script>
 <script>
 (function(){
   const D=JSON.parse(document.getElementById('hh-data').textContent);
@@ -1030,9 +1030,12 @@ body.bord .hh{display:none}
   if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
   blok.innerHTML=h;
-  const ld3=document.getElementById('ld3');
-  const anker=document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
-  if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
+  const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
+  if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
+  else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
+    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
   if(h&&anker) anker.insertAdjacentElement('afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];

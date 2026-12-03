@@ -2919,7 +2919,7 @@ window.mlVeld=veld; window.mlTeken=()=>tekenMl();
 body.bord .hh{display:none}
 @media print{.hh-wjn,.hh-vs{display:none}}
 </style>
-<script type="application/json" id="hh-data">{"vk": ["E = F / Q en in een homogeen veld E = U / d (hoofdstuk 3, <a href=\"elektrisch-veld.html\">Elektrisch veld<\/a>).", "E<sub>pot<\/sub> = m · g · h, E<sub>kin<\/sub> en behoud van energie (4de jaar, <a href=\"energie-vermogen.html\">Energie<\/a>).", "Arbeid W = F · Δx (4de jaar).", "Spanning U in volt (4de jaar)."], "wjn": [["Tussen twee platen staat 100 V. Ze staan 0,05 m uit elkaar. Hoe groot is het elektrisch veld?", ["2000 N/C", "5 N/C", "20 N/C"], 0, "E = U / d = 100 V / 0,05 m = 2000 N/C."], ["In welke richting werkt de kracht op een proton in een elektrisch veld?", ["in de zin van E", "tegen E in", "loodrecht op E"], 0, "Een positieve lading voelt een kracht mee met E. Een negatieve lading tegen E in."], ["Een kracht van 2 N verplaatst een voorwerp 3 m in de zin van de kracht. Hoe groot is de arbeid?", ["6 J", "1,5 J", "5 J"], 0, "W = F · Δx = 2 N · 3 m = 6 J."]], "vs": []}</script>
+<script type="application/json" id="hh-data">{"vk": ["E = F / Q en in een homogeen veld E = U / d (hoofdstuk 3, <a href=\"elektrisch-veld.html\">Elektrisch veld<\/a>).", "E<sub>pot<\/sub> = m · g · h, E<sub>kin<\/sub> en behoud van energie (4de jaar, <a href=\"energie-vermogen.html\">Energie<\/a>).", "Arbeid W = F · Δx (4de jaar).", "Spanning U in volt (4de jaar)."], "wjn": [["Tussen twee platen staat 100 V. Ze staan 0,05 m uit elkaar. Hoe groot is het elektrisch veld?", ["2000 N/C", "5 N/C", "20 N/C"], 0, "E = U / d = 100 V / 0,05 m = 2000 N/C."], ["In welke richting werkt de kracht op een proton in een elektrisch veld?", ["in de zin van E", "tegen E in", "loodrecht op E"], 0, "Een positieve lading voelt een kracht mee met E. Een negatieve lading tegen E in."], ["Een kracht van 2 N verplaatst een voorwerp 3 m in de zin van de kracht. Hoe groot is de arbeid?", ["6 J", "1,5 J", "5 J"], 0, "W = F · Δx = 2 N · 3 m = 6 J."]], "vs": [], "vkd": []}</script>
 <script>
 (function(){
   const D=JSON.parse(document.getElementById('hh-data').textContent);
@@ -2931,9 +2931,12 @@ body.bord .hh{display:none}
   if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
   blok.innerHTML=h;
-  const ld3=document.getElementById('ld3');
-  const anker=document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
-  if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
+  const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
+  if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
+  else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
+    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
   if(h&&anker) anker.insertAdjacentElement('afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];

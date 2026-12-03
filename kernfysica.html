@@ -808,7 +808,7 @@ const KERN = [['H-2', 1, 1, 2.014102], ['He-4', 2, 2, 4.002602], ['Li-6', 3, 3, 
 body.bord .hh{display:none}
 @media print{.hh-wjn,.hh-vs{display:none}}
 </style>
-<script type="application/json" id="hh-data">{"vk": ["Atoomnummer Z, massagetal A en isotopen (chemie, <a href=\"chemie-atoombouw.html\">Bouw van het atoom<\/a>).", "Gelijke ladingen stoten elkaar af (thema 1, <a href=\"krachten-op-ladingen.html\">Krachten op ladingen<\/a>).", "Energie en de elektronvolt: 1 eV = 1,6 · 10⁻¹⁹ J (thema 1, <a href=\"potentiaal.html\">Potentiaal<\/a>).", "Machten van 10 en halveren: ½, ¼, ⅛ … (wiskunde)."], "wjn": [["Wat is het atoomnummer Z?", ["het aantal protonen", "het aantal neutronen", "protonen + neutronen"], 0, "Z = aantal protonen. Het massagetal A = protonen + neutronen."], ["Een atoom heeft 6 protonen en 8 neutronen. Wat is het massagetal?", ["14", "6", "8"], 0, "A = 6 + 8 = 14."], ["Waarom stoten de protonen in een kern elkaar af?", ["Ze hebben allemaal een positieve lading.", "Ze zijn te zwaar.", "Ze stoten elkaar niet af."], 0, "Gelijke ladingen stoten elkaar af. De sterke kernkracht houdt de kern toch samen."]], "vs": []}</script>
+<script type="application/json" id="hh-data">{"vk": ["Atoomnummer Z, massagetal A en isotopen (chemie, <a href=\"chemie-atoombouw.html\">Bouw van het atoom<\/a>).", "Gelijke ladingen stoten elkaar af (thema 1, <a href=\"krachten-op-ladingen.html\">Krachten op ladingen<\/a>).", "Energie en de elektronvolt: 1 eV = 1,6 · 10⁻¹⁹ J (thema 1, <a href=\"potentiaal.html\">Potentiaal<\/a>).", "Machten van 10 en halveren: ½, ¼, ⅛ … (wiskunde)."], "wjn": [["Wat is het atoomnummer Z?", ["het aantal protonen", "het aantal neutronen", "protonen + neutronen"], 0, "Z = aantal protonen. Het massagetal A = protonen + neutronen."], ["Een atoom heeft 6 protonen en 8 neutronen. Wat is het massagetal?", ["14", "6", "8"], 0, "A = 6 + 8 = 14."], ["Waarom stoten de protonen in een kern elkaar af?", ["Ze hebben allemaal een positieve lading.", "Ze zijn te zwaar.", "Ze stoten elkaar niet af."], 0, "Gelijke ladingen stoten elkaar af. De sterke kernkracht houdt de kern toch samen."]], "vs": [], "vkd": []}</script>
 <script>
 (function(){
   const D=JSON.parse(document.getElementById('hh-data').textContent);
@@ -820,9 +820,12 @@ body.bord .hh{display:none}
   if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
   blok.innerHTML=h;
-  const ld3=document.getElementById('ld3');
-  const anker=document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
-  if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
+  const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
+  if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
+  else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
+    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
   if(h&&anker) anker.insertAdjacentElement('afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];

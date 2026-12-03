@@ -165,6 +165,63 @@ VK={
 for _k, _v in VK.items():
     DATA[_k] = dict(DATA[_k], vk=_v)
 
+
+# ---------- chemie en biologie 3de jaar: de lessites hebben al een vak Voorkennis (vk=None) ----------
+DATA.update({
+ 'chemie-stoffen': dict(vk=None, wjn=[
+   ('Welke drie aggregatietoestanden bestaan er?', ['vast, vloeibaar en gas', 'warm, lauw en koud', 'zwaar, licht en leeg'], 0, 'Een stof kan vast, vloeibaar of gasvormig zijn.'),
+   ('Waaruit bestaan alle stoffen?', ['uit heel kleine deeltjes', 'uit water', 'uit lucht'], 0, 'Het deeltjesmodel: alle stoffen bestaan uit heel kleine deeltjes.'),
+   ('Wat draag je altijd in het labo?', ['een veiligheidsbril en een labojas', 'een pet en een sjaal', 'niets speciaals'], 0, 'De bril beschermt je ogen, de labojas je kleren en je huid.')]),
+ 'chemie-mengsels': dict(vk=None, wjn=[
+   ('Water bevriest tot ijs. Wat voor verschijnsel is dat?', ['een fysisch verschijnsel', 'een chemisch verschijnsel'], 0, 'Er ontstaat geen nieuwe stof: ijs is nog altijd water.'),
+   ('Hout verbrandt. Wat voor verschijnsel is dat?', ['een chemisch verschijnsel', 'een fysisch verschijnsel'], 0, 'Er ontstaan nieuwe stoffen, zoals as en rook.'),
+   ('Wat betekent een gevarenpictogram met een vlam?', ['ontvlambaar', 'giftig', 'bijtend'], 0, 'De vlam betekent: de stof brandt makkelijk.')]),
+ 'chemie-scheidingstechnieken': dict(vk=None, wjn=[
+   ('Zand in water is een ...', ['heterogeen mengsel (suspensie)', 'homogeen mengsel (oplossing)', 'zuivere stof'], 0, 'Je ziet de zandkorrels: het mengsel is heterogeen.'),
+   ('Suiker opgelost in water is een ...', ['homogeen mengsel (oplossing)', 'suspensie', 'emulsie'], 0, 'Je ziet de suiker niet meer: het mengsel is homogeen.'),
+   ('Olie en water samen geschud is een ...', ['emulsie', 'oplossing', 'schuim'], 0, 'Twee vloeistoffen die niet mengen: een emulsie.')]),
+ 'chemie-atoommodellen': dict(vk=None, wjn=[
+   ('Met welke techniek haal je zand uit water?', ['filtreren', 'destilleren', 'indampen'], 0, 'De zandkorrels blijven in de filter, het water loopt erdoor.'),
+   ('Hoe haal je het zout terug uit zout water?', ['indampen', 'filtreren', 'decanteren'], 0, 'Het water verdampt, het zout blijft achter.'),
+   ('Destilleren scheidt stoffen op basis van ...', ['hun kooktemperatuur', 'hun kleur', 'hun deeltjesgrootte'], 0, 'De stof met de laagste kooktemperatuur verdampt eerst.')]),
+ 'chemie-atoombouw': dict(vk=None, wjn=[
+   ('Wat is het symbool van natrium?', ['Na', 'N', 'S'], 0, 'Na komt van het Latijnse natrium. N is stikstof, S is zwavel.'),
+   ('Welk atoommodel heeft een kern met elektronen in schillen?', ['het model van Bohr', 'het model van Dalton', 'het model van Thomson'], 0, 'Bohr plaatste de elektronen in schillen rond de kern.'),
+   ('Wat is een model?', ['een vereenvoudigde voorstelling van de werkelijkheid', 'een exacte kopie van de werkelijkheid', 'een foto van een atoom'], 0, 'Een model laat het belangrijkste zien en laat details weg.')]),
+ 'chemie-pse': dict(vk=None, wjn=[
+   ('Een atoom heeft atoomnummer 11. Hoeveel protonen heeft het?', ['11', '22', '12'], 0, 'Het atoomnummer is het aantal protonen.'),
+   ('Een atoom heeft massagetal 23 en atoomnummer 11. Hoeveel neutronen heeft het?', ['12', '11', '34'], 0, 'Neutronen = massagetal − atoomnummer = 23 − 11 = 12.'),
+   ('Hoe heten de elektronen op de buitenste schil?', ['valentie-elektronen', 'protonen', 'neutronen'], 0, 'Dat zijn de valentie-elektronen. Protonen en neutronen zitten in de kern.')]),
+ 'chemie-ionvorming': dict(vk=None, wjn=[
+   ('Wat hebben elementen in dezelfde groep gemeenschappelijk?', ['hetzelfde aantal valentie-elektronen', 'hetzelfde aantal neutronen', 'dezelfde massa'], 0, 'Daarom reageren ze op dezelfde manier.'),
+   ('Natrium staat in groep I. Hoeveel valentie-elektronen heeft het?', ['1', '8', '11'], 0, 'Het groepsnummer geeft het aantal valentie-elektronen.'),
+   ('Waar staan de edelgassen in het PSE?', ['in groep VIII, helemaal rechts', 'in groep I, helemaal links', 'in het midden'], 0, 'Edelgassen hebben een volle buitenste schil.')]),
+ 'chemie-samenstelling': dict(vk=None, wjn=[
+   ('Een natriumatoom geeft 1 elektron af. Welk ion ontstaat?', ['Na⁺', 'Na⁻', 'Na²⁺'], 0, 'Eén elektron minder: één positieve lading te veel.'),
+   ('Een chlooratoom neemt 1 elektron op. Welk ion ontstaat?', ['Cl⁻', 'Cl⁺', 'Cl²⁻'], 0, 'Eén elektron meer: één negatieve lading te veel.'),
+   ('Waarom vormen atomen ionen?', ['om een volle buitenste schil te krijgen, zoals een edelgas', 'om zwaarder te worden', 'om meer protonen te krijgen'], 0, 'Met een edelgasconfiguratie is het deeltje stabiel.')]),
+ 'chemie-reactie': dict(vk=None, wjn=[
+   ('Wat betekent de 2 in H₂O?', ['Er zitten 2 waterstofatomen in één molecule.', 'Er zijn 2 moleculen water.', 'Water weegt 2 g.'], 0, 'Het kleine cijfer achteraan is de index: het aantal atomen in één deeltje.'),
+   ('Uit welke atomen bestaat een molecule CO₂?', ['1 koolstofatoom en 2 zuurstofatomen', '2 koolstofatomen en 1 zuurstofatoom', '1 koperatoom en 2 zuurstofatomen'], 0, 'C is koolstof, O is zuurstof. Co zou kobalt zijn, Cu is koper.'),
+   ('Welke binding ontstaat tussen een metaal en een niet-metaal?', ['een ionbinding', 'een atoombinding', 'een metaalbinding'], 0, 'Het metaal geeft elektronen af, het niet-metaal neemt ze op.')]),
+ 'biologie-klieren': dict(vk=None, wjn=[
+   ('Wat doet een effector?', ['Hij voert de reactie uit.', 'Hij vangt de prikkel op.', 'Hij verwerkt de impuls.'], 0, 'De receptor vangt op, het zenuwstelsel verwerkt, de effector voert uit.'),
+   ('Wat komt in het schema na de receptor?', ['de verwerking', 'de effector', 'het effect'], 0, 'Prikkel → receptor → verwerking → effector → effect.'),
+   ('Welke receptoren vangen licht op?', ['fotoreceptoren', 'mechanoreceptoren', 'thermoreceptoren'], 0, 'Foto = licht. Mechano = druk of beweging, thermo = temperatuur.')]),
+ 'biologie-zenuwstelsel': dict(vk=None, wjn=[
+   ('Hoe heet de stof die een endocriene klier in het bloed afgeeft?', ['een hormoon', 'zweet', 'speeksel'], 0, 'Endocriene klieren geven hormonen af aan het bloed.'),
+   ('Hoe geeft een exocriene klier haar product af?', ['via een afvoerbuis', 'rechtstreeks in het bloed', 'via de zenuwen'], 0, 'Exo = naar buiten: via een afvoerbuis, bv. zweet naar de huid.'),
+   ('Welke klier is een exocriene klier?', ['een zweetklier', 'de schildklier', 'de hypofyse'], 0, 'De schildklier en de hypofyse zijn endocriene klieren.')]),
+ 'biologie-prikkels': dict(vk=None,
+   vkd=[('p1', ['De delen van een plantencel: celwand, celmembraan, cytoplasma, celkern, vacuole en bladgroenkorrels.', 'Cellen vormen weefsels, weefsels vormen organen.', 'Fotosynthese: met licht maakt de plant glucose en zuurstof uit koolstofdioxide en water.', 'Osmose: water gaat door een membraan naar de kant met de meeste opgeloste stoffen.']),
+        ('f1', ['Je lichaamstemperatuur is ongeveer 37 °C.', 'Huidmondjes gaan open en dicht (thema 1).', 'Een grafiek lezen: wat staat er op de horizontale en op de verticale as?']),
+        ('r1', ['Een prikkel is een verandering in het extern of intern milieu.', 'Het schema prikkel → receptor → verwerking → effector → effect.']),
+        ('e1', ['Effectoren: spieren en klieren voeren de reactie uit.', 'Je skelet bestaat uit botten.'])],
+   wjn=[('Welk deel van een plantencel zorgt voor de fotosynthese?', ['de bladgroenkorrels', 'de celkern', 'de vacuole'], 0, 'In de bladgroenkorrels zit bladgroen, dat licht opvangt.'),
+        ('Wat maakt een plant bij fotosynthese?', ['glucose en zuurstof', 'koolstofdioxide en water', 'alleen water'], 0, 'Koolstofdioxide en water zijn de grondstoffen, glucose en zuurstof de producten.'),
+        ('Bij osmose gaat water door een membraan naar ...', ['de kant met de meeste opgeloste stoffen', 'de kant met de minste opgeloste stoffen', 'beide kanten evenveel'], 0, 'Water gaat naar de kant waar het meest opgelost zit.')]),
+})
+
 CSS = '''<style>
 .hh{max-width:1180px;margin:14px auto 0;padding:0 24px;display:grid;gap:10px}
 .hh-vk{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.5}
@@ -199,9 +256,12 @@ JS = r'''<script>
   if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
   blok.innerHTML=h;
-  const ld3=document.getElementById('ld3');
-  const anker=document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
-  if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
+  const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
+  if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
+  else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
+    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
   if(h&&anker) anker.insertAdjacentElement('afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];
@@ -224,7 +284,7 @@ JS = r'''<script>
 
 def blok(naam):
     d = DATA[naam]
-    data = {'vk': d.get('vk'), 'wjn': [list(q) for q in d.get('wjn', [])], 'vs': [list(v) for v in d.get('vs', [])]}
+    data = {'vk': d.get('vk'), 'wjn': [list(q) for q in d.get('wjn', [])], 'vs': [list(v) for v in d.get('vs', [])], 'vkd': [list(x) for x in d.get('vkd', [])]}
     return (BEGIN + '\n' + CSS + '\n<script type="application/json" id="hh-data">' +
             json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' + JS + '\n' + EINDE + '\n')
 
