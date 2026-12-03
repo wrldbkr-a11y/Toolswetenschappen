@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elektrisch veld en gravitatieveld</title>
+<title>Elektrisch veld</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -265,12 +265,34 @@
   .vak .kop{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
   .vak.ken{background:#E8F5EC;border-left:4px solid #1F7A4A}.vak.ken .kop{color:#1F7A4A}
   .vak.let{background:#FFF7ED;border-left:4px solid #D97706}.vak.let .kop{color:#B45309}
+  .vak.voork{background:#EEF4FB;border-left:4px solid #64748B}.vak.voork .kop{color:#475569}
+  /* hoofdstuk 3: delen, het idee, vaste vakken */
+  .tab.nieuwdeel{margin-left:14px;position:relative}
+  .tab.nieuwdeel::before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;border-left:1.5px solid var(--border)}
+  .deelkop{margin:0 0 14px;padding:12px 16px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
+  .deelkop .deel{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .deelkop .idee{margin:4px 0 0;font-size:1rem;line-height:1.5}
+  .vakrij{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .vakrij .vak{margin-top:0}
+  .vakrij[hidden],.deelkop[hidden]{display:none}
+  @media (max-width:820px){ .vakrij{grid-template-columns:1fr} }
+  body.bord .deelkop,body.bord .vakrij{display:none}
+  .o3-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+  .o3-in input{width:90px;padding:8px;font:inherit;font-size:1rem;border:1px solid var(--border);border-radius:8px}
+  .o3-in input.exp{width:52px;padding:5px;font-size:.85rem;vertical-align:super}
+  .o3-keuzes{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+  .o3-keuzes button{text-align:left;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;font:inherit;cursor:pointer}
+  .o3-keuzes button.goed{background:#E8F5EC;border-color:#1F7A4A}
+  .o3-keuzes button.fout{background:#FDECEC;border-color:#c0392b}
+  .o3-fb{margin-top:10px;font-size:.95rem;line-height:1.55}
+  .o3-fb.goed{color:#1F7A4A}.o3-fb.fout{color:#b42318}
+  .o3-fb .u{display:block;color:var(--ink);margin-top:4px}
 </style>
 </head>
 <body data-hfd="3">
 <div class="wrap">
-  <h1>Elektrisch veld en gravitatieveld</h1>
-  <p class="sub">Veldlijnen, veldgrootheden en krachten bij ladingen, geleiders, een homogeen veld en de Aarde</p>
+  <h1>Elektrisch veld</h1>
+  <p class="sub">Veldlijnen, veldgrootheden en krachten bij ladingen, geleiders en een homogeen veld. Het zwaarteveld is je voorkennis.</p>
 <!--ldnw--><div class="ldnw-wrap"><details id="ldnw"><style>.ldnw-wrap{max-width:1180px;margin:14px auto 0;padding:0 24px}#ldnw{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:rgba(127,160,200,.08)}#ldnw>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}#ldnw>summary::-webkit-details-marker{display:none}#ldnw .pijl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:13px;transition:transform .2s}#ldnw[open] .pijl{transform:rotate(90deg)}#ldnw .hint{font-weight:500;font-size:13px;opacity:.75}#ldnw[open] .hint{display:none}#ldnw .ldk{margin:10px 0 2px;font-weight:700}#ldnw ul.doelen{margin:0;font-size:14px;line-height:1.5}</style><summary><span class="pijl">▶</span>Lesdoelen · Ik kan … <span class="hint">klik om te openen en af te vinken</span></summary><p class="ldk">3.1 Grootte van het elektrisch veld</p><ul class="doelen"><li>Ik kan de elektrische veldvector ten gevolge van een positieve of negatieve bronlading in een bepaald punt tekenen.</li><li>Ik kan noteren hoe de zin van de coulombkracht op een bepaalde lading en de zin van het elektrisch veld zich tot elkaar verhouden.</li><li>Ik kan de grootte van een radiaal en een homogeen elektrisch veld met de formule van de elektrische veldsterkte berekenen.</li><li>Ik kan redeneervragen met betrekking tot de grootte van het elektrisch veld oplossen. (Let op voor verwarring met coulombkracht)</li></ul><p class="ldk">3.2 Eigenschappen van het elektrisch veld</p><ul class="doelen"><li>Ik kan de kenmerken (p38) van elektrische veldlijnen toepassen bij het tekenen van elektrische veldlijnen.</li><li>Ik kan, wanneer een elektrische veldlijn gegeven is, het elektrisch veld in een punt op die veldlijn tekenen.</li></ul><p class="ldk">3.2.2 Soorten elektrische velden</p><ul class="doelen"><li>Ik kan de veldlijnen rond één of meerdere puntladingen, rond een bolvormige geleider en in een homogeen veld tekenen en berekenen.</li><li>Ik kan de grafieken van de grootte van het elektrisch veld bij een radiaal en een homogeen elektrisch veld tekenen.</li></ul><p class="ldk">3.2.3 Gedrag van geleiders en isolatoren in een elektrisch veld</p><ul class="doelen"><li>Ik kan het gedrag van geleiders en isolatoren in een elektrisch veld.(Kooi van Faraday) verklaren.</li><li>Ik kan 2 voorbeelden (coaxkabel, vliegtuig, microgolf, auto, …) van de kooi van Faraday noteren en uitleggen wat de functie in die situaties is.</li></ul><p style="font-size:12px;opacity:.75;margin:8px 0 4px">Vink aan wat je al kan. Wat je niet kan aanvinken, oefen je nog eens.</p></details></div><!--/ldnw-->
 
   <div class="tabs">
@@ -282,10 +304,13 @@
     <button class="tab" data-mode="analogie" data-hfd="4">Zwaarteveld en elektrisch veld</button>
     <button class="tab" data-mode="homogeen" data-hfd="3 4">Homogeen veld</button>
     <button class="tab" data-mode="faraday" data-hfd="3">Geleiders en isolatoren</button>
+    <button class="tab" data-mode="oefen3" data-hfd="3">Oefenen</button>
     <button class="tab" data-mode="energie" data-hfd="4">Energie en potentiaal</button>
     <button class="tab" data-mode="oefen" data-hfd="4">Oefenen</button>
     <button class="tab-bord" id="bordKnop" title="Volledig scherm, zonder titel en lesdoelen">⛶ Bordweergave</button>
   </div>
+
+  <div class="deelkop" id="deelkop" hidden><div class="deel" id="dk_deel"></div><p class="idee" id="dk_idee"></p></div>
 
   <div class="seg weergave" id="weergave">
     <button data-w="2d" class="active">2D-tekening</button>
@@ -297,7 +322,7 @@
     <div class="panel">
       <h2 id="canvasTitle">Veldlijnen — puntlading</h2>
       <canvas id="fieldCanvas" width="600" height="440"></canvas>
-      <p class="canvas-hint">Klik in het veld om een testlading te plaatsen. Sleep om te verplaatsen.</p>
+      <p class="canvas-hint">Klik in het veld om een proeflading te plaatsen. Sleep om te verplaatsen.</p>
     </div>
 
     <div class="panel">
@@ -327,7 +352,7 @@
 
       <div class="field-row">
         <div class="field-label">
-          <span>Testlading |q|</span>
+          <span>Proeflading |q|</span>
           <span class="val num" id="qtVal">1,0 µC</span>
         </div>
         <input type="range" id="qtSlider" min="0.5" max="5" step="0.5" value="1">
@@ -337,13 +362,13 @@
         </div>
       </div>
 
-      <button class="btn-reset" id="clearTest">Testlading verwijderen</button>
+      <button class="btn-reset" id="clearTest">Proeflading verwijderen</button>
 
       <div class="divider"></div>
 
       <h2>Uitlezing</h2>
       <div class="readout" id="readout">
-        <span class="empty">Nog geen testlading geplaatst.</span>
+        <span class="empty">Nog geen proeflading geplaatst.</span>
       </div>
     </div>
   </div>
@@ -353,7 +378,7 @@
     <canvas id="graphCanvas" width="1140" height="260"></canvas>
     <div class="legend">
       <span><span class="swatch" style="background:var(--ink);"></span>E(r)</span>
-      <span><span class="swatch" style="background:var(--test);"></span>positie van de testlading</span>
+      <span><span class="swatch" style="background:var(--test);"></span>positie van de proeflading</span>
     </div>
   </div>
   </div>
@@ -433,7 +458,7 @@
   </div>
 
   <div id="viewCoulomb" style="display:none;">
-  <p class="sub">Het elektrisch veld <span class="vec">E</span> in een punt P wordt bepaald door de bronlading Q<sub>b</sub>. Een proeflading Q<sub>p</sub> in P voelt dan de kracht <span class="vec">F</span><sub>c</sub> = Q<sub>p</sub> · <span class="vec">E</span>.</p>
+  <p class="sub oud3" hidden>Het elektrisch veld <span class="vec">E</span> in een punt P wordt bepaald door de bronlading Q<sub>b</sub>. Een proeflading Q<sub>p</sub> in P voelt dan de kracht <span class="vec">F</span><sub>c</sub> = Q<sub>p</sub> · <span class="vec">E</span>.</p>
 
   <div class="panel">
     <h2 id="cb_canvasTitle">Zonder proeflading — het veld in P</h2>
@@ -489,7 +514,7 @@
   </div>
 </div>
   <div id="viewZwaarte" style="display:none;">
-  <p class="sub">Het gravitatieveld <span class="vec">g</span> in een punt P wordt bepaald door de bronmassa (hier de Aarde). Een proefmassa m in P voelt dan de zwaartekracht <span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>.</p>
+  <p class="sub oud3" hidden>Het gravitatieveld <span class="vec">g</span> in een punt P wordt bepaald door de bronmassa (hier de Aarde). Een proefmassa m in P voelt dan de zwaartekracht <span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>.</p>
 
   <div class="panel">
     <h2 id="gv_canvasTitle"></h2>
@@ -521,7 +546,7 @@
     </div>
 
     <div class="panel">
-      <h2>Samengevat</h2>
+      <h2><span style="color:#475569">Voorkennis</span> · Samengevat</h2>
       <ul class="points">
         <li><b>Het veld hangt af van de bronmassa en de afstand.</b><br><span class="vec">g</span> in P is er ook zonder proefmassa: g = G · M / r², met M de massa van de Aarde en r de afstand tot haar middelpunt.</li>
         <li><b>De kracht hangt af van de proefmassa.</b><br><span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>. Een grotere massa geeft een grotere kracht, maar g in P blijft hetzelfde.</li>
@@ -531,7 +556,7 @@
   </div>
 </div>
   <div id="viewMeer" style="display:none;">
-  <p class="sub">Het veld van meerdere ladingen is de <b>vectorsom</b> van de velden van elke lading apart. Sleep de ladingen. Klik ergens in het veld om punt P te kiezen: je ziet de veldlijn door P en de veldvector <span class="vec">E</span>, die aan die veldlijn <b>raakt</b>.</p>
+  <p class="sub oud3" hidden>Het veld van meerdere ladingen is de <b>vectorsom</b> van de velden van elke lading apart. Sleep de ladingen. Klik ergens in het veld om punt P te kiezen: je ziet de veldlijn door P en de veldvector <span class="vec">E</span>, die aan die veldlijn <b>raakt</b>.</p>
   <div class="grid">
     <div class="panel">
       <h2>Veldlijnen — meerdere ladingen</h2>
@@ -557,7 +582,7 @@
     </div>
   </div>
   <div class="panel" style="margin-top:18px">
-    <h2>Kenmerken van elektrische veldlijnen</h2>
+    <h2><span style="color:#1F7A4A">Ken dit</span> · Kenmerken van elektrische veldlijnen</h2>
     <ul class="points">
       <li><b>Begin en einde.</b> Veldlijnen vertrekken bij een positieve lading en eindigen bij een negatieve lading (of lopen naar het oneindige).</li>
       <li><b>Nooit snijden.</b> Twee veldlijnen snijden elkaar nooit: in elk punt heeft het veld maar één richting.</li>
@@ -569,7 +594,7 @@
   </div>
 
   <div id="viewFaraday" style="display:none;">
-  <p class="sub">Een voorwerp tussen twee geladen platen. Wat gebeurt er met het veld in en rond het voorwerp?</p>
+  <p class="sub oud3" hidden>Een voorwerp tussen twee geladen platen. Wat gebeurt er met het veld in en rond het voorwerp?</p>
   <div class="grid">
     <div class="panel">
       <h2 id="fd_title">Geleider in een homogeen veld</h2>
@@ -584,7 +609,7 @@
         <button data-v="iso">isolator</button>
       </div>
       <div class="readout" id="fd_readout"></div>
-      <h2 style="margin-top:20px;">Kooi van Faraday in het dagelijks leven</h2>
+      <h2 style="margin-top:20px;"><span style="color:#64748B">Voorbeeld</span> · Kooi van Faraday in het dagelijks leven</h2>
       <div class="seg" id="fd_vb" style="flex-wrap:wrap">
         <button data-vb="auto">auto</button>
         <button data-vb="vliegtuig">vliegtuig</button>
@@ -633,6 +658,36 @@
       <tr><td>energie per kg of per coulomb</td><td>E<sub>pot,g</sub> / m = g · h = <span class="w" id="an_gh"></span></td><td><b>potentiaal</b> V = E<sub>pot,E</sub> / Q = E · d = <span class="w" id="an_V"></span></td></tr>
       <tr><td>nulniveau</td><td>de grond</td><td>de negatieve plaat</td></tr>
     </table>
+  </div>
+  </div>
+
+
+  <div class="vakrij" id="vakrij" hidden>
+    <div class="vak ken"><span class="kop">Ken dit</span><span id="vr_ken"></span></div>
+    <div class="vak let"><span class="kop">Let op</span><span id="vr_let"></span></div>
+  </div>
+
+  <div id="viewOefen3" style="display:none;">
+  <div class="grid">
+    <div class="panel">
+      <h2>Vraag</h2>
+      <div class="seg" id="o3_soort" style="flex-wrap:wrap"></div>
+      <p id="o3_vraag" style="font-size:1.05rem;line-height:1.5;margin:6px 0 0"></p>
+      <div id="o3_invoer"></div>
+      <div class="seg" style="margin-top:6px"><button id="o3_check" class="active">✓ Controleer</button><button id="o3_nieuw">↻ Nieuwe vraag</button></div>
+      <div class="o3-fb" id="o3_fb"></div>
+      <p class="canvas-hint" id="o3_score"></p>
+    </div>
+    <div class="panel">
+      <h2>Denkstappen</h2>
+      <ol style="margin:0;padding-left:1.2rem;line-height:1.6">
+        <li><b>Gegeven:</b> schrijf op wat je weet. Zet om naar meter en coulomb (1 cm = 10⁻² m, 1 µC = 10⁻⁶ C).</li>
+        <li><b>Formule:</b> E = F / Q, E = k · Q / r² of E = U / d.</li>
+        <li><b>Invullen:</b> vul in en reken uit. Vergeet het kwadraat van r niet.</li>
+        <li><b>Controle:</b> klopt de eenheid (N/C)? Is het getal niet veel te groot of te klein?</li>
+      </ol>
+      <div class="vak voork"><span class="kop">Zo vul je in</span>Een groot getal schrijf je als getal · 10<sup>macht</sup>. Voorbeeld: 2 300 000 N/C = 2,3 · 10<sup>6</sup> N/C. Typ 2,3 en 6.</div>
+    </div>
   </div>
   </div>
 
@@ -1012,7 +1067,7 @@ function drawGraph(){
 function updateReadout(){
   const box = document.getElementById('readout');
   if(!state.test){
-    box.innerHTML = '<span class="empty">Nog geen testlading geplaatst.</span>';
+    box.innerHTML = '<span class="empty">Nog geen proeflading geplaatst.</span>';
     return;
   }
   const r_cm = Math.hypot(state.test.xcm, state.test.ycm);
@@ -2618,6 +2673,127 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 }));
 (function lus(now){ if(state.mode==='energie') enTeken(now); if(state.mode==='analogie') anTeken(now); requestAnimationFrame(lus); })(performance.now());
 window.mlVeld=veld; window.mlTeken=()=>tekenMl();
+})();
+</script>
+
+<script>
+/* ---- hoofdstuk 3: delen, het idee, Ken dit / Let op, oefenen (niet in potentiaal.html) ---- */
+(function(){
+  if((document.body.dataset.hfd||'3')!=='3') return;
+  const $=id=>document.getElementById(id);
+  const D1='Deel 1 · Het veld in een punt · lesdoel 3.1', D2='Deel 2 · Veldlijnen · lesdoel 3.2', D3='Deel 3 · Geleiders en isolatoren · lesdoel 3.2.3';
+  const T={
+    zwaarte:{tab:'Voorkennis: zwaarteveld', deel:'Voorkennis', idee:'Rond de Aarde is er een zwaarteveld <span class="vec">g</span>. Een massa in dat veld voelt de zwaartekracht <span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>. Het elektrisch veld werkt op dezelfde manier, maar met ladingen.'},
+    coulomb:{tab:'1a Bron- en proeflading', deel:D1, idee:'De bronlading Q<sub>b</sub> maakt in punt P een elektrisch veld <span class="vec">E</span>. Een proeflading Q<sub>p</sub> in P voelt dan de coulombkracht <span class="vec">F</span><sub>c</sub> = Q<sub>p</sub> · <span class="vec">E</span>.',
+      ken:'E = F<sub>c</sub> / Q<sub>p</sub>, in N/C. Q<sub>b</sub> positief: <span class="vec">E</span> wijst weg van Q<sub>b</sub>. Q<sub>b</sub> negatief: <span class="vec">E</span> wijst naar Q<sub>b</sub> toe.',
+      let:'Verwar <span class="vec">E</span> en <span class="vec">F</span><sub>c</sub> niet. <span class="vec">E</span> bestaat ook zonder proeflading en hangt niet af van Q<sub>p</sub>. Is Q<sub>p</sub> negatief, dan wijst <span class="vec">F</span><sub>c</sub> tegen <span class="vec">E</span> in.'},
+    punt:{tab:'1b Puntlading', deel:D1, idee:'Rond één puntlading lopen de veldlijnen recht naar buiten (positieve lading) of naar binnen (negatieve lading). Hoe verder van de lading, hoe zwakker het veld.',
+      ken:'E = k · Q / r², met k = 8,99 · 10⁹ N·m²/C². Twee keer zo ver: E wordt vier keer zo klein.',
+      let:'Zet r om naar meter en Q naar coulomb (1 µC = 10⁻⁶ C). Vergeet het kwadraat van r niet.'},
+    meer:{tab:'2a Meerdere ladingen', deel:D2, idee:'Het veld van meerdere ladingen is de <b>vectorsom</b> van de velden van elke lading apart. Sleep de ladingen en klik in het veld om punt P te kiezen.',
+      let:'De veldvector <span class="vec">E</span> in P raakt aan de veldlijn door P. Hij wijst in de zin van de pijltjes op de veldlijn.'},
+    bol:{tab:'2b Geleidende bol', deel:D2, idee:'Op een geleidende bol verspreidt de lading zich over het oppervlak. Buiten de bol is het veld hetzelfde als bij een puntlading in het middelpunt.',
+      ken:'Binnen de bol: E = 0. Buiten de bol: E = k · Q / r².',
+      let:'r is de afstand tot het <b>middelpunt</b> van de bol, niet tot het oppervlak.'},
+    homogeen:{tab:'2c Homogeen veld', deel:D2, idee:'Tussen twee evenwijdige platen met een tegengestelde lading is het veld overal even sterk en heeft het overal dezelfde richting. Dat is een homogeen veld.',
+      ken:'E = U / d, in V/m = N/C. De veldlijnen zijn evenwijdig, liggen even ver uit elkaar en lopen van de + plaat naar de − plaat.',
+      let:'E is overal tussen de platen even groot, dicht bij een plaat en in het midden. Zet d om naar meter.'},
+    faraday:{tab:'3 Geleiders en isolatoren', deel:D3, idee:'Je zet een voorwerp tussen twee geladen platen. Wat gebeurt er met het veld in en rond het voorwerp?',
+      ken:'In een geleider verschuiven de vrije elektronen tot het veld binnenin nul is: een kooi van Faraday. In een isolator worden de moleculen gepolariseerd: het veld binnenin wordt zwakker, maar niet nul.',
+      let:'Ook in een holle geleider is het veld binnenin nul. Zo beschermt een auto je bij blikseminslag.'},
+    oefen3:{tab:'Oefenen', deel:'Oefenen · alle lesdoelen van hoofdstuk 3', idee:'Reken en redeneer met het elektrisch veld. Gebruik de denkstappen. Bij een fout krijg je eerst een tip en een tweede kans.'}
+  };
+  document.querySelectorAll('.tab').forEach(b=>{ const t=T[b.dataset.mode]; if(t) b.textContent=t.tab; if(['coulomb','meer','faraday','oefen3'].includes(b.dataset.mode)) b.classList.add('nieuwdeel'); });
+  // vakrij onder de actieve view zetten
+  const vakrij=$('vakrij');
+  const VIEWID={zwaarte:'viewZwaarte',coulomb:'viewCoulomb',punt:'viewRadial',bol:'viewRadial',homogeen:'viewHomogeen',meer:'viewMeer',faraday:'viewFaraday'};
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.dataset.mode, t=T[m]||{};
+    $('deelkop').hidden=!t.deel; $('dk_deel').textContent=t.deel||''; $('dk_idee').innerHTML=t.idee||'';
+    $('viewOefen3').style.display=m==='oefen3'?'block':'none';
+    if(m==='oefen3') $('weergave').style.display='none';
+    const heeft=t.ken||t.let; vakrij.hidden=!heeft;
+    vakrij.children[0].style.display=t.ken?'':'none'; vakrij.children[1].style.display=t.let?'':'none';
+    vakrij.style.gridTemplateColumns=(t.ken&&t.let)?'':'1fr';
+    $('vr_ken').innerHTML=t.ken||''; $('vr_let').innerHTML=t.let||'';
+    if(heeft && VIEWID[m]) $(VIEWID[m]).appendChild(vakrij);
+  }));
+
+  /* ---------- oefenen ---------- */
+  const K=8.99e9;
+  const nl=(x,d=2)=>x.toLocaleString('nl-BE',{maximumFractionDigits:d});
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  function wet(x){ if(x===0) return '0'; let e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<4) return nl(x,2); let m=Math.round(x/10**e*100)/100; if(Math.abs(m)>=10){ m/=10; e++; }
+    return nl(m,2)+' · 10'+String(e).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); }
+  const GEN={
+    E:[()=>{ const q=rnd([1,2,4,5]), F=rnd([0.2,0.5,1.2,3,6]); const E=F/(q*1e-6);
+        return {q:`Een proeflading van ${q} µC voelt in punt P een coulombkracht van ${nl(F)} N. Bereken de grootte van het elektrisch veld in P.`, a:E, e:'N/C',
+          u:`Q = ${q} µC = ${q} · 10⁻⁶ C<br>E = F / Q = ${nl(F)} N / (${q} · 10⁻⁶ C) = ${wet(E)} N/C`,
+          f:[[F/q,'Je rekende met µC. Zet de lading eerst om naar coulomb: 1 µC = 10⁻⁶ C.'],[F*q*1e-6,'Je vermenigvuldigde. E = F / Q: deel de kracht door de lading.'],[q*1e-6/F,'Je deelde in de verkeerde volgorde. E = F / Q.']]}; },
+      ()=>{ const Q=rnd([1,2,3,5,8]), r=rnd([5,10,20,30,50]); const rm=r/100, E=K*Q*1e-6/rm**2;
+        return {q:`Bereken de grootte van het elektrisch veld op ${r} cm van een puntlading van ${Q} µC.`, a:E, e:'N/C',
+          u:`r = ${r} cm = ${nl(rm)} m, Q = ${Q} · 10⁻⁶ C<br>E = k · Q / r² = 8,99 · 10⁹ · ${Q} · 10⁻⁶ / ${nl(rm)}² = ${wet(E)} N/C`,
+          f:[[K*Q*1e-6/r**2,'Je rekende met r in cm. Zet r eerst om naar meter.'],[K*Q*1e-6/rm,'Je vergat het kwadraat van r. E = k · Q / r².'],[K*Q/rm**2,'Je rekende met µC. Zet de lading eerst om naar coulomb: 1 µC = 10⁻⁶ C.'],[K*Q*1e-6/r,'Je vergat het kwadraat van r en rekende met cm.']]}; }],
+    F:[()=>{ const E=rnd([2e4,5e4,1.5e5,3e5,8e5]), q=rnd([1,2,3,5]); const F=q*1e-6*E;
+        return {q:`In punt P is het elektrisch veld ${wet(E)} N/C. Bereken de grootte van de coulombkracht op een proeflading van ${q} µC in P.`, a:F, e:'N',
+          u:`F = Q · E = ${q} · 10⁻⁶ C · ${wet(E)} N/C = ${wet(F)} N`,
+          f:[[q*E,'Je rekende met µC. Zet de lading eerst om naar coulomb: 1 µC = 10⁻⁶ C.'],[E/(q*1e-6),'Je deelde. F = Q · E: vermenigvuldig.']]}; }],
+    hom:[()=>{ const U=rnd([50,100,200,500,1000]), d=rnd([1,2,4,5,8]); const E=U/(d/100);
+        return {q:`Tussen twee evenwijdige platen staat een spanning van ${U} V. De platen staan ${d} cm uit elkaar. Bereken de grootte van het elektrisch veld tussen de platen.`, a:E, e:'N/C',
+          u:`d = ${d} cm = ${nl(d/100)} m<br>E = U / d = ${U} V / ${nl(d/100)} m = ${wet(E)} N/C`,
+          f:[[U/d,'Je rekende met d in cm. Zet d eerst om naar meter.'],[U*d/100,'Je vermenigvuldigde. E = U / d.'],[U*d,'Je vermenigvuldigde. E = U / d, met d in meter.']]}; }],
+    red:[()=>{ const n=rnd([2,3,4]), E=rnd([3600,7200,9000,12000]);
+        return {q:`Op een afstand r van een puntlading is het veld ${nl(E)} N/C. Hoe groot is het veld op een afstand ${n} · r?`, a:E/n**2, e:'N/C',
+          u:`E is omgekeerd evenredig met r². ${n} keer zo ver: E wordt ${n*n} keer zo klein. E = ${nl(E)} / ${n*n} = ${nl(E/n**2)} N/C`,
+          f:[[E/n,`Je deelde door ${n}. E hangt af van r²: deel door ${n}² = ${n*n}.`],[E*n*n,'Verder van de lading wordt het veld kleiner, niet groter.'],[E*n,'Verder van de lading wordt het veld kleiner, niet groter.']]}; },
+      ()=>({mc:true, q:'In punt P meet je het elektrisch veld met een proeflading. Je vervangt de proeflading door een lading die twee keer zo groot is. Wat gebeurt er met het elektrisch veld in P?',
+        o:['Het veld blijft hetzelfde.','Het veld wordt twee keer zo groot.','Het veld wordt twee keer zo klein.'], j:0,
+        u:'Het veld hangt alleen af van de bronlading en de afstand. De <b>kracht</b> op de proeflading wordt wel twee keer zo groot: F = Q · E.'}),
+      ()=>{ const qb=rnd([1,-1]), qp=rnd([1,-1]); const naam=x=>x>0?'positief':'negatief';
+        return {mc:true, q:`De bronlading Q<sub>b</sub> is ${naam(qb)}. In punt P staat een ${naam(qp)}e proeflading. In welke richting wijst de coulombkracht op de proeflading?`,
+          o:['weg van Q<sub>b</sub>','naar Q<sub>b</sub> toe'], j:qb*qp>0?0:1,
+          u:`<span class="vec">E</span> wijst ${qb>0?'weg van':'naar'} Q<sub>b</sub>${qb>0?'':' toe'}, want Q<sub>b</sub> is ${naam(qb)}. De proeflading is ${naam(qp)}: <span class="vec">F</span><sub>c</sub> wijst ${qp>0?'mee met':'tegen'} <span class="vec">E</span> ${qp>0?'':'in'}. Gelijke ladingen stoten af, tegengestelde trekken aan.`}; },
+      ()=>({mc:true, q:'Een geleidende bol is positief geladen. Hoe groot is het elektrisch veld in het middelpunt van de bol?',
+        o:['nul','even groot als aan het oppervlak','het grootst van overal'], j:0,
+        u:'In een geleider verschuiven de vrije elektronen tot het veld binnenin nul is. De lading zit aan het oppervlak.'}),
+      ()=>({mc:true, q:'Twee veldlijnen liggen op de ene plaats dicht bij elkaar en op een andere plaats ver uit elkaar. Waar is het veld het sterkst?',
+        o:['waar de veldlijnen dicht bij elkaar liggen','waar de veldlijnen ver uit elkaar liggen','overal even sterk'], j:0,
+        u:'Hoe dichter de veldlijnen bij elkaar liggen, hoe sterker het veld.'})]
+  };
+  const SO=[['alles','Door elkaar'],['E','Veldsterkte'],['F','Kracht'],['hom','Homogeen veld'],['red','Redeneren']];
+  let soort='alles', vr=null, poging=0, klaar=false, goed=0, tot=0;
+  $('o3_soort').innerHTML=SO.map(([k,n])=>`<button data-k="${k}" class="${k===soort?'active':''}">${n}</button>`).join('');
+  $('o3_soort').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; soort=b.dataset.k; [...$('o3_soort').children].forEach(x=>x.classList.toggle('active',x===b)); nieuw(); };
+  const getal=s=>{ s=String(s).trim().replace(/\s/g,'').replace(',','.').replace('−','-'); return s===''?NaN:+s; };
+  function nieuw(){
+    const pool=soort==='alles'?Object.values(GEN).flat():GEN[soort];
+    vr=rnd(pool)(); poging=0; klaar=false; $('o3_fb').innerHTML=''; $('o3_fb').className='o3-fb';
+    $('o3_vraag').innerHTML=vr.q; $('o3_check').style.display=vr.mc?'none':'';
+    if(vr.mc){
+      $('o3_invoer').innerHTML='<div class="o3-keuzes">'+vr.o.map((o,i)=>`<button data-i="${i}">${'ABC'[i]}. ${o}</button>`).join('')+'</div>';
+      $('o3_invoer').querySelector('.o3-keuzes').onclick=e=>{ const b=e.target.closest('button'); if(!b||klaar) return; klaar=true; const ok=+b.dataset.i===vr.j; tel(ok);
+        [...b.parentNode.children].forEach((x,i)=>{ if(i===vr.j) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });
+        $('o3_fb').className='o3-fb '+(ok?'goed':'fout'); $('o3_fb').innerHTML=(ok?'✓ Juist!':'✗ Niet juist.')+'<span class="u">'+vr.u+'</span>'; };
+    } else {
+      $('o3_invoer').innerHTML=`<div class="o3-in"><input id="o3_m" inputmode="decimal" autocomplete="off" aria-label="getal"> · 10<sup><input id="o3_x" class="exp" inputmode="numeric" autocomplete="off" aria-label="macht van 10" placeholder="0"></sup> <b>${vr.e}</b></div>`;
+      ['o3_m','o3_x'].forEach(id=>$(id).onkeydown=e=>{ if(e.key==='Enter') check(); });
+      $('o3_m').focus();
+    }
+  }
+  function tel(ok){ tot++; if(ok) goed++; $('o3_score').textContent=`Score: ${goed} van ${tot} juist bij de eerste poging.`; }
+  function check(){
+    if(!vr||vr.mc||klaar) return;
+    const m=getal($('o3_m').value), x=$('o3_x').value.trim()===''?0:getal($('o3_x').value);
+    if(isNaN(m)||isNaN(x)){ $('o3_fb').className='o3-fb fout'; $('o3_fb').textContent='Vul een getal in (en eventueel de macht van 10).'; return; }
+    const w=m*10**x, dicht=a=>Math.abs(w-a)<=Math.abs(a)*0.025, ok=dicht(vr.a); poging++;
+    if(!ok && poging===1){ tel(false); const f=(vr.f||[]).find(([a])=>dicht(a));
+      $('o3_fb').className='o3-fb fout'; $('o3_fb').innerHTML='✗ Nog niet juist. '+(f?f[1]+' Probeer opnieuw.':'Kijk naar de denkstappen: omzetten, formule, invullen. Probeer opnieuw.'); return; }
+    if(poging===1) tel(true); klaar=true; $('o3_m').disabled=$('o3_x').disabled=true;
+    $('o3_fb').className='o3-fb '+(ok?'goed':'fout'); $('o3_fb').innerHTML=(ok?'✓ Juist!':`✗ Niet juist. Het antwoord is ${wet(vr.a)} ${vr.e}.`)+'<span class="u">'+vr.u+'</span>';
+  }
+  $('o3_check').onclick=check; $('o3_nieuw').onclick=nieuw;
+  nieuw();
+  window.o3Test={vr:()=>vr};
 })();
 </script>
 

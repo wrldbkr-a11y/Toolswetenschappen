@@ -35,7 +35,7 @@ KAART = {
     'ladingen.html': ('</header>\n', [('5dec', [0, 1, 2])]),
     'elektrostatica.html': ('</header>\n', [('5dec', [2])]),
     'krachten-op-ladingen.html': ('</header>\n', [('5dec', [3, 4])]),
-    'elektrisch-veld.html': ('de Aarde</p>\n', [('5dec', range(5, 9))]),
+    'elektrisch-veld.html': ('je voorkennis.</p>\n', [('5dec', range(5, 9))]),
     'potentiaal.html': ('in een homogeen veld</p>\n', [('5dec', range(9, 13))]),
     'schakelingen.html': ('</header>\n', [('5dec', [13])]),
     'elektromagnetisme.html': ('</header>\n', [('5jun', range(0, 8))]),
