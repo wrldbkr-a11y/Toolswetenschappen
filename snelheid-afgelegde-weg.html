@@ -753,24 +753,28 @@
   /* ---- rekenen oefenen ---- */
   var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, kies = function (a) { return a[rnd(0, a.length - 1)]; };
   var GEN = {
-    kmh: function () { if (Math.random() < .5) { var k = kies([18, 36, 54, 72, 90, 108, 30, 50, 120]); return {q: 'De tram rijdt ' + k + ' km/h. Hoeveel is dat in m/s?', a: k / 3.6, e: 'm/s', u: k + ' km/h : 3,6 = ' + fm(k / 3.6, 1) + ' m/s'}; }
-      var m = kies([2, 5, 8, 12, 15, 20, 25, 1.5]); return {q: 'Een fietser rijdt ' + fm(m, 1).replace(',0', '') + ' m/s. Hoeveel is dat in km/h?', a: m * 3.6, e: 'km/h', u: fm(m, 1).replace(',0', '') + ' m/s · 3,6 = ' + fm(m * 3.6, 1) + ' km/h'}; },
-    v: function () { var d = kies([100, 200, 400, 1500, 3000]), tt = kies([20, 40, 50, 80, 120, 300]); return {q: 'Een leerling legt ' + d + ' m af in ' + tt + ' s met constante snelheid. Bereken de snelheid.', a: d / tt, e: 'm/s', u: 'v = Δx / Δt = ' + d + ' m / ' + tt + ' s = ' + fm(d / tt, 2) + ' m/s'}; },
-    dx: function () { var v = kies([1.5, 4, 6, 12, 15, 20]), tt = kies([10, 30, 45, 60, 120]); return {q: 'De metro rijdt ' + fm(v, 1).replace(',0', '') + ' m/s gedurende ' + tt + ' s (ERB). Bereken de verplaatsing.', a: v * tt, e: 'm', u: 'Δx = v · Δt = ' + fm(v, 1).replace(',0', '') + ' m/s · ' + tt + ' s = ' + fm(v * tt, 0) + ' m'}; },
-    dt: function () { var v = kies([2, 4, 5, 8, 10, 25]), d = kies([100, 200, 500, 1000, 2000]); return {q: 'Hoelang doet een fietser over ' + d + ' m bij een constante snelheid van ' + v + ' m/s?', a: d / v, e: 's', u: 'Δt = Δx / v = ' + d + ' m / ' + v + ' m/s = ' + fm(d / v, 1) + ' s'}; },
-    weg: function () { var a = kies([200, 300, 450, 600]), b = kies([100, 150, 200, 250]); if (Math.random() < .5) return {q: 'Je wandelt ' + a + ' m naar de bakker en daarna ' + b + ' m terug naar huis, langs dezelfde straat. Hoe groot is je afgelegde weg?', a: a + b, e: 'm', u: 'Afgelegde weg = ' + a + ' m + ' + b + ' m = ' + (a + b) + ' m'};
-      return {q: 'Je wandelt ' + a + ' m naar de bakker en daarna ' + b + ' m terug naar huis, langs dezelfde straat. Hoe groot is je verplaatsing?', a: a - b, e: 'm', u: 'Δx = eindpositie − beginpositie = ' + a + ' m − ' + b + ' m = ' + (a - b) + ' m (afgelegde weg: ' + (a + b) + ' m)'}; }
+    kmh: function () { if (Math.random() < .5) { var k = kies([18, 36, 54, 72, 90, 108, 30, 50, 120]); return {q: 'De tram rijdt ' + k + ' km/h. Hoeveel is dat in m/s?', a: k / 3.6, e: 'm/s', u: k + ' km/h : 3,6 = ' + fm(k / 3.6, 1) + ' m/s', f: [[k * 3.6, 'Van km/h naar m/s deel je door 3,6.']]}; }
+      var m = kies([2, 5, 8, 12, 15, 20, 25, 1.5]); return {q: 'Een fietser rijdt ' + fm(m, 1).replace(',0', '') + ' m/s. Hoeveel is dat in km/h?', a: m * 3.6, e: 'km/h', u: fm(m, 1).replace(',0', '') + ' m/s · 3,6 = ' + fm(m * 3.6, 1) + ' km/h', f: [[m / 3.6, 'Van m/s naar km/h vermenigvuldig je met 3,6.']]}; },
+    v: function () { var d = kies([100, 200, 400, 1500, 3000]), tt = kies([20, 40, 50, 80, 120, 300]); return {q: 'Een leerling legt ' + d + ' m af in ' + tt + ' s met constante snelheid. Bereken de snelheid.', a: d / tt, e: 'm/s', u: 'v = Δx / Δt = ' + d + ' m / ' + tt + ' s = ' + fm(d / tt, 2) + ' m/s', f: [[tt / d, 'Je deelde in de verkeerde volgorde. v = Δx / Δt.']]}; },
+    dx: function () { var v = kies([1.5, 4, 6, 12, 15, 20]), tt = kies([10, 30, 45, 60, 120]); return {q: 'De metro rijdt ' + fm(v, 1).replace(',0', '') + ' m/s gedurende ' + tt + ' s (ERB). Bereken de verplaatsing.', a: v * tt, e: 'm', u: 'Δx = v · Δt = ' + fm(v, 1).replace(',0', '') + ' m/s · ' + tt + ' s = ' + fm(v * tt, 0) + ' m', f: [[v / tt, 'Je deelde. Δx = v · Δt: vermenigvuldig.']]}; },
+    dt: function () { var v = kies([2, 4, 5, 8, 10, 25]), d = kies([100, 200, 500, 1000, 2000]); return {q: 'Hoelang doet een fietser over ' + d + ' m bij een constante snelheid van ' + v + ' m/s?', a: d / v, e: 's', u: 'Δt = Δx / v = ' + d + ' m / ' + v + ' m/s = ' + fm(d / v, 1) + ' s', f: [[v / d, 'Je deelde in de verkeerde volgorde. Δt = Δx / v.'], [d * v, 'Je vermenigvuldigde. Δt = Δx / v.']]}; },
+    weg: function () { var a = kies([200, 300, 450, 600]), b = kies([100, 150, 200, 250]); if (Math.random() < .5) return {q: 'Je wandelt ' + a + ' m naar de bakker en daarna ' + b + ' m terug naar huis, langs dezelfde straat. Hoe groot is je afgelegde weg?', a: a + b, e: 'm', u: 'Afgelegde weg = ' + a + ' m + ' + b + ' m = ' + (a + b) + ' m', f: [[a - b, 'Dat is de verplaatsing. Voor de afgelegde weg tel je alle stukken op.']]};
+      return {q: 'Je wandelt ' + a + ' m naar de bakker en daarna ' + b + ' m terug naar huis, langs dezelfde straat. Hoe groot is je verplaatsing?', a: a - b, e: 'm', u: 'Δx = eindpositie − beginpositie = ' + a + ' m − ' + b + ' m = ' + (a - b) + ' m (afgelegde weg: ' + (a + b) + ' m)', f: [[a + b, 'Dat is de afgelegde weg. De verplaatsing is eindpositie − beginpositie.']]}; }
   };
   var SO = [['alles', 'Door elkaar'], ['kmh', 'km/h en m/s'], ['v', 'v berekenen'], ['dx', 'Δx berekenen'], ['dt', 'Δt berekenen'], ['weg', 'Verplaatsing en afgelegde weg']];
-  var soort = 'alles', vr = null, goed = 0, tot = 0, klaar = false;
+  var soort = 'alles', vr = null, goed = 0, tot = 0, klaar = false, poging = 0;
   $('r_soort').innerHTML = SO.map(function (s) { return '<button type="button" class="btn' + (s[0] === soort ? ' on' : '') + '" data-k="' + s[0] + '">' + s[1] + '</button>'; }).join('');
   $('r_soort').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; soort = b.dataset.k; [].forEach.call($('r_soort').children, function (x) { x.classList.toggle('on', x === b); }); nieuw(); });
-  function nieuw() { klaar = false; vr = GEN[soort === 'alles' ? kies(['kmh', 'v', 'dx', 'dt', 'weg']) : soort](); $('r_vraag').textContent = vr.q; $('r_eh').textContent = vr.e; $('r_in').value = ''; $('r_fb').innerHTML = ''; $('r_fb').className = 'fb'; }
+  function nieuw() { klaar = false; poging = 0; $('r_in').disabled = false; $('r_check').disabled = false; vr = GEN[soort === 'alles' ? kies(['kmh', 'v', 'dx', 'dt', 'weg']) : soort](); $('r_vraag').textContent = vr.q; $('r_eh').textContent = vr.e; $('r_in').value = ''; $('r_fb').innerHTML = ''; $('r_fb').className = 'fb'; }
   function check() { var w = parseFloat(String($('r_in').value).trim().replace(',', '.').replace('−', '-')), fb = $('r_fb');
     if (isNaN(w)) { fb.className = 'fb fout'; fb.textContent = 'Vul een getal in.'; return; }
-    var ok = Math.abs(w - vr.a) <= Math.max(0.01 * Math.abs(vr.a), 0.051);
+    var dicht = function (x) { return Math.abs(w - x) <= Math.max(0.01 * Math.abs(x), 0.051); }, ok = dicht(vr.a);
+    if (poging >= 2) return; poging++;
     if (!klaar) { tot++; if (ok) goed++; klaar = true; } $('r_score').textContent = goed + ' / ' + tot;
-    fb.className = 'fb ' + (ok ? 'goed' : 'fout'); fb.innerHTML = (ok ? '✓ Juist!' : '✗ Nog niet juist.') + '<span class="u">' + vr.u + '</span>'; }
+    if (!ok && poging === 1) { var f = (vr.f || []).filter(function (x) { return dicht(x[0]); })[0];
+      fb.className = 'fb fout'; fb.innerHTML = '✗ Nog niet juist. ' + (f ? f[1] + ' Probeer opnieuw.' : 'Kijk naar de formule en de eenheden, en probeer opnieuw.'); $('r_in').select(); return; }
+    poging = 2; $('r_in').disabled = true; $('r_check').disabled = true;
+    fb.className = 'fb ' + (ok ? 'goed' : 'fout'); fb.innerHTML = (ok ? '✓ Juist!' : '✗ Niet juist. Het antwoord is ' + fm(vr.a, Number.isInteger(vr.a) ? 0 : 2) + ' ' + vr.e + '.') + '<span class="u">' + vr.u + '</span>'; }
   $('r_check').addEventListener('click', check); $('r_next').addEventListener('click', nieuw);
   $('r_in').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
   nieuw();
