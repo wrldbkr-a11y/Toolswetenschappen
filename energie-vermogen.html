@@ -301,13 +301,13 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
   <!-- ============ RENDEMENT ============ -->
   <section class="scene" id="s9b" data-nr="3.1" data-title="Behoud van energie" data-cat="rendement">
     <div class="scene-head"><span class="num">3.1</span><h3>Behoud van energie</h3></div>
-    <p class="scene-sub">Een skater rijdt van een helling. Bovenaan heeft hij <strong>gravitationele energie</strong>, onderweg wordt die <strong>kinetische energie</strong>. In een <strong>geïsoleerd systeem</strong> blijft de totale energie gelijk. Zet wrijving aan: een deel wordt <strong>thermische energie</strong>.</p>
+    <p class="scene-sub">Een bolletje rolt van een helling. Bovenaan heeft het <strong>gravitationele energie</strong>, onderweg wordt die <strong>kinetische energie</strong>. Klik op <strong>Laat los</strong>. In een <strong>geïsoleerd systeem</strong> blijft de totale energie gelijk. Zet wrijving aan: een deel wordt <strong>thermische energie</strong>.</p>
     <div class="grid">
       <div class="canvas-wrap"><svg id="be_svg" viewBox="0 0 800 420" style="display:block;width:100%;height:auto"></svg></div>
       <div class="controls">
         <div class="ctrl-group"><label>Massa m: <b id="be_mv"></b></label><input type="range" id="be_m" min="30" max="90" step="5" value="60"></div>
         <div class="ctrl-group"><label>Starthoogte h<sub>1</sub>: <b id="be_hv"></b></label><input type="range" id="be_h" min="1" max="6" step="0.5" value="4"></div>
-        <div class="ctrl-group"><label>Positie op de helling: <b id="be_pv"></b></label><input type="range" id="be_p" min="0" max="100" value="60"></div>
+        <div class="ctrl-row"><button class="btn primary" id="be_go">▶ Laat los</button><button class="btn" id="be_reset">↺ Terug naar boven</button></div>
         <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="be_w"> Met wrijving (20 % van de energie gaat verloren)</label>
         <div class="formule">E<sub>grav</sub> = m · g · h &nbsp; · &nbsp; E<sub>kin</sub> = ½ · m · v²</div>
         <div class="readout" id="be_read"></div>
@@ -315,6 +315,53 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="note"><strong>Energiedissipatie:</strong> het verlies aan nuttige energie. Die energie verdwijnt niet, maar wordt omgezet in een vorm die je niet kunt gebruiken, meestal thermische energie.</div>
       </div>
     </div>
+  </section>
+
+
+  <section class="scene" id="s9c" data-nr="3.1" data-title="Skater in een halfpipe" data-cat="rendement">
+    <div class="scene-head"><span class="num">3.1</span><h3>Skater in een halfpipe</h3></div>
+    <p class="scene-sub">De skater start bovenaan de linkerrand. Geef hem een <strong>beginsnelheid</strong>: dan vliegt hij aan de overkant uit de halfpipe en valt hij terug. Zet de <strong>wrijving</strong> aan: hij komt telkens minder hoog, tot hij stilvalt.</p>
+    <div class="grid">
+      <div class="canvas-wrap"><canvas id="sk_c" width="800" height="440"></canvas></div>
+      <div class="controls">
+        <div class="ctrl-group"><label>Hoogte van de halfpipe H: <b id="sk_Hv"></b></label><input type="range" id="sk_H" min="1.5" max="5" step="0.5" value="3"></div>
+        <div class="ctrl-group"><label>Beginsnelheid v<sub>0</sub>: <b id="sk_vv"></b></label><input type="range" id="sk_v" min="0" max="8" step="0.5" value="0"></div>
+        <div class="ctrl-group"><label>Massa m: <b id="sk_mv"></b></label><input type="range" id="sk_m" min="30" max="90" step="5" value="60"></div>
+        <div class="ctrl-group"><label>Wrijvingskracht F<sub>w</sub>: <b id="sk_fv"></b></label><input type="range" id="sk_f" min="0" max="60" step="5" value="0"></div>
+        <div class="ctrl-row"><button class="btn primary" id="sk_go">▶ Start</button><button class="btn" id="sk_reset">↺ Opnieuw</button><button class="btn" id="sk_traag">Traag</button></div>
+        <div class="readout" id="sk_read"></div>
+        <div class="note"><strong>Ken dit:</strong> E<sub>tot</sub> = E<sub>grav</sub> + E<sub>kin</sub> + E<sub>therm</sub> blijft altijd gelijk. De wrijvingskracht zet energie om in thermische energie: E<sub>therm</sub> = F<sub>w</sub> · Δx.</div>
+        <div class="note" style="font-size:13px">We verwaarlozen de luchtweerstand. De hoogte h meten we aan de onderkant van het skateboard.</div>
+      </div>
+    </div>
+    <div class="oef" style="margin-top:18px">
+      <h4 style="margin:0 0 4px;font-size:1.1rem">Ga zelf op onderzoek</h4>
+      <p style="margin:0 0 10px;font-size:14px;color:var(--text-dim)">Doe eerst een voorspelling, schrijf ze op, en test dan met de simulatie. Gebruik g = 9,81 N/kg. Klik pas daarna op <b>Controleer</b>.</p>
+      <ol class="sk-vragen">
+        <li><b>Zonder wrijving.</b> Zet de wrijvingskracht en de beginsnelheid op 0 (hoogte 3 m). Tot welke hoogte komt de skater aan de overkant? Leg uit met behoud van energie.
+          <details><summary>Controleer</summary>Tot 3 m, net tot aan de rand. Er gaat geen energie verloren: alle kinetische energie onderaan wordt weer gravitationele energie. De skater blijft eeuwig heen en weer rijden.</details></li>
+        <li><b>Snelheid onderaan.</b> Hoogte 3 m, geen beginsnelheid, geen wrijving. Bereken de snelheid onderaan. Controleer met de simulatie (klik op Pauze als hij onderaan is).
+          <details><summary>Controleer</summary>m · g · h = ½ · m · v² → v = √(2 · g · h) = √(2 · 9,81 · 3) = 7,7 m/s.</details></li>
+        <li><b>Uit de halfpipe vliegen.</b> Zet de beginsnelheid op 4 m/s (hoogte 3 m, geen wrijving). Hoe hoog vliegt de skater boven de rand? Bereken eerst, controleer dan.
+          <details><summary>Controleer</summary>Aan de overkant heeft hij op de rand weer 4 m/s. Die kinetische energie wordt gravitationele energie: ½ · m · v² = m · g · Δh → Δh = v² / (2 · g) = 16 / 19,62 = 0,82 m boven de rand, dus op 3,82 m.</details></li>
+        <li><b>Dubbel zo snel?</b> Verdubbel de beginsnelheid naar 8 m/s. Vliegt de skater ook dubbel zo hoog boven de rand?
+          <details><summary>Controleer</summary>Nee, 4 keer zo hoog: 3,26 m boven de rand. De kinetische energie hangt af van v². Twee keer zo snel geeft vier keer zoveel kinetische energie.</details></li>
+        <li><b>Zwaardere skater.</b> Verander de massa (geen wrijving). Verandert de hoogte waartoe hij vliegt? Verandert de energie?
+          <details><summary>Controleer</summary>De hoogte blijft gelijk: in m · g · h = ½ · m · v² valt de massa weg. De energie verandert wel: een zwaardere skater heeft meer energie (zie de staven).</details></li>
+        <li><b>Met wrijving.</b> Zet de wrijvingskracht op 20 N en de beginsnelheid op 0. Waarom komt de skater elke keer minder hoog? Is de energie verloren?
+          <details><summary>Controleer</summary>De wrijvingskracht zet bij elke meter een deel van de energie om in thermische energie (de wielen en de ramp worden warm). Die energie is niet verloren, maar niet meer nuttig: dat is energiedissipatie. De totale energie blijft gelijk.</details></li>
+        <li><b>Stilvallen.</b> Laat de skater met wrijving rijden tot hij stilstaat. Hoeveel thermische energie is er dan ontstaan? Kan je dat voorspellen zonder de simulatie?
+          <details><summary>Controleer</summary>Staat hij stil op de bodem, dan zijn de gravitationele en de kinetische energie 0. Alle beginenergie is thermische energie geworden: E<sub>therm</sub> = m · g · H + ½ · m · v<sub>0</sub>². Bij 60 kg, 3 m en 0 m/s is dat 60 · 9,81 · 3 = 1 766 J.</details></li>
+        <li><b>Uitdaging.</b> Massa 60 kg, hoogte 3 m, beginsnelheid 0, wrijvingskracht 30 N. Van de rand tot het midden van de bodem is 6,2 m. Hoe groot is de snelheid in het midden van de bodem? Wat is het rendement van die rit?
+          <details><summary>Controleer</summary>E<sub>tot</sub> = m · g · H = 60 · 9,81 · 3 = 1 766 J. E<sub>therm</sub> = F<sub>w</sub> · Δx = 30 · 6,2 = 186 J. Over blijft E<sub>kin</sub> = 1 766 − 186 = 1 580 J → v = √(2 · 1 580 / 60) = 7,3 m/s. Nuttig is de kinetische energie: η = 1 580 / 1 766 · 100 % = 89 %.</details></li>
+      </ol>
+    </div>
+    <style>
+      .sk-vragen{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.55}
+      .sk-vragen details{margin-top:6px}
+      .sk-vragen summary{cursor:pointer;font-weight:600;color:var(--accent-dark);font-size:14px}
+      .sk-vragen details[open]{background:var(--ok-bg);border-radius:8px;padding:8px 12px;font-size:14px}
+    </style>
   </section>
 
   <section class="scene" id="s9" data-nr="3.2" data-title="Rendement" data-cat="rendement">
@@ -1168,33 +1215,168 @@ const TOESTELLEN=[
 })();
 </script>
 <script>
+//////////////////// 3.1 — BEHOUD VAN ENERGIE: bolletje laat los ////////////////////
 (function(){
   const $=id=>document.getElementById(id), f=(v,d=0)=>v.toFixed(d).replace('.',',');
   const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" font-weight="${o.w||600}" fill="${o.c||'#1D2A36'}" text-anchor="${o.a||'start'}">${t}</text>`;
+  const g=9.81, x0=40, y0=380, SY=50, XW=420, N=400, Q0=0.03;   // 50 px per m, helling 420 px breed
+  const hAt=(q,h1)=>h1*(1-q*q*(3-2*q));
+  let tab=[], s=0, loopt=false, last=null, h1=4, m=60, wr=false;
+  function bouw(){ m=+$('be_m').value; h1=+$('be_h').value; wr=$('be_w').checked;
+    tab=[0]; for(let i=1;i<=N;i++){ const dy=hAt(i/N,h1)-hAt((i-1)/N,h1); tab.push(tab[i-1]+Math.hypot(XW/N/SY,dy)); } }
+  const sAt=q=>{ const i=q*N, a=Math.min(N-1,Math.floor(i)); return tab[a]+(tab[a+1]-tab[a])*(i-a); };
+  const qAt=x=>{ let lo=0,hi=N; while(hi-lo>1){ const mid=(lo+hi)>>1; if(tab[mid]<=x) lo=mid; else hi=mid; } return Math.min(1,(lo+(x-tab[lo])/((tab[lo+1]||tab[lo]+1)-tab[lo]))/N); };
+  function staat(){ const q=qAt(s), h=hAt(q,h1), Etot=m*g*h1, Eg=m*g*h, Ed=wr?0.2*Etot*s/tab[N]:0, Ek=Math.max(0,Etot-Eg-Ed); return {q,h,Etot,Eg,Ed,Ek,v:Math.sqrt(2*Ek/m)}; }
+  function reset(){ loopt=false; bouw(); s=sAt(Q0); knop(); teken(); }
+  function knop(){ const b=$('be_go'), eind=s>=tab[N]-1e-6; b.textContent=loopt?'❚❚ Pauze':(eind?'✓ Onderaan':'▶ Laat los'); b.disabled=eind&&!loopt; }
   function teken(){
-    const m=+$('be_m').value, h1=+$('be_h').value, p=+$('be_p').value/100, wr=$('be_w').checked, g=9.81;
-    $('be_mv').textContent=m+' kg'; $('be_hv').textContent=f(h1,1)+' m'; $('be_pv').textContent=Math.round(p*100)+' %';
-    const sm=p*p*(3-2*p), h=h1*(1-sm), Etot=m*g*h1, Eg=m*g*h, Ed=wr?0.2*Etot*p:0, Ek=Math.max(0,Etot-Eg-Ed), v=Math.sqrt(2*Ek/m);
-    // helling
-    const x0=40,y0=380,sx=70,sy=50, X=q=>x0+q*sx*6, Y=hh=>y0-hh*sy;
+    const {q,h,Etot,Eg,Ed,Ek,v}=staat();
+    $('be_mv').textContent=m+' kg'; $('be_hv').textContent=f(h1,1)+' m';
+    const X=qq=>x0+qq*XW, Y=hh=>y0-hh*SY;
     let o=`<rect x="0" y="${y0}" width="800" height="40" fill="#D6D3D1"/>`;
-    let pts=[]; for(let q=0;q<=1.0001;q+=0.02){ const sq=q*q*(3-2*q); pts.push((x0+q*(X(1)-x0))+','+Y(h1*(1-sq))); }
+    let pts=[]; for(let i=0;i<=50;i++){ const qq=i/50; pts.push(X(qq)+','+Y(hAt(qq,h1))); }
     o+=`<polygon points="${x0},${y0} ${pts.join(' ')} ${X(1)},${y0}" fill="#E5E7EB" stroke="#64748B" stroke-width="2"/>`;
-    // positie op de curve benaderen: x lineair, hoogte h
-    const px=x0+p*(X(1)-x0);
-    o+=`<line x1="${px}" y1="${Y(h)}" x2="${px}" y2="${y0}" stroke="#94A3B8" stroke-dasharray="4 4"/>`+T(px+8,(Y(h)+y0)/2,'h = '+f(h,2)+' m',{s:12,c:'#51606E'});
-    o+=`<circle cx="${px}" cy="${Y(h)-16}" r="14" fill="#F2B880" stroke="#9A5B00"/><rect x="${px-18}" y="${Y(h)-4}" width="36" height="6" rx="3" fill="#1D2A36"/>`;
-    // energiebalken
+    o+=`<line x1="${X(1)}" y1="${y0}" x2="530" y2="${y0}" stroke="#64748B" stroke-width="2"/>`;
+    const px=X(q);
+    o+=`<line x1="${px}" y1="${Y(h)}" x2="${px}" y2="${y0}" stroke="#94A3B8" stroke-dasharray="4 4"/>`+T(px+8,Math.min(y0-6,(Y(h)+y0)/2),'h = '+f(h,2)+' m',{s:12,c:'#51606E'});
+    o+=`<circle cx="${px}" cy="${Y(h)-14}" r="14" fill="#F2B880" stroke="#9A5B00"/>`;
+    if(v>0.05) o+=T(px,Y(h)-36,'v = '+f(v,1)+' m/s',{s:12,a:'middle',c:'#0891b2'});
+    // energiestaven
     const bx=560, bw=50, bh=280, by=60, sc=bh/Etot;
     const bar=(i,val,kl,nm)=>{ const x=bx+i*(bw+14), hh=val*sc; return `<rect x="${x}" y="${by+bh-hh}" width="${bw}" height="${hh}" fill="${kl}"/><rect x="${x}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="#CBD5E1"/>`+T(x+bw/2,by+bh+18,nm,{s:12,a:'middle'})+T(x+bw/2,by+bh-hh-6,f(val),{s:11,a:'middle',c:'#51606E'}); };
-    o+=T(bx,40,'Energie (J)',{s:13})+bar(0,Eg,'#7c3aed','E grav')+bar(1,Ek,'#2563eb','E kin')+bar(2,Ed,'#dc2626','E therm');
+    o+=T(bx,40,'Energie (J)',{s:13})+bar(0,Eg,VORM.grav.kleur,'E grav')+bar(1,Ek,VORM.kin.kleur,'E kin')+bar(2,Ed,VORM.therm.kleur,'E therm');
     $('be_svg').innerHTML=o;
+    const onder=q>=0.999;
     $('be_read').innerHTML=`E<sub>tot</sub> = m · g · h<sub>1</sub> = ${m} · 9,81 · ${f(h1,1)} = <b>${f(Etot)} J</b><br>E<sub>grav</sub> = m · g · h = <b>${f(Eg)} J</b><br>`+
       (wr?`E<sub>therm</sub> (dissipatie) = <b>${f(Ed)} J</b><br>`:'')+
       `E<sub>kin</sub> = E<sub>tot</sub> − E<sub>grav</sub>${wr?' − E<sub>therm</sub>':''} = <b>${f(Ek)} J</b><br>v = √(2 · E<sub>kin</sub> / m) = <b>${f(v,1)} m/s</b>`+
-      (p===1&&!wr?`<br><span style="color:#1F7A4A;font-weight:700">Onderaan: m · g · h<sub>1</sub> = ½ · m · v² → v = √(2 · g · h<sub>1</sub>). De massa valt weg!</span>`:'');
+      (onder&&!wr?`<br><span style="color:#1F7A4A;font-weight:700">Onderaan: m · g · h<sub>1</sub> = ½ · m · v² → v = √(2 · g · h<sub>1</sub>). De massa valt weg!</span>`:'')+
+      (onder&&wr?`<br><span style="color:#B3362B;font-weight:700">Met wrijving is v onderaan kleiner: 20 % van de energie werd thermische energie.</span>`:'');
   }
-  ['be_m','be_h','be_p'].forEach(id=>$(id).addEventListener('input',teken)); $('be_w').addEventListener('change',teken); teken();
+  function stap(now){
+    if(!loopt) return;
+    const dt=last===null?0:Math.min(0.05,(now-last)/1000); last=now;
+    for(let k=0;k<20;k++){ s+=staat().v*dt/20; if(s>=tab[N]){ s=tab[N]; loopt=false; break; } }
+    teken(); knop(); if(loopt) requestAnimationFrame(stap);
+  }
+  $('be_go').onclick=()=>{ if(s>=tab[N]) return; loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(stap); } };
+  $('be_reset').onclick=reset;
+  ['be_m','be_h'].forEach(id=>$(id).addEventListener('input',reset)); $('be_w').addEventListener('change',reset);
+  reset();
+})();
+
+//////////////////// 3.1 — SKATER IN EEN HALFPIPE ////////////////////
+(function(){
+  const $=id=>document.getElementById(id), f=(v,d=0)=>v.toFixed(d).replace('.',',');
+  const c=$('sk_c'), ctx=hiDPI(c), W=c._w, H0=c._h;
+  const g=9.81, L=3, K=38, CX=272, GY=415;            // vlakke bodem 3 m, 38 px per m
+  let H,v0,m,Fw,R,A,S, st, loopt=false, traag=false, last=null;
+  const X=x=>CX+x*K, Y=y=>GY-y*K;
+  // baan: s = weg vanaf de linkerrand (m)
+  function geo(s){
+    if(s<A){ const t=s/R; return {x:-L/2-R*Math.cos(t), y:R-R*Math.sin(t), dyds:-Math.cos(t), nx:Math.cos(t), ny:Math.sin(t)}; }
+    if(s<=A+L) return {x:-L/2+(s-A), y:0, dyds:0, nx:0, ny:1};
+    const t=(s-A-L)/R; return {x:L/2+R*Math.sin(t), y:R-R*Math.cos(t), dyds:Math.sin(t), nx:-Math.sin(t), ny:Math.cos(t)};
+  }
+  function lees(){
+    H=+$('sk_H').value; v0=+$('sk_v').value; m=+$('sk_m').value; Fw=+$('sk_f').value;
+    $('sk_Hv').textContent=f(H,1)+' m'; $('sk_vv').textContent=f(v0,1)+' m/s'; $('sk_mv').textContent=m+' kg'; $('sk_fv').textContent=Fw+' N';
+    R=H; A=Math.PI*R/2; S=2*A+L;
+  }
+  function reset(){ lees(); loopt=false; st={baan:true,s:0,v:v0,kant:1,y:0,vy:0,ymax:0,top:null,Eth:0,dx:0,stil:false,kijk:1,E0:m*g*H+0.5*m*v0*v0}; knop(); teken(); }
+  function knop(){ $('sk_go').textContent=st.stil?'✓ Staat stil':(loopt?'❚❚ Pauze':'▶ Start'); $('sk_go').disabled=st.stil; $('sk_traag').classList.toggle('on',traag); }
+  function hoogte(){ return st.baan?geo(st.s).y:H+st.y; }
+  function stap(dt){
+    if(!st.baan){                                     // in de lucht: alleen de zwaartekracht
+      st.y+=st.vy*dt; st.vy-=g*dt; st.ymax=Math.max(st.ymax,st.y);
+      if(st.vy<0&&st.y<=0){ st.baan=true; st.top=H+st.ymax; st.ymax=0; st.y=0;
+        if(st.kant<0){ st.s=0; st.v=-st.vy; } else { st.s=S; st.v=st.vy; } }
+      return;
+    }
+    const d=geo(st.s), gt=-g*d.dyds, fw=Fw/m;
+    if(st.v===0){
+      if(Math.abs(gt)<=fw){ st.stil=true; st.Eth=st.E0-m*g*d.y; return; }
+      st.v=(gt-Math.sign(gt)*fw)*dt;
+    } else {
+      const vn=st.v+(gt-Math.sign(st.v)*fw)*dt;
+      if(Math.sign(vn)!==Math.sign(st.v)){ st.top=d.y; st.v=Fw>0?0:vn; } else st.v=vn;
+    }
+    const ds=st.v*dt; st.s+=ds; st.Eth+=Fw*Math.abs(ds); st.dx+=Math.abs(ds);
+    if(st.v!==0) st.kijk=Math.sign(st.v);
+    if(st.s<0){ st.baan=false; st.kant=-1; st.y=0; st.vy=-st.v; st.s=0; }
+    else if(st.s>S){ st.baan=false; st.kant=1; st.y=0; st.vy=st.v; st.s=S; }
+  }
+  // skater: lokale tekening, plank op y=0, lichaam naar -y
+  function skater(px,py,hoek,kijk){
+    ctx.save(); ctx.translate(px,py); ctx.rotate(hoek); ctx.scale(kijk,1);
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.fillStyle='#334155'; [-13,13].forEach(x=>{ ctx.beginPath(); ctx.arc(x,-2.5,2.6,0,7); ctx.fill(); });
+    ctx.fillStyle='#B45309'; roundRect(ctx,-22,-8,44,4,2); ctx.fill();
+    const been=(fx,kx,ky)=>{ ctx.beginPath(); ctx.moveTo(fx,-9); ctx.quadraticCurveTo(kx,ky,1,-33); ctx.stroke(); };
+    ctx.strokeStyle='#1E3A8A'; ctx.lineWidth=7; been(-9,-11,-22); been(9,12,-22);
+    ctx.fillStyle='#111827'; roundRect(ctx,-14,-11,10,4,2); ctx.fill(); roundRect(ctx,5,-11,10,4,2); ctx.fill();
+    ctx.fillStyle='#EA580C'; ctx.beginPath(); ctx.moveTo(-5,-33); ctx.quadraticCurveTo(-7,-45,-1,-55); ctx.quadraticCurveTo(5,-58,9,-53); ctx.quadraticCurveTo(10,-43,6,-33); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#7C4A2D'; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(1,-51); ctx.quadraticCurveTo(-10,-48,-20,-42); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(6,-51); ctx.quadraticCurveTo(16,-50,23,-44); ctx.stroke();
+    ctx.fillStyle='#7C4A2D'; ctx.beginPath(); ctx.ellipse(5,-64,6.5,7.5,0,0,7); ctx.fill();
+    ctx.fillStyle='#1F2937'; ctx.beginPath(); ctx.ellipse(4,-68,7,4.5,-0.2,Math.PI,2*Math.PI); ctx.fill();
+    ctx.restore();
+  }
+  function lijn(y,txt,kl,dash){ ctx.save(); ctx.strokeStyle=kl; ctx.setLineDash(dash?[6,5]:[]); ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(8,Y(y)); ctx.lineTo(540,Y(y)); ctx.stroke(); ctx.restore(); text(ctx,txt,536,Y(y)-5,{size:12,weight:600,color:kl,align:'right'}); }
+  function teken(){
+    ctx.clearRect(0,0,W,H0); ctx.fillStyle='#fbfcfe'; ctx.fillRect(0,0,W,H0);
+    // halfpipe
+    const xr=L/2+R;
+    ctx.beginPath(); ctx.moveTo(X(-xr-0.7),GY); ctx.lineTo(X(-xr-0.7),Y(H)); ctx.lineTo(X(-xr),Y(H));
+    for(let i=0;i<=120;i++){ const p=geo(S*i/120); ctx.lineTo(X(p.x),Y(p.y)); }
+    ctx.lineTo(X(xr+0.7),Y(H)); ctx.lineTo(X(xr+0.7),GY); ctx.closePath();
+    ctx.fillStyle='#EAD3B2'; ctx.fill();
+    ctx.beginPath(); for(let i=0;i<=120;i++){ const p=geo(S*i/120); i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y)); }
+    ctx.strokeStyle='#8B5A2B'; ctx.lineWidth=4; ctx.stroke();
+    ctx.fillStyle='#A8A29E'; ctx.fillRect(0,GY,550,H0-GY);
+    lijn(H,'rand: H = '+f(H,1)+' m','#64748B',true);
+    if(st.top!==null) lijn(st.top,'hoogste punt: '+f(st.top,2)+' m','#B3362B',true);
+    // skater
+    let px,py,hoek;
+    if(st.baan){ const p=geo(st.s); px=X(p.x); py=Y(p.y); hoek=Math.atan2(p.nx,p.ny); }
+    else { px=X(st.kant*xr); py=Y(H+st.y); hoek=Math.atan2(-st.kant,0); }
+    skater(px,py,hoek,st.kijk);
+    // energiestaven
+    const h=hoogte(), Eg=Math.min(st.E0,m*g*h), vw=st.stil?0:(st.baan?st.v:st.vy);
+    let Ek, Eth;   // zonder wrijving: geen afrondingsdrift; met wrijving: E_therm = wat overblijft
+    if(Fw===0){ Ek=st.E0-Eg; Eth=0; } else { Ek=Math.min(st.E0-Eg,0.5*m*vw*vw); Eth=Math.max(0,st.E0-Eg-Ek); }
+    const bx=572, bw=42, gap=10, by=70, bh=290, sc=bh/st.E0;
+    text(ctx,'Energie (J)',bx,36,{size:14,weight:700});
+    const bar=(i,val,kl,nm)=>{ const x=bx+i*(bw+gap), hh=val*sc; ctx.fillStyle=kl; ctx.fillRect(x,by+bh-hh,bw,hh);
+      ctx.strokeStyle='#CBD5E1'; ctx.lineWidth=1; ctx.strokeRect(x,by,bw,bh);
+      text(ctx,nm,x+bw/2,by+bh+18,{size:12,weight:600,align:'center'}); text(ctx,nl(val),x+bw/2,by+bh-hh-6,{size:11,color:'#51606E',align:'center'}); };
+    bar(0,Eg,VORM.grav.kleur,'E grav'); bar(1,Ek,VORM.kin.kleur,'E kin'); bar(2,Eth,VORM.therm.kleur,'E therm');
+    const xt=bx+3*(bw+gap); let yy=by+bh;
+    [[Eg,VORM.grav.kleur],[Ek,VORM.kin.kleur],[Eth,VORM.therm.kleur]].forEach(([e,kl])=>{ const hh=e*sc; ctx.fillStyle=kl; ctx.fillRect(xt,yy-hh,bw,hh); yy-=hh; });
+    ctx.strokeStyle='#1D2A36'; ctx.lineWidth=1.5; ctx.strokeRect(xt,by,bw,bh);
+    text(ctx,'E tot',xt+bw/2,by+bh+18,{size:12,weight:700,align:'center'}); text(ctx,nl(st.E0),xt+bw/2,by-6,{size:11,weight:700,align:'center'});
+    // aflezing
+    const v=Math.sqrt(2*Ek/m);
+    $('sk_read').innerHTML=`<span class="k">h =</span> <span class="v">${f(h,2)} m</span> &nbsp; <span class="k">v =</span> <span class="v">${f(v,1)} m/s</span><br>`+
+      `<span class="k">E<sub>grav</sub> = m · g · h =</span> <span class="v">${nl(Eg)} J</span><br>`+
+      `<span class="k">E<sub>kin</sub> = ½ · m · v² =</span> <span class="v">${nl(Ek)} J</span><br>`+
+      `<span class="k">E<sub>therm</sub> = F<sub>w</sub> · Δx =</span> <span class="v">${Fw} N · ${f(st.dx,1)} m = ${nl(Eth)} J</span><br>`+
+      `<span class="k">E<sub>tot</sub> =</span> <span class="ok">${nl(st.E0)} J (blijft gelijk)</span>`+
+      (st.stil?`<br><span class="flag">De skater staat stil. De beginenergie is thermische energie geworden.</span>`:'');
+  }
+  function loop(now){
+    if(!loopt) return;
+    const dt=(last===null?0:Math.min(0.05,(now-last)/1000))*(traag?0.25:1); last=now;
+    const n=Math.ceil(dt/0.0005); for(let i=0;i<n&&!st.stil;i++) stap(dt/n);
+    if(st.stil) loopt=false;
+    teken(); knop(); if(loopt) requestAnimationFrame(loop);
+  }
+  $('sk_go').onclick=()=>{ if(st.stil) return; loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(loop); } };
+  $('sk_reset').onclick=reset;
+  $('sk_traag').onclick=()=>{ traag=!traag; knop(); };
+  ['sk_H','sk_v','sk_m','sk_f'].forEach(id=>$(id).addEventListener('input',reset));
+  reset();
 })();
 </script>
 <!--vinkjes-->
