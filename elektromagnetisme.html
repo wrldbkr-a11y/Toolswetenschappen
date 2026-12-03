@@ -888,7 +888,7 @@ function veldlijnen(polen, W, H, aantal, bin){ // polen: [{x,y,q}] q>0 = N
 <style>
 .hh{max-width:1180px;margin:14px auto 0;padding:0 24px;display:grid;gap:10px}
 .hh-vk{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.5}
-.hh-vk b{display:block;margin-bottom:2px}.hh-vk ul{margin:0;padding-left:20px}
+.hh-vk b{display:block;margin-bottom:2px}.hh-vk a{color:#245A91;font-weight:600}.hh-vk ul{margin:0;padding-left:20px}
 .hh-wjn{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:#fff}
 .hh-wjn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}
 .hh-wjn>summary::-webkit-details-marker{display:none}
@@ -907,7 +907,7 @@ function veldlijnen(polen, W, H, aantal, bin){ // polen: [{x,y,q}] q>0 = N
 body.bord .hh{display:none}
 @media print{.hh-wjn,.hh-vs{display:none}}
 </style>
-<script type="application/json" id="hh-data">{"vk": ["Elektrische stroom: bewegende lading, in ampère (4de jaar).", "Veldlijnen bij het elektrisch veld (thema 1)."], "wjn": [["Waar is een veld het sterkst?", ["waar de veldlijnen dicht bij elkaar liggen", "waar de veldlijnen ver uit elkaar liggen", "overal even sterk"], 0, "Dichte veldlijnen = sterk veld."], ["Kunnen twee veldlijnen elkaar snijden?", ["Nee, nooit.", "Ja, altijd.", "Alleen bij een sterk veld."], 0, "In elk punt heeft het veld maar één richting."], ["Wat is elektrische stroom?", ["bewegende lading", "stilstaande lading", "een soort warmte"], 0, "Stroom is lading die beweegt, in een metaal: elektronen."]], "vs": []}</script>
+<script type="application/json" id="hh-data">{"vk": ["Stroom, spanning en weerstand (4de jaar, <a href=\"elektriciteit.html\">Elektriciteit<\/a>).", "Veldlijnen en veldsterkte (thema 1, <a href=\"elektrisch-veld.html\">Elektrisch veld<\/a>).", "Een magneet heeft een noord- en een zuidpool (1ste graad).", "Kracht als vector (3de jaar).", "Energieomzetting en vermogen (4de jaar, <a href=\"energie-vermogen.html\">Energie<\/a>)."], "wjn": [["Waar is een veld het sterkst?", ["waar de veldlijnen dicht bij elkaar liggen", "waar de veldlijnen ver uit elkaar liggen", "overal even sterk"], 0, "Dichte veldlijnen = sterk veld."], ["Kunnen twee veldlijnen elkaar snijden?", ["Nee, nooit.", "Ja, altijd.", "Alleen bij een sterk veld."], 0, "In elk punt heeft het veld maar één richting."], ["Wat is elektrische stroom?", ["bewegende lading", "stilstaande lading", "een soort warmte"], 0, "Stroom is lading die beweegt, in een metaal: elektronen."]], "vs": []}</script>
 <script>
 (function(){
   const D=JSON.parse(document.getElementById('hh-data').textContent);

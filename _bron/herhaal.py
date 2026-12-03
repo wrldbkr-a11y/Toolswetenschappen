@@ -134,10 +134,41 @@ DATA = {
          ('Waarom stoten de protonen in een kern elkaar af?', ['Ze hebben allemaal een positieve lading.', 'Ze zijn te zwaar.', 'Ze stoten elkaar niet af.'], 0, 'Gelijke ladingen stoten elkaar af. De sterke kernkracht houdt de kern toch samen.')]),
 }
 
+
+# uitgebreide voorkennis, met links naar de tool waar die leerstof staat
+def L(f,t): return f'<a href="{f}.html">{t}</a>'
+FO='Een formule omvormen ('+L('formuleredeneertool','Formules omvormen')+').'
+VK={
+'rekenen-fysica':['Rekenen met kommagetallen, breuken en procenten (wiskunde).','Machten van 10: 10³ = 1000, 10⁻² = 0,01 (wiskunde).','Een onbekende berekenen uit een vergelijking (wiskunde).','Eenheden uit het dagelijks leven: m, kg, s, L.'],
+'optica':['Een hoek meten en tekenen met de geodriehoek, in graden (wiskunde).','Een loodlijn tekenen (90°) en evenwijdige rechten tekenen (wiskunde).','Gelijkvormige driehoeken (wiskunde), voor de vergrotingsfactor.','Je ziet iets als er licht in je oog komt (1ste graad).',FO],
+'krachten-construeren':['Een kracht als vector: aangrijpingspunt, richting, zin en grootte (hoofdstuk 2, '+L('krachten-beweging','Traagheid, resulterende kracht en beweging')+').','Een kracht tekenen en aflezen met een schaal (hoofdstuk 2).','Evenwijdige rechten tekenen met de geodriehoek (wiskunde).','De stelling van Pythagoras (wiskunde).'],
+'krachten-beweging':['SI-eenheden en eenheden omzetten (hoofdstuk 1, '+L('rekenen-fysica','Rekenen in de fysica')+').','Massa in kilogram (kg), kracht in newton (N) (1ste graad).','Een hoek en evenwijdige rechten tekenen met de geodriehoek (wiskunde).','Sneller, trager of even snel bewegen herkennen (dagelijks leven).'],
+'krachten':['Een kracht tekenen als vector, met een schaal (hoofdstuk 2).','Krachten samenstellen en ontbinden (hoofdstuk 2, '+L('krachten-construeren','Krachten samenstellen en ontbinden')+').','Traagheid en resulterende kracht (hoofdstuk 3, '+L('krachten-beweging','Traagheid')+').','Massa en massadichtheid (1ste graad, chemie).','Recht evenredig: een rechte door de oorsprong (wiskunde).',FO],
+'snelheid-afgelegde-weg':['Eenheden omzetten: km en m, h en s (thema 2, '+L('rekenen-fysica','Rekenen in de fysica')+').','Traagheid: bij F<sub>r</sub> = 0 N blijft de snelheid gelijk (thema 2, '+L('krachten-beweging','Traagheid')+').','Een vector: richting en zin (thema 2).','Een grafiek aflezen en de helling van een rechte (wiskunde).',FO],
+'druk':['F<sub>z</sub> = m · g, gewicht en normaalkracht (3de jaar, '+L('krachten','Krachten')+').','Oppervlakte en volume omzetten: cm² en m², cm³ en m³ (3de jaar, '+L('rekenen-fysica','Rekenen in de fysica')+').','Massadichtheid ρ = m / V (chemie).','Deeltjesmodel en aggregatietoestanden (chemie).','Krachtenbalans en resulterende kracht (3de jaar).',FO],
+'energie-vermogen':['F<sub>z</sub> = m · g en veerkracht F<sub>v</sub> = k · Δl (3de jaar, '+L('krachten','Krachten')+').','Snelheid v = Δx / Δt, km/h en m/s (3de jaar, '+L('snelheid-afgelegde-weg','Snelheid')+').','Een kracht ontbinden in componenten (3de jaar, '+L('krachten-construeren','Krachten samenstellen en ontbinden')+').','Kwadraten en vierkantswortels (wiskunde).',FO],
+'warmte-gassen':['Deeltjesmodel en aggregatietoestanden (chemie).','Energievormen, E<sub>kin</sub> en de wet van behoud van energie (thema 2, '+L('energie-vermogen','Energie')+').','Druk in een gas door botsende deeltjes (thema 1, '+L('druk','Druk')+').','Recht en omgekeerd evenredig (wiskunde).',FO],
+'elektriciteit':['Atoombouw: protonen, neutronen, elektronen en valentie-elektronen (chemie).','Metalen en niet-metalen (chemie).','Energie en vermogen P = E / Δt (thema 2, '+L('energie-vermogen','Energie')+').','Warmte en temperatuur (thema 3, '+L('warmte-gassen','Warmte en gassen')+').','Recht evenredig: een rechte door de oorsprong (wiskunde).',FO],
+'ladingen':['Atoombouw en ionvorming: elektronen afgeven of opnemen (chemie, '+L('chemie-ionvorming','Ionvorming')+').','Stroom, spanning, geleiders en isolatoren (4de jaar, '+L('elektriciteit','Elektriciteit')+').','Machten van 10 en wetenschappelijke notatie ('+L('rekenen-fysica','Rekenen in de fysica')+').'],
+'elektrostatica':['Lading, elementaire lading, geleiders en isolatoren (1.1, '+L('ladingen','Ladingen en elektrostatica')+').','Gelijke ladingen stoten af, tegengestelde ladingen trekken aan (1.1).','Aarding (1.1).'],
+'krachten-op-ladingen':['Lading in coulomb, µC omzetten naar C (hoofdstuk 1, '+L('ladingen','Ladingen')+').','Kracht als vector, krachten samenstellen en ontbinden (3de jaar, '+L('krachten-construeren','Krachten samenstellen en ontbinden')+').','De stelling van Pythagoras (wiskunde).','Machten van 10 met je rekentoestel ('+L('rekenen-fysica','Rekenen in de fysica')+').',FO],
+'elektrisch-veld':['Zwaarteveld en zwaartekracht (3de jaar, tab Voorkennis).','De wet van Coulomb (hoofdstuk 2, '+L('krachten-op-ladingen','Krachten op ladingen')+').','Vectoren samenstellen (3de jaar, '+L('krachten-construeren','Krachten samenstellen')+').','Spanning U in volt (4de jaar, '+L('elektriciteit','Elektriciteit')+').','Machten van 10 met je rekentoestel.'],
+'potentiaal':['E = F / Q en in een homogeen veld E = U / d (hoofdstuk 3, '+L('elektrisch-veld','Elektrisch veld')+').','E<sub>pot</sub> = m · g · h, E<sub>kin</sub> en behoud van energie (4de jaar, '+L('energie-vermogen','Energie')+').','Arbeid W = F · Δx (4de jaar).','Spanning U in volt (4de jaar).'],
+'schakelingen':['De wet van Ohm: U = R · I (4de jaar, '+L('elektriciteit','Elektriciteit')+').','Serie en parallel: hoe stroom en spanning zich verdelen (4de jaar).','Een ampèremeter en een voltmeter aansluiten (4de jaar).','Breuken optellen: 1/R₁ + 1/R₂ (wiskunde).',FO],
+'elektromagnetisme':['Stroom, spanning en weerstand (4de jaar, '+L('elektriciteit','Elektriciteit')+').','Veldlijnen en veldsterkte (thema 1, '+L('elektrisch-veld','Elektrisch veld')+').','Een magneet heeft een noord- en een zuidpool (1ste graad).','Kracht als vector (3de jaar).','Energieomzetting en vermogen (4de jaar, '+L('energie-vermogen','Energie')+').'],
+'kernfysica':['Atoomnummer Z, massagetal A en isotopen (chemie, '+L('chemie-atoombouw','Bouw van het atoom')+').','Gelijke ladingen stoten elkaar af (thema 1, '+L('krachten-op-ladingen','Krachten op ladingen')+').','Energie en de elektronvolt: 1 eV = 1,6 · 10⁻¹⁹ J (thema 1, '+L('potentiaal','Potentiaal')+').','Machten van 10 en halveren: ½, ¼, ⅛ … (wiskunde).'],
+'rekenen-fysica-3aso':['Rekenen met kommagetallen, breuken en procenten (wiskunde).','Machten van 10: 10³ = 1000, 10⁻² = 0,01 (wiskunde).','Een onbekende berekenen uit een vergelijking (wiskunde).','Eenheden uit het dagelijks leven: m, kg, s, L.'],
+'krachten-beweging-3aso':['SI-eenheden en eenheden omzetten (hoofdstuk 1, '+L('rekenen-fysica-3aso','Rekenen in de fysica')+').','Massa in kilogram (kg), kracht in newton (N) (1ste graad).','Een hoek en evenwijdige rechten tekenen met de geodriehoek (wiskunde).','Sneller, trager of even snel bewegen herkennen (dagelijks leven).'],
+'krachten-3aso':['Een kracht tekenen als vector, met een schaal (hoofdstuk 2, '+L('krachten-beweging-3aso','Traagheid, resulterende kracht en beweging')+').','Traagheid en resulterende kracht (hoofdstuk 3).','Massa in kilogram (1ste graad).','Recht evenredig: een rechte door de oorsprong (wiskunde).',FO],
+'snelheid-3aso':['Eenheden omzetten: km en m, h en s (thema 1, '+L('rekenen-fysica-3aso','Rekenen in de fysica')+').','Traagheid: bij F<sub>r</sub> = 0 N blijft de snelheid gelijk (thema 1, '+L('krachten-beweging-3aso','Traagheid')+').','Een grafiek aflezen (wiskunde).',FO],
+}
+for _k, _v in VK.items():
+    DATA[_k] = dict(DATA[_k], vk=_v)
+
 CSS = '''<style>
 .hh{max-width:1180px;margin:14px auto 0;padding:0 24px;display:grid;gap:10px}
 .hh-vk{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.5}
-.hh-vk b{display:block;margin-bottom:2px}.hh-vk ul{margin:0;padding-left:20px}
+.hh-vk b{display:block;margin-bottom:2px}.hh-vk a{color:#245A91;font-weight:600}.hh-vk ul{margin:0;padding-left:20px}
 .hh-wjn{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:#fff}
 .hh-wjn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}
 .hh-wjn>summary::-webkit-details-marker{display:none}

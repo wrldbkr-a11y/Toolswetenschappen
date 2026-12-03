@@ -999,7 +999,7 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
 <style>
 .hh{max-width:1180px;margin:14px auto 0;padding:0 24px;display:grid;gap:10px}
 .hh-vk{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.5}
-.hh-vk b{display:block;margin-bottom:2px}.hh-vk ul{margin:0;padding-left:20px}
+.hh-vk b{display:block;margin-bottom:2px}.hh-vk a{color:#245A91;font-weight:600}.hh-vk ul{margin:0;padding-left:20px}
 .hh-wjn{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:#fff}
 .hh-wjn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}
 .hh-wjn>summary::-webkit-details-marker{display:none}
@@ -1018,7 +1018,7 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
 body.bord .hh{display:none}
 @media print{.hh-wjn,.hh-vs{display:none}}
 </style>
-<script type="application/json" id="hh-data">{"vk": ["Zwaartekracht: F<sub>z<\/sub> = m · g, met g = 9,81 N/kg (3de jaar).", "Oppervlakte omzetten: 1 cm² = 0,0001 m² (3de jaar).", "Massadichtheid: ρ = m / V (3de jaar, chemie)."], "wjn": [["Hoe groot is de zwaartekracht op een tas van 2 kg?", ["19,6 N", "2 N", "0,2 N"], 0, "F<sub>z<\/sub> = m · g = 2 kg · 9,81 N/kg = 19,6 N."], ["Hoeveel cm² is 1 m²?", ["10 000 cm²", "100 cm²", "1000 cm²"], 0, "1 m² = 100 cm · 100 cm = 10 000 cm²."], ["Een boek ligt op tafel. Welke kracht oefent het boek uit op de tafel?", ["het gewicht F<sub>G<\/sub>", "de zwaartekracht F<sub>z<\/sub>", "de normaalkracht F<sub>N<\/sub>"], 0, "Het gewicht werkt op de steun. De zwaartekracht werkt op het boek zelf, de normaalkracht ook."]], "vs": []}</script>
+<script type="application/json" id="hh-data">{"vk": ["F<sub>z<\/sub> = m · g, gewicht en normaalkracht (3de jaar, <a href=\"krachten.html\">Krachten<\/a>).", "Oppervlakte en volume omzetten: cm² en m², cm³ en m³ (3de jaar, <a href=\"rekenen-fysica.html\">Rekenen in de fysica<\/a>).", "Massadichtheid ρ = m / V (chemie).", "Deeltjesmodel en aggregatietoestanden (chemie).", "Krachtenbalans en resulterende kracht (3de jaar).", "Een formule omvormen (<a href=\"formuleredeneertool.html\">Formules omvormen<\/a>)."], "wjn": [["Hoe groot is de zwaartekracht op een tas van 2 kg?", ["19,6 N", "2 N", "0,2 N"], 0, "F<sub>z<\/sub> = m · g = 2 kg · 9,81 N/kg = 19,6 N."], ["Hoeveel cm² is 1 m²?", ["10 000 cm²", "100 cm²", "1000 cm²"], 0, "1 m² = 100 cm · 100 cm = 10 000 cm²."], ["Een boek ligt op tafel. Welke kracht oefent het boek uit op de tafel?", ["het gewicht F<sub>G<\/sub>", "de zwaartekracht F<sub>z<\/sub>", "de normaalkracht F<sub>N<\/sub>"], 0, "Het gewicht werkt op de steun. De zwaartekracht werkt op het boek zelf, de normaalkracht ook."]], "vs": []}</script>
 <script>
 (function(){
   const D=JSON.parse(document.getElementById('hh-data').textContent);
