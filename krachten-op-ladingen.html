@@ -371,16 +371,34 @@
     .veld-rij label{ min-width: unset; width:100%; }
     nav.tabs button{ flex-basis: 100%; }
   }
+
+  /* ---- huisstijl Oefentools wetenschappen ---- */
+  :root{--bg:#EEF2F5;--ink:#1D2A36;--muted:#51606E;--line:#D3DCE5;--accent:#2F6FB0;--accent-dark:#245A91;--accent-soft:#E4EEF8;--font-head:'Inter',system-ui,sans-serif}
+  body{background-image:none}
+  header.top h1{font-weight:700}
+  .eyebrow{font-size:13px;font-weight:700;color:#245A91;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+  .vakrij{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+  .vak{border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+  .vak .kop{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .vak.ken{background:#E8F5EC;border-left:4px solid #1F7A4A}.vak.ken .kop{color:#1F7A4A}
+  .vak.let{background:#FFF7ED;border-left:4px solid #D97706}.vak.let .kop{color:#B45309}
+  @media (max-width:700px){.vakrij{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
+    <div class="eyebrow">Fysica 5de jaar · Thema 1 · hoofdstuk 2</div>
     <h1>Krachten op ladingen</h1>
     <p>Oefen de coulombkracht stap voor stap: analyse eerst, dan de berekening. Kies hieronder een oefening.</p>
   </header>
 <!--ldnw--><div class="ldnw-wrap"><details id="ldnw"><style>.ldnw-wrap{max-width:1180px;margin:14px auto 0;padding:0 24px}#ldnw{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:rgba(127,160,200,.08)}#ldnw>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}#ldnw>summary::-webkit-details-marker{display:none}#ldnw .pijl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:13px;transition:transform .2s}#ldnw[open] .pijl{transform:rotate(90deg)}#ldnw .hint{font-weight:500;font-size:13px;opacity:.75}#ldnw[open] .hint{display:none}#ldnw .ldk{margin:10px 0 2px;font-weight:700}#ldnw ul.doelen{margin:0;font-size:14px;line-height:1.5}</style><summary><span class="pijl">▶</span>Lesdoelen · Ik kan … <span class="hint">klik om te openen en af te vinken</span></summary><p class="ldk">2.1 Krachten tussen twee ladingen</p><ul class="doelen"><li>Ik bepaal de richting, de zin en de grootte van de coulombkracht die twee ladingen op elkaar uitoefenen en kan de formule van de Coulombkracht omvormen om andere grootheden te berekenen.</li><li>Ik kan redeneervragen met betrekking tot de coulombkracht tussen 2 ladingen oplossen.</li></ul><p class="ldk">2.2 Krachten tussen meerdere ladingen</p><ul class="doelen"><li>Ik bepaal de richting, de zin en de grootte van de coulombkracht die meerdere ladingen op één lijn op elkaar uitoefenen en kan de formule van de Coulombkracht omvormen om andere grootheden te berekenen.</li><li>Ik kan in een geometrie van 3 ladingen die niet op een lijn liggen de resulterende en eenvoudige opgaven de resulterende coulombkracht op één welbepaalde lading tekenen.</li></ul><p style="font-size:12px;opacity:.75;margin:8px 0 4px">Vink aan wat je al kan. Wat je niet kan aanvinken, oefen je nog eens.</p></details></div><!--/ldnw-->
+
+  <div class="vakrij">
+    <div class="vak ken"><span class="kop">Ken dit</span>Wet van Coulomb: F<sub>c</sub> = k · |Q<sub>1</sub>| · |Q<sub>2</sub>| / r², met k = 8,99 · 10⁹ N·m²/C². Gelijke ladingen stoten elkaar af, tegengestelde ladingen trekken elkaar aan.</div>
+    <div class="vak let"><span class="kop">Let op</span>Zet r om naar meter en de lading naar coulomb (1 µC = 10⁻⁶ C). Q<sub>1</sub> en Q<sub>2</sub> voelen een even grote kracht, in tegengestelde zin, ook als hun lading verschilt.</div>
+  </div>
 
   <nav class="tabs" id="tabs"></nav>
 
@@ -707,7 +725,7 @@ function toSub(n){
 
 const TYPE_LIJN = {
   key: 'lijn',
-  tabLabel: 'Resultante op een lijn',
+  tabLabel: 'Resulterende kracht op een lijn',
   title: 'Resulterende kracht op één van drie ladingen',
   beschrijving: 'Drie ladingen liggen op een rechte lijn. Bereken de resulterende kracht op één ervan, met een + of \u2212 teken voor de zin.',
 

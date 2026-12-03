@@ -294,13 +294,33 @@
   }
 
   @media (prefers-reduced-motion: reduce){ *{ transition: none !important; } }
+
+  /* ---- huisstijl chemie-lessites ---- */
+  :root{--bg:#f3f7f6;--panel:#fff;--panel-2:#e9f1ef;--line:#d3dfdb;--text:#13201d;--muted:#53635e;--amber:#0b6b66;
+    --serif:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--sans:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+  h1{font-family:var(--serif);font-weight:800;font-size:2.2rem;line-height:1.1;letter-spacing:-.01em}
+  .terug{display:inline-block;margin:0 0 14px;font-weight:700;color:#0b6b66;text-decoration:none}
+  .eyebrow{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .extra{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 16px;font-size:.95rem;line-height:1.55}
+  .extra a{color:#0b6b66;font-weight:700}
+  .doel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap">
 </head>
 <body>
 
 <header>
+  <a class="terug" href="index.html">← Alle tools</a>
+  <div class="eyebrow">Chemie · 3de jaar · thema 2 · hoofdstuk 2 en 4 · extra oefenen</div>
   <h1>Elektronenconfiguratie &amp; ionbinding</h1>
   <p class="sub">Oefeningen bij de eerste 18 elementen van het periodiek systeem</p>
+  <div class="extra"><b>Extra oefenen.</b> De uitleg staat in <a href="chemie-atoombouw.html">Bouw van het atoom</a> (elektronenconfiguratie) en <a href="chemie-ionvorming.html">Ionvorming</a>. Hier oefen je met veel elementen na elkaar.</div>
+  <div class="doel"><span class="eyebrow">Lesdoelen</span><ul>
+    <li>Ik kan voor de eerste 18 elementen de elektronenconfiguratie tekenen en noteren.</li>
+    <li>Ik kan de definitie van valentie-elektronen noteren.</li>
+    <li>Ik leg uit wanneer een ion gevormd wordt.</li>
+    <li>Ik benoem een ion en geef de notatie weer.</li>
+    <li>Ik leg uit hoe een ionbinding tot stand komt.</li></ul></div>
   <nav class="tabs">
     <button data-tab="atoombouw" class="active">Atoombouw</button>
     <button data-tab="ionvorming">Ionvorming</button>
@@ -1226,5 +1246,61 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
 })();
 </script>
 
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
 </body>
 </html>
