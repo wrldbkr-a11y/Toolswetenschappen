@@ -75,6 +75,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           flush();
           if (n.hidden && !c.contains('redenering')) return;
           if (tag === 'STYLE' || tag === 'SCRIPT') return;
+          if (c.contains('kijk-antw') || c.contains('dyn')) return;
           if (c.contains('edi')) { if (window.MET_EDI) out.push({ type: 'kader', kop: n.querySelector('.kop').textContent, body: items(n) }); return; }
           if (tag === 'P') { if (n.querySelector('button')) return; const r = trim(runsVan(n)); if (r.length) out.push({ type: 'p', runs: r, cls: n.className }); }
           else if (tag === 'H3' || tag === 'H4') out.push({ type: tag.toLowerCase(), t: n.textContent.trim() });

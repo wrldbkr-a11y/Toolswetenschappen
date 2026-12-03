@@ -182,3 +182,117 @@ Z = {
   ('warm → zweetklieren maken zweet → zweet verdampt → je koelt af',
    'Als het warm is, maken de zweetklieren meer zweet. Het zweet verdampt op je huid. Daardoor koel je af.')],
 }
+
+# ---------------- hoofdstukken 2de en 3de trimester (december 2026)
+Z.update({
+ 'cursus-zenuwstelsel.html': [
+  ('impuls komt in het eindknopje → neurotransmitter in de synaptische spleet → bindt op receptoren → nieuwe impuls',
+   'Als de impuls in het eindknopje komt, gaat er neurotransmitter in de synaptische spleet. Die bindt op de receptoren van het volgende neuron. Daardoor ontstaat er een nieuwe impuls.'),
+  ('myelineschede → impuls springt → snellere geleiding',
+   'Doordat het axon een myelineschede heeft, springt de impuls van opening tot opening. Daardoor gaat de geleiding sneller.')],
+ 'cursus-coordinatie.html': [
+  ('hete pan → impuls via het ruggenmerg → spier trekt samen → hand weg vóór je pijn voelt',
+   'Als je een hete pan aanraakt, gaat de impuls via het ruggenmerg meteen naar de spier. Daardoor trek je je hand weg, nog voor je de pijn voelt.'),
+  ('na het eten → bloedsuiker stijgt → alvleesklier maakt insuline → bloedsuiker daalt',
+   'Na het eten stijgt de bloedsuiker. Daarom maakt de alvleesklier insuline, zodat de bloedsuiker weer daalt.')],
+ 'cursus-chemie-ionvorming.html': [
+  ('natrium heeft 1 valentie-elektron → geeft het af → volle buitenste schil → Na⁺',
+   'Omdat natrium maar 1 valentie-elektron heeft, geeft het dat elektron af. Daardoor is de buitenste schil vol en ontstaat Na⁺.'),
+  ('chloor heeft 7 valentie-elektronen → neemt 1 elektron op → meer elektronen dan protonen → Cl⁻',
+   'Chloor heeft 7 valentie-elektronen, dus neemt het 1 elektron op. Daardoor heeft het meer elektronen dan protonen, zodat het negatief geladen wordt.')],
+ 'cursus-chemie-samenstelling.html': [
+  ('één soort atomen in een deeltje → enkelvoudige stof',
+   'Als een deeltje maar één soort atomen bevat, is de stof enkelvoudig.'),
+  ('water ontleden met stroom → waterstofgas en zuurstofgas → analyse',
+   'Met elektrische stroom ontleed je water in waterstofgas en zuurstofgas. Omdat één stof in eenvoudigere stoffen uiteenvalt, is dit een analyse.')],
+ 'cursus-chemie-bindingen.html': [
+  ('metaal + niet-metaal → metaal geeft elektronen af → ionen → ionbinding',
+   'Als een metaal en een niet-metaal reageren, geeft het metaal elektronen af. Daardoor ontstaan ionen, en die trekken elkaar aan: een ionbinding.'),
+  ('vrije elektronen in een metaal → kunnen bewegen → metaal geleidt stroom',
+   'In een metaal zitten vrije elektronen. Doordat ze kunnen bewegen, geleidt een metaal stroom.')],
+ 'cursus-chemie-reactiewetten.html': [
+  ('gesloten fles → gas kan niet ontsnappen → massa blijft gelijk',
+   'Omdat de fles gesloten is, kan het gas niet ontsnappen. Daardoor blijft de massa gelijk.'),
+  ('atomen gaan niet verloren → links en rechts evenveel atomen → coëfficiënten aanpassen',
+   'Bij een reactie gaan er geen atomen verloren. Daarom moeten er links en rechts evenveel atomen staan, en pas je de coëfficiënten aan.')],
+ 'cursus-chemie-energie.html': [
+  ('reactie geeft energie af → omgeving warmt op → exo-energetisch',
+   'Als een reactie energie afgeeft, warmt de omgeving op. Daarom is de reactie exo-energetisch.'),
+  ('producten liggen hoger in het diagram → energie opgenomen → endo-energetisch',
+   'In het diagram liggen de producten hoger dan de reagentia. Dus heeft de reactie energie opgenomen: ze is endo-energetisch.')],
+ 'cursus-energie-behoud.html': [
+  ('bal valt → gravitationele energie daalt → kinetische energie stijgt → totale energie blijft gelijk',
+   'Als de bal valt, daalt zijn gravitationele energie en stijgt zijn kinetische energie. De totale energie blijft gelijk.'),
+  ('lamp wordt warm → deel van de energie is niet nuttig → rendement kleiner dan 100 %',
+   'Doordat de lamp warm wordt, is een deel van de energie niet nuttig. Daarom is het rendement kleiner dan 100 %.')],
+ 'cursus-warmte.html': [
+  ('warm blok raakt koud blok → warmte gaat van warm naar koud → temperaturen gelijk → thermisch evenwicht',
+   'Als een warm blok een koud blok raakt, gaat er warmte van warm naar koud. Dat gaat door tot de temperaturen gelijk zijn: dan is er thermisch evenwicht.'),
+  ('water heeft een grote c → warmt traag op → zee houdt het klimaat mild',
+   'Water heeft een grote specifieke warmtecapaciteit, dus het warmt traag op en koelt traag af. Daardoor is het klimaat aan zee milder.')],
+ 'cursus-faseovergangen.html': [
+  ('ijs smelt → warmte maakt de deeltjes los → temperatuur blijft 0 °C',
+   'Als ijs smelt, maakt de warmte de deeltjes los van elkaar. Daardoor blijft de temperatuur 0 °C, tot alles gesmolten is.'),
+  ('zweet verdampt → neemt warmte op uit je huid → je koelt af',
+   'Zweet verdampt op je huid en neemt daarbij warmte op uit je huid. Daardoor koel je af.')],
+ 'cursus-gaswetten.html': [
+  ('volume kleiner → deeltjes botsen vaker tegen de wand → druk groter',
+   'Als het volume kleiner wordt, botsen de deeltjes vaker tegen de wand. Daardoor wordt de druk groter.'),
+  ('gas warmer → deeltjes sneller → harder en vaker botsen → druk groter',
+   'Als het gas warmer wordt, bewegen de deeltjes sneller. Ze botsen vaker en harder tegen de wand, zodat de druk stijgt.')],
+ 'cursus-lading-stroom.html': [
+  ('ballon krijgt elektronen → teveel elektronen → negatief geladen',
+   'Doordat de ballon elektronen krijgt, heeft hij een teveel aan elektronen. Daarom is hij negatief geladen.'),
+  ('metaal heeft vrije elektronen → elektronen kunnen bewegen → geleider',
+   'Een metaal heeft vrije elektronen die kunnen bewegen. Daardoor is het een geleider.')],
+ 'cursus-stroomkring.html': [
+  ('grotere spanning → grotere stroom → weerstand constant (wet van Ohm)',
+   'Als de spanning groter wordt, wordt ook de stroom groter. Omdat de weerstand constant blijft, geldt de wet van Ohm.'),
+  ('te veel toestellen → stroom te groot → zekering onderbreekt de kring',
+   'Als er te veel toestellen aanstaan, wordt de stroom te groot. Daardoor onderbreekt de zekering de kring.')],
+ 'cursus-schakelingen-4nw.html': [
+  ('weerstand parallel bijzetten → extra weg voor de stroom → totale weerstand kleiner',
+   'Als je een weerstand parallel bijzet, krijgt de stroom een extra weg. Daardoor wordt de totale weerstand kleiner.'),
+  ('serieschakeling → één weg → één lamp stuk → alles uit',
+   'In een serieschakeling is er maar één weg voor de stroom. Als één lamp stukgaat, gaan dus alle lampen uit.')],
+ 'cursus-krachtmoment.html': [
+  ('langere krachtarm → groter moment → minder kracht nodig',
+   'Met een langere krachtarm wordt het moment groter. Daarom heb je minder kracht nodig.'),
+  ('lijn door Z valt buiten het steunvlak → zwaartekracht doet draaien → kast valt om',
+   'Als de lijn door het zwaartepunt buiten het steunvlak valt, doet de zwaartekracht de kast draaien. Daardoor valt ze om.')],
+ 'cursus-snelheid.html': [
+  ('grafiek steiler → meer meter per seconde → grotere snelheid',
+   'Hoe steiler de x(t)-grafiek, hoe meer meter er per seconde bijkomt. Daardoor is de snelheid groter.'),
+  ('v = 0 → oppervlakte groeit niet → positie blijft gelijk',
+   'Als de snelheid 0 is, groeit de oppervlakte onder de v(t)-grafiek niet. Daarom blijft de positie gelijk.')],
+ 'cursus-magnetisme.html': [
+  ('magneet in de buurt → weissgebieden richten zich → ijzer wordt magnetisch',
+   'Als je een magneet in de buurt brengt, richten de weissgebieden in het ijzer zich. Daardoor wordt het ijzer zelf magnetisch.'),
+  ('meer windingen en een ijzeren kern → sterker veld → sterke elektromagneet',
+   'Met meer windingen en een ijzeren kern wordt het magnetisch veld sterker. Zo maak je een sterke elektromagneet.')],
+ 'cursus-lorentzkracht.html': [
+  ('lorentzkracht loodrecht op v → richting verandert → cirkelbaan',
+   'Omdat de lorentzkracht altijd loodrecht op de snelheid staat, verandert alleen de richting. Daardoor beschrijft het deeltje een cirkelbaan.'),
+  ('stroom in een winding in een veld → twee tegengestelde krachten → koppel → winding draait',
+   'Als er stroom door een winding in een magnetisch veld loopt, werken er twee tegengestelde krachten. Die vormen een koppel, zodat de winding draait.')],
+ 'cursus-inductie.html': [
+  ('magneet beweegt naar de spoel → flux verandert → inductiespanning',
+   'Als de magneet naar de spoel beweegt, verandert de flux door de spoel. Daardoor ontstaat er een inductiespanning.'),
+  ('inductiestroom → werkt de oorzaak tegen → magneet wordt afgeremd (Lenz)',
+   'De inductiestroom werkt de oorzaak van zijn ontstaan tegen. Daarom wordt de magneet afgeremd: dat is de wet van Lenz.')],
+ 'cursus-atoommodel.html': [
+  ('proton = u + u + d → +⅔ + ⅔ − ⅓ → lading +1',
+   'Een proton bestaat uit twee up-quarks en één down-quark. Als je hun ladingen optelt, krijg je +1.'),
+  ('sterke wisselwerking → houdt de nucleonen samen → kern valt niet uit elkaar',
+   'De sterke wisselwerking houdt de nucleonen samen. Daardoor valt de kern niet uit elkaar, ook al stoten de protonen elkaar af.')],
+ 'cursus-kernverval.html': [
+  ('te veel neutronen → neutron wordt proton → β⁻-verval → Z + 1',
+   'Als een kern te veel neutronen heeft, wordt een neutron een proton. Dat is β⁻-verval, zodat het atoomnummer met 1 stijgt.'),
+  ('α ioniseert sterk → verliest snel zijn energie → dringt weinig door',
+   'Omdat α-straling sterk ioniseert, verliest ze snel haar energie. Daardoor dringt ze weinig door.')],
+ 'cursus-radioactiviteit.html': [
+  ('neutron splijt U-235 → 3 nieuwe neutronen → splijten nieuwe kernen → kettingreactie',
+   'Als een neutron een U-235-kern splijt, komen er 3 nieuwe neutronen vrij. Die splijten nieuwe kernen. Zo ontstaat een kettingreactie.'),
+  ('besmetting → bron in het lichaam → blijft bestralen',
+   'Bij besmetting zit de radioactieve stof in je lichaam. Daardoor blijft ze je bestralen, ook als je weggaat.')],
+})

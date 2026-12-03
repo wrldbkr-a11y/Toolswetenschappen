@@ -117,7 +117,7 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 <header class="top">
   <div class="eyebrow">Fysica 4de jaar · Thema 3 Warmte en gassen · Hoofdstuk 3</div>
   <h1>De gaswetten</h1>
-  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="warmte-gassen.html#g1">Warmte en gassen</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-4nw.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="warmte-gassen.html#g1">Warmte en gassen</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
   <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
   <nav class="inhoud" id="inhoud"></nav>
 </header>
@@ -184,7 +184,12 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
   <div class="tekst">Hoeveel mol lucht zit er in een klaslokaal van 200 m³ bij 20 °C en 1,0 · 10⁵ Pa?</div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">Formule</span> n = <span class="fr"><span>p · V</span><span>R · T</span></span></li><li><span class="stap">Invullen</span> n = 1,0 · 10⁵ · 200 / (8,31 · 293) = 8,2 · 10³ mol</li></ol><div class="besluit">Ongeveer 8,2 · 10³ mol lucht.</div></div>
-</div><a class="toolknop" href="warmte-gassen.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+</div><a class="toolknop" href="warmte-gassen.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><p style="font-size:.93em;color:#475569;margin:10px 0 4px">✍️ <i>Van pijlen naar zinnen: gebruik omdat, doordat, want, dus, daardoor, daarom, zodat, als … dan.</i></p><div class="oef" data-vrij="opl_7">
+  <div class="titel"><span class="nr">7</span>Van pijlen naar zinnen</div>
+  <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden.<ol class="deelvragen" type="a"><li>volume kleiner → deeltjes botsen vaker tegen de wand → druk groter</li><li>gas warmer → deeltjes sneller → harder en vaker botsen → druk groter</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> Als het volume kleiner wordt, botsen de deeltjes vaker tegen de wand. Daardoor wordt de druk groter.</li><li><span class="stap">b</span> Als het gas warmer wordt, bewegen de deeltjes sneller. Ze botsen vaker en harder tegen de wand, zodat de druk stijgt.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Een ballon stijgt</div>
   <div class="tekst">Een weerballon bevat 5,0 m³ helium bij 1,0 · 10⁵ Pa en 20 °C. Op 10 km hoogte is de druk 2,6 · 10⁴ Pa en de temperatuur −50 °C. Bereken het volume. Waarom is de ballon bij de start niet helemaal opgeblazen?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Noteer de gegevens in twee kolommen (toestand 1 en 2). Zet T om naar kelvin. Kies de algemene gaswet, want p, V en T veranderen alle drie.</p></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -238,6 +243,7 @@ const VRIJGAVE = {
   opl_4: false,              // oplossing oefening 4
   opl_5: false,              // oplossing oefening 5
   opl_6: false,              // oplossing oefening 6
+  opl_7: false,              // oplossing oefening 7
   opl_u1: false,             // oplossing uitdaging 1
   opl_u2: false,             // oplossing uitdaging 2
   opl_u3: false,             // oplossing uitdaging 3

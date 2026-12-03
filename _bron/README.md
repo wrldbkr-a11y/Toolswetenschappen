@@ -141,3 +141,8 @@ python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bro
 ### Dynamische figuren ("Probeer het")
 Na elke cursusbouw: `python3 _bron/dyn/dynamisch.py`. Het script voegt interactieve figuren toe (code in `_bron/dyn/dyn.js`, plaatsen in `PLAN`).
 De vaste figuur blijft staan; de interactieve figuur verdwijnt bij het afdrukken en wordt niet opgebouwd bij de Word-export (navigator.webdriver).
+
+## Kijkvragen (taalgericht vakonderwijs)
+`_bron/kijk/kijkvragen.py` zet onder één figuur per deel een kijkvraag met een zinsbegin (taalsteun) en een antwoord om open te klappen.
+Inhoud: `_bron/kijk/kijkvragen_inhoud.py`. Draai dit als laatste, na de cursusbouw, `herhaal.py` en `_bron/dyn/dynamisch.py`.
+De Word-export neemt de vraag en het zinsbegin mee, het antwoord niet (`kijk-antw` wordt overgeslagen in extract.js).

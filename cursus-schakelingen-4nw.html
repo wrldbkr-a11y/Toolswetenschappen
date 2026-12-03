@@ -104,7 +104,7 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 <header class="top">
   <div class="eyebrow">Fysica 4de jaar · Thema 4 Elektriciteit · Hoofdstuk 4</div>
   <h1>Elektrische schakelingen</h1>
-  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="elektriciteit.html#e8">Elektriciteit</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-4nw.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="elektriciteit.html#e8">Elektriciteit</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
   <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
   <nav class="inhoud" id="inhoud"></nav>
 </header>
@@ -169,7 +169,12 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
   <div class="tekst">R₂ = 20 Ω en R₃ = 20 Ω staan parallel. Daarmee staat R₁ = 10 Ω in serie. De bron geeft 12 V. Bereken de totale stroom en de stroom door R₂.</div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">Parallel</span> R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω</li><li><span class="stap">Totaal</span> R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A</li><li><span class="stap">Terug</span> U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A</li></ol><div class="besluit">I = 0,60 A; I₂ = 0,30 A.</div></div>
-</div><a class="toolknop" href="elektriciteit.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+</div><a class="toolknop" href="elektriciteit.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><p style="font-size:.93em;color:#475569;margin:10px 0 4px">✍️ <i>Van pijlen naar zinnen: gebruik omdat, doordat, want, dus, daardoor, daarom, zodat, als … dan.</i></p><div class="oef" data-vrij="opl_7">
+  <div class="titel"><span class="nr">7</span>Van pijlen naar zinnen</div>
+  <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden.<ol class="deelvragen" type="a"><li>weerstand parallel bijzetten → extra weg voor de stroom → totale weerstand kleiner</li><li>serieschakeling → één weg → één lamp stuk → alles uit</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> Als je een weerstand parallel bijzet, krijgt de stroom een extra weg. Daardoor wordt de totale weerstand kleiner.</li><li><span class="stap">b</span> In een serieschakeling is er maar één weg voor de stroom. Als één lamp stukgaat, gaan dus alle lampen uit.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>De stekkerdoos</div>
   <div class="tekst">Op een stekkerdoos (230 V) staan een lamp van 529 Ω en een waterkoker van 26,5 Ω parallel. Bereken de stroom door elk toestel, de totale stroom en de vervangingsweerstand. Wat gebeurt er met de totale stroom als je ook een strijkijzer bijzet?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Teken eerst het schema. In parallel krijgt elk toestel 230 V: bereken de stroom per tak met de wet van Ohm. Tel daarna op.</p></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -223,6 +228,7 @@ const VRIJGAVE = {
   opl_4: false,              // oplossing oefening 4
   opl_5: false,              // oplossing oefening 5
   opl_6: false,              // oplossing oefening 6
+  opl_7: false,              // oplossing oefening 7
   opl_u1: false,             // oplossing uitdaging 1
   opl_u2: false,             // oplossing uitdaging 2
   opl_u3: false,             // oplossing uitdaging 3
