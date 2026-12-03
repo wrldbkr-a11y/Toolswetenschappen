@@ -81,7 +81,11 @@ def main():
         for ov, idx in delen:
             for i in idx:
                 k, ds = OV[ov][i]
-                groepen.append((TITEL.get((ov, i)) or kop_schoon(k), ds))
+                kop = TITEL.get((ov, i)) or kop_schoon(k)
+                if groepen and groepen[-1][0] == kop:          # zelfde paragraaf uit twee overzichten: samenvoegen
+                    groepen[-1] = (kop, groepen[-1][1] + ds)
+                else:
+                    groepen.append((kop, ds))
         assert s.count(anker) >= 1, (naam, anker)
         s = s.replace(anker, anker + paneel(groepen), 1)
         p.write_text(voeg_toe(s, naam), encoding='utf-8')
