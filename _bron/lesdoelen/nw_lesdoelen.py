@@ -17,7 +17,7 @@ from vinkjes import voeg_toe
 OV = json.loads((HIER / 'nw_overzichten.json').read_text(encoding='utf-8'))
 
 # vaste titels voor koppen die in het overzicht algemeen zijn
-TITEL = {('3dec', 12): '2 Effect van een kracht', ('3jun', 0): '1 Rekenen in de fysica',
+TITEL = {('3dec', 12): '2.1 Effect van een kracht', ('3jun', 0): '1 Rekenen in de fysica',
          ('4dec', 0): '1 Druk bij vaste stoffen', ('5dec', 13): 'Wet van Ohm in gemengde schakelingen'}
 
 # tool: (anker, [(overzicht, [indexen])])
