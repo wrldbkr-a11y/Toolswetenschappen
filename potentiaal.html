@@ -2896,5 +2896,62 @@ window.mlVeld=veld; window.mlTeken=()=>tekenMl();
 })();
 </script>
 <!--/vinkjes-->
+<!--herhaal-->
+<style>
+.hh{max-width:1180px;margin:14px auto 0;padding:0 24px;display:grid;gap:10px}
+.hh-vk{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.5}
+.hh-vk b{display:block;margin-bottom:2px}.hh-vk ul{margin:0;padding-left:20px}
+.hh-wjn{border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px;background:#fff}
+.hh-wjn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:700}
+.hh-wjn>summary::-webkit-details-marker{display:none}
+.hh-pijl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#64748B;color:#fff;font-size:12px;transition:transform .2s}
+.hh-wjn[open] .hh-pijl{transform:rotate(90deg)}
+.hh-hint{font-weight:500;font-size:13px;opacity:.75}
+.hh-v{margin:12px 0 4px;font-weight:600;font-size:14.5px}
+.hh-o{display:flex;flex-wrap:wrap;gap:6px}
+.hh-o button{padding:7px 11px;border:1px solid #D3DCE5;border-radius:8px;background:#fff;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.hh-o button.goed{background:#E8F5EC;border-color:#1F7A4A}.hh-o button.fout{background:#FDECEC;border-color:#c0392b}
+.hh-u{font-size:14px;line-height:1.5;margin-top:6px}.hh-u b.j{color:#1F7A4A}.hh-u b.n{color:#b42318}
+.hh-vs{background:#F5F3FF;border-left:4px solid #7C3AED;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:14.5px;line-height:1.5}
+.hh-vs .kop{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6D28D9;margin-bottom:2px}
+.hh-vs .hh-o{margin-top:6px}
+.hh-vs .toon{margin-top:8px;padding:6px 10px;border-radius:8px;border:1px solid #7C3AED;background:#fff;color:#6D28D9;font:inherit;font-weight:600;cursor:pointer}
+body.bord .hh{display:none}
+@media print{.hh-wjn,.hh-vs{display:none}}
+</style>
+<script type="application/json" id="hh-data">{"vk": ["Elektrisch veld: E = F / Q, en in een homogeen veld E = U / d (hoofdstuk 3).", "Potentiële gravitationele energie E<sub>pot<\/sub> = m · g · h en arbeid W = F · Δx (4de jaar)."], "wjn": [["Tussen twee platen staat 100 V. Ze staan 0,05 m uit elkaar. Hoe groot is E?", ["2000 N/C", "5 N/C", "20 N/C"], 0, "E = U / d = 100 V / 0,05 m = 2000 N/C."], ["In welke richting werkt de kracht op een proton in een elektrisch veld?", ["in de zin van E", "tegen E in", "loodrecht op E"], 0, "Een positieve lading voelt een kracht mee met E. Een negatieve lading tegen E in."], ["Een kracht van 2 N verplaatst een voorwerp 3 m in de zin van de kracht. Hoe groot is de arbeid?", ["6 J", "1,5 J", "5 J"], 0, "W = F · Δx = 2 N · 3 m = 6 J."]], "vs": []}</script>
+<script>
+(function(){
+  const D=JSON.parse(document.getElementById('hh-data').textContent);
+  function knoppen(opts){ const v=opts.map((o,j)=>j); for(let i=v.length-1;i>0;i--){ const r=Math.floor(Math.random()*(i+1)); [v[i],v[r]]=[v[r],v[i]]; }
+    return v.map((j,p)=>'<button type="button" data-j="'+j+'">'+'ABC'[p]+'. '+opts[j]+'</button>').join(''); }
+  function vraagHTML(q,i,pre){ return '<p class="hh-v">'+q[0]+'</p><div class="hh-o" data-k="'+pre+i+'">'+knoppen(q[1])+'</div><div class="hh-u"></div>'; }
+  const blok=document.createElement('section'); blok.className='hh';
+  let h='';
+  if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
+  blok.innerHTML=h;
+  const ld3=document.getElementById('ld3');
+  const anker=document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
+  if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
+  if(h&&anker) anker.insertAdjacentElement('afterend',blok);
+  blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
+    const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];
+    [...box.children].forEach(x=>{ if(+x.dataset.j===q[2]) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });
+    box.nextElementSibling.innerHTML=(ok?'<b class="j">Juist!</b> ':'<b class="n">Niet juist.</b> ')+q[3]; });
+  (D.vs||[]).forEach(v=>{
+    const kop=[...document.querySelectorAll('h2,h3,h4')].find(x=>x.textContent.trim().startsWith(v[0])); if(!kop) return;
+    const d=document.createElement('div'); d.className='hh-vs';
+    d.innerHTML='<span class="kop">Voorspel eerst</span>'+v[1]+'<div class="hh-o">'+knoppen(v[2])+'</div><div class="hh-u"></div>';
+    kop.insertAdjacentElement('afterend',d);
+    const box=d.querySelector('.hh-o'), u=d.querySelector('.hh-u');
+    box.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||box.dataset.klaar) return; box.dataset.klaar=1; b.classList.add('gekozen'); b.style.borderColor='#7C3AED'; b.style.background='#EDE9FE';
+      u.innerHTML='Je koos <b>'+b.textContent.charAt(0)+'</b>. Probeer het nu uit hieronder. Klopte je voorspelling? <button type="button" class="toon">Toon de uitleg</button>';
+      u.querySelector('.toon').onclick=()=>{ [...box.children].forEach(x=>{ if(+x.dataset.j===v[3]) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });
+        u.innerHTML=(+b.dataset.j===v[3]?'<b class="j">Juist voorspeld!</b> ':'<b class="n">Niet wat je dacht.</b> ')+v[4]; }; });
+  });
+})();
+</script>
+<!--/herhaal-->
 </body>
 </html>
