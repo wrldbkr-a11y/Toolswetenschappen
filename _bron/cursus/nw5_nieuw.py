@@ -211,3 +211,6 @@ c = dict(C['schakelingen']); c['begrip'] = c['extra']
 BM.SJABLOON = SJ_STD
 LD = '<p>Na dit hoofdstuk kan je:</p><ul class="doelen">' + ''.join(f'<li>{d}</li>' for d in doelen) + '</ul>'
 pagina(bestand, eyebrow, titel, intro + INTRO_EXTRA, LD, voork, delen, oefs, kader('Samenvatting', samenv), c)
+
+# ---- Thema 3 Elektromagnetisme en Thema 4 Kernfysica
+exec(open(B_ + 'nw5_t34.py', encoding='utf-8').read())

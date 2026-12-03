@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radioactiviteit in de maatschappij</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 5de jaar · Thema 4 Kernfysica · Hoofdstuk 3</div>
+  <h1>Radioactiviteit in de maatschappij</h1>
+  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-5wet.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="kernfysica.html#r1">Kernfysica</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li><b>Halveringstijd</b> en <b>activiteit</b> (hoofdstuk 2).</li><li>α, β en γ: ioniserend en doordringend vermogen (hoofdstuk 2).</li><li>Massadefect en <b>E = m · c²</b> (hoofdstuk 2).</li><li>Energie in J; massa in kg.</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>voorbeelden geven van <b>natuurlijke</b> en <b>kunstmatige</b> radioactiviteit;</li><li>het verschil uitleggen tussen <b>bestraling</b> en <b>besmetting</b>;</li><li>het verschil beschrijven tussen <b>geabsorbeerde</b>, <b>equivalente</b> en <b>effectieve dosis</b>;</li><li>beschrijven hoe je je beschermt tegen ioniserende straling;</li><li>de formule van de halveringstijd toepassen bij <b>datering</b>;</li><li>het verschil uitleggen tussen <b>kernfusie</b> en <b>kernfissie</b>, met toepassingen en de beperkingen van een fusiereactor;</li><li>berekenen dat de totale rustenergie daalt bij kernsplijting;</li><li>de link leggen tussen kernfysica en andere STEM-domeinen (vreedzame en oorlogstoepassingen).</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Radioactiviteit rondom ons</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Noem een bron van natuurlijke straling.</span> <span class="antw">→ radon, kosmische straling, kalium-40</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Radon inademen: bestraling of besmetting?</span> <span class="antw">→ besmetting</span></li><li><span class="wb">CT-scan?</span> <span class="antw">→ bestraling</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Bestraling: word je radioactief?</span> <span class="antw">→ nee</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Je krijgt elke dag een beetje straling, vooral uit de natuur. Bij bestraling word je niet radioactief, bij besmetting draag je de bron mee.</div><table class="vb grid"><tr><th>Bron</th><th>Voorbeelden</th></tr><tr><td><b>natuurlijk</b></td><td>radon uit de bodem (vooral in de Ardennen), kosmische straling, kalium-40 in voedsel en in je lichaam, gesteenten</td></tr><tr><td><b>kunstmatig</b></td><td>medische beeldvorming en bestraling, kerncentrales, kernproeven en ongevallen (Tsjernobyl, Fukushima)</td></tr></table>
+<div class="kader"><div class="kop">Ken dit · Bestraling en besmetting</div><ul><li><b>Bestraling</b>: straling van een bron buiten je lichaam bereikt je. Je wordt <b>niet</b> radioactief. Ga je weg, dan stopt het.</li><li><b>Besmetting</b>: radioactieve stof komt <b>op</b> of <b>in</b> je lichaam (inademen, inslikken, op je huid). Je blijft bestraald tot de stof weg of vervallen is.</li></ul></div>
+<p><b>Uitgewerkt voorbeeld · Radon in de kelder.</b> Waarom raadt men aan om een kelder in de Ardennen goed te verluchten?</p><ol><li><b>Bron:</b> uit de bodem ontsnapt radongas (uit de vervalreeks van uranium).</li><li><b>Besmetting:</b> je ademt radon in; het vervalt in je longen met α-straling.</li><li><b>Verluchten:</b> zo daalt de hoeveelheid radon in de lucht.</li></ol><a class="toolknop" href="kernfysica.html#r1" target="_blank" rel="noopener">▶ Vergelijk bestraling en besmetting in de tool</a><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Word je radioactief van een röntgenfoto?<br>2. Waarom is besmetting gevaarlijker dan bestraling?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Nee: dat is bestraling. Er komt geen radioactieve stof in je lichaam.</li><li><span class="stap">2</span> De bron zit in je lichaam en blijft je bestralen, ook α-straling die binnenin veel schade doet.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Dosis en bescherming</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Eenheid van energie?</span> <span class="antw">→ joule</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Eenheid effectieve dosis?</span> <span class="antw">→ sievert (Sv)</span></li><li><span class="wb">w<sub>R</sub> van γ?</span> <span class="antw">→ 1</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Geabsorbeerde dosis = …</span> <span class="antw">→ energie per kg</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Niet elke straling en niet elk orgaan is even gevoelig. Daarom reken je in drie stappen van energie naar effectieve dosis.</div><div class="kader"><div class="kop">Ken dit · Drie dosissen</div><ul><li><b>Geabsorbeerde dosis</b>: <span class="fm">D = <span class="fr"><span>E</span><span>m</span></span></span>, in <b>gray (Gy)</b>: de energie per kg weefsel.</li><li><b>Equivalente dosis</b>: H = w<sub>R</sub> · D, in <b>sievert (Sv)</b>. w<sub>R</sub> zegt hoe schadelijk de straling is (γ en β: 1, α: 20).</li><li><b>Effectieve dosis</b>: E = w<sub>T</sub> · H, in Sv. w<sub>T</sub> zegt hoe gevoelig het orgaan is (longen 0,12, schildklier 0,04, hele lichaam 1).</li></ul></div>
+<p>In België krijg je gemiddeld ongeveer 4 mSv per jaar, de helft natuurlijk en de helft door medische onderzoeken.</p>
+<div class="kader"><div class="kop">Ken dit · Bescherm je</div><ul><li><b>Afstand</b>: hoe verder, hoe minder straling.</li><li><b>Tijd</b>: zo kort mogelijk.</li><li><b>Afscherming</b>: lood, beton, water.</li><li>Niet eten, drinken of roken waar radioactieve stoffen zijn: vermijd besmetting.</li></ul></div>
+<p><b>Uitgewerkt voorbeeld · Een longfoto.</b> Bij een longfoto krijgen de longen (1,0 kg) 0,10 mJ van X-straling. Bereken D, H en E.</p><ol><li><b>D:</b> D = <span class="fr"><span>E</span><span>m</span></span> = 0,10 · 10⁻³ J / 1,0 kg = 0,10 mGy.</li><li><b>H:</b> X-straling: w<sub>R</sub> = 1 → H = 0,10 mSv.</li><li><b>E:</b> longen: w<sub>T</sub> = 0,12 → E = 0,012 mSv.</li></ol><a class="toolknop" href="kernfysica.html#r2" target="_blank" rel="noopener">▶ Bereken een dosis in de tool</a><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom heeft α-straling een w<sub>R</sub> van 20?<br>2. Noem drie manieren om je te beschermen.</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> α ioniseert heel sterk: dezelfde energie doet veel meer schade.</li><li><span class="stap">2</span> Afstand houden, de tijd beperken, afschermen.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Dateringstechnieken</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">(½)² = …</span> <span class="antw">→ ¼</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">¼ over: aantal T½?</span> <span class="antw">→ 2</span></li><li><span class="wb">T½ van C-14?</span> <span class="antw">→ 5730 jaar</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Datering gebruikt …</span> <span class="antw">→ de halveringstijd</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Met de halveringstijd bereken je hoe oud iets is.</div><div class="kader"><div class="kop">Ken dit · Datering</div><ul><li><b>Koolstof-14</b> (T<sub>½</sub> = 5730 jaar): levende wezens nemen C-14 op. Na de dood vervalt het. Uit het deel dat overblijft, bereken je de ouderdom (tot ongeveer 50 000 jaar).</li><li><b>Gesteenten</b>: met uranium-238 of kalium-40 (halveringstijden van miljarden jaren).</li></ul><p>N = N<sub>0</sub> · (½)<sup>t / T½</sup></p></div>
+<p>Voorbeeld: een bot bevat nog ¼ van het C-14 van een levend wezen. Dat is 2 halveringstijden: 2 · 5730 = 11 460 jaar oud.</p><p><b>Uitgewerkt voorbeeld · Een mummie.</b> Een mummie bevat nog 70 % van het C-14 van een levend wezen. Hoe oud is ze ongeveer?</p><ol><li><b>Vergelijken:</b> ½ = 50 % hoort bij 5730 jaar; 70 % is minder dan één halveringstijd.</li><li><b>Formule:</b> 0,70 = (½)<sup>t / 5730</sup> → t = 5730 · log 0,70 / log 0,5.</li><li><b>Rekenen:</b> t ≈ 2,9 · 10³ jaar.</li></ol><div class="denk" data-vrij="denk_103">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom kan je met C-14 geen dinosaurussen dateren?<br>2. Waarmee dateer je gesteenten?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Na 65 miljoen jaar is er geen meetbare hoeveelheid C-14 meer over.</li><li><span class="stap">2</span> Met isotopen met een heel lange halveringstijd, zoals U-238.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel4" data-vrij="deel4">
+<h2><span class="nr">4</span>Energie uit atoomkernen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">E = …</span> <span class="antw">→ m · c²</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Zon: fissie of fusie?</span> <span class="antw">→ fusie</span></li><li><span class="wb">Kerncentrale Doel?</span> <span class="antw">→ fissie</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Wat daalt bij fissie en fusie?</span> <span class="antw">→ de totale rustenergie</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Bij fissie splijt een zware kern, bij fusie smelten lichte kernen samen. In beide gevallen verdwijnt massa: die wordt energie.</div><div class="kader"><div class="kop">Ken dit · Kernfissie en kernfusie</div><ul><li><b>Kernfissie</b>: een zware kern (U-235) splijt na het opnemen van een neutron in twee middelzware kernen en 2 à 3 neutronen. Die neutronen kunnen nieuwe kernen splijten: een <b>kettingreactie</b>.</li><li><b>Kernfusie</b>: twee lichte kernen smelten samen tot een zwaardere (bv. D + T → He + n).</li><li>In beide gevallen <b>daalt de totale rustenergie</b>: dat verschil komt vrij.</li></ul></div>
+<figure class="figuur"><svg viewBox="0 0 620 220" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="220" fill="#fff"/><circle cx="40" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="50" y1="110" x2="99.6" y2="110.0" stroke="#1D2A36" stroke-width="1.0" stroke-linecap="round"/><path d="M110.0,110.0 L98.1,115.3 L98.1,104.7Z" fill="#1D2A36"/><circle cx="160.0" cy="110.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="155.6" cy="114.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="160.7" cy="101.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="118.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="148.2" cy="107.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.3" cy="102.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="156.2" cy="124.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="152.7" cy="95.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="175.9" cy="115.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="143.4" cy="116.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="168.0" cy="92.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="165.9" cy="129.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.0" cy="99.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="181.1" cy="105.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="147.1" cy="128.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="157.0" cy="87.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.3" cy="125.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="135.3" cy="111.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="92.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="158.8" cy="136.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.8" cy="89.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="187.2" cy="113.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="136.9" cy="126.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="174.6" cy="135.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="131.4" cy="100.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="187.8" cy="97.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="147.9" cy="138.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="149.3" cy="80.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="188.6" cy="125.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="128.2" cy="118.3" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="160" y="175" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">U-235</text><line x1="215" y1="110" x2="264.6" y2="110.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M275.0,110.0 L263.1,115.3 L263.1,104.7Z" fill="#1D2A36"/><circle cx="330.0" cy="70.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="74.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="61.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="78.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="67.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="62.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="84.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="55.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="75.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="76.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="52.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="89.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="59.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="65.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="317.1" cy="88.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="327.0" cy="47.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="348.3" cy="85.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="305.3" cy="71.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="120" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Ba-141</text><circle cx="330.0" cy="160.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="164.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="151.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="168.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="157.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="152.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="174.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="145.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="165.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="166.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="142.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="179.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="149.6" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="155.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="205" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Kr-92</text><line x1="390" y1="110" x2="442.0" y2="66.7" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,60.0 L444.3,71.7 L437.5,63.5Z" fill="#1D2A36"/><circle cx="460" cy="60" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="390" y1="110" x2="439.6" y2="110.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,110.0 L438.1,115.3 L438.1,104.7Z" fill="#1D2A36"/><circle cx="460" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="390" y1="110" x2="442.0" y2="153.3" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,160.0 L437.5,156.5 L444.3,148.3Z" fill="#1D2A36"/><circle cx="460" cy="160" r="7" fill="#94a3b8" stroke="#1D2A36"/><text x="460" y="200" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 neutronen</text></svg><figcaption>Een neutron splijt U-235 in barium-141 en krypton-92. Er komen 3 neutronen vrij.</figcaption></figure>
+<p>De <b>zon</b> is de belangrijkste fusiereactor voor ons: ze fuseert waterstof tot helium. Op aarde wil men fusie gebruiken (ITER in Frankrijk), maar het is moeilijk: je hebt meer dan 100 miljoen °C nodig, het hete plasma moet je met sterke magneetvelden insluiten en geen materiaal mag het raken. <b>Kerncentrales</b> (Doel, Tihange) gebruiken fissie.</p>
+<p><b>Uitgewerkt voorbeeld · Waarom energie?</b> Waarom komt er energie vrij als U-235 splijt?</p><ol><li><b>Bindingsenergie:</b> de middelzware brokstukken hebben een grotere specifieke bindingsenergie.</li><li><b>Massa:</b> de totale rustenergie (en dus massa) van de producten is kleiner.</li><li><b>Energie:</b> het verschil komt vrij volgens E = m · c², ongeveer 200 MeV per splijting.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> <b>Fissie</b> = splijten (zwaar), <b>fusie</b> = samensmelten (licht). Verwar ze niet.</div><a class="toolknop" href="kernfysica.html#r4" target="_blank" rel="noopener">▶ Bekijk fissie en fusie in de tool</a><div class="denk" data-vrij="denk_104">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom is kernfusie op aarde zo moeilijk?<br>2. Wat is een kettingreactie?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Je hebt een temperatuur van meer dan 100 miljoen °C nodig en het plasma moet je met magneetvelden insluiten.</li><li><span class="stap">2</span> De vrijgekomen neutronen splijten nieuwe kernen, die weer neutronen vrijmaken.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel5" data-vrij="deel5">
+<h2><span class="nr">5</span>Toepassingen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is een tracer?</span> <span class="antw">→ een radioactieve stof die je volgt</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Radiotherapie: doel?</span> <span class="antw">→ kankercellen doden</span></li><li><span class="wb">Lasnaden controleren: welke straling?</span> <span class="antw">→ γ</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Noem een oorlogstoepassing.</span> <span class="antw">→ kernwapens</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Kernfysica wordt gebruikt in de geneeskunde, de industrie en het onderzoek, maar ook in wapens.</div><table class="vb grid"><tr><th>Toepassing</th><th>Hoe?</th></tr><tr><td>radioactieve tracers</td><td>een kleine hoeveelheid radioactieve stof volgen in het lichaam (Tc-99m) of in een leiding (lekken opsporen)</td></tr><tr><td>radiotherapie</td><td>kankercellen doden met gerichte straling</td></tr><tr><td>X-stralentomografie (CT-scan)</td><td>veel röntgenfoto’s uit verschillende hoeken geven een 3D-beeld</td></tr><tr><td>doorstraling</td><td>lassen in pijpleidingen controleren met γ-straling; voedsel bestralen om bacteriën te doden</td></tr><tr><td>kwaliteitsmetingen</td><td>de dikte van papier of metaal meten met β-straling</td></tr><tr><td>neutronenactiveringsanalyse</td><td>een stof met neutronen bestralen en de straling meten: zo vind je welke elementen erin zitten (bv. bij kunst of forensisch onderzoek)</td></tr><tr><td>kernwapens</td><td>een ongecontroleerde kettingreactie (Hiroshima en Nagasaki, 1945)</td></tr></table>
+<p><b>Uitgewerkt voorbeeld · Een PET-scan.</b> Bij een PET-scan krijgt een patiënt suiker met fluor-18 (T<sub>½</sub> = 110 min). Waarom deze stof?</p><ol><li><b>Tracer:</b> kankercellen nemen veel suiker op: daar hoopt de stof zich op.</li><li><b>Straling:</b> F-18 zendt β⁺ uit; die geeft γ-straling die de scanner meet.</li><li><b>Korte T½:</b> na een dag is de stof bijna helemaal vervallen.</li></ol><a class="toolknop" href="kernfysica.html#r5" target="_blank" rel="noopener">▶ Bekijk toepassingen in de tool</a><div class="denk" data-vrij="denk_105">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom bestraalt men voedsel?<br>2. Wat doet neutronenactiveringsanalyse?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Om bacteriën te doden; het voedsel wordt zelf niet radioactief.</li><li><span class="stap">2</span> Ze bepaalt welke elementen in een stof zitten, door die met neutronen te bestralen.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Tekenen: kernfusie</div>
+  <div class="tekst">Een deuteriumkern (D) en een tritiumkern (T) fuseren tot een heliumkern en een deeltje. Teken de producten in de kader: protonen rood, neutronen grijs. Welk deeltje komt vrij?<figure class="figuur"><svg viewBox="0 0 600 180" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="180" fill="#fff"/><circle cx="70.0" cy="90.0" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="63.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="70" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">D</text><text x="120" y="96" fill="#1D2A36" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><circle cx="170.0" cy="90.0" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="163.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.2" cy="76.7" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="170" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">T</text><line x1="220" y1="90" x2="279.6" y2="90.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M290.0,90.0 L278.1,95.3 L278.1,84.7Z" fill="#1D2A36"/><rect x="320" y="40" width="200" height="100" rx="8" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Tellen</span> links: 2 p en 3 n</li><li><span class="stap">He-4</span> 2 p en 2 n</li><li><span class="stap">Over</span> 1 neutron</li></ol><figure class="oplfig"><svg viewBox="0 0 600 180" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="180" fill="#fff"/><circle cx="70.0" cy="90.0" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="63.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="70" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">D</text><text x="120" y="96" fill="#1D2A36" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><circle cx="170.0" cy="90.0" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="163.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.2" cy="76.7" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="170" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">T</text><line x1="220" y1="90" x2="279.6" y2="90.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M290.0,90.0 L278.1,95.3 L278.1,84.7Z" fill="#1D2A36"/><circle cx="360.0" cy="90.0" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="353.0" cy="96.4" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="361.2" cy="76.7" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="369.9" cy="103.0" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="360" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">He-4</text><text x="410" y="96" fill="#1D2A36" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><circle cx="460" cy="90" r="11" fill="#94a3b8" stroke="#1D2A36"/><text x="460" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">n</text></svg><figcaption></figcaption></figure><div class="besluit">D + T → He-4 + n.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: de kettingreactie</div>
+  <div class="tekst">Teken hoe de drie vrijgekomen neutronen elk een nieuwe U-235-kern kunnen splijten. Waarom groeit de reactie zo snel? Hoe houdt een kerncentrale ze onder controle?<figure class="figuur"><svg viewBox="0 0 620 220" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="220" fill="#fff"/><circle cx="40" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="50" y1="110" x2="99.6" y2="110.0" stroke="#1D2A36" stroke-width="1.0" stroke-linecap="round"/><path d="M110.0,110.0 L98.1,115.3 L98.1,104.7Z" fill="#1D2A36"/><circle cx="160.0" cy="110.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="155.6" cy="114.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="160.7" cy="101.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="118.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="148.2" cy="107.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.3" cy="102.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="156.2" cy="124.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="152.7" cy="95.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="175.9" cy="115.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="143.4" cy="116.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="168.0" cy="92.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="165.9" cy="129.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.0" cy="99.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="181.1" cy="105.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="147.1" cy="128.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="157.0" cy="87.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.3" cy="125.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="135.3" cy="111.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="92.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="158.8" cy="136.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.8" cy="89.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="187.2" cy="113.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="136.9" cy="126.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="174.6" cy="135.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="131.4" cy="100.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="187.8" cy="97.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="147.9" cy="138.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="149.3" cy="80.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="188.6" cy="125.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="128.2" cy="118.3" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="160" y="175" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">U-235</text><line x1="215" y1="110" x2="264.6" y2="110.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M275.0,110.0 L263.1,115.3 L263.1,104.7Z" fill="#1D2A36"/><circle cx="330.0" cy="70.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="74.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="61.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="78.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="67.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="62.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="84.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="55.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="75.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="76.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="52.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="89.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="59.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="65.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="317.1" cy="88.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="327.0" cy="47.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="348.3" cy="85.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="305.3" cy="71.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="120" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Ba-141</text><circle cx="330.0" cy="160.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="164.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="151.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="168.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="157.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="152.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="174.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="145.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="165.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="166.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="142.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="179.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="149.6" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="155.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="205" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Kr-92</text><line x1="390" y1="110" x2="442.0" y2="66.7" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,60.0 L444.3,71.7 L437.5,63.5Z" fill="#1D2A36"/><circle cx="460" cy="60" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="390" y1="110" x2="439.6" y2="110.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,110.0 L438.1,115.3 L438.1,104.7Z" fill="#1D2A36"/><circle cx="460" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="390" y1="110" x2="442.0" y2="153.3" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,160.0 L437.5,156.5 L444.3,148.3Z" fill="#1D2A36"/><circle cx="460" cy="160" r="7" fill="#94a3b8" stroke="#1D2A36"/><text x="460" y="200" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 neutronen</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Groei</span> 1 → 3 → 9 → 27 … splijtingen</li><li><span class="stap">Controle</span> regelstaven nemen neutronen op: gemiddeld splijt elk neutron precies één nieuwe kern</li></ol><figure class="oplfig"><svg viewBox="0 0 620 220" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="220" fill="#fff"/><circle cx="40" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="50" y1="110" x2="99.6" y2="110.0" stroke="#1D2A36" stroke-width="1.0" stroke-linecap="round"/><path d="M110.0,110.0 L98.1,115.3 L98.1,104.7Z" fill="#1D2A36"/><circle cx="160.0" cy="110.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="155.6" cy="114.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="160.7" cy="101.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="118.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="148.2" cy="107.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.3" cy="102.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="156.2" cy="124.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="152.7" cy="95.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="175.9" cy="115.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="143.4" cy="116.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="168.0" cy="92.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="165.9" cy="129.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.0" cy="99.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="181.1" cy="105.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="147.1" cy="128.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="157.0" cy="87.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.3" cy="125.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="135.3" cy="111.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="92.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="158.8" cy="136.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="142.8" cy="89.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="187.2" cy="113.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="136.9" cy="126.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="166.3" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="174.6" cy="135.5" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="131.4" cy="100.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="187.8" cy="97.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="147.9" cy="138.7" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="149.3" cy="80.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="188.6" cy="125.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="128.2" cy="118.3" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="178.1" cy="81.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="160" y="175" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">U-235</text><line x1="215" y1="110" x2="264.6" y2="110.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M275.0,110.0 L263.1,115.3 L263.1,104.7Z" fill="#1D2A36"/><circle cx="330.0" cy="70.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="74.1" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="61.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="78.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="67.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="62.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="84.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="55.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="75.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="76.9" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="52.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="89.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="59.6" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="65.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="317.1" cy="88.4" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="327.0" cy="47.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="348.3" cy="85.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="305.3" cy="71.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="120" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Ba-141</text><circle cx="330.0" cy="160.0" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="325.6" cy="164.1" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="330.7" cy="151.5" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="336.3" cy="168.2" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="318.2" cy="157.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="341.3" cy="152.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="326.2" cy="174.2" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="322.7" cy="145.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="345.9" cy="165.8" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="313.4" cy="166.9" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="338.0" cy="142.8" r="7" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="335.9" cy="179.0" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="312.0" cy="149.6" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="351.1" cy="155.4" r="7" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="330" y="205" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Kr-92</text><line x1="390" y1="110" x2="442.0" y2="66.7" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,60.0 L444.3,71.7 L437.5,63.5Z" fill="#1D2A36"/><circle cx="460" cy="60" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="470" y1="60" x2="499.6" y2="60.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M510.0,60.0 L498.1,65.3 L498.1,54.7Z" fill="#1D2A36"/><circle cx="545.0" cy="60.0" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="541.8" cy="62.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="545.5" cy="54.0" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="549.5" cy="65.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="536.6" cy="58.5" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="553.1" cy="54.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="542.3" cy="70.1" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="539.8" cy="49.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="556.4" cy="64.2" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="533.1" cy="64.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="550.7" cy="47.7" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="590" y="64" fill="#1D2A36" font-size="9" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">U-235</text><line x1="390" y1="110" x2="439.6" y2="110.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,110.0 L438.1,115.3 L438.1,104.7Z" fill="#1D2A36"/><circle cx="460" cy="110" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="470" y1="110" x2="499.6" y2="110.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M510.0,110.0 L498.1,115.3 L498.1,104.7Z" fill="#1D2A36"/><circle cx="545.0" cy="110.0" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="541.8" cy="112.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="545.5" cy="104.0" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="549.5" cy="115.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="536.6" cy="108.5" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="553.1" cy="104.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="542.3" cy="120.1" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="539.8" cy="99.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="556.4" cy="114.2" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="533.1" cy="114.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="550.7" cy="97.7" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="590" y="114" fill="#1D2A36" font-size="9" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">U-235</text><line x1="390" y1="110" x2="442.0" y2="153.3" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M450.0,160.0 L437.5,156.5 L444.3,148.3Z" fill="#1D2A36"/><circle cx="460" cy="160" r="7" fill="#94a3b8" stroke="#1D2A36"/><line x1="470" y1="160" x2="499.6" y2="160.0" stroke="#1D2A36" stroke-width="0.8" stroke-linecap="round"/><path d="M510.0,160.0 L498.1,165.3 L498.1,154.7Z" fill="#1D2A36"/><circle cx="545.0" cy="160.0" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="541.8" cy="162.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="545.5" cy="154.0" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="549.5" cy="165.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="536.6" cy="158.5" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="553.1" cy="154.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="542.3" cy="170.1" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="539.8" cy="149.9" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="556.4" cy="164.2" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="533.1" cy="164.9" r="5" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="550.7" cy="147.7" r="5" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="590" y="164" fill="#1D2A36" font-size="9" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">U-235</text><text x="460" y="200" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 neutronen</text></svg><figcaption></figcaption></figure><div class="besluit">In een kerncentrale blijft de kettingreactie constant.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Bestraling of besmetting?</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>Je krijgt een röntgenfoto van je arm.</li><li>Je ademt radon in in een kelder.</li><li>Je eet paddenstoelen met radioactief cesium.</li><li>Een lasser wordt bestraald bij een controle met γ-straling.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> bestraling</li><li><span class="stap">b</span> besmetting</li><li><span class="stap">c</span> besmetting</li><li><span class="stap">d</span> bestraling</li></ol><div class="besluit">Zit de stof in of op je lichaam? Dan is het besmetting.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Dosis</div>
+  <div class="tekst">Een long van 1,0 kg absorbeert 2,0 mJ energie van α-straling.<ol class="deelvragen" type="a"><li>Bereken de geabsorbeerde dosis.</li><li>Bereken de equivalente dosis (w<sub>R</sub> = 20).</li><li>Bereken de effectieve dosis (w<sub>T</sub> = 0,12).</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> D = 2,0 · 10⁻³ J / 1,0 kg = 2,0 mGy</li><li><span class="stap">b</span> H = 20 · 2,0 = 40 mSv</li><li><span class="stap">c</span> E = 0,12 · 40 = 4,8 mSv</li></ol><div class="besluit">E = 4,8 mSv: evenveel als een jaar gemiddelde achtergrond.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Datering</div>
+  <div class="tekst">In een stuk hout uit een graf is nog ⅛ van het C-14 over. Hoe oud is het hout?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Aantal T½</span> ⅛ = (½)³: 3 halveringstijden</li><li><span class="stap">Leeftijd</span> 3 · 5730 = 17 190 jaar</li></ol><div class="besluit">Ongeveer 17 000 jaar.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Rustenergie bij fissie</div>
+  <div class="tekst">Bij één splijting van U-235 verdwijnt 0,20 u massa. Bereken de energie in MeV en in J.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">MeV</span> 0,20 · 931,4938 = 1,9 · 10² MeV</li><li><span class="stap">J</span> 1,9 · 10⁸ · 1,60 · 10⁻¹⁹ = 3,0 · 10⁻¹¹ J</li></ol><div class="besluit">Ongeveer 190 MeV per splijting.</div></div>
+</div><a class="toolknop" href="kernfysica.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Ötzi</div>
+  <div class="tekst">In het lichaam van Ötzi, de ijsmummie uit de Alpen, zit nog ongeveer 53 % van het oorspronkelijke C-14. Bereken hoe oud hij is. Waarom kan je de exacte ouderdom van één bot niet tot op het jaar bepalen?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Schrijf N / N₀ = (½)<sup>t / T½</sup> en neem van beide kanten de logaritme. Gebruik tot slot wat je weet over stochastische processen.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Formule</span> t = 5730 · log 0,53 / log 0,5</li><li><span class="stap">Rekenen</span> t ≈ 5,2 · 10³ jaar</li><li><span class="stap">Onzekerheid</span> verval is stochastisch en de meting heeft een foutenmarge</li></ol><div class="besluit">Ötzi is ongeveer 5200 jaar oud.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Een kerncentrale</div>
+  <div class="tekst">Een kerncentrale levert 1000 MW elektrisch vermogen met een rendement van 33 %. Hoeveel splijtingen (200 MeV elk) gebeuren er per seconde? Hoeveel massa verdwijnt er per dag?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Gebruik rendement (4de jaar) en E = m · c².</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Vermogen</span> thermisch: 1000 / 0,33 = 3,0 · 10⁹ W</li><li><span class="stap">Splijtingen</span> 200 MeV = 3,2 · 10⁻¹¹ J → 3,0 · 10⁹ / 3,2 · 10⁻¹¹ = 9,4 · 10¹⁹ per seconde</li><li><span class="stap">Massa</span> E per dag = 3,0 · 10⁹ · 86 400 = 2,6 · 10¹⁴ J → m = E / c² = 2,9 · 10⁻³ kg</li></ol><div class="besluit">Ongeveer 3 g massa per dag wordt energie.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Een besmette werknemer</div>
+  <div class="tekst">Een werknemer slikt per ongeluk jodium-131 in (T<sub>½</sub> = 8 dagen). Leg uit waarom men hem kaliumjodide geeft, en hoe lang het duurt tot de activiteit tot 1/16 gedaald is.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Kaliumjodide</span> de schildklier zit vol met gewoon jodium en neemt het radioactieve jodium niet meer op</li><li><span class="stap">Tijd</span> 1/16 = (½)⁴: 4 · 8 = 32 dagen</li></ol><div class="besluit">32 dagen; de schildklier wordt beschermd.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">natuurlijke radioactiviteit</th><td>straling uit de natuur: radon, kosmisch, kalium-40</td></tr><tr><th style="text-align:left;white-space:nowrap">kunstmatige radioactiviteit</th><td>door de mens: medisch, kerncentrales</td></tr><tr><th style="text-align:left;white-space:nowrap">bestraling</th><td>straling van een bron buiten het lichaam</td></tr><tr><th style="text-align:left;white-space:nowrap">besmetting</th><td>radioactieve stof op of in het lichaam</td></tr><tr><th style="text-align:left;white-space:nowrap">geabsorbeerde dosis</th><td><span class="fm">D = <span class="fr"><span>E</span><span>m</span></span></span>, in gray (Gy)</td></tr><tr><th style="text-align:left;white-space:nowrap">equivalente dosis</th><td>H = w<sub>R</sub> · D, in sievert (Sv)</td></tr><tr><th style="text-align:left;white-space:nowrap">effectieve dosis</th><td>E = w<sub>T</sub> · H, in sievert (Sv)</td></tr><tr><th style="text-align:left;white-space:nowrap">C-14-datering</th><td>ouderdom bepalen met het verval van koolstof-14</td></tr><tr><th style="text-align:left;white-space:nowrap">kernfissie</th><td>een zware kern splijt in twee middelzware kernen</td></tr><tr><th style="text-align:left;white-space:nowrap">kettingreactie</th><td>vrijgekomen neutronen splijten nieuwe kernen</td></tr><tr><th style="text-align:left;white-space:nowrap">kernfusie</th><td>lichte kernen smelten samen</td></tr><tr><th style="text-align:left;white-space:nowrap">tracer</th><td>radioactieve stof die je volgt in een lichaam of systeem</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p><b>Natuurlijke</b> radioactiviteit (radon, kosmisch, voedsel) en <b>kunstmatige</b> (medisch, kerncentrales). <b>Bestraling</b>: bron buiten het lichaam; <b>besmetting</b>: radioactieve stof op of in het lichaam.</p>
+<p><b>Dosis</b>: geabsorbeerd D = <span class="fr"><span>E</span><span>m</span></span> (Gy); equivalent H = w<sub>R</sub> · D (Sv); effectief E = w<sub>T</sub> · H (Sv). Bescherming: afstand, tijd, afscherming.</p>
+<p><b>Datering</b> met C-14 (5730 jaar) of U-238. <b>Fissie</b>: zware kern splijt (kerncentrale, kettingreactie). <b>Fusie</b>: lichte kernen smelten samen (zon, ITER). De totale rustenergie daalt: die energie komt vrij.</p>
+<p><b>Toepassingen</b>: tracers, radiotherapie, CT, doorstraling, diktemeting, neutronenactiveringsanalyse, kernwapens.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-radioactiviteit.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Radioactiviteit rondom ons
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // Dosis en bescherming
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  deel3: false,              // Dateringstechnieken
+  denk_103: false,           // antwoorden Test jezelf, deel 3
+  deel4: false,              // Energie uit atoomkernen
+  denk_104: false,           // antwoorden Test jezelf, deel 4
+  deel5: false,              // Toepassingen
+  denk_105: false,           // antwoorden Test jezelf, deel 5
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Radioactiviteit in de maatschappij · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Radioactiviteit in de maatschappij · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

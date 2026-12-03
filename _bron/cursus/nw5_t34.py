@@ -1,0 +1,715 @@
+# Cursus fysica 5Wet · Thema 3 Elektromagnetisme (H1-H3) en Thema 4 Kernfysica (H1-H3).
+# Wordt uitgevoerd aan het einde van nw5_nieuw.py (zelfde naamruimte: pagina, svg, t, pijl, punt, label, rooster, HK, oef_fig, oef_opl, hernummer ...).
+import math, re
+BM.SJABLOON = SJ_STD
+BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+D5 = lambda idee, vb, test, wb, letop=None, **kw: dict(idee=idee, vb=vb, test=test, wb=wb, letop=letop, **kw)
+def ttabel(kop, rijen):
+    return ('<table class="vb grid"><tr>' + ''.join(f'<td><b>{k}</b></td>' for k in kop) + '</tr>'
+            + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rijen) + '</table>')
+LD5 = lambda doelen: '<p>Na dit hoofdstuk kan je:</p><ul class="doelen">' + ''.join(f'<li>{d}</li>' for d in doelen) + '</ul>'
+VK5 = lambda *p: '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul>' + ''.join(f'<li>{x}</li>' for x in p) + '</ul>'
+SAM5 = lambda s: kader('Samenvatting', s)
+def OEF5(lijst, ref): return oefintro('') + hernummer(''.join(lijst)) + tool(*ref)
+NZ, ZZ, GRIJS5 = '#dc2626', '#2563eb', '#64748b'
+def vec(x1, y1, x2, y2, k): return pijl(x1, y1, x2, y2, k, 2.5)
+def ln(x1, y1, x2, y2, k=INK, b=2, dash=''):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{k}" stroke-width="{b}"' + (f' stroke-dasharray="{dash}"' if dash else '') + '/>'
+def kop(x, y, ang, k=INK, s=8):
+    """klein pijlpuntje op een veldlijn, ang in graden (richting)"""
+    a = math.radians(ang)
+    return (f'<path d="M{x + s*math.cos(a):.1f},{y + s*math.sin(a):.1f} L{x - s*math.cos(a) + s*0.6*math.sin(a):.1f},{y - s*math.sin(a) - s*0.6*math.cos(a):.1f} '
+            f'L{x - s*math.cos(a) - s*0.6*math.sin(a):.1f},{y - s*math.sin(a) + s*0.6*math.cos(a):.1f}Z" fill="{k}"/>')
+def in_uit(x, y, uit, k=INK, r=11):
+    """⊙ (uit het blad) of ⊗ (het blad in)"""
+    o = f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{k}" stroke-width="2"/>'
+    if uit: return o + f'<circle cx="{x}" cy="{y}" r="3" fill="{k}"/>'
+    d = r * 0.6
+    return o + ln(x - d, y - d, x + d, y + d, k, 2) + ln(x - d, y + d, x + d, y - d, k, 2)
+def veld_in(w, h, stap=40, k='#94a3b8', uit=False, x0=30, y0=30):
+    o = ''
+    for x in range(x0, w, stap):
+        for y in range(y0, h, stap):
+            o += (f'<circle cx="{x}" cy="{y}" r="2.5" fill="{k}"/>' if uit else ln(x - 4, y - 4, x + 4, y + 4, k, 1.5) + ln(x - 4, y + 4, x + 4, y - 4, k, 1.5))
+    return o
+
+# ------------------------------------------------------------------ figuren elektromagnetisme
+def f_staaf(lijnen=True, naalden=False, w=600, h=300):
+    cx, cy = 300, 150
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    if lijnen:
+        for k in (30, 60, 95, 135):
+            for s in (-1, 1):
+                o += f'<path d="M{cx+80},{cy} C{cx+80+k*1.6},{cy+s*k*1.5} {cx-80-k*1.6},{cy+s*k*1.5} {cx-80},{cy}" fill="none" stroke="{GRIJS5}" stroke-width="1.6"/>'
+                o += kop(cx, cy + s * k * 1.125, 180, GRIJS5, 6)
+        o += ln(cx + 80, cy, w - 10, cy, GRIJS5, 1.6) + ln(10, cy, cx - 80, cy, GRIJS5, 1.6) + kop(w - 60, cy, 0, GRIJS5, 6) + kop(60, cy, 0, GRIJS5, 6)
+    o += f'<rect x="{cx-80}" y="{cy-22}" width="80" height="44" fill="{ZZ}"/><rect x="{cx}" y="{cy-22}" width="80" height="44" fill="{NZ}"/>'
+    o += t(cx - 40, cy + 7, 'Z', '#fff', 'middle', 20) + t(cx + 40, cy + 7, 'N', '#fff', 'middle', 20)
+    if naalden:
+        for x, y in ((150, 60), (450, 60), (300, 250)):
+            o += f'<circle cx="{x}" cy="{y}" r="16" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+    return svg(o, w, h)
+def f_draad(uit=True, opl=True, w=300, h=260):
+    cx, cy = 150, 130
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    if opl:
+        for r in (40, 75, 110):
+            o += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GRIJS5}" stroke-width="1.6"/>'
+            o += kop(cx + r, cy, -90 if uit else 90, GRIJS5, 6) + kop(cx - r, cy, 90 if uit else -90, GRIJS5, 6)
+    o += in_uit(cx, cy, uit, INK, 13) + t(cx, cy + 34 if not opl else h - 8, 'I ' + ('uit het blad ⊙' if uit else 'het blad in ⊗'), INK, 'middle', 12)
+    return svg(o, w, h)
+def draden(opl):
+    st = '<svg style="width:100%;height:auto" '
+    return ('<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'
+            + ''.join('<div style="flex:1;min-width:200px;max-width:300px">' + f_draad(u, opl).replace('<svg ', st, 1) + '</div>' for u in (True, False)) + '</div>')
+def f_spoel(polen=True, w=600, h=230):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + f'<rect x="170" y="80" width="260" height="70" rx="6" fill="#e2e8f0" stroke="{GRIJS5}"/>'
+    for i in range(9):
+        x = 185 + i * 28
+        o += f'<ellipse cx="{x}" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>'
+        o += kop(x - 9, 105, 90, '#b45309', 5)   # stroom aan de voorkant naar beneden: duim (N) naar rechts
+    o += ln(185, 159, 120, 200, '#b45309', 3) + ln(409, 159, 480, 200, '#b45309', 3) + t(110, 215, '+', NZ, 'middle', 18) + t(490, 215, '−', ZZ, 'middle', 18)
+    if polen:
+        o += t(140, 122, 'Z', ZZ, 'middle', 22) + t(460, 122, 'N', NZ, 'middle', 22)
+        o += ln(200, 115, 400, 115, GRIJS5, 1.6, '5 4') + kop(300, 115, 0, GRIJS5, 6)
+    else:
+        o += t(140, 122, '?', INK, 'middle', 22) + t(460, 122, '?', INK, 'middle', 22)
+    return svg(o, w, h)
+def f_assen():
+    """drie loodrechte vectoren: duim (I), wijsvinger (B), middelvinger (F_L)"""
+    o = '<rect width="420" height="260" fill="#fff"/>' + punt(170, 170, INK, 4)
+    o += vec(170, 170, 330, 170, B) + t(340, 175, 'I (duim)', B, 'start', 14)
+    o += vec(170, 170, 95, 225, G) + t(88, 245, 'B (wijsvinger)', G, 'start', 14)
+    o += vec(170, 170, 170, 40, R) + t(180, 40, 'F', R, 'start', 15) + t(193, 45, 'L', R, 'start', 10) + t(205, 40, '(middelvinger)', R, 'start', 14)
+    return svg(o, 520, 260)
+def f_geleider(opl=False, I_rechts=True, w=600, h=280):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + veld_in(w, h, 40) + t(w - 12, 22, 'B het blad in ⊗', GRIJS5, 'end', 12)
+    o += ln(60, 150, 540, 150, '#b45309', 5) + vec(130 if I_rechts else 470, 128, 210 if I_rechts else 390, 128, INK) + t(170, 120, 'I', INK, 'middle', 14)
+    o += punt(300, 150, INK, 4)
+    if opl:
+        o += vec(300, 150, 300, 150 + (-1 if I_rechts else 1) * 4 * HK, R) + label(310, 150 + (-1 if I_rechts else 1) * 4 * HK + 10, 'F', 'L', R)
+    return svg(o, w, h)
+def f_baan(opl=False, elektron=False, w=600, h=320):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/><rect x="200" y="20" width="380" height="290" fill="#f8fafc" stroke="#cbd5e1"/>' + veld_in(580, 310, 36, x0=218, y0=38)
+    o += t(570, 40, 'B ⊗', GRIJS5, 'end', 13)
+    k = ZZ if elektron else NZ
+    o += vec(60, 200, 190, 200, INK) + t(120, 190, 'v', INK, 'middle', 15) + f'<circle cx="200" cy="200" r="8" fill="{k}"/>' + t(200, 205, '−' if elektron else '+', '#fff', 'middle', 13)
+    if opl:
+        s = 1 if elektron else -1          # proton buigt naar boven af, elektron naar beneden
+        r = 55
+        o += f'<path d="M200,200 A{r},{r} 0 0 {0 if s < 0 else 1} {200},{200 + s * 2 * r}" fill="none" stroke="{k}" stroke-width="2.5" stroke-dasharray="6 4"/>'
+        o += vec(200, 200, 200, 200 + s * 3 * HK, R) + label(210, 200 + s * 3 * HK + (12 if s > 0 else 4), 'F', 'L', R)
+    return svg(o, w, h)
+def f_motor(opl=True, w=600, h=260):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/><rect x="20" y="60" width="70" height="140" fill="{NZ}"/><rect x="510" y="60" width="70" height="140" fill="{ZZ}"/>'
+    o += t(55, 138, 'N', '#fff', 'middle', 24) + t(545, 138, 'Z', '#fff', 'middle', 24)
+    for y in (90, 130, 170): o += ln(95, y, 505, y, '#cbd5e1', 1.5) + kop(140, y, 0, '#cbd5e1', 5)
+    o += ln(300, 60, 300, 200, INK, 1.5, '4 4') + f'<line x1="220" y1="130" x2="380" y2="130" stroke="#b45309" stroke-width="3"/>' + punt(300, 130, INK, 4)
+    o += in_uit(220, 130, True, '#b45309') + in_uit(380, 130, False, '#b45309')
+    if opl:
+        o += vec(220, 130, 220, 130 - 3 * HK, R) + label(230, 80, 'F', 'L', R) + vec(380, 130, 380, 130 + 3 * HK, R) + label(390, 200, 'F', 'L', R)
+        o += f'<path d="M262,95 A50,50 0 0 1 338,95" fill="none" stroke="{G}" stroke-width="2"/>' + kop(338, 95, 40, G, 6)
+    return svg(o, w, h)
+def f_rails(opl=False, w=600, h=280):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + veld_in(w, h, 40) + t(w - 12, 22, 'B ⊗', GRIJS5, 'end', 13)
+    o += ln(60, 70, 560, 70, INK, 4) + ln(60, 210, 560, 210, INK, 4) + ln(60, 70, 60, 210, INK, 4) + f'<rect x="48" y="120" width="24" height="40" fill="#fff" stroke="{INK}" stroke-width="2"/>' + t(84, 144, 'R', INK, 'start', 13)
+    o += f'<rect x="330" y="60" width="14" height="160" fill="#b45309"/>' + punt(337, 140, INK, 4) + vec(352, 140, 352 + 4 * HK, 140, INK) + t(395, 130, 'v', INK, 'middle', 15)
+    if opl:
+        o += vec(337, 190, 337, 95, G) + t(320, 105, 'I', G, 'end', 15)   # inductiestroom omhoog in de staaf
+        o += vec(337, 140, 337 - 3 * HK, 140, R) + label(270, 128, 'F', 'L', R, 'end')
+    return svg(o, w, h)
+def f_magneet_spoel(opl=False, w=600, h=230):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    for i in range(7): o += f'<ellipse cx="{340 + i*24}" cy="110" rx="8" ry="44" fill="none" stroke="#b45309" stroke-width="3"/>'
+    o += ln(340, 154, 340, 200, '#b45309', 2.5) + ln(484, 154, 484, 200, '#b45309', 2.5) + ln(340, 200, 484, 200, '#b45309', 2.5)
+    o += '<rect x="60" y="88" width="80" height="44" fill="' + ZZ + '"/><rect x="140" y="88" width="80" height="44" fill="' + NZ + '"/>' + t(100, 117, 'Z', '#fff', 'middle', 18) + t(180, 117, 'N', '#fff', 'middle', 18)
+    o += vec(150, 160, 240, 160, INK) + t(195, 180, 'magneet naar de spoel', INK, 'middle', 12)
+    o += t(318, 116, '?' if not opl else 'N', NZ if opl else INK, 'middle', 20) + t(508, 116, '?' if not opl else 'Z', ZZ if opl else INK, 'middle', 20)
+    if opl: o += t(412, 40, 'de spoel stoot de magneet af', G, 'middle', 13)
+    return svg(o, w, h)
+
+# ------------------------------------------------------------------ figuren kernfysica
+def nucl(A, Z, X):
+    return (f'<span style="display:inline-flex;align-items:center;gap:1px"><span style="display:inline-flex;flex-direction:column;font-size:.7em;line-height:1.05;text-align:right">'
+            f'<span>{A}</span><span>{Z}</span></span><span>{X}</span></span>')
+def kernbol(cx, cy, p, n, r=9, seed=1):
+    import random
+    rnd = random.Random(seed); o = ''
+    tot = p + n; soorten = ['p'] * p + ['n'] * n; rnd.shuffle(soorten)
+    for i, s in enumerate(soorten):
+        a = i * 2.4; rr = 6 * math.sqrt(i) * r / 7
+        x, y = cx + rr * math.cos(a), cy + rr * math.sin(a)
+        o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{NZ if s == "p" else "#94a3b8"}" stroke="{INK}" stroke-width="1"/>'
+    return o
+def f_halvering(w=600, h=300):
+    x0, y0, sx, sy = 70, 250, 60, 0.5
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    for i in range(9): o += ln(x0 + i * sx, y0, x0 + i * sx, y0 - 400 * sy, '#e2e8f0', 1)
+    for j in range(0, 401, 50): o += ln(x0, y0 - j * sy, x0 + 8 * sx, y0 - j * sy, '#e2e8f0', 1) + t(x0 - 8, y0 - j * sy + 4, str(j), INK, 'end', 11)
+    for i in range(0, 9): o += t(x0 + i * sx, y0 + 18, str(i * 8), INK, 'middle', 11)
+    o += pijl(x0, y0, x0 + 8 * sx + 20, y0, INK, 2) + pijl(x0, y0, x0, 25, INK, 2) + t(x0 + 8 * sx + 16, y0 + 36, 't (dagen)', INK, 'end', 12) + t(x0 + 6, 22, 'N', INK, 'start', 13)
+    pts = ' '.join(f'{x0 + tt/8*sx:.1f},{y0 - 400*0.5**(tt/8)*sy:.1f}' for tt in range(0, 65))
+    o += f'<polyline points="{pts}" fill="none" stroke="{NZ}" stroke-width="3"/>'
+    for k in (1, 2, 3):
+        y = y0 - 400 * 0.5 ** k * sy; x = x0 + k * sx
+        o += ln(x0, y, x, y, G, 1.5, '5 4') + ln(x, y, x, y0, G, 1.5, '5 4')
+    return svg(o, w, h)
+def f_doordringing(opl=True, w=620, h=240):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    o += f'<rect x="200" y="20" width="6" height="200" fill="#fde68a" stroke="{INK}"/><rect x="340" y="20" width="18" height="200" fill="#cbd5e1" stroke="{INK}"/><rect x="480" y="20" width="60" height="200" fill="#64748b" stroke="{INK}"/>'
+    o += t(203, 236, 'papier', INK, 'middle', 12) + t(349, 236, 'aluminium', INK, 'middle', 12) + t(510, 236, 'lood', INK, 'middle', 12)
+    for y, s in ((60, 'α'), (120, 'β'), (180, 'γ')):
+        o += f'<circle cx="40" cy="{y}" r="12" fill="#fef3c7" stroke="{INK}"/>' + t(40, y + 5, s, INK, 'middle', 14)
+        if opl:
+            eind = {'α': 198, 'β': 338, 'γ': 600}[s]
+            o += pijl(56, y, eind, y, NZ if s == 'α' else ZZ if s == 'β' else G, 2.5)
+            if s == 'γ': o += t(570, y - 10, 'zwakker', G, 'middle', 11)
+    return svg(o, w, h)
+def f_bind(w=600, h=280):
+    x0, y0 = 70, 240
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + pijl(x0, y0, 580, y0, INK, 2) + pijl(x0, y0, x0, 20, INK, 2)
+    o += t(575, 268, 'massagetal A', INK, 'end', 12) + t(x0 + 6, 14, 'bindingsenergie per nucleon (MeV)', INK, 'start', 12)
+    f = lambda A: 8.8 - 4.5 * math.exp(-A / 9) - 0.0062 * max(A - 56, 0)
+    pts = ' '.join(f'{x0 + A*2:.0f},{y0 - f(A)*22:.0f}' for A in range(2, 241, 2))
+    o += f'<polyline points="{pts}" fill="none" stroke="{NZ}" stroke-width="3"/>' + punt(x0 + 112, y0 - f(56) * 22, INK, 4) + t(x0 + 130, y0 - f(56) * 22 + 20, 'Fe-56', INK, 'start', 12)
+    o += t(x0 + 40, y0 - 40, 'fusie →', G, 'start', 13) + t(x0 + 400, y0 - 120, '← fissie', G, 'end', 13)
+    for v in (2, 4, 6, 8): o += t(x0 - 8, y0 - v * 22 + 4, str(v), INK, 'end', 11)
+    return svg(o, w, h)
+def f_nz(opl=False, w=560, h=330):
+    """vereenvoudigd rooster: Z horizontaal (88-92), N vertical (140-146) voor de vervalreeks van radium-226 → lood"""
+    x0, y0, c = 80, 290, 70
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    Zs, Ns = list(range(82, 89)), list(range(124, 139, 2))
+    for i in range(len(Zs) + 1): o += ln(x0 + i * c, y0, x0 + i * c, y0 - len(Ns) * 33, '#e2e8f0', 1)
+    for j in range(len(Ns) + 1): o += ln(x0, y0 - j * 33, x0 + len(Zs) * c, y0 - j * 33, '#e2e8f0', 1)
+    for i, z in enumerate(Zs): o += t(x0 + i * c + c / 2, y0 + 18, str(z), INK, 'middle', 11)
+    o += t(x0 + len(Zs) * c, y0 + 34, 'Z', INK, 'end', 13) + t(x0 - 30, 30, 'N', INK, 'middle', 13)
+    for j, n in enumerate(Ns): o += t(x0 - 8, y0 - j * 33 - 12, str(n), INK, 'end', 11)
+    pos = lambda z, n: (x0 + (z - 82) * c + c / 2, y0 - (n - 124) / 2 * 33 - 16)
+    kern = [(88, 138, 'Ra-226')]
+    if opl: kern += [(86, 136, 'Rn-222'), (84, 134, 'Po-218'), (82, 132, 'Pb-214')]
+    for z, n, s in kern:
+        x, y = pos(z, n); o += f'<rect x="{x-30}" y="{y-12}" width="60" height="24" rx="4" fill="#fef3c7" stroke="#b45309"/>' + t(x, y + 5, s, INK, 'middle', 11)
+    if opl:
+        for (z1, n1, _), (z2, n2, _) in zip(kern, kern[1:]):
+            (a, b), (c2, d) = pos(z1, n1), pos(z2, n2); o += pijl(a - 20, b + 10, c2 + 20, d - 10, NZ, 2)
+    return svg(o, w, h)
+def f_fissie(opl=False, w=620, h=220):
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + f'<circle cx="40" cy="110" r="7" fill="#94a3b8" stroke="{INK}"/>' + pijl(50, 110, 110, 110, INK, 2)
+    o += kernbol(160, 110, 14, 18, 7, 2) + t(160, 175, 'U-235', INK, 'middle', 12)
+    o += pijl(215, 110, 275, 110, INK, 3)
+    o += kernbol(330, 70, 8, 10, 7, 3) + t(330, 120, 'Ba-141', INK, 'middle', 11) + kernbol(330, 160, 6, 8, 7, 4) + t(330, 205, 'Kr-92', INK, 'middle', 11)
+    for i, y in enumerate((60, 110, 160)):
+        o += pijl(390, 110, 450, y, INK, 1.6) + f'<circle cx="460" cy="{y}" r="7" fill="#94a3b8" stroke="{INK}"/>'
+        if opl: o += pijl(470, y, 510, y, INK, 1.6) + kernbol(545, y, 5, 6, 5, 10 + i) + t(590, y + 4, 'U-235', INK, 'start', 9)
+    o += t(460, 200, '3 neutronen', INK, 'middle', 11)
+    return svg(o, w, h)
+
+# ================================================================== T3 H1 MAGNETISCHE VERSCHIJNSELEN
+m_doelen = ['de krachtwerking tussen <b>magneetpolen</b> omschrijven;', 'het verband uitleggen tussen <b>magnetische veldlijnen</b> en de <b>magnetische veldsterkte</b>;',
+            'de veldlijnen tekenen bij een <b>permanente magneet</b> en bij het <b>aardmagnetisch veld</b>;', 'het ontstaan van <b>weissgebieden</b> uitleggen met de <b>spin</b> en de link leggen tussen magnetisme en bewegende lading;',
+            '<b>magnetische influentie</b> bij ferromagnetische materialen uitleggen;', 'de grootheden <b>magnetische inductie</b> en <b>magnetische permeabiliteit</b> definiëren;',
+            'de veldlijnen tekenen bij een <b>rechte geleider</b> en een <b>spoel</b> met de rechterhandregels, en de formules voor B gebruiken;',
+            'het verschil uitleggen tussen een <b>permanente magneet</b> en een <b>elektromagneet</b>, en toepassingen geven.']
+m_vk = VK5('Een <b>veld</b> en <b>veldlijnen</b> (thema 1, elektrisch veld).', '<b>Elektrische stroom</b> is bewegende lading; stroomsterkte I in A (4de jaar).',
+           'De bouw van een atoom: <b>elektronen</b> rond de kern.', 'Wetenschappelijke notatie en <b>π</b> met je rekenmachine.')
+m1 = f'''{kader('Magnetische polen', '<ul><li>Een magneet heeft altijd een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Je kunt ze niet scheiden.</li><li><b>Gelijke polen stoten af</b>, ongelijke polen trekken aan.</li></ul>')}
+{figuur(f_staaf(), 'Veldlijnen van een staafmagneet: buiten de magneet van N naar Z.')}
+{kader('Magnetische veldlijnen', '<ul><li>Een veldlijn wijst in elk punt de richting aan waarin de <b>noordpool van een kompasnaald</b> wijst.</li><li>Buiten de magneet lopen ze van <b>N naar Z</b>.</li><li>Hoe <b>dichter</b> de veldlijnen, hoe <b>groter</b> de magnetische veldsterkte.</li></ul>')}
+<p>De aarde is een grote magneet. De <b>magnetische zuidpool</b> ligt bij de geografische noordpool: daarom wijst de noordpool van een kompasnaald naar het noorden.</p>
+{tool('elektromagnetisme.html#m1', 'Draai de magneten om in de tool')}'''
+m2 = f'''{kader('Weissgebieden en influentie', '<ul><li>Elk elektron gedraagt zich door zijn <b>spin</b> als een piepklein magneetje.</li><li>In een <b>ferromagnetisch</b> materiaal (ijzer, nikkel, kobalt) richten de spins zich per gebiedje samen: de <b>weissgebieden</b>.</li><li><b>Magnetische influentie</b>: in een uitwendig magnetisch veld richten de weissgebieden zich. Het voorwerp wordt zelf magnetisch.</li></ul>')}
+<p><b>Week ijzer</b> verliest zijn magnetisme meteen als je de magneet wegneemt. <b>Staal</b> blijft magnetisch: zo maak je een permanente magneet.</p>
+{kader('Magnetisme komt van bewegende lading', '<ul><li>In een <b>permanente magneet</b>: de spin van de elektronen.</li><li>Bij de <b>aarde</b>: stromen van geïoniseerd, vloeibaar metaal (magma) in de buitenkern.</li></ul>')}
+{tool('elektromagnetisme.html#m2', 'Breng een magneet bij ijzer in de tool')}'''
+m3 = f'''{kader('Magnetische inductie en permeabiliteit', '<ul><li><b>Magnetische inductie B</b>: de grootheid die de sterkte van het magnetisch veld weergeeft, in <b>tesla (T)</b>.</li><li><b>Magnetische permeabiliteit</b> μ = μ<sub>0</sub> · μ<sub>r</sub>: zegt hoe goed een stof het veld versterkt. μ<sub>0</sub> = 1,257 · 10⁻⁶ T · m/A; lucht μ<sub>r</sub> = 1, week ijzer μ<sub>r</sub> ≈ 200.</li></ul>')}
+{draden(True)}
+{kader('Rechte stroomvoerende geleider', '<p>De veldlijnen zijn <b>cirkels</b> rond de draad. <b>Rechterhandregel</b>: omklem de draad met je rechterhand, je <b>duim</b> in de zin van de stroom. Je <b>vingers</b> wijzen de zin van de veldlijnen aan.</p><p>B = μ<sub>0</sub> · I / (2π · r)</p>')}
+{figuur(f_spoel(), 'Een spoel gedraagt zich als een staafmagneet. Binnenin is het veld homogeen.')}
+{kader('Stroomvoerende spoel', '<p><b>Rechterhandregel</b>: je <b>vingers</b> in de zin van de stroom door de windingen, je <b>duim</b> wijst naar de <b>noordpool</b>.</p><p>B = μ<sub>0</sub> · μ<sub>r</sub> · N · I / l&emsp;(N windingen, lengte l)</p>')}
+{tool('elektromagnetisme.html#m3', 'Bekijk het veld van een draad en een spoel in de tool')}'''
+m4 = f'''{kader('Elektromagneet', '<p>Een spoel met een kern van <b>week ijzer</b>. Het ijzer versterkt het veld honderden keren. Een elektromagneet kun je <b>aan- en uitschakelen</b> en sterker of zwakker maken. Een permanente magneet niet.</p>')}
+{ttabel(['Toepassing', 'Wat doet de elektromagneet?'], [['relais', 'een kleine stroom schakelt een grote stroom'], ['deurbel', 'trekt een hamertje aan tegen de bel, steeds opnieuw'],
+  ['automatische zekering', 'een te grote stroom maakt het veld sterk genoeg om de kring te openen'], ['schrootkraan, sorteren van metalen', 'pakt ijzer op en laat het los'],
+  ['MRI-scanner', 'een heel sterk veld (enkele tesla) voor beelden van het lichaam'], ['deurontgrendeling, elektromagnetische klep', 'trekt een grendel of klep open op afstand']])}
+{tool('elektromagnetisme.html#m5', 'Bekijk toepassingen van elektromagneten in de tool')}'''
+m_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: veldlijnen van een staafmagneet', 'Teken minstens vier veldlijnen met hun zin rond de staafmagneet. Teken in elk kompas de naald met de noordpool in het rood.', f_staaf(False, True),
+   [('Veldlijnen', 'buiten de magneet van N naar Z, symmetrisch boven en onder'), ('Kompassen', 'de naald ligt raakt aan de veldlijn; de noordpool wijst in de zin van de veldlijn')], 'Veldlijnen lopen van N naar Z en snijden elkaar nooit.', f_staaf(True, True)),
+ oef_opl('Tekenen: veldlijnen rond een draad', 'Teken drie veldlijnen met hun zin rond een draad waarin de stroom het blad in gaat (⊗), en rond een draad waarin de stroom uit het blad komt (⊙). Gebruik de rechterhandregel.',
+   [('⊙', 'duim naar je toe: de vingers draaien tegen de wijzerzin'), ('⊗', 'duim van je weg: de vingers draaien in wijzerzin')], 'Concentrische cirkels; dichter bij de draad is het veld sterker.', draden(True)),
+ oef_fig('opl_x', 0, 'Polen van een spoel', 'Welke kant van de spoel is de noordpool? Gebruik de rechterhandregel. De stroom loopt aan de voorkant van de windingen naar beneden.', f_spoel(False),
+   [('Regel', 'vingers in de zin van de stroom door de windingen'), ('Duim', 'wijst naar rechts: daar is de noordpool')], 'Rechts N, links Z.', f_spoel(True)),
+ oef('opl_x', 0, 'Rekenen: een rechte geleider', 'Door een rechte draad loopt 10 A. Bereken de magnetische inductie op 5,0 cm van de draad. Hoeveel keer kleiner is B op 10 cm?', [
+   ('Formule', 'B = μ<sub>0</sub> · I / (2π · r)'), ('Invullen', 'B = 1,257 · 10⁻⁶ · 10 / (2π · 0,050) = 4,0 · 10⁻⁵ T'), ('10 cm', 'dubbele afstand: B is 2 keer kleiner, 2,0 · 10⁻⁵ T')], 'B = 4,0 · 10⁻⁵ T.'),
+ oef('opl_x', 0, 'Rekenen: een spoel', 'Een spoel van 20 cm heeft 500 windingen. Er loopt 2,0 A door.<ol class="deelvragen" type="a"><li>Bereken B in de spoel zonder kern.</li><li>Bereken B met een kern van week ijzer (μ<sub>r</sub> = 200).</li></ol>', [
+   ('a', 'B = 1,257 · 10⁻⁶ · 1 · 500 · 2,0 / 0,20 = 6,3 · 10⁻³ T'), ('b', '200 keer groter: 1,3 T')], 'De ijzeren kern maakt een sterke elektromagneet.'),
+ oef('opl_x', 0, 'Redeneren: een schroevendraaier', 'Je wrijft met een magneet over een stalen schroevendraaier. Daarna trekt hij schroefjes aan. Verklaar met weissgebieden. Waarom gaat dat niet met een koperen schroevendraaier?', [
+   ('Staal', 'de weissgebieden richten zich in het veld van de magneet en blijven gericht'), ('Koper', 'geen ferromagnetisch materiaal: er zijn geen weissgebieden')], 'Alleen ferromagnetische stoffen kan je magnetiseren.')]
+m_sam = '''<p>Een magneet heeft een <b>N</b>- en een <b>Z</b>-pool. Gelijke polen stoten af. Veldlijnen: buiten de magneet van N naar Z; dichter = sterker veld.</p>
+<p><b>Weissgebieden</b>: gebiedjes met gelijk gerichte elektronenspins. <b>Magnetische influentie</b>: de weissgebieden richten zich in een uitwendig veld. Magnetisme komt van <b>bewegende lading</b>.</p>
+<p><b>Rechte geleider</b>: cirkelvormige veldlijnen, B = μ<sub>0</sub> · I / (2π · r). <b>Spoel</b>: B = μ<sub>0</sub> · μ<sub>r</sub> · N · I / l. Rechterhandregels: duim = stroom (draad) of duim = N-pool (spoel).</p>
+<p><b>Elektromagneet</b>: spoel met ijzeren kern, aan en uit te schakelen. Toepassingen: relais, deurbel, zekering, MRI.</p>'''
+C_m = dict(delen=[
+ D5('Een magneet heeft altijd twee polen. De veldlijnen tonen de richting van het veld: van N naar Z.',
+   ('Een kompas', 'Waarom wijst de noordpool van een kompasnaald naar het noorden?',
+    [('Regel', 'ongelijke polen trekken aan.'), ('Aarde', 'bij de geografische noordpool ligt de magnetische zuidpool van de aarde.'), ('Besluit', 'de noordpool van de naald wordt naar die zuidpool getrokken.')]),
+   [('Wat gebeurt er als je een staafmagneet doormidden breekt?', 'Je krijgt twee kleinere magneten, elk met een N- en een Z-pool.'), ('Hoe zie je op een tekening waar het veld het sterkst is?', 'Waar de veldlijnen het dichtst bij elkaar liggen.')],
+   ([('Wat is een veldlijn bij een elektrisch veld?', 'de richting van de kracht op een positieve lading')], [('N tegenover N?', 'afstoten'), ('Veldlijnen buiten de magneet: van … naar …', 'N naar Z', 'Z naar N')],
+    [('Waar is het veld het sterkst?', 'waar de veldlijnen het dichtst liggen')])),
+ D5('Elektronen gedragen zich door hun spin als kleine magneetjes. In ijzer liggen ze per gebiedje gelijk: de weissgebieden.',
+   ('Een paperclip', 'Een paperclip hangt aan een magneet en trekt zelf een tweede paperclip aan. Verklaar.',
+    [('Ferromagnetisch', 'de paperclip is van staal, met weissgebieden.'), ('Influentie', 'in het veld van de magneet richten de weissgebieden zich.'), ('Gevolg', 'de paperclip wordt zelf een magneet en trekt de tweede aan.')]),
+   [('Waarom blijft staal magnetisch en week ijzer niet?', 'In staal blijven de weissgebieden gericht; in week ijzer draaien ze meteen terug.'), ('Waar komt het magnetisch veld van de aarde vandaan?', 'Van stromen van geïoniseerd, vloeibaar metaal in de buitenkern.')],
+   ([('Noem een ferromagnetisch metaal.', 'ijzer, nikkel of kobalt')], [('Weissgebied: wat is gelijk gericht?', 'de elektronenspins'), ('Koper: ferromagnetisch?', 'nee')], [('Influentie = …', 'een voorwerp wordt magnetisch in een uitwendig veld')])),
+ D5('Elke stroom maakt een magnetisch veld. Rond een draad zijn het cirkels; in een spoel is het veld homogeen, zoals bij een staafmagneet.',
+   ('De sterkte van een spoel', 'Hoe kan je het veld in een spoel sterker maken? Leg uit met de formule.',
+    [('Formule', 'B = μ<sub>0</sub> · μ<sub>r</sub> · N · I / l.'), ('Groter', 'meer windingen N, een grotere stroom I, een kortere spoel l.'), ('Kern', 'een ijzeren kern: μ<sub>r</sub> ≈ 200 in plaats van 1.')]),
+   [('Waarom wordt B rond een draad kleiner als je verder gaat?', 'B is omgekeerd evenredig met de afstand r.'), ('Wat zegt de permeabiliteit van een stof?', 'Hoe goed die stof het magnetisch veld versterkt.')],
+   ([('Eenheid van stroomsterkte?', 'ampère')], [('Eenheid van B?', 'tesla (T)'), ('Draad: vorm van de veldlijnen?', 'cirkels', 'rechte lijnen')], [('Spoel: wat wijst de duim aan?', 'de noordpool')]),
+   'Bij de <b>draad</b> wijst de duim de <b>stroom</b> aan. Bij de <b>spoel</b> wijst de duim de <b>noordpool</b> aan.'),
+ D5('Een elektromagneet is een spoel met een ijzeren kern. Je kan hem aan- en uitzetten.',
+   ('Een schrootkraan', 'Waarom gebruikt een schrootkraan een elektromagneet en geen permanente magneet?',
+    [('Oppakken', 'met stroom is de elektromagneet heel sterk en pakt hij het ijzer op.'), ('Loslaten', 'zet je de stroom uit, dan valt het ijzer.'), ('Permanent', 'een permanente magneet kan je niet uitzetten.')]),
+   [('Waarom gebruikt men week ijzer als kern?', 'Het versterkt het veld en verliest zijn magnetisme meteen als de stroom stopt.'), ('Hoe werkt een relais?', 'Een kleine stroom maakt een elektromagneet die een schakelaar voor een grote stroom sluit.')],
+   ([('Wat is een spoel?', 'een draad met veel windingen')], [('Elektromagneet uitzetten?', 'stroom onderbreken'), ('Kern van een elektromagneet?', 'week ijzer', 'koper')], [('Noem één toepassing.', 'relais, deurbel, zekering, MRI')]))],
+ uitd=[('Uitdaging · Twee draden', 'Twee evenwijdige draden liggen 10 cm uit elkaar. In beide loopt 5,0 A, in dezelfde zin. Bereken B van draad 1 ter hoogte van draad 2. Teken (in bovenaanzicht, ⊙ ⊙) het veld van draad 1 bij draad 2.',
+        [('B', 'B = 1,257 · 10⁻⁶ · 5,0 / (2π · 0,10) = 1,0 · 10⁻⁵ T'), ('Richting', 'cirkel rond draad 1 tegen de wijzerzin: bij draad 2 (rechts) wijst B naar boven')],
+        'B = 1,0 · 10⁻⁵ T.', 'Gebruik eerst de formule voor een rechte geleider. Bepaal daarna de zin met de rechterhandregel. Teken de veldlijn door draad 2.'),
+       ('Uitdaging · Een MRI-scanner', 'Een MRI-spoel van 1,5 m lang moet een veld van 1,5 T maken, zonder ijzeren kern. Ze heeft 2000 windingen. Hoe groot moet de stroom zijn? Waarom gebruikt men supergeleidende draad?',
+        [('Formule', 'I = B · l / (μ<sub>0</sub> · N)'), ('Invullen', 'I = 1,5 · 1,5 / (1,257 · 10⁻⁶ · 2000) = 8,9 · 10² A'), ('Supergeleider', 'zonder weerstand wordt zo’n grote stroom niet warm (geen joule-effect)')],
+        'Bijna 900 A.', 'Vorm de formule van de spoel om.'),
+       ('Uitdaging · Het kompas in de buurt van een kabel', 'Je legt een kompas onder een kabel die van zuid naar noord loopt. Er gaat een grote stroom door. Wat doet de naald? Leg uit met de rechterhandregel.',
+        [('Veld', 'onder de kabel wijst het veld van de stroom naar het westen (of oosten, afhankelijk van de stroomzin)'), ('Naald', 'de naald draait weg van het noorden, in de richting van het totale veld')],
+        'De naald wijkt af: Ørsted ontdekte zo in 1820 het verband tussen stroom en magnetisme.', None)],
+ begrip=[('magnetische pool', 'noordpool (N) of zuidpool (Z) van een magneet'), ('magnetische veldlijn', 'toont de richting van het veld; buiten de magneet van N naar Z'),
+         ('weissgebied', 'gebied met gelijk gerichte elektronenspins'), ('ferromagnetisch', 'ijzer, nikkel, kobalt en legeringen'), ('magnetische influentie', 'een voorwerp wordt magnetisch in een uitwendig veld'),
+         ('magnetische inductie B', 'sterkte van het magnetisch veld, in tesla (T)'), ('magnetische permeabiliteit μ', 'μ<sub>0</sub> · μ<sub>r</sub>; hoe goed een stof het veld versterkt'),
+         ('spoel', 'draad met veel windingen; gedraagt zich als een staafmagneet'), ('elektromagneet', 'spoel met een kern van week ijzer')])
+
+# ================================================================== T3 H2 KRACHT OP EEN ELEKTRISCHE STROOM
+k_doelen = ['de <b>lorentzkracht</b> op een geleider tekenen en de formule gebruiken;', 'de krachtwerking tussen twee evenwijdige stroomvoerende geleiders uitleggen (niet te kennen voor evaluatie);',
+            'toepassingen van de lorentzkracht toelichten (luidspreker, noorderlicht);', 'de lorentzkracht op een <b>bewegende lading</b> tekenen en berekenen, en de baan tekenen;',
+            'de Hall-sensor, de magnetische schermwerking van de aarde en het noorderlicht kort uitleggen;', 'de krachtwerking op een winding en de werking van een <b>gelijkstroommotor</b> uitleggen.']
+k_vk = VK5('Het magnetisch veld B en de <b>rechterhandregel</b> voor een draad (hoofdstuk 1).', 'Lading Q in coulomb; elektron en proton: 1,60 · 10⁻¹⁹ C (thema 1).',
+           '<b>sin α</b> met je rekenmachine.', 'Een <b>krachtmoment</b> en een <b>koppel</b> (3de jaar).')
+l1 = f'''<p>Een draad met stroom in een magnetisch veld krijgt een kracht: de <b>lorentzkracht</b> F<sub>L</sub>.</p>
+{kader('Lorentzkracht op een geleider', '<p>F<sub>L</sub> = B · I · l · sin α&emsp;(α: hoek tussen stroom en veld; l: lengte in het veld)</p><p>F<sub>L</sub> staat altijd <b>loodrecht</b> op I en op B.</p>')}
+{kader('Rechterhandregel', '<p>Houd duim, wijsvinger en middelvinger loodrecht op elkaar. <b>Duim = I</b>, <b>wijsvinger = B</b>, <b>middelvinger = F<sub>L</sub></b>.</p>')}
+{figuur(f_assen(), 'De drie vingers van je rechterhand staan loodrecht op elkaar.')}
+{figuur(f_geleider(True), 'B het blad in, I naar rechts: de lorentzkracht wijst naar boven.')}
+<p><b>Toepassingen.</b> In een <b>luidspreker</b> (ook in je oortjes) zit een spoel in het veld van een magneet. De wisselstroom van de muziek doet de spoel en het membraan heen en weer bewegen. Twee evenwijdige draden met stroom in dezelfde zin <b>trekken elkaar aan</b> (niet te kennen voor de toets).</p>
+{tool('elektromagnetisme.html#k1', 'Verander I en B in de tool')}'''
+l2 = f'''{kader('Lorentzkracht op een bewegende lading', '<p>F<sub>L</sub> = Q · v · B · sin α</p><p>Rechterhandregel: <b>duim = v</b> (positieve lading), wijsvinger = B, middelvinger = F<sub>L</sub>. Bij een <b>negatieve lading</b> is F<sub>L</sub> tegengesteld.</p>')}
+{figuur(f_baan(True), 'Een proton vliegt een veld het blad in binnen. F<sub>L</sub> staat loodrecht op v: het proton beschrijft een cirkelbaan.')}
+{kader('Cirkelbaan', '<p>De lorentzkracht is de middelpuntzoekende kracht: Q · v · B = m · v² / r, dus</p><p>r = m · v / (Q · B)</p><p>De snelheid verandert van <b>richting</b>, niet van grootte.</p>')}
+{ttabel(['Toepassing', 'Uitleg'], [['Hall-sensor', 'de lorentzkracht duwt elektronen naar één kant van een plaatje: er ontstaat een kleine spanning. Zo meet je een magnetisch veld (gsm-kompas, snelheidsmeter).'],
+  ['schermwerking van de aarde', 'geladen deeltjes uit de zonnewind worden door het aardmagnetisch veld afgebogen en bereiken het aardoppervlak niet.'],
+  ['noorderlicht', 'bij de polen spiralen de deeltjes langs de veldlijnen de atmosfeer in en laten de luchtmoleculen licht geven.']])}
+{tool('elektromagnetisme.html#k3', 'Stuur een proton of een elektron door het veld in de tool')}'''
+l3 = f'''{figuur(f_motor(), 'Zijaanzicht van een winding in een veld van N naar Z. Op de twee zijden werken tegengestelde lorentzkrachten: een koppel.')}
+{kader('De gelijkstroommotor', '<ul><li>Op een winding met stroom in een magnetisch veld werken twee tegengestelde lorentzkrachten: een <b>krachtkoppel</b> doet de winding <b>draaien</b>.</li><li>De <b>commutator</b> (gespleten ring met borstels) keert de stroomzin om telkens als de winding verticaal staat. Zo blijft de draaizin dezelfde.</li><li>Een motor zet <b>elektrische energie</b> om in <b>bewegingsenergie</b>.</li></ul>')}
+{tool('elektromagnetisme.html#k5', 'Laat de motor draaien, met en zonder commutator')}'''
+k_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: de lorentzkracht op een draad', 'Een draad van 20 cm ligt in een veld van 0,50 T (het blad in). Er loopt 4,0 A naar rechts.<ol class="deelvragen" type="a"><li>Bereken de lorentzkracht.</li><li>Teken ze in het punt. Schaal: 1 hokje ≙ 0,10 N.</li></ol>', f_geleider(False),
+   [('a', 'F<sub>L</sub> = B · I · l = 0,50 · 4,0 · 0,20 = 0,40 N'), ('b', 'rechterhandregel: duim naar rechts, wijsvinger het blad in → middelvinger naar boven; 4 hokjes')], 'F<sub>L</sub> = 0,40 N naar boven.', f_geleider(True)),
+ oef_fig('opl_x', 0, 'Tekenen: de baan van een elektron', 'Een elektron vliegt met snelheid v een veld het blad in binnen. Teken de lorentzkracht op het elektron in het punt waar het binnenkomt en schets de baan.', f_baan(False, True),
+   [('Rechterhandregel', 'duim = v naar rechts, wijsvinger het blad in → middelvinger naar boven'), ('Elektron', 'negatief: F<sub>L</sub> omgekeerd, naar beneden'), ('Baan', 'een cirkelboog die naar beneden afbuigt')],
+   'Het elektron buigt naar beneden af.', f_baan(True, True)),
+ oef('opl_x', 0, 'Rekenen: een proton', 'Een proton (m = 1,67 · 10⁻²⁷ kg) vliegt met 2,0 · 10⁶ m/s loodrecht een veld van 0,10 T binnen.<ol class="deelvragen" type="a"><li>Bereken de lorentzkracht.</li><li>Bereken de straal van de cirkelbaan.</li></ol>', [
+   ('a', 'F<sub>L</sub> = Q · v · B = 1,60 · 10⁻¹⁹ · 2,0 · 10⁶ · 0,10 = 3,2 · 10⁻¹⁴ N'), ('b', 'r = m · v / (Q · B) = 1,67 · 10⁻²⁷ · 2,0 · 10⁶ / (1,60 · 10⁻¹⁹ · 0,10) = 0,21 m')], 'r = 21 cm.'),
+ oef('opl_x', 0, 'Omvormen', '<ol class="deelvragen" type="a"><li>Op een draad van 0,30 m met 5,0 A werkt 0,12 N (loodrecht op het veld). Bereken B.</li><li>Hoe groot is F<sub>L</sub> als de draad evenwijdig met het veld ligt?</li></ol>', [
+   ('a', 'B = F<sub>L</sub> / (I · l) = 0,12 / (5,0 · 0,30) = 0,080 T'), ('b', 'α = 0°: sin 0° = 0, dus F<sub>L</sub> = 0 N')], 'Evenwijdig met het veld: geen kracht.'),
+ oef('opl_x', 0, 'Redeneren: de motor', 'Waarom heeft een gelijkstroommotor een commutator nodig? Wat gebeurt er zonder?', [
+   ('Commutator', 'keert de stroom om als de winding verticaal staat: de koppel blijft in dezelfde draaizin werken'), ('Zonder', 'de winding schommelt heen en weer rond de verticale stand')], 'Zonder commutator draait de motor niet rond.'),
+ oef('opl_x', 0, 'Redeneren: noorderlicht', 'Waarom zie je het noorderlicht vooral dicht bij de polen?', [
+   ('Lorentzkracht', 'geladen deeltjes worden afgebogen en spiralen langs de veldlijnen'), ('Polen', 'daar komen de veldlijnen de aarde binnen: de deeltjes bereiken er de atmosfeer')], 'De veldlijnen leiden de deeltjes naar de polen.')]
+k_sam = '''<p><b>Lorentzkracht op een geleider</b>: F<sub>L</sub> = B · I · l · sin α, loodrecht op I en B. Rechterhandregel: duim = I, wijsvinger = B, middelvinger = F<sub>L</sub>.</p>
+<p><b>Op een bewegende lading</b>: F<sub>L</sub> = Q · v · B · sin α (duim = v; negatieve lading: omgekeerd). Cirkelbaan met r = m · v / (Q · B). Toepassingen: Hall-sensor, schermwerking van de aarde, noorderlicht, luidspreker.</p>
+<p><b>Gelijkstroommotor</b>: een koppel van lorentzkrachten doet de winding draaien; de commutator keert de stroom om. Elektrische energie → bewegingsenergie.</p>'''
+C_k = dict(delen=[
+ D5('Een stroom in een magnetisch veld krijgt een kracht, loodrecht op de stroom en op het veld. De rechterhandregel geeft de zin.',
+   ('Een draad in een veld', 'Een draad van 10 cm met 3,0 A ligt loodrecht op een veld van 0,20 T. Hoe groot is de kracht?',
+    [('Formule', 'F<sub>L</sub> = B · I · l · sin α, met α = 90°, want de draad staat loodrecht op het veld.'), ('Invullen', 'F<sub>L</sub> = 0,20 · 3,0 · 0,10 · 1 = 0,060 N.'), ('Zin', 'met de rechterhandregel: duim = I, wijsvinger = B, middelvinger = F<sub>L</sub>.')]),
+   [('Wanneer is de lorentzkracht op een draad nul?', 'Als de draad evenwijdig met het veld ligt: sin 0° = 0.'), ('Hoe werkt een luidspreker?', 'De wisselstroom in een spoel in het veld van een magneet geeft een wisselende lorentzkracht: het membraan trilt.')],
+   ([('Eenheid van B?', 'tesla')], [('Duim = …', 'I', 'B'), ('Middelvinger = …', 'F<sub>L</sub>')], [('Stroom omkeren: kracht?', 'keert om')]),
+   'Gebruik altijd je <b>rechter</b>hand. Met je linkerhand vind je de omgekeerde zin.'),
+ D5('Ook een losse lading krijgt een lorentzkracht. Die staat altijd loodrecht op de snelheid: de baan wordt een cirkel.',
+   ('Een elektron in een veld', 'Waarom verandert de snelheid van een elektron in een magnetisch veld niet van grootte?',
+    [('Richting kracht', 'F<sub>L</sub> staat altijd loodrecht op v.'), ('Arbeid', 'een kracht loodrecht op de beweging verricht geen arbeid: W = 0.'), ('Gevolg', 'de kinetische energie blijft gelijk: alleen de richting verandert.')]),
+   [('Waarom buigen een proton en een elektron naar verschillende kanten af?', 'Ze hebben een tegengestelde lading: de lorentzkracht is tegengesteld.'), ('Hoe beschermt het aardmagnetisch veld ons?', 'Het buigt geladen deeltjes uit de zonnewind af.')],
+   ([('Lading van een proton?', '+1,60 · 10⁻¹⁹ C')], [('Negatieve lading: F<sub>L</sub>?', 'tegengesteld'), ('Snellere lading: grotere of kleinere straal?', 'grotere')], [('r = …', 'm · v / (Q · B)')]),
+   'Bij een <b>negatieve</b> lading draai je de zin van F<sub>L</sub> om.'),
+ D5('Op de twee zijden van een winding werken tegengestelde lorentzkrachten. Samen doen ze de winding draaien.',
+   ('Sneller draaien', 'Hoe kan je een gelijkstroommotor sneller of krachtiger laten draaien?',
+    [('Formule', 'F<sub>L</sub> = B · I · l.'), ('Meer kracht', 'een grotere stroom, een sterker veld, meer windingen.'), ('Besluit', 'meer kracht geeft een groter koppel.')]),
+   [('Wat doet de commutator?', 'Hij keert de stroomzin om als de winding verticaal staat.'), ('Welke energieomzetting gebeurt in een motor?', 'Elektrische energie wordt bewegingsenergie.')],
+   ([('Wat is een koppel?', 'twee even grote, tegengestelde krachten op verschillende werklijnen')], [('Motor: energie in → uit?', 'elektrisch → beweging'), ('Zonder commutator?', 'schommelen')], [('Waarom draait de winding?', 'koppel van lorentzkrachten')]))],
+ uitd=[('Uitdaging · De massaspectrometer', 'Twee ionen met dezelfde lading (1,60 · 10⁻¹⁹ C) en snelheid (1,0 · 10⁵ m/s) komen in een veld van 0,20 T. Het ene heeft massa 2,0 · 10⁻²⁶ kg, het andere 2,2 · 10⁻²⁶ kg. Bereken beide stralen. Hoe gebruik je dit om isotopen te scheiden?',
+        [('r₁', '2,0 · 10⁻²⁶ · 1,0 · 10⁵ / (1,60 · 10⁻¹⁹ · 0,20) = 0,063 m'), ('r₂', '0,069 m'), ('Scheiden', 'zwaardere ionen maken een grotere cirkel en komen op een andere plaats terecht')],
+        'De stralen verschillen 6 mm: zo meet je massa’s.', 'Schrijf r = m · v / (Q · B). Wat is gelijk voor beide ionen, wat verschilt? Reken dan beide stralen.'),
+       ('Uitdaging · Een zwevende draad', 'Een koperdraad van 10 g en 20 cm ligt horizontaal in een horizontaal veld van 0,25 T, loodrecht erop. Hoe groot moet de stroom zijn om de draad te laten zweven? In welke zin moet hij lopen als B het blad in wijst?',
+        [('Evenwicht', 'F<sub>L</sub> = F<sub>z</sub> = m · g = 0,010 · 9,81 = 0,098 N'), ('Stroom', 'I = F<sub>L</sub> / (B · l) = 0,098 / (0,25 · 0,20) = 2,0 A'), ('Zin', 'F<sub>L</sub> naar boven met B het blad in: I naar rechts')],
+        'I = 2,0 A naar rechts.', 'Teken eerst de krachten.'),
+       ('Uitdaging · Een elektronenstraal', 'In een oude tv-buis vliegen elektronen met 1,0 · 10⁷ m/s. Een magneet bij het scherm maakt een veld van 1,0 · 10⁻³ T. Bereken de straal van de baan (m<sub>e</sub> = 9,11 · 10⁻³¹ kg). Waarom vervormt het beeld als je een magneet bij zo’n scherm houdt?',
+        [('r', 'r = 9,11 · 10⁻³¹ · 1,0 · 10⁷ / (1,60 · 10⁻¹⁹ · 1,0 · 10⁻³) = 0,057 m'), ('Beeld', 'de elektronen worden afgebogen en raken het scherm op een andere plaats')],
+        'r = 5,7 cm.', None)],
+ begrip=[('lorentzkracht F<sub>L</sub>', 'kracht van een magnetisch veld op een stroom of een bewegende lading'), ('rechterhandregel', 'duim = I (of v), wijsvinger = B, middelvinger = F<sub>L</sub>'),
+         ('cirkelbaan', 'baan van een lading loodrecht op B; r = m · v / (Q · B)'), ('Hall-sensor', 'meet een magnetisch veld met de lorentzkracht op elektronen'), ('noorderlicht', 'licht door geladen deeltjes die bij de polen de atmosfeer binnenkomen'),
+         ('krachtkoppel', 'twee tegengestelde krachten die een winding doen draaien'), ('commutator', 'keert de stroom in de winding om'), ('gelijkstroommotor', 'zet elektrische energie om in bewegingsenergie')])
+
+# ================================================================== T3 H3 ELEKTROMAGNETISCHE INDUCTIE
+i_doelen = ['de inductiewet van <b>Faraday</b> toelichten en de <b>magnetische flux</b> definiëren;', 'de wet van <b>Lenz</b> toelichten en toepassen (polariteit, zin van de inductiestroom);',
+            'een <b>bewegende geleider</b> in een homogeen veld verklaren, ook met de lorentzkracht;', 'uitleggen wat <b>wervelstromen</b> zijn en toepassingen herkennen (elektromagnetische rem, inductiekookplaat);',
+            'de werking van een <b>transformator</b> verklaren (illustratief);', 'de onderdelen van een <b>generator</b> kennen en uitleggen hoe <b>wisselspanning</b> ontstaat;', 'het verschil uitleggen tussen een <b>motor</b> en een <b>generator</b>.']
+i_vk = VK5('De <b>lorentzkracht</b> en de rechterhandregel (hoofdstuk 2).', 'Het veld van een <b>spoel</b>: waar is de noordpool? (hoofdstuk 1)', '<b>cos α</b> met je rekenmachine.', 'De <b>wet van behoud van energie</b> (4de jaar).')
+i1 = f'''{kader('Magnetische flux', '<p>Φ = B · A · cos α&emsp;in <b>weber (Wb)</b></p><p>De flux zegt hoeveel veldlijnen door een oppervlak A gaan. α is de hoek tussen B en de loodlijn op het oppervlak.</p>')}
+{kader('Inductiewet van Faraday', '<p>Verandert de flux door een spoel, dan ontstaat er een <b>inductiespanning</b>:</p><p>U<sub>ind</sub> = −N · ΔΦ / Δt</p><p>Hoe <b>sneller</b> de flux verandert en hoe <b>meer windingen</b>, hoe groter de spanning. Verandert de flux niet, dan is er geen spanning.</p>')}
+{kader('Wet van Lenz', '<p>De inductiestroom werkt de <b>oorzaak</b> van zijn ontstaan <b>tegen</b>. Daarom staat er een minteken in de wet van Faraday.</p>')}
+{figuur(f_magneet_spoel(True), 'Duw je de N-pool naar de spoel, dan wordt die kant van de spoel ook een N-pool: de spoel stoot de magneet af.')}
+{tool('elektromagnetisme.html#i1', 'Beweeg de magneet in en uit de spoel in de tool')}'''
+i2 = f'''{figuur(f_rails(True), 'Een staaf glijdt over rails in een veld het blad in. De inductiestroom krijgt een lorentzkracht die de staaf afremt.')}
+{kader('Bewegende geleider', '<p>U<sub>ind</sub> = B · l · v</p><p>De vrije elektronen in de staaf bewegen mee en krijgen een lorentzkracht: er ontstaat een spanning. Op de inductiestroom werkt een lorentzkracht die de beweging <b>afremt</b>: de wet van Lenz.</p>')}
+{tool('elektromagnetisme.html#i2', 'Laat de staaf glijden in de tool')}'''
+i3 = f'''{kader('Wervelstromen', '<p>Kringvormige inductiestromen in een massief metalen voorwerp dat beweegt in een magnetisch veld, of dat in een veranderend veld staat. Volgens Lenz <b>remmen</b> ze de beweging af.</p>')}
+<p>De <b>slinger van von Waltenhofen</b>: een volle metalen plaat stopt snel tussen de polen van een magneet. Een plaat met spleten slingert door: de wervelstromen kunnen zich niet vormen.</p>
+<p><b>Toepassingen</b>: de <b>elektromagnetische rem</b> van een trein of een vrachtwagen remt zonder slijtage. In een <b>inductiekookplaat</b> maakt een snel wisselend veld wervelstromen in de bodem van de pan: de pan wordt zelf warm.</p>
+{kader('De transformator (illustratief)', '<p>Wisselstroom in de primaire spoel maakt een veranderende flux in de ijzeren kern. Die flux induceert een wisselspanning in de secundaire spoel: U<sub>1</sub> / U<sub>2</sub> = N<sub>1</sub> / N<sub>2</sub>. Met gelijkspanning werkt hij niet.</p>')}
+{tool('elektromagnetisme.html#i3', 'Laat de slinger los in de tool')}'''
+i4 = f'''{kader('De wisselspanningsgenerator', '<ul><li><b>Onderdelen</b>: een magneet (of elektromagneet), een spoel die draait (rotor), sleepringen en koolborstels om de spanning af te nemen.</li><li>Door het draaien verandert de flux voortdurend: er ontstaat een <b>wisselspanning</b>.</li><li>De spanning is het grootst als de winding <b>evenwijdig</b> met het veld staat: dan verandert de flux het snelst.</li></ul>')}
+{ttabel(['', 'Motor', 'Generator'], [['energie', 'elektrisch → beweging', 'beweging → elektrisch'], ['natuurkunde', 'lorentzkracht', 'inductie'], ['voorbeeld', 'elektrische step, ventilator', 'fietsdynamo, windmolen, centrale']])}
+<p>In bijna elke centrale (kern, gas, wind, water) draait een turbine een generator. Zonnepanelen werken anders: daar maakt licht rechtstreeks een spanning.</p>
+{tool('elektromagnetisme.html#i5', 'Laat de generator draaien in de tool')}'''
+i_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: wet van Lenz bij een spoel', 'Je duwt de N-pool van een magneet naar de spoel. Schrijf bij elk uiteinde van de spoel welke pool er ontstaat. Wordt de magneet aangetrokken of afgestoten?', f_magneet_spoel(False),
+   [('Lenz', 'de spoel werkt de nadering tegen'), ('Polen', 'de kant naar de magneet wordt N, de andere kant Z'), ('Kracht', 'gelijke polen: afstoten')], 'Links N, rechts Z: de spoel stoot de magneet af.', f_magneet_spoel(True)),
+ oef_fig('opl_x', 0, 'Tekenen: de glijdende staaf', 'De staaf glijdt naar rechts in een veld het blad in.<ol class="deelvragen" type="a"><li>Teken de zin van de inductiestroom in de staaf.</li><li>Teken de lorentzkracht op de staaf. Klopt dat met Lenz?</li><li>Bereken U<sub>ind</sub> als B = 0,40 T, l = 0,50 m en v = 3,0 m/s.</li></ol>', f_rails(False),
+   [('a', 'positieve lading in de staaf: duim = v naar rechts, wijsvinger het blad in → naar boven: de stroom loopt naar boven in de staaf'), ('b', 'duim = I naar boven, wijsvinger het blad in → naar links: de kracht remt de staaf af, zoals Lenz zegt'), ('c', 'U = B · l · v = 0,40 · 0,50 · 3,0 = 0,60 V')],
+   'U<sub>ind</sub> = 0,60 V; de lorentzkracht remt de beweging af.', f_rails(True)),
+ oef('opl_x', 0, 'Rekenen: flux', 'Een winding van 10 cm × 10 cm staat loodrecht op een veld van 0,50 T.<ol class="deelvragen" type="a"><li>Bereken de flux.</li><li>Hoe groot is de flux als je de winding 60° draait? En 90°?</li></ol>', [
+   ('a', 'Φ = B · A = 0,50 · 0,010 = 5,0 · 10⁻³ Wb'), ('b', '60°: Φ = 5,0 · 10⁻³ · cos 60° = 2,5 · 10⁻³ Wb · 90°: 0 Wb')], 'Evenwijdig met het veld gaat er geen flux door.'),
+ oef('opl_x', 0, 'Rekenen: Faraday', 'Een spoel heeft 200 windingen. De flux stijgt in 0,10 s van 0 tot 4,0 · 10⁻³ Wb. Bereken de inductiespanning. Wat als het twee keer zo snel gaat?', [
+   ('Formule', '|U<sub>ind</sub>| = N · ΔΦ / Δt'), ('Invullen', '200 · 4,0 · 10⁻³ / 0,10 = 8,0 V'), ('Sneller', 'Δt halveert: 16 V')], 'U<sub>ind</sub> = 8,0 V.'),
+ oef('opl_x', 0, 'Wervelstromen herkennen', 'Leg uit met wervelstromen.<ol class="deelvragen" type="a"><li>Een aluminium plaat valt traag door een sterk magneetveld.</li><li>Een inductiekookplaat warmt een glazen pot niet op.</li></ol>', [
+   ('a', 'in de plaat ontstaan wervelstromen; volgens Lenz remmen ze de val af'), ('b', 'glas is een isolator: er ontstaan geen wervelstromen')], 'Wervelstromen ontstaan alleen in geleiders.'),
+ oef('opl_x', 0, 'Motor of generator?', '<ol class="deelvragen" type="a"><li>een fietsdynamo</li><li>de aandrijving van een elektrische tram</li><li>een windmolen</li><li>Een elektrische auto remt en laadt daarbij zijn batterij op. Werkt de motor dan als motor of als generator?</li></ol>', [
+   ('a', 'generator'), ('b', 'motor'), ('c', 'generator'), ('d', 'als generator: beweging wordt elektrische energie')], 'Motor en generator zijn omgekeerde toestellen.')]
+i_sam = '''<p><b>Flux</b> Φ = B · A · cos α (Wb). <b>Faraday</b>: U<sub>ind</sub> = −N · ΔΦ / Δt: hoe sneller de flux verandert, hoe groter de spanning. <b>Lenz</b>: de inductiestroom werkt zijn oorzaak tegen.</p>
+<p><b>Bewegende geleider</b>: U<sub>ind</sub> = B · l · v; de lorentzkracht op de inductiestroom remt af. <b>Wervelstromen</b>: remmen af (elektromagnetische rem), warmen op (inductiekookplaat). Transformator: U<sub>1</sub> / U<sub>2</sub> = N<sub>1</sub> / N<sub>2</sub>.</p>
+<p><b>Generator</b>: draaiende spoel in een veld → wisselspanning; beweging → elektrische energie. Een motor doet het omgekeerde.</p>'''
+C_i = dict(delen=[
+ D5('Een veranderend magnetisch veld door een spoel maakt een spanning. De stroom die ontstaat, werkt de verandering tegen.',
+   ('Een magneet in een spoel', 'Je houdt een magneet stil in een spoel. Meet je een spanning? En als je hem snel uittrekt?',
+    [('Stil', 'de flux verandert niet: U<sub>ind</sub> = 0 V.'), ('Uittrekken', 'de flux daalt: er ontstaat een spanning, want ΔΦ ≠ 0.'), ('Sneller', 'hoe sneller, hoe kleiner Δt, hoe groter de spanning.')]),
+   [('Waarom staat er een minteken in de wet van Faraday?', 'Het minteken toont de wet van Lenz: de inductiespanning werkt de verandering tegen.'), ('Waarom zou een spoel die de magneet aantrekt de wet van behoud van energie breken?', 'Dan zou de magneet vanzelf sneller gaan en energie uit het niets krijgen.')],
+   ([('Eenheid van flux?', 'weber (Wb)')], [('Flux verandert niet: U<sub>ind</sub>?', '0 V'), ('Meer windingen: spanning?', 'groter')], [('Lenz: de inductiestroom werkt … tegen', 'zijn oorzaak')]),
+   'Een <b>groot veld</b> geeft geen spanning. Alleen een <b>verandering</b> van de flux geeft spanning.'),
+ D5('Beweeg je een geleider door een veld, dan duwt de lorentzkracht de elektronen opzij: er ontstaat een spanning.',
+   ('Een vliegtuig', 'Een vliegtuig met vleugels van 40 m vliegt 250 m/s door het aardmagnetisch veld (verticale component 5,0 · 10⁻⁵ T). Hoe groot is de spanning tussen de vleugeluiteinden?',
+    [('Formule', 'U<sub>ind</sub> = B · l · v.'), ('Invullen', 'U = 5,0 · 10⁻⁵ · 40 · 250 = 0,50 V.'), ('Besluit', 'klein, en er loopt geen stroom omdat de kring niet gesloten is.')]),
+   [('Waarom remt een staaf af die over rails glijdt?', 'De inductiestroom in de staaf krijgt een lorentzkracht tegen de beweging in.'), ('Wat gebeurt er met de spanning als de staaf twee keer zo snel gaat?', 'Ze verdubbelt: U is recht evenredig met v.')],
+   ([('Lorentzkracht op een lading: formule?', 'F<sub>L</sub> = Q · v · B')], [('Snellere staaf: spanning?', 'groter'), ('Kracht op de staaf: mee of tegen?', 'tegen de beweging', 'mee')], [('U<sub>ind</sub> = …', 'B · l · v')])),
+ D5('In een massief metaal maken veranderende velden kringvormige stromen: wervelstromen. Ze remmen af of warmen op.',
+   ('De elektromagnetische rem', 'Hoe remt een trein af met wervelstromen?',
+    [('Veld', 'elektromagneten bij de rails of de wielschijf worden aangezet.'), ('Wervelstromen', 'in het bewegende metaal ontstaan wervelstromen.'), ('Lenz', 'die werken de beweging tegen: de trein remt, zonder dat iets slijt.')]),
+   [('Waarom zijn transformatorkernen opgebouwd uit dunne platen?', 'Zo kunnen er minder wervelstromen ontstaan en gaat er minder energie verloren als warmte.'), ('Waarom werkt een transformator niet met gelijkspanning?', 'Dan verandert de flux niet en wordt er niets geïnduceerd.')],
+   ([('Wat zegt de wet van Lenz?', 'de inductiestroom werkt zijn oorzaak tegen')], [('Plaat met spleten: meer of minder remming?', 'minder'), ('Inductiekookplaat: wat wordt warm?', 'de pan')], [('Wervelstromen ontstaan in …', 'massief metaal')])),
+ D5('Een draaiende spoel in een magnetisch veld maakt wisselspanning. Een generator is een omgekeerde motor.',
+   ('Een fietsdynamo', 'Waarom brandt je fietslamp feller als je sneller fietst?',
+    [('Generator', 'de dynamo draait een magneet bij een spoel.'), ('Sneller', 'de flux verandert sneller: Δt kleiner.'), ('Faraday', 'de inductiespanning wordt groter, dus de lamp brandt feller.')]),
+   [('Wanneer is de spanning van een generator het grootst?', 'Als de winding evenwijdig met het veld staat: dan verandert de flux het snelst.'), ('Wat is het verschil tussen een motor en een generator?', 'Een motor zet elektrische energie om in beweging, een generator beweging in elektrische energie.')],
+   ([('Wat is wisselspanning?', 'spanning die steeds van teken verandert')], [('Generator: beweging → …', 'elektrische energie'), ('Zonnepaneel: inductie?', 'nee')], [('Noem twee onderdelen van een generator.', 'magneet, spoel, sleepringen, koolborstels')]))],
+ uitd=[('Uitdaging · Een magneet valt door een buis', 'Je laat een sterke magneet vallen door een koperen buis en door een plastic buis. In de koperen buis valt hij heel traag. Verklaar met Faraday en Lenz. Waar gaat de energie naartoe?',
+        [('Koper', 'de bewegende magneet doet de flux in de buiswand veranderen: er ontstaan wervelstromen'), ('Lenz', 'de wervelstromen maken een veld dat de val afremt'), ('Energie', 'de gravitationele energie wordt warmte in de buis'), ('Plastic', 'isolator: geen wervelstromen, vrije val')],
+        'In koper remmen wervelstromen de magneet af.', 'Zoek eerst welke flux verandert. Pas dan Lenz toe. Gebruik tot slot behoud van energie.'),
+       ('Uitdaging · De generator in een centrale', 'Een generator moet een wisselspanning met een topwaarde van 325 V geven bij 50 omwentelingen per seconde. Wat moet je veranderen om bij dezelfde toerental een hogere spanning te krijgen? Noem twee manieren en leg uit met Faraday.',
+        [('Faraday', 'U<sub>ind</sub> = −N · ΔΦ / Δt'), ('Meer windingen', 'een grotere N'), ('Sterker veld', 'een grotere B geeft een grotere flux en dus een grotere ΔΦ')], 'Meer windingen of een sterker veld.', 'Kijk naar de formule.'),
+       ('Uitdaging · Remmen met de rails', 'De staaf op de rails (l = 0,50 m, B = 0,40 T) glijdt met 3,0 m/s. De weerstand van de kring is 2,0 Ω. Bereken de inductiestroom en de remkracht.',
+        [('Spanning', 'U = B · l · v = 0,60 V'), ('Stroom', 'I = U / R = 0,30 A'), ('Kracht', 'F<sub>L</sub> = B · I · l = 0,40 · 0,30 · 0,50 = 0,060 N, tegen de beweging')], 'F<sub>L</sub> = 0,060 N.', None)],
+ begrip=[('magnetische flux Φ', 'Φ = B · A · cos α, in weber (Wb)'), ('inductiespanning', 'spanning door een veranderende flux'), ('wet van Faraday', 'U<sub>ind</sub> = −N · ΔΦ / Δt'),
+         ('wet van Lenz', 'de inductiestroom werkt zijn oorzaak tegen'), ('wervelstromen', 'kringvormige inductiestromen in massief metaal'), ('transformator', 'verandert een wisselspanning: U<sub>1</sub> / U<sub>2</sub> = N<sub>1</sub> / N<sub>2</sub>'),
+         ('generator', 'zet bewegingsenergie om in elektrische energie'), ('wisselspanning', 'spanning die steeds van teken wisselt')])
+
+# ================================================================== T4 H1 HET ATOOMMODEL
+a_doelen = ['de bouw van een atoom en zijn kern beschrijven met <b>protonen</b>, <b>neutronen</b> en <b>elektronen</b>;', 'een kern beschrijven met het <b>protonental</b>, het <b>neutronental</b> en het <b>nucleonental</b>;',
+            'rekenen met <b>atomaire eenheden</b> (u en eV);', 'de ontstaansgeschiedenis van de kwantumtheorie kort omschrijven;',
+            'de <b>elementaire deeltjes</b> en <b>wisselwerkingen</b> beschrijven met het <b>standaardmodel</b>;', 'de bijdragen van <b>Lemaître</b>, <b>Brout</b>, <b>Englert</b> en <b>Halzen</b> omschrijven;',
+            'één toepassing van de <b>relativiteitstheorie</b> en één van de <b>kwantumfysica</b> geven.']
+a_vk = VK5('Atoomnummer Z, massagetal A en <b>isotopen</b> (chemie).', 'Lading Q en de <b>coulombkracht</b> (thema 1).', '<b>Energie</b> in joule; de elektronvolt komt van U = E / Q (thema 1).')
+a1 = f'''{kader('Bouw van de kern', '<ul><li>De kern bestaat uit <b>protonen</b> (+) en <b>neutronen</b> (neutraal): samen <b>nucleonen</b>.</li><li><b>Protonental Z</b> (atoomnummer), <b>neutronental N</b>, <b>nucleonental A</b> = Z + N (massagetal).</li><li>Notatie: ' + nucl(56, 26, 'Fe') + ' heeft 26 protonen en 30 neutronen.</li><li><b>Isotopen</b>: zelfde Z, ander N.</li></ul>')}
+{kader('Atomaire eenheden', '<ul><li><b>1 u</b> = 1,660539 · 10⁻²⁷ kg (1/12 van de massa van een C-12-atoom)</li><li><b>1 eV</b> = 1,60 · 10⁻¹⁹ J: de energie die een elektron krijgt bij een spanning van 1 V</li><li>m<sub>p</sub> = 1,007276 u · m<sub>n</sub> = 1,008665 u · m<sub>e</sub> = 5,4858 · 10⁻⁴ u</li></ul>')}
+{tool('kernfysica.html#a1', 'Bouw een kern in de tool')}'''
+a2 = f'''<p><b>Een korte geschiedenis.</b> Rond 1900 ontdekte <b>Planck</b> dat energie in pakketjes (kwanta) komt. <b>Einstein</b> verklaarde in 1905 licht als deeltjes: fotonen. <b>Bohr</b> zette in 1913 elektronen op vaste energieniveaus. Daaruit groeide de kwantumfysica, en later het standaardmodel.</p>
+{ttabel(['Groep', 'Deeltjes', 'Uitleg'], [['<b>quarks</b>', 'up (u), down (d) en nog vier zwaardere', 'bouwstenen van protonen en neutronen'],
+  ['<b>leptonen</b>', 'elektron, muon, tau en drie neutrino’s', 'het elektron zit rond de kern; neutrino’s gaan bijna overal doorheen'],
+  ['<b>ijkbosonen</b>', 'foton, gluon, W- en Z-boson', 'brengen de wisselwerkingen over'], ['<b>higgsboson</b>', '1', 'hoort bij het veld dat deeltjes massa geeft']])}
+<p>Proton = u + u + d: +⅔ + ⅔ − ⅓ = +1. Neutron = u + d + d: +⅔ − ⅓ − ⅓ = 0.</p>
+{ttabel(['Wisselwerking', 'Drager', 'Werkt op'], [['sterke', 'gluon', 'quarks: houdt de kern samen'], ['elektromagnetische', 'foton', 'geladen deeltjes'], ['zwakke', 'W- en Z-boson', 'quarks en leptonen (bètaverval)'], ['gravitatie', '(niet in het standaardmodel)', 'alles met massa']])}
+{kader('Belgische bijdragen', '<ul><li><b>Georges Lemaître</b>: het heelal dijt uit en begon met een "oeratoom": de basis van de oerknaltheorie.</li><li><b>Robert Brout</b> en <b>François Englert</b>: het mechanisme dat deeltjes massa geeft (higgsveld). Englert kreeg er in 2013 de Nobelprijs voor.</li><li><b>Francis Halzen</b>: Nobelprijs fysica 2026 voor de IceCube-detector in het ijs van de Zuidpool, die hoogenergetische neutrino’s uit het heelal opspoort. Zo kijken we op een nieuwe manier naar het heelal.</li></ul>')}
+<p><b>Twee toepassingen.</b> Relativiteit: de klokken in <b>gps-satellieten</b> lopen anders dan op aarde; zonder correctie zou je gps elke dag kilometers verkeerd zitten. Kwantumfysica: een <b>led</b> en een <b>laser</b> geven licht doordat elektronen van een hoger naar een lager energieniveau springen.</p>
+{tool('kernfysica.html#a2', 'Klik op de deeltjes van het standaardmodel in de tool')}'''
+def f_kern_opg(opl=False):
+    o = '<rect width="600" height="220" fill="#fff"/>'
+    if opl:
+        o += kernbol(150, 100, 3, 4, 12, 5) + t(150, 175, 'Li-7: 3 p, 4 n', INK, 'middle', 13)
+        o += f'<circle cx="420" cy="90" r="50" fill="#fee2e2" stroke="{INK}"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="14" fill="{c}" stroke="{INK}"/>' + t(x, y + 5, s, '#fff', 'middle', 13)
+                                                                                            for x, y, c, s in ((400, 75, NZ, 'u'), (440, 75, NZ, 'u'), (420, 108, ZZ, 'd')))
+        o += t(420, 175, 'proton: u u d → +1', INK, 'middle', 13)
+    else:
+        o += f'<circle cx="150" cy="100" r="55" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="420" cy="90" r="50" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/>'
+        o += t(150, 175, 'kern van Li-7', INK, 'middle', 13) + t(420, 175, 'proton', INK, 'middle', 13)
+    return svg(o, 600, 220)
+a_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: kern en proton', '<ol class="deelvragen" type="a"><li>Teken de kern van ' + nucl(7, 3, 'Li') + ': protonen rood, neutronen grijs.</li><li>Teken de quarks in een proton. Schrijf bij elk quark de lading en tel op.</li></ol>', f_kern_opg(),
+   [('a', '3 protonen en 7 − 3 = 4 neutronen'), ('b', 'u + u + d: +⅔ + ⅔ − ⅓ = +1')], 'Li-7: 3 p en 4 n; proton = uud.', f_kern_opg(True)),
+ oef_opl('Tekenen: het neutron', 'Teken de quarks van een neutron. Toon met de ladingen dat het neutraal is.', [('Quarks', 'u + d + d'), ('Lading', '+⅔ − ⅓ − ⅓ = 0')], 'Neutron = udd.',
+   svg(f'<rect width="600" height="160" fill="#fff"/><circle cx="300" cy="75" r="55" fill="#f1f5f9" stroke="{INK}"/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="15" fill="{c}" stroke="{INK}"/>' + t(x, y + 5, s, '#fff', 'middle', 13)
+       for x, y, c, s in ((280, 60, NZ, 'u'), (320, 60, ZZ, 'd'), (300, 95, ZZ, 'd'))) + t(300, 152, 'u d d: +⅔ − ⅓ − ⅓ = 0', INK, 'middle', 13), 600, 160)),
+ oef('opl_x', 0, 'Kernen beschrijven', 'Geef Z, N en A.<ol class="deelvragen" type="a"><li>' + nucl(238, 92, 'U') + '</li><li>' + nucl(14, 6, 'C') + '</li><li>' + nucl(131, 53, 'I') + '</li></ol>', [
+   ('a', 'Z = 92, N = 146, A = 238'), ('b', 'Z = 6, N = 8, A = 14'), ('c', 'Z = 53, N = 78, A = 131')], 'N = A − Z.'),
+ oef('opl_x', 0, 'Atomaire eenheden', '<ol class="deelvragen" type="a"><li>Zet de massa van een proton om naar kg.</li><li>Een alfadeeltje heeft 5,0 MeV. Zet om naar J.</li><li>Hoeveel u is 1,0 · 10⁻²⁶ kg?</li></ol>', [
+   ('a', '1,007276 · 1,660539 · 10⁻²⁷ = 1,672622 · 10⁻²⁷ kg'), ('b', '5,0 · 10⁶ · 1,60 · 10⁻¹⁹ = 8,0 · 10⁻¹³ J'), ('c', '1,0 · 10⁻²⁶ / 1,660539 · 10⁻²⁷ = 6,0 u')], '1 u = 1,660539 · 10⁻²⁷ kg; 1 eV = 1,60 · 10⁻¹⁹ J.'),
+ oef('opl_x', 0, 'Het standaardmodel', '<ol class="deelvragen" type="a"><li>Welke wisselwerking houdt de quarks in een proton samen? Welk deeltje brengt ze over?</li><li>Bij welke wisselwerking hoort bètaverval?</li><li>Is een elektron een quark of een lepton?</li></ol>', [
+   ('a', 'de sterke wisselwerking, via gluonen'), ('b', 'de zwakke wisselwerking (W-boson)'), ('c', 'een lepton')], 'Quarks voelen de sterke wisselwerking, leptonen niet.'),
+ oef('opl_x', 0, 'Belgische fysici', 'Verbind: Lemaître · Englert · Halzen met: neutrino’s uit het heelal · het uitdijend heelal · het higgsmechanisme.', [
+   ('Lemaître', 'het uitdijend heelal (oerknal)'), ('Englert', 'het higgsmechanisme (met Brout)'), ('Halzen', 'neutrino’s uit het heelal (IceCube)')], 'Drie Belgen in de moderne fysica.')]
+a_sam = '''<p>Kern: <b>Z</b> protonen + <b>N</b> neutronen = <b>A</b> nucleonen. Isotopen: zelfde Z, ander N. <b>1 u</b> = 1,660539 · 10⁻²⁷ kg; <b>1 eV</b> = 1,60 · 10⁻¹⁹ J.</p>
+<p><b>Standaardmodel</b>: quarks (proton = uud, neutron = udd), leptonen (elektron, neutrino’s), ijkbosonen (gluon, foton, W/Z) en het higgsboson. Wisselwerkingen: sterk, elektromagnetisch, zwak (+ gravitatie, niet in het model).</p>
+<p>Belgen: <b>Lemaître</b> (uitdijend heelal), <b>Brout en Englert</b> (higgsmechanisme), <b>Halzen</b> (Nobelprijs 2026, neutrino’s, IceCube). Toepassingen: gps (relativiteit), led en laser (kwantumfysica).</p>'''
+C_a = dict(delen=[
+ D5('Een kern bestaat uit protonen en neutronen. Massa’s van deeltjes druk je uit in u, energieën in eV.',
+   ('IJzer-56', 'Hoeveel protonen, neutronen en nucleonen heeft ' + nucl(56, 26, 'Fe') + '?',
+    [('Onderaan', 'Z = 26: 26 protonen.'), ('Bovenaan', 'A = 56 nucleonen.'), ('Neutronen', 'N = A − Z = 30, want nucleonen = protonen + neutronen.')]),
+   [('Waarom reken je in de kernfysica met u in plaats van kg?', 'De massa’s zijn heel klein; in u zijn het handige getallen rond 1.'), ('Wat zijn isotopen?', 'Kernen met evenveel protonen maar een ander aantal neutronen.')],
+   ([('Wat is het atoomnummer?', 'het aantal protonen')], [('N = …', 'A − Z'), ('1 eV in J?', '1,60 · 10⁻¹⁹ J')], [('Hoe heten protonen en neutronen samen?', 'nucleonen')])),
+ D5('Alle materie bestaat uit quarks en leptonen. Krachten worden overgebracht door ijkbosonen.',
+   ('De lading van een proton', 'Toon met quarks aan dat een proton lading +1 heeft.',
+    [('Samenstelling', 'proton = u + u + d.'), ('Ladingen', 'u = +⅔, d = −⅓.'), ('Optellen', '+⅔ + ⅔ − ⅓ = +1.')]),
+   [('Waarom vliegt een kern niet uit elkaar, ondanks de afstoting tussen protonen?', 'De sterke wisselwerking tussen de nucleonen is groter dan de elektrische afstoting, op korte afstand.'), ('Wat ontdekte Halzen met IceCube?', 'Hoogenergetische neutrino’s die uit het heelal komen.')],
+   ([('Noem een lepton.', 'het elektron')], [('Drager van de elektromagnetische wisselwerking?', 'het foton'), ('Neutron = …', 'udd', 'uud')], [('Welke wisselwerking zit niet in het standaardmodel?', 'gravitatie')]))],
+ uitd=[('Uitdaging · Massa van een kern en van zijn deeltjes', 'Bereken de massa van 2 protonen en 2 neutronen samen, in u. De kern van helium-4 weegt 4,001506 u. Wat valt je op? (Dit is de start van hoofdstuk 2.)',
+        [('Som', '2 · 1,007276 + 2 · 1,008665 = 4,031882 u'), ('Vergelijken', 'de kern weegt 0,030376 u minder'), ('Vraag', 'die massa is omgezet in bindingsenergie')], 'De kern is lichter dan zijn losse deeltjes.', 'Tel eerst de losse massa’s op. Vergelijk dan met de massa van de kern.'),
+       ('Uitdaging · Gps en relativiteit', 'De klokken in gps-satellieten lopen per dag ongeveer 38 μs sneller dan op aarde. Hoe ver reist een radiosignaal (3,00 · 10⁸ m/s) in die tijd? Waarom is dat belangrijk?',
+        [('Afstand', '3,00 · 10⁸ · 38 · 10⁻⁶ = 1,1 · 10⁴ m ≈ 11 km'), ('Belang', 'zonder correctie zou de plaatsbepaling elke dag 11 km fout zijn')], 'Ongeveer 11 km per dag.', 'Gebruik Δx = v · Δt.'),
+       ('Uitdaging · Een elektron versnellen', 'Een elektron wordt versneld met een spanning van 1000 V. Hoeveel energie krijgt het, in eV en in J?',
+        [('eV', 'E = Q · U: 1 e · 1000 V = 1000 eV'), ('J', '1000 · 1,60 · 10⁻¹⁹ = 1,60 · 10⁻¹⁶ J')], '1000 eV = 1,60 · 10⁻¹⁶ J.', None)],
+ begrip=[('nucleon', 'proton of neutron'), ('protonental Z', 'aantal protonen (atoomnummer)'), ('neutronental N', 'aantal neutronen'), ('nucleonental A', 'Z + N (massagetal)'), ('isotopen', 'zelfde Z, ander N'),
+         ('atomaire massa-eenheid u', '1,660539 · 10⁻²⁷ kg'), ('elektronvolt eV', '1,60 · 10⁻¹⁹ J'), ('quark', 'bouwsteen van protonen en neutronen'), ('lepton', 'elementair deeltje zoals het elektron of een neutrino'),
+         ('ijkboson', 'deeltje dat een wisselwerking overbrengt'), ('standaardmodel', 'theorie van de elementaire deeltjes en wisselwerkingen')])
+
+# ================================================================== T4 H2 VERVAL VAN KERNEN
+v_doelen = ['de <b>(in)stabiliteit</b> van kernen verklaren (sterke interactie tegen elektrische afstoting; stochastisch proces);', 'op een <b>nuclidenkaart</b> de evolutie naar de stabiliteitsvallei duiden;',
+            'α-, β⁻- en β⁺-verval, elektronenvangst en γ-straling bespreken op het niveau van de kerndeeltjes;', 'het <b>massadefect</b>, de <b>rustenergie</b> (E = m · c²) en de <b>(specifieke) bindingsenergie</b> berekenen;',
+            'met een grafiek uitleggen dat kernen evolueren naar een hoge specifieke bindingsenergie (minimum rustenergie bij Fe-56);', '<b>vervalreeksen</b> opstellen met de isotopentabel;',
+            'de <b>halveringstijd</b> grafisch en numeriek gebruiken;', 'het <b>ioniserend</b> en <b>doordringend vermogen</b> en de gevaren beschrijven;', 'de <b>activiteit</b> uitleggen en beschrijven hoe je straling <b>waarneemt</b>.']
+v_vk = VK5('Z, N en A van een kern; de atomaire eenheden u en eV (hoofdstuk 1).', 'De <b>sterke</b> en de <b>zwakke</b> wisselwerking (hoofdstuk 1).', 'De <b>coulombkracht</b> tussen ladingen (thema 1).', 'Machten: (½)³ = ⅛.')
+v1 = f'''{kader('Waarom is een kern (in)stabiel?', '<ul><li>De protonen <b>stoten elkaar af</b> (elektrische kracht).</li><li>De <b>(residuele) sterke interactie</b> tussen alle nucleonen houdt de kern samen, maar werkt alleen op heel korte afstand.</li><li>Is de verhouding tussen protonen en neutronen niet goed, dan is de kern <b>instabiel</b> en vervalt hij.</li><li>Wanneer één kern vervalt, is <b>toeval</b>: verval is een <b>stochastisch proces</b>.</li></ul>')}
+{ttabel(['Verval', 'In de kern', 'Gevolg', 'Wanneer?'], [
+  ['<b>α</b>', 'de kern zendt een heliumkern uit (2 p + 2 n)', 'Z − 2, A − 4', 'te zware kern'],
+  ['<b>β⁻</b>', 'n → p + e⁻ + antineutrino', 'Z + 1, A gelijk', 'te veel neutronen'],
+  ['<b>β⁺</b>', 'p → n + e⁺ + neutrino', 'Z − 1, A gelijk', 'te veel protonen'],
+  ['<b>elektronenvangst</b>', 'p + e⁻ → n + neutrino', 'Z − 1, A gelijk', 'te veel protonen'],
+  ['<b>γ</b>', 'de kern geeft energie af als straling', 'Z en A gelijk', 'na een ander verval']])}
+<p>Op de <b>nuclidenkaart</b> (N tegen Z) liggen de stabiele kernen in een smalle band: de <b>stabiliteitsvallei</b>. Instabiele kernen vervallen stap voor stap tot ze erin liggen.</p>
+{tool('kernfysica.html#v1', 'Laat kernen vervallen op de nuclidenkaart in de tool')}'''
+v2 = f'''{kader('Massadefect en bindingsenergie', '<ul><li><b>Massadefect</b>: Δm = Z · m<sub>p</sub> + N · m<sub>n</sub> − m<sub>kern</sub></li><li>Die massa is omgezet in <b>bindingsenergie</b>: E<sub>b</sub> = Δm · c². Handig: 1 u · c² = 931,4938 MeV.</li><li><b>Specifieke bindingsenergie</b>: E<sub>b</sub> / A (per nucleon). Hoe groter, hoe stabieler.</li><li><b>Rustenergie</b>: E<sub>0</sub> = m · c², met c = 3,00 · 10⁸ m/s.</li></ul>')}
+{figuur(f_bind(), 'De specifieke bindingsenergie is het grootst bij ijzer-56. Daar is de specifieke rustenergie het kleinst. Lichtere kernen kunnen fuseren, zwaardere kunnen splijten.')}
+<p>Bij verval evolueert een kern spontaan naar een toestand met een <b>hogere</b> specifieke bindingsenergie: er komt energie vrij.</p>
+{tool('kernfysica.html#v2', 'Bereken het massadefect van een kern in de tool')}'''
+v3 = f'''<p>Een instabiele kern vervalt vaak in veel stappen tot een stabiele kern: een <b>vervalreeks</b>. Bij elke stap zoek je in de isotopentabel welk verval het is.</p>
+{kader('Zo stel je een vervalreeks op', '<ol><li>Zoek de kern in de isotopentabel: welk verval?</li><li>α: Z − 2, A − 4 · β⁻: Z + 1, A gelijk.</li><li>Zoek het nieuwe element bij het nieuwe Z.</li><li>Herhaal tot de kern stabiel is.</li></ol>')}
+<p>Voorbeeld: {nucl(226, 88, 'Ra')} → {nucl(222, 86, 'Rn')} + α. Radon is een gas: het ontsnapt uit de bodem en is de grootste bron van natuurlijke straling.</p>
+{tool('kernfysica.html#v3', 'Stel de reeks van U-238 tot Pb-206 op in de tool')}'''
+v4 = f'''{kader('Halveringstijd', '<p>De <b>halveringstijd T<sub>½</sub></b> is de tijd waarin de helft van de instabiele kernen vervalt.</p><p>N = N<sub>0</sub> · (½)<sup>t / T½</sup></p><p>Na 1 T<sub>½</sub> blijft ½ over, na 2 T<sub>½</sub> ¼, na 3 T<sub>½</sub> ⅛.</p>')}
+{figuur(f_halvering(), 'Jodium-131 (T½ = 8 dagen): van 400 kernen blijven er na 8 dagen 200, na 16 dagen 100, na 24 dagen 50.')}
+{kader('Activiteit', '<p>De <b>activiteit A</b> is het aantal kernen dat per seconde vervalt, in <b>becquerel (Bq)</b>: 1 Bq = 1 verval per seconde. Ook de activiteit halveert na elke halveringstijd: A = A<sub>0</sub> · (½)<sup>t / T½</sup>.</p>')}
+<p>Een banaan heeft een activiteit van ongeveer 15 Bq (kalium-40), je eigen lichaam enkele duizenden Bq.</p>
+{tool('kernfysica.html#v5', 'Laat 400 kernen vervallen in de tool')}'''
+v5 = f'''{figuur(f_doordringing(), 'α wordt tegengehouden door papier, β door enkele mm aluminium; γ wordt door dik lood alleen verzwakt.')}
+{ttabel(['Straling', 'Ioniserend vermogen', 'Doordringend vermogen'], [['α', 'groot', 'klein: papier of de huid houdt het tegen'], ['β', 'middelmatig', 'enkele mm aluminium'], ['γ', 'klein', 'groot: dik lood of beton verzwakt het']])}
+<p><b>Ioniseren</b> = elektronen uit atomen slaan. Hoe sterker een straling ioniseert, hoe sneller ze haar energie kwijt is en hoe minder diep ze doordringt.</p>
+{kader('Gevaren', '<p>Ioniserende straling kan moleculen in je cellen beschadigen, ook het <b>DNA</b>. Dat kan leiden tot celdood of kanker. α-straling is buiten het lichaam weinig gevaarlijk, maar heel gevaarlijk als je de bron <b>inademt</b> of <b>inslikt</b>.</p>')}
+<p><b>Waarnemen</b>: een <b>geigerteller</b> telt de ionisaties in een gas (tikjes), een <b>dosimeter</b> meet hoeveel straling iemand kreeg, in een <b>nevelvat</b> zie je de sporen van deeltjes.</p>
+{tool('kernfysica.html#v6', 'Kies een straling en een afscherming in de tool')}'''
+v_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: een vervalreeks', 'Ra-226 vervalt drie keer na elkaar door α-verval. Teken op het rooster de kernen die ontstaan en verbind ze met pijlen. Schrijf hun naam (gebruik je PSE).', f_nz(False),
+   [('Regel', 'α: Z − 2 en N − 2'), ('Kernen', 'Ra-226 (88, 138) → Rn-222 (86, 136) → Po-218 (84, 134) → Pb-214 (82, 132)')], 'Elke α-stap gaat 2 vakjes naar links en 2 naar beneden.', f_nz(True)),
+ oef_fig('opl_x', 0, 'Tekenen: doordringend vermogen', 'Drie bronnen zenden α, β en γ uit. Teken met een pijl hoe ver elke straling geraakt.', f_doordringing(False),
+   [('α', 'stopt aan het papier'), ('β', 'stopt in het aluminium'), ('γ', 'gaat door alles, maar wordt zwakker in het lood')], 'Hoe sterker ioniserend, hoe minder doordringend.', f_doordringing(True)),
+ oef('opl_x', 0, 'Vervalvergelijkingen', 'Vul aan.<ol class="deelvragen" type="a"><li>' + nucl(238, 92, 'U') + ' → … + α</li><li>' + nucl(14, 6, 'C') + ' → … + e⁻ + antineutrino</li><li>' + nucl(18, 9, 'F') + ' → … + e⁺ + neutrino</li></ol>', [
+   ('a', 'Th-234 (Z = 90)'), ('b', 'N-14 (Z = 7): β⁻'), ('c', 'O-18 (Z = 8): β⁺')], 'Tel Z en A links en rechts.'),
+ oef('opl_x', 0, 'Massadefect', 'De kern van helium-4 weegt 4,001506 u.<ol class="deelvragen" type="a"><li>Bereken het massadefect.</li><li>Bereken de bindingsenergie in MeV.</li><li>Bereken de specifieke bindingsenergie.</li></ol>', [
+   ('a', 'Δm = 2 · 1,007276 + 2 · 1,008665 − 4,001506 = 0,030376 u'), ('b', 'E<sub>b</sub> = 0,030376 · 931,4938 = 28,30 MeV'), ('c', '28,30 / 4 = 7,07 MeV per nucleon')], 'E<sub>b</sub> = 28,3 MeV.'),
+ oef('opl_x', 0, 'Halveringstijd', 'Jodium-131 heeft een halveringstijd van 8,0 dagen. Een patiënt krijgt een dosis met een activiteit van 400 MBq.<ol class="deelvragen" type="a"><li>Lees in de grafiek van deel 4 af hoeveel kernen van de 400 er na 16 dagen over zijn.</li><li>Bereken de activiteit na 24 dagen.</li><li>Hoeveel procent is er na 40 dagen over?</li></ol>', [
+   ('a', '100'), ('b', '3 halveringstijden: 400 · ⅛ = 50 MBq'), ('c', '5 T<sub>½</sub>: (½)⁵ = 1/32 ≈ 3,1 %')], 'Tel het aantal halveringstijden.'),
+ oef('opl_x', 0, 'Redeneren: stochastisch', 'Je hebt één kern U-238 (T<sub>½</sub> = 4,5 miljard jaar). Kan je zeggen wanneer hij vervalt? En bij 10²⁰ kernen?', [
+   ('Eén kern', 'nee: verval is toeval, een stochastisch proces'), ('Veel kernen', 'ja: dan weet je zeker dat na 4,5 miljard jaar ongeveer de helft vervallen is')], 'De halveringstijd geldt voor grote aantallen.')]
+v_sam = '''<p>Een kern is stabiel als de <b>sterke interactie</b> de <b>elektrische afstoting</b> overwint. Verval is <b>stochastisch</b>. α: Z − 2, A − 4. β⁻: n → p (Z + 1). β⁺ en elektronenvangst: p → n (Z − 1). γ: alleen energie.</p>
+<p><b>Massadefect</b> Δm = Z · m<sub>p</sub> + N · m<sub>n</sub> − m<sub>kern</sub>; <b>bindingsenergie</b> E<sub>b</sub> = Δm · c² (1 u · c² = 931,4938 MeV). Maximum specifieke bindingsenergie bij Fe-56.</p>
+<p><b>Halveringstijd</b>: N = N<sub>0</sub> · (½)<sup>t / T½</sup>. <b>Activiteit</b> in Bq (vervallen per seconde). α sterk ioniserend en weinig doordringend; γ omgekeerd. Waarnemen: geigerteller, dosimeter, nevelvat.</p>'''
+C_v = dict(delen=[
+ D5('In een kern stoten de protonen elkaar af, maar de sterke interactie houdt alles samen. Klopt de verhouding niet, dan vervalt de kern.',
+   ('Koolstof-14', 'C-14 heeft 6 protonen en 8 neutronen. Stabiele koolstof heeft er 6 en 6. Welk verval verwacht je?',
+    [('Vergelijken', 'C-14 heeft te veel neutronen.'), ('Verval', 'β⁻: een neutron wordt een proton, want zo daalt N en stijgt Z.'), ('Resultaat', 'Z = 7: stikstof-14.')]),
+   [('Waarom heeft een zware kern meer neutronen dan protonen nodig?', 'De neutronen geven sterke aantrekking zonder elektrische afstoting.'), ('Wat betekent "stochastisch proces"?', 'Je kan niet voorspellen wanneer één kern vervalt, alleen hoeveel er gemiddeld vervallen.')],
+   ([('Wat is een isotoop?', 'zelfde Z, ander N')], [('α-verval: Z?', 'Z − 2'), ('β⁻: wat verandert in de kern?', 'n → p', 'p → n')], [('γ: verandert Z of A?', 'nee')]),
+   'Bij β⁻ komt het elektron <b>uit de kern</b>: een neutron wordt een proton. Het is geen elektron van de elektronenwolk.'),
+ D5('Een kern weegt minder dan zijn losse deeltjes. Die ontbrekende massa is de bindingsenergie.',
+   ('Bindingsenergie van een deuteriumkern', 'Een deuteriumkern (1 p + 1 n) weegt 2,013553 u. Bereken de bindingsenergie.',
+    [('Losse deeltjes', '1,007276 + 1,008665 = 2,015941 u.'), ('Massadefect', 'Δm = 2,015941 − 2,013553 = 0,002388 u.'), ('Energie', 'E<sub>b</sub> = 0,002388 · 931,4938 = 2,224 MeV, want 1 u · c² = 931,4938 MeV.')]),
+   [('Waarom komt er energie vrij bij kernfusie van lichte kernen?', 'De nieuwe kern heeft een grotere specifieke bindingsenergie: er verdwijnt massa, die wordt energie.'), ('Waarom is ijzer-56 zo stabiel?', 'Het heeft de grootste specifieke bindingsenergie.')],
+   ([('Formule van Einstein?', 'E = m · c²')], [('Kern lichter of zwaarder dan zijn deeltjes?', 'lichter'), ('Grotere bindingsenergie per nucleon: …', 'stabieler')], [('1 u · c² = …', '931,5 MeV')])),
+ D5('Een zware kern vervalt in veel stappen tot een stabiele kern. Bij elke stap verandert Z en soms A.',
+   ('Thorium-234', 'Th-234 (Z = 90) vervalt door β⁻. Welke kern ontstaat?',
+    [('β⁻', 'Z + 1, A gelijk, want een neutron wordt een proton.'), ('Nieuw', 'Z = 91, A = 234.'), ('PSE', 'Z = 91 is protactinium: Pa-234.')]),
+   [('Waarom eindigt de reeks van U-238 bij lood-206?', 'Pb-206 is stabiel: het vervalt niet meer.'), ('Hoe weet je welk verval een kern heeft?', 'Je kijkt in de isotopentabel.')],
+   ([('Z = 86?', 'radon')], [('α: A?', 'A − 4'), ('β⁻: A?', 'gelijk')], [('Laatste kern van een reeks?', 'een stabiele kern')])),
+ D5('Na elke halveringstijd is de helft van de instabiele kernen vervallen. Ook de activiteit halveert.',
+   ('Hoeveel blijft over?', 'Je hebt 1000 kernen met T<sub>½</sub> = 5,0 min. Hoeveel zijn er na 20 min?',
+    [('Aantal T½', '20 / 5,0 = 4 halveringstijden.'), ('Formule', 'N = 1000 · (½)⁴.'), ('Rekenen', 'N = 1000 / 16 ≈ 63 kernen.')]),
+   [('Waarom wordt de activiteit kleiner na verloop van tijd?', 'Er blijven minder instabiele kernen over die kunnen vervallen.'), ('Wat betekent een activiteit van 200 Bq?', 'Elke seconde vervallen er 200 kernen.')],
+   ([('(½)³ = …', '⅛')], [('Na 2 T½: welk deel blijft?', '¼', '0'), ('Eenheid activiteit?', 'becquerel (Bq)')], [('Halveringstijd = …', 'tijd waarin de helft vervalt')]),
+   'Na 2 halveringstijden is <b>niet alles</b> vervallen: er blijft ¼ over.'),
+ D5('Sterk ioniserende straling geeft haar energie snel af en dringt weinig door. Zwak ioniserende straling gaat diep.',
+   ('Rookmelder', 'In een rookmelder zit een kleine α-bron. Waarom is dat veilig, zolang je hem niet openmaakt?',
+    [('Doordringend', 'α-straling geraakt maar enkele cm ver in lucht.'), ('Afscherming', 'de behuizing houdt alles tegen.'), ('Gevaar', 'alleen als je de bron inademt of inslikt, want binnenin ioniseert α heel sterk.')]),
+   [('Waarom schermt men γ-straling af met dik lood?', 'γ dringt diep door; lood met veel elektronen verzwakt het het best.'), ('Hoe werkt een geigerteller?', 'Straling ioniseert het gas in de buis; elke ionisatie geeft een stroomstootje: een tik.')],
+   ([('Wat betekent ioniseren?', 'elektronen uit atomen slaan')], [('Papier houdt … tegen', 'α'), ('Meest doordringend?', 'γ')], [('Gevaar van ioniserende straling?', 'schade aan het DNA')]))],
+ uitd=[('Uitdaging · Energie bij α-verval', 'Ra-226 (226,025410 u) vervalt tot Rn-222 (222,017578 u) en een α-deeltje (4,002603 u). Bereken het massaverlies en de energie die vrijkomt. (Gebruik atoommassa’s: de elektronen vallen weg.)',
+        [('Massaverlies', '226,025410 − 222,017578 − 4,002603 = 0,005229 u'), ('Energie', '0,005229 · 931,4938 = 4,871 MeV')], 'Er komt 4,87 MeV vrij, vooral als kinetische energie van het α-deeltje.',
+        'Zoek eerst de massa vóór en na het verval. Het verschil is het massaverlies. Zet om met 1 u · c² = 931,4938 MeV.'),
+       ('Uitdaging · Een radioactieve tracer', 'Technetium-99m heeft een halveringstijd van 6,0 uur. Een ziekenhuis bestelt een bron die bij levering 800 MBq heeft. Hoeveel is er nog na 24 uur? Waarom gebruikt men in de geneeskunde stoffen met een korte halveringstijd?',
+        [('Activiteit', '24 / 6 = 4 T½: 800 · (½)⁴ = 50 MBq'), ('Waarom', 'de patiënt blijft niet lang radioactief: minder schade')], 'Na 24 uur: 50 MBq.', 'Tel de halveringstijden.'),
+       ('Uitdaging · Kalium-40 in je lichaam', 'Je lichaam bevat ongeveer 4000 Bq aan kalium-40. Hoeveel kernen vervallen er per dag? Is dat gevaarlijk? Waarom wel of niet?',
+        [('Per dag', '4000 · 86 400 = 3,5 · 10⁸ vervallen'), ('Gevaar', 'klein: de energie per verval is klein en het lichaam herstelt de meeste schade')], 'Ongeveer 3,5 · 10⁸ per dag; dat is natuurlijke achtergrond.', None)],
+ begrip=[('stochastisch proces', 'het tijdstip van één verval is toeval'), ('sterke interactie', 'houdt de nucleonen samen op korte afstand'), ('nuclidenkaart', 'kaart van alle kernen: N tegen Z'),
+         ('stabiliteitsvallei', 'band van stabiele kernen op de nuclidenkaart'), ('α-verval', 'heliumkern uit de kern: Z − 2, A − 4'), ('β⁻-verval', 'n → p + e⁻: Z + 1'), ('β⁺-verval', 'p → n + e⁺: Z − 1'),
+         ('elektronenvangst', 'p + e⁻ → n: Z − 1'), ('γ-straling', 'energierijke straling uit de kern'), ('massadefect', 'massa van de losse nucleonen min de massa van de kern'),
+         ('bindingsenergie', 'E<sub>b</sub> = Δm · c²'), ('rustenergie', 'E<sub>0</sub> = m · c²'), ('vervalreeks', 'opeenvolging van vervallen tot een stabiele kern'),
+         ('halveringstijd', 'tijd waarin de helft van de instabiele kernen vervalt'), ('activiteit', 'aantal vervallen per seconde, in becquerel (Bq)'), ('ioniserend vermogen', 'hoe sterk straling atomen ioniseert'),
+         ('doordringend vermogen', 'hoe diep straling in een stof doordringt')])
+
+# ================================================================== T4 H3 RADIOACTIVITEIT IN DE MAATSCHAPPIJ
+r_doelen = ['voorbeelden geven van <b>natuurlijke</b> en <b>kunstmatige</b> radioactiviteit;', 'het verschil uitleggen tussen <b>bestraling</b> en <b>besmetting</b>;',
+            'het verschil beschrijven tussen <b>geabsorbeerde</b>, <b>equivalente</b> en <b>effectieve dosis</b>;', 'beschrijven hoe je je beschermt tegen ioniserende straling;',
+            'de formule van de halveringstijd toepassen bij <b>datering</b>;', 'het verschil uitleggen tussen <b>kernfusie</b> en <b>kernfissie</b>, met toepassingen en de beperkingen van een fusiereactor;',
+            'berekenen dat de totale rustenergie daalt bij kernsplijting;', 'de link leggen tussen kernfysica en andere STEM-domeinen (vreedzame en oorlogstoepassingen).']
+r_vk = VK5('<b>Halveringstijd</b> en <b>activiteit</b> (hoofdstuk 2).', 'α, β en γ: ioniserend en doordringend vermogen (hoofdstuk 2).', 'Massadefect en <b>E = m · c²</b> (hoofdstuk 2).', 'Energie in J; massa in kg.')
+r1 = f'''{ttabel(['Bron', 'Voorbeelden'], [['<b>natuurlijk</b>', 'radon uit de bodem (vooral in de Ardennen), kosmische straling, kalium-40 in voedsel en in je lichaam, gesteenten'],
+  ['<b>kunstmatig</b>', 'medische beeldvorming en bestraling, kerncentrales, kernproeven en ongevallen (Tsjernobyl, Fukushima)']])}
+{kader('Bestraling en besmetting', '<ul><li><b>Bestraling</b>: straling van een bron buiten je lichaam bereikt je. Je wordt <b>niet</b> radioactief. Ga je weg, dan stopt het.</li><li><b>Besmetting</b>: radioactieve stof komt <b>op</b> of <b>in</b> je lichaam (inademen, inslikken, op je huid). Je blijft bestraald tot de stof weg of vervallen is.</li></ul>')}
+{tool('kernfysica.html#r1', 'Vergelijk bestraling en besmetting in de tool')}'''
+r2 = f'''{kader('Drie dosissen', '<ul><li><b>Geabsorbeerde dosis</b>: D = E / m, in <b>gray (Gy)</b>: de energie per kg weefsel.</li><li><b>Equivalente dosis</b>: H = w<sub>R</sub> · D, in <b>sievert (Sv)</b>. w<sub>R</sub> zegt hoe schadelijk de straling is (γ en β: 1, α: 20).</li><li><b>Effectieve dosis</b>: E = w<sub>T</sub> · H, in Sv. w<sub>T</sub> zegt hoe gevoelig het orgaan is (longen 0,12, schildklier 0,04, hele lichaam 1).</li></ul>')}
+<p>In België krijg je gemiddeld ongeveer 4 mSv per jaar, de helft natuurlijk en de helft door medische onderzoeken.</p>
+{kader('Bescherm je', '<ul><li><b>Afstand</b>: hoe verder, hoe minder straling.</li><li><b>Tijd</b>: zo kort mogelijk.</li><li><b>Afscherming</b>: lood, beton, water.</li><li>Niet eten, drinken of roken waar radioactieve stoffen zijn: vermijd besmetting.</li></ul>')}
+{tool('kernfysica.html#r2', 'Bereken een dosis in de tool')}'''
+r3 = f'''{kader('Datering', '<ul><li><b>Koolstof-14</b> (T<sub>½</sub> = 5730 jaar): levende wezens nemen C-14 op. Na de dood vervalt het. Uit het deel dat overblijft, bereken je de ouderdom (tot ongeveer 50 000 jaar).</li><li><b>Gesteenten</b>: met uranium-238 of kalium-40 (halveringstijden van miljarden jaren).</li></ul><p>N = N<sub>0</sub> · (½)<sup>t / T½</sup></p>')}
+<p>Voorbeeld: een bot bevat nog ¼ van het C-14 van een levend wezen. Dat is 2 halveringstijden: 2 · 5730 = 11 460 jaar oud.</p>'''
+r4 = f'''{kader('Kernfissie en kernfusie', '<ul><li><b>Kernfissie</b>: een zware kern (U-235) splijt na het opnemen van een neutron in twee middelzware kernen en 2 à 3 neutronen. Die neutronen kunnen nieuwe kernen splijten: een <b>kettingreactie</b>.</li><li><b>Kernfusie</b>: twee lichte kernen smelten samen tot een zwaardere (bv. D + T → He + n).</li><li>In beide gevallen <b>daalt de totale rustenergie</b>: dat verschil komt vrij.</li></ul>')}
+{figuur(f_fissie(), 'Een neutron splijt U-235 in barium-141 en krypton-92. Er komen 3 neutronen vrij.')}
+<p>De <b>zon</b> is de belangrijkste fusiereactor voor ons: ze fuseert waterstof tot helium. Op aarde wil men fusie gebruiken (ITER in Frankrijk), maar het is moeilijk: je hebt meer dan 100 miljoen °C nodig, het hete plasma moet je met sterke magneetvelden insluiten en geen materiaal mag het raken. <b>Kerncentrales</b> (Doel, Tihange) gebruiken fissie.</p>
+{tool('kernfysica.html#r4', 'Bekijk fissie en fusie in de tool')}'''
+r5 = f'''{ttabel(['Toepassing', 'Hoe?'], [['radioactieve tracers', 'een kleine hoeveelheid radioactieve stof volgen in het lichaam (Tc-99m) of in een leiding (lekken opsporen)'],
+  ['radiotherapie', 'kankercellen doden met gerichte straling'], ['X-stralentomografie (CT-scan)', 'veel röntgenfoto’s uit verschillende hoeken geven een 3D-beeld'],
+  ['doorstraling', 'lassen in pijpleidingen controleren met γ-straling; voedsel bestralen om bacteriën te doden'], ['kwaliteitsmetingen', 'de dikte van papier of metaal meten met β-straling'],
+  ['neutronenactiveringsanalyse', 'een stof met neutronen bestralen en de straling meten: zo vind je welke elementen erin zitten (bv. bij kunst of forensisch onderzoek)'],
+  ['kernwapens', 'een ongecontroleerde kettingreactie (Hiroshima en Nagasaki, 1945)']])}
+{tool('kernfysica.html#r5', 'Bekijk toepassingen in de tool')}'''
+def f_fusie(opl=False):
+    o = '<rect width="600" height="180" fill="#fff"/>' + kernbol(70, 90, 1, 1, 11, 7) + t(70, 150, 'D', INK, 'middle', 13) + t(120, 96, '+', INK, 'middle', 20) + kernbol(170, 90, 1, 2, 11, 8) + t(170, 150, 'T', INK, 'middle', 13)
+    o += pijl(220, 90, 290, 90, INK, 3)
+    if opl: o += kernbol(360, 90, 2, 2, 11, 9) + t(360, 150, 'He-4', INK, 'middle', 13) + t(410, 96, '+', INK, 'middle', 20) + f'<circle cx="460" cy="90" r="11" fill="#94a3b8" stroke="{INK}"/>' + t(460, 150, 'n', INK, 'middle', 13)
+    else: o += f'<rect x="320" y="40" width="200" height="100" rx="8" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/>'
+    return svg(o, 600, 180)
+r_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: kernfusie', 'Een deuteriumkern (D) en een tritiumkern (T) fuseren tot een heliumkern en een deeltje. Teken de producten in de kader: protonen rood, neutronen grijs. Welk deeltje komt vrij?', f_fusie(),
+   [('Tellen', 'links: 2 p en 3 n'), ('He-4', '2 p en 2 n'), ('Over', '1 neutron')], 'D + T → He-4 + n.', f_fusie(True)),
+ oef_fig('opl_x', 0, 'Tekenen: de kettingreactie', 'Teken hoe de drie vrijgekomen neutronen elk een nieuwe U-235-kern kunnen splijten. Waarom groeit de reactie zo snel? Hoe houdt een kerncentrale ze onder controle?', f_fissie(),
+   [('Groei', '1 → 3 → 9 → 27 … splijtingen'), ('Controle', 'regelstaven nemen neutronen op: gemiddeld splijt elk neutron precies één nieuwe kern')], 'In een kerncentrale blijft de kettingreactie constant.', f_fissie(True)),
+ oef('opl_x', 0, 'Bestraling of besmetting?', '<ol class="deelvragen" type="a"><li>Je krijgt een röntgenfoto van je arm.</li><li>Je ademt radon in in een kelder.</li><li>Je eet paddenstoelen met radioactief cesium.</li><li>Een lasser wordt bestraald bij een controle met γ-straling.</li></ol>', [
+   ('a', 'bestraling'), ('b', 'besmetting'), ('c', 'besmetting'), ('d', 'bestraling')], 'Zit de stof in of op je lichaam? Dan is het besmetting.'),
+ oef('opl_x', 0, 'Dosis', 'Een long van 1,0 kg absorbeert 2,0 mJ energie van α-straling.<ol class="deelvragen" type="a"><li>Bereken de geabsorbeerde dosis.</li><li>Bereken de equivalente dosis (w<sub>R</sub> = 20).</li><li>Bereken de effectieve dosis (w<sub>T</sub> = 0,12).</li></ol>', [
+   ('a', 'D = 2,0 · 10⁻³ J / 1,0 kg = 2,0 mGy'), ('b', 'H = 20 · 2,0 = 40 mSv'), ('c', 'E = 0,12 · 40 = 4,8 mSv')], 'E = 4,8 mSv: evenveel als een jaar gemiddelde achtergrond.'),
+ oef('opl_x', 0, 'Datering', 'In een stuk hout uit een graf is nog ⅛ van het C-14 over. Hoe oud is het hout?', [
+   ('Aantal T½', '⅛ = (½)³: 3 halveringstijden'), ('Leeftijd', '3 · 5730 = 17 190 jaar')], 'Ongeveer 17 000 jaar.'),
+ oef('opl_x', 0, 'Rustenergie bij fissie', 'Bij één splijting van U-235 verdwijnt 0,20 u massa. Bereken de energie in MeV en in J.', [
+   ('MeV', '0,20 · 931,4938 = 1,9 · 10² MeV'), ('J', '1,9 · 10⁸ · 1,60 · 10⁻¹⁹ = 3,0 · 10⁻¹¹ J')], 'Ongeveer 190 MeV per splijting.')]
+r_sam = '''<p><b>Natuurlijke</b> radioactiviteit (radon, kosmisch, voedsel) en <b>kunstmatige</b> (medisch, kerncentrales). <b>Bestraling</b>: bron buiten het lichaam; <b>besmetting</b>: radioactieve stof op of in het lichaam.</p>
+<p><b>Dosis</b>: geabsorbeerd D = E / m (Gy); equivalent H = w<sub>R</sub> · D (Sv); effectief E = w<sub>T</sub> · H (Sv). Bescherming: afstand, tijd, afscherming.</p>
+<p><b>Datering</b> met C-14 (5730 jaar) of U-238. <b>Fissie</b>: zware kern splijt (kerncentrale, kettingreactie). <b>Fusie</b>: lichte kernen smelten samen (zon, ITER). De totale rustenergie daalt: die energie komt vrij.</p>
+<p><b>Toepassingen</b>: tracers, radiotherapie, CT, doorstraling, diktemeting, neutronenactiveringsanalyse, kernwapens.</p>'''
+C_r = dict(delen=[
+ D5('Je krijgt elke dag een beetje straling, vooral uit de natuur. Bij bestraling word je niet radioactief, bij besmetting draag je de bron mee.',
+   ('Radon in de kelder', 'Waarom raadt men aan om een kelder in de Ardennen goed te verluchten?',
+    [('Bron', 'uit de bodem ontsnapt radongas (uit de vervalreeks van uranium).'), ('Besmetting', 'je ademt radon in; het vervalt in je longen met α-straling.'), ('Verluchten', 'zo daalt de hoeveelheid radon in de lucht.')]),
+   [('Word je radioactief van een röntgenfoto?', 'Nee: dat is bestraling. Er komt geen radioactieve stof in je lichaam.'), ('Waarom is besmetting gevaarlijker dan bestraling?', 'De bron zit in je lichaam en blijft je bestralen, ook α-straling die binnenin veel schade doet.')],
+   ([('Noem een bron van natuurlijke straling.', 'radon, kosmische straling, kalium-40')], [('Radon inademen: bestraling of besmetting?', 'besmetting'), ('CT-scan?', 'bestraling')], [('Bestraling: word je radioactief?', 'nee')])),
+ D5('Niet elke straling en niet elk orgaan is even gevoelig. Daarom reken je in drie stappen van energie naar effectieve dosis.',
+   ('Een longfoto', 'Bij een longfoto krijgen de longen (1,0 kg) 0,10 mJ van X-straling. Bereken D, H en E.',
+    [('D', 'D = E / m = 0,10 · 10⁻³ J / 1,0 kg = 0,10 mGy.'), ('H', 'X-straling: w<sub>R</sub> = 1 → H = 0,10 mSv.'), ('E', 'longen: w<sub>T</sub> = 0,12 → E = 0,012 mSv.')]),
+   [('Waarom heeft α-straling een w<sub>R</sub> van 20?', 'α ioniseert heel sterk: dezelfde energie doet veel meer schade.'), ('Noem drie manieren om je te beschermen.', 'Afstand houden, de tijd beperken, afschermen.')],
+   ([('Eenheid van energie?', 'joule')], [('Eenheid effectieve dosis?', 'sievert (Sv)'), ('w<sub>R</sub> van γ?', '1')], [('Geabsorbeerde dosis = …', 'energie per kg')])),
+ D5('Met de halveringstijd bereken je hoe oud iets is.',
+   ('Een mummie', 'Een mummie bevat nog 70 % van het C-14 van een levend wezen. Hoe oud is ze ongeveer?',
+    [('Vergelijken', '½ = 50 % hoort bij 5730 jaar; 70 % is minder dan één halveringstijd.'), ('Formule', '0,70 = (½)<sup>t / 5730</sup> → t = 5730 · log 0,70 / log 0,5.'), ('Rekenen', 't ≈ 2,9 · 10³ jaar.')]),
+   [('Waarom kan je met C-14 geen dinosaurussen dateren?', 'Na 65 miljoen jaar is er geen meetbare hoeveelheid C-14 meer over.'), ('Waarmee dateer je gesteenten?', 'Met isotopen met een heel lange halveringstijd, zoals U-238.')],
+   ([('(½)² = …', '¼')], [('¼ over: aantal T½?', '2'), ('T½ van C-14?', '5730 jaar')], [('Datering gebruikt …', 'de halveringstijd')])),
+ D5('Bij fissie splijt een zware kern, bij fusie smelten lichte kernen samen. In beide gevallen verdwijnt massa: die wordt energie.',
+   ('Waarom energie?', 'Waarom komt er energie vrij als U-235 splijt?',
+    [('Bindingsenergie', 'de middelzware brokstukken hebben een grotere specifieke bindingsenergie.'), ('Massa', 'de totale rustenergie (en dus massa) van de producten is kleiner.'), ('Energie', 'het verschil komt vrij volgens E = m · c², ongeveer 200 MeV per splijting.')]),
+   [('Waarom is kernfusie op aarde zo moeilijk?', 'Je hebt een temperatuur van meer dan 100 miljoen °C nodig en het plasma moet je met magneetvelden insluiten.'), ('Wat is een kettingreactie?', 'De vrijgekomen neutronen splijten nieuwe kernen, die weer neutronen vrijmaken.')],
+   ([('E = …', 'm · c²')], [('Zon: fissie of fusie?', 'fusie'), ('Kerncentrale Doel?', 'fissie')], [('Wat daalt bij fissie en fusie?', 'de totale rustenergie')]),
+   '<b>Fissie</b> = splijten (zwaar), <b>fusie</b> = samensmelten (licht). Verwar ze niet.'),
+ D5('Kernfysica wordt gebruikt in de geneeskunde, de industrie en het onderzoek, maar ook in wapens.',
+   ('Een PET-scan', 'Bij een PET-scan krijgt een patiënt suiker met fluor-18 (T<sub>½</sub> = 110 min). Waarom deze stof?',
+    [('Tracer', 'kankercellen nemen veel suiker op: daar hoopt de stof zich op.'), ('Straling', 'F-18 zendt β⁺ uit; die geeft γ-straling die de scanner meet.'), ('Korte T½', 'na een dag is de stof bijna helemaal vervallen.')]),
+   [('Waarom bestraalt men voedsel?', 'Om bacteriën te doden; het voedsel wordt zelf niet radioactief.'), ('Wat doet neutronenactiveringsanalyse?', 'Ze bepaalt welke elementen in een stof zitten, door die met neutronen te bestralen.')],
+   ([('Wat is een tracer?', 'een radioactieve stof die je volgt')], [('Radiotherapie: doel?', 'kankercellen doden'), ('Lasnaden controleren: welke straling?', 'γ')], [('Noem een oorlogstoepassing.', 'kernwapens')]))],
+ uitd=[('Uitdaging · Ötzi', 'In het lichaam van Ötzi, de ijsmummie uit de Alpen, zit nog ongeveer 53 % van het oorspronkelijke C-14. Bereken hoe oud hij is. Waarom kan je de exacte ouderdom van één bot niet tot op het jaar bepalen?',
+        [('Formule', 't = 5730 · log 0,53 / log 0,5'), ('Rekenen', 't ≈ 5,2 · 10³ jaar'), ('Onzekerheid', 'verval is stochastisch en de meting heeft een foutenmarge')],
+        'Ötzi is ongeveer 5200 jaar oud.', 'Schrijf N / N₀ = (½)<sup>t / T½</sup> en neem van beide kanten de logaritme. Gebruik tot slot wat je weet over stochastische processen.'),
+       ('Uitdaging · Een kerncentrale', 'Een kerncentrale levert 1000 MW elektrisch vermogen met een rendement van 33 %. Hoeveel splijtingen (200 MeV elk) gebeuren er per seconde? Hoeveel massa verdwijnt er per dag?',
+        [('Vermogen', 'thermisch: 1000 / 0,33 = 3,0 · 10⁹ W'), ('Splijtingen', '200 MeV = 3,2 · 10⁻¹¹ J → 3,0 · 10⁹ / 3,2 · 10⁻¹¹ = 9,4 · 10¹⁹ per seconde'),
+         ('Massa', 'E per dag = 3,0 · 10⁹ · 86 400 = 2,6 · 10¹⁴ J → m = E / c² = 2,9 · 10⁻³ kg')], 'Ongeveer 3 g massa per dag wordt energie.', 'Gebruik rendement (4de jaar) en E = m · c².'),
+       ('Uitdaging · Een besmette werknemer', 'Een werknemer slikt per ongeluk jodium-131 in (T<sub>½</sub> = 8 dagen). Leg uit waarom men hem kaliumjodide geeft, en hoe lang het duurt tot de activiteit tot 1/16 gedaald is.',
+        [('Kaliumjodide', 'de schildklier zit vol met gewoon jodium en neemt het radioactieve jodium niet meer op'), ('Tijd', '1/16 = (½)⁴: 4 · 8 = 32 dagen')], '32 dagen; de schildklier wordt beschermd.', None)],
+ begrip=[('natuurlijke radioactiviteit', 'straling uit de natuur: radon, kosmisch, kalium-40'), ('kunstmatige radioactiviteit', 'door de mens: medisch, kerncentrales'),
+         ('bestraling', 'straling van een bron buiten het lichaam'), ('besmetting', 'radioactieve stof op of in het lichaam'), ('geabsorbeerde dosis', 'D = E / m, in gray (Gy)'),
+         ('equivalente dosis', 'H = w<sub>R</sub> · D, in sievert (Sv)'), ('effectieve dosis', 'E = w<sub>T</sub> · H, in sievert (Sv)'), ('C-14-datering', 'ouderdom bepalen met het verval van koolstof-14'),
+         ('kernfissie', 'een zware kern splijt in twee middelzware kernen'), ('kettingreactie', 'vrijgekomen neutronen splijten nieuwe kernen'), ('kernfusie', 'lichte kernen smelten samen'),
+         ('tracer', 'radioactieve stof die je volgt in een lichaam of systeem')])
+
+# ------------------------------------------------------------------ pagina's
+T3e, T4e = 'Fysica 5de jaar · Thema 3 Elektromagnetisme · Hoofdstuk ', 'Fysica 5de jaar · Thema 4 Kernfysica · Hoofdstuk '
+INTRO5 = lambda href, naam: f'Werk dit hoofdstuk samen met de tool <a href="{href}">{naam}</a>. Oefeningen maak je op papier.' + INTRO_EXTRA
+P5 = [('cursus-magnetisme.html', T3e + '1', 'Magnetische verschijnselen', 'elektromagnetisme.html', 'Elektromagnetisme', m_doelen, m_vk,
+       [('Magnetische polen en veldlijnen', m1), ('Weissgebieden en magnetische influentie', m2), ('Magnetisch veld door een elektrische stroom', m3), ('Elektromagneten en toepassingen', m4)], m_oef, m_sam, C_m),
+      ('cursus-lorentzkracht.html', T3e + '2', 'Kracht op een elektrische stroom', 'elektromagnetisme.html#k1', 'Elektromagnetisme', k_doelen, k_vk,
+       [('Lorentzkracht op een stroomvoerende geleider', l1), ('Lorentzkracht op een bewegende lading', l2), ('De gelijkstroommotor', l3)], k_oef, k_sam, C_k),
+      ('cursus-inductie.html', T3e + '3', 'Elektromagnetische inductie', 'elektromagnetisme.html#i1', 'Elektromagnetisme', i_doelen, i_vk,
+       [('Faraday en Lenz', i1), ('Bewegende geleider in een magnetisch veld', i2), ('Wervelstromen en de transformator', i3), ('De wisselspanningsgenerator', i4)], i_oef, i_sam, C_i),
+      ('cursus-atoommodel.html', T4e + '1', 'Het atoommodel', 'kernfysica.html', 'Kernfysica', a_doelen, a_vk,
+       [('Bouw van het atoom en atomaire eenheden', a1), ('Het standaardmodel', a2)], a_oef, a_sam, C_a),
+      ('cursus-kernverval.html', T4e + '2', 'Verval van kernen', 'kernfysica.html#v1', 'Kernfysica', v_doelen, v_vk,
+       [('(In)stabiliteit en soorten verval', v1), ('Massa en energie', v2), ('Vervalreeksen', v3), ('Halveringstijd en activiteit', v4), ('Ioniserend en doordringend vermogen', v5)], v_oef, v_sam, C_v),
+      ('cursus-radioactiviteit.html', T4e + '3', 'Radioactiviteit in de maatschappij', 'kernfysica.html#r1', 'Kernfysica', r_doelen, r_vk,
+       [('Radioactiviteit rondom ons', r1), ('Dosis en bescherming', r2), ('Dateringstechnieken', r3), ('Energie uit atoomkernen', r4), ('Toepassingen', r5)], r_oef, r_sam, C_r)]
+for bestand, eyebrow, titel, href, naam, doelen, vk_, delen, oefs, sam, c in P5:
+    ref = (href.split('#')[0] + '#oef', 'Oefen verder in de tool')
+    pagina(bestand, eyebrow, titel, INTRO5(href, naam), LD5(doelen), vk_, delen, OEF5(oefs, ref), SAM5(sam), c, eerste=False)
+
+# symbolische breuken met een horizontale breukstreep (zoals in 4NW)
+_TERM = r'(?:1(?!\d)|Δ?[A-Za-zΦμπ](?:<sub>[^<]{1,14}</sub>)?|\((?:[^()<]|<sub>[^<]*</sub>)+\))'
+_PROD = rf'{_TERM}(?: · {_TERM})*'
+_BREUK = re.compile(rf'(?<![\w>/,])({_PROD}) / ({_PROD})(?![\w(])')
+def _mb(m):
+    a, b = m.group(1), m.group(2)
+    if re.search(r'\d', re.sub(r'<sub>.*?</sub>', '', b).replace('(2π', '(π')) and not b.startswith('(2π'): return m.group(0)
+    b = b[1:-1] if b.startswith('(') and b.endswith(')') and b.count('(') == 1 else b
+    return f'<span class="fr"><span>{a}</span><span>{b}</span></span>'
+for bestand, *_ in P5:
+    pad = '/home/claude/toolswetenschappen/' + bestand
+    s_ = open(pad, encoding='utf-8').read(); hoofd, sep, rest = s_.partition('<body')
+    stukken = re.split(r'(<svg.*?</svg>|<script.*?</script>|<style.*?</style>)', rest, flags=re.S)
+    stukken = [st if st.startswith(('<svg', '<script', '<style')) else _BREUK.sub(_mb, st) for st in stukken]
+    open(pad, 'w', encoding='utf-8').write(hoofd + sep + ''.join(stukken))

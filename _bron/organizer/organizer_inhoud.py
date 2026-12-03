@@ -83,15 +83,15 @@ ORG.append(dict(id='fysica-5wet', vak='Fysica', kleur='#2F6FB0', jaar='5de jaar'
    dict(nr='Thema 3', titel='Elektromagnetisme', icoon='magneet', vraag='Hoe hangen stroom en magnetisme samen?',
         idee='Een stroom maakt een magnetisch veld, en een magnetisch veld oefent een kracht uit op een stroom. Zo werken een motor en een generator.',
         kent='elektrisch veld (thema 1), stroom (thema 2)',
-        hfd=[H(1, 'Magnetische verschijnselen', 'polen, veldlijnen, elektromagneet', 'jun'),
-             H(2, 'Kracht op een elektrische stroom', 'lorentzkracht, gelijkstroommotor', 'jun'),
-             H(3, 'Elektromagnetische inductie', 'Faraday en Lenz, generator', 'jun')]),
+        hfd=[H(1, 'Magnetische verschijnselen', 'polen, veldlijnen, elektromagneet', 'jun', 'cursus-magnetisme.html'),
+             H(2, 'Kracht op een elektrische stroom', 'lorentzkracht, gelijkstroommotor', 'jun', 'cursus-lorentzkracht.html'),
+             H(3, 'Elektromagnetische inductie', 'Faraday en Lenz, generator', 'jun', 'cursus-inductie.html')]),
    dict(nr='Thema 4', titel='Kernfysica', icoon='kern', vraag='Wat gebeurt er in een atoomkern?',
         idee='Sommige kernen zijn instabiel en vallen uit elkaar. Daarbij komt straling en energie vrij (E = m · c²).',
         kent='atoombouw (chemie), energie en eV (thema 1)',
-        hfd=[H(1, 'Het atoommodel', 'bouw van het atoom, standaardmodel', 'jun'),
-             H(2, 'Verval van kernen', 'massadefect, soorten straling, halveringstijd', 'jun'),
-             H(3, 'Radioactiviteit in de maatschappij', 'dosis, bescherming, fusie en fissie', 'jun')])]))
+        hfd=[H(1, 'Het atoommodel', 'bouw van het atoom, standaardmodel', 'jun', 'cursus-atoommodel.html'),
+             H(2, 'Verval van kernen', 'massadefect, soorten straling, halveringstijd', 'jun', 'cursus-kernverval.html'),
+             H(3, 'Radioactiviteit in de maatschappij', 'dosis, bescherming, fusie en fissie', 'jun', 'cursus-radioactiviteit.html')])]))
 
 # ------------------------------------------------------------------ FYSICA 3ASO
 ORG.append(dict(id='fysica-3aso', vak='Fysica', kleur='#2F6FB0', jaar='3de jaar', richting='Andere richtingen (3ASO)',

@@ -136,3 +136,4 @@ python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bro
 - Biologie thema 4: `cd /home/claude/cursus && python3 /home/claude/toolswetenschappen/_bron/cursus/bio3_zenuw.py` (los van `bio3_nieuw.py`; figuren uit de tool in `biofig/zenuw.json`).
 - Fysica 4NW thema 2 H3, thema 3 en 4: `_bron/cursus/nw4_t34.py` (aan het einde van `nw4_nieuw.py`; zet symbolische breuken om naar een horizontale breukstreep).
 - Fysica 3NW: krachtmoment `_bron/cursus/nw3_moment.py` (aan het einde van `nw3_krachten2.py`); snelheid `_bron/cursus/nw3_snelheid.py` (los; vertrekt van `snelheid_3aso.py`).
+- Fysica 5Wet thema 3 en 4: `_bron/cursus/nw5_t34.py` (aan het einde van `nw5_nieuw.py`).

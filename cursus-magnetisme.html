@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetische verschijnselen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 5de jaar · Thema 3 Elektromagnetisme · Hoofdstuk 1</div>
+  <h1>Magnetische verschijnselen</h1>
+  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-5wet.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="elektromagnetisme.html">Elektromagnetisme</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Een <b>veld</b> en <b>veldlijnen</b> (thema 1, elektrisch veld).</li><li><b>Elektrische stroom</b> is bewegende lading; stroomsterkte I in A (4de jaar).</li><li>De bouw van een atoom: <b>elektronen</b> rond de kern.</li><li>Wetenschappelijke notatie en <b>π</b> met je rekenmachine.</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>de krachtwerking tussen <b>magneetpolen</b> omschrijven;</li><li>het verband uitleggen tussen <b>magnetische veldlijnen</b> en de <b>magnetische veldsterkte</b>;</li><li>de veldlijnen tekenen bij een <b>permanente magneet</b> en bij het <b>aardmagnetisch veld</b>;</li><li>het ontstaan van <b>weissgebieden</b> uitleggen met de <b>spin</b> en de link leggen tussen magnetisme en bewegende lading;</li><li><b>magnetische influentie</b> bij ferromagnetische materialen uitleggen;</li><li>de grootheden <b>magnetische inductie</b> en <b>magnetische permeabiliteit</b> definiëren;</li><li>de veldlijnen tekenen bij een <b>rechte geleider</b> en een <b>spoel</b> met de rechterhandregels, en de formules voor B gebruiken;</li><li>het verschil uitleggen tussen een <b>permanente magneet</b> en een <b>elektromagneet</b>, en toepassingen geven.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Magnetische polen en veldlijnen</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is een veldlijn bij een elektrisch veld?</span> <span class="antw">→ de richting van de kracht op een positieve lading</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">N tegenover N?</span> <span class="antw">→ afstoten</span></li><li><span class="wb">Veldlijnen buiten de magneet: van … naar …</span> <span class="antw">→ N naar Z</span> <span class="fout">(fout: Z naar N)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waar is het veld het sterkst?</span> <span class="antw">→ waar de veldlijnen het dichtst liggen</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een magneet heeft altijd twee polen. De veldlijnen tonen de richting van het veld: van N naar Z.</div><div class="kader"><div class="kop">Ken dit · Magnetische polen</div><ul><li>Een magneet heeft altijd een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Je kunt ze niet scheiden.</li><li><b>Gelijke polen stoten af</b>, ongelijke polen trekken aan.</li></ul></div>
+<figure class="figuur"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><path d="M380,150 C428.0,105.0 172.0,105.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,116.2 L306.0,119.8 L306.0,112.7Z" fill="#64748b"/><path d="M380,150 C428.0,195.0 172.0,195.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,183.8 L306.0,187.3 L306.0,180.2Z" fill="#64748b"/><path d="M380,150 C476.0,60.0 124.0,60.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,82.5 L306.0,86.1 L306.0,78.9Z" fill="#64748b"/><path d="M380,150 C476.0,240.0 124.0,240.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,217.5 L306.0,221.1 L306.0,213.9Z" fill="#64748b"/><path d="M380,150 C532.0,7.5 68.0,7.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,43.1 L306.0,46.7 L306.0,39.5Z" fill="#64748b"/><path d="M380,150 C532.0,292.5 68.0,292.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,256.9 L306.0,260.5 L306.0,253.3Z" fill="#64748b"/><path d="M380,150 C596.0,-52.5 4.0,-52.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,-1.9 L306.0,1.7 L306.0,-5.5Z" fill="#64748b"/><path d="M380,150 C596.0,352.5 4.0,352.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,301.9 L306.0,305.5 L306.0,298.3Z" fill="#64748b"/><line x1="380.0" y1="150.0" x2="590.0" y2="150.0" stroke="#64748b" stroke-width="1.6"/><line x1="10.0" y1="150.0" x2="220.0" y2="150.0" stroke="#64748b" stroke-width="1.6"/><path d="M546.0,150.0 L534.0,146.4 L534.0,153.6Z" fill="#64748b"/><path d="M66.0,150.0 L54.0,146.4 L54.0,153.6Z" fill="#64748b"/><rect x="220" y="128" width="80" height="44" fill="#2563eb"/><rect x="300" y="128" width="80" height="44" fill="#dc2626"/><text x="260" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Z</text><text x="340" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text></svg><figcaption>Veldlijnen van een staafmagneet: buiten de magneet van N naar Z.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Magnetische veldlijnen</div><ul><li>Een veldlijn wijst in elk punt de richting aan waarin de <b>noordpool van een kompasnaald</b> wijst.</li><li>Buiten de magneet lopen ze van <b>N naar Z</b>.</li><li>Hoe <b>dichter</b> de veldlijnen, hoe <b>groter</b> de magnetische veldsterkte.</li></ul></div>
+<p>De aarde is een grote magneet. De <b>magnetische zuidpool</b> ligt bij de geografische noordpool: daarom wijst de noordpool van een kompasnaald naar het noorden.</p>
+<p><b>Uitgewerkt voorbeeld · Een kompas.</b> Waarom wijst de noordpool van een kompasnaald naar het noorden?</p><ol><li><b>Regel:</b> ongelijke polen trekken aan.</li><li><b>Aarde:</b> bij de geografische noordpool ligt de magnetische zuidpool van de aarde.</li><li><b>Besluit:</b> de noordpool van de naald wordt naar die zuidpool getrokken.</li></ol><a class="toolknop" href="elektromagnetisme.html#m1" target="_blank" rel="noopener">▶ Draai de magneten om in de tool</a><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Wat gebeurt er als je een staafmagneet doormidden breekt?<br>2. Hoe zie je op een tekening waar het veld het sterkst is?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Je krijgt twee kleinere magneten, elk met een N- en een Z-pool.</li><li><span class="stap">2</span> Waar de veldlijnen het dichtst bij elkaar liggen.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Weissgebieden en magnetische influentie</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Noem een ferromagnetisch metaal.</span> <span class="antw">→ ijzer, nikkel of kobalt</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Weissgebied: wat is gelijk gericht?</span> <span class="antw">→ de elektronenspins</span></li><li><span class="wb">Koper: ferromagnetisch?</span> <span class="antw">→ nee</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Influentie = …</span> <span class="antw">→ een voorwerp wordt magnetisch in een uitwendig veld</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Elektronen gedragen zich door hun spin als kleine magneetjes. In ijzer liggen ze per gebiedje gelijk: de weissgebieden.</div><div class="kader"><div class="kop">Ken dit · Weissgebieden en influentie</div><ul><li>Elk elektron gedraagt zich door zijn <b>spin</b> als een piepklein magneetje.</li><li>In een <b>ferromagnetisch</b> materiaal (ijzer, nikkel, kobalt) richten de spins zich per gebiedje samen: de <b>weissgebieden</b>.</li><li><b>Magnetische influentie</b>: in een uitwendig magnetisch veld richten de weissgebieden zich. Het voorwerp wordt zelf magnetisch.</li></ul></div>
+<p><b>Week ijzer</b> verliest zijn magnetisme meteen als je de magneet wegneemt. <b>Staal</b> blijft magnetisch: zo maak je een permanente magneet.</p>
+<div class="kader"><div class="kop">Ken dit · Magnetisme komt van bewegende lading</div><ul><li>In een <b>permanente magneet</b>: de spin van de elektronen.</li><li>Bij de <b>aarde</b>: stromen van geïoniseerd, vloeibaar metaal (magma) in de buitenkern.</li></ul></div>
+<p><b>Uitgewerkt voorbeeld · Een paperclip.</b> Een paperclip hangt aan een magneet en trekt zelf een tweede paperclip aan. Verklaar.</p><ol><li><b>Ferromagnetisch:</b> de paperclip is van staal, met weissgebieden.</li><li><b>Influentie:</b> in het veld van de magneet richten de weissgebieden zich.</li><li><b>Gevolg:</b> de paperclip wordt zelf een magneet en trekt de tweede aan.</li></ol><a class="toolknop" href="elektromagnetisme.html#m2" target="_blank" rel="noopener">▶ Breng een magneet bij ijzer in de tool</a><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom blijft staal magnetisch en week ijzer niet?<br>2. Waar komt het magnetisch veld van de aarde vandaan?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> In staal blijven de weissgebieden gericht; in week ijzer draaien ze meteen terug.</li><li><span class="stap">2</span> Van stromen van geïoniseerd, vloeibaar metaal in de buitenkern.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Magnetisch veld door een elektrische stroom</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Eenheid van stroomsterkte?</span> <span class="antw">→ ampère</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Eenheid van B?</span> <span class="antw">→ tesla (T)</span></li><li><span class="wb">Draad: vorm van de veldlijnen?</span> <span class="antw">→ cirkels</span> <span class="fout">(fout: rechte lijnen)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Spoel: wat wijst de duim aan?</span> <span class="antw">→ de noordpool</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Elke stroom maakt een magnetisch veld. Rond een draad zijn het cirkels; in een spoel is het veld homogeen, zoals bij een staafmagneet.</div><div class="kader"><div class="kop">Ken dit · Magnetische inductie en permeabiliteit</div><ul><li><b>Magnetische inductie B</b>: de grootheid die de sterkte van het magnetisch veld weergeeft, in <b>tesla (T)</b>.</li><li><b>Magnetische permeabiliteit</b> μ = μ<sub>0</sub> · μ<sub>r</sub>: zegt hoe goed een stof het veld versterkt. μ<sub>0</sub> = 1,257 · 10⁻⁶ T · m/A; lucht μ<sub>r</sub> = 1, week ijzer μ<sub>r</sub> ≈ 200.</li></ul></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><div style="flex:1;min-width:200px;max-width:300px"><svg style="width:100%;height:auto" viewBox="0 0 300 260" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#fff"/><circle cx="150" cy="130" r="40" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M190.0,124.0 L186.4,136.0 L193.6,136.0Z" fill="#64748b"/><path d="M110.0,136.0 L113.6,124.0 L106.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="75" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M225.0,124.0 L221.4,136.0 L228.6,136.0Z" fill="#64748b"/><path d="M75.0,136.0 L78.6,124.0 L71.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="110" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M260.0,124.0 L256.4,136.0 L263.6,136.0Z" fill="#64748b"/><path d="M40.0,136.0 L43.6,124.0 L36.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="13" fill="#fff" stroke="#1D2A36" stroke-width="2"/><circle cx="150" cy="130" r="3" fill="#1D2A36"/><text x="150" y="252" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">I uit het blad ⊙</text></svg></div><div style="flex:1;min-width:200px;max-width:300px"><svg style="width:100%;height:auto" viewBox="0 0 300 260" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#fff"/><circle cx="150" cy="130" r="40" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M190.0,136.0 L193.6,124.0 L186.4,124.0Z" fill="#64748b"/><path d="M110.0,124.0 L106.4,136.0 L113.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="75" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M225.0,136.0 L228.6,124.0 L221.4,124.0Z" fill="#64748b"/><path d="M75.0,124.0 L71.4,136.0 L78.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="110" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M260.0,136.0 L263.6,124.0 L256.4,124.0Z" fill="#64748b"/><path d="M40.0,124.0 L36.4,136.0 L43.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="13" fill="#fff" stroke="#1D2A36" stroke-width="2"/><line x1="142.2" y1="122.2" x2="157.8" y2="137.8" stroke="#1D2A36" stroke-width="2"/><line x1="142.2" y1="137.8" x2="157.8" y2="122.2" stroke="#1D2A36" stroke-width="2"/><text x="150" y="252" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">I het blad in ⊗</text></svg></div></div>
+<div class="kader"><div class="kop">Ken dit · Rechte stroomvoerende geleider</div><p>De veldlijnen zijn <b>cirkels</b> rond de draad. <b>Rechterhandregel</b>: omklem de draad met je rechterhand, je <b>duim</b> in de zin van de stroom. Je <b>vingers</b> wijzen de zin van de veldlijnen aan.</p><p>B = <span class="fr"><span>μ<sub>0</sub> · I</span><span>2π · r</span></span></p></div>
+<figure class="figuur"><svg viewBox="0 0 600 230" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="230" fill="#fff"/><rect x="170" y="80" width="260" height="70" rx="6" fill="#e2e8f0" stroke="#64748b"/><ellipse cx="185" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M176.0,110.0 L179.0,100.0 L173.0,100.0Z" fill="#b45309"/><ellipse cx="213" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M204.0,110.0 L207.0,100.0 L201.0,100.0Z" fill="#b45309"/><ellipse cx="241" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M232.0,110.0 L235.0,100.0 L229.0,100.0Z" fill="#b45309"/><ellipse cx="269" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M260.0,110.0 L263.0,100.0 L257.0,100.0Z" fill="#b45309"/><ellipse cx="297" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M288.0,110.0 L291.0,100.0 L285.0,100.0Z" fill="#b45309"/><ellipse cx="325" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M316.0,110.0 L319.0,100.0 L313.0,100.0Z" fill="#b45309"/><ellipse cx="353" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M344.0,110.0 L347.0,100.0 L341.0,100.0Z" fill="#b45309"/><ellipse cx="381" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M372.0,110.0 L375.0,100.0 L369.0,100.0Z" fill="#b45309"/><ellipse cx="409" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M400.0,110.0 L403.0,100.0 L397.0,100.0Z" fill="#b45309"/><line x1="185.0" y1="159.0" x2="120.0" y2="200.0" stroke="#b45309" stroke-width="3"/><line x1="409.0" y1="159.0" x2="480.0" y2="200.0" stroke="#b45309" stroke-width="3"/><text x="110" y="215" fill="#dc2626" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><text x="490" y="215" fill="#2563eb" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">−</text><text x="140" y="122" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Z</text><text x="460" y="122" fill="#dc2626" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><line x1="200.0" y1="115.0" x2="400.0" y2="115.0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M306.0,115.0 L294.0,111.4 L294.0,118.6Z" fill="#64748b"/></svg><figcaption>Een spoel gedraagt zich als een staafmagneet. Binnenin is het veld homogeen.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Stroomvoerende spoel</div><p><b>Rechterhandregel</b>: je <b>vingers</b> in de zin van de stroom door de windingen, je <b>duim</b> wijst naar de <b>noordpool</b>.</p><p>B = <span class="fr"><span>μ<sub>0</sub> · μ<sub>r</sub> · N · I</span><span>l</span></span>&emsp;(N windingen, lengte l)</p></div>
+<p><b>Uitgewerkt voorbeeld · De sterkte van een spoel.</b> Hoe kan je het veld in een spoel sterker maken? Leg uit met de formule.</p><ol><li><b>Formule:</b> B = <span class="fr"><span>μ<sub>0</sub> · μ<sub>r</sub> · N · I</span><span>l</span></span>.</li><li><b>Groter:</b> meer windingen N, een grotere stroom I, een kortere spoel l.</li><li><b>Kern:</b> een ijzeren kern: μ<sub>r</sub> ≈ 200 in plaats van 1.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Bij de <b>draad</b> wijst de duim de <b>stroom</b> aan. Bij de <b>spoel</b> wijst de duim de <b>noordpool</b> aan.</div><a class="toolknop" href="elektromagnetisme.html#m3" target="_blank" rel="noopener">▶ Bekijk het veld van een draad en een spoel in de tool</a><div class="denk" data-vrij="denk_103">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom wordt B rond een draad kleiner als je verder gaat?<br>2. Wat zegt de permeabiliteit van een stof?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> B is omgekeerd evenredig met de afstand r.</li><li><span class="stap">2</span> Hoe goed die stof het magnetisch veld versterkt.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel4" data-vrij="deel4">
+<h2><span class="nr">4</span>Elektromagneten en toepassingen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is een spoel?</span> <span class="antw">→ een draad met veel windingen</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Elektromagneet uitzetten?</span> <span class="antw">→ stroom onderbreken</span></li><li><span class="wb">Kern van een elektromagneet?</span> <span class="antw">→ week ijzer</span> <span class="fout">(fout: koper)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Noem één toepassing.</span> <span class="antw">→ relais, deurbel, zekering, MRI</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een elektromagneet is een spoel met een ijzeren kern. Je kan hem aan- en uitzetten.</div><div class="kader"><div class="kop">Ken dit · Elektromagneet</div><p>Een spoel met een kern van <b>week ijzer</b>. Het ijzer versterkt het veld honderden keren. Een elektromagneet kun je <b>aan- en uitschakelen</b> en sterker of zwakker maken. Een permanente magneet niet.</p></div>
+<table class="vb grid"><tr><th>Toepassing</th><th>Wat doet de elektromagneet?</th></tr><tr><td>relais</td><td>een kleine stroom schakelt een grote stroom</td></tr><tr><td>deurbel</td><td>trekt een hamertje aan tegen de bel, steeds opnieuw</td></tr><tr><td>automatische zekering</td><td>een te grote stroom maakt het veld sterk genoeg om de kring te openen</td></tr><tr><td>schrootkraan, sorteren van metalen</td><td>pakt ijzer op en laat het los</td></tr><tr><td>MRI-scanner</td><td>een heel sterk veld (enkele tesla) voor beelden van het lichaam</td></tr><tr><td>deurontgrendeling, elektromagnetische klep</td><td>trekt een grendel of klep open op afstand</td></tr></table>
+<p><b>Uitgewerkt voorbeeld · Een schrootkraan.</b> Waarom gebruikt een schrootkraan een elektromagneet en geen permanente magneet?</p><ol><li><b>Oppakken:</b> met stroom is de elektromagneet heel sterk en pakt hij het ijzer op.</li><li><b>Loslaten:</b> zet je de stroom uit, dan valt het ijzer.</li><li><b>Permanent:</b> een permanente magneet kan je niet uitzetten.</li></ol><a class="toolknop" href="elektromagnetisme.html#m5" target="_blank" rel="noopener">▶ Bekijk toepassingen van elektromagneten in de tool</a><div class="denk" data-vrij="denk_104">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom gebruikt men week ijzer als kern?<br>2. Hoe werkt een relais?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Het versterkt het veld en verliest zijn magnetisme meteen als de stroom stopt.</li><li><span class="stap">2</span> Een kleine stroom maakt een elektromagneet die een schakelaar voor een grote stroom sluit.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Tekenen: veldlijnen van een staafmagneet</div>
+  <div class="tekst">Teken minstens vier veldlijnen met hun zin rond de staafmagneet. Teken in elk kompas de naald met de noordpool in het rood.<figure class="figuur"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><rect x="220" y="128" width="80" height="44" fill="#2563eb"/><rect x="300" y="128" width="80" height="44" fill="#dc2626"/><text x="260" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Z</text><text x="340" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><circle cx="150" cy="60" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="450" cy="60" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="300" cy="250" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Veldlijnen</span> buiten de magneet van N naar Z, symmetrisch boven en onder</li><li><span class="stap">Kompassen</span> de naald ligt raakt aan de veldlijn; de noordpool wijst in de zin van de veldlijn</li></ol><figure class="oplfig"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><path d="M380,150 C428.0,105.0 172.0,105.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,116.2 L306.0,119.8 L306.0,112.7Z" fill="#64748b"/><path d="M380,150 C428.0,195.0 172.0,195.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,183.8 L306.0,187.3 L306.0,180.2Z" fill="#64748b"/><path d="M380,150 C476.0,60.0 124.0,60.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,82.5 L306.0,86.1 L306.0,78.9Z" fill="#64748b"/><path d="M380,150 C476.0,240.0 124.0,240.0 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,217.5 L306.0,221.1 L306.0,213.9Z" fill="#64748b"/><path d="M380,150 C532.0,7.5 68.0,7.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,43.1 L306.0,46.7 L306.0,39.5Z" fill="#64748b"/><path d="M380,150 C532.0,292.5 68.0,292.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,256.9 L306.0,260.5 L306.0,253.3Z" fill="#64748b"/><path d="M380,150 C596.0,-52.5 4.0,-52.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,-1.9 L306.0,1.7 L306.0,-5.5Z" fill="#64748b"/><path d="M380,150 C596.0,352.5 4.0,352.5 220,150" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M294.0,301.9 L306.0,305.5 L306.0,298.3Z" fill="#64748b"/><line x1="380.0" y1="150.0" x2="590.0" y2="150.0" stroke="#64748b" stroke-width="1.6"/><line x1="10.0" y1="150.0" x2="220.0" y2="150.0" stroke="#64748b" stroke-width="1.6"/><path d="M546.0,150.0 L534.0,146.4 L534.0,153.6Z" fill="#64748b"/><path d="M66.0,150.0 L54.0,146.4 L54.0,153.6Z" fill="#64748b"/><rect x="220" y="128" width="80" height="44" fill="#2563eb"/><rect x="300" y="128" width="80" height="44" fill="#dc2626"/><text x="260" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Z</text><text x="340" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><circle cx="150" cy="60" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="450" cy="60" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="300" cy="250" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/></svg><figcaption></figcaption></figure><div class="besluit">Veldlijnen lopen van N naar Z en snijden elkaar nooit.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: veldlijnen rond een draad</div>
+  <div class="tekst">Teken drie veldlijnen met hun zin rond een draad waarin de stroom het blad in gaat (⊗), en rond een draad waarin de stroom uit het blad komt (⊙). Gebruik de rechterhandregel.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">⊙</span> duim naar je toe: de vingers draaien tegen de wijzerzin</li><li><span class="stap">⊗</span> duim van je weg: de vingers draaien in wijzerzin</li></ol><figure class="oplfig"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><div style="flex:1;min-width:200px;max-width:300px"><svg style="width:100%;height:auto" viewBox="0 0 300 260" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#fff"/><circle cx="150" cy="130" r="40" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M190.0,124.0 L186.4,136.0 L193.6,136.0Z" fill="#64748b"/><path d="M110.0,136.0 L113.6,124.0 L106.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="75" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M225.0,124.0 L221.4,136.0 L228.6,136.0Z" fill="#64748b"/><path d="M75.0,136.0 L78.6,124.0 L71.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="110" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M260.0,124.0 L256.4,136.0 L263.6,136.0Z" fill="#64748b"/><path d="M40.0,136.0 L43.6,124.0 L36.4,124.0Z" fill="#64748b"/><circle cx="150" cy="130" r="13" fill="#fff" stroke="#1D2A36" stroke-width="2"/><circle cx="150" cy="130" r="3" fill="#1D2A36"/><text x="150" y="252" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">I uit het blad ⊙</text></svg></div><div style="flex:1;min-width:200px;max-width:300px"><svg style="width:100%;height:auto" viewBox="0 0 300 260" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="260" fill="#fff"/><circle cx="150" cy="130" r="40" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M190.0,136.0 L193.6,124.0 L186.4,124.0Z" fill="#64748b"/><path d="M110.0,124.0 L106.4,136.0 L113.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="75" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M225.0,136.0 L228.6,124.0 L221.4,124.0Z" fill="#64748b"/><path d="M75.0,124.0 L71.4,136.0 L78.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="110" fill="none" stroke="#64748b" stroke-width="1.6"/><path d="M260.0,136.0 L263.6,124.0 L256.4,124.0Z" fill="#64748b"/><path d="M40.0,124.0 L36.4,136.0 L43.6,136.0Z" fill="#64748b"/><circle cx="150" cy="130" r="13" fill="#fff" stroke="#1D2A36" stroke-width="2"/><line x1="142.2" y1="122.2" x2="157.8" y2="137.8" stroke="#1D2A36" stroke-width="2"/><line x1="142.2" y1="137.8" x2="157.8" y2="122.2" stroke="#1D2A36" stroke-width="2"/><text x="150" y="252" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">I het blad in ⊗</text></svg></div></div><figcaption></figcaption></figure><div class="besluit">Concentrische cirkels; dichter bij de draad is het veld sterker.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Polen van een spoel</div>
+  <div class="tekst">Welke kant van de spoel is de noordpool? Gebruik de rechterhandregel. De stroom loopt aan de voorkant van de windingen naar beneden.<figure class="figuur"><svg viewBox="0 0 600 230" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="230" fill="#fff"/><rect x="170" y="80" width="260" height="70" rx="6" fill="#e2e8f0" stroke="#64748b"/><ellipse cx="185" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M176.0,110.0 L179.0,100.0 L173.0,100.0Z" fill="#b45309"/><ellipse cx="213" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M204.0,110.0 L207.0,100.0 L201.0,100.0Z" fill="#b45309"/><ellipse cx="241" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M232.0,110.0 L235.0,100.0 L229.0,100.0Z" fill="#b45309"/><ellipse cx="269" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M260.0,110.0 L263.0,100.0 L257.0,100.0Z" fill="#b45309"/><ellipse cx="297" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M288.0,110.0 L291.0,100.0 L285.0,100.0Z" fill="#b45309"/><ellipse cx="325" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M316.0,110.0 L319.0,100.0 L313.0,100.0Z" fill="#b45309"/><ellipse cx="353" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M344.0,110.0 L347.0,100.0 L341.0,100.0Z" fill="#b45309"/><ellipse cx="381" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M372.0,110.0 L375.0,100.0 L369.0,100.0Z" fill="#b45309"/><ellipse cx="409" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M400.0,110.0 L403.0,100.0 L397.0,100.0Z" fill="#b45309"/><line x1="185.0" y1="159.0" x2="120.0" y2="200.0" stroke="#b45309" stroke-width="3"/><line x1="409.0" y1="159.0" x2="480.0" y2="200.0" stroke="#b45309" stroke-width="3"/><text x="110" y="215" fill="#dc2626" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><text x="490" y="215" fill="#2563eb" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">−</text><text x="140" y="122" fill="#1D2A36" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">?</text><text x="460" y="122" fill="#1D2A36" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">?</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Regel</span> vingers in de zin van de stroom door de windingen</li><li><span class="stap">Duim</span> wijst naar rechts: daar is de noordpool</li></ol><figure class="oplfig"><svg viewBox="0 0 600 230" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="230" fill="#fff"/><rect x="170" y="80" width="260" height="70" rx="6" fill="#e2e8f0" stroke="#64748b"/><ellipse cx="185" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M176.0,110.0 L179.0,100.0 L173.0,100.0Z" fill="#b45309"/><ellipse cx="213" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M204.0,110.0 L207.0,100.0 L201.0,100.0Z" fill="#b45309"/><ellipse cx="241" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M232.0,110.0 L235.0,100.0 L229.0,100.0Z" fill="#b45309"/><ellipse cx="269" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M260.0,110.0 L263.0,100.0 L257.0,100.0Z" fill="#b45309"/><ellipse cx="297" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M288.0,110.0 L291.0,100.0 L285.0,100.0Z" fill="#b45309"/><ellipse cx="325" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M316.0,110.0 L319.0,100.0 L313.0,100.0Z" fill="#b45309"/><ellipse cx="353" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M344.0,110.0 L347.0,100.0 L341.0,100.0Z" fill="#b45309"/><ellipse cx="381" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M372.0,110.0 L375.0,100.0 L369.0,100.0Z" fill="#b45309"/><ellipse cx="409" cy="115" rx="9" ry="44" fill="none" stroke="#b45309" stroke-width="3"/><path d="M400.0,110.0 L403.0,100.0 L397.0,100.0Z" fill="#b45309"/><line x1="185.0" y1="159.0" x2="120.0" y2="200.0" stroke="#b45309" stroke-width="3"/><line x1="409.0" y1="159.0" x2="480.0" y2="200.0" stroke="#b45309" stroke-width="3"/><text x="110" y="215" fill="#dc2626" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">+</text><text x="490" y="215" fill="#2563eb" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">−</text><text x="140" y="122" fill="#2563eb" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Z</text><text x="460" y="122" fill="#dc2626" font-size="22" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><line x1="200.0" y1="115.0" x2="400.0" y2="115.0" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M306.0,115.0 L294.0,111.4 L294.0,118.6Z" fill="#64748b"/></svg><figcaption></figcaption></figure><div class="besluit">Rechts N, links Z.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Rekenen: een rechte geleider</div>
+  <div class="tekst">Door een rechte draad loopt 10 A. Bereken de magnetische inductie op 5,0 cm van de draad. Hoeveel keer kleiner is B op 10 cm?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Formule</span> B = <span class="fr"><span>μ<sub>0</sub> · I</span><span>2π · r</span></span></li><li><span class="stap">Invullen</span> B = 1,257 · 10⁻⁶ · 10 / (2π · 0,050) = 4,0 · 10⁻⁵ T</li><li><span class="stap">10 cm</span> dubbele afstand: B is 2 keer kleiner, 2,0 · 10⁻⁵ T</li></ol><div class="besluit">B = 4,0 · 10⁻⁵ T.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Rekenen: een spoel</div>
+  <div class="tekst">Een spoel van 20 cm heeft 500 windingen. Er loopt 2,0 A door.<ol class="deelvragen" type="a"><li>Bereken B in de spoel zonder kern.</li><li>Bereken B met een kern van week ijzer (μ<sub>r</sub> = 200).</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> B = 1,257 · 10⁻⁶ · 1 · 500 · 2,0 / 0,20 = 6,3 · 10⁻³ T</li><li><span class="stap">b</span> 200 keer groter: 1,3 T</li></ol><div class="besluit">De ijzeren kern maakt een sterke elektromagneet.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Redeneren: een schroevendraaier</div>
+  <div class="tekst">Je wrijft met een magneet over een stalen schroevendraaier. Daarna trekt hij schroefjes aan. Verklaar met weissgebieden. Waarom gaat dat niet met een koperen schroevendraaier?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Staal</span> de weissgebieden richten zich in het veld van de magneet en blijven gericht</li><li><span class="stap">Koper</span> geen ferromagnetisch materiaal: er zijn geen weissgebieden</li></ol><div class="besluit">Alleen ferromagnetische stoffen kan je magnetiseren.</div></div>
+</div><a class="toolknop" href="elektromagnetisme.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Twee draden</div>
+  <div class="tekst">Twee evenwijdige draden liggen 10 cm uit elkaar. In beide loopt 5,0 A, in dezelfde zin. Bereken B van draad 1 ter hoogte van draad 2. Teken (in bovenaanzicht, ⊙ ⊙) het veld van draad 1 bij draad 2.<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Gebruik eerst de formule voor een rechte geleider. Bepaal daarna de zin met de rechterhandregel. Teken de veldlijn door draad 2.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">B</span> B = 1,257 · 10⁻⁶ · 5,0 / (2π · 0,10) = 1,0 · 10⁻⁵ T</li><li><span class="stap">Richting</span> cirkel rond draad 1 tegen de wijzerzin: bij draad 2 (rechts) wijst B naar boven</li></ol><div class="besluit">B = 1,0 · 10⁻⁵ T.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Een MRI-scanner</div>
+  <div class="tekst">Een MRI-spoel van 1,5 m lang moet een veld van 1,5 T maken, zonder ijzeren kern. Ze heeft 2000 windingen. Hoe groot moet de stroom zijn? Waarom gebruikt men supergeleidende draad?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Vorm de formule van de spoel om.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Formule</span> I = <span class="fr"><span>B · l</span><span>μ<sub>0</sub> · N</span></span></li><li><span class="stap">Invullen</span> I = 1,5 · 1,5 / (1,257 · 10⁻⁶ · 2000) = 8,9 · 10² A</li><li><span class="stap">Supergeleider</span> zonder weerstand wordt zo’n grote stroom niet warm (geen joule-effect)</li></ol><div class="besluit">Bijna 900 A.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Het kompas in de buurt van een kabel</div>
+  <div class="tekst">Je legt een kompas onder een kabel die van zuid naar noord loopt. Er gaat een grote stroom door. Wat doet de naald? Leg uit met de rechterhandregel.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Veld</span> onder de kabel wijst het veld van de stroom naar het westen (of oosten, afhankelijk van de stroomzin)</li><li><span class="stap">Naald</span> de naald draait weg van het noorden, in de richting van het totale veld</li></ol><div class="besluit">De naald wijkt af: Ørsted ontdekte zo in 1820 het verband tussen stroom en magnetisme.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">magnetische pool</th><td>noordpool (N) of zuidpool (Z) van een magneet</td></tr><tr><th style="text-align:left;white-space:nowrap">magnetische veldlijn</th><td>toont de richting van het veld; buiten de magneet van N naar Z</td></tr><tr><th style="text-align:left;white-space:nowrap">weissgebied</th><td>gebied met gelijk gerichte elektronenspins</td></tr><tr><th style="text-align:left;white-space:nowrap">ferromagnetisch</th><td>ijzer, nikkel, kobalt en legeringen</td></tr><tr><th style="text-align:left;white-space:nowrap">magnetische influentie</th><td>een voorwerp wordt magnetisch in een uitwendig veld</td></tr><tr><th style="text-align:left;white-space:nowrap">magnetische inductie B</th><td>sterkte van het magnetisch veld, in tesla (T)</td></tr><tr><th style="text-align:left;white-space:nowrap">magnetische permeabiliteit μ</th><td>μ<sub>0</sub> · μ<sub>r</sub>; hoe goed een stof het veld versterkt</td></tr><tr><th style="text-align:left;white-space:nowrap">spoel</th><td>draad met veel windingen; gedraagt zich als een staafmagneet</td></tr><tr><th style="text-align:left;white-space:nowrap">elektromagneet</th><td>spoel met een kern van week ijzer</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p>Een magneet heeft een <b>N</b>- en een <b>Z</b>-pool. Gelijke polen stoten af. Veldlijnen: buiten de magneet van N naar Z; dichter = sterker veld.</p>
+<p><b>Weissgebieden</b>: gebiedjes met gelijk gerichte elektronenspins. <b>Magnetische influentie</b>: de weissgebieden richten zich in een uitwendig veld. Magnetisme komt van <b>bewegende lading</b>.</p>
+<p><b>Rechte geleider</b>: cirkelvormige veldlijnen, B = <span class="fr"><span>μ<sub>0</sub> · I</span><span>2π · r</span></span>. <b>Spoel</b>: <span class="fm">B = <span class="fr"><span>μ<sub>0</sub> · μ<sub>r</sub> · N · I</span><span>l</span></span></span>. Rechterhandregels: duim = stroom (draad) of duim = N-pool (spoel).</p>
+<p><b>Elektromagneet</b>: spoel met ijzeren kern, aan en uit te schakelen. Toepassingen: relais, deurbel, zekering, MRI.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-magnetisme.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Magnetische polen en veldlijnen
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // Weissgebieden en magnetische influentie
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  deel3: false,              // Magnetisch veld door een elektrische stroom
+  denk_103: false,           // antwoorden Test jezelf, deel 3
+  deel4: false,              // Elektromagneten en toepassingen
+  denk_104: false,           // antwoorden Test jezelf, deel 4
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Magnetische verschijnselen · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Magnetische verschijnselen · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

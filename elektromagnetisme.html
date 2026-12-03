@@ -255,11 +255,11 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="k3d">Deeltje</label><select id="k3d"><option value="p">proton</option><option value="e">elektron</option><option value="a">alfadeeltje</option></select></div>
       <div class="ctrl"><label for="k3v">Snelheid v <span id="k3vv"></span></label><input type="range" id="k3v" min="1" max="10" value="4"></div>
       <div class="ctrl"><label for="k3b">B <span id="k3bv"></span></label><input type="range" id="k3b" min="1" max="10" value="5"></div>
-      <div class="formule">F<sub>L</sub> = q · v · B · sin α</div>
-      <div class="formule">r = m · v / (q · B)</div>
+      <div class="formule">F<sub>L</sub> = Q · v · B · sin α</div>
+      <div class="formule">r = m · v / (Q · B)</div>
       <div class="readout" id="r_k3"></div>
       <div class="kader" data-vak="ken"><div class="kop">Rechterhandregel</div><p><b>Duim</b> = v (positieve lading), <b>wijsvinger</b> = B, <b>middelvinger</b> = F<sub>L</sub>. Voor een elektron draai je de zin van F<sub>L</sub> om.</p></div>
-      <div class="note" data-vak="ken">De lorentzkracht doet als <strong>middelpuntzoekende kracht</strong>: q · v · B = m · v² / r. De snelheid verandert van richting, niet van grootte.</div>
+      <div class="note" data-vak="ken">De lorentzkracht doet als <strong>middelpuntzoekende kracht</strong>: Q · v · B = m · v² / r. De snelheid verandert van richting, niet van grootte.</div>
     </div>
   </div>
 </section>
@@ -795,8 +795,8 @@ function veldlijnen(polen, W, H, aantal, bin){ // polen: [{x,y,q}] q>0 = N
     h1: [() => { const I = rnd(2, 20), r = rnd(1, 10); const B = MU0 * I / (2 * Math.PI * r / 100); return {q: `Bereken B op ${r} cm van een rechte draad met een stroom van ${I} A. (in T)`, a: B, u: 'T', u2: `B = μ₀ · I / (2π · r) = 4π · 10⁻⁷ · ${I} / (2π · ${fmt(r / 100, 2)}) = ${wet(B)} T`}; },
       () => { const N = kies([200, 400, 500, 1000]), I = kies([0.5, 1, 2]), l = kies([0.1, 0.2, 0.25]); const B = MU0 * N * I / l; return {q: `Een luchtspoel van ${fmt(l * 100, 0)} cm lang heeft ${N} windingen en een stroom van ${fmt(I, 1)} A. Bereken B in de spoel. (in T)`, a: B, u: 'T', u2: `B = μ₀ · N · I / l = 4π · 10⁻⁷ · ${N} · ${fmt(I, 1)} / ${fmt(l, 2)} = ${wet(B)} T`}; }],
     h2: [() => { const B = kies([0.2, 0.5, 0.8]), I = rnd(2, 10), l = kies([0.1, 0.2, 0.3]); return {q: `Een draad van ${fmt(l * 100, 0)} cm met ${I} A staat loodrecht op een veld van ${fmt(B, 1)} T. Bereken de lorentzkracht.`, a: B * I * l, u: 'N', u2: `F<sub>L</sub> = B · I · l = ${fmt(B, 1)} · ${I} · ${fmt(l, 1)} = ${fmt(B * I * l, 2)} N`}; },
-      () => { const v = rnd(2, 9), B = kies([0.05, 0.1, 0.2]); const F = 1.6e-19 * v * 1e5 * B; return {q: `Een proton vliegt met ${v} · 10⁵ m/s loodrecht op een veld van ${fmt(B, 2)} T. Bereken de lorentzkracht. (in N)`, a: F, u: 'N', u2: `F = q · v · B = 1,6 · 10⁻¹⁹ · ${v} · 10⁵ · ${fmt(B, 2)} = ${wet(F)} N`}; },
-      () => { const v = rnd(2, 9), B = kies([0.05, 0.1, 0.2]); const r = 1.67e-27 * v * 1e5 / (1.6e-19 * B); return {q: `Een proton vliegt met ${v} · 10⁵ m/s loodrecht op een veld van ${fmt(B, 2)} T. Bereken de straal van de cirkelbaan in cm.`, a: r * 100, u: 'cm', u2: `r = m · v / (q · B) = 1,67 · 10⁻²⁷ · ${v} · 10⁵ / (1,6 · 10⁻¹⁹ · ${fmt(B, 2)}) = ${fmt(r * 100, 1)} cm`}; }],
+      () => { const v = rnd(2, 9), B = kies([0.05, 0.1, 0.2]); const F = 1.6e-19 * v * 1e5 * B; return {q: `Een proton vliegt met ${v} · 10⁵ m/s loodrecht op een veld van ${fmt(B, 2)} T. Bereken de lorentzkracht. (in N)`, a: F, u: 'N', u2: `F = Q · v · B = 1,6 · 10⁻¹⁹ · ${v} · 10⁵ · ${fmt(B, 2)} = ${wet(F)} N`}; },
+      () => { const v = rnd(2, 9), B = kies([0.05, 0.1, 0.2]); const r = 1.67e-27 * v * 1e5 / (1.6e-19 * B); return {q: `Een proton vliegt met ${v} · 10⁵ m/s loodrecht op een veld van ${fmt(B, 2)} T. Bereken de straal van de cirkelbaan in cm.`, a: r * 100, u: 'cm', u2: `r = m · v / (Q · B) = 1,67 · 10⁻²⁷ · ${v} · 10⁵ / (1,6 · 10⁻¹⁹ · ${fmt(B, 2)}) = ${fmt(r * 100, 1)} cm`}; }],
     h3: [() => { const B = kies([0.2, 0.4, 0.5]), A = kies([0.01, 0.02, 0.05]); return {q: `Een winding met oppervlakte ${fmt(A * 1e4, 0)} cm² staat loodrecht op een veld van ${fmt(B, 1)} T. Bereken de flux. (in Wb)`, a: B * A, u: 'Wb', u2: `Φ = B · A · cos 0° = ${fmt(B, 1)} · ${fmt(A, 2)} = ${fmt(B * A, 3)} Wb`}; },
       () => { const N = kies([100, 200, 500]), dP = kies([0.002, 0.005, 0.01]), dt = kies([0.1, 0.2, 0.5]); return {q: `De flux door een spoel met ${N} windingen verandert ${fmt(dP * 1000, 0)} mWb in ${fmt(dt, 1)} s. Bereken de grootte van de inductiespanning.`, a: N * dP / dt, u: 'V', u2: `|U| = N · ΔΦ / Δt = ${N} · ${fmt(dP, 3)} / ${fmt(dt, 1)} = ${fmt(N * dP / dt, 2)} V`}; },
       () => { const B = kies([0.2, 0.5, 1]), l = kies([0.2, 0.5, 1]), v = rnd(2, 10); return {q: `Een staaf van ${fmt(l, 1)} m beweegt met ${v} m/s loodrecht door een veld van ${fmt(B, 1)} T. Bereken de inductiespanning.`, a: B * l * v, u: 'V', u2: `U = B · l · v = ${fmt(B, 1)} · ${fmt(l, 1)} · ${v} = ${fmt(B * l * v, 2)} V`}; },
