@@ -12,6 +12,10 @@ CSS = '''<style>
 .dyn-schuif{display:flex;align-items:center;gap:8px;font-size:14px}.dyn-schuif input{width:150px;accent-color:#4f46e5}.dyn-schuif output{min-width:70px;font-weight:700}
 .dyn-knop{border:1.5px solid #4f46e5;background:#fff;color:#3730a3;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .dyn-knop:hover{background:#eef2ff}.dyn-uitleg{margin:8px 0 0;font-size:15px}
+.dyn-opdr p{margin:4px 0;font-size:15px}.dyn-keuze{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
+.dyn-optie{border:1.5px solid #94a3b8;background:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.dyn-optie.gekozen{border-color:#4f46e5;background:#eef2ff;font-weight:700}
+.dyn-fb{font-size:14px;color:#3730a3}.dyn.wacht .dyn-bed{opacity:.4;pointer-events:none}.dyn.wacht .dyn-uitleg{visibility:hidden}.dyn.wacht .dyn-optie:hover{background:#f1f5f9}
+.dyn:not(.wacht) .dyn-optie{cursor:default}.dyn-x{margin-top:8px;border-top:1px dashed #c7d2fe;padding-top:6px}.dyn-x p{margin:4px 0;font-size:15px}.dyn-antw{background:#ecfdf5;border-radius:8px;padding:6px 10px}
 @media print{.dyn{display:none!important}}
 </style>'''
 # pagina → [(soort, anker, widget)]; soort 'fig' = na de figuur met dit onderschrift, 'voor' = vóór deze html

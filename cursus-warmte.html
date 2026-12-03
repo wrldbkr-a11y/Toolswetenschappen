@@ -106,6 +106,10 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .dyn-schuif{display:flex;align-items:center;gap:8px;font-size:14px}.dyn-schuif input{width:150px;accent-color:#4f46e5}.dyn-schuif output{min-width:70px;font-weight:700}
 .dyn-knop{border:1.5px solid #4f46e5;background:#fff;color:#3730a3;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .dyn-knop:hover{background:#eef2ff}.dyn-uitleg{margin:8px 0 0;font-size:15px}
+.dyn-opdr p{margin:4px 0;font-size:15px}.dyn-keuze{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
+.dyn-optie{border:1.5px solid #94a3b8;background:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.dyn-optie.gekozen{border-color:#4f46e5;background:#eef2ff;font-weight:700}
+.dyn-fb{font-size:14px;color:#3730a3}.dyn.wacht .dyn-bed{opacity:.4;pointer-events:none}.dyn.wacht .dyn-uitleg{visibility:hidden}.dyn.wacht .dyn-optie:hover{background:#f1f5f9}
+.dyn:not(.wacht) .dyn-optie{cursor:default}.dyn-x{margin-top:8px;border-top:1px dashed #c7d2fe;padding-top:6px}.dyn-x p{margin:4px 0;font-size:15px}.dyn-antw{background:#ecfdf5;border-radius:8px;padding:6px 10px}
 @media print{.dyn{display:none!important}}
 </style><!--/dyn--></head>
 <body>
@@ -412,6 +416,7 @@ document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.datase
     const svg = S('svg', { viewBox: `0 0 ${w} ${h}`, class: 'dyn-svg' }, el);
     const bed = document.createElement('div'); bed.className = 'dyn-bed'; el.appendChild(bed);
     const uit = document.createElement('p'); uit.className = 'dyn-uitleg'; el.appendChild(uit);
+    setTimeout(() => opdracht(el, svg, bed, uit));
     return { svg, bed, uit };
   }
   function schuif(bed, label, min, max, stap, waarde, fmt, cb) {
@@ -424,6 +429,61 @@ document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.datase
   }
   function knop(bed, label, cb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'dyn-knop'; b.textContent = label; b.onclick = cb; bed.appendChild(b); return b; }
   function leeg(g) { while (g.firstChild) g.removeChild(g.firstChild); }
+
+
+  /* opdracht bij elke figuur: voorspel → probeer → verklaar (keuzes zonder hints; juiste antwoord = index) */
+  const OPDR = {
+    sleutel: { v: ['Je duwt schuiner op de sleutel: de hoek α wordt kleiner. Wat gebeurt er met het krachtmoment?', ['het wordt groter', 'het wordt kleiner', 'het blijft gelijk'], 1],
+      p: 'Zet α op 90°, dan op 45° en dan op 0°. Lees telkens het krachtmoment af.',
+      x: ['Waarom is het krachtmoment nul als α = 0°?', 'De werklijn gaat dan door het draaipunt. De krachtarm is 0, dus M = F · 0 = 0 N · m.'] },
+    wip: { v: ['Rechts zit 45 kg, links 30 kg op 1,5 m. Waar moet de 45 kg zitten voor evenwicht?', ['verder dan 1,5 m', 'dichter dan 1,5 m', 'ook op 1,5 m'], 1],
+      p: 'Zoek met de schuiven de afstand waarbij de wip in evenwicht is. Probeer daarna met 60 kg.',
+      x: ['Waarom moet de zwaardere massa dichter bij het draaipunt zitten?', 'Het moment is kracht × krachtarm. Een grotere kracht heeft een kleinere arm nodig voor hetzelfde moment: 45 kg · 1,0 m = 30 kg · 1,5 m.'] },
+    kast: { v: ['Welke kast valt het snelst om?', ['een smalle kast met een hoog zwaartepunt', 'een brede kast met een laag zwaartepunt'], 0],
+      p: 'Kantel de kast tot ze net omvalt. Maak ze dan breder of laat het zwaartepunt zakken, en probeer opnieuw.',
+      x: ['Waarom staat een kast met zware boeken onderaan stabieler?', 'Het zwaartepunt ligt lager. Je moet verder kantelen voor de verticale lijn door Z buiten het steunvlak valt.'] },
+    oppervlakte: { v: ['Tussen 20 s en 40 s staat de tram stil. Wat doet de groene oppervlakte dan?', ['ze groeit', 'ze groeit niet', 'ze wordt kleiner'], 1],
+      p: 'Schuif langzaam van 0 s naar 60 s. Vergelijk de groene oppervlakte met de positie x rechts.',
+      x: ['Waarom stijgt x het snelst tussen 40 s en 60 s?', 'Daar is de snelheid het grootst (20 m/s). Per seconde komt er de meeste oppervlakte bij, dus de meeste meter.'] },
+    cirkelbaan: { v: ['Een proton vliegt naar rechts een veld binnen dat het blad in wijst. Naar welke kant buigt het af?', ['naar boven', 'naar beneden', 'het vliegt rechtdoor'], 0],
+      p: 'Klik op Start. Wissel daarna naar een elektron en verander de snelheid.',
+      x: ['Waarom verandert de grootte van de snelheid niet?', 'F<sub>L</sub> staat altijd loodrecht op v. De kracht verandert alleen de richting en verricht geen arbeid.'] },
+    lenz: { v: ['Je duwt de N-pool van de magneet naar de spoel. Welke pool krijgt de kant van de spoel bij de magneet?', ['een noordpool', 'een zuidpool'], 0],
+      p: 'Duw de magneet naar de spoel en trek hem weer weg. Probeer traag en snel. Let op de meter.',
+      x: ['Waarom is er geen spanning als de magneet stilstaat in de spoel?', 'De flux verandert niet: ΔΦ = 0, dus U<sub>ind</sub> = 0. Alleen een verandering geeft spanning.'] },
+    halvering: { v: ['Je start met 100 instabiele kernen. Hoeveel zijn er na 2 halveringstijden over?', ['0', 'ongeveer 25', 'precies 25'], 1],
+      p: 'Klik twee keer en noteer het aantal. Klik op ↺ opnieuw en herhaal. Vergelijk je getallen.',
+      x: ['Waarom vind je niet telkens precies 25?', 'Verval is toeval (een stochastisch proces). De halveringstijd voorspelt het gemiddelde; hoe meer kernen, hoe beter dat klopt.'] },
+    zuiger: { v: ['Je halveert het volume van het gas bij gelijke temperatuur. Wat doet de druk?', ['ze verdubbelt', 'ze halveert', 'ze blijft gelijk'], 0],
+      p: 'Schuif van 4,0 L naar 2,0 L en dan naar 1,0 L. Kijk naar het aantal botsingen en naar p.',
+      x: ['Waarom stijgt de druk, ook al bewegen de deeltjes niet sneller?', 'Ze botsen vaker tegen de wand. Meer botsingen per seconde op hetzelfde oppervlak geven een grotere kracht, dus een grotere druk.'] },
+    evenwicht: { v: ['Een blok van 80 °C raakt een even zwaar blok van 20 °C (zelfde stof). Wat wordt de eindtemperatuur?', ['20 °C', '50 °C', '80 °C'], 1],
+      p: 'Breng de blokken in contact. Klik daarna op ↺ opnieuw, maak het koude blok 3 keer zo zwaar en probeer opnieuw.',
+      x: ['Waarom ligt de eindtemperatuur lager als het koude blok zwaarder is?', 'De warmte die het warme blok afstaat, verdeelt zich over meer massa (Q<sub>af</sub> = Q<sub>op</sub>). Met 3 keer zoveel massa wordt het 35 °C.'] },
+    ionbinding: { v: ['Natrium (2/8/1) en chloor (2/8/7) reageren. Wie geeft een elektron af?', ['natrium', 'chloor'], 0],
+      p: 'Klik stap voor stap verder. Volg het oranje elektron en kijk naar de buitenste schil.',
+      x: ['Waarom neemt chloor maar één elektron op en niet meer?', 'Met één extra elektron is de buitenste schil vol (2/8/8), zoals bij argon. Een extra elektron is dan niet meer nodig.'] },
+  };
+  function opdracht(el, svg, bed, uit) {
+    const o = OPDR[el.dataset.dyn]; if (!o) return;
+    el.classList.add('wacht');
+    const d = document.createElement('div'); d.className = 'dyn-opdr';
+    d.innerHTML = `<p><b>1 Voorspel.</b> ${o.v[0]}</p><div class="dyn-keuze"></div><p class="dyn-p2" hidden><b>2 Probeer.</b> ${o.p}</p>`;
+    el.insertBefore(d, svg);
+    const k = d.querySelector('.dyn-keuze');
+    o.v[1].map((t, i) => [t, i]).sort(() => Math.random() - .5).forEach(([t, i]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dyn-optie'; b.textContent = t;
+      b.onclick = () => { if (!el.classList.contains('wacht')) return; el.classList.remove('wacht'); b.classList.add('gekozen'); d.querySelector('.dyn-p2').hidden = false;
+        k.insertAdjacentHTML('beforeend', `<span class="dyn-fb">Jouw voorspelling: <b>${t}</b>. Probeer het nu en kijk of het klopt.</span>`); };
+      k.appendChild(b);
+    });
+    const x = document.createElement('div'); x.className = 'dyn-x'; x.hidden = true;
+    x.innerHTML = `<p><b>3 Verklaar.</b> ${o.x[0]}</p><button type="button" class="dyn-knop">Toon de uitleg</button><p class="dyn-antw" hidden>${o.x[1]} <i>Klopte je voorspelling? Het juiste antwoord was: ${o.v[1][o.v[2]]}.</i></p>`;
+    el.appendChild(x);
+    x.querySelector('button').onclick = e => { x.querySelector('.dyn-antw').hidden = false; e.target.remove(); };
+    const toon = () => { if (!el.classList.contains('wacht')) x.hidden = false; };
+    bed.addEventListener('input', toon); bed.addEventListener('click', toon);
+  }
 
   const W = {};
 
