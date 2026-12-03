@@ -515,17 +515,17 @@ e3 = f'''<h3>Vormen van energie</h3>
 ], 'De energie verdwijnt niet: een deel wordt thermische energie. Die is wel niet meer nuttig.')}'''
 
 e4 = f'''<table class="vb"><tr><td>Gravitationele potentiële energie</td><td><b>E<sub>pot,g</sub> = m · g · h</b></td><td>m in kg · g in N/kg · h in m</td></tr>
-<tr><td>Kinetische energie</td><td><b>E<sub>k</sub> = ½ · m · v²</b></td><td>m in kg · v in m/s</td></tr>
+<tr><td>Kinetische energie</td><td><b>E<sub>kin</sub> = ½ · m · v²</b></td><td>m in kg · v in m/s</td></tr>
 <tr><td>Elastische potentiële energie</td><td><b>E<sub>pot,el</sub> = ½ · k · Δl²</b></td><td>k: veerconstante in N/m · Δl: uitrekking of indrukking in m</td></tr></table>
 <p>Energie druk je uit in <b>joule</b> (J). Let op: v en Δl staan in het <b>kwadraat</b>. Een 2 keer zo grote snelheid geeft een 4 keer zo grote kinetische energie.</p>
 <h3>Omvormen</h3>
 <p>m = E<sub>pot,g</sub> / (g · h) &nbsp;·&nbsp; h = E<sub>pot,g</sub> / (m · g)<br>
-m = 2 · E<sub>k</sub> / v² &nbsp;·&nbsp; v = √(2 · E<sub>k</sub> / m)<br>
+m = 2 · E<sub>kin</sub> / v² &nbsp;·&nbsp; v = √(2 · E<sub>kin</sub> / m)<br>
 k = 2 · E<sub>pot,el</sub> / Δl² &nbsp;·&nbsp; Δl = √(2 · E<sub>pot,el</sub> / k)</p>
 <p>Zet snelheden in km/h eerst om naar m/s: delen door 3,6. Bv. 36 km/h = 10 m/s.</p>
 {denk('denk_4', 'Een auto rijdt eerst 30 km/h in een zone 30 in Elsene, daarna 60 km/h op een invalsweg. Hoeveel keer zo groot is zijn kinetische energie bij 60 km/h? Wat betekent dat voor het remmen?', [
   ('Factor van v', 'v wordt × 2.'),
-  ('Wat zegt de formule?', 'E<sub>k</sub> = ½ · m · v²: v staat in het kwadraat, dus E<sub>k</sub> wordt × 2² = × 4.'),
+  ('Wat zegt de formule?', 'E<sub>kin</sub> = ½ · m · v²: v staat in het kwadraat, dus E<sub>kin</sub> wordt × 2² = × 4.'),
   ('Remmen', 'Bij het remmen moet al die kinetische energie omgezet worden (in thermische energie in de remmen).'),
 ], 'De kinetische energie wordt 4 keer zo groot. Daarom is de remafstand bij 60 km/h veel groter dan bij 30 km/h.')}'''
 
@@ -538,18 +538,18 @@ e_oef = f'''{oef('opl_1', 1, 'Welk systeem?', 'Open, gesloten of geïsoleerd? Le
 {oef('opl_3', 3, 'Op het Atomium', 'Een leerling van 55 kg neemt de lift naar een uitkijkplatform op 90 m hoogte. Bereken de toename van zijn gravitationele potentiële energie.', [
   ('Gegeven', 'm = 55 kg · g = 9,81 N/kg · h = 90 m'), ('Formule', 'E<sub>pot,g</sub> = m · g · h'), ('Oplossing', 'E<sub>pot,g</sub> = 55 · 9,81 · 90 = 48 560 J')], 'E<sub>pot,g</sub> = 4,9 · 10⁴ J')}
 {oef('opl_4', 4, 'Tram', 'Een tram van 40 ton rijdt 36 km/h. Bereken zijn kinetische energie.', [
-  ('Gegeven', 'm = 40 ton = 40 000 kg · v = 36 km/h = 10 m/s'), ('Formule', 'E<sub>k</sub> = ½ · m · v²'), ('Oplossing', 'E<sub>k</sub> = ½ · 40 000 · 10² = 2 000 000 J')], 'E<sub>k</sub> = 2,0 · 10⁶ J')}
+  ('Gegeven', 'm = 40 ton = 40 000 kg · v = 36 km/h = 10 m/s'), ('Formule', 'E<sub>kin</sub> = ½ · m · v²'), ('Oplossing', 'E<sub>kin</sub> = ½ · 40 000 · 10² = 2 000 000 J')], 'E<sub>kin</sub> = 2,0 · 10⁶ J')}
 {oef('opl_5', 5, 'Veer', 'Een veer met een veerconstante van 200 N/m wordt 5,0 cm ingedrukt. Bereken de elastische potentiële energie.', [
   ('Gegeven', 'k = 200 N/m · Δl = 5,0 cm = 0,050 m'), ('Formule', 'E<sub>pot,el</sub> = ½ · k · Δl²'), ('Oplossing', 'E<sub>pot,el</sub> = ½ · 200 · 0,050² = 0,25 J')], 'E<sub>pot,el</sub> = 0,25 J')}
 {oef('opl_6', 6, 'Snelheid berekenen', 'Een voetbal van 0,45 kg heeft na een trap een kinetische energie van 20 J. Bereken zijn snelheid.', [
-  ('Formule', 'v = √(2 · E<sub>k</sub> / m)'), ('Oplossing', 'v = √(2 · 20 / 0,45) = √88,9 = 9,4 m/s')], 'v = 9,4 m/s')}
+  ('Formule', 'v = √(2 · E<sub>kin</sub> / m)'), ('Oplossing', 'v = √(2 · 20 / 0,45) = √88,9 = 9,4 m/s')], 'v = 9,4 m/s')}
 {oef('opl_7', 7, 'Hoogte berekenen', 'Een boek van 2,0 kg ligt op een kast. Zijn gravitationele potentiële energie ten opzichte van de vloer is 30 J. Hoe hoog is de kast?', [
   ('Formule', 'h = E<sub>pot,g</sub> / (m · g)'), ('Oplossing', 'h = 30 / (2,0 · 9,81) = 1,53 m')], 'h = 1,5 m')}
 {oef('opl_8', 8, 'Pompcentrale', 'Een pompcentrale pompt ’s nachts 1000 m³ water (1000 ton) 250 m omhoog.<ol class="deelvragen" type="a"><li>Hoeveel gravitationele potentiële energie wordt er opgeslagen?</li><li>Welke energieomzetting gebeurt er ’s nachts? En overdag, bij een tekort?</li></ol>', [
   ('a', 'm = 1 000 000 kg → E<sub>pot,g</sub> = 1 000 000 · 9,81 · 250 = 2,45 · 10⁹ J'),
   ('b', '’s Nachts: elektrische → gravitationele potentiële energie. Bij een tekort: gravitationele potentiële → kinetische → elektrische energie (+ thermische).')], 'E<sub>pot,g</sub> = 2,5 · 10⁹ J')}
-{oef('opl_9', 9, 'Redeneren', 'Wat gebeurt er met de energie?<ol class="deelvragen" type="a"><li>Een fietser rijdt 3 keer zo snel: wat gebeurt er met E<sub>k</sub>?</li><li>Je tilt een doos 2 keer zo hoog: wat gebeurt er met E<sub>pot,g</sub>?</li><li>Je drukt een veer 2 keer zo ver in: wat gebeurt er met E<sub>pot,el</sub>?</li></ol>', [
-  ('a', 'v × 3 → E<sub>k</sub> × 3² = × 9'), ('b', 'h × 2 → E<sub>pot,g</sub> × 2'), ('c', 'Δl × 2 → E<sub>pot,el</sub> × 2² = × 4')], 'Let op de kwadraten bij v en Δl.')}
+{oef('opl_9', 9, 'Redeneren', 'Wat gebeurt er met de energie?<ol class="deelvragen" type="a"><li>Een fietser rijdt 3 keer zo snel: wat gebeurt er met E<sub>kin</sub>?</li><li>Je tilt een doos 2 keer zo hoog: wat gebeurt er met E<sub>pot,g</sub>?</li><li>Je drukt een veer 2 keer zo ver in: wat gebeurt er met E<sub>pot,el</sub>?</li></ol>', [
+  ('a', 'v × 3 → E<sub>kin</sub> × 3² = × 9'), ('b', 'h × 2 → E<sub>pot,g</sub> × 2'), ('c', 'Δl × 2 → E<sub>pot,el</sub> × 2² = × 4')], 'Let op de kwadraten bij v en Δl.')}
 {oef('opl_10', 10, 'Energie in een veld', 'Leg telkens uit waar de potentiële energie zit en wanneer ze vrijkomt.<ol class="deelvragen" type="a"><li>een boek op de bovenste plank van de kast</li><li>twee magneten die je uit elkaar houdt</li><li>een ballon die je tegen je trui wreef en die je van de muur wegtrekt</li></ol>', [
   ('a', 'zwaarteveld: het boek heeft gravitationele potentiële energie; die komt vrij als het valt'), ('b', 'magnetisch veld: de magneten trekken elkaar aan; laat je los, dan wordt de energie kinetische energie'), ('c', 'elektrisch veld: geladen ballon en muur trekken elkaar aan; laat je los, dan beweegt de ballon terug')],
   'In elk veld kan een kracht arbeid verrichten: daarom zit er potentiële energie in.')}'''
@@ -558,13 +558,13 @@ e_samenv = '''<p><b>Open</b> systeem: energie en materie uitwisselen · <b>geslo
 <p>In een zwaarteveld, magnetisch veld en elektrisch veld werkt een kracht op afstand: verplaats je tegen die kracht in, dan sla je <b>potentiële energie</b> op.</p>
 <p><b>Behoud van energie</b>: energie wordt enkel omgezet of overgedragen. Er ontstaat bijna altijd ook thermische energie.</p>
 <p><b>Pompcentrale</b>: overschot → water omhoog pompen (elektrisch → gravitationeel); tekort → water door turbine (gravitationeel → elektrisch).</p>
-<p><b>E<sub>pot,g</sub> = m · g · h</b> · <b>E<sub>k</sub> = ½ · m · v²</b> · <b>E<sub>pot,el</sub> = ½ · k · Δl²</b></p>'''
+<p><b>E<sub>pot,g</sub> = m · g · h</b> · <b>E<sub>kin</sub> = ½ · m · v²</b> · <b>E<sub>pot,el</sub> = ½ · k · Δl²</b></p>'''
 
 maak('cursus-energie-systemen.html', 'Fysica 4de jaar · Thema 2 Energie en vermogen · Hoofdstuk 1', 'Energie in systemen',
      'Werk dit hoofdstuk samen met de tool <a href="energie-vermogen.html">Energie en vermogen</a>. Oefeningen maak je op papier.',
      [e_doelen, ('Systemen', e1), ('Potentiële energie in velden', e2), ('Vormen van energie en omzettingen', e3), ('Formules van energie', e4)],
      e_oef, e_samenv, 10, ('energie-vermogen.html#s10', 'Extra oefenen in de tool'),
-     vk=voorkennis('<b>Energie</b> druk je uit in joule (J). Je kent al vormen van energie uit de vorige jaren (bv. bij voeding of elektriciteit).', '<b>Zwaartekracht</b>: F<sub>z</sub> = m · g met g = 9,81 N/kg.', '<b>Snelheid</b> omzetten: km/h → m/s (÷ 3,6).', 'Op je rekenmachine een <b>kwadraat</b> (x²) en een <b>vierkantswortel</b> (√) nemen.'))
+     vk=voorkennis('<b>Energie</b> druk je uit in joule (J). Je kent al vormen van energie uit de vorige jaren (bv. bij voeding of elektriciteit).', '<b>Zwaartekracht</b>: F<sub>z</sub> = m · g met g = 9,81 N/kg.', '<b>Veerkracht</b>: F<sub>v</sub> = k · Δl (3de jaar).', '<b>Snelheid</b> omzetten: km/h → m/s (÷ 3,6).', 'Op je rekenmachine een <b>kwadraat</b> (x²) en een <b>vierkantswortel</b> (√) nemen.'))
 
 # =====================================================================
 #  THEMA 2 · HOOFDSTUK 2: ARBEID EN VERMOGEN
@@ -624,13 +624,13 @@ w1 = f'''<p>Duw je een kar vooruit, dan geef je energie aan de kar: ze gaat snel
 <h3>Arbeid van de zwaartekracht: omhoog of omlaag?</h3>
 <p>De zwaartekracht wijst altijd naar beneden. Of haar arbeid positief of negatief is, hangt dus af van de <b>zin van de verplaatsing</b>.</p>
 {figuur(fig_zwaarte, 'Zelfde kracht, andere verplaatsing. Omhoog werkt de zwaartekracht tegen de verplaatsing in, omlaag werkt ze mee.')}
-{kader('Arbeid van de zwaartekracht', '<p><b>Omhoog</b> (optillen, de trap op): α = 180°, dus <b>W<sub>z</sub> = −m · g · h</b>. De zwaartekracht neemt energie weg: die wordt E<sub>pot</sub>.<br><b>Omlaag</b> (vallen, de trap af): α = 0°, dus <b>W<sub>z</sub> = +m · g · h</b>. De zwaartekracht geeft energie: E<sub>pot</sub> wordt E<sub>k</sub>.<br><b>Horizontaal</b>: α = 90°, dus W<sub>z</sub> = 0.</p>')}
+{kader('Arbeid van de zwaartekracht', '<p><b>Omhoog</b> (optillen, de trap op): α = 180°, dus <b>W<sub>z</sub> = −m · g · h</b>. De zwaartekracht neemt energie weg: die wordt E<sub>pot</sub>.<br><b>Omlaag</b> (vallen, de trap af): α = 0°, dus <b>W<sub>z</sub> = +m · g · h</b>. De zwaartekracht geeft energie: E<sub>pot</sub> wordt E<sub>kin</sub>.<br><b>Horizontaal</b>: α = 90°, dus W<sub>z</sub> = 0.</p>')}
 <p>Til je een doos met constante snelheid op, dan lever jij +m · g · h en de zwaartekracht −m · g · h. Samen is dat 0: W<sub>res</sub> = 0, dus de snelheid verandert niet.</p>
 <p>Omvormen: <b>F = W / (Δx · cos α)</b> &nbsp;·&nbsp; <b>Δx = W / (F · cos α)</b></p>
 <h3>Arbeid-energietheorema</h3>
 <p>Werken er meerdere krachten op een voorwerp, dan bepaalt de <b>resulterende kracht</b> hoe de snelheid verandert. De arbeid van de resulterende kracht is gelijk aan de verandering van de kinetische energie:</p>
-<div class="formule">W<sub>res</sub> = ΔE<sub>k</sub> = E<sub>k,eind</sub> − E<sub>k,begin</sub></div>
-<p>Voorbeeld: een tram van de MIVB remt af voor een halte. De resulterende kracht staat tegen de beweging in: W<sub>res</sub> is negatief, dus E<sub>k</sub> neemt af en de tram vertraagt. Trekt de tram weer op, dan is W<sub>res</sub> positief en neemt E<sub>k</sub> toe.</p>
+<div class="formule">W<sub>res</sub> = ΔE<sub>kin</sub> = E<sub>k,eind</sub> − E<sub>k,begin</sub></div>
+<p>Voorbeeld: een tram van de MIVB remt af voor een halte. De resulterende kracht staat tegen de beweging in: W<sub>res</sub> is negatief, dus E<sub>kin</sub> neemt af en de tram vertraagt. Trekt de tram weer op, dan is W<sub>res</sub> positief en neemt E<sub>kin</sub> toe.</p>
 {denk('denk_1', 'Je trekt een valies met een kracht van 50 N over 10 m. Eerst trek je horizontaal, daarna schuin omhoog onder 60°. In welk geval lever je de meeste arbeid?', [
   ('Horizontaal', 'α = 0°: W = 50 · 10 · cos 0° = 500 J.'),
   ('Onder 60°', 'W = 50 · 10 · cos 60° = 50 · 10 · 0,5 = 250 J.'),
@@ -667,7 +667,7 @@ w_oef = f'''{oef('opl_1', 1, 'Kar duwen', 'Je duwt een winkelkar met een horizon
   ('b', 'Verplaatsing omlaag: α = 0°. W<sub>z</sub> = 490,5 · 4,0 · cos 0° = +1962 J'),
   ('c', 'W = −1962 J + 1962 J = 0 J: de balk is terug op dezelfde hoogte.')], 'a: −2,0 · 10³ J · b: +2,0 · 10³ J · c: 0 J')}
 {oef('opl_5', 5, 'Arbeid-energietheorema', 'Een fietser en zijn fiets hebben samen een massa van 70 kg. Ze vertrekken uit stilstand en halen na 30 m een snelheid van 6,0 m/s.<ol class="deelvragen" type="a"><li>Bereken de arbeid van de resulterende kracht.</li><li>Bereken de grootte van de resulterende kracht.</li></ol>', [
-  ('a', 'W<sub>res</sub> = ΔE<sub>k</sub> = ½ · 70 · 6,0² − 0 = 1260 J'), ('b', 'F<sub>res</sub> = W<sub>res</sub> / Δx = 1260 / 30 = 42 N')], 'W<sub>res</sub> = 1,26 · 10³ J en F<sub>res</sub> = 42 N')}
+  ('a', 'W<sub>res</sub> = ΔE<sub>kin</sub> = ½ · 70 · 6,0² − 0 = 1260 J'), ('b', 'F<sub>res</sub> = W<sub>res</sub> / Δx = 1260 / 30 = 42 N')], 'W<sub>res</sub> = 1,26 · 10³ J en F<sub>res</sub> = 42 N')}
 {oef('opl_6', 6, 'De trap op', 'Lina (60 kg) loopt de trap op naar de derde verdieping, 9,0 m hoger, in 12 s.<ol class="deelvragen" type="a"><li>Hoeveel energie zet ze om in gravitationele potentiële energie?</li><li>Bereken haar vermogen.</li></ol>', [
   ('a', 'E = m · g · h = 60 · 9,81 · 9,0 = 5297 J'), ('b', 'P = E / Δt = 5297 / 12 = 441 W')], 'E = 5,3 · 10³ J en P = 4,4 · 10² W')}
 {oef('opl_7', 7, 'Waterkoker', 'Een waterkoker van 2000 W heeft 330 kJ nodig om water aan de kook te brengen. Hoe lang duurt dat?', [
@@ -680,12 +680,12 @@ w_oef = f'''{oef('opl_1', 1, 'Kar duwen', 'Je duwt een winkelkar met een horizon
 w_samenv = '''<p><b>Arbeid</b> is de energie die een kracht overdraagt bij een verplaatsing: <b>W = F · Δx · cos α</b>, in joule.</p>
 <p>α = 0°: W = F · Δx · α = 90°: W = 0 · α = 180°: W negatief.</p>
 <p>Zwaartekracht: <b>omhoog</b> W<sub>z</sub> = −m · g · h, <b>omlaag</b> W<sub>z</sub> = +m · g · h.</p>
-<p><b>Arbeid-energietheorema</b>: W<sub>res</sub> = ΔE<sub>k</sub>.</p>
+<p><b>Arbeid-energietheorema</b>: W<sub>res</sub> = ΔE<sub>kin</sub>.</p>
 <p><b>Vermogen</b> is de energie die per seconde wordt omgezet: <b>P = E / Δt</b>, in watt (1 W = 1 J/s). Omvormen: E = P · Δt en Δt = E / P.</p>'''
 
 maak('cursus-arbeid-vermogen.html', 'Fysica 4de jaar · Thema 2 Energie en vermogen · Hoofdstuk 2', 'Arbeid en vermogen',
      'Werk dit hoofdstuk samen met de tool <a href="energie-vermogen.html">Energie en vermogen</a>. Oefeningen maak je op papier.',
      [w_doelen, ('Arbeid', w1), ('Vermogen', w2)],
      w_oef, w_samenv, 9, ('energie-vermogen.html#s10', 'Extra oefenen in de tool'),
-     vk=voorkennis('<b>Krachten</b> als vector en de <b>resulterende kracht</b>.', '<b>Energieformules</b>: E<sub>pot,g</sub> = m · g · h en E<sub>k</sub> = ½ · m · v² (hoofdstuk 1).', 'Een <b>hoek</b> tussen twee richtingen aflezen en <b>cos</b> berekenen op je rekenmachine (in graden: DEG).', 'Tijd omzetten: 1 min = 60 s, 1 h = 3600 s.'))
+     vk=voorkennis('<b>Krachten</b> als vector, de <b>resulterende kracht</b> en een kracht <b>ontbinden</b> in componenten (3de jaar).', '<b>Energieformules</b>: E<sub>pot,g</sub> = m · g · h en E<sub>kin</sub> = ½ · m · v² (hoofdstuk 1).', 'Een <b>hoek</b> tussen twee richtingen aflezen en <b>cos</b> berekenen op je rekenmachine (in graden: DEG).', 'Tijd omzetten: 1 min = 60 s, 1 h = 3600 s.'))
 print('ok')
