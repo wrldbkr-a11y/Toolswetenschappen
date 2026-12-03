@@ -93,7 +93,7 @@ C['coulomb'] = dict(delen=[
 C['veld'] = dict(delen=[
  D('Een lading maakt rond zich een elektrisch veld. Het veld vertelt hoeveel newton er werkt op elke coulomb lading die je op die plaats legt.',
    ('Kracht op een elektron', 'Tussen twee platen is het veld 3,0 · 10⁴ N/C, naar rechts. Bereken de kracht op een elektron en geef de zin.',
-    [('Formule', 'F = |q| · E. <i>Waarom?</i> Uit E = F / q.'),
+    [('Formule', 'F = |Q| · E. <i>Waarom?</i> Uit E = F / Q.'),
      ('Oplossing', 'F = 1,602 · 10⁻¹⁹ · 3,0 · 10⁴ = 4,8 · 10⁻¹⁵ N'),
      ('Zin', 'naar links. <i>Waarom?</i> Op een negatieve lading werkt de kracht tegen het veld in.')]),
    [('Je verdubbelt de proeflading in een punt. Wat gebeurt er met het veld en met de kracht?', 'Het veld blijft gelijk: het hangt alleen af van de bronlading en de afstand. De kracht verdubbelt.'),
@@ -115,7 +115,7 @@ C['veld'] = dict(delen=[
    'Een veldlijn is geen baan van een lading. De <b>raaklijn</b> geeft de richting van het veld, en dus van de kracht op een positieve lading.')],
  uitd=[('Uitdaging · Een zwevend oliedruppeltje', 'Een oliedruppeltje van 3,3 · 10⁻¹⁵ kg zweeft tussen twee horizontale platen. Het veld is 2,0 · 10⁴ N/C, naar beneden. Welk teken en welke lading heeft het druppeltje? Hoeveel elektronen is dat?',
         [('Evenwicht', 'zweven: de elektrische kracht is even groot als de zwaartekracht en wijst naar boven.'), ('Teken', 'de kracht wijst tegen het veld in: de lading is negatief.'),
-         ('Lading', '|q| = m · g / E = 3,3 · 10⁻¹⁵ · 9,81 / 2,0 · 10⁴ = 1,6 · 10⁻¹⁸ C'), ('Elektronen', '1,6 · 10⁻¹⁸ / 1,602 · 10⁻¹⁹ = 10')],
+         ('Lading', '|Q| = m · g / E = 3,3 · 10⁻¹⁵ · 9,81 / 2,0 · 10⁴ = 1,6 · 10⁻¹⁸ C'), ('Elektronen', '1,6 · 10⁻¹⁸ / 1,602 · 10⁻¹⁹ = 10')],
         'Het druppeltje is negatief en heeft 10 elektronen te veel (zo vond Millikan de elementaire lading).',
         'Teken eerst de twee krachten op het druppeltje. Zweven betekent evenwicht. In welke zin moet de elektrische kracht wijzen, en wat zegt dat over het teken?'),
        ('Uitdaging · Veld nul tussen twee ladingen', 'Q₁ = +9,0 nC in x = 0 en Q₂ = +1,0 nC in x = 40 cm. Waar tussen de ladingen is het veld nul?',

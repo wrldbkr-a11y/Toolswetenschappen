@@ -331,7 +331,7 @@
 
       <div class="field-row">
         <div class="field-label">
-          <span>Ladingsgrootte |Q|</span>
+          <span>Bronlading |Q<sub>b</sub>|</span>
           <span class="val num" id="qVal">5,0 µC</span>
         </div>
         <input type="range" id="qSlider" min="0.5" max="10" step="0.5" value="5">
@@ -353,7 +353,7 @@
 
       <div class="field-row">
         <div class="field-label">
-          <span>Proeflading |q|</span>
+          <span>Proeflading |Q<sub>p</sub>|</span>
           <span class="val num" id="qtVal">1,0 µC</span>
         </div>
         <input type="range" id="qtSlider" min="0.5" max="5" step="0.5" value="1">
@@ -423,7 +423,7 @@
 
         <div class="field-row">
           <div class="field-label">
-            <span>Puntlading |q|</span>
+            <span>Puntlading |Q|</span>
             <span class="val num" id="pcVal">1,0 µC</span>
           </div>
           <input type="range" id="pcSlider" min="0.5" max="5" step="0.5" value="1">
@@ -2689,7 +2689,7 @@ window.mlVeld=veld; window.mlTeken=()=>tekenMl();
       ken:'E = F<sub>c</sub> / Q<sub>p</sub>, in N/C. Q<sub>b</sub> positief: <span class="vec">E</span> wijst weg van Q<sub>b</sub>. Q<sub>b</sub> negatief: <span class="vec">E</span> wijst naar Q<sub>b</sub> toe.',
       let:'Verwar <span class="vec">E</span> en <span class="vec">F</span><sub>c</sub> niet. <span class="vec">E</span> bestaat ook zonder proeflading en hangt niet af van Q<sub>p</sub>. Is Q<sub>p</sub> negatief, dan wijst <span class="vec">F</span><sub>c</sub> tegen <span class="vec">E</span> in.'},
     punt:{tab:'1b Puntlading', deel:D1, idee:'Rond één puntlading lopen de veldlijnen recht naar buiten (positieve lading) of naar binnen (negatieve lading). Hoe verder van de lading, hoe zwakker het veld.',
-      ken:'E = k · Q / r², met k = 8,99 · 10⁹ N·m²/C². Twee keer zo ver: E wordt vier keer zo klein.',
+      ken:'E = k · |Q<sub>b</sub>| / r², met k = 8,99 · 10⁹ N·m²/C². Twee keer zo ver: E wordt vier keer zo klein.',
       let:'Zet r om naar meter en Q naar coulomb (1 µC = 10⁻⁶ C). Vergeet het kwadraat van r niet.'},
     meer:{tab:'2a Meerdere ladingen', deel:D2, idee:'Het veld van meerdere ladingen is de <b>vectorsom</b> van de velden van elke lading apart. Sleep de ladingen en klik in het veld om punt P te kiezen.',
       let:'De veldvector <span class="vec">E</span> in P raakt aan de veldlijn door P. Hij wijst in de zin van de pijltjes op de veldlijn.'},

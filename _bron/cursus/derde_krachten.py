@@ -129,7 +129,7 @@ lesdoelen = '''<p>Na dit hoofdstuk kan je:</p><ul class="doelen">
 <li>uitleggen wat <b>traagheid</b> is en de <b>traagheidswet</b> toepassen;</li>
 <li>uit de resulterende kracht afleiden of de snelheid van een voorwerp <b>toeneemt, afneemt, gelijk blijft of van richting verandert</b>.</li></ul>'''
 
-voorkennis = '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li><b>Grootheden en eenheden</b>: elke grootheid heeft een symbool en een SI-eenheid, bv. massa m in kg, kracht F in N (hoofdstuk Rekenen in de fysica).</li><li><b>Zwaartekracht</b>: F<sub>z</sub> = m · g met g = 9,81 N/kg.</li><li>Met een <b>lat</b> lengtes meten en met een <b>geodriehoek</b> hoeken meten en evenwijdige lijnen tekenen.</li><li><b>Stelling van Pythagoras</b> (wiskunde): in een rechthoekige driehoek is c² = a² + b².</li></ul>'
+voorkennis = '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li><b>Grootheden en eenheden</b>: elke grootheid heeft een symbool en een SI-eenheid, bv. massa m in kg, kracht F in N (hoofdstuk Rekenen in de fysica).</li><li>Sneller, trager of even snel bewegen herkennen (dagelijks leven).</li><li>Met een <b>lat</b> lengtes meten en met een <b>geodriehoek</b> hoeken meten en evenwijdige lijnen tekenen.</li><li><b>Stelling van Pythagoras</b> (wiskunde): in een rechthoekige driehoek is c² = a² + b².</li></ul>'
 
 d1 = f'''<p>Je ziet een kracht niet. Je ziet wel wat ze doet: haar <b>effect</b>.</p>
 {figuur(fig_effect, 'Links: een kracht rekt een veer uit (statisch effect). Rechts: een kracht zet een bal in beweging (dynamisch effect).')}
@@ -221,8 +221,8 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', 'statisch: de vorm verandert'), ('b', 'dynamisch: de bal stopt'), ('c', 'dynamisch: de tram vertraagt'), ('d', 'allebei: de boog vervormt en de pijl begint te bewegen'), ('e', 'allebei: de auto krijgt een deuk en stopt'), ('f', 'dynamisch: de richting verandert')], 'Vorm verandert: statisch. Bewegingstoestand verandert: dynamisch.')}
 {oef('opl_2', 2, 'Kenmerken', 'Je trekt aan een touw dat vastzit aan een kar, met een kracht van 80 N horizontaal naar rechts. Noteer de vier kenmerken van die kracht.', [
   ('Aangrijpingspunt', 'het punt waar het touw aan de kar vastzit'), ('Richting', 'horizontaal'), ('Zin', 'naar rechts'), ('Grootte', '80 N')], 'Aangrijpingspunt, richting, zin en grootte.')}
-{oef('opl_3', 3, 'Tekenen op schaal', 'Teken op schaal.<ol class="deelvragen" type="a"><li>Een kracht van 250 N horizontaal naar links. Schaal: 1 cm ≙ 50 N.</li><li>De zwaartekracht op een boekentas van 6,0 kg. Schaal: 1 cm ≙ 20 N.</li></ol>', [
-  ('a', '250 N : 50 N = 5 → een pijl van 5,0 cm naar links'), ('b', 'F<sub>z</sub> = 6,0 · 9,81 = 58,9 N; 58,9 : 20 = 2,9 → een pijl van 2,9 cm verticaal naar beneden, vanuit het midden van de boekentas')], 'Lengte = grootte : schaalwaarde.')}
+{oef('opl_3', 3, 'Tekenen op schaal', 'Teken op schaal.<ol class="deelvragen" type="a"><li>Een kracht van 250 N horizontaal naar links. Schaal: 1 cm ≙ 50 N.</li><li>Je duwt een kast met een kracht van 60 N horizontaal naar rechts. Schaal: 1 cm ≙ 20 N.</li></ol>', [
+  ('a', '250 N : 50 N = 5 → een pijl van 5,0 cm naar links'), ('b', '60 N : 20 N = 3 → een pijl van 3,0 cm horizontaal naar rechts, vanuit het punt waar je tegen de kast duwt')], 'Lengte = grootte : schaalwaarde.')}
 {oef('opl_4', 4, 'Grootte aflezen', 'Bepaal de grootte van de kracht.<ol class="deelvragen" type="a"><li>Een pijl van 4,5 cm. Schaal: 1 cm ≙ 50 N.</li><li>Een pijl van 3,2 cm. Schaal: 1 cm ≙ 5 N.</li><li>Een pijl van 6,0 cm. Schaal: 1 cm ≙ 0,5 N.</li></ol>', [
   ('a', '4,5 · 50 N = 225 N'), ('b', '3,2 · 5 N = 16 N'), ('c', '6,0 · 0,5 N = 3,0 N')], 'Grootte = lengte · schaalwaarde.')}
 {oef('opl_5', 5, 'Zelfde zin', 'Twee krachten van 30 N en 50 N werken op hetzelfde punt, in dezelfde richting en zin. Construeer F<sub>r</sub> met de schaal 1 cm ≙ 10 N en bereken F<sub>r</sub>.', [

@@ -162,26 +162,26 @@ voorkennis = '''<ul class="doelen">
 <li>Spanning <i>U</i> in volt (4de jaar).</li>
 <li>Voorvoegsels: µ (micro) = 10⁻⁶, n (nano) = 10⁻⁹. Afstanden in m.</li></ul>'''
 
-d31 = f'''<p>Een lading verandert de ruimte rond zich: elke andere lading in die ruimte ondervindt een kracht. Die ruimte noemen we een <b>elektrisch veld</b>. De lading die het veld maakt, is de <b>bronlading</b> <i>Q</i>. Om het veld te meten, gebruik je een kleine positieve <b>proeflading</b> <i>q</i>.</p>
+d31 = f'''<p>Een lading verandert de ruimte rond zich: elke andere lading in die ruimte ondervindt een kracht. Die ruimte noemen we een <b>elektrisch veld</b>. De lading die het veld maakt, is de <b>bronlading</b> <i>Q</i><sub>b</sub>. Om het veld te meten, gebruik je een kleine positieve <b>proeflading</b> <i>Q</i><sub>p</sub>.</p>
 <p>Je kent dit al van het zwaarteveld: <i>g</i> = <i>F</i> / <i>m</i> zegt hoeveel newton er per kilogram werkt. Het elektrisch veld zegt hoeveel newton er per coulomb werkt.</p>
 {defi('Elektrische veldsterkte', '<p>De <b>elektrische veldsterkte</b> <b>E</b> in een punt is de coulombkracht per eenheid van (positieve) proeflading in dat punt. De richting en zin van <b>E</b> zijn die van de kracht op een <b>positieve</b> proeflading.</p>')}
-{vgl('<i>E</i> = <i>F</i> / <i>q</i> &nbsp;&nbsp; (eenheid N/C)')}
+{vgl('<i>E</i> = <i>F</i> / <i>Q</i><sub>p</sub> &nbsp;&nbsp; (eenheid N/C)')}
 {figuur(fig_vector(), 'De elektrische veldvector in een punt P. Hij begint in P.')}
 <h3>3.1.1 Kracht en veld</h3>
-<p>Op een <b>positieve</b> lading werkt de kracht <b>mee</b> met het veld, op een <b>negatieve</b> lading <b>tegen</b> het veld in (figuur 3.2). Voor de grootte geldt <i>F</i> = |<i>q</i>| · <i>E</i>.</p>
+<p>Op een <b>positieve</b> lading werkt de kracht <b>mee</b> met het veld, op een <b>negatieve</b> lading <b>tegen</b> het veld in (figuur 3.2). Voor de grootte geldt <i>F</i> = |<i>Q</i>| · <i>E</i>.</p>
 {figuur(fig_proef(), 'Zin van de coulombkracht in een elektrisch veld.')}
 <h3>3.1.2 Radiaal veld van een puntlading</h3>
-<p>Combineer je <i>E</i> = <i>F</i> / <i>q</i> met de wet van Coulomb, dan valt de proeflading weg:</p>
-{vgl('<i>E</i> = <i>k</i> · |<i>Q</i>| / <i>r</i>²')}
-<p>Het veld hangt dus alleen af van de bronlading <i>Q</i> en de afstand <i>r</i>, <b>niet</b> van de proeflading. Zo'n veld, dat langs rechten vanuit de lading loopt, heet een <b>radiaal veld</b>.</p>
+<p>Combineer je <i>E</i> = <i>F</i> / <i>Q</i><sub>p</sub> met de wet van Coulomb, dan valt de proeflading weg:</p>
+{vgl('<i>E</i> = <i>k</i> · |<i>Q</i><sub>b</sub>| / <i>r</i>²')}
+<p>Het veld hangt dus alleen af van de bronlading <i>Q</i><sub>b</sub> en de afstand <i>r</i>, <b>niet</b> van de proeflading. Zo'n veld, dat langs rechten vanuit de lading loopt, heet een <b>radiaal veld</b>.</p>
 {vb('Veld van een puntlading', '<p>Bereken de veldsterkte op 20 cm van een lading van +5,0 μC.</p><p><i>E</i> = 8,99 · 10⁹ · 5,0 · 10⁻⁶ / 0,20² = 1,1 · 10⁶ N/C, weg van de lading.</p>')}
 <h3>3.1.3 Homogeen veld</h3>
-<p>Tussen twee evenwijdige, tegengesteld geladen platen is het veld overal <b>even groot en even gericht</b>: een <b>homogeen veld</b>. De grootte vind je met <i>E</i> = <i>F</i> / <i>q</i>.</p>
-{vb('Elektron in een homogeen veld', '<p>Tussen twee platen is <i>E</i> = 2,0 · 10⁴ N/C, naar rechts. Welke kracht werkt er op een elektron?</p><p><i>F</i> = |<i>q</i>| · <i>E</i> = 1,602 · 10⁻¹⁹ · 2,0 · 10⁴ = 3,2 · 10⁻¹⁵ N. Het elektron is negatief: de kracht wijst naar <b>links</b>, tegen het veld in.</p>')}
+<p>Tussen twee evenwijdige, tegengesteld geladen platen is het veld overal <b>even groot en even gericht</b>: een <b>homogeen veld</b>. De grootte vind je met <i>E</i> = <i>F</i> / <i>Q</i><sub>p</sub>.</p>
+{vb('Elektron in een homogeen veld', '<p>Tussen twee platen is <i>E</i> = 2,0 · 10⁴ N/C, naar rechts. Welke kracht werkt er op een elektron?</p><p><i>F</i> = |<i>Q</i>| · <i>E</i> = 1,602 · 10⁻¹⁹ · 2,0 · 10⁴ = 3,2 · 10⁻¹⁵ N. Het elektron is negatief: de kracht wijst naar <b>links</b>, tegen het veld in.</p>')}
 {kader('Let op: veld of kracht?', '<p>Verdubbel je de <b>proeflading</b>, dan verdubbelt de <b>kracht</b>, maar het <b>veld</b> blijft gelijk. Verdubbel je de <b>bronlading</b>, dan verdubbelen veld én kracht. Verdubbel je de <b>afstand</b> tot een puntlading, dan worden veld en kracht 4 keer kleiner.</p>')}
 {tool(TOOL + '#coulomb', 'Tool: 1a Bron- en proeflading')} {tool(TOOL + '#punt', 'Tool: 1b Puntlading')}
 {denk('denk_1', 'In punt P meet je met een proeflading van +1 nC een veld van 500 N/C. Je vervangt de proeflading door een lading van −3 nC. Hoe groot is het veld nu in P? En de kracht?', [
-  ('Veld', 'Het veld hangt niet af van de proeflading: nog altijd 500 N/C, met dezelfde zin.'), ('Kracht', '<i>F</i> = |<i>q</i>| · <i>E</i> = 3 · 10⁻⁹ · 500 = 1,5 · 10⁻⁶ N.'), ('Zin', 'De lading is negatief: de kracht wijst tegen het veld in.')], 'E = 500 N/C (onveranderd); F = 1,5 · 10⁻⁶ N, tegen het veld in.')}'''
+  ('Veld', 'Het veld hangt niet af van de proeflading: nog altijd 500 N/C, met dezelfde zin.'), ('Kracht', '<i>F</i> = |<i>Q</i>| · <i>E</i> = 3 · 10⁻⁹ · 500 = 1,5 · 10⁻⁶ N.'), ('Zin', 'De lading is negatief: de kracht wijst tegen het veld in.')], 'E = 500 N/C (onveranderd); F = 1,5 · 10⁻⁶ N, tegen het veld in.')}'''
 
 d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 <p>Een veld teken je met <b>veldlijnen</b>. Die geven in één tekening de richting en de sterkte van het veld weer.</p>
@@ -215,11 +215,11 @@ d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 oefs = f'''<p>Maak deze oefeningen op papier. Teken telkens eerst het veld en de kracht, vertrekkend in het punt of op de lading. Maak ook de oefeningen 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 17, 19 en 20 in het leerboek (p. 44–46).</p>
 <p><button class="knop licht" data-print="oef">Oefeningen afdrukken</button></p>
 {oef('opl_1', 1, 'Veldsterkte meten', 'Een proeflading van +4,0 nC ondervindt in punt P een kracht van 2,0 · 10⁻⁴ N naar rechts.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte in P.</li><li>Welke kracht ondervindt een elektron in P?</li></ol>', [
-  ('a', '<i>E</i> = <i>F</i> / <i>q</i> = 2,0 · 10⁻⁴ / 4,0 · 10⁻⁹ = 5,0 · 10⁴ N/C, naar rechts'), ('b', '<i>F</i> = 1,602 · 10⁻¹⁹ · 5,0 · 10⁴ = 8,0 · 10⁻¹⁵ N, naar links')], '<i>E</i> = 5,0 · 10⁴ N/C naar rechts')}
+  ('a', '<i>E</i> = <i>F</i> / <i>Q</i><sub>p</sub> = 2,0 · 10⁻⁴ / 4,0 · 10⁻⁹ = 5,0 · 10⁴ N/C, naar rechts'), ('b', '<i>F</i> = 1,602 · 10⁻¹⁹ · 5,0 · 10⁴ = 8,0 · 10⁻¹⁵ N, naar links')], '<i>E</i> = 5,0 · 10⁴ N/C naar rechts')}
 {oef('opl_2', 2, 'Radiaal veld', 'Een lading van −2,0 μC ligt in de oorsprong.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte op 10 cm en op 30 cm.</li><li>Teken de veldvector in beide punten.</li><li>Waar is het veld 1,0 · 10⁵ N/C?</li></ol>', [
   ('a', '10 cm: 8,99 · 10⁹ · 2,0 · 10⁻⁶ / 0,10² = 1,8 · 10⁶ N/C; 30 cm: 9 keer kleiner, 2,0 · 10⁵ N/C'), ('b', 'Beide vectoren wijzen naar de lading toe; de pijl op 30 cm is 9 keer korter.'), ('c', '<i>r</i> = √(<i>k</i>|<i>Q</i>|/<i>E</i>) = √(8,99 · 10⁹ · 2,0 · 10⁻⁶ / 1,0 · 10⁵) = 0,42 m')], 'Op 42 cm van de lading.')}
 {oef('opl_3', 3, 'Veld of kracht?', 'Juist of fout? Verbeter.<ol class="deelvragen" type="a"><li>Als je de proeflading verdubbelt, verdubbelt het veld.</li><li>Als je de afstand tot een puntlading halveert, wordt het veld 4 keer groter.</li><li>Op een negatieve lading werkt de kracht tegen het veld in.</li><li>In een homogeen veld is de kracht op een lading overal even groot.</li></ol>', [
-  ('a', 'Fout: het veld hangt niet af van de proeflading; de kracht verdubbelt.'), ('b', 'Juist.'), ('c', 'Juist.'), ('d', 'Juist: E is overal gelijk, dus F = |q|·E ook.')], '')}
+  ('a', 'Fout: het veld hangt niet af van de proeflading; de kracht verdubbelt.'), ('b', 'Juist.'), ('c', 'Juist.'), ('d', 'Juist: E is overal gelijk, dus F = |Q| · E ook.')], '')}
 {oef('opl_4', 4, 'Veldlijnen tekenen', 'Teken de veldlijnen<ol class="deelvragen" type="a"><li>rond een lading van −Q;</li><li>rond twee ladingen +Q en −Q;</li><li>rond twee ladingen +2Q en −Q (let op het aantal lijnen);</li><li>tussen twee evenwijdige platen.</li></ol>Gebruik telkens de vijf kenmerken van veldlijnen.', [
   ('a', 'Rechte lijnen die naar de lading toe wijzen.'), ('b', 'Lijnen van + naar −, gebogen; dichtst bij elkaar tussen de ladingen.'), ('c', 'Dubbel zoveel lijnen vertrekken bij +2Q; de helft eindigt op −Q, de rest gaat naar het oneindige.'), ('d', 'Evenwijdige lijnen op gelijke afstand, van + naar −, loodrecht op de platen.')], '')}
 {oef('opl_5', 5, 'Geleidende bol', 'Een metalen bol met straal 10 cm heeft een lading van +3,0 nC.<ol class="deelvragen" type="a"><li>Hoe groot is het veld in het middelpunt?</li><li>Bereken het veld net buiten het oppervlak en op 30 cm van het middelpunt.</li><li>Schets de grafiek E(r).</li></ol>', [
@@ -235,7 +235,7 @@ oefs = f'''<p>Maak deze oefeningen op papier. Teken telkens eerst het veld en de
 begrippen = '''<div class="begrippen">
 <p><b>bronlading</b> — lading die het elektrisch veld maakt</p>
 <p><b>proeflading</b> — kleine positieve lading waarmee je het veld meet</p>
-<p><b>elektrische veldsterkte</b> — kracht per eenheid van lading, <i>E</i> = <i>F</i>/<i>q</i>, in N/C</p>
+<p><b>elektrische veldsterkte</b> — kracht per eenheid van lading, <i>E</i> = <i>F</i>/<i>Q</i><sub>p</sub>, in N/C</p>
 <p><b>radiaal veld</b> — veld van een puntlading, langs rechten vanuit de lading</p>
 <p><b>homogeen veld</b> — veld dat overal even groot en even gericht is</p>
 <p><b>veldlijn</b> — lijn waarvan de raaklijn in elk punt de richting van het veld geeft</p>
@@ -245,8 +245,8 @@ begrippen = '''<div class="begrippen">
 cornell = '''<p>Op het bord bouwen we samen een Cornellschema op. Dek thuis de rechterkolom af en overhoor jezelf.</p>
 <p><button class="knop licht" data-print="cornell">Cornellblad afdrukken</button></p>'''
 
-samenv = kader('Samenvatting', '''<p><b>Veldsterkte</b>: <i>E</i> = <i>F</i>/<i>q</i> (N/C), in de zin van de kracht op een positieve lading. Op een negatieve lading werkt de kracht tegen het veld in.</p>
-<p><b>Radiaal veld</b>: <i>E</i> = <i>k</i>|<i>Q</i>|/<i>r</i>², onafhankelijk van de proeflading. <b>Homogeen veld</b>: overal gelijk (tussen twee platen).</p>
+samenv = kader('Samenvatting', '''<p><b>Veldsterkte</b>: <i>E</i> = <i>F</i>/<i>Q</i><sub>p</sub> (N/C), in de zin van de kracht op een positieve lading. Op een negatieve lading werkt de kracht tegen het veld in.</p>
+<p><b>Radiaal veld</b>: <i>E</i> = <i>k</i>|<i>Q</i><sub>b</sub>|/<i>r</i>², onafhankelijk van de proeflading. <b>Homogeen veld</b>: overal gelijk (tussen twee platen).</p>
 <p><b>Veldlijnen</b>: van + naar −, raaklijn = richting, dichtheid = sterkte, snijden nooit, loodrecht op geleiders.</p>
 <p><b>Geleidende bol</b>: binnenin E = 0, buiten zoals een puntlading. <b>Kooi van Faraday</b>: binnenin E = 0 (auto, vliegtuig, microgolfoven, coaxkabel).</p>''')
 

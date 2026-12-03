@@ -71,7 +71,7 @@ voorkennis = '''<ul class="doelen">
 <li>Potentiële gravitationele energie: <i>E</i><sub>pot</sub> = <i>m</i>·<i>g</i>·<i>h</i>; kinetische energie: <i>E</i><sub>kin</sub> = ½·<i>m</i>·<i>v</i>².</li>
 <li>Arbeid: <i>W</i> = <i>F</i> · Δ<i>x</i> als kracht en verplaatsing dezelfde zin hebben.</li>
 <li>Behoud van energie: valt een voorwerp, dan wordt potentiële energie omgezet in kinetische energie.</li>
-<li>Homogeen veld tussen twee platen: <i>E</i> = <i>U</i> / <i>d</i> en <i>F</i> = |<i>q</i>| · <i>E</i> (hoofdstuk 3).</li>
+<li>Homogeen veld tussen twee platen: <i>E</i> = <i>U</i> / <i>d</i> en <i>F</i> = |<i>Q</i>| · <i>E</i> (hoofdstuk 3).</li>
 <li>Spanning <i>U</i> in volt (4de jaar).</li></ul>'''
 
 d41 = f'''<p>Til je een steen op, dan verricht je arbeid tegen de zwaartekracht in. Die energie zit opgeslagen als <b>potentiële gravitationele energie</b>. Laat je de steen los, dan verricht de zwaartekracht arbeid en wordt die energie kinetische energie. In een homogeen elektrisch veld gebeurt precies hetzelfde met een lading (figuur 4.1).</p>
