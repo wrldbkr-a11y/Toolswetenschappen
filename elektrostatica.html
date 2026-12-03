@@ -6,6 +6,7 @@
 <title>Elektrostatische inductie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -249,12 +250,60 @@
   .ground-wire{ stroke: var(--wire); stroke-width: 2; fill:none; }
   .ground-switch-gap{ cursor:pointer; }
   .zone-label{ font-family:'IBM Plex Sans',sans-serif; font-size: 11px; font-weight:600; fill: var(--ink-soft); }
+
+  /* ---- huisstijl Oefentools wetenschappen ---- */
+  body{background:#EEF2F5;background-image:none;font-family:'Inter',system-ui,sans-serif;color:#1D2A36}
+  header{display:block;border-bottom:0;padding-bottom:0;margin-bottom:10px}
+  .eyebrow{font-size:13px;font-weight:700;color:#245A91;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-family:'Inter',system-ui,sans-serif;font-weight:700;font-size:32px;color:#1D2A36;margin:0 0 6px}
+  h1 span{color:inherit}
+  .idee{max-width:820px;margin:0 0 14px;font-size:15px;line-height:1.55;color:#51606E}
+  .tabs{display:inline-flex;border:0;background:none;padding:0;gap:4px;border-bottom:1px solid #D3DCE5;border-radius:0}
+  .tab{font-family:inherit;border-radius:0;padding:8px 14px;color:#51606E;border-bottom:2px solid transparent}
+  .tab.active{background:none;color:#1D2A36;border-bottom-color:#2F6FB0}
+  .canvas-card{border:1px solid #D3DCE5;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .legend{border-top:1px solid #D3DCE5}
+  .panel{background:#fff;color:#1D2A36;border:1px solid #D3DCE5}
+  .group-title,.bol-table .bt-name{font-family:'Inter',system-ui,sans-serif;font-weight:700;color:#1D2A36}
+  .choice{background:#F1F5F9;color:#51606E;font-family:inherit;border:1px solid #D3DCE5}
+  .choice.active{background:#2F6FB0;color:#fff;border-color:#2F6FB0}
+  .sep{background:#D3DCE5}
+  .bol-table .bt-label,.hint{color:#51606E}
+  .ground-toggle{background:#F1F5F9}
+  .switch{background:#CBD5E1;border-color:#CBD5E1}
+  .status{background:#F8FAFC;border-left-color:#2F6FB0;color:#1D2A36}
+  .reset-btn{border-color:#D3DCE5;color:#1D2A36;font-family:inherit}
+  .reset-btn:hover{border-color:#2F6FB0;color:#2F6FB0}
+  .panel-scroll::-webkit-scrollbar-track{background:#F1F5F9}
+  .panel-scroll::-webkit-scrollbar-thumb{background:#CBD5E1}
+  .vakrij{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .vak{border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px;line-height:1.55}
+  .vak .kop{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .vak.ken{background:#E8F5EC;border-left:4px solid #1F7A4A}.vak.ken .kop{color:#1F7A4A}
+  .vak.let{background:#FFF7ED;border-left:4px solid #D97706}.vak.let .kop{color:#B45309}
+  .opdr{margin-top:16px;background:#fff;border:1px solid #D3DCE5;border-radius:14px;padding:16px 18px}
+  .opdr h2{font-size:17px;margin:0 0 4px}
+  .opdr .nr{font-size:13px;color:#51606E;margin:0 0 10px}
+  .opdr .doe{background:#EEF4FB;border-left:4px solid #64748B;border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 10px;font-size:14.5px;line-height:1.5}
+  .opdr .vraag{font-weight:600;margin:0 0 8px;font-size:15px}
+  .opdr .keuzes{display:flex;flex-direction:column;gap:6px;max-width:640px}
+  .opdr .keuzes button{text-align:left;padding:9px 12px;border:1px solid #D3DCE5;border-radius:8px;background:#fff;font:inherit;font-size:14.5px;cursor:pointer}
+  .opdr .keuzes button.goed{background:#E8F5EC;border-color:#1F7A4A}
+  .opdr .keuzes button.fout{background:#FDECEC;border-color:#c0392b}
+  .opdr .fb{margin-top:10px;font-size:14.5px;line-height:1.55}
+  .opdr .fb.goed b{color:#1F7A4A}.opdr .fb.fout b{color:#b42318}
+  .opdr .knoppen{display:flex;gap:8px;margin-top:12px}
+  .opdr .knoppen button{padding:8px 14px;border-radius:8px;border:1px solid #2F6FB0;background:#2F6FB0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .opdr .knoppen button.sec{background:#fff;color:#2F6FB0}
+  @media (max-width:860px){.vakrij{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
+    <div class="eyebrow">Fysica 5de jaar · Thema 1 · hoofdstuk 1</div>
     <h1>Elektrostatische <span>inductie</span></h1>
+    <p class="idee">Breng je een geladen staaf dicht bij een geleider, dan verschuiven de vrije elektronen in die geleider. De geleider krijgt zo een negatieve en een positieve kant, zonder dat je hem aanraakt: laden door influentie.</p>
     <div class="tabs">
       <button class="tab active" data-mode="elektroscoop">Elektroscoop</button>
       <button class="tab" data-mode="bollen">Bollen</button>
@@ -304,6 +353,21 @@
       <button class="reset-btn" id="resetBtn">Alles resetten</button>
     </aside>
   </div>
+
+  <div class="vakrij">
+    <div class="vak ken"><span class="kop">Ken dit</span>Influentie: een geladen voorwerp in de buurt doet de vrije elektronen in een geleider verschuiven. De totale lading van de geleider blijft gelijk. Aard je de geleider terwijl de staaf er is, dan krijgt hij een blijvende lading, tegengesteld aan die van de staaf.</div>
+    <div class="vak let"><span class="kop">Let op</span>Alleen elektronen verplaatsen, de protonen zitten vast. In een isolator kunnen de elektronen niet vrij bewegen: de moleculen worden alleen gepolariseerd.</div>
+  </div>
+
+  <section class="opdr" id="opdr">
+    <h2>Opdrachten</h2>
+    <p class="nr" id="op_nr"></p>
+    <p class="doe" id="op_doe"></p>
+    <p class="vraag" id="op_vraag"></p>
+    <div class="keuzes" id="op_keuzes"></div>
+    <div class="fb" id="op_fb"></div>
+    <div class="knoppen"><button class="sec" id="op_terug">← Vorige</button><button id="op_verder">Volgende opdracht →</button></div>
+  </section>
   <p style="text-align:right; color:var(--ink-soft); font-size:11px; margin:6px 4px 0;">versie 2026-09-09 · v20</p>
 </div>
 
@@ -1490,6 +1554,47 @@
   buildScene();
   buildModeControls();
   render();
+})();
+</script>
+<script>
+/* ---- opdrachten bij de simulatie ---- */
+(function(){
+  const OP=[
+    {doe:'Kies <b>Elektroscoop</b>. Zet de staaf op <b>geleider</b> en <b>− neg.</b> Breng de staaf dicht bij de bol, maar raak hem niet aan.',
+     v:'Wat doen de blaadjes van de elektroscoop?', o:['Ze gaan uit elkaar.','Ze blijven hangen.','Ze raken elkaar.'], j:0,
+     u:'De negatieve staaf duwt elektronen van de bol naar de blaadjes. Beide blaadjes worden negatief en stoten elkaar af.'},
+    {doe:'Houd de negatieve staaf dicht bij de bol.',
+     v:'Welke lading heeft de bol bovenaan de elektroscoop nu?', o:['positief','negatief','neutraal'], j:0,
+     u:'De elektronen zijn naar de blaadjes geduwd. Bovenaan is er een tekort aan elektronen: positief. De elektroscoop als geheel blijft neutraal.'},
+    {doe:'Haal de staaf weg.',
+     v:'Wat doen de blaadjes?', o:['Ze vallen terug.','Ze blijven uit elkaar.'], j:0,
+     u:'Zonder staaf verdelen de elektronen zich weer gelijk. De elektroscoop heeft geen blijvende lading gekregen.'},
+    {doe:'Breng de negatieve staaf weer dichtbij. Zet de <b>aarding</b> aan en daarna weer uit. Haal dan de staaf weg.',
+     v:'Welke lading heeft de elektroscoop nu?', o:['positief','negatief','neutraal'], j:0,
+     u:'De negatieve staaf duwt elektronen via de aarding weg. Na het verbreken van de aarding zijn er te weinig elektronen: de elektroscoop is positief, tegengesteld aan de staaf.'},
+    {doe:'Kies <b>Bollen</b>. Laat twee bollen elkaar raken. Breng een <b>positieve</b> staaf dicht bij één bol. Schuif de bollen uit elkaar en haal dan de staaf weg.',
+     v:'Welke lading heeft de bol die het dichtst bij de staaf was?', o:['negatief','positief','neutraal'], j:0,
+     u:'De positieve staaf trekt elektronen naar de dichtste bol. Na het scheiden houdt die bol een overschot aan elektronen: negatief. De andere bol is positief.'},
+    {doe:'Denk aan een swifferdoekje. Het wordt geladen door wrijving en trekt stof aan.',
+     v:'Waarom trekt het geladen doekje neutrale stofdeeltjes aan?', o:['De lading van het doekje polariseert het stof: de tegengestelde kant komt dichterbij en wordt aangetrokken.','Stof is altijd geladen.','Het doekje is plakkerig.'], j:0,
+     u:'Het stofdeeltje blijft neutraal, maar zijn ladingen verschuiven een beetje. De tegengestelde lading ligt dichter bij het doekje, dus de aantrekking is groter dan de afstoting.'}
+  ];
+  const $=id=>document.getElementById(id); let k=0, klaar=false; const goed=new Set();
+  function toon(){
+    const q=OP[k]; klaar=false;
+    $('op_nr').textContent='Opdracht '+(k+1)+' van '+OP.length+(goed.size?' · '+goed.size+' juist bij de eerste keer':'');
+    $('op_doe').innerHTML='<b>Doe:</b> '+q.doe; $('op_vraag').textContent=q.v; $('op_fb').innerHTML=''; $('op_fb').className='fb';
+    $('op_keuzes').innerHTML=q.o.map((o,i)=>'<button data-i="'+i+'">'+'ABC'[i]+'. '+o+'</button>').join('');
+    $('op_terug').disabled=k===0; $('op_verder').textContent=k===OP.length-1?'Opnieuw beginnen':'Volgende opdracht →';
+  }
+  $('op_keuzes').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||klaar) return; klaar=true;
+    const q=OP[k], ok=+b.dataset.i===q.j; if(ok) goed.add(k);
+    [...$('op_keuzes').children].forEach((x,i)=>{ if(i===q.j) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });
+    $('op_fb').className='fb '+(ok?'goed':'fout'); $('op_fb').innerHTML=(ok?'<b>Juist!</b> ':'<b>Niet juist.</b> ')+q.u;
+    $('op_nr').textContent='Opdracht '+(k+1)+' van '+OP.length+(goed.size?' · '+goed.size+' juist bij de eerste keer':''); });
+  $('op_verder').onclick=()=>{ k=(k+1)%OP.length; if(k===0) goed.clear(); toon(); };
+  $('op_terug').onclick=()=>{ if(k>0){ k--; toon(); } };
+  toon();
 })();
 </script>
 <!--vinkjes-->
