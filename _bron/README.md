@@ -137,3 +137,7 @@ python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bro
 - Fysica 4NW thema 2 H3, thema 3 en 4: `_bron/cursus/nw4_t34.py` (aan het einde van `nw4_nieuw.py`; zet symbolische breuken om naar een horizontale breukstreep).
 - Fysica 3NW: krachtmoment `_bron/cursus/nw3_moment.py` (aan het einde van `nw3_krachten2.py`); snelheid `_bron/cursus/nw3_snelheid.py` (los; vertrekt van `snelheid_3aso.py`).
 - Fysica 5Wet thema 3 en 4: `_bron/cursus/nw5_t34.py` (aan het einde van `nw5_nieuw.py`).
+
+### Dynamische figuren ("Probeer het")
+Na elke cursusbouw: `python3 _bron/dyn/dynamisch.py`. Het script voegt interactieve figuren toe (code in `_bron/dyn/dyn.js`, plaatsen in `PLAN`).
+De vaste figuur blijft staan; de interactieve figuur verdwijnt bij het afdrukken en wordt niet opgebouwd bij de Word-export (navigator.webdriver).
