@@ -220,3 +220,6 @@ for (bestand, eyebrow, titel, intro, delen, oefeningen, samenv, n_oef, toolref),
     oefs = OEF_INTRO + hernummer(oefeningen + ''.join(T[k])) + (tool(*toolref) if toolref else '')
     pagina(bestand, eyebrow, titel, intro + INTRO_EXTRA, delen[0], kw['vk'], [(kop, opschonen(inh)) for kop, inh in delen[1:]],
            oefs, kader('Samenvatting', samenv), C[k])
+
+# ---- Thema 2 H3, thema 3 en 4 (2de en 3de trimester)
+exec(open(B_ + 'nw4_t34.py', encoding='utf-8').read())

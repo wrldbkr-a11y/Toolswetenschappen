@@ -20,10 +20,15 @@ def atoom(z, sch, cx, cy, s=0.8, onder='', leeg=False, lading=''):
     o += f'<circle cx="{cx}" cy="{cy}" r="{20*s:.1f}" fill="#fee2e2" stroke="{INK}" stroke-width="1.4"/>' + t(cx, cy + 4, f'{z} p⁺', ROOD, size=10 * s + 2)
     if not leeg:
         for i, cnt in enumerate(sch):
+            buiten = i == len(sch) - 1
+            per = [0, 0, 0, 0]                      # boven, oost, zuid, west
             for k in range(cnt):
-                a = -math.pi / 2 + k * 2 * math.pi / max(cnt, 1) + i * 0.3
-                kl = VAL if i == len(sch) - 1 else ELEK
-                o += f'<circle cx="{cx + R[i+1]*math.cos(a):.1f}" cy="{cy + R[i+1]*math.sin(a):.1f}" r="{5*s:.1f}" fill="{kl}" stroke="{INK}" stroke-width="1"/>'
+                per[0 if i == 0 else (k % 4 if buiten else k // 2)] += 1   # K-schil: paar bovenaan; buitenste schil eerst los
+            kl = VAL if buiten else ELEK
+            for j, n_ in enumerate(per):
+                for d in ([0] if n_ == 1 else [-1, 1] if n_ == 2 else []):
+                    a = math.radians(-90 + 90 * j) + d * 8.5 / R[i+1]
+                    o += f'<circle cx="{cx + R[i+1]*math.cos(a):.1f}" cy="{cy + R[i+1]*math.sin(a):.1f}" r="{5*s:.1f}" fill="{kl}" stroke="{INK}" stroke-width="1"/>'
     if lading:
         o += t(cx + R[len(sch)] * 0.8 + 8, cy - R[len(sch)] * 0.8, lading, ROOD, 'start', 18)
     if onder:
@@ -82,7 +87,7 @@ def fig_elektrolyse():
     return svg(o, 640, 185)
 def fig_ionbinding():
     o = atoom(11, [2, 8, 1], 130, 110, 0.7, 'natriumatoom 2/8/1') + atoom(17, [2, 8, 7], 380, 110, 0.7, 'chlooratoom 2/8/7')
-    o += f'<path d="M{130+66*0.7:.0f},{110-10} C 230,20 300,20 {380-74*0.7:.0f},{100}" fill="none" stroke="{ROOD}" stroke-width="2" stroke-dasharray="6 4"/>'
+    o += f'<path d="M138,{110-74*0.7:.0f} C 200,0 300,20 {380-74*0.7-6:.0f},{104}" fill="none" stroke="{ROOD}" stroke-width="2" stroke-dasharray="6 4"/>'
     o += t(255, 38, '1 elektron', ROOD, size=12)
     o += doos(500, 40, 140, 140, zoutrooster(527, 70, 4, 4, 28), 'NaCl', 'Na⁺ en Cl⁻')
     return svg(o, 660, 240)

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faseovergangen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 4de jaar · Thema 3 Warmte en gassen · Hoofdstuk 2</div>
+  <h1>Faseovergangen</h1>
+  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="warmte-gassen.html#f1">Warmte en gassen</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Q = c · m · ΔT en de <b>warmtebalans</b> Q<sub>af</sub> = Q<sub>op</sub> (hoofdstuk 1).</li><li>De <b>aggregatietoestanden</b>: vast, vloeibaar, gas.</li><li>De <b>cohesiekracht</b> tussen deeltjes (hoofdstuk 1).</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>het verschil tussen <b>merkbare warmte</b> en <b>latente warmte</b> verklaren en grafisch aantonen;</li><li>de grootte van de latente warmte van water en de gevolgen ervan uitleggen;</li><li>de faseovergangen <b>smelten</b>, <b>stollen</b>, <b>verdampen</b>, <b>condenseren</b>, <b>sublimeren</b> en <b>desublimeren</b> benoemen, ook op een grafiek;</li><li>het <b>smeltpunt</b> herkennen;</li><li>de warmte bij een faseovergang berekenen en de <b>warmtebalans</b> met een faseovergang opstellen.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Merkbare en latente warmte</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Bij welke temperatuur smelt ijs?</span> <span class="antw">→ 0 °C</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Schuin stuk: merkbaar of latent?</span> <span class="antw">→ merkbaar</span></li><li><span class="wb">Horizontaal stuk?</span> <span class="antw">→ latent</span> <span class="fout">(fout: merkbaar)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Latente warmte: temperatuur …</span> <span class="antw">→ blijft gelijk</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Tijdens het smelten of koken stijgt de temperatuur niet. De energie maakt de deeltjes los van elkaar.</div><div class="kader"><div class="kop">Ken dit · Merkbare en latente warmte</div><ul><li><b>Merkbare warmte</b> doet de <b>temperatuur</b> veranderen: de deeltjes bewegen sneller of trager.</li><li><b>Latente warmte</b> veroorzaakt een <b>faseovergang</b>, zonder dat de temperatuur verandert: de <b>afstand</b> tussen de deeltjes verandert.</li></ul></div>
+<figure class="figuur"><svg viewBox="0 0 620 320" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="320" fill="#fff"/><line x1="60" y1="270" x2="60.0" y2="30.4" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M60.0,20.0 L65.3,31.9 L54.7,31.9Z" fill="#1D2A36"/><line x1="60" y1="270" x2="589.6" y2="270.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M600.0,270.0 L588.1,275.3 L588.1,264.7Z" fill="#1D2A36"/><text x="48" y="30" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">T (°C)</text><text x="590" y="298" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">Q (J)</text><polyline points="60,250 110,210 240,210 300,90 540,90 590,50" fill="none" stroke="#dc2626" stroke-width="3"/><line x1="55" y1="250" x2="60" y2="250" stroke="#1D2A36" stroke-width="2"/><text x="51" y="255" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">−20</text><line x1="60" y1="250" x2="600" y2="250" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="210" x2="60" y2="210" stroke="#1D2A36" stroke-width="2"/><text x="51" y="215" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">0</text><line x1="60" y1="210" x2="600" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="90" x2="60" y2="90" stroke="#1D2A36" stroke-width="2"/><text x="51" y="95" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">100</text><line x1="60" y1="90" x2="600" y2="90" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><text x="85.0" y="220.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ijs</text><text x="175.0" y="200.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">smelten</text><text x="270.0" y="140.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">water</text><text x="420.0" y="80.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">verdampen</text><text x="565.0" y="60.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">stoom</text></svg><figcaption>Je warmt 1 kg ijs van −20 °C gelijkmatig op (niet op schaal). Op de schuine stukken: merkbare warmte. Op de horizontale stukken: latente warmte.</figcaption></figure>
+<p>Op het horizontale stuk bij 0 °C smelt het ijs: dat is het <b>smeltpunt</b>. Bij 100 °C kookt het water.</p>
+<p><b>Uitgewerkt voorbeeld · Kokend water.</b> Je laat water koken. Het vuur blijft aan, maar de thermometer blijft op 100 °C. Waar gaat de energie naartoe?</p><ol><li><b>Temperatuur:</b> die blijft gelijk: de deeltjes bewegen niet sneller.</li><li><b>Energie:</b> de warmte wordt gebruikt om de deeltjes los te maken van elkaar (tegen de cohesiekracht in).</li><li><b>Soort:</b> latente warmte: het water verdampt.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Op een horizontaal stuk krijgt de stof <b>wel</b> warmte. Alleen de temperatuur verandert niet.</div><a class="toolknop" href="warmte-gassen.html#f1" target="_blank" rel="noopener">▶ Warm ijs op tot stoom in de tool</a><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Wat verandert er aan de deeltjes bij latente warmte?<br>2. Hoe herken je een faseovergang op een T(Q)-grafiek?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> De afstand tussen de deeltjes, niet hun snelheid.</li><li><span class="stap">2</span> Aan een horizontaal stuk.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>De zes faseovergangen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Noem de drie aggregatietoestanden.</span> <span class="antw">→ vast, vloeibaar, gas</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Gas → vloeistof?</span> <span class="antw">→ condenseren</span></li><li><span class="wb">Gas → vast?</span> <span class="antw">→ desublimeren</span> <span class="fout">(fout: stollen)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Neemt verdampen warmte op of staat het af?</span> <span class="antw">→ neemt op</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Er zijn zes faseovergangen. Naar een losser toestand neemt de stof warmte op, terug staat ze warmte af.</div><figure class="figuur"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><rect x="50" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="110" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vast</text><rect x="430" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="490" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vloeibaar</text><rect x="240" y="28" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="300" y="56" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">gas</text><line x1="180.0" y1="256.0" x2="409.6" y2="256.0" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M420.0,256.0 L408.1,261.3 L408.1,250.7Z" fill="#dc2626"/><text x="300.0" y="290.4" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">smelten</text><line x1="420.0" y1="224.0" x2="190.4" y2="224.0" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M180.0,224.0 L191.9,218.7 L191.9,229.3Z" fill="#2563eb"/><text x="300.0" y="197.6" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">stollen</text><line x1="451.8162338159264" y1="200.40202025355333" x2="366.7" y2="75.6" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M360.8,67.0 L371.9,73.8 L363.1,79.8Z" fill="#dc2626"/><text x="427.8097546470558" y="116.19024535294419" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">verdampen</text><line x1="338.1837661840736" y1="89.59797974644667" x2="423.3" y2="214.4" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M429.2,223.0 L418.1,216.2 L426.9,210.2Z" fill="#2563eb"/><text x="362.1902453529442" y="181.8097546470558" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">condenseren</text><line x1="170.8111831820431" y1="223.02943725152286" x2="256.0" y2="98.2" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M261.8,89.6 L259.5,102.4 L250.7,96.4Z" fill="#dc2626"/><text x="237.80975464705577" y="181.8097546470558" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">sublimeren</text><line x1="239.1888168179569" y1="66.97056274847714" x2="154.0" y2="191.8" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M148.2,200.4 L150.5,187.6 L159.3,193.6Z" fill="#2563eb"/><text x="172.1902453529442" y="116.19024535294419" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">desublimeren</text></svg><figcaption>De zes faseovergangen. Rood: de stof neemt warmte op. Blauw: de stof staat warmte af.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Rekenen met latente warmte</div><p>Q = m · L</p><p>L is de latente warmte per kilogram. Water: smelten L<sub>s</sub> = 334 kJ/kg, verdampen L<sub>v</sub> = 2257 kJ/kg.</p></div>
+<p>Om water te laten verdampen, heb je bijna 7 keer zoveel energie nodig als om het te smelten. Daarom koelt zweten je zo goed af, en verbrandt stoom je erger dan kokend water.</p>
+<p><b>Uitgewerkt voorbeeld · Zweten.</b> Waarom koel je af als je zweet?</p><ol><li><b>Faseovergang:</b> het zweet verdampt op je huid.</li><li><b>Warmte:</b> verdampen kost veel latente warmte (L<sub>v</sub> = 2257 kJ/kg).</li><li><b>Gevolg:</b> die warmte komt uit je huid: je koelt af.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> <b>Verdampen</b> neemt warmte op, ook al voelt het koud aan. Je voelt koude omdat de warmte uit je huid gaat.</div><a class="toolknop" href="warmte-gassen.html#f2" target="_blank" rel="noopener">▶ Klik op de faseovergangen in de tool</a><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom verbrandt stoom van 100 °C erger dan water van 100 °C?<br>2. Wat is sublimeren?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Stoom condenseert op je huid en geeft dan ook nog de grote latente warmte af.</li><li><span class="stap">2</span> Van vast rechtstreeks naar gas, zonder vloeistof.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Warmtebalans met een faseovergang</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Formule latente warmte?</span> <span class="antw">→ Q = m · L</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">L<sub>s</sub> van water?</span> <span class="antw">→ 334 kJ/kg</span></li><li><span class="wb">Te weinig warmte: t<sub>e</sub> = ?</span> <span class="antw">→ 0 °C</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Warmtebalans = …</span> <span class="antw">→ Q<sub>af</sub> = Q<sub>op</sub></span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Bij een warmtebalans met ijs tel je twee dingen: de warmte om het ijs te smelten en de warmte om het smeltwater op te warmen.</div><div class="kader"><div class="kop">Ken dit · Warmtebalans met een faseovergang</div><p>Q<sub>af</sub> = Q<sub>op</sub>, maar tel ook de latente warmte mee.</p><p>IJs van 0 °C in water: c<sub>w</sub> · m<sub>w</sub> · (t<sub>w</sub> − t<sub>e</sub>) = m<sub>ijs</sub> · L<sub>s</sub> + c<sub>w</sub> · m<sub>ijs</sub> · (t<sub>e</sub> − 0)</p></div>
+<p>Het ijs neemt eerst warmte op om te <b>smelten</b> (latente warmte), daarna om als water <b>op te warmen</b> (merkbare warmte).</p>
+<p><b>Uitgewerkt voorbeeld · IJs in water.</b> 20 g ijs van 0 °C in 0,20 kg water van 30 °C. Smelt al het ijs?</p><ol><li><b>Smelten kost:</b> Q = 0,020 · 334 000 = 6680 J.</li><li><b>Water kan geven tot 0 °C:</b> Q = 4186 · 0,20 · 30 = 25 116 J.</li><li><b>Besluit:</b> 25 116 J > 6680 J: al het ijs smelt, en de eindtemperatuur ligt boven 0 °C.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Vergeet het <b>opwarmen van het smeltwater</b> niet: na het smelten is het ijs water van 0 °C.</div><a class="toolknop" href="warmte-gassen.html#f2" target="_blank" rel="noopener">▶ Leg ijsblokjes in je drankje in de tool</a><div class="denk" data-vrij="denk_103">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom kijk je eerst of al het ijs kan smelten?<br>2. Welke twee termen staan bij Q<sub>op</sub> van het ijs?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Is er niet genoeg warmte, dan blijft er ijs over en is de eindtemperatuur 0 °C.</li><li><span class="stap">2</span> m · L<sub>s</sub> (smelten) en c · m · (t<sub>e</sub> − 0) (opwarmen).</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik telkens het stappenplan. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Grafiek: benoem de stukken</div>
+  <div class="tekst">De grafiek toont hoe 1 kg ijs opwarmt. Schrijf bij elk stuk A tot E wat er gebeurt en of het merkbare of latente warmte is. Duid het smeltpunt aan.<figure class="figuur"><svg viewBox="0 0 620 320" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="320" fill="#fff"/><line x1="60" y1="270" x2="60.0" y2="30.4" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M60.0,20.0 L65.3,31.9 L54.7,31.9Z" fill="#1D2A36"/><line x1="60" y1="270" x2="589.6" y2="270.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M600.0,270.0 L588.1,275.3 L588.1,264.7Z" fill="#1D2A36"/><text x="48" y="30" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">T (°C)</text><text x="590" y="298" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">Q (J)</text><polyline points="60,250 110,210 240,210 300,90 540,90 590,50" fill="none" stroke="#dc2626" stroke-width="3"/><line x1="55" y1="250" x2="60" y2="250" stroke="#1D2A36" stroke-width="2"/><text x="51" y="255" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">−20</text><line x1="60" y1="250" x2="600" y2="250" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="210" x2="60" y2="210" stroke="#1D2A36" stroke-width="2"/><text x="51" y="215" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">0</text><line x1="60" y1="210" x2="600" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="90" x2="60" y2="90" stroke="#1D2A36" stroke-width="2"/><text x="51" y="95" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">100</text><line x1="60" y1="90" x2="600" y2="90" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><text x="85.0" y="220.0" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">A</text><text x="175.0" y="200.0" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">B</text><text x="270.0" y="140.0" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><text x="420.0" y="80.0" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">D</text><text x="565.0" y="60.0" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">E</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">A</span> ijs warmt op (merkbaar)</li><li><span class="stap">B</span> smelten bij 0 °C (latent)</li><li><span class="stap">C</span> water warmt op (merkbaar)</li><li><span class="stap">D</span> verdampen bij 100 °C (latent)</li><li><span class="stap">E</span> stoom warmt op (merkbaar)</li><li><span class="stap">Smeltpunt</span> 0 °C, het horizontale stuk B</li></ol><figure class="oplfig"><svg viewBox="0 0 620 320" width="620" xmlns="http://www.w3.org/2000/svg"><rect width="620" height="320" fill="#fff"/><line x1="60" y1="270" x2="60.0" y2="30.4" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M60.0,20.0 L65.3,31.9 L54.7,31.9Z" fill="#1D2A36"/><line x1="60" y1="270" x2="589.6" y2="270.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M600.0,270.0 L588.1,275.3 L588.1,264.7Z" fill="#1D2A36"/><text x="48" y="30" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">T (°C)</text><text x="590" y="298" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">Q (J)</text><polyline points="60,250 110,210 240,210 300,90 540,90 590,50" fill="none" stroke="#dc2626" stroke-width="3"/><line x1="55" y1="250" x2="60" y2="250" stroke="#1D2A36" stroke-width="2"/><text x="51" y="255" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">−20</text><line x1="60" y1="250" x2="600" y2="250" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="210" x2="60" y2="210" stroke="#1D2A36" stroke-width="2"/><text x="51" y="215" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">0</text><line x1="60" y1="210" x2="600" y2="210" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><line x1="55" y1="90" x2="60" y2="90" stroke="#1D2A36" stroke-width="2"/><text x="51" y="95" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="end" font-family="Inter,sans-serif">100</text><line x1="60" y1="90" x2="600" y2="90" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/><text x="85.0" y="220.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ijs</text><text x="175.0" y="200.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">smelten</text><text x="270.0" y="140.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">water</text><text x="420.0" y="80.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">verdampen</text><text x="565.0" y="60.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">stoom</text></svg><figcaption></figcaption></figure><div class="besluit">Horizontaal = latente warmte, schuin = merkbare warmte.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: de faseovergangen</div>
+  <div class="tekst">Schrijf bij elke pijl de naam van de faseovergang. Kleur de pijlen rood als de stof warmte opneemt en blauw als ze warmte afstaat.<figure class="figuur"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><rect x="50" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="110" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vast</text><rect x="430" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="490" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vloeibaar</text><rect x="240" y="28" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="300" y="56" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">gas</text><line x1="180.0" y1="256.0" x2="409.6" y2="256.0" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M420.0,256.0 L408.1,261.3 L408.1,250.7Z" fill="#dc2626"/><text x="300.0" y="290.4" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text><line x1="420.0" y1="224.0" x2="190.4" y2="224.0" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M180.0,224.0 L191.9,218.7 L191.9,229.3Z" fill="#2563eb"/><text x="300.0" y="197.6" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text><line x1="451.8162338159264" y1="200.40202025355333" x2="366.7" y2="75.6" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M360.8,67.0 L371.9,73.8 L363.1,79.8Z" fill="#dc2626"/><text x="427.8097546470558" y="116.19024535294419" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text><line x1="338.1837661840736" y1="89.59797974644667" x2="423.3" y2="214.4" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M429.2,223.0 L418.1,216.2 L426.9,210.2Z" fill="#2563eb"/><text x="362.1902453529442" y="181.8097546470558" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text><line x1="170.8111831820431" y1="223.02943725152286" x2="256.0" y2="98.2" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M261.8,89.6 L259.5,102.4 L250.7,96.4Z" fill="#dc2626"/><text x="237.80975464705577" y="181.8097546470558" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text><line x1="239.1888168179569" y1="66.97056274847714" x2="154.0" y2="191.8" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M148.2,200.4 L150.5,187.6 L159.3,193.6Z" fill="#2563eb"/><text x="172.1902453529442" y="116.19024535294419" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">…………</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Opnemen</span> smelten, verdampen, sublimeren</li><li><span class="stap">Afstaan</span> stollen, condenseren, desublimeren</li></ol><figure class="oplfig"><svg viewBox="0 0 600 300" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#fff"/><rect x="50" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="110" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vast</text><rect x="430" y="218" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="490" y="246" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">vloeibaar</text><rect x="240" y="28" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/><text x="300" y="56" fill="#1D2A36" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">gas</text><line x1="180.0" y1="256.0" x2="409.6" y2="256.0" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M420.0,256.0 L408.1,261.3 L408.1,250.7Z" fill="#dc2626"/><text x="300.0" y="290.4" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">smelten</text><line x1="420.0" y1="224.0" x2="190.4" y2="224.0" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M180.0,224.0 L191.9,218.7 L191.9,229.3Z" fill="#2563eb"/><text x="300.0" y="197.6" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">stollen</text><line x1="451.8162338159264" y1="200.40202025355333" x2="366.7" y2="75.6" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M360.8,67.0 L371.9,73.8 L363.1,79.8Z" fill="#dc2626"/><text x="427.8097546470558" y="116.19024535294419" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">verdampen</text><line x1="338.1837661840736" y1="89.59797974644667" x2="423.3" y2="214.4" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M429.2,223.0 L418.1,216.2 L426.9,210.2Z" fill="#2563eb"/><text x="362.1902453529442" y="181.8097546470558" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">condenseren</text><line x1="170.8111831820431" y1="223.02943725152286" x2="256.0" y2="98.2" stroke="#dc2626" stroke-width="2.0" stroke-linecap="round"/><path d="M261.8,89.6 L259.5,102.4 L250.7,96.4Z" fill="#dc2626"/><text x="237.80975464705577" y="181.8097546470558" fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">sublimeren</text><line x1="239.1888168179569" y1="66.97056274847714" x2="154.0" y2="191.8" stroke="#2563eb" stroke-width="2.0" stroke-linecap="round"/><path d="M148.2,200.4 L150.5,187.6 L159.3,193.6Z" fill="#2563eb"/><text x="172.1902453529442" y="116.19024535294419" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">desublimeren</text></svg><figcaption></figcaption></figure><div class="besluit">Naar een toestand met meer beweging: warmte opnemen.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Welke faseovergang?</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>Je bril beslaat als je binnenkomt.</li><li>Rijp op de autoruit in de winter.</li><li>Een plas droogt op.</li><li>Kaarsvet wordt hard.</li><li>Droog ijs (vast CO₂) verdwijnt zonder vloeistof.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> condenseren</li><li><span class="stap">b</span> desublimeren</li><li><span class="stap">c</span> verdampen</li><li><span class="stap">d</span> stollen</li><li><span class="stap">e</span> sublimeren</li></ol><div class="besluit">Kijk van welke toestand naar welke toestand.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Rekenen: ijs smelten</div>
+  <div class="tekst">Hoeveel warmte heb je nodig om 250 g ijs van 0 °C te smelten? En om daarna het water tot 20 °C op te warmen?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Smelten</span> Q = m · L<sub>s</sub> = 0,250 · 334 000 = 8,35 · 10⁴ J</li><li><span class="stap">Opwarmen</span> Q = 4186 · 0,250 · 20 = 2,09 · 10⁴ J</li><li><span class="stap">Samen</span> 1,04 · 10⁵ J</li></ol><div class="besluit">Smelten kost 4 keer meer dan opwarmen tot 20 °C.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Rekenen: water verdampen</div>
+  <div class="tekst">Een waterkoker brengt 0,50 kg water op 100 °C. Hoeveel energie extra is nodig om al het water te laten verdampen?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Formule</span> Q = m · L<sub>v</sub></li><li><span class="stap">Invullen</span> Q = 0,50 · 2 257 000 = 1,1 · 10⁶ J</li></ol><div class="besluit">Q = 1,1 · 10⁶ J.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Rekenen: ijsblokjes in je drankje</div>
+  <div class="tekst">Je doet 40 g ijs van 0 °C in 0,30 kg cola van 25 °C (c = c water). Al het ijs smelt. Bereken de eindtemperatuur.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Balans</span> 4186 · 0,30 · (25 − t<sub>e</sub>) = 0,040 · 334 000 + 4186 · 0,040 · t<sub>e</sub></li><li><span class="stap">Uitwerken</span> 31 395 − 1256 t<sub>e</sub> = 13 360 + 167 t<sub>e</sub></li><li><span class="stap">Resultaat</span> t<sub>e</sub> = 18 035 / 1423 = 12,7 °C</li></ol><div class="besluit">t<sub>e</sub> ≈ 13 °C.</div></div>
+</div><a class="toolknop" href="warmte-gassen.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Hoeveel ijs smelt er?</div>
+  <div class="tekst">Je legt 200 g ijs van 0 °C in 0,10 kg water van 40 °C. Smelt al het ijs? Zo niet: hoeveel ijs smelt er, en wat is de eindtemperatuur?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Vergelijk eerst de warmte die het water kan geven met de warmte die nodig is om al het ijs te smelten. Beslis dan welke formule je gebruikt.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Nodig</span> 0,200 · 334 000 = 66 800 J om alles te smelten</li><li><span class="stap">Beschikbaar</span> 4186 · 0,10 · 40 = 16 744 J tot 0 °C</li><li><span class="stap">Gesmolten</span> m = 16 744 / 334 000 = 0,050 kg = 50 g; t<sub>e</sub> = 0 °C</li></ol><div class="besluit">50 g ijs smelt, de eindtemperatuur is 0 °C.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Stoom of kokend water?</div>
+  <div class="tekst">Bereken hoeveel warmte 10 g kokend water (100 °C) afgeeft als het afkoelt tot 37 °C op je huid. Doe hetzelfde voor 10 g stoom van 100 °C. Leg het verschil uit.<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Denk aan condenseren.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Water</span> 4186 · 0,010 · 63 = 2,6 · 10³ J</li><li><span class="stap">Stoom</span> 0,010 · 2 257 000 + 2,6 · 10³ = 2,5 · 10⁴ J</li><li><span class="stap">Verschil</span> stoom geeft eerst zijn latente warmte af bij het condenseren: bijna 10 keer meer</li></ol><div class="besluit">Stoom geeft 10 keer meer warmte af.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Een grafiek lezen</div>
+  <div class="tekst">Een stof wordt gelijkmatig opgewarmd. De grafiek heeft een horizontaal stuk bij 80 °C en een tweede bij 218 °C. Het eerste stuk is korter dan het tweede. Wat gebeurt er op elk stuk? Welke latente warmte is het grootst?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">80 °C</span> smelten: dat is het smeltpunt</li><li><span class="stap">218 °C</span> verdampen: het kookpunt</li><li><span class="stap">Grootst</span> het langste stuk kost de meeste warmte: de latente warmte van verdampen</li></ol><div class="besluit">Verdampen kost meer energie dan smelten.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">merkbare warmte</th><td>warmte die de temperatuur doet veranderen</td></tr><tr><th style="text-align:left;white-space:nowrap">latente warmte</th><td>warmte die een faseovergang veroorzaakt, bij gelijke temperatuur</td></tr><tr><th style="text-align:left;white-space:nowrap">faseovergang</th><td>overgang tussen vast, vloeibaar en gas</td></tr><tr><th style="text-align:left;white-space:nowrap">smelten / stollen</th><td>vast → vloeibaar / vloeibaar → vast</td></tr><tr><th style="text-align:left;white-space:nowrap">verdampen / condenseren</th><td>vloeibaar → gas / gas → vloeibaar</td></tr><tr><th style="text-align:left;white-space:nowrap">sublimeren / desublimeren</th><td>vast → gas / gas → vast</td></tr><tr><th style="text-align:left;white-space:nowrap">smeltpunt</th><td>temperatuur waarbij een stof smelt</td></tr><tr><th style="text-align:left;white-space:nowrap">L</th><td>latente warmte per kg: Q = m · L</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p><b>Merkbare warmte</b>: de temperatuur verandert. <b>Latente warmte</b>: een faseovergang, de temperatuur blijft gelijk; de afstand tussen de deeltjes verandert.</p>
+<p>Warmte opnemen: <b>smelten</b>, <b>verdampen</b>, <b>sublimeren</b>. Warmte afstaan: <b>stollen</b>, <b>condenseren</b>, <b>desublimeren</b>. Op een T(Q)-grafiek: horizontaal stuk = faseovergang.</p>
+<p><b>Q = m · L</b>. Water: L<sub>s</sub> = 334 kJ/kg, L<sub>v</sub> = 2257 kJ/kg. Warmtebalans: tel de latente warmte mee.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-faseovergangen.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Merkbare en latente warmte
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // De zes faseovergangen
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  deel3: false,              // Warmtebalans met een faseovergang
+  denk_103: false,           // antwoorden Test jezelf, deel 3
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Faseovergangen · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Faseovergangen · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

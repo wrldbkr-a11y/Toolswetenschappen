@@ -134,3 +134,4 @@ python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bro
 ### Cursus juni (3de jaar chemie en biologie)
 - Chemie T2 H4, thema 3 en 4: `_bron/cursus/chemie3_t34.py` (wordt aan het einde van `chemie3_nieuw.py` uitgevoerd; figuren in `chemfig/t34.json`).
 - Biologie thema 4: `cd /home/claude/cursus && python3 /home/claude/toolswetenschappen/_bron/cursus/bio3_zenuw.py` (los van `bio3_nieuw.py`; figuren uit de tool in `biofig/zenuw.json`).
+- Fysica 4NW thema 2 H3, thema 3 en 4: `_bron/cursus/nw4_t34.py` (aan het einde van `nw4_nieuw.py`; zet symbolische breuken om naar een horizontale breukstreep).

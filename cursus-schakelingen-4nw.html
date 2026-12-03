@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektrische schakelingen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 4de jaar · Thema 4 Elektriciteit · Hoofdstuk 4</div>
+  <h1>Elektrische schakelingen</h1>
+  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="elektriciteit.html#e8">Elektriciteit</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>De <b>wet van Ohm</b>: R = <span class="fr"><span>U</span><span>I</span></span> (hoofdstuk 3).</li><li>Een <b>ampèremeter</b> in serie, een <b>voltmeter</b> parallel (hoofdstuk 3).</li><li><b>Breuken optellen</b>: 1/2 + 1/3 = 5/6.</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>een <b>serie</b>- en een <b>parallelschakeling</b> beschrijven en herkennen;</li><li>de formule van de <b>substitutieweerstand</b> gebruiken om de invloed op de totale weerstand te verklaren;</li><li>in een eenvoudige <b>gemengde schakeling</b> de stromen en spanningen berekenen.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Serie en parallel</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat meet een ampèremeter?</span> <span class="antw">→ stroomsterkte</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Parallel: wat is overal gelijk?</span> <span class="antw">→ de spanning</span> <span class="fout">(fout: de stroom)</span></li><li><span class="wb">Serie: één lamp stuk?</span> <span class="antw">→ alles uit</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Serie: de spanning is …</span> <span class="antw">→ U<sub>1</sub> + U<sub>2</sub></span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> In serie volgt de stroom één weg en is hij overal gelijk. In parallel verdeelt de stroom zich en is de spanning overal gelijk.</div><table class="vb grid"><tr><th></th><th>Serieschakeling</th><th>Parallelschakeling</th></tr><tr><td>bouw</td><td>alles na elkaar, <b>één</b> weg voor de stroom</td><td>naast elkaar, <b>meerdere</b> wegen (takken)</td></tr><tr><td>stroom</td><td>overal <b>gelijk</b>: I = I<sub>1</sub> = I<sub>2</sub></td><td>verdeelt zich: I = I<sub>1</sub> + I<sub>2</sub></td></tr><tr><td>spanning</td><td>verdeelt zich: U = U<sub>1</sub> + U<sub>2</sub></td><td>overal <b>gelijk</b>: U = U<sub>1</sub> = U<sub>2</sub></td></tr><tr><td>één lamp stuk</td><td>alle lampen gaan uit</td><td>de andere lampen blijven branden</td></tr></table>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><div style="flex:1;min-width:260px;max-width:420px"><svg viewBox="0 0 560 240" width="560" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="240" fill="#fff"/><line x1="80" y1="40" x2="480" y2="40" stroke="#1D2A36" stroke-width="2"/><line x1="480" y1="40" x2="480" y2="200" stroke="#1D2A36" stroke-width="2"/><line x1="480" y1="200" x2="80" y2="200" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="200" x2="80" y2="40" stroke="#1D2A36" stroke-width="2"/><rect x="70" y="105" width="20" height="30" fill="#fff"/><line x1="64" y1="115" x2="96" y2="115" stroke="#1D2A36" stroke-width="2.5"/><line x1="72" y1="125" x2="88" y2="125" stroke="#1D2A36" stroke-width="5"/><text x="104" y="118" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="104" y="136" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">−</text><rect x="200" y="30" width="60" height="20" fill="#fff"/><rect x="208" y="31" width="44" height="18" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="230" y="24" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">R₁</text><rect x="330" y="30" width="60" height="20" fill="#fff"/><rect x="338" y="31" width="44" height="18" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="360" y="24" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">R₂</text></svg></div><div style="flex:1;min-width:260px;max-width:420px"><svg viewBox="0 0 560 260" width="560" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="260" fill="#fff"/><line x1="80" y1="40" x2="400" y2="40" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="220" x2="400" y2="220" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="40" x2="80" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="70" y="115" width="20" height="30" fill="#fff"/><line x1="64" y1="125" x2="96" y2="125" stroke="#1D2A36" stroke-width="2.5"/><line x1="72" y1="135" x2="88" y2="135" stroke="#1D2A36" stroke-width="5"/><text x="104" y="128" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="104" y="146" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">−</text><line x1="260" y1="40" x2="260" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="248" y="105" width="24" height="50" fill="#fff"/><rect x="251" y="108" width="18" height="44" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="276" y="135" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">R₁</text><line x1="400" y1="40" x2="400" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="388" y="105" width="24" height="50" fill="#fff"/><rect x="391" y="108" width="18" height="44" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="416" y="135" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">R₂</text></svg></div></div>
+<p>Thuis staan alle toestellen <b>parallel</b>: elk krijgt 230 V en je kan ze apart aan- en uitzetten.</p>
+<p><b>Uitgewerkt voorbeeld · Kerstverlichting.</b> Bij oude kerstverlichting gaat alles uit als één lampje stuk is. Hoe staan de lampjes geschakeld?</p><ol><li><b>Waarneming:</b> één lampje stuk → de stroom stopt overal.</li><li><b>Besluit:</b> er is maar één weg: een serieschakeling.</li><li><b>Thuis:</b> toestellen staan parallel, zodat ze elk apart werken.</li></ol><a class="toolknop" href="elektriciteit.html#e8" target="_blank" rel="noopener">▶ Bouw een serie- en een parallelschakeling in de tool</a><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom staan de stopcontacten thuis parallel?<br>2. Waarom is de stroom in een serieschakeling overal gelijk?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Elk toestel krijgt 230 V en werkt los van de andere.</li><li><span class="stap">2</span> Er is maar één weg: de lading kan nergens anders heen.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Substitutieweerstand en gemengde schakelingen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wet van Ohm?</span> <span class="antw">→ R = <span class="fr"><span>U</span><span>I</span></span></span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Serie 10 Ω + 30 Ω?</span> <span class="antw">→ 40 Ω</span></li><li><span class="wb">Parallel 10 Ω en 10 Ω?</span> <span class="antw">→ 5 Ω</span> <span class="fout">(fout: 20 Ω)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Vergeet je bij parallel het laatste stapje?</span> <span class="antw">→ ja: <span class="fr"><span>1</span><span>R<sub>s</sub></span></span> omkeren</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> De substitutieweerstand vervangt alle weerstanden door één. Parallel bijzetten maakt de totale weerstand kleiner.</div><div class="kader"><div class="kop">Substitutieweerstand R<sub>s</sub></div><p>De ene weerstand die hetzelfde effect heeft als alle weerstanden samen.</p><ul><li><b>Serie</b>: R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. R<sub>s</sub> is groter dan de grootste weerstand.</li><li><b>Parallel</b>: <span class="fr"><span>1</span><span>R<sub>s</sub></span></span> = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> + <span class="fr"><span>1</span><span>R<sub>2</sub></span></span> + <span class="fr"><span>1</span><span>R<sub>3</sub></span></span>. R<sub>s</sub> is <b>kleiner</b> dan de kleinste weerstand.</li></ul></div>
+<p>Een weerstand <b>parallel bijzetten</b> geeft de stroom een extra weg: de totale weerstand <b>daalt</b> en de totale stroom stijgt. Daarom kan een stekkerdoos overbelast raken.</p>
+<div class="kader"><div class="kop">Denkstappen · Een gemengde schakeling</div><ol><li>Zoek de stukken die in <b>parallel</b> staan en vervang ze door hun R<sub>s</sub>.</li><li>Tel de weerstanden in <b>serie</b> op: R<sub>s,totaal</sub>.</li><li>Bereken de totale stroom: I = <span class="fr"><span>U</span><span>R<sub>s,totaal</sub></span></span>.</li><li>Werk terug: spanning over elk stuk (U = R · I), dan de stroom in elke tak.</li></ol></div>
+<p style="font-size:.93em;color:#475569;margin:10px 0">🧭 <i>Gemengde schakeling: parallel vervangen → serie optellen → I totaal → terugrekenen.</i></p><p><b>Uitgewerkt voorbeeld · Twee gelijke weerstanden parallel.</b> Twee weerstanden van 100 Ω staan parallel. Bereken R<sub>s</sub>.</p><ol><li><b>Formule:</b> <span class="fr"><span>1</span><span>R<sub>s</sub></span></span> = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> + <span class="fr"><span>1</span><span>R<sub>2</sub></span></span>.</li><li><b>Invullen:</b> 1/100 + 1/100 = 2/100.</li><li><b>Omkeren:</b> R<sub>s</sub> = 100 / 2 = 50 Ω: de helft, want de stroom heeft twee wegen.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Bij parallel bereken je eerst <b>1 / R<sub>s</sub></b>. Vergeet niet om te keren om R<sub>s</sub> te vinden.</div><a class="toolknop" href="elektriciteit.html#e8" target="_blank" rel="noopener">▶ Verander de weerstanden in de tool</a><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom is de vervangingsweerstand bij parallel kleiner dan de kleinste weerstand?<br>2. Waarom kan een stekkerdoos overbelast raken?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Elke tak is een extra weg voor de stroom: de totale stroom wordt groter.</li><li><span class="stap">2</span> Elk toestel extra is een parallelle tak: de totale stroom stijgt.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik telkens het stappenplan. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Tekenen: een serieschakeling</div>
+  <div class="tekst">Teken het schema van een batterij met twee lampen in serie, een schakelaar en een ampèremeter. Teken met een pijl de conventionele stroomzin.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Bouw</span> alles achter elkaar in één kring</li><li><span class="stap">Ampèremeter</span> in serie, waar je wil: de stroom is overal gelijk</li><li><span class="stap">Stroomzin</span> van de pluspool door de kring naar de minpool</li></ol><figure class="oplfig"><svg viewBox="0 0 560 240" width="560" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="240" fill="#fff"/><line x1="80" y1="40" x2="480" y2="40" stroke="#1D2A36" stroke-width="2"/><line x1="480" y1="40" x2="480" y2="200" stroke="#1D2A36" stroke-width="2"/><line x1="480" y1="200" x2="80" y2="200" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="200" x2="80" y2="40" stroke="#1D2A36" stroke-width="2"/><rect x="70" y="105" width="20" height="30" fill="#fff"/><line x1="64" y1="115" x2="96" y2="115" stroke="#1D2A36" stroke-width="2.5"/><line x1="72" y1="125" x2="88" y2="125" stroke="#1D2A36" stroke-width="5"/><text x="104" y="118" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="104" y="136" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">−</text><rect x="200" y="30" width="60" height="20" fill="#fff"/><rect x="208" y="31" width="44" height="18" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="230" y="24" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">R₁</text><rect x="330" y="30" width="60" height="20" fill="#fff"/><rect x="338" y="31" width="44" height="18" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="360" y="24" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">R₂</text></svg><figcaption></figcaption></figure><div class="besluit">Eén weg voor de stroom.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: een parallelschakeling</div>
+  <div class="tekst">Teken het schema van een batterij met twee weerstanden in parallel. Zet een voltmeter over R₂ en een ampèremeter die alleen de stroom door R₁ meet.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Bouw</span> twee takken naast elkaar tussen dezelfde twee punten</li><li><span class="stap">Voltmeter</span> parallel over R₂</li><li><span class="stap">Ampèremeter</span> in de tak van R₁, in serie met R₁</li></ol><figure class="oplfig"><svg viewBox="0 0 560 260" width="560" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="260" fill="#fff"/><line x1="80" y1="40" x2="400" y2="40" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="220" x2="400" y2="220" stroke="#1D2A36" stroke-width="2"/><line x1="80" y1="40" x2="80" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="70" y="115" width="20" height="30" fill="#fff"/><line x1="64" y1="125" x2="96" y2="125" stroke="#1D2A36" stroke-width="2.5"/><line x1="72" y1="135" x2="88" y2="135" stroke="#1D2A36" stroke-width="5"/><text x="104" y="128" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="104" y="146" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">−</text><line x1="260" y1="40" x2="260" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="248" y="105" width="24" height="50" fill="#fff"/><rect x="251" y="108" width="18" height="44" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="276" y="135" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">R₁</text><line x1="400" y1="40" x2="400" y2="220" stroke="#1D2A36" stroke-width="2"/><rect x="388" y="105" width="24" height="50" fill="#fff"/><rect x="391" y="108" width="18" height="44" fill="#fff" stroke="#1D2A36" stroke-width="2"/><text x="416" y="135" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">R₂</text></svg><figcaption></figcaption></figure><div class="besluit">Elke tak krijgt dezelfde spanning.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Rekenen: serie</div>
+  <div class="tekst">R₁ = 20 Ω en R₂ = 40 Ω staan in serie op 12 V. Bereken de vervangingsweerstand, de stroom en de spanning over elke weerstand.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">R<sub>s</sub></span> 20 + 40 = 60 Ω</li><li><span class="stap">I</span> I = 12 / 60 = 0,20 A, overal gelijk</li><li><span class="stap">Spanningen</span> U₁ = 20 · 0,20 = 4,0 V; U₂ = 40 · 0,20 = 8,0 V; samen 12 V</li></ol><div class="besluit">De grootste weerstand krijgt de grootste spanning.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Rekenen: parallel</div>
+  <div class="tekst">R₁ = 30 Ω en R₂ = 60 Ω staan parallel op 12 V. Bereken de vervangingsweerstand, de stroom in elke tak en de totale stroom.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">R<sub>s</sub></span> <span class="fr"><span>1</span><span>R<sub>s</sub></span></span> = 1/30 + 1/60 = 3/60 → R<sub>s</sub> = 20 Ω</li><li><span class="stap">Takken</span> I₁ = 12 / 30 = 0,40 A; I₂ = 12 / 60 = 0,20 A</li><li><span class="stap">Totaal</span> I = 0,60 A = 12 / 20</li></ol><div class="besluit">R<sub>s</sub> = 20 Ω, kleiner dan 30 Ω.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Redeneren: een lamp erbij</div>
+  <div class="tekst">Je zet een derde lamp parallel bij twee lampen. Wat gebeurt er met de totale weerstand en de totale stroom? En als je ze in serie bijzet?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Parallel</span> een extra weg: R<sub>s</sub> daalt, de totale stroom stijgt</li><li><span class="stap">Serie</span> R<sub>s</sub> stijgt, de stroom daalt: de lampen branden zwakker</li></ol><div class="besluit">Parallel bijzetten verkleint de totale weerstand.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Rekenen: gemengde schakeling</div>
+  <div class="tekst">R₂ = 20 Ω en R₃ = 20 Ω staan parallel. Daarmee staat R₁ = 10 Ω in serie. De bron geeft 12 V. Bereken de totale stroom en de stroom door R₂.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Parallel</span> R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω</li><li><span class="stap">Totaal</span> R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A</li><li><span class="stap">Terug</span> U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A</li></ol><div class="besluit">I = 0,60 A; I₂ = 0,30 A.</div></div>
+</div><a class="toolknop" href="elektriciteit.html#oef" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>De stekkerdoos</div>
+  <div class="tekst">Op een stekkerdoos (230 V) staan een lamp van 529 Ω en een waterkoker van 26,5 Ω parallel. Bereken de stroom door elk toestel, de totale stroom en de vervangingsweerstand. Wat gebeurt er met de totale stroom als je ook een strijkijzer bijzet?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Teken eerst het schema. In parallel krijgt elk toestel 230 V: bereken de stroom per tak met de wet van Ohm. Tel daarna op.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Lamp</span> I = 230 / 529 = 0,43 A</li><li><span class="stap">Waterkoker</span> I = 230 / 26,5 = 8,7 A</li><li><span class="stap">Totaal</span> I = 9,1 A; R<sub>s</sub> = 230 / 9,1 = 25 Ω</li><li><span class="stap">Strijkijzer erbij</span> een extra tak: de totale stroom stijgt, gevaar voor overbelasting</li></ol><div class="besluit">I = 9,1 A; R<sub>s</sub> ≈ 25 Ω.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Spanningsdeler</div>
+  <div class="tekst">Je hebt een batterij van 9,0 V en wil een lampje dat 3,0 V nodig heeft en 0,10 A trekt. Welke weerstand zet je in serie? Leg uit.<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Gebruik de regels van een serieschakeling.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Spanning</span> over de weerstand moet 9,0 − 3,0 = 6,0 V staan</li><li><span class="stap">Stroom</span> in serie: ook 0,10 A</li><li><span class="stap">R</span> R = 6,0 / 0,10 = 60 Ω</li></ol><div class="besluit">Een weerstand van 60 Ω in serie.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Drie lampen</div>
+  <div class="tekst">Lamp A staat in serie met twee lampen B en C die parallel staan. Alle lampen zijn gelijk. Welke lamp brandt het felst? Wat gebeurt er met A als C stukgaat?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Stroom</span> de volledige stroom gaat door A; die verdeelt zich over B en C</li><li><span class="stap">Felst</span> A: er gaat dubbel zoveel stroom door</li><li><span class="stap">C stuk</span> B en A staan nu in serie: R<sub>s</sub> stijgt, de stroom daalt, A brandt zwakker</li></ol><div class="besluit">A brandt het felst; zonder C wordt A zwakker.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">serieschakeling</th><td>componenten na elkaar, één weg</td></tr><tr><th style="text-align:left;white-space:nowrap">parallelschakeling</th><td>componenten naast elkaar, meerdere takken</td></tr><tr><th style="text-align:left;white-space:nowrap">tak</th><td>één weg in een parallelschakeling</td></tr><tr><th style="text-align:left;white-space:nowrap">substitutieweerstand R<sub>s</sub></th><td>één weerstand met hetzelfde effect als alle weerstanden samen</td></tr><tr><th style="text-align:left;white-space:nowrap">gemengde schakeling</th><td>combinatie van serie en parallel</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p><b>Serie</b>: één weg; I overal gelijk; U verdeelt zich; R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + …, groter dan de grootste.</p>
+<p><b>Parallel</b>: meerdere takken; U overal gelijk; I verdeelt zich; <span class="fr"><span>1</span><span>R<sub>s</sub></span></span> = <span class="fr"><span>1</span><span>R<sub>1</sub></span></span> + <span class="fr"><span>1</span><span>R<sub>2</sub></span></span> + …, kleiner dan de kleinste.</p>
+<p><b>Gemengd</b>: eerst de parallelle stukken vervangen, dan in serie optellen, dan terugrekenen met de wet van Ohm.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-schakelingen-4nw.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Serie en parallel
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // Substitutieweerstand en gemengde schakelingen
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Elektrische schakelingen · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Elektrische schakelingen · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>
