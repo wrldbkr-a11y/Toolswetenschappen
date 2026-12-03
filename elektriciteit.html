@@ -529,14 +529,14 @@ const pr = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.fw}"
   };
   const REK = {
     h1: [() => { const n = kies([2, 5, 10, 50]); return {q: `Een voorwerp heeft ${n} · 10¹⁹ elektronen te veel. Hoe groot is zijn lading? Geef de grootte in C. (e = 1,6 · 10⁻¹⁹ C)`, a: n * 1.6, u: 'C', u2: `Q = ${n} · 10¹⁹ · 1,6 · 10⁻¹⁹ C = ${fmt(n * 1.6, 1)} C (negatief)`}; }],
-    h2: [() => { const I = kies([0.2, 0.5, 1.5, 2]), t = kies([10, 30, 60, 120]); return {q: `Door een lampje loopt ${fmt(I, 1)} A gedurende ${t} s. Bereken de lading die erdoor stroomt.`, a: I * t, u: 'C', u2: `Q = I · Δt = ${fmt(I, 1)} · ${t} = ${fmt(I * t, 0)} C`}; },
-      () => { const Q = kies([30, 60, 120, 240]), t = kies([10, 20, 60]); return {q: `In ${t} s stroomt ${Q} C door een draad. Bereken de stroomsterkte.`, a: Q / t, u: 'A', u2: `I = Q / Δt = ${Q} / ${t} = ${fmt(Q / t, 2)} A`}; },
-      () => { const U = kies([1.5, 4.5, 9, 12]), Q = kies([10, 20, 50]); return {q: `Een batterij van ${fmt(U, 1)} V laat ${Q} C door een kring stromen. Hoeveel energie geeft ze?`, a: U * Q, u: 'J', u2: `E = U · Q = ${fmt(U, 1)} · ${Q} = ${fmt(U * Q, 0)} J`}; }],
-    h3: [() => { const U = kies([3, 6, 9, 12]), I = kies([0.2, 0.25, 0.5, 1.5]); return {q: `Over een weerstand staat ${U} V en er loopt ${fmt(I, 2)} A door. Bereken de weerstand.`, a: U / I, u: 'Ω', u2: `R = U / I = ${U} / ${fmt(I, 2)} = ${fmt(U / I, 1)} Ω`}; },
-      () => { const R = kies([10, 20, 47, 100]), U = kies([5, 12, 230]); return {q: `Een weerstand van ${R} Ω staat op ${U} V. Bereken de stroomsterkte.`, a: U / R, u: 'A', u2: `I = U / R = ${U} / ${R} = ${fmt(U / R, 2)} A`}; },
-      () => { const R = kies([20, 50, 100, 250]); return {q: `Bereken de geleidbaarheid van een weerstand van ${R} Ω.`, a: 1 / R, u: 'S', u2: `G = 1 / R = 1 / ${R} = ${fmt(1 / R, 3)} S`}; }],
-    h4: [() => { const a = rnd(5, 40), b = rnd(5, 40); return {q: `R₁ = ${a} Ω en R₂ = ${b} Ω staan in serie. Bereken de substitutieweerstand.`, a: a + b, u: 'Ω', u2: `R<sub>s</sub> = R₁ + R₂ = ${a} + ${b} = ${a + b} Ω`}; },
-      () => { const a = kies([10, 20, 30, 60]), b = kies([10, 20, 30, 60]); const r = 1 / (1 / a + 1 / b); return {q: `R₁ = ${a} Ω en R₂ = ${b} Ω staan in parallel. Bereken de substitutieweerstand.`, a: r, u: 'Ω', u2: `1 / R<sub>s</sub> = 1/${a} + 1/${b} → R<sub>s</sub> = ${fmt(r, 2)} Ω`}; }]
+    h2: [() => { const I = kies([0.2, 0.5, 1.5, 2]), t = kies([10, 30, 60, 120]); return {q: `Door een lampje loopt ${fmt(I, 1)} A gedurende ${t} s. Bereken de lading die erdoor stroomt.`, a: I * t, u: 'C', u2: `Q = I · Δt = ${fmt(I, 1)} · ${t} = ${fmt(I * t, 0)} C`, f: [[I / t, 'Je deelde. Q = I · Δt: vermenigvuldig.']]}; },
+      () => { const Q = kies([30, 60, 120, 240]), t = kies([10, 20, 60]); return {q: `In ${t} s stroomt ${Q} C door een draad. Bereken de stroomsterkte.`, a: Q / t, u: 'A', u2: `I = Q / Δt = ${Q} / ${t} = ${fmt(Q / t, 2)} A`, f: [[Q * t, 'Je vermenigvuldigde. I = Q / Δt.']]}; },
+      () => { const U = kies([1.5, 4.5, 9, 12]), Q = kies([10, 20, 50]); return {q: `Een batterij van ${fmt(U, 1)} V laat ${Q} C door een kring stromen. Hoeveel energie geeft ze?`, a: U * Q, u: 'J', u2: `E = U · Q = ${fmt(U, 1)} · ${Q} = ${fmt(U * Q, 0)} J`, f: [[U / Q, 'Je deelde. E = U · Q: vermenigvuldig.']]}; }],
+    h3: [() => { const U = kies([3, 6, 9, 12]), I = kies([0.2, 0.25, 0.5, 1.5]); return {q: `Over een weerstand staat ${U} V en er loopt ${fmt(I, 2)} A door. Bereken de weerstand.`, a: U / I, u: 'Ω', u2: `R = U / I = ${U} / ${fmt(I, 2)} = ${fmt(U / I, 1)} Ω`, f: [[U * I, 'Je vermenigvuldigde. R = U / I.'], [I / U, 'Je deelde in de verkeerde volgorde. R = U / I.']]}; },
+      () => { const R = kies([10, 20, 47, 100]), U = kies([5, 12, 230]); return {q: `Een weerstand van ${R} Ω staat op ${U} V. Bereken de stroomsterkte.`, a: U / R, u: 'A', u2: `I = U / R = ${U} / ${R} = ${fmt(U / R, 2)} A`, f: [[U * R, 'Je vermenigvuldigde. I = U / R.'], [R / U, 'Je deelde in de verkeerde volgorde. I = U / R.']]}; },
+      () => { const R = kies([20, 50, 100, 250]); return {q: `Bereken de geleidbaarheid van een weerstand van ${R} Ω.`, a: 1 / R, u: 'S', u2: `G = 1 / R = 1 / ${R} = ${fmt(1 / R, 3)} S`, f: [[R, 'G is het omgekeerde van R: G = 1 / R.']]}; }],
+    h4: [() => { const a = rnd(5, 40), b = rnd(5, 40); return {q: `R₁ = ${a} Ω en R₂ = ${b} Ω staan in serie. Bereken de substitutieweerstand.`, a: a + b, u: 'Ω', u2: `R<sub>s</sub> = R₁ + R₂ = ${a} + ${b} = ${a + b} Ω`, f: [[1 / (1 / a + 1 / b), 'Dat is de formule voor parallel. In serie tel je de weerstanden op.']]}; },
+      () => { const a = kies([10, 20, 30, 60]), b = kies([10, 20, 30, 60]); const r = 1 / (1 / a + 1 / b); return {q: `R₁ = ${a} Ω en R₂ = ${b} Ω staan in parallel. Bereken de substitutieweerstand.`, a: r, u: 'Ω', u2: `1 / R<sub>s</sub> = 1/${a} + 1/${b} → R<sub>s</sub> = ${fmt(r, 2)} Ω`, f: [[a + b, 'Dat is de formule voor serie. In parallel: 1 / R<sub>s</sub> = 1 / R₁ + 1 / R₂.'], [1 / a + 1 / b, 'Dat is 1 / R<sub>s</sub>. Neem nog het omgekeerde.']]}; }]
   };
   const SO = [['alles', 'Door elkaar'], ['h1', '1 Geladen toestand'], ['h2', '2 Spanning en stroom'], ['h3', '3 Stroomkring'], ['h4', '4 Schakelingen']];
   let soort = 'alles', goed = 0, tot = 0, klaar = false;
@@ -553,10 +553,13 @@ const pr = (x, y, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.fw}"
         $('invoer').querySelectorAll('.keuzes .btn').forEach((x, i) => { x.classList.toggle('goed', i === j); if (x === b && !ok) x.classList.add('fout'); });
         tel(ok); $('fb').className = 'feedback ' + (ok ? 'goed' : 'fout'); $('fb').innerHTML = (ok ? '✓ Juist!' : '✗ Niet juist.') + `<span class="uitleg">${u}</span>`; };
     } else {
-      const r = kies(REK[t])(); $('vraag').innerHTML = r.q;
+      const r = kies(REK[t])(); let poging = 0; $('vraag').innerHTML = r.q;
       $('invoer').innerHTML = `<div class="antw"><input type="text" id="oa" inputmode="decimal" autocomplete="off"> <b>${r.u}</b> <button class="btn primary" id="oc">Controleer</button></div>`;
       const go = () => { const w = lees($('oa').value); if (!isFinite(w)){ $('fb').className = 'feedback fout'; $('fb').innerHTML = 'Vul een getal in.'; return; }
-        const ok = dicht(w, r.a); tel(ok); $('fb').className = 'feedback ' + (ok ? 'goed' : 'fout'); $('fb').innerHTML = (ok ? '✓ Juist!' : '✗ Nog niet juist.') + `<span class="uitleg">${r.u2}</span>`; };
+        const ok = dicht(w, r.a); poging++;
+        if (!ok && poging === 1){ tel(false); const f = (r.f || []).find(([x]) => dicht(w, x)); $('fb').className = 'feedback fout'; $('fb').innerHTML = '✗ Nog niet juist. ' + (f ? f[1] + ' Probeer opnieuw.' : 'Kijk naar de formule en de eenheden, en probeer opnieuw.'); $('oa').select(); return; }
+        if (poging === 1) tel(ok); $('oa').disabled = true; $('oc').disabled = true;
+        $('fb').className = 'feedback ' + (ok ? 'goed' : 'fout'); $('fb').innerHTML = (ok ? '✓ Juist!' : `✗ Niet juist. Het antwoord is ${fmt(r.a, Number.isInteger(r.a) ? 0 : Math.abs(r.a) < 10 ? 2 : 1)} ${r.u}.`) + `<span class="uitleg">${r.u2}</span>`; };
       $('oc').onclick = go; $('oa').onkeydown = e => { if (e.key === 'Enter') go(); };
     }
   }

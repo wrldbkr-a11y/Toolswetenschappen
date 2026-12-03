@@ -848,13 +848,17 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
       k.appendChild(b); });
     box.appendChild(k); box.appendChild(fb);
   }
-  function rekenen(opgave,juist,eenheid,oplossing,dec){
+  function rekenen(opgave,juist,eenheid,oplossing,dec,fouten){
     box.innerHTML=`<div class="opgave">${opgave}</div>`;
     const w=document.createElement('div'); w.className='invul';
     w.innerHTML=`<input type="text" inputmode="decimal" placeholder="jouw antwoord"><span class="eenheid">${eenheid}</span><button class="btn primary">Controleer</button>`;
     const fb=document.createElement('div'); fb.className='feedback'; const inp=w.querySelector('input'), btn=w.querySelector('button');
+    const dicht=(v,x)=>Math.abs(v-x)<=Math.abs(x)*0.02+1e-9; let poging=0;
     function check(){ if(w.dataset.klaar) return; const v=parse(inp.value); if(isNaN(v)){ fb.className='feedback fout'; fb.innerHTML='Vul een getal in.'; return; }
-      w.dataset.klaar=1; const ok=Math.abs(v-juist)<=Math.abs(juist)*0.02+1e-9; tel(ok); inp.disabled=true; btn.disabled=true;
+      const ok=dicht(v,juist); poging++;
+      if(!ok && poging===1){ tel(false); const f=(fouten||[]).find(([x])=>dicht(v,x));
+        fb.className='feedback fout'; fb.innerHTML='<b>Nog niet juist.</b> '+(f?f[1]+' Probeer opnieuw.':'Kijk naar de formule en de eenheden, en probeer opnieuw.'); inp.select(); return; }
+      w.dataset.klaar=1; if(poging===1) tel(ok); inp.disabled=true; btn.disabled=true;
       fb.className='feedback '+(ok?'goed':'fout'); fb.innerHTML=(ok?'<b>Juist!</b>':'<b>Niet juist.</b> Het antwoord is '+nl(juist,dec??(Math.abs(juist)<10?2:Math.abs(juist)<1000?1:0))+' '+eenheid+'.')+'<span class="uitleg">'+oplossing+'</span>'; }
     btn.onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
     box.appendChild(w); box.appendChild(fb); inp.focus();
@@ -863,13 +867,13 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
     vast:[
       ()=>{ const m=ri(2,40), A=rnd([20,50,80,100,200,250,400]); const F=m*G, p=F/(A/1e4);
         rekenen(`Een kist van ${m} kg staat op de grond. De contactoppervlakte is ${A} cm². Bereken de druk op de grond.`,p,'Pa',
-          `F = m · g = ${m} kg · 9,81 N/kg = ${nl(F,1)} N<br>A = ${A} cm² = ${nl(A/1e4,4)} m²<br>p = F / A = ${nl(F,1)} N / ${nl(A/1e4,4)} m² = ${nl(p)} Pa`,0); },
+          `F = m · g = ${m} kg · 9,81 N/kg = ${nl(F,1)} N<br>A = ${A} cm² = ${nl(A/1e4,4)} m²<br>p = F / A = ${nl(F,1)} N / ${nl(A/1e4,4)} m² = ${nl(p)} Pa`,0,[[F/A,'Je rekende met A in cm². Zet A eerst om naar m² (1 cm² = 0,0001 m²).'],[m/(A/1e4),'Je deelde de massa door A. Reken eerst de kracht uit: F = m · g.']]); },
       ()=>{ const p=rnd([2000,5000,12000,25000,40000]), A=rnd([50,100,150,300]); const F=p*A/1e4;
         rekenen(`Een voorwerp oefent een druk van ${nl(p)} Pa uit op een oppervlakte van ${A} cm². Hoe groot is de kracht?`,F,'N',
-          `A = ${A} cm² = ${nl(A/1e4,4)} m²<br>F = p · A = ${nl(p)} Pa · ${nl(A/1e4,4)} m² = ${nl(F,1)} N`); },
+          `A = ${A} cm² = ${nl(A/1e4,4)} m²<br>F = p · A = ${nl(p)} Pa · ${nl(A/1e4,4)} m² = ${nl(F,1)} N`,undefined,[[p*A,'Je rekende met A in cm². Zet A eerst om naar m² (1 cm² = 0,0001 m²).']]); },
       ()=>{ const F=rnd([200,450,600,800,1200]), p=rnd([5000,10000,20000,40000]); const A=F/p*1e4;
         rekenen(`Een kracht van ${F} N veroorzaakt een druk van ${nl(p)} Pa. Hoe groot is de oppervlakte? Geef je antwoord in cm².`,A,'cm²',
-          `A = F / p = ${F} N / ${nl(p)} Pa = ${nl(F/p,4)} m² = ${nl(A,1)} cm²`); },
+          `A = F / p = ${F} N / ${nl(p)} Pa = ${nl(F/p,4)} m² = ${nl(A,1)} cm²`,undefined,[[F/p,'Dat is de oppervlakte in m². Zet om naar cm² (× 10 000).']]); },
       ()=>{ const fF=rnd([1,2,3,4]), fA=rnd([1,2,4]); const x=fF/fA; const naam=v=>v===1?'blijft gelijk':v>1?(Number.isInteger(v)?v:nl(v,1))+' keer zo groot':(Number.isInteger(1/v)?1/v:nl(1/v,1))+' keer zo klein';
         const juist='p '+naam(x); const opts=[...new Set([juist,'p '+naam(fF*fA),'p '+naam(fA/fF),'p blijft gelijk','p '+naam(2*x)])].slice(0,4).sort(()=>Math.random()-0.5);
         if(!opts.includes(juist)) opts[0]=juist;
@@ -889,26 +893,26 @@ const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${t
     ],
     vloei:[
       ()=>{ const V=rnd(VLOEISTOFFEN.slice(0,4)), h=rnd([0.5,1.2,2,3.5,5,8,12]); const p=V.rho*G*h;
-        rekenen(`Bereken de hydrostatische druk op ${nl(h,1)} m diepte in ${V.naam} (ρ = ${nl(V.rho)} kg/m³).`,p,'Pa',`p<sub>h</sub> = ρ · g · h = ${nl(V.rho)} · 9,81 · ${nl(h,1)} = ${nl(p)} Pa`,0); },
+        rekenen(`Bereken de hydrostatische druk op ${nl(h,1)} m diepte in ${V.naam} (ρ = ${nl(V.rho)} kg/m³).`,p,'Pa',`p<sub>h</sub> = ρ · g · h = ${nl(V.rho)} · 9,81 · ${nl(h,1)} = ${nl(p)} Pa`,0,[[V.rho*h,'Je vergat g = 9,81 N/kg.']]); },
       ()=>{ const h=ri(2,40); const p=1000*G*h;
-        rekenen(`Een duiker meet in een meer (zoet water, ρ = 1000 kg/m³) een hydrostatische druk van ${nl(p)} Pa. Hoe diep zit hij?`,h,'m',`h = p<sub>h</sub> / (ρ · g) = ${nl(p)} / (1000 · 9,81) = ${nl(h,1)} m`); },
+        rekenen(`Een duiker meet in een meer (zoet water, ρ = 1000 kg/m³) een hydrostatische druk van ${nl(p)} Pa. Hoe diep zit hij?`,h,'m',`h = p<sub>h</sub> / (ρ · g) = ${nl(p)} / (1000 · 9,81) = ${nl(h,1)} m`,undefined,[[p/1000,'Je vergat g = 9,81 N/kg.']]); },
       ()=>{ const V=rnd(VLOEISTOFFEN.slice(0,4)), h=rnd([0.5,1,2]); const p=V.rho*G*h;
-        rekenen(`Op ${nl(h,1)} m diepte in een onbekende vloeistof is de hydrostatische druk ${nl(p)} Pa. Bereken de massadichtheid van de vloeistof.`,V.rho,'kg/m³',`ρ = p<sub>h</sub> / (g · h) = ${nl(p)} / (9,81 · ${nl(h,1)}) = ${nl(V.rho)} kg/m³ (${V.naam})`,0); },
+        rekenen(`Op ${nl(h,1)} m diepte in een onbekende vloeistof is de hydrostatische druk ${nl(p)} Pa. Bereken de massadichtheid van de vloeistof.`,V.rho,'kg/m³',`ρ = p<sub>h</sub> / (g · h) = ${nl(p)} / (9,81 · ${nl(h,1)}) = ${nl(V.rho)} kg/m³ (${V.naam})`,0,[[p/h,'Je vergat g = 9,81 N/kg.']]); },
       ()=>{ const h=ri(2,30); const ph=1030*G*h, pt=PATM+ph;
-        rekenen(`Bereken de totale druk op ${h} m diepte in zeewater (ρ = 1030 kg/m³). De luchtdruk is 101 325 Pa.`,pt,'Pa',`p<sub>h</sub> = 1030 · 9,81 · ${h} = ${nl(ph)} Pa<br>p = p<sub>atm</sub> + p<sub>h</sub> = 101 325 + ${nl(ph)} = ${nl(pt)} Pa`,0); },
+        rekenen(`Bereken de totale druk op ${h} m diepte in zeewater (ρ = 1030 kg/m³). De luchtdruk is 101 325 Pa.`,pt,'Pa',`p<sub>h</sub> = 1030 · 9,81 · ${h} = ${nl(ph)} Pa<br>p = p<sub>atm</sub> + p<sub>h</sub> = 101 325 + ${nl(ph)} = ${nl(pt)} Pa`,0,[[ph,'Dat is alleen de hydrostatische druk. Tel de luchtdruk er nog bij.']]); },
       ()=>{ const F1=rnd([50,100,150,200,300]), A1=rnd([5,10,20]), A2=rnd([200,400,500,1000]); const F2=F1*A2/A1;
-        rekenen(`In een hydraulische krik duw je met ${F1} N op de kleine zuiger (A₁ = ${A1} cm²). De grote zuiger heeft A₂ = ${A2} cm². Hoe groot is de kracht op de grote zuiger?`,F2,'N',`F₁ / A₁ = F₂ / A₂ → F₂ = F₁ · A₂ / A₁ = ${F1} · ${A2} / ${A1} = ${nl(F2)} N`,0); },
+        rekenen(`In een hydraulische krik duw je met ${F1} N op de kleine zuiger (A₁ = ${A1} cm²). De grote zuiger heeft A₂ = ${A2} cm². Hoe groot is de kracht op de grote zuiger?`,F2,'N',`F₁ / A₁ = F₂ / A₂ → F₂ = F₁ · A₂ / A₁ = ${F1} · ${A2} / ${A1} = ${nl(F2)} N`,0,[[F1*A1/A2,'Je keerde de verhouding om. Op de grote zuiger is de kracht groter.']]); },
       ()=>{ keuze('Drie vaten met een verschillende vorm zijn even hoog gevuld met water. Waar is de druk op de bodem het grootst?',['in het breedste vat','in het smalste vat','overal even groot'],'overal even groot','De hydrostatische druk hangt alleen af van ρ, g en h, niet van de vorm of de hoeveelheid vloeistof.'); },
     ],
     arch:[
       ()=>{ const V=rnd(VLOEISTOFFEN.slice(0,4)), vol=rnd([50,120,250,400,750]); const FA=V.rho*G*vol/1e6;
-        rekenen(`Een voorwerp van ${vol} cm³ zit helemaal ondergedompeld in ${V.naam} (ρ = ${nl(V.rho)} kg/m³). Bereken de archimedeskracht.`,FA,'N',`V = ${vol} cm³ = ${nl(vol/1e6,6)} m³<br>F<sub>A</sub> = ρ<sub>vl</sub> · g · V = ${nl(V.rho)} · 9,81 · ${nl(vol/1e6,6)} = ${nl(FA,2)} N`); },
+        rekenen(`Een voorwerp van ${vol} cm³ zit helemaal ondergedompeld in ${V.naam} (ρ = ${nl(V.rho)} kg/m³). Bereken de archimedeskracht.`,FA,'N',`V = ${vol} cm³ = ${nl(vol/1e6,6)} m³<br>F<sub>A</sub> = ρ<sub>vl</sub> · g · V = ${nl(V.rho)} · 9,81 · ${nl(vol/1e6,6)} = ${nl(FA,2)} N`,undefined,[[V.rho*G*vol,'Je rekende met het volume in cm³. Zet het eerst om naar m³ (1 cm³ = 0,000 001 m³).']]); },
       ()=>{ const vol=rnd([0.2,0.5,1.5,2,3]); const FA=1000*G*vol/1000;
-        rekenen(`Een voorwerp ondervindt in water (ρ = 1000 kg/m³) een archimedeskracht van ${nl(FA,2)} N als het helemaal onder water zit. Bereken zijn volume in dm³.`,vol,'dm³',`V = F<sub>A</sub> / (ρ · g) = ${nl(FA,2)} / (1000 · 9,81) = ${nl(vol/1000,4)} m³ = ${nl(vol,1)} dm³`); },
+        rekenen(`Een voorwerp ondervindt in water (ρ = 1000 kg/m³) een archimedeskracht van ${nl(FA,2)} N als het helemaal onder water zit. Bereken zijn volume in dm³.`,vol,'dm³',`V = F<sub>A</sub> / (ρ · g) = ${nl(FA,2)} / (1000 · 9,81) = ${nl(vol/1000,4)} m³ = ${nl(vol,1)} dm³`,undefined,[[vol/1000,'Dat is het volume in m³. Zet om naar dm³ (× 1000).']]); },
       ()=>{ const it=rnd([['een blok ijs (ρ = 917 kg/m³) in water (ρ = 1000 kg/m³)','drijft'],['een ijzeren spijker (ρ = 7870 kg/m³) in water','zinkt'],['een kurk (ρ = 240 kg/m³) in olie (ρ = 920 kg/m³)','drijft'],['een stuk kaarsvet (ρ = 900 kg/m³) in alcohol (ρ = 790 kg/m³)','zinkt'],['een ei (ρ = 1030 kg/m³) in zeewater (ρ = 1030 kg/m³)','zweeft'],['een ei (ρ = 1030 kg/m³) in zoet water (ρ = 1000 kg/m³)','zinkt']]);
         keuze(`Wat doet <b>${it[0]}</b>?`,['zinkt','zweeft','drijft'],it[1],it[1]==='zinkt'?'ρ<sub>voorwerp</sub> &gt; ρ<sub>vloeistof</sub>, dus F<sub>z</sub> &gt; F<sub>A</sub>.':it[1]==='zweeft'?'ρ<sub>voorwerp</sub> = ρ<sub>vloeistof</sub>, dus F<sub>z</sub> = F<sub>A</sub>.':'ρ<sub>voorwerp</sub> &lt; ρ<sub>vloeistof</sub>: het voorwerp stijgt en drijft.'); },
       ()=>{ const V=rnd([2,4,6,8]); const FA=1.29*G*V;
-        rekenen(`Een heliumballon heeft een volume van ${V} m³. Bereken de archimedeskracht van de lucht op de ballon (ρ<sub>lucht</sub> = 1,29 kg/m³).`,FA,'N',`F<sub>A</sub> = ρ<sub>lucht</sub> · g · V = 1,29 · 9,81 · ${V} = ${nl(FA,1)} N`); },
+        rekenen(`Een heliumballon heeft een volume van ${V} m³. Bereken de archimedeskracht van de lucht op de ballon (ρ<sub>lucht</sub> = 1,29 kg/m³).`,FA,'N',`F<sub>A</sub> = ρ<sub>lucht</sub> · g · V = 1,29 · 9,81 · ${V} = ${nl(FA,1)} N`,undefined,[[1.29*V,'Je vergat g = 9,81 N/kg.']]); },
       ()=>{ keuze('Een vis pompt extra gas in zijn zwemblaas. Wat gebeurt er?',['zijn volume en F<sub>A</sub> worden groter: hij stijgt','zijn massa wordt groter: hij zinkt','er verandert niets'],'zijn volume en F<sub>A</sub> worden groter: hij stijgt','Meer gas → groter volume bij (bijna) dezelfde massa → F<sub>A</sub> wordt groter dan F<sub>z</sub>.'); },
     ],
   };
