@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ionvorming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Chemie 3de jaar · Thema 2 De atoombouw en het PSE · Hoofdstuk 4</div>
+  <h1>Ionvorming</h1>
+  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="chemie-ionvorming.html">Ionvorming</a>. Gebruik je eigen PSE. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>De bouw van een atoom: <b>protonen</b>, <b>neutronen</b> en <b>elektronen</b> (hoofdstuk 2).</li><li>Het schillenmodel en de <b>valentie-elektronen</b> (hoofdstuk 2).</li><li><b>Groep</b> en <b>periode</b>, <b>metalen</b> en <b>niet-metalen</b> in het PSE (hoofdstuk 3).</li><li>De <b>edelgasconfiguratie</b>: een volle buitenste schil (hoofdstuk 3).</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>uitleggen <b>wanneer</b> een ion gevormd wordt;</li><li>een ion <b>benoemen</b> en de <b>notatie</b> geven.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Wanneer ontstaat een ion?</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is een edelgasconfiguratie?</span> <span class="antw">→ een volle buitenste schil</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Metaal: afgeven of opnemen?</span> <span class="antw">→ afgeven</span> <span class="fout">(fout: opnemen)</span></li><li><span class="wb">Na⁺: hoeveel elektronen?</span> <span class="antw">→ 10</span> <span class="fout">(fout: 12)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Lading = …</span> <span class="antw">→ protonen − elektronen</span> <span class="fout">(fout: elektronen − protonen)</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een atoom geeft elektronen af of neemt er op, om een volle buitenste schil te krijgen. Dan is het geen neutraal atoom meer, maar een geladen ion.</div><p>Een atoom is <b>neutraal</b>: het heeft evenveel protonen (+) als elektronen (−). Veel atomen willen toch een ander aantal elektronen. Ze willen een <b>edelgasconfiguratie</b>.</p>
+<div class="kader"><div class="kop">Ken dit · Definitie</div><p>Een <b>ion</b> is een geladen deeltje. Het ontstaat als een atoom één of meer elektronen <b>afgeeft</b> of <b>opneemt</b>.</p></div>
+<table class="vb grid"><tr><th></th><th>Metaal</th><th>Niet-metaal</th></tr><tr><td>plaats in het PSE</td><td>links van de trap</td><td>rechts van de trap</td></tr><tr><td>valentie-elektronen</td><td>1, 2 of 3</td><td>6 of 7</td></tr><tr><td>wat gebeurt er?</td><td>het atoom <b>geeft</b> zijn valentie-elektronen <b>af</b></td><td>het atoom <b>neemt</b> 2 of 1 elektronen <b>op</b></td></tr><tr><td>gevolg</td><td>minder elektronen dan protonen: <b>positief ion</b></td><td>meer elektronen dan protonen: <b>negatief ion</b></td></tr></table>
+<figure class="figuur"><svg viewBox="0 0 640 230" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="230" fill="#fff"/><circle cx="150" cy="105" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="150.0" y="109.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">11 p⁺</text><circle cx="150.0" cy="79.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="150.0" cy="130.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="162.0" cy="66.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="185.8" cy="86.1" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="188.7" cy="117.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="168.9" cy="140.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="138.0" cy="143.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="114.2" cy="123.9" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="111.3" cy="93.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="131.1" cy="69.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="181.3" cy="59.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="150.0" y="182.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">natriumatoom: 11 p⁺, 11 e⁻</text><line x1="270" y1="105" x2="361.0" y2="105.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M370,105 L358.9,109.7 L358.9,100.3Z" fill="#1D2A36"/><text x="320.0" y="92.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">wordt</text><circle cx="490" cy="105" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="490" cy="105" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="490" cy="105" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="490.0" y="109.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">11 p⁺</text><circle cx="490.0" cy="79.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="490.0" cy="130.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="502.0" cy="66.3" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="525.8" cy="86.1" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="528.7" cy="117.0" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="508.9" cy="140.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="478.0" cy="143.7" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="454.2" cy="123.9" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="451.3" cy="93.0" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="471.1" cy="69.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="530.4" y="72.6" fill="#dc2626" font-size="18" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="490.0" y="167.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">natriumion: 11 p⁺, 10 e⁻</text></svg><figcaption>Natrium geeft zijn ene valentie-elektron af. De L-schil is nu de buitenste schil, en die is vol, zoals bij neon.</figcaption></figure>
+<figure class="figuur"><svg viewBox="0 0 640 230" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="230" fill="#fff"/><circle cx="150" cy="105" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="150" cy="105" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="150.0" y="109.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">17 p⁺</text><circle cx="150.0" cy="79.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="150.0" cy="130.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="162.0" cy="66.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="185.8" cy="86.1" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="188.7" cy="117.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="168.9" cy="140.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="138.0" cy="143.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="114.2" cy="123.9" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="111.3" cy="93.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="131.1" cy="69.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="181.3" cy="59.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="205.4" cy="100.9" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="187.7" cy="145.7" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="141.6" cy="159.9" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="101.9" cy="132.7" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="98.4" cy="84.6" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="133.7" cy="51.9" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="150.0" y="182.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">chlooratoom: 17 p⁺, 17 e⁻</text><line x1="270" y1="105" x2="361.0" y2="105.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M370,105 L358.9,109.7 L358.9,100.3Z" fill="#1D2A36"/><text x="320.0" y="92.0" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">wordt</text><circle cx="490" cy="105" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="490" cy="105" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="490" cy="105" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="490" cy="105" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="490.0" y="109.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">17 p⁺</text><circle cx="490.0" cy="79.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="490.0" cy="130.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="502.0" cy="66.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="525.8" cy="86.1" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="528.7" cy="117.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="508.9" cy="140.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="478.0" cy="143.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="454.2" cy="123.9" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="451.3" cy="93.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="471.1" cy="69.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="521.3" cy="59.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="544.5" cy="94.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="535.8" cy="136.3" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="500.2" cy="159.5" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="458.7" cy="150.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="435.5" cy="115.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="444.2" cy="73.7" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="479.8" cy="50.5" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="542.4" y="60.6" fill="#dc2626" font-size="18" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">−</text><text x="490.0" y="182.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">chloride-ion: 17 p⁺, 18 e⁻</text></svg><figcaption>Chloor neemt één elektron op. De M-schil is nu vol, zoals bij argon.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Lading van een ion</div><p><b>lading = aantal protonen − aantal elektronen</b></p><p>Het aantal <b>protonen verandert nooit</b>. Alleen het aantal elektronen verandert.</p></div>
+<p><b>Uitgewerkt voorbeeld · Fluor wordt een ion.</b> Fluor (Z = 9) heeft de configuratie 2/7. Welk ion vormt het?</p><ol><li><b>Plaats:</b> fluor staat in groep VIIa, rechts van de trap: een niet-metaal.</li><li><b>Opnemen:</b> met 1 elektron extra is de L-schil vol (2/8), zoals neon. Dat is makkelijker dan 7 afgeven.</li><li><b>Lading:</b> 9 protonen − 10 elektronen = −1, want er is één elektron meer dan protonen.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Geeft een atoom elektronen af, dan wordt het <b>positief</b>, niet negatief. Er blijven meer protonen dan elektronen over.</div><a class="toolknop" href="chemie-ionvorming.html#lesA" target="_blank" rel="noopener">▶ Bouw ionen in de tool</a>
+<div class="denk" data-vrij="denk_1">
+  <div class="vraag"><div class="kop">Denkvraag</div><p>Magnesium (2/8/2) kan 2 elektronen afgeven of 6 opnemen. Wat doet het? Wat is de lading van het ion?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">Makkelijkst</span> Twee elektronen afgeven is makkelijker dan zes opnemen.</li><li><span class="stap">Na het afgeven</span> 2/8: een volle buitenste schil, zoals neon.</li><li><span class="stap">Lading</span> 12 protonen − 10 elektronen = +2</li></ol><div class="besluit">Magnesium geeft 2 elektronen af en wordt een ion met lading 2+.</div></div></div>
+</div><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom verandert het aantal protonen niet als een ion ontstaat?<br>2. Waarom wordt een metaal een positief ion?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Alleen de elektronen in de buitenste schil worden afgegeven of opgenomen. De kern blijft dezelfde.</li><li><span class="stap">2</span> Het geeft elektronen af. Dan zijn er meer protonen (+) dan elektronen (−).</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Naam en notatie van een ion</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Groep van calcium?</span> <span class="antw">→ IIa</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Notatie van het ion van calcium?</span> <span class="antw">→ Ca²⁺</span> <span class="fout">(fout: Ca⁺²)</span></li><li><span class="wb">Naam van O²⁻?</span> <span class="antw">→ oxide-ion</span> <span class="fout">(fout: zuurstofion)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waar schrijf je de lading?</span> <span class="antw">→ rechtsboven het symbool, eerst het getal, dan het teken</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Uit de groep in het PSE haal je de lading van het ion. De naam van een negatief ion eindigt op -ide-ion.</div><div class="kader"><div class="kop">Ken dit · Notatie van een ion</div><p>Schrijf het <b>symbool</b> van het element. <b>Rechtsboven</b> schrijf je de <b>lading</b>: eerst het getal, dan het teken. Is de lading 1, dan schrijf je de 1 niet.</p><p>Na⁺ · Mg²⁺ · Al³⁺ · Cl⁻ · O²⁻</p></div>
+<table class="vb grid"><tr><th>Groep</th><th>Valentie-elektronen</th><th>Wat gebeurt er?</th><th>Lading</th><th>Voorbeeld</th></tr><tr><td>Ia</td><td>1</td><td>1 elektron afgeven</td><td>1+</td><td>Na⁺, K⁺</td></tr><tr><td>IIa</td><td>2</td><td>2 elektronen afgeven</td><td>2+</td><td>Mg²⁺, Ca²⁺</td></tr><tr><td>IIIa</td><td>3</td><td>3 elektronen afgeven</td><td>3+</td><td>Al³⁺</td></tr><tr><td>VIa</td><td>6</td><td>2 elektronen opnemen</td><td>2−</td><td>O²⁻, S²⁻</td></tr><tr><td>VIIa</td><td>7</td><td>1 elektron opnemen</td><td>1−</td><td>F⁻, Cl⁻</td></tr><tr><td>VIIIa</td><td>8</td><td>niets: de schil is al vol</td><td>geen ion</td><td>—</td></tr></table>
+<div class="kader"><div class="kop">Ken dit · De naam van een ion</div><ul><li><b>Positief ion</b>: naam van het element + <b>ion</b>. Na⁺ = natriumion, Al³⁺ = aluminiumion.</li><li><b>Negatief ion</b>: verkorte naam + <b>-ide-ion</b>. Cl⁻ = chloride-ion, O²⁻ = oxide-ion, S²⁻ = sulfide-ion, F⁻ = fluoride-ion.</li></ul></div>
+<p><b>Uitgewerkt voorbeeld · Zwavel.</b> Geef de notatie en de naam van het ion van zwavel.</p><ol><li><b>Groep:</b> zwavel staat in groep VIa: 6 valentie-elektronen.</li><li><b>Lading:</b> het neemt 2 elektronen op voor een volle schil, dus de lading is 2−.</li><li><b>Notatie en naam:</b> S²⁻: verkorte naam sulf + -ide-ion = sulfide-ion.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Schrijf eerst het <b>getal</b>, dan het <b>teken</b>: Mg²⁺, niet Mg⁺².</div><a class="toolknop" href="chemie-ionvorming.html#lesB" target="_blank" rel="noopener">▶ Oefen de naam en de notatie in de tool</a><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Hoe schrijf je de lading van een ion met lading 1+?<br>2. Wat is het verschil tussen de namen van Na⁺ en Cl⁻?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Alleen het teken: Na⁺. Het getal 1 schrijf je niet.</li><li><span class="stap">2</span> Een positief ion heet zoals het element + ion (natriumion). Een negatief ion krijgt -ide-ion (chloride-ion).</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij thema 2 je <b>PSE</b>. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>
+<p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>
+<div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Tekenen: van atoom naar ion</div>
+  <div class="tekst">De schillen en de kern zijn voorgetekend. Teken de elektronen in het atoom (boven) en in het ion (onder). Schrijf de notatie van het ion eronder.<figure class="figuur"><svg viewBox="0 0 640 340" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#fff"/><circle cx="106.66666666666667" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="45.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="106.7" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">12 p⁺</text><text x="106.7" y="147.9" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">magnesiumatoom</text><circle cx="106.66666666666667" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="106.7" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">12 p⁺</text><text x="106.7" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ion: ...</text><line x1="106.66666666666667" y1="145" x2="106.7" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M106.66666666666667,185 L102.0,173.9 L111.3,173.9Z" fill="#1D2A36"/><circle cx="320.0" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="320.0" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">8 p⁺</text><text x="320.0" y="135.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">zuurstofatoom</text><circle cx="320.0" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="320.0" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">8 p⁺</text><text x="320.0" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ion: ...</text><line x1="320.0" y1="145" x2="320.0" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M320.0,185 L315.3,173.9 L324.7,173.9Z" fill="#1D2A36"/><circle cx="533.3333333333334" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="45.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="533.3" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">13 p⁺</text><text x="533.3" y="147.9" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">aluminiumatoom</text><circle cx="533.3333333333334" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="533.3" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">13 p⁺</text><text x="533.3" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ion: ...</text><line x1="533.3333333333334" y1="145" x2="533.3" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M533.3333333333334,185 L528.7,173.9 L538.0,173.9Z" fill="#1D2A36"/></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Magnesium</span> 2/8/2 → geeft 2 e⁻ af → 2/8 → Mg²⁺</li><li><span class="stap">Zuurstof</span> 2/6 → neemt 2 e⁻ op → 2/8 → O²⁻</li><li><span class="stap">Aluminium</span> 2/8/3 → geeft 3 e⁻ af → 2/8 → Al³⁺</li></ol><figure class="oplfig"><svg viewBox="0 0 640 340" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="340" fill="#fff"/><circle cx="106.66666666666667" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="45.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="106.7" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">12 p⁺</text><circle cx="106.7" cy="58.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="106.7" cy="101.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="116.6" cy="48.0" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="136.3" cy="64.4" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="138.7" cy="89.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="122.3" cy="109.6" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="96.8" cy="112.0" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="77.1" cy="95.6" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="74.7" cy="70.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="91.0" cy="50.4" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="132.6" cy="42.1" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="80.8" cy="117.9" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="106.7" y="147.9" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">magnesiumatoom</text><circle cx="106.66666666666667" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="106.66666666666667" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="106.7" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">12 p⁺</text><circle cx="106.7" cy="228.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="106.7" cy="271.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="116.6" cy="218.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="136.3" cy="234.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="138.7" cy="259.9" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="122.3" cy="279.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="96.8" cy="282.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="77.1" cy="265.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="74.7" cy="240.1" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="91.0" cy="220.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="106.7" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Mg²⁺</text><line x1="106.66666666666667" y1="145" x2="106.7" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M106.66666666666667,185 L102.0,173.9 L111.3,173.9Z" fill="#1D2A36"/><circle cx="320.0" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="320.0" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">8 p⁺</text><circle cx="320.0" cy="58.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="320.0" cy="101.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="329.9" cy="48.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="352.6" cy="72.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="342.8" cy="104.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="310.1" cy="112.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="287.4" cy="87.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="297.2" cy="55.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="320.0" y="135.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">zuurstofatoom</text><circle cx="320.0" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320.0" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="320.0" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">8 p⁺</text><circle cx="320.0" cy="228.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="320.0" cy="271.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="329.9" cy="218.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="349.6" cy="234.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="352.0" cy="259.9" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="335.6" cy="279.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="310.1" cy="282.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="290.4" cy="265.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="288.0" cy="240.1" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="304.4" cy="220.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="320.0" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O²⁻</text><line x1="320.0" y1="145" x2="320.0" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M320.0,185 L315.3,173.9 L324.7,173.9Z" fill="#1D2A36"/><circle cx="533.3333333333334" cy="80" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="45.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="80" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="533.3" y="84.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">13 p⁺</text><circle cx="533.3" cy="58.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="533.3" cy="101.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="543.2" cy="48.0" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="562.9" cy="64.4" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="565.3" cy="89.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="549.0" cy="109.6" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="523.4" cy="112.0" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="503.7" cy="95.6" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="501.3" cy="70.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="517.7" cy="50.4" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="559.2" cy="42.1" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="553.2" cy="121.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="487.6" cy="76.5" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="533.3" y="147.9" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">aluminiumatoom</text><circle cx="533.3333333333334" cy="250" r="21.1" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="250" r="33.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="533.3333333333334" cy="250" r="12.4" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="533.3" y="254.0" fill="#dc2626" font-size="8.2" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">13 p⁺</text><circle cx="533.3" cy="228.9" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="533.3" cy="271.1" r="3.1" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="543.2" cy="218.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="562.9" cy="234.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="565.3" cy="259.9" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="549.0" cy="279.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="523.4" cy="282.0" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="503.7" cy="265.6" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="501.3" cy="240.1" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="517.7" cy="220.4" r="3.1" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="533.3" y="305.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Al³⁺</text><line x1="533.3333333333334" y1="145" x2="533.3" y2="176.0" stroke="#1D2A36" stroke-width="2.5"/><path d="M533.3333333333334,185 L528.7,173.9 L538.0,173.9Z" fill="#1D2A36"/></svg><figcaption></figcaption></figure><div class="besluit">Na de ionvorming is de buitenste schil vol.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: zoek de fout</div>
+  <div class="tekst">Bilal tekende een kaliumion (19 p⁺). Wat is er fout? Teken het juiste ion in de lege schillen.<figure class="figuur"><svg viewBox="0 0 640 230" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="230" fill="#fff"/><circle cx="160" cy="110" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="160" cy="110" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="160" cy="110" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="160" cy="110" r="70.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="160" cy="110" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="160.0" y="114.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">19 p⁺</text><circle cx="160.0" cy="84.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="160.0" cy="135.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="172.0" cy="71.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="195.8" cy="91.1" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="198.7" cy="122.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="178.9" cy="145.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="148.0" cy="148.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="124.2" cy="128.9" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="121.3" cy="98.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="141.1" cy="74.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="191.3" cy="64.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="214.5" cy="99.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="205.8" cy="141.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="170.2" cy="164.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="128.7" cy="155.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="105.5" cy="120.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="114.2" cy="78.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="149.8" cy="55.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="215.2" cy="66.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="104.8" cy="153.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="160.0" y="202.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Bilal: kaliumion K⁺</text><circle cx="480" cy="110" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="480" cy="110" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="480" cy="110" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="480" cy="110" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="480.0" y="114.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">19 p⁺</text><text x="480.0" y="187.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">jouw tekening</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Kalium</span> 2/8/8/1: 1 valentie-elektron.</li><li><span class="stap">Fout</span> Bilal voegde een elektron toe. Een metaal geeft elektronen af.</li><li><span class="stap">Juist</span> K⁺: 2/8/8, 19 p⁺ en 18 e⁻.</li></ol><figure class="oplfig"><svg viewBox="0 0 640 230" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="230" fill="#fff"/><circle cx="320" cy="110" r="25.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320" cy="110" r="40.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320" cy="110" r="55.5" fill="none" stroke="#94a3b8" stroke-width="1.6"/><circle cx="320" cy="110" r="15.0" fill="#fee2e2" stroke="#1D2A36" stroke-width="1.4"/><text x="320.0" y="114.0" fill="#dc2626" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">19 p⁺</text><circle cx="320.0" cy="84.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="320.0" cy="135.5" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="332.0" cy="71.3" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="355.8" cy="91.1" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="358.7" cy="122.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="338.9" cy="145.8" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="308.0" cy="148.7" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="284.2" cy="128.9" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="281.3" cy="98.0" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="301.1" cy="74.2" r="3.8" fill="#2563eb" stroke="#1D2A36" stroke-width="1"/><circle cx="351.3" cy="64.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="374.5" cy="99.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="365.8" cy="141.3" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="330.2" cy="164.5" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="288.7" cy="155.8" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="265.5" cy="120.2" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="274.2" cy="78.7" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><circle cx="309.8" cy="55.5" r="3.8" fill="#facc15" stroke="#1D2A36" stroke-width="1"/><text x="372.4" y="65.6" fill="#dc2626" font-size="18" font-weight="700" text-anchor="start" font-family="Inter,sans-serif">+</text><text x="320.0" y="187.5" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">K⁺: 2/8/8</text></svg><figcaption></figcaption></figure><div class="besluit">Een metaal geeft af, een niet-metaal neemt op.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Welk ion?</div>
+  <div class="tekst">Geef de notatie en de naam van het ion. Gebruik je PSE.<ol class="deelvragen" type="a"><li>calcium</li><li>fluor</li><li>kalium</li><li>zwavel</li><li>aluminium</li><li>broom</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> Ca²⁺, calciumion</li><li><span class="stap">b</span> F⁻, fluoride-ion</li><li><span class="stap">c</span> K⁺, kaliumion</li><li><span class="stap">d</span> S²⁻, sulfide-ion</li><li><span class="stap">e</span> Al³⁺, aluminiumion</li><li><span class="stap">f</span> Br⁻, bromide-ion</li></ol><div class="besluit">Groep → lading. Negatieve ionen eindigen op -ide-ion.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Protonen en elektronen tellen</div>
+  <div class="tekst">Hoeveel protonen en hoeveel elektronen heeft het ion?<ol class="deelvragen" type="a"><li>Na⁺</li><li>O²⁻</li><li>Mg²⁺</li><li>Cl⁻</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 11 p⁺, 10 e⁻</li><li><span class="stap">b</span> 8 p⁺, 10 e⁻</li><li><span class="stap">c</span> 12 p⁺, 10 e⁻</li><li><span class="stap">d</span> 17 p⁺, 18 e⁻</li></ol><div class="besluit">Protonen = Z, dat verandert nooit. Elektronen = Z − lading.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Lading berekenen</div>
+  <div class="tekst">Bereken de lading en geef de notatie.<ol class="deelvragen" type="a"><li>13 protonen en 10 elektronen</li><li>16 protonen en 18 elektronen</li><li>20 protonen en 18 elektronen</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 13 − 10 = +3 → Al³⁺</li><li><span class="stap">b</span> 16 − 18 = −2 → S²⁻</li><li><span class="stap">c</span> 20 − 18 = +2 → Ca²⁺</li></ol><div class="besluit">Lading = protonen − elektronen. Het aantal protonen zegt welk element het is.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Redeneren: argon</div>
+  <div class="tekst">Waarom vormt argon geen ion? Gebruik het woord edelgasconfiguratie.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Argon</span> 2/8/8: de buitenste schil is al vol.</li><li><span class="stap">Gevolg</span> Het hoeft geen elektronen af te geven of op te nemen.</li></ol><div class="besluit">Argon heeft al een edelgasconfiguratie: het vormt geen ion.</div></div>
+</div><a class="toolknop" href="chemie-ionvorming.html" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Een geheim ion</div>
+  <div class="tekst">Een ion heeft 18 elektronen en lading 2−. Welk element is het? Teken het atoom en het ion in het schillenmodel. Welk edelgas heeft dezelfde configuratie?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Gebruik de formule lading = protonen − elektronen en reken het aantal protonen uit. Zoek dan het element in het PSE en teken.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Protonen</span> lading = p − e → −2 = p − 18 → p = 16: zwavel.</li><li><span class="stap">Configuratie</span> atoom 2/8/6 → ion 2/8/8.</li><li><span class="stap">Edelgas</span> 2/8/8 is de configuratie van argon.</li></ol><div class="besluit">Het is het sulfide-ion S²⁻, met de configuratie van argon.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Natrium en neon</div>
+  <div class="tekst">Een natriumion en een neonatoom hebben allebei 10 elektronen (2/8). Zijn ze dan hetzelfde? Leg uit met protonen en lading.<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Vergelijk de kernen.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Natriumion</span> 11 protonen, 10 elektronen: lading +1.</li><li><span class="stap">Neon</span> 10 protonen, 10 elektronen: neutraal.</li><li><span class="stap">Besluit</span> Het aantal protonen bepaalt het element. Ze hebben alleen dezelfde configuratie.</li></ol><div class="besluit">Zelfde elektronen, ander element: het aantal protonen beslist.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Voorspellen</div>
+  <div class="tekst">Rubidium (Rb) staat in groep Ia, onder kalium. Selenium (Se) staat in groep VIa. Voorspel de notatie en de naam van hun ionen. Leg uit.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Rubidium</span> groep Ia: 1 valentie-elektron, afgeven → Rb⁺, rubidiumion.</li><li><span class="stap">Selenium</span> groep VIa: 6 valentie-elektronen, 2 opnemen → Se²⁻, selenide-ion.</li></ol><div class="besluit">De groep voorspelt de lading, ook voor elementen die je niet kent.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">ion</th><td>geladen deeltje: een atoom dat elektronen afgaf of opnam</td></tr><tr><th style="text-align:left;white-space:nowrap">positief ion</th><td>minder elektronen dan protonen; ontstaat uit een metaal</td></tr><tr><th style="text-align:left;white-space:nowrap">negatief ion</th><td>meer elektronen dan protonen; ontstaat uit een niet-metaal</td></tr><tr><th style="text-align:left;white-space:nowrap">lading</th><td>aantal protonen − aantal elektronen</td></tr><tr><th style="text-align:left;white-space:nowrap">edelgasconfiguratie</th><td>volle buitenste schil</td></tr><tr><th style="text-align:left;white-space:nowrap">-ide-ion</th><td>uitgang van de naam van een negatief ion, bv. chloride-ion</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p>Een <b>ion</b> is een geladen deeltje. Het ontstaat als een atoom elektronen afgeeft of opneemt, om een <b>edelgasconfiguratie</b> te krijgen.</p>
+<p><b>Metalen</b> geven elektronen af: <b>positief ion</b> (Na⁺, Mg²⁺, Al³⁺). <b>Niet-metalen</b> nemen elektronen op: <b>negatief ion</b> (Cl⁻, O²⁻). Edelgassen vormen geen ionen.</p>
+<p><b>Lading = protonen − elektronen.</b> Het aantal protonen verandert nooit. Groep Ia → 1+, IIa → 2+, IIIa → 3+, VIa → 2−, VIIa → 1−.</p>
+<p><b>Naam</b>: positief ion = element + ion (natriumion); negatief ion = verkorte naam + -ide-ion (chloride-ion, oxide-ion).</p></div>
+</section>
+
+</main>
+<footer>Cursus chemie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-chemie-ionvorming.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Wanneer ontstaat een ion?
+  denk_1: false,             // redenering denkvraag 1
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // Naam en notatie van een ion
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Ionvorming · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Ionvorming · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

@@ -137,11 +137,11 @@ ORG.append(dict(id='biologie-3aso', vak='Biologie', kleur='#3E8E41', jaar='3de j
    dict(nr='Thema 4', titel='Coördinatie van reacties', icoon='neuron', vraag='Wie stuurt alles aan?',
         idee='Het zenuwstelsel en het hormoonstelsel werken samen. Zij verbinden prikkels met de juiste reactie.',
         kent='receptoren en effectoren (thema 2 en 3)',
-        hfd=[H(1, 'Het menselijk organisme als systeem', 'zenuwstelsel en hormoonstelsel', 'jun'),
-             H(2, 'Bouw en functie van het zenuwstelsel', 'hersenen en ruggenmerg', 'jun'),
-             H(3, 'Impulsen doorgeven', 'neuron, impulsgeleiding, synaps', 'jun'),
-             H(4, 'Coördinerende rol van het zenuwstelsel', 'reflexen en bewuste bewegingen', 'jun'),
-             H(5, 'Coördinerende rol van het hormoonstelsel', 'hormonen, bloedsuikerspiegel', 'jun')])]))
+        hfd=[H(1, 'Het menselijk organisme als systeem', 'zenuwstelsel en hormoonstelsel', 'jun', 'cursus-zenuwstelsel.html'),
+             H(2, 'Bouw en functie van het zenuwstelsel', 'hersenen en ruggenmerg', 'jun', 'cursus-zenuwstelsel.html#deel2'),
+             H(3, 'Impulsen doorgeven', 'neuron, impulsgeleiding, synaps', 'jun', 'cursus-zenuwstelsel.html#deel4'),
+             H(4, 'Coördinerende rol van het zenuwstelsel', 'reflexen en bewuste bewegingen', 'jun', 'cursus-coordinatie.html'),
+             H(5, 'Coördinerende rol van het hormoonstelsel', 'hormonen, bloedsuikerspiegel', 'jun', 'cursus-coordinatie.html#deel3')])]))
 
 # ------------------------------------------------------------------ CHEMIE 3ASO
 ORG.append(dict(id='chemie-3aso', vak='Chemie', kleur='#D46A1A', jaar='3de jaar', richting='Andere richtingen (3ASO)',
@@ -159,14 +159,14 @@ ORG.append(dict(id='chemie-3aso', vak='Chemie', kleur='#D46A1A', jaar='3de jaar'
         hfd=[H(1, 'Atomen en elementen', 'atoommodellen, symbolen', 'dec', 'cursus-chemie-atomen-elementen.html'),
              H(2, 'Bouw van het atoom', 'elektronenconfiguratie, atoomnummer, massagetal', 'dec', 'cursus-chemie-atoombouw.html'),
              H(3, 'Periodiek systeem van de elementen', 'groepen, perioden, edelgasconfiguratie', 'dec', 'cursus-chemie-pse.html'),
-             H(4, 'Ionvorming', 'ionen en hun notatie', 'jun')]),
+             H(4, 'Ionvorming', 'ionen en hun notatie', 'jun', 'cursus-chemie-ionvorming.html')]),
    dict(nr='Thema 3', titel='Chemische samenstelling van stoffen', icoon='binding', vraag='Hoe houden atomen elkaar vast?',
         idee='Atomen binden met elkaar tot stoffen. Het soort binding hangt af van de plaats van de atomen in het PSE.',
         kent='atoombouw en PSE (thema 2)',
-        hfd=[H(1, 'Enkelvoudige en samengestelde stoffen', 'formules, index en coëfficiënt', 'jun'),
-             H(2, 'Chemische bindingen', 'ionbinding, atoombinding, metaalbinding', 'jun')]),
+        hfd=[H(1, 'Enkelvoudige en samengestelde stoffen', 'formules, index en coëfficiënt', 'jun', 'cursus-chemie-samenstelling.html'),
+             H(2, 'Chemische bindingen', 'ionbinding, atoombinding, metaalbinding', 'jun', 'cursus-chemie-bindingen.html')]),
    dict(nr='Thema 4', titel='De chemische reactie', icoon='reactie', vraag='Wat gebeurt er bij een reactie?',
         idee='Bij een reactie worden atomen herschikt tot nieuwe stoffen. Er gaan geen atomen verloren.',
         kent='formules en bindingen (thema 3)',
-        hfd=[H(1, 'Chemische reactiewetten', 'behoud van massa en atomen, uitbalanceren', 'jun'),
-             H(2, 'Energie bij chemische reacties', 'endo- en exo-energetisch', 'jun')])]))
+        hfd=[H(1, 'Chemische reactiewetten', 'behoud van massa en atomen, uitbalanceren', 'jun', 'cursus-chemie-reactiewetten.html'),
+             H(2, 'Energie bij chemische reacties', 'endo- en exo-energetisch', 'jun', 'cursus-chemie-energie.html')])]))

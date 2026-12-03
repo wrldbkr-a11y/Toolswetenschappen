@@ -130,3 +130,7 @@ Leerlingen krijgen een ingevulde naslag; wisbordvragen per deel (`aso_wisbord.py
 ```
 python3 _bron/aso/bouw_3aso.py && python3 _bron/ev/potentiaal.py && python3 _bron/lesdoelen/nw_lesdoelen.py && python3 _bron/herhaal.py
 ```
+
+### Cursus juni (3de jaar chemie en biologie)
+- Chemie T2 H4, thema 3 en 4: `_bron/cursus/chemie3_t34.py` (wordt aan het einde van `chemie3_nieuw.py` uitgevoerd; figuren in `chemfig/t34.json`).
+- Biologie thema 4: `cd /home/claude/cursus && python3 /home/claude/toolswetenschappen/_bron/cursus/bio3_zenuw.py` (los van `bio3_nieuw.py`; figuren uit de tool in `biofig/zenuw.json`).

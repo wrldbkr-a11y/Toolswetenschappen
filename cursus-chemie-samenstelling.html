@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enkelvoudige en samengestelde stoffen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Chemie 3de jaar · Thema 3 Chemische samenstelling van stoffen · Hoofdstuk 1</div>
+  <h1>Enkelvoudige en samengestelde stoffen</h1>
+  <p class="intro">Werk dit hoofdstuk samen met de tool <a href="chemie-samenstelling.html">Chemische samenstelling van stoffen</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Een <b>zuivere stof</b> bestaat uit één soort deeltjes (thema 1).</li><li>Het verschil tussen een <b>fysisch</b> en een <b>chemisch</b> verschijnsel (thema 1).</li><li>De <b>symbolen</b> van de elementen (thema 2).</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>met het <b>deeltjesmodel</b> het verschil uitleggen tussen een <b>enkelvoudige</b> en een <b>samengestelde stof</b>;</li><li>het verschil uitleggen tussen een <b>analyse</b> en een <b>synthese</b>;</li><li>de betekenis van een <b>index</b> beschrijven en <b>chemische formules</b> lezen;</li><li>het verschil uitleggen tussen een <b>index</b> en een <b>coëfficiënt</b>;</li><li>met de <b>formule</b> of de <b>naam</b> een stof indelen als enkelvoudig of samengesteld.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Enkelvoudige en samengestelde stoffen</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is een zuivere stof?</span> <span class="antw">→ één soort deeltjes</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Fe: enkelvoudig of samengesteld?</span> <span class="antw">→ enkelvoudig</span></li><li><span class="wb">H₂: enkelvoudig of samengesteld?</span> <span class="antw">→ enkelvoudig</span> <span class="fout">(fout: samengesteld, want 2 atomen)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waar kijk je naar?</span> <span class="antw">→ het aantal soorten atomen in één deeltje</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Kijk naar één deeltje. Zit er één soort atoom in, dan is de stof enkelvoudig. Zitten er meer soorten in, dan is ze samengesteld.</div><p>Een zuivere stof bestaat uit één soort deeltjes. Kijk nu naar de <b>atomen in één deeltje</b>.</p>
+<div class="kader"><div class="kop">Ken dit · Definitie</div><ul><li>Een <b>enkelvoudige stof</b> bestaat uit deeltjes met <b>één soort atomen</b>.</li><li>Een <b>samengestelde stof</b> bestaat uit deeltjes met <b>twee of meer soorten atomen</b>.</li></ul></div>
+<figure class="figuur"><svg viewBox="0 0 660 205" width="660" xmlns="http://www.w3.org/2000/svg"><rect width="660" height="205" fill="#fff"/><rect x="20" y="20" width="140" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="43.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="43.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="67.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="67.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="108.0" cy="50.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="108.0" y="54.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="132.0" cy="50.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="132.0" y="54.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="58.0" cy="108.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="58.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="82.0" cy="108.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="82.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="113.0" cy="110.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="113.0" y="114.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="137.0" cy="110.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="137.0" y="114.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="90.0" y="162.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">zuurstofgas: O₂</text><text x="90.0" y="180.0" fill="#475569" font-size="12" font-weight="500" text-anchor="middle" font-family="Inter,sans-serif">enkelvoudig</text><rect x="180" y="20" width="140" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="205.0" cy="45.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="205.0" y="49.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="235.0" cy="45.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="235.0" y="49.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="265.0" cy="45.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="49.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="295.0" cy="45.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="295.0" y="49.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="205.0" cy="75.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="205.0" y="79.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="235.0" cy="75.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="235.0" y="79.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="265.0" cy="75.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="79.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="295.0" cy="75.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="295.0" y="79.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="205.0" cy="105.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="205.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="235.0" cy="105.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="235.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="265.0" cy="105.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><circle cx="295.0" cy="105.0" r="13" fill="#b45309" stroke="#1D2A36" stroke-width="1.3"/><text x="295.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Fe</text><text x="250.0" y="162.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ijzer: Fe</text><text x="250.0" y="180.0" fill="#475569" font-size="12" font-weight="500" text-anchor="middle" font-family="Inter,sans-serif">enkelvoudig</text><rect x="340" y="20" width="140" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="357.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="357.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="393.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="393.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="375.0" cy="51.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="375.0" y="55.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="427.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="427.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="463.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="463.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="445.0" cy="51.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="445.0" y="55.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="362.0" cy="120.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="362.0" y="124.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="398.0" cy="120.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="398.0" y="124.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="380.0" cy="106.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="380.0" y="110.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="427.0" cy="122.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="427.0" y="126.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="463.0" cy="122.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="463.0" y="126.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="445.0" cy="108.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="445.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="410.0" y="162.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">water: H₂O</text><text x="410.0" y="180.0" fill="#475569" font-size="12" font-weight="500" text-anchor="middle" font-family="Inter,sans-serif">samengesteld</text><rect x="500" y="20" width="140" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="521.0" cy="52.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="521.0" y="56.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="545.0" cy="52.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="545.0" y="56.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="569.0" cy="52.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="569.0" y="56.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="576.0" cy="85.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="576.0" y="89.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="600.0" cy="85.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="600.0" y="89.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="624.0" cy="85.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="624.0" y="89.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="521.0" cy="118.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="521.0" y="122.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="545.0" cy="118.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="545.0" y="122.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="569.0" cy="118.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="569.0" y="122.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="570.0" y="162.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">koolstofdioxide: CO₂</text><text x="570.0" y="180.0" fill="#475569" font-size="12" font-weight="500" text-anchor="middle" font-family="Inter,sans-serif">samengesteld</text></svg><figcaption>Het deeltjesmodel. Elke kleur is één soort atoom.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Enkelvoudig of samengesteld? Kijk naar de formule of de naam</div><ul><li><b>Eén symbool</b> in de formule (O₂, Fe, He): <b>enkelvoudig</b>.</li><li><b>Twee of meer verschillende symbolen</b> (H₂O, NaCl): <b>samengesteld</b>.</li><li>De naam helpt: zuurstof<b>gas</b>, stikstof<b>gas</b> en een metaal zijn enkelvoudig. Natrium<b>chloride</b> en koolstof<b>dioxide</b> zijn samengesteld.</li></ul></div>
+<p><b>Uitgewerkt voorbeeld · Koolstofdioxide.</b> Is koolstofdioxide (CO₂) een enkelvoudige of een samengestelde stof?</p><ol><li><b>Symbolen tellen:</b> in CO₂ staan twee verschillende symbolen: C en O.</li><li><b>Deeltje:</b> één deeltje bevat dus twee soorten atomen.</li><li><b>Besluit:</b> samengestelde stof. Ook de naam (-dioxide) wijst daarop.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Tel de <b>soorten</b> atomen, niet het <b>aantal</b> atomen. O₂ heeft 2 atomen, maar maar één soort.</div><a class="toolknop" href="chemie-samenstelling.html#lesA" target="_blank" rel="noopener">▶ Bekijk het deeltjesmodel van stoffen in de tool</a><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Is zuurstofgas (O₂) een samengestelde stof, want het deeltje heeft twee atomen?<br>2. Wat is het verschil tussen een samengestelde stof en een mengsel?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Nee. Er zit maar één soort atoom in: het is enkelvoudig.</li><li><span class="stap">2</span> Een samengestelde stof heeft één soort deeltjes. Een mengsel heeft twee of meer soorten deeltjes.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Analyse en synthese</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Elektrolyse van water: welke gassen?</span> <span class="antw">→ waterstofgas en zuurstofgas</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Water maken uit waterstofgas en zuurstofgas: analyse of synthese?</span> <span class="antw">→ synthese</span> <span class="fout">(fout: analyse)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Analyse = …</span> <span class="antw">→ een samengestelde stof ontleden in eenvoudigere stoffen</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een samengestelde stof kan je ontleden in eenvoudigere stoffen: een analyse. Omgekeerd maak je ze uit eenvoudigere stoffen: een synthese.</div><div class="kader"><div class="kop">Ken dit · Definitie</div><ul><li>Bij een <b>analyse</b> ontleed je een samengestelde stof in eenvoudigere stoffen.</li><li>Bij een <b>synthese</b> maak je een samengestelde stof uit eenvoudigere stoffen.</li></ul></div>
+<figure class="figuur"><svg viewBox="0 0 640 185" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="185" fill="#fff"/><rect x="20" y="20" width="200" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="42.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="42.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="78.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="78.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="60.0" cy="51.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="60.0" y="55.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="112.0" cy="60.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="112.0" y="64.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="148.0" cy="60.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="148.0" y="64.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="130.0" cy="46.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="130.0" y="50.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="167.0" cy="80.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="167.0" y="84.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="203.0" cy="80.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="203.0" y="84.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="185.0" cy="66.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="185.0" y="70.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="52.0" cy="125.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="52.0" y="129.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="88.0" cy="125.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="88.0" y="129.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="70.0" cy="111.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="70.0" y="115.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="132.0" cy="128.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="132.0" y="132.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="168.0" cy="128.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="168.0" y="132.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="150.0" cy="114.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="150.0" y="118.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="120.0" y="172.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">water (H₂O)</text><line x1="240" y1="85" x2="331.0" y2="85.0" stroke="#0f766e" stroke-width="2.5"/><path d="M340,85 L328.9,89.7 L328.9,80.3Z" fill="#0f766e"/><text x="290.0" y="72.0" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">elektrische</text><text x="290.0" y="108.0" fill="#1D2A36" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">energie</text><rect x="360" y="20" width="260" height="130" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="389.0" cy="50.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="389.0" y="54.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="411.0" cy="50.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="411.0" y="54.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="459.0" cy="55.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="459.0" y="59.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="481.0" cy="55.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="481.0" y="59.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="529.0" cy="48.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="529.0" y="52.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="551.0" cy="48.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="551.0" y="52.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="409.0" cy="120.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="409.0" y="124.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="431.0" cy="120.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="431.0" y="124.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="489.0" cy="118.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="489.0" y="122.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="511.0" cy="118.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="511.0" y="122.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="578.0" cy="90.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="578.0" y="94.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="602.0" cy="90.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="602.0" y="94.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="438.0" cy="88.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="438.0" y="92.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="462.0" cy="88.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="462.0" y="92.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="490.0" y="172.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">waterstofgas (H₂) + zuurstofgas (O₂)</text></svg><figcaption>Elektrolyse van water: een analyse. Met elektrische energie ontleed je water in waterstofgas en zuurstofgas.</figcaption></figure>
+<p>Een analyse met <b>elektrische energie</b> heet een <b>elektrolyse</b>. Een analyse met <b>warmte</b> heet een <b>thermolyse</b>. Verwarm je suiker sterk, dan blijven zwarte koolstof en waterdamp over. Suiker is dus een samengestelde stof.</p>
+<p>Omgekeerd verbrandt waterstofgas met zuurstofgas tot water: dat is een <b>synthese</b>.</p>
+<p><b>Uitgewerkt voorbeeld · Suiker verwarmen.</b> Je verwarmt suiker sterk. Er blijft een zwarte stof over en er ontsnapt waterdamp. Wat besluit je?</p><ol><li><b>Wat gebeurt er?:</b> uit één stof ontstaan twee nieuwe stoffen: koolstof en water.</li><li><b>Soort:</b> een stof wordt ontleed, met warmte: een analyse (thermolyse).</li><li><b>Besluit:</b> suiker is een samengestelde stof, want je kan ze ontleden.</li></ol><a class="toolknop" href="chemie-samenstelling.html#lesA" target="_blank" rel="noopener">▶ Bekijk analyse en synthese in de tool</a>
+<div class="denk" data-vrij="denk_1">
+  <div class="vraag"><div class="kop">Denkvraag</div><p>Kan je zuurstofgas (O₂) ontleden in eenvoudigere stoffen?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">Formule</span> O₂ bevat maar één soort atomen: het is een enkelvoudige stof.</li><li><span class="stap">Analyse</span> Een analyse kan alleen bij een samengestelde stof.</li></ol><div class="besluit">Nee: een enkelvoudige stof kan je niet verder ontleden.</div></div></div>
+</div><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom kan je ijzer niet ontleden?<br>2. Wat is het verschil tussen een elektrolyse en een thermolyse?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> IJzer is een enkelvoudige stof: er zit maar één soort atoom in.</li><li><span class="stap">2</span> Allebei analyses. Een elektrolyse gebruikt elektrische energie, een thermolyse warmte.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Formules lezen: index en coëfficiënt</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat is het symbool van stikstof?</span> <span class="antw">→ N</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">3 O₂: hoeveel O-atomen?</span> <span class="antw">→ 6</span> <span class="fout">(fout: 5)</span></li><li><span class="wb">Index van H in CH₄?</span> <span class="antw">→ 4</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Index of coëfficiënt: welke zegt het aantal deeltjes?</span> <span class="antw">→ de coëfficiënt</span> <span class="fout">(fout: de index)</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een formule zegt welke en hoeveel atomen in één deeltje zitten. De index staat rechtsonder, de coëfficiënt vooraan.</div><p>Een <b>formule</b> zegt welke atomen in één deeltje zitten, en hoeveel.</p>
+<figure class="figuur"><svg style="width:100%;max-width:520px;height:auto" viewBox="0 0 560 170" role="img" aria-label="coëfficiënt en index in 3 H2O" style="" xmlns="http://www.w3.org/2000/svg">
+        <text x="150" y="105" font-size="78" font-weight="800" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:78px;font-weight:800;Bricolage Grotesque&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif">3</text>
+        <text x="205" y="105" font-size="78" font-weight="800" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:78px;font-weight:800;Bricolage Grotesque&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif">H</text>
+        <text x="262" y="122" font-size="40" font-weight="800" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:40px;font-weight:800;Bricolage Grotesque&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif">2</text>
+        <text x="290" y="105" font-size="78" font-weight="800" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:78px;font-weight:800;Bricolage Grotesque&quot;, &quot;Segoe UI&quot;, system-ui, sans-serif">O</text>
+        <path d="M172 112 L120 150" stroke="var(--accent)" stroke-width="2" style="fill:rgb(0, 0, 0);stroke:rgb(11, 107, 102);stroke-width:2px;fill-font-size:17px;font-weight:400"></path><text x="20" y="160" font-size="16" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:400"><tspan font-weight="700" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:700">coëfficiënt</tspan>: 3 deeltjes</text>
+        <path d="M272 126 L330 150" stroke="var(--accent)" stroke-width="2" style="fill:rgb(0, 0, 0);stroke:rgb(11, 107, 102);stroke-width:2px;fill-font-size:17px;font-weight:400"></path><text x="300" y="166" font-size="16" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:400"><tspan font-weight="700" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:700">index</tspan>: 2 H-atomen per deeltje</text>
+        <text x="380" y="70" font-size="16" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:400">geen index bij O:</text><text x="380" y="92" font-size="16" style="fill:rgb(19, 32, 29);stroke:none;stroke-width:1px;fill-font-size:16px;font-weight:400">1 O-atoom per deeltje</text>
+      </svg><figcaption></figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Index en coëfficiënt</div><ul><li>De <b>index</b> is het kleine getal <b>rechtsonder</b> een symbool. Hij zegt hoeveel atomen van die soort in <b>één deeltje</b> zitten. Geen index = 1.</li><li>De <b>coëfficiënt</b> is het grote getal <b>vóór</b> de formule. Hij zegt hoeveel <b>deeltjes</b> er zijn. Geen coëfficiënt = 1.</li></ul></div>
+<table class="vb grid"><tr><th>Notatie</th><th>Deeltjes</th><th>Atomen per deeltje</th><th>Atomen in totaal</th></tr><tr><td>O₂</td><td>1</td><td>2 O</td><td>2 O</td></tr><tr><td>3 O₂</td><td>3</td><td>2 O</td><td>6 O</td></tr><tr><td>CO₂</td><td>1</td><td>1 C en 2 O</td><td>1 C en 2 O</td></tr><tr><td>2 H₂O</td><td>2</td><td>2 H en 1 O</td><td>4 H en 2 O</td></tr></table>
+<p><b>Uitgewerkt voorbeeld · 2 CO₂ lezen.</b> Hoeveel deeltjes en hoeveel atomen staan er in 2 CO₂?</p><ol><li><b>Coëfficiënt:</b> de 2 vooraan: 2 deeltjes.</li><li><b>Index:</b> C heeft geen index (1), O heeft index 2: elk deeltje heeft 1 C en 2 O.</li><li><b>Totaal:</b> 2 × 1 = 2 C en 2 × 2 = 4 O, want je vermenigvuldigt met de coëfficiënt.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Bij <b>H₂O</b> hoort de 2 bij <b>H</b>, niet bij O. Een index geldt alleen voor het symbool er vlak vóór.</div><a class="toolknop" href="chemie-samenstelling.html#lesB" target="_blank" rel="noopener">▶ Lees formules met de formulelezer</a><div class="denk" data-vrij="denk_103">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Wat verandert er als je de index van een formule verandert?<br>2. Wat betekent een formule zonder coëfficiënt?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Je maakt een andere stof: H₂O is water, H₂O₂ is waterstofperoxide.</li><li><span class="stap">2</span> Eén deeltje.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij thema 2 je <b>PSE</b>. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>
+<p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>
+<div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Tekenen: het deeltjesmodel</div>
+  <div class="tekst">Teken het deeltjesmodel in elke doos. Gebruik een andere kleur voor elke soort atoom. Is de stof enkelvoudig of samengesteld?<figure class="figuur"><svg viewBox="0 0 645 170" width="645" xmlns="http://www.w3.org/2000/svg"><rect width="645" height="170" fill="#fff"/><rect x="15" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="110.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 H₂O</text><rect x="225" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="320.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2 N₂</text><rect x="435" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><text x="530.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2 CO₂</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">3 H₂O</span> 3 deeltjes, elk 2 H en 1 O: samengesteld</li><li><span class="stap">2 N₂</span> 2 deeltjes, elk 2 N: enkelvoudig</li><li><span class="stap">2 CO₂</span> 2 deeltjes, elk 1 C en 2 O: samengesteld</li></ol><figure class="oplfig"><svg viewBox="0 0 645 170" width="645" xmlns="http://www.w3.org/2000/svg"><rect width="645" height="170" fill="#fff"/><rect x="15" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="42.0" cy="60.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="42.0" y="64.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="78.0" cy="60.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="78.0" y="64.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="60.0" cy="46.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="60.0" y="50.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="122.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="122.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="158.0" cy="65.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="158.0" y="69.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="140.0" cy="51.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="140.0" y="55.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="82.0" cy="115.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="82.0" y="119.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="118.0" cy="115.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="118.0" y="119.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="100.0" cy="101.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="100.0" y="105.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="110.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 H₂O</text><rect x="225" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="258.0" cy="55.0" r="13" fill="#3b82f6" stroke="#1D2A36" stroke-width="1.3"/><text x="258.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><circle cx="282.0" cy="55.0" r="13" fill="#3b82f6" stroke="#1D2A36" stroke-width="1.3"/><text x="282.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><circle cx="318.0" cy="100.0" r="13" fill="#3b82f6" stroke="#1D2A36" stroke-width="1.3"/><text x="318.0" y="104.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><circle cx="342.0" cy="100.0" r="13" fill="#3b82f6" stroke="#1D2A36" stroke-width="1.3"/><text x="342.0" y="104.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">N</text><text x="320.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2 N₂</text><rect x="435" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="461.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="461.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="485.0" cy="55.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="485.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="509.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="509.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="511.0" cy="105.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="511.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="535.0" cy="105.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="535.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="559.0" cy="105.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="559.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="530.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2 CO₂</text></svg><figcaption></figcaption></figure><div class="besluit">De coëfficiënt = aantal deeltjes; de index = atomen in één deeltje.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Tekenen: van tekening naar formule</div>
+  <div class="tekst">Schrijf onder elke doos de formule met de juiste coëfficiënt. Is de stof enkelvoudig of samengesteld?<figure class="figuur"><svg viewBox="0 0 645 170" width="645" xmlns="http://www.w3.org/2000/svg"><rect width="645" height="170" fill="#fff"/><rect x="15" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="48.0" cy="50.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="48.0" y="54.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="72.0" cy="50.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="72.0" y="54.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="128.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="128.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="152.0" cy="55.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="152.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="58.0" cy="105.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="58.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="82.0" cy="105.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="82.0" y="109.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="138.0" cy="108.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="138.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><circle cx="162.0" cy="108.0" r="13" fill="#ef4444" stroke="#1D2A36" stroke-width="1.3"/><text x="162.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">O</text><text x="110.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">...</text><rect x="225" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="265.0" cy="33.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="37.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="265.0" cy="77.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="81.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="243.0" cy="55.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="243.0" y="59.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="287.0" cy="55.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="287.0" y="59.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="265.0" cy="55.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="265.0" y="59.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><circle cx="340.0" cy="78.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="340.0" y="82.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="340.0" cy="122.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="340.0" y="126.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="318.0" cy="100.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="318.0" y="104.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="362.0" cy="100.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="362.0" y="104.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="340.0" cy="100.0" r="13" fill="#3f3f46" stroke="#1D2A36" stroke-width="1.3"/><text x="340.0" y="104.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">C</text><text x="320.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">...</text><rect x="435" y="15" width="190" height="120" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><circle cx="459.0" cy="50.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="459.0" y="54.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="483.0" cy="50.0" r="13" fill="#22c55e" stroke="#1D2A36" stroke-width="1.3"/><text x="483.0" y="54.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Cl</text><circle cx="539.0" cy="60.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="539.0" y="64.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="563.0" cy="60.0" r="13" fill="#22c55e" stroke="#1D2A36" stroke-width="1.3"/><text x="563.0" y="64.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Cl</text><circle cx="494.0" cy="108.0" r="13" fill="#ffffff" stroke="#1D2A36" stroke-width="1.3"/><text x="494.0" y="112.3" fill="#1D2A36" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">H</text><circle cx="518.0" cy="108.0" r="13" fill="#22c55e" stroke="#1D2A36" stroke-width="1.3"/><text x="518.0" y="112.3" fill="#fff" font-size="11.4" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Cl</text><text x="530.0" y="157.0" fill="#1D2A36" font-size="14" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">...</text></svg><figcaption></figcaption></figure></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Doos 1</span> 4 O₂: enkelvoudig</li><li><span class="stap">Doos 2</span> 2 CH₄: samengesteld</li><li><span class="stap">Doos 3</span> 3 HCl: samengesteld</li></ol><figure class="oplfig"><svg viewBox="0 0 640 45" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="45" fill="#fff"/><text x="110.0" y="30.0" fill="#1D2A36" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">4 O₂</text><text x="320.0" y="30.0" fill="#1D2A36" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2 CH₄</text><text x="530.0" y="30.0" fill="#1D2A36" font-size="18" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">3 HCl</text></svg><figcaption></figcaption></figure><div class="besluit">Tel eerst de deeltjes, dan de atomen in één deeltje.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Formules lezen</div>
+  <div class="tekst">Hoeveel deeltjes? Hoeveel atomen van elke soort in totaal?<ol class="deelvragen" type="a"><li>4 H₂</li><li>NaCl</li><li>2 NH₃</li><li>3 H₂SO₄</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 4 deeltjes; 8 H</li><li><span class="stap">b</span> 1 deeltje (formule-eenheid); 1 Na en 1 Cl</li><li><span class="stap">c</span> 2 deeltjes; 2 N en 6 H</li><li><span class="stap">d</span> 3 deeltjes; 6 H, 3 S en 12 O</li></ol><div class="besluit">Totaal = coëfficiënt × index.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Enkelvoudig of samengesteld?</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>He</li><li>CH₄</li><li>Cl₂</li><li>magnesiumoxide</li><li>koper</li><li>stikstofgas</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> enkelvoudig</li><li><span class="stap">b</span> samengesteld</li><li><span class="stap">c</span> enkelvoudig</li><li><span class="stap">d</span> samengesteld</li><li><span class="stap">e</span> enkelvoudig</li><li><span class="stap">f</span> enkelvoudig</li></ol><div class="besluit">Tel de soorten symbolen, of kijk naar de naam.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Analyse of synthese?</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>Koper en zwavel reageren tot kopersulfide.</li><li>Kwikoxide ontleedt bij verwarmen in kwik en zuurstofgas.</li><li>Met stroom ontleed je keukenzout in natrium en chloorgas.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> synthese</li><li><span class="stap">b</span> analyse door warmte: thermolyse</li><li><span class="stap">c</span> analyse door elektrische energie: elektrolyse</li></ol><div class="besluit">Analyse: één stof wordt meer, eenvoudigere stoffen. Synthese: omgekeerd.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Redeneren: index of coëfficiënt</div>
+  <div class="tekst">Yassin schrijft voor "drie watermoleculen" H₆O₃. Wat is er fout?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">H₆O₃</span> De index verandert het deeltje zelf: dit is één ander deeltje.</li><li><span class="stap">Juist</span> Drie deeltjes water: 3 H₂O. Je zet een coëfficiënt vóór de formule.</li></ol><div class="besluit">Meer deeltjes = coëfficiënt; de index blijft.</div></div>
+</div><a class="toolknop" href="chemie-samenstelling.html" target="_blank" rel="noopener">▶ Oefen verder in de tool</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Ammoniak</div>
+  <div class="tekst">Ammoniak (NH₃) ontleedt in stikstofgas en waterstofgas. Is ammoniak enkelvoudig of samengesteld? Is dit een analyse of een synthese? Teken 2 deeltjes ammoniak en de deeltjes die ontstaan.<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Zoek eerst het soort stof met de formule. Beslis dan analyse of synthese. Tel tot slot de atomen om te tekenen.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Soort stof</span> NH₃ heeft twee soorten atomen: samengesteld.</li><li><span class="stap">Soort reactie</span> één stof ontleedt in eenvoudigere stoffen: analyse.</li><li><span class="stap">Tekening</span> 2 NH₃ = 2 N en 6 H → 1 N₂ en 3 H₂.</li></ol><div class="besluit">Ammoniak is samengesteld; het ontleden is een analyse.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Mengsel of samengestelde stof?</div>
+  <div class="tekst">In doos A zitten H₂-deeltjes en O₂-deeltjes door elkaar. In doos B zitten H₂O-deeltjes. Welke doos is een mengsel en welke een samengestelde stof? Kan je de stof in doos B scheiden met een scheidingstechniek?<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> Gebruik thema 1 en dit hoofdstuk.</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Doos A</span> twee soorten deeltjes: een mengsel van twee enkelvoudige stoffen.</li><li><span class="stap">Doos B</span> één soort deeltjes met twee soorten atomen: een samengestelde stof.</li><li><span class="stap">Scheiden</span> nee: water kan je alleen met een chemische reactie (analyse) ontleden.</li></ol><div class="besluit">Een mengsel scheid je fysisch, een samengestelde stof ontleed je chemisch.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Een formule ontcijferen</div>
+  <div class="tekst">Glucose heeft de formule C₆H₁₂O₆. Hoeveel atomen zitten er in totaal in 5 deeltjes glucose? Is glucose enkelvoudig of samengesteld?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Eén deeltje</span> 6 + 12 + 6 = 24 atomen.</li><li><span class="stap">5 deeltjes</span> 5 × 24 = 120 atomen: 30 C, 60 H en 30 O.</li><li><span class="stap">Soort</span> drie soorten atomen: samengesteld.</li></ol><div class="besluit">120 atomen; glucose is een samengestelde stof.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">enkelvoudige stof</th><td>deeltjes met één soort atomen</td></tr><tr><th style="text-align:left;white-space:nowrap">samengestelde stof</th><td>deeltjes met twee of meer soorten atomen</td></tr><tr><th style="text-align:left;white-space:nowrap">analyse</th><td>een samengestelde stof ontleden in eenvoudigere stoffen</td></tr><tr><th style="text-align:left;white-space:nowrap">synthese</th><td>een samengestelde stof maken uit eenvoudigere stoffen</td></tr><tr><th style="text-align:left;white-space:nowrap">elektrolyse</th><td>analyse met elektrische energie</td></tr><tr><th style="text-align:left;white-space:nowrap">thermolyse</th><td>analyse met warmte</td></tr><tr><th style="text-align:left;white-space:nowrap">formule</th><td>welke en hoeveel atomen in één deeltje</td></tr><tr><th style="text-align:left;white-space:nowrap">index</th><td>klein getal rechtsonder: atomen van die soort in één deeltje</td></tr><tr><th style="text-align:left;white-space:nowrap">coëfficiënt</th><td>groot getal vooraan: aantal deeltjes</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p><b>Enkelvoudige stof</b>: deeltjes met één soort atomen (O₂, Fe). <b>Samengestelde stof</b>: deeltjes met twee of meer soorten atomen (H₂O, CO₂).</p>
+<p><b>Analyse</b>: een samengestelde stof ontleden in eenvoudigere stoffen (elektrolyse, thermolyse). <b>Synthese</b>: een samengestelde stof maken uit eenvoudigere stoffen.</p>
+<p><b>Index</b> (klein, rechtsonder): atomen van die soort in één deeltje. <b>Coëfficiënt</b> (groot, vooraan): aantal deeltjes. Geen getal = 1.</p></div>
+</section>
+
+</main>
+<footer>Cursus chemie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-chemie-samenstelling.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Enkelvoudige en samengestelde stoffen
+  denk_101: false,           // antwoorden Test jezelf, deel 1
+  deel2: false,              // Analyse en synthese
+  denk_1: false,             // redenering denkvraag 1
+  denk_102: false,           // antwoorden Test jezelf, deel 2
+  deel3: false,              // Formules lezen: index en coëfficiënt
+  denk_103: false,           // antwoorden Test jezelf, deel 3
+  oefeningen: false,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: false,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Enkelvoudige en samengestelde stoffen · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Enkelvoudige en samengestelde stoffen · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

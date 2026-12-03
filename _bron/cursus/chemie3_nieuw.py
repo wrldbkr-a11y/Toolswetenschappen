@@ -87,3 +87,6 @@ P('cursus-chemie-atoombouw.html', T2 + '2', 'Bouw van het atoom', 'chemie-atoomb
   ['Bouwstenen van het atoom', 'Schillen en valentie-elektronen', 'Atoomnummer en massagetal', 'Absolute en relatieve atoommassa'], C['bouw'])
 P('cursus-chemie-pse.html', T2 + '3', 'Het periodiek systeem', 'chemie-pse.html', 'Periodiek systeem', 'a3',
   ['Het PSE lezen en de categorieën', 'Groep en periode', 'Elektronegativiteit en edelgasconfiguratie', "Drie PSE's om af te drukken"], C['pse'], pse=True)
+
+# ---- T2 H4, thema 3 en 4 (juni)
+exec(open(B + 'chemie3_t34.py', encoding='utf-8').read())
