@@ -8,6 +8,9 @@ const META = Object.assign({ boven: 'FYSICA 5DE JAAR · THEMA 1', titel: 'Elektr
   intro: 'Deze cursus hoort bij de tools op Oefentools wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
   process.argv[3] ? JSON.parse(process.argv[3]) : {});
 const SERIF = 'Cambria', SANS = 'Calibri';
+const J = META.jaar ? JSON.parse(fs.readFileSync(META.jaar)) : null;     // jaarcursus: thema's en hoofdstukken
+const HL = J ? [null, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3, HeadingLevel.HEADING_4, HeadingLevel.HEADING_5] : null;
+const kopNiv = n => J ? HL[n + 1] : [null, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3, HeadingLevel.HEADING_4][n];
 const NAVY = '1F3A5F', DIM = '51606E', W = 9026;
 
 let lijstInstantie = 0;
@@ -34,18 +37,21 @@ const ruimte = () => new Paragraph({ spacing: { after: 60 }, children: [] });
 
 function blokken(items, ctx) {
   const out = [];
-  for (const it of items) {
+  const BIJ = ['fig', 'def', 'vb', 'kader', 'verd', 'denk', 'table', 'ul', 'ol', 'vgl'];
+  items.forEach((it, ix) => {
+    const nx = items[ix + 1] || {};
+    const kijkNa = nx.type === 'p' && /kijk/.test(nx.cls || '');
     switch (it.type) {
-      case 'p': out.push(par(it.runs)); break;
-      case 'h3': out.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, children: [new TextRun({ text: it.t })] })); break;
-      case 'h4': out.push(new Paragraph({ heading: HeadingLevel.HEADING_4, keepNext: true, children: [new TextRun({ text: it.t })] })); break;
+      case 'p': out.push(par(it.runs, (BIJ.includes(nx.type) || kijkNa || /kijk-v/.test(it.cls || '') || ctx.eersteNaKop) ? { keepNext: true, keepLines: true } : { keepLines: true })); ctx.eersteNaKop = false; break;
+      case 'h3': out.push(new Paragraph({ heading: kopNiv(3), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
+      case 'h4': out.push(new Paragraph({ heading: kopNiv(4), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'ul': {
         const ref = ctx.doelen ? 'vink' : 'bol';
-        it.items.forEach(li => out.push(new Paragraph({ numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
         break; }
       case 'ol': {
         const inst = ++lijstInstantie;
-        it.items.forEach(li => out.push(new Paragraph({ numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
         break; }
       case 'table': {
         const nk = Math.max(...it.rows.map(r => r.length));
@@ -74,7 +80,7 @@ function blokken(items, ctx) {
         const maxw = 590; const sch = Math.min(1, maxw / f.w);
         out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 40 },
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
-        out.push(new Paragraph({ spacing: { after: 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
+        out.push(new Paragraph({ keepNext: kijkNa, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
         break; }
       case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] })] })); break;
       case 'vgl': out.push(new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], spacing: { before: 120, after: 160 },
@@ -95,11 +101,31 @@ function blokken(items, ctx) {
         out.push(...blokken(it.body, ctx)); break; }
       default: break;
     }
-  }
+  });
   return out;
 }
 
 const kids = [];
+if (J) {
+  const KL = J.kleur.replace('#', ''), geen0 = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, rl = { top: geen0, bottom: geen0, left: geen0, right: geen0 };
+  kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, borders: rl,
+    shading: { fill: KL, type: ShadingType.CLEAR, color: 'auto' }, margins: { top: 900, bottom: 700, left: 500, right: 500 }, children: [
+      new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: 'FFFFFF', size: 24, characterSpacing: 30 })] }),
+      new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: META.titel, font: SANS, bold: true, color: 'FFFFFF', size: 80 })] }),
+      new Paragraph({ children: [new TextRun({ text: 'Cursus voor het hele schooljaar', font: SERIF, color: 'FFFFFF', size: 28 })] })] })] })] }));
+  kids.push(new Paragraph({ spacing: { after: 500 }, children: [] }));
+  const n = J.themas.length, cw = Math.floor(W / n);
+  kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: Array(n).fill(cw), borders: { top: geen0, bottom: geen0, left: geen0, right: geen0, insideHorizontal: geen0, insideVertical: geen0 },
+    rows: [new TableRow({ children: J.themas.map(T => new TableCell({ width: { size: cw, type: WidthType.DXA }, borders: rl, margins: { left: 80, right: 80 }, children: [
+      new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: fs.readFileSync(T.icoon), transformation: { width: 84, height: 84 }, altText: { title: T.titel, description: T.titel, name: T.titel } })] }),
+      new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60 }, children: [new TextRun({ text: T.nr, font: SANS, bold: true, color: KL, size: 19 })] }),
+      new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: T.titel, font: SANS, size: 20 })] })] })) })] }));
+  kids.push(new Paragraph({ spacing: { after: 500 }, children: [] }));
+  kids.push(par([{ t: META.intro }]));
+  kids.push(new Paragraph({ spacing: { before: 700 }, children: [new TextRun({ text: 'Naam: ______________________________     Klas: ________', font: SANS, size: 22 })] }));
+  kids.push(new Paragraph({ spacing: { before: 900, after: 60 }, children: [new TextRun({ text: 'Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI', font: SANS, size: 17, color: DIM })] }));
+  kids.push(new Paragraph({ children: [new TextRun({ text: 'Licentie: CC BY-NC-SA 4.0. Je mag dit materiaal gebruiken en aanpassen, niet commercieel, met naamsvermelding en onder dezelfde licentie.', font: SANS, size: 17, color: DIM })] }));
+} else {
 // titelpagina
 kids.push(new Paragraph({ spacing: { before: 2400, after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: NAVY, size: 22 })] }));
 kids.push(new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: META.titel, font: SANS, bold: true, size: 64, color: '1D2A36' })] }));
@@ -108,11 +134,69 @@ kids.push(par([{ t: META.intro }]));
 kids.push(new Paragraph({ spacing: { before: 600, after: 60 }, children: [new TextRun({ text: 'Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI', font: SANS, size: 18, color: DIM })] }));
 kids.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: 'Licentie: CC BY-NC-SA 4.0. Je mag dit materiaal gebruiken en aanpassen, niet commercieel, met naamsvermelding en onder dezelfde licentie.', font: SANS, size: 18, color: DIM })] }));
 kids.push(new Paragraph({ spacing: { before: 600 }, children: [new TextRun({ text: 'Naam: ______________________________     Klas: ________', font: SANS, size: 22 })] }));
+}
 kids.push(new Paragraph({ children: [new PageBreak()] }));
 kids.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'Inhoud', font: SANS, bold: true, size: 32, color: NAVY })] }));
 kids.push(new TableOfContents('Inhoud', { hyperlink: true, headingStyleRange: '1-2' }));
 
 const bijlagen = [];
+const img = (f, w, h, alt) => new ImageRun({ type: 'png', data: fs.readFileSync(f), transformation: { width: w, height: h }, altText: { title: alt, description: alt, name: alt } });
+const geen = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+const randLoos = { top: geen, bottom: geen, left: geen, right: geen };
+if (J) {
+  const KL = (J.kleur || '#2F6FB0').replace('#', '');
+  const tint = (h, f) => h.match(/../g).map(c => Math.round(parseInt(c, 16) + (255 - parseInt(c, 16)) * f).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const LT = tint(KL, .9), MT = tint(KL, .75);
+  const cel = (w, kinderen, o = {}) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: randLoos, ...o, children: kinderen });
+  const tabel = (ws, rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, borders: { top: geen, bottom: geen, left: geen, right: geen, insideHorizontal: geen, insideVertical: geen }, rows: rijen });
+  const ctxVan = {};
+  J.themas.forEach(T => {
+    // ---- voorblad van het thema (eigen sectie, zonder koptekst)
+    kids.push({ __sectie: { kop: '' } });
+    kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, borders: randLoos,
+      shading: { fill: KL, type: ShadingType.CLEAR, color: 'auto' }, margins: { top: 500, bottom: 500, left: 400, right: 400 }, children: [
+        new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: J.kopTekst.toUpperCase(), font: SANS, bold: true, color: 'FFFFFF', size: 24, characterSpacing: 30 })] }),
+        new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 0 }, children: [new TextRun({ text: `${T.nr} · ${T.titel}`, color: 'FFFFFF' })] })] })] })] }));
+    kids.push(new Paragraph({ spacing: { after: 360 }, children: [] }));
+    kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2600, W - 2600], borders: { top: geen, bottom: geen, left: geen, right: geen, insideHorizontal: geen, insideVertical: geen },
+      rows: [new TableRow({ children: [
+        new TableCell({ width: { size: 2600, type: WidthType.DXA }, borders: randLoos, children: [new Paragraph({ children: [img(T.icoon, 150, 150, T.titel)] })] }),
+        new TableCell({ width: { size: W - 2600, type: WidthType.DXA }, borders: randLoos, margins: { left: 200 }, children: [
+          new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: T.vraag, italics: true, font: SERIF, size: 34, color: '1D2A36' })] }),
+          new Paragraph({ spacing: { after: 100, line: 300 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] })] })] })] }));
+    kids.push(new Paragraph({ spacing: { after: 300 }, children: [] }));
+    if (T.kent) kids.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: 'Voorkennis · dit ken je al', bold: true, font: SANS, color: '1E5AA8', size: 20 })] }),
+      new Paragraph({ children: [new TextRun({ text: T.kent.charAt(0).toUpperCase() + T.kent.slice(1) + '.', font: SERIF })] })], { fill: 'EAF2FC', rand: '1E5AA8', alle: 'C9DBF2' }));
+    kids.push(new Paragraph({ spacing: { before: 360, after: 160 }, children: [new TextRun({ text: 'In dit thema', font: SANS, bold: true, size: 26, color: KL })] }));
+    kids.push(tabel([700, W - 700], T.hfd.map(c => new TableRow({ cantSplit: true, children: [
+      cel(700, [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: String(c.nr), font: SANS, bold: true, color: 'FFFFFF', size: 28 })] })], { shading: { fill: KL, type: ShadingType.CLEAR, color: 'auto' }, verticalAlign: 'center', margins: { top: 80, bottom: 80 } }),
+      cel(W - 700, [new Paragraph({ children: [new TextRun({ text: c.titel, font: SANS, bold: true, size: 23 })] }),
+        new Paragraph({ children: [new TextRun({ text: c.wat, font: SERIF, size: 20, color: DIM })] })], { shading: { fill: LT, type: ShadingType.CLEAR, color: 'auto' }, margins: { left: 200, top: 80, bottom: 80 } })] }))));
+    // ---- hoofdstukken: elk een eigen sectie
+    T.hfd.forEach(c => {
+      const H = D.find(x => x.naam === c.page); if (!H) throw new Error('pagina ontbreekt: ' + c.page);
+      const ctx = ctxVan[c.page] || (ctxVan[c.page] = { figs: H.figs, denk: 0, bijlage: [] });
+      kids.push({ __sectie: { kop: `${J.kopTekst} · ${T.nr} ${T.titel}` } });
+      kids.push(tabel([1500, W - 1500], [new TableRow({ cantSplit: true, children: [
+        cel(1500, [new Paragraph({ alignment: AlignmentType.CENTER, children: [img(c.icoon, 72, 72, c.titel)] })], { shading: { fill: MT, type: ShadingType.CLEAR, color: 'auto' }, verticalAlign: 'center', margins: { top: 160, bottom: 160 } }),
+        cel(W - 1500, [
+          new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: `${T.nr.toUpperCase()} · HOOFDSTUK ${c.nr}`, font: SANS, bold: true, color: KL, size: 19, characterSpacing: 20 })] }),
+          new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { after: 60 }, children: [new TextRun(`Hoofdstuk ${c.nr} · ${c.titel}`)] }),
+          new Paragraph({ children: [new TextRun({ text: c.wat.charAt(0).toUpperCase() + c.wat.slice(1), font: SERIF, size: 21, color: DIM })] })],
+          { shading: { fill: LT, type: ShadingType.CLEAR, color: 'auto' }, margins: { left: 260, top: 200, bottom: 200, right: 200 }, borders: { top: geen, bottom: geen, right: geen, left: { style: BorderStyle.SINGLE, size: 36, color: KL } } })] })]));
+      kids.push(new Paragraph({ spacing: { after: 200 }, children: [] }));
+      const deelNr = id => { const m = /^deel(\d+)$/.exec(id); return m ? +m[1] : null; };
+      const voor = ['voorkennis', 'lesdoelen'], na = ['oefeningen', 'begrippen', 'samenvatting'];
+      const kies = H.secties.filter(S => S.id !== 'cornell' && (
+        (c.eerste && voor.includes(S.id)) || (deelNr(S.id) !== null && deelNr(S.id) >= c.van && deelNr(S.id) <= c.tot) || (c.laatste && na.includes(S.id))));
+      kies.forEach(S => {
+        kids.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
+        ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis'; ctx.eersteNaKop = true;
+        kids.push(...blokken(S.body, ctx));
+      });
+    });
+  });
+} else {
 // kop per hoofdstuk: standaard 'Hoofdstuk n', of uit de eyebrow ('Thema 2 · Hoofdstuk 1') als META.kopUitEyebrow
 const kopVan = (H, h) => { if (META.vasteKop) return META.vasteKop; if (META.kopUitEyebrow) { const m = H.eyebrow.match(/Thema (\d+).*Hoofdstuk (\d+)/); if (m) return `Thema ${m[1]} · Hoofdstuk ${m[2]}`; } return `Hoofdstuk ${h}`; };
 D.forEach((H, hi) => {
@@ -128,6 +212,7 @@ D.forEach((H, hi) => {
   });
   bijlagen.push({ h, kop: kopVan(H, h), titel: H.titel, items: ctx.bijlage, opl: H.opl || [] });
 });
+}
 
 // bijlage (niet bij META.geenBijlage: dan staan redeneringen en oplossingen alleen online)
 if (!META.geenBijlage) {
@@ -155,10 +240,16 @@ const doc = new Document({
   styles: {
     default: { document: { run: { font: SERIF, size: 22, color: '1D2A36' } } },
     paragraphStyles: [
+      ...(J ? [
+      { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 56, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 120 }, outlineLevel: 0 } },
+      { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 40, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 80 }, outlineLevel: 1 } },
+      { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 30, bold: true, color: NAVY }, paragraph: { spacing: { before: 320, after: 140 }, outlineLevel: 2, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'D9D6CC', space: 4 } } } },
+      { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 24, bold: true, color: '1D2A36' }, paragraph: { spacing: { before: 240, after: 100 }, outlineLevel: 3 } },
+      { id: 'Heading5', name: 'Heading 5', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 22, bold: true, color: DIM }, paragraph: { spacing: { before: 180, after: 80 }, outlineLevel: 4 } }] : [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 40, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 80 }, outlineLevel: 0 } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 30, bold: true, color: NAVY }, paragraph: { spacing: { before: 320, after: 140 }, outlineLevel: 1, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'D9D6CC', space: 4 } } } },
       { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 24, bold: true, color: '1D2A36' }, paragraph: { spacing: { before: 240, after: 100 }, outlineLevel: 2 } },
-      { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 22, bold: true, color: DIM }, paragraph: { spacing: { before: 180, after: 80 }, outlineLevel: 3 } }] },
+      { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 22, bold: true, color: DIM }, paragraph: { spacing: { before: 180, after: 80 }, outlineLevel: 3 } }])] },
   numbering: { config: [nummer('bol', LevelFormat.BULLET, '•'), nummer('vink', LevelFormat.BULLET, '☐'), nummer('cijfer', LevelFormat.DECIMAL, '%1.'), nummer('letter', LevelFormat.LOWER_LETTER, '%1.')] },
   sections: secties()
 });
@@ -167,15 +258,20 @@ function secties() {
   const voet = () => ({ default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: [PageNumber.CURRENT], font: SANS, size: 18, color: '8A96A3' })] })] }) });
   const staand = { page: { size: { width: 11906, height: 16838 }, margin: { top: 1300, bottom: 1200, left: 1440, right: 1440 } } };
   const liggend = { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.LANDSCAPE }, margin: { top: 900, bottom: 900, left: 900, right: 900 } } };
-  const uit = []; let huidig = [];
+  const uit = []; let huidig = []; let kopNu = META.maker + ' · ' + META.titel;
+  const kopT = () => ({ default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: kopNu, font: SANS, size: 16, color: '8A96A3' })] })] }) });
   for (const k of kids) {
+    if (k && k.__sectie) {
+      if (huidig.length) uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig });
+      kopNu = k.__sectie.kop; huidig = []; continue;
+    }
     if (k && k.__liggend) {
-      uit.push({ properties: staand, headers: kop(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
-      uit.push({ properties: liggend, headers: kop(), footers: voet(), children: k.__liggend });
+      uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
+      uit.push({ properties: liggend, headers: kopT(), footers: voet(), children: k.__liggend });
       huidig = [];
     } else huidig.push(k);
   }
-  uit.push({ properties: staand, headers: kop(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
+  uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
   return uit;
 }
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(UIT, b); console.log('ok', UIT); });

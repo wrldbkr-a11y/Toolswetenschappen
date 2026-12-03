@@ -146,3 +146,9 @@ De vaste figuur blijft staan; de interactieve figuur verdwijnt bij het afdrukken
 `_bron/kijk/kijkvragen.py` zet onder één figuur per deel een kijkvraag met een zinsbegin (taalsteun) en een antwoord om open te klappen.
 Inhoud: `_bron/kijk/kijkvragen_inhoud.py`. Draai dit als laatste, na de cursusbouw, `herhaal.py` en `_bron/dyn/dynamisch.py`.
 De Word-export neemt de vraag en het zinsbegin mee, het antwoord niet (`kijk-antw` wordt overgeslagen in extract.js).
+
+## Jaarcursussen in Word (één bestand per vak en jaar)
+1. `python3 -I _bron/word/beelden.py` maakt de iconen: het thema-icoon van de startpagina en per hoofdstuk een eigen icoon (`_bron/word/hfd_iconen.py`: elk icoon komt maar één keer voor per cursus).
+2. `python3 _bron/word/bouw_jaar.py [id ...]` bouwt per vak `Cursus_<Vak>_<jaar>_volledig_jaar(.docx|_leerkracht.docx)` in /home/claude/word.
+De indeling (thema's, hoofdstukken, welke delen van een cursuspagina bij welk hoofdstuk horen) komt uit `_bron/organizer/organizer_inhoud.py`.
+De opmaak staat in `maak_docx.js` (jaarmodus via `META.jaar`): titelpagina, inhoud, voorblad per thema, elk hoofdstuk een eigen sectie, en titels, inleidende zinnen, figuren en korte lijsten blijven bij wat volgt.
