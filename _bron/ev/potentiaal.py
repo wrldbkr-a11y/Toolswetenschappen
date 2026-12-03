@@ -22,6 +22,7 @@ def vervang(oud, nieuw):
 vervang('<title>Elektrisch veld</title>', '<title>Potentiaal</title>')
 vervang('<body data-hfd="3">', '<body data-hfd="4">')
 vervang('<h1>Elektrisch veld</h1>', '<h1>Potentiaal</h1>')
+vervang('Thema 1 · hoofdstuk 3</div>', 'Thema 1 · hoofdstuk 4</div>')
 s = re.sub(r'  <p class="sub">Veldlijnen, veldgrootheden[^\n]*</p>\n',
            '  <p class="sub">Van zwaarteveld naar elektrisch veld: veldsterkte, potentiële energie en potentiaal in een homogeen veld</p>\n',
            s, count=1)

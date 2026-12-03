@@ -109,6 +109,23 @@ table.t th{background:var(--panel-2);font-size:12.5px;color:var(--text-dim);}
 footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-dim);font-size:12px;}
 footer a{color:inherit;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 <header class="top">
@@ -129,7 +146,7 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="knoppen" id="m1k"><button class="btn on" data-v="een">Eén magneet</button><button class="btn" data-v="ns">N tegenover Z</button><button class="btn" data-v="nn">N tegenover N</button><button class="btn" data-v="aarde">Aarde</button></div>
       <div class="readout" id="r_m1"></div>
-      <div class="kader"><div class="kop">Onthoud</div>
+      <div class="kader" data-vak="ken"><div class="kop">Onthoud</div>
         <p>Een magneet heeft altijd een <b>noordpool (N)</b> en een <b>zuidpool (Z)</b>. Je kunt ze niet scheiden.</p>
         <p><b>Magnetische veldlijnen</b> geven in elk punt de richting van het veld: de richting waarin de noordpool van een kompasnaald wijst.</p>
         <p>Hoe <b>dichter</b> de veldlijnen, hoe <b>groter</b> de magnetische veldsterkte.</p></div>
@@ -146,7 +163,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="m2b">Uitwendig magnetisch veld <span id="m2bv"></span></label><input type="range" id="m2b" min="0" max="100" value="0"></div>
       <div class="knoppen" id="m2s"><button class="btn on" data-v="week">Week ijzer</button><button class="btn" data-v="staal">Staal</button></div>
       <div class="readout" id="r_m2"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Weissgebied:</b> een klein gebied in een ferromagnetisch materiaal waarin alle elektronenspins dezelfde richting hebben.</p>
         <p><b>Magnetische influentie:</b> een ferromagnetisch voorwerp wordt zelf magnetisch in een uitwendig magnetisch veld, doordat de weissgebieden zich richten.</p>
         <p><b>Ferromagnetisch materiaal:</b> ijzer, nikkel, kobalt en hun legeringen.</p></div>
@@ -166,7 +183,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="m3r">Afstand r tot de draad <span id="m3rv"></span></label><input type="range" id="m3r" min="1" max="10" value="4"></div>
       <div class="formule">B = μ₀ · I / (2π · r)</div>
       <div class="readout" id="r_m3"></div>
-      <div class="kader"><div class="kop">Rechterhandregel (rechte geleider)</div><p>Omklem de draad met je rechterhand, je <b>duim in de zin van de stroom</b>. Je <b>vingers</b> wijzen de zin van de veldlijnen aan.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Rechterhandregel (rechte geleider)</div><p>Omklem de draad met je rechterhand, je <b>duim in de zin van de stroom</b>. Je <b>vingers</b> wijzen de zin van de veldlijnen aan.</p></div>
     </div>
   </div>
 </section>
@@ -183,7 +200,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="m4k">Kern</label><select id="m4k"><option value="1">lucht (μr = 1)</option><option value="200">week ijzer (μr ≈ 200)</option></select></div>
       <div class="formule">B = μ₀ · μr · N · I / l</div>
       <div class="readout" id="r_m4"></div>
-      <div class="kader"><div class="kop">Definities</div><p><b>Magnetische inductie B:</b> de grootheid die de sterkte van het magnetisch veld weergeeft (in tesla, T).</p><p><b>Magnetische permeabiliteit μ = μ₀ · μr:</b> zegt hoe goed een stof het magnetisch veld versterkt. μ₀ = 4π · 10⁻⁷ T·m/A.</p><p><b>Rechterhandregel (spoel):</b> je vingers in de zin van de stroom door de windingen, je duim wijst naar de noordpool.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div><p><b>Magnetische inductie B:</b> de grootheid die de sterkte van het magnetisch veld weergeeft (in tesla, T).</p><p><b>Magnetische permeabiliteit μ = μ₀ · μr:</b> zegt hoe goed een stof het magnetisch veld versterkt. μ₀ = 4π · 10⁻⁷ T·m/A.</p><p><b>Rechterhandregel (spoel):</b> je vingers in de zin van de stroom door de windingen, je duim wijst naar de noordpool.</p></div>
     </div>
   </div>
 </section>
@@ -207,7 +224,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="k1l">Lengte l in het veld <span id="k1lv"></span></label><input type="range" id="k1l" min="5" max="50" step="5" value="20"></div>
       <div class="formule">F<sub>L</sub> = B · I · l · sin α</div>
       <div class="readout" id="r_k1"></div>
-      <div class="kader"><div class="kop">Richting van de lorentzkracht</div><p>Rechterhandregel: houd duim, wijsvinger en middelvinger loodrecht op elkaar. <b>Duim</b> = zin van de stroom <b>I</b> (of van v bij een positieve lading), <b>wijsvinger</b> = zin van <b>B</b>, <b>middelvinger</b> = zin van <b>F<sub>L</sub></b>. Bij een negatieve lading is F<sub>L</sub> tegengesteld. F<sub>L</sub> staat altijd loodrecht op I en op B.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Richting van de lorentzkracht</div><p>Rechterhandregel: houd duim, wijsvinger en middelvinger loodrecht op elkaar. <b>Duim</b> = zin van de stroom <b>I</b> (of van v bij een positieve lading), <b>wijsvinger</b> = zin van <b>B</b>, <b>middelvinger</b> = zin van <b>F<sub>L</sub></b>. Bij een negatieve lading is F<sub>L</sub> tegengesteld. F<sub>L</sub> staat altijd loodrecht op I en op B.</p></div>
     </div>
   </div>
 </section>
@@ -241,8 +258,8 @@ footer a{color:inherit;}
       <div class="formule">F<sub>L</sub> = q · v · B · sin α</div>
       <div class="formule">r = m · v / (q · B)</div>
       <div class="readout" id="r_k3"></div>
-      <div class="kader"><div class="kop">Rechterhandregel</div><p><b>Duim</b> = v (positieve lading), <b>wijsvinger</b> = B, <b>middelvinger</b> = F<sub>L</sub>. Voor een elektron draai je de zin van F<sub>L</sub> om.</p></div>
-      <div class="note">De lorentzkracht doet als <strong>middelpuntzoekende kracht</strong>: q · v · B = m · v² / r. De snelheid verandert van richting, niet van grootte.</div>
+      <div class="kader" data-vak="ken"><div class="kop">Rechterhandregel</div><p><b>Duim</b> = v (positieve lading), <b>wijsvinger</b> = B, <b>middelvinger</b> = F<sub>L</sub>. Voor een elektron draai je de zin van F<sub>L</sub> om.</p></div>
+      <div class="note" data-vak="ken">De lorentzkracht doet als <strong>middelpuntzoekende kracht</strong>: q · v · B = m · v² / r. De snelheid verandert van richting, niet van grootte.</div>
     </div>
   </div>
 </section>
@@ -278,7 +295,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="i1n">Windingen N <span id="i1nv"></span></label><input type="range" id="i1n" min="100" max="1000" step="100" value="500"></div>
       <div class="formule">U<sub>ind</sub> = − N · ΔΦ / Δt</div>
       <div class="readout" id="r_i1"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Magnetische flux Φ:</b> het aantal veldlijnen door een oppervlak: Φ = B · A · cos α (in weber, Wb).</p>
         <p><b>Wet van Faraday:</b> de inductiespanning is evenredig met het aantal windingen en met de snelheid waarmee de flux verandert.</p>
         <p><b>Wet van Lenz:</b> de inductiestroom werkt de oorzaak van zijn ontstaan <b>tegen</b>.</p></div>
@@ -310,7 +327,7 @@ footer a{color:inherit;}
       <div class="knoppen" id="i3m"><button class="btn" data-v="0">Zonder magneet</button><button class="btn on" data-v="1">Volle plaat</button><button class="btn" data-v="2">Plaat met spleten</button></div>
       <div class="knoppen"><button class="btn primary" id="i3go">↺ Loslaten</button></div>
       <div class="readout" id="r_i3"></div>
-      <div class="kader"><div class="kop">Wervelstromen</div><p>Kringvormige inductiestromen in een massief metalen voorwerp dat beweegt in een magnetisch veld, of dat in een veranderend magnetisch veld staat.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Wervelstromen</div><p>Kringvormige inductiestromen in een massief metalen voorwerp dat beweegt in een magnetisch veld, of dat in een veranderend magnetisch veld staat.</p></div>
     </div>
   </div>
   <div class="cards" id="c_i3" style="margin-top:16px"></div>
@@ -327,7 +344,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="i4b">Secundaire windingen N₂ <span id="i4bv"></span></label><input type="range" id="i4b" min="10" max="2000" step="10" value="50"></div>
       <div class="formule">U₁ / U₂ = N₁ / N₂</div>
       <div class="readout" id="r_i4"></div>
-      <div class="note">Een transformator werkt alleen met <strong>wisselspanning</strong>: bij gelijkspanning verandert de flux niet, dus er wordt niets geïnduceerd.</div>
+      <div class="note" data-vak="letop">Een transformator werkt alleen met <strong>wisselspanning</strong>: bij gelijkspanning verandert de flux niet, dus er wordt niets geïnduceerd.</div>
     </div>
   </div>
 </section>
@@ -340,9 +357,9 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="ctrl"><label for="i5w">Toerental <span id="i5wv"></span></label><input type="range" id="i5w" min="0" max="3" step="0.25" value="1"></div>
       <div class="readout" id="r_i5"></div>
-      <div class="kader"><div class="kop">Onderdelen van een generator</div><p><b>Magneet</b> (of elektromagneet) · <b>spoel</b> met windingen die draait (rotor) · <b>sleepringen</b> en <b>koolborstels</b> om de spanning af te nemen.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Onderdelen van een generator</div><p><b>Magneet</b> (of elektromagneet) · <b>spoel</b> met windingen die draait (rotor) · <b>sleepringen</b> en <b>koolborstels</b> om de spanning af te nemen.</p></div>
       <div class="note"><strong>Motor en generator</strong> zijn omgekeerde toestellen. Een motor zet <strong>elektrische energie om in bewegingsenergie</strong> (lorentzkracht). Een generator zet <strong>bewegingsenergie om in elektrische energie</strong> (inductie). In een centrale draait een turbine (door stoom, wind of water) de generator.</div>
-      <div class="note"><strong>Bijna alle elektriciteit</strong> komt uit generatoren: in kerncentrales, gascentrales, windmolens en waterkrachtcentrales draait een turbine een generator rond. <strong>Zonnepanelen</strong> (fotovoltaïsche cellen) werken <em>niet</em> met inductie: daar maakt licht rechtstreeks een spanning.</div>
+      <div class="note" data-vak="vb"><strong>Bijna alle elektriciteit</strong> komt uit generatoren: in kerncentrales, gascentrales, windmolens en waterkrachtcentrales draait een turbine een generator rond. <strong>Zonnepanelen</strong> (fotovoltaïsche cellen) werken <em>niet</em> met inductie: daar maakt licht rechtstreeks een spanning.</div>
     </div>
   </div>
 </section>

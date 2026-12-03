@@ -110,6 +110,23 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .tag.groen{background:var(--ok-bg);color:var(--ok-text);}
 .sort-item .keuzes{flex-wrap:wrap;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 
@@ -170,7 +187,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="s3-v-l"></label><input type="range" id="s3-v" min="40" max="100" step="5" value="100"></div>
         <div class="readout" id="s3-read"></div>
         <div class="note"><strong>Warmer</strong> → de deeltjes bewegen sneller → ze botsen vaker en harder → <strong>hogere druk</strong>.<br><strong>Kleiner volume</strong> → de deeltjes botsen vaker tegen de wand → <strong>hogere druk</strong>.</div>
-        <div class="note"><strong>Druk of kracht?</strong> Een kracht heeft een richting en duwt. Druk heeft <strong>geen richting</strong>: het zegt hoe groot de kracht is per m². Zeg dus niet „de luchtdruk duwt”, maar „de lucht duwt” of „de lucht oefent een kracht uit”. Die kracht staat altijd <strong>loodrecht</strong> op het oppervlak en is F = p · A.</div>
+        <div class="note" data-vak="letop"><strong>Druk of kracht?</strong> Een kracht heeft een richting en duwt. Druk heeft <strong>geen richting</strong>: het zegt hoe groot de kracht is per m². Zeg dus niet „de luchtdruk duwt”, maar „de lucht duwt” of „de lucht oefent een kracht uit”. Die kracht staat altijd <strong>loodrecht</strong> op het oppervlak en is F = p · A.</div>
       </div>
     </div>
   </section>
@@ -199,7 +216,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
       <div class="controls">
         <div class="ctrl-group"><label id="s5-p-l"></label><input type="range" id="s5-p" min="200" max="2500" step="50" value="1600"></div>
         <div class="readout" id="s5-read"></div>
-        <div class="note">Een open U-buis-manometer vergelijkt de gasdruk met de luchtdruk. Het vloeistofniveau is <strong>lager</strong> aan de kant met de <strong>grootste</strong> druk.</div>
+        <div class="note" data-vak="ken">Een open U-buis-manometer vergelijkt de gasdruk met de luchtdruk. Het vloeistofniveau is <strong>lager</strong> aan de kant met de <strong>grootste</strong> druk.</div>
       </div>
     </div>
     <h3 style="margin:26px 0 10px;font-size:1.15rem">Overdruk of onderdruk?</h3>
@@ -238,7 +255,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="s7-a2-l"></label><input type="range" id="s7-a2" min="50" max="500" step="50" value="200"></div>
         <div class="ctrl-row"><button class="btn primary" id="s7-duw">▼ Duw de kleine zuiger in</button><button class="btn" id="s7-reset">↻</button></div>
         <div class="readout" id="s7-read"></div>
-        <div class="note">Je wint aan kracht, maar je verliest aan afstand: de grote zuiger stijgt <strong>veel minder</strong> dan de kleine zuiger daalt. Toepassingen: autokrik, remmen van een auto, graafmachine.</div>
+        <div class="note" data-vak="letop">Je wint aan kracht, maar je verliest aan afstand: de grote zuiger stijgt <strong>veel minder</strong> dan de kleine zuiger daalt. Toepassingen: autokrik, remmen van een auto, graafmachine.</div>
       </div>
     </div>
   </section>
@@ -253,7 +270,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="formule">F<sub>A</sub> = ρ<sub>vl</sub> · g · V<sub>ondergedompeld</sub></div>
         <div class="ctrl-group"><label id="s8-d-l"></label><input type="range" id="s8-d" min="0" max="20" step="1" value="5"></div>
         <div class="readout" id="s8-read"></div>
-        <div class="note"><strong>Kenmerken van de archimedeskracht:</strong><br>· aangrijpingspunt: in het zwaartepunt van de verplaatste vloeistof<br>· richting: verticaal<br>· zin: naar boven<br>· grootte: het gewicht van de verplaatste vloeistof, F<sub>A</sub> = ρ<sub>vl</sub> · g · V</div>
+        <div class="note" data-vak="ken"><strong>Kenmerken van de archimedeskracht:</strong><br>· aangrijpingspunt: in het zwaartepunt van de verplaatste vloeistof<br>· richting: verticaal<br>· zin: naar boven<br>· grootte: het gewicht van de verplaatste vloeistof, F<sub>A</sub> = ρ<sub>vl</sub> · g · V</div>
       </div>
     </div>
   </section>
@@ -298,7 +315,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="formule">F<sub>A</sub> = ρ<sub>lucht</sub> · g · V<sub>ballon</sub></div>
         <div class="ctrl-group"><label id="s11-t-l"></label><input type="range" id="s11-t" min="20" max="120" step="5" value="60"></div>
         <div class="readout" id="s11-read"></div>
-        <div class="note">Ballon: V = 2500 m³, ballon + mand + passagiers: 600 kg. Buitenlucht: 20 °C, ρ = 1,20 kg/m³.</div>
+        <div class="note" data-vak="vb">Ballon: V = 2500 m³, ballon + mand + passagiers: 600 kg. Buitenlucht: 20 °C, ρ = 1,20 kg/m³.</div>
       </div>
     </div>
   </section>

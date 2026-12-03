@@ -135,6 +135,23 @@ canvas{display:block;width:100%;height:auto;}
 .playbtn.fout{background:#FBE6E3;border-color:#B3362B;color:#B3362B;}
 footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-dim);font-size:12px;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 
@@ -154,7 +171,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
     <div class="scene-head"><span class="num">1.1</span><h3>Lichtbronnen en donkere lichamen</h3></div>
     <p class="scene-sub">Een <strong>lichtbron</strong> zendt zelf licht uit. Een <strong>donker lichaam</strong> zendt zelf geen licht uit: je ziet het alleen als er licht op valt dat het weerkaatst. Klik bij elk voorwerp op het juiste antwoord.</p>
     <div class="sort-lijst" id="z1-lijst"></div>
-    <div class="note" style="margin-top:14px;max-width:760px"><strong>Let op:</strong> de maan en een spiegel lijken te schijnen, maar zenden zelf geen licht uit. Ze weerkaatsen het licht van de zon of van een lamp: het zijn <strong>donkere lichamen</strong>.</div>
+    <div class="note" style="margin-top:14px;max-width:760px" data-vak="letop" data-label="nee"><strong>Let op:</strong> de maan en een spiegel lijken te schijnen, maar zenden zelf geen licht uit. Ze weerkaatsen het licht van de zon of van een lamp: het zijn <strong>donkere lichamen</strong>.</div>
   </section>
 
   <section class="scene" id="z2" data-nr="1.2" data-title="Voortplanting en lichtbundels" data-cat="zien">
@@ -259,8 +276,8 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="row"><span class="sw" style="background:var(--rose)"></span>Weerkaatste straal</div>
           <div class="row"><span class="sw" style="background:var(--normal);border-top:2px dashed var(--normal)"></span>Normaal (⊥ op spiegel)</div>
         </div>
-        <div class="note"><strong>Twee wetten van weerkaatsing:</strong><br>1. de hoek van inval is even groot als de hoek van weerkaatsing (i = w);<br>2. de invallende lichtstraal, het invalspunt en de weerkaatste lichtstraal liggen in één vlak (het "vlak van inval"). Bekijk dit tweede punt interactief in 3D bij sectie 02.</div>
-        <div class="note">Een spiegel heeft een perfect glad oppervlak: alle stralen die evenwijdig invallen, blijven na weerkaatsing ook exact evenwijdig aan elkaar.</div>
+        <div class="note" data-vak="ken"><strong>Twee wetten van weerkaatsing:</strong><br>1. de hoek van inval is even groot als de hoek van weerkaatsing (i = w);<br>2. de invallende lichtstraal, het invalspunt en de weerkaatste lichtstraal liggen in één vlak (het "vlak van inval"). Bekijk dit tweede punt interactief in 3D bij sectie 02.</div>
+        <div class="note" data-vak="ken">Een spiegel heeft een perfect glad oppervlak: alle stralen die evenwijdig invallen, blijven na weerkaatsing ook exact evenwijdig aan elkaar.</div>
       </div>
     </div>
   </section>
@@ -302,7 +319,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Drie evenwijdige invallende stralen</div>
           <div class="row"><span class="sw" style="background:var(--rose)"></span>Weerkaatste stralen — nog steeds evenwijdig</div>
         </div>
-        <div class="note"><strong>Voorbeelden van vlakke oppervlakken:</strong> een spiegel, een rustig wateroppervlak, een glasplaat, gepolijst metaal, een gladde ijslaag.</div>
+        <div class="note" data-vak="vb" data-label="nee"><strong>Voorbeelden van vlakke oppervlakken:</strong> een spiegel, een rustig wateroppervlak, een glasplaat, gepolijst metaal, een gladde ijslaag.</div>
         <div class="note">Vergelijk dit met de volgende sectie: daar zie je wat er verandert wanneer het oppervlak niet glad is.</div>
       </div>
     </div>
@@ -319,7 +336,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Drie evenwijdige invallende stralen</div>
           <div class="row"><span class="sw" style="background:var(--rose)"></span>Weerkaatste stralen — verstrooid</div>
         </div>
-        <div class="note"><strong>Voorbeelden van onregelmatige oppervlakken:</strong> papier, een muur, kledij, mat hout, een asfaltweg, huid, een blad papier — de meeste dingen om je heen.</div>
+        <div class="note" data-vak="vb" data-label="nee"><strong>Voorbeelden van onregelmatige oppervlakken:</strong> papier, een muur, kledij, mat hout, een asfaltweg, huid, een blad papier — de meeste dingen om je heen.</div>
         <div class="note">Dit is de reden dat je de meeste voorwerpen om je heen kan zien vanuit élke hoek: ze weerkaatsen diffuus.</div>
       </div>
     </div>
@@ -344,7 +361,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <button class="playbtn secondary" id="s12-reset">↻ Reset</button>
         </div>
         <div class="readout" id="s12-read"></div>
-        <div class="note"><strong>De vijf kenmerken van het beeld bij een vlakke spiegel:</strong><br>1. <strong>virtueel</strong> (de verlengden snijden elkaar, niet de stralen zelf)<br>2. <strong>rechtop</strong><br>3. <strong>even groot</strong> als het voorwerp<br>4. <strong>even ver</strong> achter de spiegel als het voorwerp ervoor staat<br>5. <strong>gespiegeld</strong>: links en rechts zijn omgewisseld (symmetrisch t.o.v. de spiegel)</div>
+        <div class="note" data-vak="ken"><strong>De vijf kenmerken van het beeld bij een vlakke spiegel:</strong><br>1. <strong>virtueel</strong> (de verlengden snijden elkaar, niet de stralen zelf)<br>2. <strong>rechtop</strong><br>3. <strong>even groot</strong> als het voorwerp<br>4. <strong>even ver</strong> achter de spiegel als het voorwerp ervoor staat<br>5. <strong>gespiegeld</strong>: links en rechts zijn omgewisseld (symmetrisch t.o.v. de spiegel)</div>
         <div class="legend">
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Invallende stralen</div>
           <div class="row"><span class="sw" style="background:var(--rose)"></span>Weerkaatste stralen</div>
@@ -400,7 +417,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="num-field"><label>n ijl (bv. lucht)</label><input type="number" id="s4-n2" value="1.0" step="0.1" min="1.0" max="1.4"></div>
         </div>
         <div class="readout" id="s4-read"></div>
-        <div class="note"><strong>Zo verwoord je het:</strong> bij de overgang van een optisch <strong>dichte</strong> naar een optisch <strong>ijle</strong> middenstof breekt de lichtstraal <strong>van de normaal weg</strong>. De brekingshoek is <strong>groter</strong> dan de invalshoek.</div>
+        <div class="note" data-vak="ken"><strong>Zo verwoord je het:</strong> bij de overgang van een optisch <strong>dichte</strong> naar een optisch <strong>ijle</strong> middenstof breekt de lichtstraal <strong>van de normaal weg</strong>. De brekingshoek is <strong>groter</strong> dan de invalshoek.</div>
         <div class="legend">
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Invallende straal (in dichte middenstof)</div>
           <div class="row"><span class="sw" style="background:var(--cyan2)"></span>Gebroken straal (in ijle middenstof)</div>
@@ -425,7 +442,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="num-field"><label>n dicht (bv. water)</label><input type="number" id="s5-n2" value="1.33" step="0.01" min="1.1" max="2.5"></div>
         </div>
         <div class="readout" id="s5-read"></div>
-        <div class="note"><strong>Zo verwoord je het:</strong> bij de overgang van een optisch <strong>ijle</strong> naar een optisch <strong>dichte</strong> middenstof breekt de lichtstraal <strong>naar de normaal toe</strong>. De invalshoek is <strong>groter</strong> dan de brekingshoek. Valt de straal loodrecht in (invalshoek 0°), dan gaat ze rechtdoor.</div>
+        <div class="note" data-vak="ken"><strong>Zo verwoord je het:</strong> bij de overgang van een optisch <strong>ijle</strong> naar een optisch <strong>dichte</strong> middenstof breekt de lichtstraal <strong>naar de normaal toe</strong>. De invalshoek is <strong>groter</strong> dan de brekingshoek. Valt de straal loodrecht in (invalshoek 0°), dan gaat ze rechtdoor.</div>
         <div class="legend">
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Invallende straal (in ijle middenstof)</div>
           <div class="row"><span class="sw" style="background:var(--cyan2)"></span>Gebroken straal (in dichte middenstof)</div>
@@ -479,7 +496,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <div class="num-field"><label>n ijl</label><input type="number" id="s6-n2" value="1.0" step="0.1" min="1.0" max="1.4"></div>
         </div>
         <div class="readout" id="s6-read"></div>
-        <div class="note"><strong>Voorwaarden voor totale weerkaatsing:</strong><br>1. het licht gaat van een optisch <strong>dichte</strong> naar een optisch <strong>ijle</strong> middenstof;<br>2. de invalshoek is <strong>groter dan de grenshoek</strong>.</div>
+        <div class="note" data-vak="ken"><strong>Voorwaarden voor totale weerkaatsing:</strong><br>1. het licht gaat van een optisch <strong>dichte</strong> naar een optisch <strong>ijle</strong> middenstof;<br>2. de invalshoek is <strong>groter dan de grenshoek</strong>.</div>
         <div class="legend">
           <div class="row"><span class="sw" style="background:var(--amber)"></span>Invallende straal</div>
           <div class="row"><span class="sw" style="background:var(--cyan2)"></span>Gebroken straal (verdwijnt bij θc)</div>
@@ -568,7 +585,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <input type="range" id="s15-buur" min="60" max="300" value="170">
         </div>
         <div class="readout" id="s15-read"></div>
-        <div class="note"><strong>Proef met een tuinsproeier</strong><br>
+        <div class="note" data-vak="vb"><strong>Proef met een tuinsproeier</strong><br>
           1. Kies een zonnig moment met de zon laag (ochtend of late namiddag).<br>
           2. Ga met de <strong>zon in je rug</strong> staan.<br>
           3. Spuit een <strong>fijne nevel</strong> vóór je uit en zoek de regenboog.<br>
@@ -624,7 +641,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="s16-v-l">Voorwerpsafstand v</label><input type="range" id="s16-v" min="0" max="8" step="1" value="4"></div>
         <div class="ctrl-group"><label id="s16-g-l">Voorwerpsgrootte V</label><input type="range" id="s16-g" min="1" max="4" step="0.5" value="2"></div>
         <div class="readout" id="s16-read"></div>
-        <div class="note"><strong>Symbolen:</strong> V = grootte van het voorwerp, B = grootte van het beeld, v = voorwerpsafstand, b = beeldafstand (tot het optisch middelpunt).<br><strong>Omvormen:</strong> B = N · V &nbsp;·&nbsp; V = B / N &nbsp;·&nbsp; b = N · v &nbsp;·&nbsp; v = b / N</div>
+        <div class="note" data-vak="ken"><strong>Symbolen:</strong> V = grootte van het voorwerp, B = grootte van het beeld, v = voorwerpsafstand, b = beeldafstand (tot het optisch middelpunt).<br><strong>Omvormen:</strong> B = N · V &nbsp;·&nbsp; V = B / N &nbsp;·&nbsp; b = N · v &nbsp;·&nbsp; v = b / N</div>
       </div>
     </div>
   </section>

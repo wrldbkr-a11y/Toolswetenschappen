@@ -144,10 +144,28 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .sel{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;}
 .note a{color:var(--accent);font-weight:600;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 
 <header class="top">
+  <div class="eyebrow" style="font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px">Fysica 5de jaar · Thema 1 · hoofdstuk 1</div>
   <h1>Ladingen en elektrostatica</h1>
   <p class="intro"><strong>Waar komt lading vandaan, en hoe laad je een voorwerp?</strong> Ontdek de elementaire lading, het verschil tussen geleiders en isolatoren, laden door wrijving en influentie, en toepassingen zoals bliksem, het kopieerapparaat en het swifferdoekje.</p>
   <nav id="catnav" class="catnav"></nav>
@@ -165,7 +183,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="l1-Z-l">Element</label><input type="range" id="l1-Z" min="1" max="11" step="1" value="3"></div>
         <div class="ctrl-row"><button class="btn" id="l1-min">− elektron wegnemen</button><button class="btn" id="l1-plus">+ elektron toevoegen</button></div>
         <div class="readout" id="l1-read"></div>
-        <div class="note"><strong>Elementaire lading:</strong> e = 1,6 · 10<sup>−19</sup> C. Dat is de lading van één proton (+e) of één elektron (−e). Elke lading is een veelvoud van e: <strong>Q = n · e</strong>.</div>
+        <div class="note" data-vak="ken"><strong>Elementaire lading:</strong> e = 1,6 · 10<sup>−19</sup> C. Dat is de lading van één proton (+e) of één elektron (−e). Elke lading is een veelvoud van e: <strong>Q = n · e</strong>.</div>
       </div>
     </div>
   </section>

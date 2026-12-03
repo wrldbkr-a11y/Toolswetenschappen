@@ -109,6 +109,23 @@ table.t th{background:var(--panel-2);font-size:12.5px;color:var(--text-dim);}
 footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-dim);font-size:12px;}
 footer a{color:inherit;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 <header class="top">
@@ -129,11 +146,11 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="ctrl"><label for="e1w">Wrijven <span id="e1wv"></span></label><input type="range" id="e1w" min="0" max="6" value="0"></div>
       <div class="readout" id="r_e1"></div>
-      <div class="kader"><div class="kop">Onthoud</div>
+      <div class="kader" data-vak="ken"><div class="kop">Onthoud</div>
         <p>Een voorwerp met een <b>teveel aan elektronen</b> is <b>negatief</b> geladen, met een <b>tekort</b> is het <b>positief</b> geladen.</p>
         <p><b>Gelijke ladingen stoten af, ongelijke ladingen trekken aan.</b></p>
         <p>De eenheid van lading is de <b>coulomb (C)</b>. Eén elektron heeft een lading van −1,6 · 10⁻¹⁹ C.</p></div>
-      <div class="note">Alleen <strong>elektronen</strong> verplaatsen. De protonen zitten vast in de kern.</div>
+      <div class="note" data-vak="letop">Alleen <strong>elektronen</strong> verplaatsen. De protonen zitten vast in de kern.</div>
     </div>
   </div>
 </section>
@@ -148,7 +165,7 @@ footer a{color:inherit;}
       <div class="knoppen" id="e2l"><button class="btn on" data-l="-">Staaf negatief</button><button class="btn" data-l="+">Staaf positief</button></div>
       <div class="ctrl"><label for="e2d">Afstand van de staaf <span id="e2dv"></span></label><input type="range" id="e2d" min="0" max="100" value="30"></div>
       <div class="readout" id="r_e2"></div>
-      <div class="kader"><div class="kop">Link met chemie</div><p>In een <b>metaal</b> zijn de valentie-elektronen niet gebonden aan één atoom: het zijn <b>vrije elektronen</b> (metaalbinding). Die kunnen door het hele voorwerp bewegen. In een <b>isolator</b> zitten alle elektronen vast in hun atomen of moleculen.</p></div>
+      <div class="kader" data-vak="vk"><div class="kop">Link met chemie</div><p>In een <b>metaal</b> zijn de valentie-elektronen niet gebonden aan één atoom: het zijn <b>vrije elektronen</b> (metaalbinding). Die kunnen door het hele voorwerp bewegen. In een <b>isolator</b> zitten alle elektronen vast in hun atomen of moleculen.</p></div>
     </div>
   </div>
 </section>
@@ -164,7 +181,7 @@ footer a{color:inherit;}
       <div class="formule">U = E / Q</div>
       <div class="omvorm"><div>U = E / Q</div><div>E = U · Q</div><div>Q = E / U</div></div>
       <div class="readout" id="r_e3"></div>
-      <div class="kader"><div class="kop">Elektrische spanning U</div><p>De energie die een spanningsbron aan elke coulomb lading meegeeft. Eenheid: <b>volt (V)</b>, 1 V = 1 J/C.</p><p>Een <b>gelijkspanningsbron</b> heeft een vaste <b>pluspool</b> en <b>minpool</b>: de ladingen stromen altijd in dezelfde richting.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Elektrische spanning U</div><p>De energie die een spanningsbron aan elke coulomb lading meegeeft. Eenheid: <b>volt (V)</b>, 1 V = 1 J/C.</p><p>Een <b>gelijkspanningsbron</b> heeft een vaste <b>pluspool</b> en <b>minpool</b>: de ladingen stromen altijd in dezelfde richting.</p></div>
     </div>
   </div>
 </section>
@@ -181,7 +198,7 @@ footer a{color:inherit;}
       <div class="formule">I = Q / Δt</div>
       <div class="omvorm"><div>I = Q / Δt</div><div>Q = I · Δt</div><div>Δt = Q / I</div></div>
       <div class="readout" id="r_e4"></div>
-      <div class="kader"><div class="kop">Stroomsterkte I</div><p>De hoeveelheid lading die per seconde door een doorsnede van een geleider stroomt. Eenheid: <b>ampère (A)</b>, 1 A = 1 C/s.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Stroomsterkte I</div><p>De hoeveelheid lading die per seconde door een doorsnede van een geleider stroomt. Eenheid: <b>ampère (A)</b>, 1 A = 1 C/s.</p></div>
     </div>
   </div>
 </section>
@@ -195,7 +212,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label>Ampèremeter</label><div class="knoppen" id="e5a"><button class="btn on" data-v="s">in serie</button><button class="btn" data-v="p">in parallel</button></div></div>
       <div class="ctrl"><label>Voltmeter</label><div class="knoppen" id="e5v"><button class="btn on" data-v="p">in parallel</button><button class="btn" data-v="s">in serie</button></div></div>
       <div class="readout" id="r_e5"></div>
-      <div class="kader"><div class="kop">Elektrische weerstand R</div><p>De mate waarin een component de stroom tegenwerkt. Eenheid: <b>ohm (Ω)</b>.</p><p>Een <b>ampèremeter</b> heeft een heel kleine weerstand en sluit je <b>in serie</b> aan. Een <b>voltmeter</b> heeft een heel grote weerstand en sluit je <b>in parallel</b> aan.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Elektrische weerstand R</div><p>De mate waarin een component de stroom tegenwerkt. Eenheid: <b>ohm (Ω)</b>.</p><p>Een <b>ampèremeter</b> heeft een heel kleine weerstand en sluit je <b>in serie</b> aan. Een <b>voltmeter</b> heeft een heel grote weerstand en sluit je <b>in parallel</b> aan.</p></div>
     </div>
   </div>
 </section>
@@ -212,7 +229,7 @@ footer a{color:inherit;}
       <div class="formule">R = U / I</div>
       <div class="omvorm"><div>R = U / I</div><div>U = R · I</div><div>I = U / R</div></div>
       <div class="readout" id="r_e6"></div>
-      <div class="kader"><div class="kop">Definities</div><p><b>Wet van Ohm:</b> bij een constante temperatuur is de stroomsterkte door een geleider recht evenredig met de spanning erover. De verhouding U / I is de weerstand R.</p><p><b>Geleidbaarheid G:</b> het omgekeerde van de weerstand, G = 1 / R. Eenheid: <b>siemens (S)</b>. Hoe groter G, hoe beter de component geleidt.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div><p><b>Wet van Ohm:</b> bij een constante temperatuur is de stroomsterkte door een geleider recht evenredig met de spanning erover. De verhouding U / I is de weerstand R.</p><p><b>Geleidbaarheid G:</b> het omgekeerde van de weerstand, G = 1 / R. Eenheid: <b>siemens (S)</b>. Hoe groter G, hoe beter de component geleidt.</p></div>
     </div>
   </div>
 </section>
@@ -225,7 +242,7 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="knoppen" id="e7k"></div>
       <div class="readout" id="r_e7"></div>
-      <div class="kader"><div class="kop">Joule-effect</div><p>Als er stroom door een geleider gaat, wordt die <b>warm</b>: elektrische energie wordt omgezet in thermische energie.</p><p><b>Gewenst:</b> waterkoker, broodrooster, verwarming. <b>Ongewenst:</b> lampen, computers, elektrische leidingen.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Joule-effect</div><p>Als er stroom door een geleider gaat, wordt die <b>warm</b>: elektrische energie wordt omgezet in thermische energie.</p><p><b>Gewenst:</b> waterkoker, broodrooster, verwarming. <b>Ongewenst:</b> lampen, computers, elektrische leidingen.</p></div>
     </div>
   </div>
   <div class="cards" id="c_e7" style="margin-top:16px"></div>
@@ -243,7 +260,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="e8r2">R₂ <span id="e8r2v"></span></label><input type="range" id="e8r2" min="1" max="50" value="20"></div>
       <div class="ctrl"><label for="e8r3">R₃ (0 = geen derde weerstand) <span id="e8r3v"></span></label><input type="range" id="e8r3" min="0" max="50" value="0"></div>
       <div class="readout" id="r_e8"></div>
-      <div class="kader"><div class="kop">Substitutieweerstand</div><p><b>Serie:</b> R<sub>s</sub> = R₁ + R₂ + R₃. De stroom is overal gelijk, de spanning verdeelt zich.</p><p><b>Parallel:</b> 1 / R<sub>s</sub> = 1 / R₁ + 1 / R₂ + 1 / R₃. De spanning is overal gelijk, de stroom verdeelt zich. R<sub>s</sub> is kleiner dan de kleinste weerstand.</p></div>
+      <div class="kader" data-vak="ken"><div class="kop">Substitutieweerstand</div><p><b>Serie:</b> R<sub>s</sub> = R₁ + R₂ + R₃. De stroom is overal gelijk, de spanning verdeelt zich.</p><p><b>Parallel:</b> 1 / R<sub>s</sub> = 1 / R₁ + 1 / R₂ + 1 / R₃. De spanning is overal gelijk, de stroom verdeelt zich. R<sub>s</sub> is kleiner dan de kleinste weerstand.</p></div>
     </div>
   </div>
 </section>

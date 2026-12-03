@@ -111,6 +111,23 @@ footer a{color:inherit;}
 .inv{font-family:var(--font);font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;width:100%;}
 .inv:disabled{background:var(--accent-soft);}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 <header class="top">
@@ -134,7 +151,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="w1b">Begintemperatuur rechts <span id="w1bv"></span></label><input type="range" id="w1b" min="-20" max="100" value="10"></div>
       <div class="knoppen"><button class="btn primary" id="w1go">▶ Contact maken</button><button class="btn" id="w1re">↺ Opnieuw</button></div>
       <div class="readout" id="r_w1"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Temperatuur:</b> een maat voor de gemiddelde bewegingsenergie van de deeltjes van een stof.</p>
         <p><b>Thermische energie:</b> de totale bewegingsenergie van alle deeltjes van een stof.</p>
         <p><b>Warmte Q:</b> de energie die overgaat van een warm naar een koud voorwerp door een temperatuurverschil (in J).</p>
@@ -152,11 +169,11 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="w1t">Temperatuur <span id="w1tv"></span></label><input type="range" id="w1t" min="-273" max="200" value="20"></div>
       <div class="formule">T = t + 273 &nbsp;·&nbsp; t = T − 273</div>
       <div class="readout" id="r_w1b"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Absolute nulpunt:</b> de laagst mogelijke temperatuur, 0 K = −273 °C. De deeltjes hebben dan de kleinste bewegingsenergie.</p>
         <p><b>Absolute temperatuur T:</b> de temperatuur in kelvin (K), gemeten vanaf het absolute nulpunt.</p>
         <p><b>Cohesiekracht:</b> de aantrekkingskracht tussen de deeltjes van dezelfde stof.</p></div>
-      <div class="note">Een temperatuur<strong>verschil</strong> is in °C en in K even groot: ΔT = 10 °C = 10 K.</div>
+      <div class="note" data-vak="letop">Een temperatuur<strong>verschil</strong> is in °C en in K even groot: ΔT = 10 °C = 10 K.</div>
     </div>
   </div>
 </section>
@@ -181,7 +198,7 @@ footer a{color:inherit;}
       <div class="formule">Q = c · m · ΔT</div>
       <div class="omvorm"><div>c = Q / (m · ΔT)</div><div>m = Q / (c · ΔT)</div><div>ΔT = Q / (c · m)</div></div>
       <div class="readout" id="r_w3"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Specifieke warmtecapaciteit c:</b> de warmte die nodig is om 1 kg van een stof 1 °C op te warmen (in J/(kg·°C)).</p>
         <p><b>Warmtecapaciteit C:</b> de warmte die nodig is om een voorwerp 1 °C op te warmen: C = c · m (in J/°C).</p></div>
     </div>
@@ -202,7 +219,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="w4t2">Temperatuur water <span id="w4t2v"></span></label><input type="range" id="w4t2" min="0" max="40" value="20"></div>
       <div class="formule">Q<sub>af</sub> = Q<sub>op</sub></div>
       <div class="readout" id="r_w4"></div>
-      <div class="note"><strong>Warmtebalans:</strong> in een geïsoleerd systeem is de afgestane warmte gelijk aan de opgenomen warmte. Dat is de wet van behoud van energie.</div>
+      <div class="note" data-vak="ken"><strong>Warmtebalans:</strong> in een geïsoleerd systeem is de afgestane warmte gelijk aan de opgenomen warmte. Dat is de wet van behoud van energie.</div>
     </div>
   </div>
 </section>
@@ -219,7 +236,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="f1q">Toegevoerde warmte Q <span id="f1qv"></span></label><input type="range" id="f1q" min="0" max="3100" step="10" value="200"></div>
       <div class="tek" style="border:none"><svg id="s_f1" viewBox="0 0 300 150"></svg></div>
       <div class="readout" id="r_f1"></div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Merkbare warmte:</b> warmte die de temperatuur van een stof doet veranderen. De deeltjes bewegen sneller of trager.</p>
         <p><b>Latente warmte:</b> warmte die een faseovergang veroorzaakt, zonder dat de temperatuur verandert. De afstand tussen de deeltjes verandert.</p></div>
     </div>
@@ -235,7 +252,7 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="readout" id="r_f2a">Klik op een pijl.</div>
       <div class="formule">Q = m · L</div>
-      <div class="kader"><div class="kop">Ijsblokjes in je drankje</div><p>Ijs van 0 °C in water. Het water staat warmte af, het ijs neemt warmte op om te <b>smelten</b> en daarna om <b>op te warmen</b>.</p></div>
+      <div class="kader" data-vak="vb"><div class="kop">Ijsblokjes in je drankje</div><p>Ijs van 0 °C in water. Het water staat warmte af, het ijs neemt warmte op om te <b>smelten</b> en daarna om <b>op te warmen</b>.</p></div>
       <div class="ctrl"><label for="f2i">Massa ijs (0 °C) <span id="f2iv"></span></label><input type="range" id="f2i" min="10" max="300" step="10" value="50"></div>
       <div class="ctrl"><label for="f2w">Massa water <span id="f2wv"></span></label><input type="range" id="f2w" min="100" max="500" step="10" value="300"></div>
       <div class="ctrl"><label for="f2t">Temperatuur water <span id="f2tv"></span></label><input type="range" id="f2t" min="5" max="40" value="25"></div>
@@ -254,7 +271,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="g1v">Volume V <span id="g1vv"></span></label><input type="range" id="g1v" min="0.5" max="3" step="0.1" value="2"></div>
       <div class="formule">p₁ · V₁ = p₂ · V₂</div>
       <div class="readout" id="r_g1"></div>
-      <div class="note">p en V zijn <strong>omgekeerd evenredig</strong>: halveer je het volume, dan verdubbelt de druk. De grafiek is een hyperbool.</div>
+      <div class="note" data-vak="ken">p en V zijn <strong>omgekeerd evenredig</strong>: halveer je het volume, dan verdubbelt de druk. De grafiek is een hyperbool.</div>
     </div>
   </div>
 </section>
@@ -267,7 +284,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="g2t">Temperatuur <span id="g2tv"></span></label><input type="range" id="g2t" min="-100" max="300" step="5" value="20"></div>
       <div class="formule">p₁ / T₁ = p₂ / T₂</div>
       <div class="readout" id="r_g2"></div>
-      <div class="note">Rechte door de oorsprong als je T in <strong>kelvin</strong> zet. Verleng je de rechte, dan wordt p = 0 bij 0 K (−273 °C).</div>
+      <div class="note" data-vak="letop">Rechte door de oorsprong als je T in <strong>kelvin</strong> zet. Verleng je de rechte, dan wordt p = 0 bij 0 K (−273 °C).</div>
     </div>
   </div>
 </section>
@@ -280,7 +297,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="g3t">Temperatuur <span id="g3tv"></span></label><input type="range" id="g3t" min="-100" max="300" step="5" value="20"></div>
       <div class="formule">V₁ / T₁ = V₂ / T₂</div>
       <div class="readout" id="r_g3"></div>
-      <div class="note">Een ballon in de diepvries krimpt, een fietsband in de zon zet uit (als de band nog kan rekken).</div>
+      <div class="note" data-vak="vb">Een ballon in de diepvries krimpt, een fietsband in de zon zet uit (als de band nog kan rekken).</div>
     </div>
   </div>
 </section>
@@ -304,7 +321,7 @@ footer a{color:inherit;}
     <div class="controls">
       <div class="formule">p · V / T = constant</div>
       <div class="formule">p · V = n · R · T</div>
-      <div class="kader"><div class="kop">Definities</div>
+      <div class="kader" data-vak="ken"><div class="kop">Definities</div>
         <p><b>Algemene gaswet:</b> p₁ · V₁ / T₁ = p₂ · V₂ / T₂ voor een vaste hoeveelheid gas.</p>
         <p><b>Ideale gaswet:</b> p · V = n · R · T met R = 8,31 J/(mol·K).</p>
         <p><b>Ideaal gas:</b> een model: de deeltjes hebben geen eigen volume en trekken elkaar niet aan. Een ideaal gas kan dus nooit condenseren.</p>

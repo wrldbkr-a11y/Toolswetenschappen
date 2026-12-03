@@ -107,6 +107,23 @@ table.tab td.nee{color:var(--flag-text);font-weight:700;}
 .sort-item .uitleg{flex-basis:100%;font-size:14px;color:var(--text);}
 footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-dim);font-size:12px;}
 </style>
+<!--vakken--><style>
+[data-vak]{position:relative}
+[data-vak="ken"]{background:#E8F5EC!important;border:0!important;border-left:4px solid #1F7A4A!important;border-radius:0 10px 10px 0!important}
+[data-vak="letop"]{background:#FFF7ED!important;border:0!important;border-left:4px solid #D97706!important;border-radius:0 10px 10px 0!important;color:inherit}
+[data-vak="vb"]{background:transparent!important;border:1.5px dashed #94A3B8!important;border-radius:10px!important}
+[data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
+[data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.kader[data-vak] .kop::before{display:inline}
+[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
+[data-vak][data-label="nee"]::before{content:none!important}
+[data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
+[data-vak="vk"]::before{content:none!important}
+.lpd{font-size:12px!important;opacity:.7}
+.lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
+</style><!--/vakken-->
 </head>
 <body>
 
@@ -134,7 +151,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <tr><th>gesloten</th><td class="ja">ja</td><td class="nee">nee</td></tr>
           <tr><th>geïsoleerd</th><td class="nee">nee</td><td class="nee">nee</td></tr>
         </table>
-        <div class="note"><strong>Open:</strong> stoom (materie) ontsnapt en warmte (energie) gaat naar binnen en naar buiten.<br><strong>Gesloten:</strong> het deksel houdt de stoom binnen, maar warmte gaat er nog door.<br><strong>Geïsoleerd:</strong> een goede thermosfles laat (bijna) geen warmte en geen materie door.</div>
+        <div class="note" data-vak="ken"><strong>Open:</strong> stoom (materie) ontsnapt en warmte (energie) gaat naar binnen en naar buiten.<br><strong>Gesloten:</strong> het deksel houdt de stoom binnen, maar warmte gaat er nog door.<br><strong>Geïsoleerd:</strong> een goede thermosfles laat (bijna) geen warmte en geen materie door.</div>
         <div class="legend" style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-dim)">
           <div style="display:flex;gap:8px;align-items:center"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><g fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"><path d="M2 3 Q5 0 8 3 T14 3 T20 3"/><path d="M2 8 Q5 5 8 8 T14 8 T20 8"/><path d="M2 13 Q5 10 8 13 T14 13 T20 13"/></g></svg><span>energie (warmte)</span></div>
           <div style="display:flex;gap:8px;align-items:center"><span style="width:16px;height:3px;background:var(--materie)"></span><span>materie (stoom)</span></div>
@@ -178,7 +195,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
       </div>
       <div class="controls">
         <div class="readout" id="s5-read"></div>
-        <div class="note"><strong>Energiebalans:</strong> toegevoerde energie = nuttige energie + niet-nuttige energie. Die niet-nuttige energie is bijna altijd <strong>thermische energie</strong> (warmte). Ze gaat niet verloren, maar je kan ze moeilijk nog gebruiken.</div>
+        <div class="note" data-vak="ken"><strong>Energiebalans:</strong> toegevoerde energie = nuttige energie + niet-nuttige energie. Die niet-nuttige energie is bijna altijd <strong>thermische energie</strong> (warmte). Ze gaat niet verloren, maar je kan ze moeilijk nog gebruiken.</div>
       </div>
     </div>
   </section>
@@ -228,8 +245,8 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="s7a-a-l"></label><input type="range" id="s7a-a" min="0" max="90" step="5" value="30"></div>
         <div class="ctrl-group"><label id="s7a-s-l"></label><input type="range" id="s7a-s" min="1" max="10" step="1" value="5"></div>
         <div class="readout" id="s7a-read"></div>
-        <div class="note"><strong>α = 0°:</strong> W = F · Δx (alle kracht helpt). <strong>α = 90°:</strong> W = 0, bv. je rugzak horizontaal dragen. <strong>α = 180°:</strong> W = −F · Δx, bv. wrijving of remmen neemt energie weg.<br>Omvormen: F = W / (Δx · cos α) &nbsp;·&nbsp; Δx = W / (F · cos α)</div>
-        <div class="note"><strong>Arbeid-energietheorema.</strong> De arbeid van de <b>resulterende kracht</b> is gelijk aan de verandering van de kinetische energie: <b>W<sub>res</sub> = ΔE<sub>kin</sub> = E<sub>kin,eind</sub> − E<sub>kin,begin</sub></b>.<br>Een tram trekt op aan de halte: W<sub>res</sub> &gt; 0, de tram gaat sneller. De tram remt: W<sub>res</sub> &lt; 0, de tram vertraagt.</div>
+        <div class="note" data-vak="ken"><strong>α = 0°:</strong> W = F · Δx (alle kracht helpt). <strong>α = 90°:</strong> W = 0, bv. je rugzak horizontaal dragen. <strong>α = 180°:</strong> W = −F · Δx, bv. wrijving of remmen neemt energie weg.<br>Omvormen: F = W / (Δx · cos α) &nbsp;·&nbsp; Δx = W / (F · cos α)</div>
+        <div class="note" data-vak="ken"><strong>Arbeid-energietheorema.</strong> De arbeid van de <b>resulterende kracht</b> is gelijk aan de verandering van de kinetische energie: <b>W<sub>res</sub> = ΔE<sub>kin</sub> = E<sub>kin,eind</sub> − E<sub>kin,begin</sub></b>.<br>Een tram trekt op aan de halte: W<sub>res</sub> &gt; 0, de tram gaat sneller. De tram remt: W<sub>res</sub> &lt; 0, de tram vertraagt.</div>
       </div>
     </div>
   </section>
@@ -246,7 +263,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label id="s7z-m-l"></label><input type="range" id="s7z-m" min="1" max="10" step="0.5" value="5"></div>
         <div class="ctrl-group"><label id="s7z-d-l"></label><input type="range" id="s7z-d" min="0.5" max="3" step="0.1" value="1.5"></div>
         <div class="readout" id="s7z-read"></div>
-        <div class="note"><strong>Let op:</strong> de zwaartekracht verandert niet, de verplaatsing wel. Omhoog: W<sub>z</sub> = −m · g · h. Omlaag: W<sub>z</sub> = +m · g · h. Horizontaal: W<sub>z</sub> = 0.</div>
+        <div class="note" data-vak="letop" data-label="nee"><strong>Let op:</strong> de zwaartekracht verandert niet, de verplaatsing wel. Omhoog: W<sub>z</sub> = −m · g · h. Omlaag: W<sub>z</sub> = +m · g · h. Horizontaal: W<sub>z</sub> = 0.</div>
       </div>
     </div>
   </section>
@@ -262,7 +279,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-row"><button class="btn" data-f="0">niet trappen</button><button class="btn" data-f="40">40 N</button><button class="btn" data-f="60">60 N</button></div>
         <button class="btn primary" id="s7k-play">▶ Fiets 50 m</button>
         <div class="readout" id="s7k-read"></div>
-        <div class="note"><strong>Ken dit:</strong> het teken van de arbeid zegt of een kracht energie <strong>in</strong> het voorwerp stopt (+) of eruit haalt (−). De <strong>som</strong> bepaalt wat er met de snelheid gebeurt. De energie die de wind weghaalt, verdwijnt niet: ze gaat naar de lucht.</div>
+        <div class="note" data-vak="ken" data-label="nee"><strong>Ken dit:</strong> het teken van de arbeid zegt of een kracht energie <strong>in</strong> het voorwerp stopt (+) of eruit haalt (−). De <strong>som</strong> bepaalt wat er met de snelheid gebeurt. De energie die de wind weghaalt, verdwijnt niet: ze gaat naar de lucht.</div>
       </div>
     </div>
   </section>
@@ -293,7 +310,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label>Toestel</label><select id="s8-toestel"></select></div>
         <div class="ctrl-group"><label id="s8-t-l"></label><input type="range" id="s8-t" min="1" max="120" step="1" value="10"></div>
         <div class="readout" id="s8-read"></div>
-        <div class="note">Omvormen: <strong>P = E / Δt</strong> &nbsp;·&nbsp; <strong>E = P · Δt</strong> &nbsp;·&nbsp; <strong>Δt = E / P</strong></div>
+        <div class="note" data-vak="ken">Omvormen: <strong>P = E / Δt</strong> &nbsp;·&nbsp; <strong>E = P · Δt</strong> &nbsp;·&nbsp; <strong>Δt = E / P</strong></div>
       </div>
     </div>
   </section>
@@ -312,8 +329,8 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="formule" style="text-align:left;line-height:1.9">E<sub>grav</sub> = m · g · h<br>E<sub>kin</sub> = ½ · m · v²</div>
         <div class="formule" style="text-align:left;line-height:1.9;border-color:#1F7A4A">Behoud van energie<br><span style="color:#1F7A4A">E<sub>begin</sub> = E<sub>eind</sub></span><br>E<sub>grav,1</sub> + E<sub>kin,1</sub> = E<sub>grav,2</sub> + E<sub>kin,2</sub><br><span style="font-weight:500;font-size:14px">Met wrijving: E<sub>begin</sub> = E<sub>eind</sub> + E<sub>therm</sub></span></div>
         <div class="readout" id="be_read"></div>
-        <div class="note"><strong>Wet van behoud van energie:</strong> energie gaat nooit verloren en ontstaat nooit uit het niets. Ze wordt alleen omgezet van de ene vorm in de andere. In een geïsoleerd systeem blijft de totale energie constant.</div>
-        <div class="note"><strong>Energiedissipatie:</strong> het verlies aan nuttige energie. Die energie verdwijnt niet, maar wordt omgezet in een vorm die je niet kunt gebruiken, meestal thermische energie.</div>
+        <div class="note" data-vak="ken"><strong>Wet van behoud van energie:</strong> energie gaat nooit verloren en ontstaat nooit uit het niets. Ze wordt alleen omgezet van de ene vorm in de andere. In een geïsoleerd systeem blijft de totale energie constant.</div>
+        <div class="note" data-vak="ken"><strong>Energiedissipatie:</strong> het verlies aan nuttige energie. Die energie verdwijnt niet, maar wordt omgezet in een vorm die je niet kunt gebruiken, meestal thermische energie.</div>
       </div>
     </div>
   </section>
@@ -332,7 +349,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-row"><button class="btn primary" id="sk_go">▶ Start</button><button class="btn" id="sk_reset">↺ Opnieuw</button><button class="btn" id="sk_traag">Traag</button></div>
         <div class="formule" style="text-align:left;line-height:1.9;border-color:#1F7A4A">Behoud van energie<br><span style="color:#1F7A4A">E<sub>begin</sub> = E<sub>eind</sub></span><br>m · g · H + ½ · m · v<sub>0</sub>² = m · g · h + ½ · m · v² + E<sub>therm</sub></div>
         <div class="readout" id="sk_read"></div>
-        <div class="note"><strong>Ken dit:</strong> E<sub>tot</sub> = E<sub>grav</sub> + E<sub>kin</sub> + E<sub>therm</sub> blijft altijd gelijk. De wrijvingskracht zet energie om in thermische energie: E<sub>therm</sub> = F<sub>w</sub> · Δx.</div>
+        <div class="note" data-vak="ken" data-label="nee"><strong>Ken dit:</strong> E<sub>tot</sub> = E<sub>grav</sub> + E<sub>kin</sub> + E<sub>therm</sub> blijft altijd gelijk. De wrijvingskracht zet energie om in thermische energie: E<sub>therm</sub> = F<sub>w</sub> · Δx.</div>
         <div class="note" style="font-size:13px">We verwaarlozen de luchtweerstand. De hoogte h meten we aan de onderkant van het skateboard.</div>
       </div>
     </div>
@@ -376,7 +393,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label>Toestel</label><select id="s9-toestel"></select></div>
         <div class="ctrl-group"><label id="s9-e-l"></label><input type="range" id="s9-e" min="100" max="2000" step="100" value="1000"></div>
         <div class="readout" id="s9-read"></div>
-        <div class="note">Het rendement is altijd <strong>kleiner dan 100 %</strong>. Je mag ook met vermogens rekenen: <strong>η = P<sub>nuttig</sub> / P<sub>toegevoerd</sub> · 100 %</strong>.</div>
+        <div class="note" data-vak="ken">Het rendement is altijd <strong>kleiner dan 100 %</strong>. Je mag ook met vermogens rekenen: <strong>η = P<sub>nuttig</sub> / P<sub>toegevoerd</sub> · 100 %</strong>.</div>
       </div>
     </div>
   </section>
