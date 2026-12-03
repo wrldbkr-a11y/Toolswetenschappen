@@ -23,7 +23,7 @@
     --bg-grid:rgba(29,42,54,.05);
     --f1:#2563eb;      /* eerste kracht */
     --f2:#059669;      /* tweede kracht */
-    --fr:#dc2626;      /* resultante / eerste component */
+    --fr:#dc2626;      /* resulterende kracht / eerste component */
     --fb:#7c3aed;      /* tweede component */
     --helper:#94a3b8;  /* hulplijnen */
     --axis:#b7c0d1;
@@ -513,7 +513,7 @@ const TOPICS = {
   group:'1', groupTitle:'2.3 · Samenstellen — zelfde richting', badge:'2.3',
   title:'Krachten met dezelfde zin',
   method:'Kop-staartmethode',
-  intro:'Twee krachten grijpen aan in hetzelfde punt en werken langs dezelfde rechte, in dezelfde zin. Om de resultante te construeren, verschuif je één kracht evenwijdig met zichzelf tot ze in het verlengde van de andere ligt (kop-staartmethode).',
+  intro:'Twee krachten grijpen aan in hetzelfde punt en werken langs dezelfde rechte, in dezelfde zin. Om de resulterende kracht te construeren, verschuif je één kracht evenwijdig met zichzelf tot ze in het verlengde van de andere ligt (kop-staartmethode).',
   gen(){
     const F1 = randInt(4,6), F2 = randInt(2,F1-1), th = randChoice([0,18,-14,26]); // F₂ is altijd de kleinste
     const p1 = polar(F1, th);
@@ -528,9 +528,9 @@ const TOPICS = {
           {t:'vec', from:{x:0,y:0}, to:d.p1, color:'var(--f2)', colorId:'f2', label:`F₁ (${d.F1} N)`, normalAngle:d.th, side:1},
           {t:'vec', from:{x:0,y:0}, to:d.p2given, color:'var(--f1)', colorId:'f1', label:`F₂ (${d.F2} N)`, normalAngle:d.th, side:-1}
         ] },
-      { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resultante.`,
+      { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resulterende kracht.`,
         add:[ {t:'helper', from:d.p2given, to:d.p2} ] },
-      { text:`Verbind de staart van <span class="vn">F</span>₁ met het einde van de hulplijn. Dat is de resultante <b><span class="vn">F</span>r</b> — teken ze in een andere kleur.`,
+      { text:`Verbind de staart van <span class="vn">F</span>₁ met het einde van de hulplijn. Dat is de resulterende kracht <b><span class="vn">F</span>r</b> — teken ze in een andere kleur.`,
         add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1, offPx:7} ] },
       { text:`Omdat beide krachten dezelfde zin hebben, tel je gewoon de groottes op: <b>Fr = F₁ + F₂</b>. Richting van Fr = richting van F₁ en F₂.`, add:[] },
     ];
@@ -557,7 +557,7 @@ const TOPICS = {
           {t:'vec', from:{x:0,y:0}, to:d.p1, color:'var(--f1)', colorId:'f1', label:`F₁ (${d.F1} N)`, normalAngle:d.th, side:1},
           {t:'vec', from:{x:0,y:0}, to:d.p2given, color:'var(--f2)', colorId:'f2', label:`F₂ (${d.F2} N)`, normalAngle:d.th, side:-1}
         ] },
-      { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resultante.`,
+      { text:`Teken vanaf de <b>kop van F₂</b> een <b>hulplijn</b> (stippellijn): evenwijdig aan F₁ en even lang. Je verschuift F₂ immers over exact de vector F₁ — het einde van deze hulplijn is de kop van de resulterende kracht.`,
         add:[ {t:'helper', from:d.p2given, to:d.p2} ] },
       { text:`Verbind de staart van <span class="vn">F</span>₁ met het einde van de hulplijn: dat is <b><span class="vn">F</span>r</b>. Merk op dat Fr korter is dan F₁ alleen.`,
         add:[ {t:'vec', from:{x:0,y:0}, to:d.p2, color:'var(--fr)', colorId:'fr', label:`Fr`, normalAngle:d.th, side:-1, offPx:7} ] },
@@ -571,7 +571,7 @@ const TOPICS = {
   group:'2', groupTitle:'2.3 · Samenstellen — verschillende richting', badge:'2.3',
   title:'Loodrecht op elkaar staande krachten',
   method:'Parallellogrammethode',
-  intro:'Beide krachten grijpen aan in hetzelfde punt en staan loodrecht op elkaar. Je vult het parallellogram (hier een rechthoek) aan met gestippelde hulplijnen; de diagonaal is de resultante.',
+  intro:'Beide krachten grijpen aan in hetzelfde punt en staan loodrecht op elkaar. Je vult het parallellogram (hier een rechthoek) aan met gestippelde hulplijnen; de diagonaal is de resulterende kracht.',
   gen(){
     const [F1,F2,H] = randChoice(TRIPLES);
     const p1 = polar(F1,0), p2 = polar(F2,90), P = add(p1,p2);
@@ -589,7 +589,7 @@ const TOPICS = {
         add:[ {t:'helper', from:d.p1, to:d.P}, {t:'geo', through:{x:(d.p1.x+d.P.x)/2,y:(d.p1.y+d.P.y)/2}, angle:90, side:1} ] },
       { text:`Teken vanuit de <b>kop van <span class="vn">F</span>₂</b> een stippellijn evenwijdig aan <span class="vn">F</span>₁, op dezelfde manier met de geodriehoek. Beide hulplijnen snijden elkaar in punt P — het parallellogram (hier een rechthoek) is compleet.`,
         add:[ {t:'helper', from:d.p2, to:d.P}, {t:'geo', through:{x:(d.p2.x+d.P.x)/2,y:(d.p2.y+d.P.y)/2}, angle:0, side:-1}, {t:'point', at:d.P, label:'P'} ] },
-      { text:`Teken de <b>resultante <span class="vn">F</span>r</b> van O naar P, in een andere kleur — dit is de diagonaal.`,
+      { text:`Teken de <b>resulterende kracht <span class="vn">F</span>r</b> van O naar P, in een andere kleur — dit is de diagonaal.`,
         add:[ {t:'vec', from:{x:0,y:0}, to:d.P, color:'var(--fr)', colorId:'fr', label:'Fr'} ] },
       { text:`Omdat <span class="vn">F</span>₁ en <span class="vn">F</span>₂ loodrecht staan, vorm je een rechthoekige driehoek: bereken Fr met de <b>stelling van Pythagoras</b>.`, add:[] },
     ];
@@ -601,7 +601,7 @@ const TOPICS = {
   group:'2', groupTitle:'2.3 · Samenstellen — verschillende richting', badge:'2.3',
   title:'Niet-loodrecht op elkaar staande krachten',
   method:'Parallellogrammethode',
-  intro:'Dezelfde methode als bij 2.1, maar nu staan de krachten onder een willekeurige hoek. Het parallellogram is nu een "scheef" viervlak — de constructiestappen blijven identiek.',
+  intro:'Dezelfde methode als bij 2.1, maar nu staan de krachten onder een willekeurige hoek. Het parallellogram is nu scheef, maar de stappen blijven dezelfde.',
   gen(){
     const F1=randInt(3,5), F2=randInt(3,5), th1=randChoice([0,10,-10]);
     const delta=randChoice([50,60,70,100,110]), th2=th1+delta;
@@ -621,12 +621,12 @@ const TOPICS = {
         add:[ {t:'helper', from:d.p1, to:d.P}, {t:'geo', through:{x:(d.p1.x+d.P.x)/2,y:(d.p1.y+d.P.y)/2}, angle:d.th2, side:1} ] },
       { text:`Teken vanuit de <b>kop van <span class="vn">F</span>₂</b> een stippellijn evenwijdig aan <span class="vn">F</span>₁, opnieuw met behulp van de geodriehoek. Het snijpunt P sluit het parallellogram.`,
         add:[ {t:'helper', from:d.p2, to:d.P}, {t:'geo', through:{x:(d.p2.x+d.P.x)/2,y:(d.p2.y+d.P.y)/2}, angle:d.th1, side:-1}, {t:'point', at:d.P, label:'P'} ] },
-      { text:`Teken de <b>resultante <span class="vn">F</span>r</b> van O naar P (de diagonaal), in een andere kleur.`,
+      { text:`Teken de <b>resulterende kracht <span class="vn">F</span>r</b> van O naar P (de diagonaal), in een andere kleur.`,
         add:[ {t:'vec', from:{x:0,y:0}, to:d.P, color:'var(--fr)', colorId:'fr', label:'Fr'} ] },
-      { text:`Lees Fr grafisch af op schaal. Wil je het exact berekenen, gebruik dan de <b>cosinusregel</b> met de hoek tussen <span class="vn">F</span>₁ en <span class="vn">F</span>₂.`, add:[] },
+      { text:`Meet de lengte van <span class="vn">F</span>r met je lat en reken om met de <b>schaal</b>.`, add:[] },
     ];
   },
-  summary(d){ return `Fr² = F₁² + F₂² + 2·F₁·F₂·cos(${d.delta}°) = (${d.F1} N)² + (${d.F2} N)² + 2·${d.F1} N·${d.F2} N·cos(${d.delta}°)<span class="formula">Fr ≈ ${fmt(d.Fr)} N</span>`; }
+  summary(d){ return `Fr gemeten met de schaal<span class="formula">Fr ≈ ${fmt(d.Fr)} N</span>`; }
 },
 
 '3.1': {
@@ -658,10 +658,10 @@ const TOPICS = {
       { text:`Teken <b><span class="vn">F</span>x</b> (O tot het snijpunt op de x-as) en <b><span class="vn">F</span>y</b> (O tot het snijpunt op de y-as), elk in hun eigen kleur.`,
         add:[ {t:'vec', from:{x:0,y:0}, to:d.footX, color:'var(--fr)', colorId:'fr', label:`Fx`},
               {t:'vec', from:{x:0,y:0}, to:d.footY, color:'var(--fb)', colorId:'fb', label:`Fy`} ] },
-      { text:`Bereken de componenten met goniometrie: <b>Fx = F·cos θ</b> en <b>Fy = F·sin θ</b>.`, add:[] },
+      { text:`Meet de lengte van <span class="vn">F</span>x en <span class="vn">F</span>y met je lat en reken om met de <b>schaal</b>.`, add:[] },
     ];
   },
-  summary(d){ return `Fx = F·cos ${Math.round(d.relTh)}° = ${d.F} N · cos ${Math.round(d.relTh)}° &nbsp;·&nbsp; Fy = F·sin ${Math.round(d.relTh)}° = ${d.F} N · sin ${Math.round(d.relTh)}°<span class="formula">Fx = ${fmt(d.Fx)} N &nbsp; Fy = ${fmt(d.Fy)} N</span>`; }
+  summary(d){ return `Fx en Fy gemeten met de schaal<span class="formula">Fx = ${fmt(d.Fx)} N &nbsp; Fy = ${fmt(d.Fy)} N</span>`; }
 },
 
 '3.2': {
@@ -755,10 +755,10 @@ function renderHeader(){
 function buildLegend(){
   const topic = TOPICS[state.topicId];
   const map = {
-    '1.1':[['<span class="vn">F</span>₁','var(--f2)'],['<span class="vn">F</span>₂ (kleinste)','var(--f1)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed']],
-    '1.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed']],
-    '2.1':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
-    '2.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resultante)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
+    '1.1':[['<span class="vn">F</span>₁','var(--f2)'],['<span class="vn">F</span>₂ (kleinste)','var(--f1)'],['<span class="vn">F</span>r (resulterende kracht)','var(--fr)'],['hulplijn','dashed']],
+    '1.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resulterende kracht)','var(--fr)'],['hulplijn','dashed']],
+    '2.1':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resulterende kracht)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
+    '2.2':[['<span class="vn">F</span>₁','var(--f1)'],['<span class="vn">F</span>₂','var(--f2)'],['<span class="vn">F</span>r (resulterende kracht)','var(--fr)'],['hulplijn','dashed'],['geodriehoek','geo']],
     '3.1':[['<span class="vn">F</span> (gegeven)','var(--f1)'],['<span class="vn">F</span>x','var(--fr)'],['<span class="vn">F</span>y','var(--fb)'],['hulplijn','dashed'],['geodriehoek','geo']],
     '3.2':[['<span class="vn">F</span> (gegeven)','var(--f1)'],['<span class="vn">F</span>a','var(--fr)'],['<span class="vn">F</span>b','var(--fb)'],['hulplijn','dashed'],['geodriehoek','geo']],
   };
