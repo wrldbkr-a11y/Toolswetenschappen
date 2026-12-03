@@ -309,7 +309,8 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label>Starthoogte h<sub>1</sub>: <b id="be_hv"></b></label><input type="range" id="be_h" min="1" max="6" step="0.5" value="4"></div>
         <div class="ctrl-row"><button class="btn primary" id="be_go">▶ Laat los</button><button class="btn" id="be_reset">↺ Terug naar boven</button></div>
         <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="be_w"> Met wrijving (20 % van de energie gaat verloren)</label>
-        <div class="formule">E<sub>grav</sub> = m · g · h &nbsp; · &nbsp; E<sub>kin</sub> = ½ · m · v²</div>
+        <div class="formule" style="text-align:left;line-height:1.9">E<sub>grav</sub> = m · g · h<br>E<sub>kin</sub> = ½ · m · v²</div>
+        <div class="formule" style="text-align:left;line-height:1.9;border-color:#1F7A4A">Behoud van energie<br><span style="color:#1F7A4A">E<sub>begin</sub> = E<sub>eind</sub></span><br>E<sub>grav,1</sub> + E<sub>kin,1</sub> = E<sub>grav,2</sub> + E<sub>kin,2</sub><br><span style="font-weight:500;font-size:14px">Met wrijving: E<sub>begin</sub> = E<sub>eind</sub> + E<sub>therm</sub></span></div>
         <div class="readout" id="be_read"></div>
         <div class="note"><strong>Wet van behoud van energie:</strong> energie gaat nooit verloren en ontstaat nooit uit het niets. Ze wordt alleen omgezet van de ene vorm in de andere. In een geïsoleerd systeem blijft de totale energie constant.</div>
         <div class="note"><strong>Energiedissipatie:</strong> het verlies aan nuttige energie. Die energie verdwijnt niet, maar wordt omgezet in een vorm die je niet kunt gebruiken, meestal thermische energie.</div>
@@ -329,6 +330,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group"><label>Massa m: <b id="sk_mv"></b></label><input type="range" id="sk_m" min="30" max="90" step="5" value="60"></div>
         <div class="ctrl-group"><label>Wrijvingskracht F<sub>w</sub>: <b id="sk_fv"></b></label><input type="range" id="sk_f" min="0" max="60" step="5" value="0"></div>
         <div class="ctrl-row"><button class="btn primary" id="sk_go">▶ Start</button><button class="btn" id="sk_reset">↺ Opnieuw</button><button class="btn" id="sk_traag">Traag</button></div>
+        <div class="formule" style="text-align:left;line-height:1.9;border-color:#1F7A4A">Behoud van energie<br><span style="color:#1F7A4A">E<sub>begin</sub> = E<sub>eind</sub></span><br>m · g · H + ½ · m · v<sub>0</sub>² = m · g · h + ½ · m · v² + E<sub>therm</sub></div>
         <div class="readout" id="sk_read"></div>
         <div class="note"><strong>Ken dit:</strong> E<sub>tot</sub> = E<sub>grav</sub> + E<sub>kin</sub> + E<sub>therm</sub> blijft altijd gelijk. De wrijvingskracht zet energie om in thermische energie: E<sub>therm</sub> = F<sub>w</sub> · Δx.</div>
         <div class="note" style="font-size:13px">We verwaarlozen de luchtweerstand. De hoogte h meten we aan de onderkant van het skateboard.</div>
@@ -440,7 +442,7 @@ function arrow(ctx,x1,y1,x2,y2,color,width=4){
 function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left'}={}){ ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore(); }
 function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 // getallen op zijn Belgisch: komma als decimaalteken, spatie als duizendtalscheiding
-function nl(v,d=0){ const s=Math.abs(v).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' '); return (v<0?'−':'')+s.join(','); }
+function nl(v,d=0){ const s=Math.abs(v).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'); return (v<0?'−':'')+s.join(','); }
 const G=9.81;
 
 // energievormen: naam + kleur (gebruikt in kaarten, ketens en balans)
@@ -1219,8 +1221,8 @@ const TOESTELLEN=[
 (function(){
   const $=id=>document.getElementById(id), f=(v,d=0)=>v.toFixed(d).replace('.',',');
   const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" font-weight="${o.w||600}" fill="${o.c||'#1D2A36'}" text-anchor="${o.a||'start'}">${t}</text>`;
-  const g=9.81, x0=40, y0=380, SY=50, XW=420, N=400, Q0=0.03;   // 50 px per m, helling 420 px breed
-  const hAt=(q,h1)=>h1*(1-q*q*(3-2*q));
+  const g=9.81, x0=40, y0=380, SY=50, XW=420, N=400, Q0=0, A0=0.15;   // 50 px per m, helling 420 px breed
+  const sm=u=>u*u*(3-2*u), hAt=(q,h1)=>h1*(1-sm(A0+(1-A0)*q))/(1-sm(A0));   // bovenaan al een beetje schuin
   let tab=[], s=0, loopt=false, last=null, h1=4, m=60, wr=false;
   function bouw(){ m=+$('be_m').value; h1=+$('be_h').value; wr=$('be_w').checked;
     tab=[0]; for(let i=1;i<=N;i++){ const dy=hAt(i/N,h1)-hAt((i-1)/N,h1); tab.push(tab[i-1]+Math.hypot(XW/N/SY,dy)); } }
@@ -1228,9 +1230,10 @@ const TOESTELLEN=[
   const qAt=x=>{ let lo=0,hi=N; while(hi-lo>1){ const mid=(lo+hi)>>1; if(tab[mid]<=x) lo=mid; else hi=mid; } return Math.min(1,(lo+(x-tab[lo])/((tab[lo+1]||tab[lo]+1)-tab[lo]))/N); };
   function staat(){ const q=qAt(s), h=hAt(q,h1), Etot=m*g*h1, Eg=m*g*h, Ed=wr?0.2*Etot*s/tab[N]:0, Ek=Math.max(0,Etot-Eg-Ed); return {q,h,Etot,Eg,Ed,Ek,v:Math.sqrt(2*Ek/m)}; }
   function reset(){ loopt=false; bouw(); s=sAt(Q0); knop(); teken(); }
-  function knop(){ const b=$('be_go'), eind=s>=tab[N]-1e-6; b.textContent=loopt?'❚❚ Pauze':(eind?'✓ Onderaan':'▶ Laat los'); b.disabled=eind&&!loopt; }
+  function knop(){ const b=$('be_go'), eind=s>=tab[N]-1e-6; b.textContent=loopt?'❚❚ Pauze':(eind?'↺ Nog eens':'▶ Laat los'); }
   function teken(){
-    const {q,h,Etot,Eg,Ed,Ek,v}=staat();
+    const {q,h,Etot:Et0,Eg:Eg0,Ed:Ed0,v}=staat();
+    const Etot=Math.round(Et0), Eg=Math.round(Eg0), Ed=Math.round(Ed0), Ek=Math.max(0,Etot-Eg-Ed);   // afgerond, zodat de som klopt
     $('be_mv').textContent=m+' kg'; $('be_hv').textContent=f(h1,1)+' m';
     const X=qq=>x0+qq*XW, Y=hh=>y0-hh*SY;
     let o=`<rect x="0" y="${y0}" width="800" height="40" fill="#D6D3D1"/>`;
@@ -1250,16 +1253,17 @@ const TOESTELLEN=[
     $('be_read').innerHTML=`E<sub>tot</sub> = m · g · h<sub>1</sub> = ${m} · 9,81 · ${f(h1,1)} = <b>${f(Etot)} J</b><br>E<sub>grav</sub> = m · g · h = <b>${f(Eg)} J</b><br>`+
       (wr?`E<sub>therm</sub> (dissipatie) = <b>${f(Ed)} J</b><br>`:'')+
       `E<sub>kin</sub> = E<sub>tot</sub> − E<sub>grav</sub>${wr?' − E<sub>therm</sub>':''} = <b>${f(Ek)} J</b><br>v = √(2 · E<sub>kin</sub> / m) = <b>${f(v,1)} m/s</b>`+
+      `<br><span style="color:#1F7A4A;font-weight:700">E<sub>begin</sub> = E<sub>eind</sub>: ${f(Etot)} J = ${f(Eg)} J + ${f(Ek)} J${wr?' + '+f(Ed)+' J':''}</span>`+
       (onder&&!wr?`<br><span style="color:#1F7A4A;font-weight:700">Onderaan: m · g · h<sub>1</sub> = ½ · m · v² → v = √(2 · g · h<sub>1</sub>). De massa valt weg!</span>`:'')+
       (onder&&wr?`<br><span style="color:#B3362B;font-weight:700">Met wrijving is v onderaan kleiner: 20 % van de energie werd thermische energie.</span>`:'');
   }
   function stap(now){
     if(!loopt) return;
     const dt=last===null?0:Math.min(0.05,(now-last)/1000); last=now;
-    for(let k=0;k<20;k++){ s+=staat().v*dt/20; if(s>=tab[N]){ s=tab[N]; loopt=false; break; } }
+    for(let k=0;k<20;k++){ s+=Math.max(0.4,staat().v)*dt/20; if(s>=tab[N]){ s=tab[N]; loopt=false; break; } }
     teken(); knop(); if(loopt) requestAnimationFrame(stap);
   }
-  $('be_go').onclick=()=>{ if(s>=tab[N]) return; loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(stap); } };
+  $('be_go').onclick=()=>{ if(s>=tab[N]-1e-6) reset(); loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(stap); } };
   $('be_reset').onclick=reset;
   ['be_m','be_h'].forEach(id=>$(id).addEventListener('input',reset)); $('be_w').addEventListener('change',reset);
   reset();
@@ -1284,7 +1288,7 @@ const TOESTELLEN=[
     R=H; A=Math.PI*R/2; S=2*A+L;
   }
   function reset(){ lees(); loopt=false; st={baan:true,s:0,v:v0,kant:1,y:0,vy:0,ymax:0,top:null,Eth:0,dx:0,stil:false,kijk:1,E0:m*g*H+0.5*m*v0*v0}; knop(); teken(); }
-  function knop(){ $('sk_go').textContent=st.stil?'✓ Staat stil':(loopt?'❚❚ Pauze':'▶ Start'); $('sk_go').disabled=st.stil; $('sk_traag').classList.toggle('on',traag); }
+  function knop(){ $('sk_go').textContent=st.stil?'↺ Nog eens':(loopt?'❚❚ Pauze':'▶ Start'); $('sk_traag').classList.toggle('on',traag); }
   function hoogte(){ return st.baan?geo(st.s).y:H+st.y; }
   function stap(dt){
     if(!st.baan){                                     // in de lucht: alleen de zwaartekracht
@@ -1346,6 +1350,7 @@ const TOESTELLEN=[
     const h=hoogte(), Eg=Math.min(st.E0,m*g*h), vw=st.stil?0:(st.baan?st.v:st.vy);
     let Ek, Eth;   // zonder wrijving: geen afrondingsdrift; met wrijving: E_therm = wat overblijft
     if(Fw===0){ Ek=st.E0-Eg; Eth=0; } else { Ek=Math.min(st.E0-Eg,0.5*m*vw*vw); Eth=Math.max(0,st.E0-Eg-Ek); }
+    const E0r=Math.round(st.E0), Egr=Math.round(Eg), Ethr=Math.round(Eth), Ekr=Math.max(0,E0r-Egr-Ethr);   // afgerond, zodat de som klopt
     const bx=572, bw=42, gap=10, by=70, bh=290, sc=bh/st.E0;
     text(ctx,'Energie (J)',bx,36,{size:14,weight:700});
     const bar=(i,val,kl,nm)=>{ const x=bx+i*(bw+gap), hh=val*sc; ctx.fillStyle=kl; ctx.fillRect(x,by+bh-hh,bw,hh);
@@ -1362,7 +1367,7 @@ const TOESTELLEN=[
       `<span class="k">E<sub>grav</sub> = m · g · h =</span> <span class="v">${nl(Eg)} J</span><br>`+
       `<span class="k">E<sub>kin</sub> = ½ · m · v² =</span> <span class="v">${nl(Ek)} J</span><br>`+
       `<span class="k">E<sub>therm</sub> = F<sub>w</sub> · Δx =</span> <span class="v">${Fw} N · ${f(st.dx,1)} m = ${nl(Eth)} J</span><br>`+
-      `<span class="k">E<sub>tot</sub> =</span> <span class="ok">${nl(st.E0)} J (blijft gelijk)</span>`+
+      `<span class="ok">E<sub>begin</sub> = E<sub>eind</sub>: ${nl(E0r)} J = ${nl(Egr)} J + ${nl(Ekr)} J + ${nl(Ethr)} J</span>`+
       (st.stil?`<br><span class="flag">De skater staat stil. De beginenergie is thermische energie geworden.</span>`:'');
   }
   function loop(now){
@@ -1372,7 +1377,7 @@ const TOESTELLEN=[
     if(st.stil) loopt=false;
     teken(); knop(); if(loopt) requestAnimationFrame(loop);
   }
-  $('sk_go').onclick=()=>{ if(st.stil) return; loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(loop); } };
+  $('sk_go').onclick=()=>{ if(st.stil) reset(); loopt=!loopt; knop(); if(loopt){ last=null; requestAnimationFrame(loop); } };
   $('sk_reset').onclick=reset;
   $('sk_traag').onclick=()=>{ traag=!traag; knop(); };
   ['sk_H','sk_v','sk_m','sk_f'].forEach(id=>$(id).addEventListener('input',reset));
