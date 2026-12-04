@@ -182,7 +182,7 @@ const TOOLS = [
   { vak:"Fysica", richting:"wet", icoon:"beweging", jaren:[3], hfd:"Thema 2 · Hfd 2–3", titel:"Traagheid, resulterende kracht en beweging",
     tekst:"Wat is traagheid? Hoe bepaalt de resulterende kracht of iets sneller, trager of even snel beweegt?",
     open:"krachten-beweging.html", bestand:"krachten-beweging.html" },
-  { vak:"Fysica", richting:"wet", icoon:"krachten", jaren:[3], hfd:"Thema 2 · Hfd 4–7", titel:"Krachten",
+  { vak:"Fysica", richting:"wet", icoon:"krachtsoorten", jaren:[3], hfd:"Thema 2 · Hfd 4–7", titel:"Krachten",
     tekst:"Zwaartekracht, massa en gewicht, normaalkracht, wrijving, veerkracht, krachtmoment en evenwicht.",
     open:"krachten.html", bestand:"krachten.html" },
   { vak:"Fysica", richting:"wet", icoon:"grafiek", jaren:[3], hfd:"Thema 4 · Hfd 1–2", titel:"Snelheid",
@@ -233,7 +233,7 @@ const TOOLS = [
   { vak:"Fysica", richting:"andere", icoon:"beweging", jaren:[3], hfd:"Thema 1 · Hfd 2–3", titel:"Traagheid, resulterende kracht en beweging",
     tekst:"Wat een kracht doet, krachten tekenen op schaal, traagheid en de resulterende kracht.",
     open:"krachten-beweging-3aso.html", bestand:"krachten-beweging-3aso.html" },
-  { vak:"Fysica", richting:"andere", icoon:"krachten", jaren:[3], hfd:"Thema 1 · Hfd 4–5", titel:"Zwaartekracht en veerkracht",
+  { vak:"Fysica", richting:"andere", icoon:"krachtsoorten", jaren:[3], hfd:"Thema 1 · Hfd 4–5", titel:"Zwaartekracht en veerkracht",
     tekst:"Zwaartekracht, zwaarteveld, massa en gewicht, normaalkracht en veerkracht.",
     open:"krachten-3aso.html", bestand:"krachten-3aso.html" },
   { vak:"Fysica", richting:"andere", icoon:"grafiek", jaren:[3], hfd:"Thema 2 · Hfd 1–2", titel:"Snelheid",
@@ -396,6 +396,13 @@ const ICONEN = {
     <text x="10.5" y="9" font-size="7" font-style="italic" font-family="Georgia,serif">v</text>
     <text x="41" y="47.5" font-size="7" font-style="italic" font-family="Georgia,serif">t</text>`,
   /* blok op de grond met resulterende kracht en snelheidsstreepjes */
+  /* krachtsoorten: blok aan een veer (veerkracht omhoog, zwaartekracht omlaag) */
+  krachtsoorten: `<path d="M8 5 H40" stroke-width="2.2"/>
+    <path d="M24 5 V9 L18 11 L30 15 L18 19 L30 23 L24 25 V27"/>
+    <rect x="15" y="27" width="18" height="12" rx="2" ${Z(.15)}/>
+    <rect x="15" y="27" width="18" height="12" rx="2"/>
+    <path d="M24 33 V46" stroke-width="2.2" ${A}/>
+    <path d="M31 27 V13" stroke-width="2.2" ${A}/>`,
   beweging: `<path d="M3 39 H45"/>
     <rect x="13" y="22" width="17" height="17" rx="2" ${Z(.15)}/>
     <rect x="13" y="22" width="17" height="17" rx="2"/>
