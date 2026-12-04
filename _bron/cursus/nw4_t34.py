@@ -135,6 +135,8 @@ def f_grafiek(soort, w=320, h=230):
             o += lijnx(x0, y0, x0 + 160 / R_ + 80, y0 - (160 / R_ + 80) * R_ * 0.6, k, 3)
         o += t(x0 - 8, 25, 'U (V)', INK, 'end', 13) + t(w - 15, y0 + 22, 'I (A)', INK, 'end', 13) + t(150, 52, 'R groot', RD, 'start', 12) + t(225, 115, 'R klein', BL, 'start', 12)
     return svg(o, w, h)
+def grafieken2(*svgs):
+    return '<figure class="figuur"><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">' + ''.join(f'<div style="flex:1;min-width:260px;max-width:420px">{x}</div>' for x in svgs) + '</div><figcaption>Links: p(V) bij twee temperaturen. Rechts: p(T) bij twee volumes.</figcaption></figure>'
 def grafieken(*soorten):
     return '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">' + ''.join(f'<div style="flex:1;min-width:220px;max-width:320px">{re.sub(r"<svg ", "<svg style=\"width:100%;height:auto\" ", f_grafiek(s), count=1)}</div>' for s in soorten) + '</div>'
 
@@ -465,6 +467,11 @@ g1 = f'''<p>Een gas bestaat uit deeltjes die tegen de wand botsen. Hoe vaker en 
   ['<b>p</b> (druk)', 'V<sub>1</sub> / T<sub>1</sub> = V<sub>2</sub> / T<sub>2</sub>', 'V en T recht evenredig', 'warmer → het gas duwt de zuiger weg tot de druk weer gelijk is']])}
 {grafieken('pV', 'pT', 'VT')}
 <p>T staat altijd in <b>kelvin</b>. Verleng je de rechte van p(T), dan wordt p = 0 bij 0 K.</p>
+
+<h3>Grafieken vergelijken: wat als de temperatuur of het volume verandert?</h3>
+<p>Vaak staan twee grafieken op één figuur. Schrijf de wet dan zo, dat je ziet wat <b>vast</b> blijft op één grafiek.</p>
+{grafieken2(tq_graf([('#2563eb', [(0.5, 4.0), (0.6, 3.333), (0.7, 2.857), (0.8, 2.5), (1, 2.0), (1.25, 1.6), (1.5, 1.333), (2, 1.0), (2.5, 0.8), (3, 0.667), (4, 0.5), (5, 0.4), (6, 0.333)], 'T₁'), ('#dc2626', [(0.5, 8.0), (0.6, 6.667), (0.7, 5.714), (0.8, 5.0), (1, 4.0), (1.25, 3.2), (1.5, 2.667), (2, 2.0), (2.5, 1.6), (3, 1.333), (4, 1.0), (5, 0.8), (6, 0.667)], 'T₂')], 6, 0, 8, [0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8], 'V (L)', 'p (10⁵ Pa)'), tq_graf([('#2563eb', [(0, 0), (400, 4)], 'V₁'), ('#dc2626', [(0, 0), (400, 8)], 'V₂')], 450, 0, 8, [0, 100, 200, 300, 400], [0, 2, 4, 6, 8], 'T (K)', 'p (10⁵ Pa)'))}
+{kader('Zo lees je de grafieken', '<p><b>p(V) bij constante temperatuur</b>: p · V = n · R · T. Op één kromme is p · V overal even groot. Bij een <b>hogere temperatuur</b> is p · V groter: de kromme ligt <b>verder van de assen</b>. Links: T₂ is hoger dan T₁.</p><p><b>p(T) bij constant volume</b>: p = (n · R / V) · T. Dat is een rechte door de oorsprong. Hoe <b>kleiner het volume</b>, hoe <b>steiler</b> de rechte. Rechts: V₂ is kleiner dan V₁.</p><p><b>V(T) bij constante druk</b>: V = (n · R / p) · T. Hoe <b>kleiner de druk</b>, hoe steiler de rechte.</p><p>Meer gas (grotere n) werkt zoals een hogere temperatuur: p · V wordt groter.</p>')}
 {tool('warmte-gassen.html#g1', 'Duw de zuiger in en warm het gas op in de tool')}'''
 g2 = f'''{kader('Algemene gaswet', '<p>Voor een vaste hoeveelheid gas: p<sub>1</sub> · V<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> / T<sub>2</sub></p><p>p, V en T zijn de <b>toestandsgrootheden</b>.</p>')}
 {kader('Ideale gaswet', '<p>p · V = n · R · T&emsp;&emsp;R = 8,31 J/(mol · K)</p><p>p in Pa, V in m³, n (stofhoeveelheid) in mol, T in K.</p><p>Omvormen: p = n · R · T / V&emsp;&emsp;V = n · R · T / p&emsp;&emsp;n = p · V / (R · T)&emsp;&emsp;T = p · V / (n · R)</p>')}
@@ -488,6 +495,15 @@ g_oef = [
    'p<sub>2</sub> = 6,9 · 10⁵ Pa.'),
  oef('opl_x', 0, 'Constante druk', 'Een ballon heeft bij 22 °C een volume van 3,0 L. Je legt hem in de diepvries (−18 °C). Bereken het nieuwe volume.', [
    ('Kelvin', 'T<sub>1</sub> = 295 K, T<sub>2</sub> = 255 K'), ('Wet', 'V<sub>2</sub> = V<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub> = 3,0 · 255 / 295 = 2,6 L')], 'De ballon krimpt tot 2,6 L.'),
+ oef('opl_x', 0, 'Grafiek: welke kromme hoort bij de hoogste temperatuur?', 'Je ziet p(V) van dezelfde hoeveelheid gas bij twee temperaturen.' + figuur(tq_graf([('#2563eb', [(0.5, 8.0), (0.6, 6.667), (0.7, 5.714), (0.8, 5.0), (1, 4.0), (1.25, 3.2), (1.5, 2.667), (2, 2.0), (2.5, 1.6), (3, 1.333), (4, 1.0), (5, 0.8), (6, 0.667)], 'A'), ('#dc2626', [(0.8, 7.5), (1, 6.0), (1.25, 4.8), (1.5, 4.0), (2, 3.0), (2.5, 2.4), (3, 2.0), (4, 1.5), (5, 1.2), (6, 1.0)], 'B')], 6, 0, 8, [0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8], 'V (L)', 'p (10⁵ Pa)'), '') + '<ol class="deelvragen" type="a"><li>Lees bij elke kromme twee punten af. Bereken telkens p · V. Wat stel je vast?</li><li>Bij welke kromme is de temperatuur het hoogst? Leg uit.</li><li>Kromme A hoort bij 300 K. Bereken de temperatuur van kromme B.</li></ol>', [
+   ('a', 'A: (2 L; 2 · 10⁵ Pa) en (4 L; 1 · 10⁵ Pa) → p · V = 4 (10⁵ Pa · L). B: (2 L; 3 · 10⁵ Pa) en (3 L; 2 · 10⁵ Pa) → p · V = 6. Op één kromme is p · V constant.'),
+   ('b', 'B: p · V = n · R · T is groter, en n is gelijk. B ligt verder van de assen.'),
+   ('c', 'T is evenredig met p · V: T<sub>B</sub> = 300 K · 6 / 4 = 450 K.')], 'Hogere temperatuur: de kromme ligt verder van de assen.'),
+ oef('opl_x', 0, 'Grafiek: welk volume is het kleinst?', 'In twee gesloten vaten zit evenveel gas. Je verwarmt ze en meet de druk.' + figuur(tq_graf([('#2563eb', [(0, 0), (400, 2)], 'vat 1'), ('#dc2626', [(0, 0), (400, 6)], 'vat 2')], 450, 0, 8, [0, 100, 200, 300, 400], [0, 2, 4, 6, 8], 'T (K)', 'p (10⁵ Pa)'), '') + '<ol class="deelvragen" type="a"><li>Waarom gaan beide rechten door de oorsprong?</li><li>Welk vat heeft het kleinste volume? Leg uit met het deeltjesmodel.</li><li>Hoeveel keer is het volume van vat 1 groter dan dat van vat 2?</li><li>Teken (in gedachten) de rechte voor vat 2 als je er dubbel zoveel gas in doet. Is ze steiler of minder steil?</li></ol>', [
+   ('a', 'bij constant volume zijn p en T recht evenredig (T in kelvin): bij 0 K is de druk 0.'),
+   ('b', 'vat 2: bij dezelfde temperatuur is de druk groter. Evenveel deeltjes in een kleinere ruimte botsen vaker tegen de wand.'),
+   ('c', 'bij 400 K: 2 · 10⁵ Pa tegen 6 · 10⁵ Pa. p is omgekeerd evenredig met V: V<sub>1</sub> = 3 · V<sub>2</sub>.'),
+   ('d', 'steiler: p = (n · R / V) · T, dus dubbele n geeft een dubbele helling.')], 'Bij constant volume: kleiner volume of meer gas = steilere rechte.'),
  oef('opl_x', 0, 'Ideale gaswet', 'Hoeveel mol lucht zit er in een klaslokaal van 200 m³ bij 20 °C en 1,0 · 10⁵ Pa?', [
    ('Formule', 'n = p · V / (R · T)'), ('Invullen', 'n = 1,0 · 10⁵ · 200 / (8,31 · 293) = 8,2 · 10³ mol')], 'Ongeveer 8,2 · 10³ mol lucht.')]
 g_sam = '''<p>T constant: <b>p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub></b> (omgekeerd evenredig). V constant: <b>p<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> / T<sub>2</sub></b>. p constant: <b>V<sub>1</sub> / T<sub>1</sub> = V<sub>2</sub> / T<sub>2</sub></b>. T altijd in kelvin.</p>

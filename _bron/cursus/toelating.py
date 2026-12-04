@@ -45,6 +45,8 @@ TV = {3: [
  ('Welke eenheid is gelijk aan 1 J?', ['N · m', 'N/m', 'W/s', 'kg · m/s'], 0, 'W = F · Δx: newton maal meter. (W/s is fout: 1 J = 1 W · s.)', 'arbeid-vermogen', 1),
  ('De remweg van een auto is evenredig met het kwadraat van zijn snelheid. Bij 50 km/h is de remweg 15 m. Hoe groot is hij bij 100 km/h?', ['60 m', '30 m', '45 m', '120 m'], 0, 'Dubbele snelheid: 2² = 4 keer de remweg, 4 · 15 = 60 m. Typische fout: recht evenredig (B).', 'energie-behoud', 10),
  ('Een gas wordt bij constante temperatuur samengedrukt tot de helft van zijn volume. Wat gebeurt er met de druk?', ['Ze wordt 2 keer zo groot.', 'Ze wordt 2 keer zo klein.', 'Ze wordt 4 keer zo groot.', 'Ze blijft gelijk.'], 0, 'Wet van Boyle: p · V is constant, dus de druk is omgekeerd evenredig met het volume.', 'gaswetten', 10),
+ ('Je ziet p(V) van dezelfde hoeveelheid gas bij twee temperaturen. Kromme A hoort bij 27 °C. Wat is de temperatuur van kromme B?' + tgraf(None, 'V (L)', 'p (bar)', [(0, '0'), (2, '2'), (4, '4'), (6, '6')], [(0, '0'), (2, '2'), (4, '4'), (6, '6')], 6.5, 7.5, [('#2563eb', [(0.7, 4.286), (0.8, 3.75), (1, 3.0), (1.25, 2.4), (1.5, 2.0), (2, 1.5), (2.5, 1.2), (3, 1.0), (4, 0.75), (5, 0.6), (6, 0.5)], 'A'), ('#dc2626', [(0.7, 6.429), (0.8, 5.625), (1, 4.5), (1.25, 3.6), (1.5, 3.0), (2, 2.25), (2.5, 1.8), (3, 1.5), (4, 1.125), (5, 0.9), (6, 0.75)], 'B')]), ['177 °C', '40,5 °C', '450 °C', '18 °C'], 0, 'Op één kromme is p · V constant: A: 3 bar · L, B: 4,5 bar · L. T is evenredig met p · V: T<sub>B</sub> = 300 K · 4,5 / 3 = 450 K = 177 °C. Typische fout: rekenen in °C (B) of vergeten terug te zetten naar °C (C).', 'gaswetten', 10),
+ ('Twee gesloten vaten met evenveel gas worden opgewarmd. Vat 2 heeft een twee keer zo klein volume als vat 1. Hoe verhoudt de helling van p(T) van vat 2 zich tot die van vat 1?', ['2 keer zo steil', '2 keer zo vlak', 'even steil', '4 keer zo steil'], 0, 'p = (n · R / V) · T: de helling is n · R / V. Half zo groot volume: dubbele helling.', 'gaswetten', 10),
  ('Welke uitdrukking heeft als eenheid de watt (W)?', ['F · v', 'F · Δx', 'm · g · h', '½ · m · v²'], 0, 'F · v: N · m/s = J/s = W. De andere drie geven joule (energie).', 'arbeid-vermogen', 1)],
  5: [
  ('De afstand tussen twee ladingen halveert en één lading verdubbelt. Hoe verandert de coulombkracht?', ['8 keer zo groot', '4 keer zo groot', '2 keer zo groot', 'gelijk'], 0, 'F = k · Q₁ · Q₂ / r²: × 2 door de lading en × 4 door de halve afstand: × 8.', 'coulomb', 10),
@@ -79,7 +81,7 @@ def vraagblok(nr, v, jaar):
             f'<details class="kijk-antw"><summary>Toon het antwoord</summary>{antw}</details>'
             f'<div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div>{antw}</div></div>')
 def jaarblok(j):
-    return (f'<p>Vijftien vragen over leerstof van het {j}de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p>'
+    return (f'<p>{len(TV[j])} vragen over leerstof van het {j}de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p>'
             + ''.join(vraagblok(i, v, j) for i, v in enumerate(TV[j], start=1)))
 LEER = 'https://assets.vlaanderen.be/image/upload/v1779172623/leerstof_kiw_2025_finaal_v3_0_yfxg4j.pdf'
 VBV = 'https://assets.vlaanderen.be/image/upload/v1727183535/02_Voorbeeldvragen_Fysica_2025_aqikuf.pdf'
@@ -123,7 +125,7 @@ tv_c = dict(delen=[None, None, None, None], uitd=[], begrip=[('KIW', 'Kennis en 
 tv_oef = (f'<p>Oefen daarna met <b>echte examenvragen</b> van vroegere jaren: zie de wegwijzer hierboven. Doe het in examenomstandigheden: alle vragen fysica in één keer, zonder rekenmachine.</p>')
 pagina('cursus-toelatingsexamen.html', 'Fysica 3de tot 5de jaar · Extra', 'Oefenen voor het toelatingsexamen',
        'Wil je arts, tandarts of dierenarts worden? Dan leg je een toelatingsexamen af. Het deel fysica bestaat uit meerkeuzevragen die vooral <b>inzicht</b> toetsen. '
-       'Deze bijlage is extra: vijfenveertig eigen vragen in die stijl, vijftien per jaar. Bij elk antwoord staat welk hoofdstuk en welk deel van het rekenboekje je kan herhalen.',
+       'Deze bijlage is extra: eigen vragen in die stijl, ongeveer vijftien per jaar. Bij elk antwoord staat welk hoofdstuk en welk deel van het rekenboekje je kan herhalen.',
        LDh(['meerkeuzevragen over fysica oplossen zonder rekenmachine;', 'schatten en evenredigheid gebruiken om snel het juiste antwoord te kiezen;', 'afleiders herkennen: antwoorden die uit een typische fout komen;', 'echte examenvragen kiezen die passen bij de leerstof die je al kent.']),
        VKh('De leerstof fysica van het jaar (of de jaren) dat je oefent.', 'Het boekje <a href="cursus-rekenen-redeneren.html">Rekenen en redeneren in de fysica</a>.'),
        tv_delen, tv_oef, SAMh('<p>Werk zonder rekenmachine · schat eerst · zoek de afleider: welke typische fout geeft dit antwoord? · herhaal het hoofdstuk en het deel van het rekenboekje bij elke fout.</p>'), tv_c)
