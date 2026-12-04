@@ -67,15 +67,50 @@ def uitdagingen(lijst, eerste):
     return s
 
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/zinnen_inhoud.py', encoding='utf-8').read())
+def jaar_van(bestand):
+    """het leerjaar van een cursuspagina (3, 4 of 5), uit het jaaroverzicht"""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('org_inh', '/home/claude/toolswetenschappen/_bron/organizer/organizer_inhoud.py')
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        for c in m.ORG:
+            for th in c['themas']:
+                for h in th['hfd']:
+                    if h[4].split('#')[0] == bestand:
+                        return 5 if '5' in c['id'] else 4 if '4' in c['id'] else 3
+    except Exception:
+        pass
+    return 3
+
 def zinnen_oef(bestand, eerste, nr):
-    """oefening: een redenering met pijlen in correcte zinnen met verbindingswoorden schrijven"""
+    """oefening: een redenering met pijlen in correcte zinnen met verbindingswoorden schrijven.
+    Leerlijn: 3de jaar met woordenlijst en een voorbeeld, 4de jaar zelf de verbindingswoorden kiezen, 5de jaar eerst zelf de pijlenketen aanvullen."""
     lijst = Z.get(bestand)
     if not lijst: return ''
+    jaar = jaar_van(bestand)
+    hint = {3: 'gebruik omdat, doordat, want, dus, daardoor, daarom, zodat, als … dan.',
+            4: 'kies zelf passende verbindingswoorden. Gebruik er minstens twee verschillende.',
+            5: 'vul eerst zelf de pijlenketen aan, schrijf daarna de redenering in zinnen.'}[jaar]
     kop = (kader('Ken dit · Van pijlen naar zinnen', VERBIND) if eerste else
-           '<p style="font-size:.93em;color:#475569;margin:10px 0 4px">✍️ <i>Van pijlen naar zinnen: gebruik omdat, doordat, want, dus, daardoor, daarom, zodat, als … dan.</i></p>')
-    tekst = ('Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden.<ol class="deelvragen" type="a">'
-             + ''.join(f'<li>{keten}</li>' for keten, _ in lijst) + '</ol>')
-    return kop + oef(f'opl_{nr}', nr, 'Van pijlen naar zinnen', tekst, [(chr(97 + i), m) for i, (_, m) in enumerate(lijst)],
+           f'<p style="font-size:.93em;color:#475569;margin:10px 0 4px">✍️ <i>Van pijlen naar zinnen: {hint}</i></p>')
+    if jaar == 3:
+        (k0, m0), rest = lijst[0], lijst[1:]
+        tekst = ('Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden uit de lijst. Kijk eerst naar het voorbeeld.'
+                 f'<p style="margin:6px 0"><i>Voorbeeld:</i> {k0}<br>→ "{m0}"</p>'
+                 '<ol class="deelvragen" type="a">' + ''.join(f'<li>{k}</li>' for k, _ in rest) + '</ol>')
+        stappen = [(chr(97 + i), m) for i, (_, m) in enumerate(rest)]
+    elif jaar == 4:
+        tekst = ('Schrijf de redenering in correcte Nederlandse zinnen. Kies zelf passende verbindingswoorden: gebruik er minstens twee verschillende.<ol class="deelvragen" type="a">'
+                 + ''.join(f'<li>{k}</li>' for k, _ in lijst) + '</ol>')
+        stappen = [(chr(97 + i), m) for i, (_, m) in enumerate(lijst)]
+    else:
+        def kort(k):
+            delen = [x.strip() for x in k.split('→')]
+            return k if len(delen) < 3 else f'{delen[0]} → … → {delen[-1]}'
+        tekst = ('Vul eerst de pijlenketen aan: welke stappen ontbreken? Schrijf daarna de redenering in correcte zinnen met verbindingswoorden.<ol class="deelvragen" type="a">'
+                 + ''.join(f'<li>{kort(k)}</li>' for k, _ in lijst) + '</ol>')
+        stappen = [(chr(97 + i), f'<i>{k}</i><br>{m}') for i, (k, m) in enumerate(lijst)]
+    return kop + oef(f'opl_{nr}', nr, 'Van pijlen naar zinnen', tekst, stappen,
                      'Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.')
 
 def begrippen(lijst):

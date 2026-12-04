@@ -156,6 +156,25 @@ def kring_serie(meters=False, vx=230, w=560, h=240):
         o += f'<rect x="460" y="105" width="40" height="30" fill="#fff"/>' + meter(480, 120, 'A')
         o += lijnx(vx - 30, 40, vx - 30, 100, INK) + lijnx(vx + 30, 40, vx + 30, 100, INK) + lijnx(vx - 30, 100, vx - 15, 100) + lijnx(vx + 15, 100, vx + 30, 100) + meter(vx, 100, 'V')
     return svg(o, w, h)
+def lampje(x, y, naam=''):
+    r = 14
+    o = f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+    o += lijnx(x - 10, y - 10, x + 10, y + 10, INK, 2) + lijnx(x - 10, y + 10, x + 10, y - 10, INK, 2)
+    return o + (t(x, y - 20, naam, INK, 'middle', 14) if naam else '')
+def kring_gemengd(namen=('R₁', 'R₂', 'R₃'), lampen=False, schakelaar=None, w=560, h=250):
+    """element 1 in serie met (2 parallel 3); schakelaar: None, 'open' of 'dicht' in de tak van element 3"""
+    el = (lambda x, y, n: f'<rect x="{x-18}" y="{y-16}" width="36" height="32" fill="#fff"/>' + lampje(x, y, n)) if lampen else \
+         (lambda x, y, n: f'<rect x="{x-26}" y="{y-12}" width="52" height="24" fill="#fff"/>' + weerst(x, y, n))
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    o += lijnx(80, 40, 310, 40) + lijnx(310, 40, 310, 130) + lijnx(310, 40, 470, 40) + lijnx(310, 130, 470, 130) + lijnx(470, 40, 470, 210) + lijnx(470, 210, 80, 210) + lijnx(80, 210, 80, 40)
+    o += f'<rect x="70" y="110" width="20" height="30" fill="#fff"/>' + bron(80, 125)
+    o += el(190, 40, namen[0]) + el(390, 40, namen[1]) + el(360, 130, namen[2])
+    if schakelaar:
+        o += f'<rect x="405" y="120" width="40" height="20" fill="#fff"/>' + f'<circle cx="410" cy="130" r="3" fill="{INK}"/><circle cx="440" cy="130" r="3" fill="{INK}"/>'
+        o += lijnx(410, 130, 438, 116 if schakelaar == 'open' else 130, INK, 2.5) + t(425, 156, 'S', INK, 'middle', 13)
+    for x, y in ((310, 40), (470, 40), (310, 130), (470, 130)):
+        o += f'<circle cx="{x}" cy="{y}" r="3.5" fill="{INK}"/>' if (x, y) in ((310, 40), (470, 40)) else ''
+    return svg(o, w, h)
 def kring_parallel(w=560, h=260):
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + lijnx(80, 40, 400, 40) + lijnx(80, 220, 400, 220) + lijnx(80, 40, 80, 220)
     o += f'<rect x="70" y="115" width="20" height="30" fill="#fff"/>' + bron(80, 130)
@@ -696,6 +715,7 @@ s1 = f'''{ttabel(['', 'Serieschakeling', 'Parallelschakeling'], [['bouw', 'alles
 {tool('elektriciteit.html#e8', 'Bouw een serie- en een parallelschakeling in de tool')}'''
 s2 = f'''{kader('Substitutieweerstand R<sub>s</sub>', '<p>De ene weerstand die hetzelfde effect heeft als alle weerstanden samen.</p><ul><li><b>Serie</b>: R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. R<sub>s</sub> is groter dan de grootste weerstand.</li><li><b>Parallel</b>: 1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + 1 / R<sub>3</sub>. R<sub>s</sub> is <b>kleiner</b> dan de kleinste weerstand.</li></ul>')}
 <p>Een weerstand <b>parallel bijzetten</b> geeft de stroom een extra weg: de totale weerstand <b>daalt</b> en de totale stroom stijgt. Daarom kan een stekkerdoos overbelast raken.</p>
+{figuur(kring_gemengd(), 'Een gemengde schakeling: R₂ en R₃ staan parallel. Dat stuk staat in serie met R₁.')}
 {kader('Denkstappen · Een gemengde schakeling', '<ol><li>Zoek de stukken die in <b>parallel</b> staan en vervang ze door hun R<sub>s</sub>.</li><li>Tel de weerstanden in <b>serie</b> op: R<sub>s,totaal</sub>.</li><li>Bereken de totale stroom: I = U / R<sub>s,totaal</sub>.</li><li>Werk terug: spanning over elk stuk (U = R · I), dan de stroom in elke tak.</li></ol>')}
 {tool('elektriciteit.html#e8', 'Verander de weerstanden in de tool')}'''
 s_oef = [
@@ -710,7 +730,18 @@ s_oef = [
  oef('opl_x', 0, 'Redeneren: een lamp erbij', 'Je zet een derde lamp parallel bij twee lampen. Wat gebeurt er met de totale weerstand en de totale stroom? En als je ze in serie bijzet?', [
    ('Parallel', 'een extra weg: R<sub>s</sub> daalt, de totale stroom stijgt'), ('Serie', 'R<sub>s</sub> stijgt, de stroom daalt: de lampen branden zwakker')], 'Parallel bijzetten verkleint de totale weerstand.'),
  oef('opl_x', 0, 'Rekenen: gemengde schakeling', 'R₂ = 20 Ω en R₃ = 20 Ω staan parallel. Daarmee staat R₁ = 10 Ω in serie. De bron geeft 12 V. Bereken de totale stroom en de stroom door R₂.', [
-   ('Parallel', 'R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω'), ('Totaal', 'R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A'), ('Terug', 'U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A')], 'I = 0,60 A; I₂ = 0,30 A.')]
+   ('Parallel', 'R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω'), ('Totaal', 'R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A'), ('Terug', 'U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A')], 'I = 0,60 A; I₂ = 0,30 A.'),
+ oef_fig('opl_x', 0, 'Rekenen: een gemengde schakeling met schema', 'De bron geeft 24 V. R₁ = 6,0 Ω, R₂ = 12 Ω en R₃ = 6,0 Ω.<ol class="deelvragen" type="a"><li>Bereken de substitutieweerstand van het parallelle stuk.</li><li>Bereken de substitutieweerstand van de hele schakeling en de totale stroom.</li><li>Bereken de spanning over R₁ en over het parallelle stuk.</li><li>Bereken de stroom door R₂ en door R₃. Controleer: samen even groot als de totale stroom?</li></ol>', kring_gemengd(),
+   [('a', '1 / R<sub>23</sub> = 1/12 + 1/6,0 = 3/12 → R<sub>23</sub> = 4,0 Ω'), ('b', 'R<sub>s</sub> = 6,0 + 4,0 = 10 Ω → I = 24 / 10 = 2,4 A'),
+    ('c', 'U₁ = 6,0 · 2,4 = 14,4 V; U<sub>23</sub> = 4,0 · 2,4 = 9,6 V; samen 24 V'), ('d', 'I₂ = 9,6 / 12 = 0,80 A; I₃ = 9,6 / 6,0 = 1,6 A; samen 2,4 A')],
+   'I = 2,4 A; I₂ = 0,80 A; I₃ = 1,6 A.', kring_gemengd()),
+ oef_fig('opl_x', 0, 'Lampjes: wat gebeurt er als je de schakelaar opent?', 'Drie gelijke lampjes A, B en C. De schakelaar S staat in de tak van C. Hoe feller een lampje brandt, hoe groter de stroom erdoor. Werk met redeneringen, niet met getallen.<ol class="deelvragen" type="a"><li>S is dicht. Rangschik de lampjes van fel naar zwak. Leg uit.</li><li>Je opent S. Wat gebeurt er met de totale weerstand en de totale stroom?</li><li>Brandt A dan feller, zwakker of even fel? En B?</li><li>S is weer dicht. Je verbindt de twee uiteinden van lampje A met een draad. Wat gebeurt er met A, B en C?</li></ol>', kring_gemengd(('A', 'B', 'C'), True, 'dicht'),
+   [('a', 'alle stroom gaat door A; die verdeelt zich gelijk over B en C. A brandt het felst, B en C even fel en zwakker.'),
+    ('b', 'C valt weg: er is maar één weg meer. De totale weerstand stijgt (van 1,5 · R naar 2 · R), de totale stroom daalt.'),
+    ('c', 'A brandt zwakker, want de totale stroom is kleiner. B brandt feller: alle stroom gaat nu door B, en dat is meer dan de helft van de vroegere stroom. Nu branden A en B even fel.'),
+    ('d', 'A gaat uit: de stroom kiest de draad zonder weerstand (kortsluiting van A). B en C krijgen de volle spanning en branden feller.')],
+   'Vraag je bij elke verandering af: wat gebeurt er met de totale weerstand, dan met de totale stroom, dan met elk lampje?', kring_gemengd(('A', 'B', 'C'), True, 'open')),
+]
 s_sam = '''<p><b>Serie</b>: één weg; I overal gelijk; U verdeelt zich; R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + …, groter dan de grootste.</p>
 <p><b>Parallel</b>: meerdere takken; U overal gelijk; I verdeelt zich; 1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + …, kleiner dan de kleinste.</p>
 <p><b>Gemengd</b>: eerst de parallelle stukken vervangen, dan in serie optellen, dan terugrekenen met de wet van Ohm.</p>'''
