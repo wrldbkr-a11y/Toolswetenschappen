@@ -33,21 +33,70 @@ def veld_in(w, h, stap=40, k='#94a3b8', uit=False, x0=30, y0=30):
             o += (f'<circle cx="{x}" cy="{y}" r="2.5" fill="{k}"/>' if uit else ln(x - 4, y - 4, x + 4, y + 4, k, 1.5) + ln(x - 4, y + 4, x + 4, y - 4, k, 1.5))
     return o
 
+
+def _bveld(x, y, polen):
+    """veld van 'magnetische ladingen' op de eindvlakken (N +, Z -)"""
+    bx = by = 0.0
+    for px, py, q in polen:
+        dx, dy = x - px, y - py; r2 = dx * dx + dy * dy + 1e-6; r3 = r2 ** 1.5
+        bx += q * dx / r3; by += q * dy / r3
+    return bx, by
+def magneetlijnen(xz, xn, cy, half, w, h, n=4, kleur=None, kanten=(1, -1), afst=None, zaad=()):
+    """veldlijnen van een staafmagneet of spoel (Z-vlak op x = xz, N-vlak op x = xn).
+    Elke lijn start op de middellijn boven/onder de magneet en wordt in beide zinnen gevolgd:
+    vooruit tot in Z, achteruit tot in N. Zo zijn de lussen gesloten en symmetrisch."""
+    kleur = kleur or GRIJS5
+    polen = [(xn, cy + half * (i / 4 - 0.5) * 1.6, 1) for i in range(5)] + [(xz, cy + half * (i / 4 - 0.5) * 1.6, -1) for i in range(5)]
+    mx = (xz + xn) / 2
+    afst = afst or [half + 14 + k * (min(cy, h - cy) - half - 10) / n for k in range(n)]
+    def volg(x, y, zin):
+        pts = [(x, y)]
+        for _ in range(6000):
+            bx, by = _bveld(x, y, polen); L = math.hypot(bx, by) or 1
+            x += zin * 2.0 * bx / L; y += zin * 2.0 * by / L
+            if xz - 1 <= x <= xn + 1 and cy - half - 1 <= y <= cy + half + 1:
+                pts.append((x, y)); break
+            if not (-5 <= x <= w + 5 and -5 <= y <= h + 5): break
+            pts.append((x, y))
+        return pts
+    o = ''
+    for d in afst:
+        for s in kanten:
+            y0 = cy - s * d
+            pts = volg(mx, y0, -1)[::-1] + volg(mx, y0, 1)[1:]
+            path = 'M' + ' L'.join(f'{px:.1f},{py:.1f}' for px, py in pts[::2] + [pts[-1]])
+            o += f'<path d="{path}" fill="none" stroke="{kleur}" stroke-width="1.5"/>'
+            o += kop(mx, y0, 180, kleur, 6)   # buiten de magneet: van N (rechts) naar Z (links)
+    # open lijnen aan de uiteinden: vertrekken uit N of komen in Z binnen en lopen tot buiten de figuur
+    for dx, dy in zaad:
+        for sx in (1, -1):
+            for sy in (1, -1):
+                x0, y0 = (xn + dx if sx > 0 else xz - dx), cy + sy * dy
+                pts = volg(x0, y0, -1)[::-1] + volg(x0, y0, 1)[1:]
+                path = 'M' + ' L'.join(f'{px:.1f},{py:.1f}' for px, py in pts[::2] + [pts[-1]])
+                bx, by = _bveld(x0, y0, polen)
+                o += f'<path d="{path}" fill="none" stroke="{kleur}" stroke-width="1.5"/>' + kop(x0, y0, math.degrees(math.atan2(by, bx)), kleur, 6)
+    # de lijnen op de as: rechts vertrekken ze uit N, links komen ze in Z binnen
+    o += ln(xn, cy, w - 4, cy, kleur, 1.5) + kop((xn + w) / 2, cy, 0, kleur, 6) + ln(4, cy, xz, cy, kleur, 1.5) + kop(xz / 2, cy, 0, kleur, 6)
+    return o
+def naald(x, y, polen, s=13):
+    bx, by = _bveld(x, y, polen); a = math.atan2(by, bx); c, sn = math.cos(a), math.sin(a)
+    nx, ny, zx, zy, px, py = x + s * c, y + s * sn, x - s * c, y - s * sn, -sn * 4, c * 4
+    return (f'<path d="M{nx:.1f},{ny:.1f} L{x+px:.1f},{y+py:.1f} L{x-px:.1f},{y-py:.1f} Z" fill="{NZ}"/>'
+            f'<path d="M{zx:.1f},{zy:.1f} L{x+px:.1f},{y+py:.1f} L{x-px:.1f},{y-py:.1f} Z" fill="#94a3b8"/>')
 # ------------------------------------------------------------------ figuren elektromagnetisme
-def f_staaf(lijnen=True, naalden=False, w=600, h=300):
+def f_staaf(lijnen=True, naalden=False, w=600, h=300, naaldopl=None):
     cx, cy = 300, 150
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
-    if lijnen:
-        for k in (30, 60, 95, 135):
-            for s in (-1, 1):
-                o += f'<path d="M{cx+80},{cy} C{cx+80+k*1.6},{cy+s*k*1.5} {cx-80-k*1.6},{cy+s*k*1.5} {cx-80},{cy}" fill="none" stroke="{GRIJS5}" stroke-width="1.6"/>'
-                o += kop(cx, cy + s * k * 1.125, 180, GRIJS5, 6)
-        o += ln(cx + 80, cy, w - 10, cy, GRIJS5, 1.6) + ln(10, cy, cx - 80, cy, GRIJS5, 1.6) + kop(w - 60, cy, 0, GRIJS5, 6) + kop(60, cy, 0, GRIJS5, 6)
+    if naaldopl is None: naaldopl = lijnen
+    polen = [(cx + 80, cy + 22 * (i / 4 - 0.5) * 1.6, 1) for i in range(5)] + [(cx - 80, cy + 22 * (i / 4 - 0.5) * 1.6, -1) for i in range(5)]
+    if lijnen: o += magneetlijnen(cx - 80, cx + 80, cy, 22, w, h, afst=[40, 70, 108], zaad=[(70, 40), (60, 95)])
     o += f'<rect x="{cx-80}" y="{cy-22}" width="80" height="44" fill="{ZZ}"/><rect x="{cx}" y="{cy-22}" width="80" height="44" fill="{NZ}"/>'
     o += t(cx - 40, cy + 7, 'Z', '#fff', 'middle', 20) + t(cx + 40, cy + 7, 'N', '#fff', 'middle', 20)
     if naalden:
         for x, y in ((150, 60), (450, 60), (300, 250)):
             o += f'<circle cx="{x}" cy="{y}" r="16" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+            if naaldopl: o += naald(x, y, polen)
     return svg(o, w, h)
 def f_draad(uit=True, opl=True, w=300, h=260):
     cx, cy = 150, 130
@@ -62,7 +111,7 @@ def draden(opl):
     st = '<svg style="width:100%;height:auto" '
     return ('<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">'
             + ''.join('<div style="flex:1;min-width:200px;max-width:300px">' + f_draad(u, opl).replace('<svg ', st, 1) + '</div>' for u in (True, False)) + '</div>')
-def f_spoel(polen=True, w=600, h=230):
+def f_spoel(polen=True, w=600, h=230, naalden=False):
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + f'<rect x="170" y="80" width="260" height="70" rx="6" fill="#e2e8f0" stroke="{GRIJS5}"/>'
     for i in range(9):
         x = 185 + i * 28
@@ -70,10 +119,16 @@ def f_spoel(polen=True, w=600, h=230):
         o += kop(x - 9, 105, 90, '#b45309', 5)   # stroom aan de voorkant naar beneden: duim (N) naar rechts
     o += ln(185, 159, 120, 200, '#b45309', 3) + ln(409, 159, 480, 200, '#b45309', 3) + t(110, 215, '+', NZ, 'middle', 18) + t(490, 215, '−', ZZ, 'middle', 18)
     if polen:
-        o += t(140, 122, 'Z', ZZ, 'middle', 22) + t(460, 122, 'N', NZ, 'middle', 22)
+        o = o.replace(f'<rect width="{w}" height="{h}" fill="#fff"/>', f'<rect width="{w}" height="{h}" fill="#fff"/>' + magneetlijnen(176, 418, 115, 40, w, h, kleur='#94a3b8', afst=[60, 90], zaad=[(60, 45)]), 1)
+        o += t(150, 100, 'Z', ZZ, 'middle', 22) + t(450, 100, 'N', NZ, 'middle', 22)
         o += ln(200, 115, 400, 115, GRIJS5, 1.6, '5 4') + kop(300, 115, 0, GRIJS5, 6)
     else:
         o += t(140, 122, '?', INK, 'middle', 22) + t(460, 122, '?', INK, 'middle', 22)
+    if naalden:
+        pol = [(418, 115 + 40 * (i / 4 - 0.5) * 1.6, 1) for i in range(5)] + [(176, 115 + 40 * (i / 4 - 0.5) * 1.6, -1) for i in range(5)]
+        for x, y in ((60, 115), (300, 32), (540, 115), (530, 30)):
+            o += f'<circle cx="{x}" cy="{y}" r="16" fill="#fff" stroke="{INK}" stroke-width="1.5"/>'
+            if polen: o += naald(x, y, pol)
     return svg(o, w, h)
 def f_assen():
     """drie loodrechte vectoren: duim (I), wijsvinger (B), middelvinger (F_L)"""
@@ -115,7 +170,7 @@ def f_rails(opl=False, w=600, h=280):
     o += ln(60, 70, 560, 70, INK, 4) + ln(60, 210, 560, 210, INK, 4) + ln(60, 70, 60, 210, INK, 4) + f'<rect x="48" y="120" width="24" height="40" fill="#fff" stroke="{INK}" stroke-width="2"/>' + t(84, 144, 'R', INK, 'start', 13)
     o += f'<rect x="330" y="60" width="14" height="160" fill="#b45309"/>' + punt(337, 140, INK, 4) + vec(352, 140, 352 + 4 * HK, 140, INK) + t(395, 130, 'v', INK, 'middle', 15)
     if opl:
-        o += vec(337, 190, 337, 95, G) + t(320, 105, 'I', G, 'end', 15)   # inductiestroom omhoog in de staaf
+        o += vec(358, 122, 358, 76, G) + t(368, 104, 'I', G, 'start', 15)   # inductiestroom omhoog in de staaf (naast de staaf getekend)
         o += vec(337, 140, 337 - 3 * HK, 140, R) + label(270, 128, 'F', 'L', R, 'end')
     return svg(o, w, h)
 def f_magneet_spoel(opl=False, w=600, h=230):
@@ -233,6 +288,47 @@ m4 = f'''{kader('Elektromagneet', '<p>Een spoel met een kern van <b>week ijzer</
   ['automatische zekering', 'een te grote stroom maakt het veld sterk genoeg om de kring te openen'], ['schrootkraan, sorteren van metalen', 'pakt ijzer op en laat het los'],
   ['MRI-scanner', 'een heel sterk veld (enkele tesla) voor beelden van het lichaam'], ['deurontgrendeling, elektromagnetische klep', 'trekt een grendel of klep open op afstand']])}
 {tool('elektromagnetisme.html#m5', 'Bekijk toepassingen van elektromagneten in de tool')}'''
+def f_BI(w=600, h=300):
+    x0, y0, sx, sy = 80, 250, 110, 20      # 1 A = 110 px, 1 mT = 20 px
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    for i in range(1, 5): o += ln(x0 + i * sx, y0, x0 + i * sx, y0 - 10 * sy, '#e2e8f0', 1) + t(x0 + i * sx, y0 + 20, str(i), INK, 'middle', 13)
+    for j in range(2, 11, 2): o += ln(x0, y0 - j * sy, x0 + 4 * sx, y0 - j * sy, '#e2e8f0', 1) + t(x0 - 8, y0 - j * sy + 5, str(j), INK, 'end', 13)
+    o += ln(x0, y0, x0 + 4 * sx + 20, y0, INK, 2) + ln(x0, y0, x0, y0 - 10 * sy - 20, INK, 2) + t(x0 + 4 * sx + 30, y0 + 5, 'I (A)', INK, 'start', 13) + t(x0 - 8, y0 - 10 * sy - 26, 'B (mT)', INK, 'start', 13)
+    o += ln(x0, y0, x0 + 4 * sx, y0 - 10.0 * sy, '#2563eb', 2.5) + t(x0 + 4 * sx - 6, y0 - 10 * sy - 8, 'spoel: 30 cm lang', '#2563eb', 'end', 12)
+    return svg(o, w, h)
+def f_rhr4(opl=False):
+    """vier kleine situaties: zoek de zin van de lorentzkracht (y van het scherm omhoog = boven)"""
+    w, h, pw = 620, 200, 150
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    pan = [('a', 'uit', 'I', 0, 'stroom'), ('b', 'in', 'I', 90, 'stroom'), ('c', 'rechts', 'I', 'uit', 'stroom'), ('d', 'uit', 'v', 90, 'elektron')]
+    F = {'a': (0, 1), 'b': (-1, 0), 'c': (0, -1), 'd': (-1, 0)}   # in schermzin: (dx, dy) met dy > 0 = omlaag
+    for i, (n, B, kind, rich, wat) in enumerate(pan):
+        x0 = 8 + i * (pw + 4); cx, cy = x0 + pw / 2, 90
+        o += f'<rect x="{x0}" y="8" width="{pw}" height="160" fill="#f8fafc" stroke="#e2e8f0"/>' + t(x0 + 8, 26, n, INK, 'start', 14)
+        if B == 'rechts':
+            for yy in (36, 150): o += ln(x0 + 10, yy, x0 + pw - 10, yy, '#94a3b8', 1.5) + kop(x0 + pw - 16, yy, 0, '#94a3b8', 6)
+            o += t(x0 + pw - 8, 30, 'B', '#64748b', 'end', 13)
+        else:
+            for xx in range(int(x0) + 20, int(x0 + pw), 28):
+                for yy in range(40, 160, 28):
+                    if abs(xx - cx) > 18 or abs(yy - cy) > 18:
+                        o += (f'<circle cx="{xx}" cy="{yy}" r="2.2" fill="#94a3b8"/>' if B == 'uit' else ln(xx - 3.5, yy - 3.5, xx + 3.5, yy + 3.5, '#94a3b8', 1.4) + ln(xx - 3.5, yy + 3.5, xx + 3.5, yy - 3.5, '#94a3b8', 1.4))
+            o += t(x0 + pw - 8, 26, 'B ' + ('⊙' if B == 'uit' else '⊗'), '#64748b', 'end', 13)
+        if rich == 'uit':
+            o += in_uit(cx, cy, True, '#b45309', 11) + t(cx + 18, cy + 22, 'I', '#b45309', 'start', 14)
+        else:
+            a = math.radians(rich); dx, dy = math.cos(a), -math.sin(a); fx, fy = F[n]
+            if kind == 'I':
+                ox, oy = -fx * 16, -fy * 16      # pijl I naast de draad, aan de kant weg van de kracht
+                o += ln(cx - 50 * dx, cy - 50 * dy, cx + 50 * dx, cy + 50 * dy, '#b45309', 3)
+                o += vec(cx + ox - 20 * dx, cy + oy - 20 * dy, cx + ox + 20 * dx, cy + oy + 20 * dy, INK) + t(cx + 2.2 * ox, cy + 2.2 * oy + 5, 'I', INK, 'middle', 14)
+            else:
+                o += vec(cx, cy, cx + 38 * dx, cy + 38 * dy, INK) + t(cx + 12, cy - 30, 'v', INK, 'start', 14)
+                o += f'<circle cx="{cx}" cy="{cy}" r="8" fill="{ZZ}"/>' + t(cx, cy + 4, '−', '#fff', 'middle', 13)
+        if opl:
+            fx, fy = F[n]; o += vec(cx, cy, cx + 36 * fx, cy + 36 * fy, '#dc2626') + t(cx + 36 * fx + (14 if fy else 0) + (-6 if fx < 0 else 6 if fx else 0), cy + 36 * fy + (18 if fy > 0 else 10 if fy < 0 else -8), 'F', '#dc2626', 'middle', 13)
+        o += t(cx, 186, wat, INK, 'middle', 12)
+    return svg(o, w, 200)
 m_oef = [
  oef_fig('opl_x', 0, 'Tekenen: veldlijnen van een staafmagneet', 'Teken minstens vier veldlijnen met hun zin rond de staafmagneet. Teken in elk kompas de naald met de noordpool in het rood.', f_staaf(False, True),
    [('Veldlijnen', 'buiten de magneet van N naar Z, symmetrisch boven en onder'), ('Kompassen', 'de naald ligt raakt aan de veldlijn; de noordpool wijst in de zin van de veldlijn')], 'Veldlijnen lopen van N naar Z en snijden elkaar nooit.', f_staaf(True, True)),
@@ -244,6 +340,12 @@ m_oef = [
    ('Formule', 'B = μ<sub>0</sub> · I / (2π · r)'), ('Invullen', 'B = 1,257 · 10⁻⁶ · 10 / (2π · 0,050) = 4,0 · 10⁻⁵ T'), ('10 cm', 'dubbele afstand: B is 2 keer kleiner, 2,0 · 10⁻⁵ T')], 'B = 4,0 · 10⁻⁵ T.'),
  oef('opl_x', 0, 'Rekenen: een spoel', 'Een spoel van 20 cm heeft 500 windingen. Er loopt 2,0 A door.<ol class="deelvragen" type="a"><li>Bereken B in de spoel zonder kern.</li><li>Bereken B met een kern van week ijzer (μ<sub>r</sub> = 200).</li></ol>', [
    ('a', 'B = 1,257 · 10⁻⁶ · 1 · 500 · 2,0 / 0,20 = 6,3 · 10⁻³ T'), ('b', '200 keer groter: 1,3 T')], 'De ijzeren kern maakt een sterke elektromagneet.'),
+ oef_fig('opl_x', 0, 'Tekenen: kompassen rond een spoel', 'De stroom loopt aan de voorkant van de windingen naar beneden.<ol class="deelvragen" type="a"><li>Bepaal de noordpool van de spoel.</li><li>Teken in elk kompas de naald met de noordpool in het rood.</li></ol>', f_spoel(False, naalden=True),
+   [('a', 'rechterhandregel: vingers met de stroom mee, de duim wijst naar rechts: rechts is N'), ('b', 'de naald ligt langs de veldlijn; de rode noordpool wijst in de zin van de veldlijn: buiten de spoel van N naar Z')],
+   'Links van de spoel wijst de naald naar de spoel (naar Z), rechts weg van de spoel (weg van N), boven de spoel naar links.', f_spoel(True, naalden=True)),
+ oef('opl_x', 0, 'Lezen: B in een spoel', f'De grafiek toont de magnetische inductie in een spoel van 30 cm lang, zonder kern.{figuur(f_BI(), "Magnetische inductie in functie van de stroomsterkte.")}<ol class="deelvragen" type="a"><li>Lees de magnetische inductie af bij 2,0 A.</li><li>Wat gebeurt er met de magnetische inductie als de stroomsterkte verdubbelt?</li><li>Bereken het aantal windingen.</li><li>Een tweede spoel is even lang, maar heeft twee keer zoveel windingen. Hoe ligt haar grafiek?</li></ol>', [
+   ('a', 'B = 5,0 mT'), ('b', 'een rechte door de oorsprong: B verdubbelt ook'), ('c', 'N = B · l / (μ<sub>0</sub> · I) = 5,0 · 10⁻³ · 0,30 / (1,257 · 10⁻⁶ · 2,0) = 6,0 · 10² windingen'),
+   ('d', 'ook een rechte door de oorsprong, maar twee keer zo steil')], 'B is recht evenredig met I; meer windingen geeft een steilere rechte.'),
  oef('opl_x', 0, 'Redeneren: een schroevendraaier', 'Je wrijft met een magneet over een stalen schroevendraaier. Daarna trekt hij schroefjes aan. Verklaar met weissgebieden. Waarom gaat dat niet met een koperen schroevendraaier?', [
    ('Staal', 'de weissgebieden richten zich in het veld van de magneet en blijven gericht'), ('Koper', 'geen ferromagnetisch materiaal: er zijn geen weissgebieden')], 'Alleen ferromagnetische stoffen kan je magnetiseren.')]
 m_sam = '''<p>Een magneet heeft een <b>N</b>- en een <b>Z</b>-pool. Gelijke polen stoten af. Veldlijnen: buiten de magneet van N naar Z; dichter = sterker veld.</p>
@@ -311,6 +413,9 @@ l3 = f'''{figuur(f_motor(), 'Zijaanzicht van een winding in een veld van N naar 
 {kader('De gelijkstroommotor', '<ul><li>Op een winding met stroom in een magnetisch veld werken twee tegengestelde lorentzkrachten: een <b>krachtkoppel</b> doet de winding <b>draaien</b>.</li><li>De <b>commutator</b> (gespleten ring met borstels) keert de stroomzin om telkens als de winding verticaal staat. Zo blijft de draaizin dezelfde.</li><li>Een motor zet <b>elektrische energie</b> om in <b>bewegingsenergie</b>.</li></ul>')}
 {tool('elektromagnetisme.html#k5', 'Laat de motor draaien, met en zonder commutator')}'''
 k_oef = [
+ oef_fig('opl_x', 0, 'Tekenen: rechterhandregel in vier situaties', 'Teken in elke situatie de zin van de lorentzkracht. Let op: in d beweegt een elektron.', f_rhr4(False),
+   [('a', 'duim = I naar rechts, wijsvinger uit het blad → middelvinger naar beneden'), ('b', 'duim = I naar boven, wijsvinger het blad in → naar links'), ('c', 'duim = I uit het blad, wijsvinger naar rechts → naar boven'), ('d', 'voor een positieve lading: duim = v naar boven, wijsvinger uit het blad → naar rechts; een elektron is negatief: naar links')],
+   'a omlaag · b links · c omhoog · d links.', f_rhr4(True)),
  oef_fig('opl_x', 0, 'Tekenen: de lorentzkracht op een draad', 'Een draad van 20 cm ligt in een veld van 0,50 T (het blad in). Er loopt 4,0 A naar rechts.<ol class="deelvragen" type="a"><li>Bereken de lorentzkracht.</li><li>Teken ze in het punt. Schaal: 1 hokje ≙ 0,10 N.</li></ol>', f_geleider(False),
    [('a', 'F<sub>L</sub> = B · I · l = 0,50 · 4,0 · 0,20 = 0,40 N'), ('b', 'rechterhandregel: duim naar rechts, wijsvinger het blad in → middelvinger naar boven; 4 hokjes')], 'F<sub>L</sub> = 0,40 N naar boven.', f_geleider(True)),
  oef_fig('opl_x', 0, 'Tekenen: de baan van een elektron', 'Een elektron vliegt met snelheid v een veld het blad in binnen. Teken de lorentzkracht op het elektron in het punt waar het binnenkomt en schets de baan.', f_baan(False, True),
@@ -386,6 +491,9 @@ i_oef = [
  oef_fig('opl_x', 0, 'Tekenen: de glijdende staaf', 'De staaf glijdt naar rechts in een veld het blad in.<ol class="deelvragen" type="a"><li>Teken de zin van de inductiestroom in de staaf.</li><li>Teken de lorentzkracht op de staaf. Klopt dat met Lenz?</li><li>Bereken U<sub>ind</sub> als B = 0,40 T, l = 0,50 m en v = 3,0 m/s.</li></ol>', f_rails(False),
    [('a', 'positieve lading in de staaf: duim = v naar rechts, wijsvinger het blad in → naar boven: de stroom loopt naar boven in de staaf'), ('b', 'duim = I naar boven, wijsvinger het blad in → naar links: de kracht remt de staaf af, zoals Lenz zegt'), ('c', 'U = B · l · v = 0,40 · 0,50 · 3,0 = 0,60 V')],
    'U<sub>ind</sub> = 0,60 V; de lorentzkracht remt de beweging af.', f_rails(True)),
+ oef('opl_x', 0, 'Redeneren: Lenz in andere situaties', 'Een magneet beweegt langs de as van een spoel. Welke pool ontstaat aan de kant van de spoel bij de magneet? Wordt de magneet aangetrokken of afgestoten?<ol class="deelvragen" type="a"><li>Je trekt de N-pool weg van de spoel.</li><li>Je duwt de Z-pool naar de spoel.</li><li>Je trekt de Z-pool weg van de spoel.</li><li>De magneet ligt stil in de spoel.</li></ol>', [
+   ('a', 'de spoel werkt het weggaan tegen: Z-pool, de magneet wordt aangetrokken'), ('b', 'de spoel werkt de nadering tegen: Z-pool, afstoten'), ('c', 'N-pool, aantrekken'), ('d', 'de flux verandert niet: geen inductiestroom en geen kracht')],
+   'De spoel werkt de beweging altijd tegen: naderen → afstoten, weggaan → aantrekken.'),
  oef('opl_x', 0, 'Rekenen: flux', 'Een winding van 10 cm × 10 cm staat loodrecht op een veld van 0,50 T.<ol class="deelvragen" type="a"><li>Bereken de flux.</li><li>Hoe groot is de flux als je de winding 60° draait? En 90°?</li></ol>', [
    ('a', 'Φ = B · A = 0,50 · 0,010 = 5,0 · 10⁻³ Wb'), ('b', '60°: Φ = 5,0 · 10⁻³ · cos 60° = 2,5 · 10⁻³ Wb · 90°: 0 Wb')], 'Evenwijdig met het veld gaat er geen flux door.'),
  oef('opl_x', 0, 'Rekenen: Faraday', 'Een spoel heeft 200 windingen. De flux stijgt in 0,10 s van 0 tot 4,0 · 10⁻³ Wb. Bereken de inductiespanning. Wat als het twee keer zo snel gaat?', [
@@ -425,7 +533,10 @@ C_i = dict(delen=[
        ('Uitdaging · De generator in een centrale', 'Een generator moet een wisselspanning met een topwaarde van 325 V geven bij 50 omwentelingen per seconde. Wat moet je veranderen om bij hetzelfde toerental een hogere spanning te krijgen? Noem twee manieren en leg uit met Faraday.',
         [('Faraday', 'U<sub>ind</sub> = −N · ΔΦ / Δt'), ('Meer windingen', 'een grotere N'), ('Sterker veld', 'een grotere B geeft een grotere flux en dus een grotere ΔΦ')], 'Meer windingen of een sterker veld.', 'Kijk naar de formule.'),
        ('Uitdaging · Remmen met de rails', 'De staaf op de rails (l = 0,50 m, B = 0,40 T) glijdt met 3,0 m/s. De weerstand van de kring is 2,0 Ω. Bereken de inductiestroom en de remkracht.',
-        [('Spanning', 'U = B · l · v = 0,60 V'), ('Stroom', 'I = U / R = 0,30 A'), ('Kracht', 'F<sub>L</sub> = B · I · l = 0,40 · 0,30 · 0,50 = 0,060 N, tegen de beweging')], 'F<sub>L</sub> = 0,060 N.', None)],
+        [('Spanning', 'U = B · l · v = 0,60 V'), ('Stroom', 'I = U / R = 0,30 A'), ('Kracht', 'F<sub>L</sub> = B · I · l = 0,40 · 0,30 · 0,50 = 0,060 N, tegen de beweging')], 'F<sub>L</sub> = 0,060 N.', 'Eerst U, dan I, dan F.'),
+       ('Uitdaging · Een kader schuift door een veld', 'Een vierkant kader van 10 cm schuift met constante snelheid naar rechts door een gebied van 30 cm breed, met een veld het blad in. Daarbuiten is er geen veld. Beschrijf de inductiestroom in drie fasen: het kader schuift het veld in, het kader zit helemaal in het veld, het kader schuift het veld uit. Geef telkens aan of er stroom is en in welke zin.',
+        [('Erin', 'de flux het blad in stijgt; de inductiestroom maakt een veld uit het blad: de stroom loopt tegen de wijzerzin'), ('Helemaal erin', 'de flux blijft constant: geen stroom'), ('Eruit', 'de flux daalt; de inductiestroom maakt een veld het blad in: de stroom loopt in wijzerzin')],
+        'Stroom tegen de wijzerzin, dan geen stroom, dan stroom in wijzerzin.', None)],
  begrip=[('magnetische flux Φ', 'Φ = B · A · cos α, in weber (Wb)'), ('inductiespanning', 'spanning door een veranderende flux'), ('wet van Faraday', 'U<sub>ind</sub> = −N · ΔΦ / Δt'),
          ('wet van Lenz', 'de inductiestroom werkt zijn oorzaak tegen'), ('wervelstromen', 'kringvormige inductiestromen in massief metaal'), ('transformator', 'verandert een wisselspanning: U<sub>1</sub> / U<sub>2</sub> = N<sub>1</sub> / N<sub>2</sub>'),
          ('generator', 'zet bewegingsenergie om in elektrische energie'), ('wisselspanning', 'spanning die steeds van teken wisselt')])

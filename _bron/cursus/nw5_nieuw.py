@@ -126,6 +126,45 @@ def f_radiaal(opl):
     o += punt(280, 100, INK, 4) + t(280, 92, 'P₁', INK, 'middle', 13) + punt(200, 220, INK, 4) + t(190, 226, 'P₂', INK, 'end', 13)
     if opl: o += pijl(280, 100, 280 + 9 * HK, 100, ORANJE) + label(466, 90, 'E', '1', ORANJE) + pijl(200, 220, 200, 220 + 4 * HK, ORANJE) + label(208, 300, 'E', '2', ORANJE)
     return svg(o, w, h)
+def _ev(lad_, x, y):
+    ex = ey = 0.0
+    for qx, qy, Q in lad_:
+        dx, dy = x - qx, y - qy; r2 = max(dx * dx + dy * dy, 1); r3 = r2 ** 1.5
+        ex += Q * dx / r3; ey += Q * dy / r3
+    return ex, ey
+def f_lijnenbeeld(opl):
+    """A = +2q (16 lijnen), B = −q: de helft van de lijnen van A eindigt op B"""
+    import math
+    w, h = 600, 300
+    lad_ = [(200, 150, 2), (400, 150, -1)]
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    for i in range(16):
+        a = 2 * math.pi * (i + 0.5) / 16; x, y = 200 + 14 * math.cos(a), 150 + 14 * math.sin(a); pts = [(x, y)]
+        for _ in range(1500):
+            ex, ey = _ev(lad_, x, y); e = math.hypot(ex, ey) or 1
+            x += 2 * ex / e; y += 2 * ey / e; pts.append((x, y))
+            if not (0 <= x <= w and 0 <= y <= h) or math.hypot(x - 400, y - 150) < 12: break
+        o += '<path d="M' + ' L'.join(f'{px:.1f},{py:.1f}' for px, py in pts[::2] + [pts[-1]]) + '" fill="none" stroke="#64748b" stroke-width="1.5"/>'
+        k = min(len(pts) - 2, 30); (x1, y1), (x2, y2) = pts[k], pts[k + 1]; a2 = math.atan2(y2 - y1, x2 - x1)
+        o += f'<path d="M{x2+7*math.cos(a2):.1f},{y2+7*math.sin(a2):.1f} L{x2-7*math.cos(a2-0.45):.1f},{y2-7*math.sin(a2-0.45):.1f} L{x2-7*math.cos(a2+0.45):.1f},{y2-7*math.sin(a2+0.45):.1f}Z" fill="#64748b"/>'
+    for (x, y, Q), n in zip(lad_, 'AB'):
+        o += (lad(x, y, 1 if Q > 0 else -1, 11) if opl else f'<circle cx="{x}" cy="{y}" r="11" fill="#e2e8f0" stroke="{INK}" stroke-width="1.5"/>') + t(x, y - 20, n, INK, 'middle', 15)
+    for x, y, n in ((300, 150, 'P'), (60, 40, 'S')):
+        o += f'<circle cx="{x}" cy="{y}" r="5" fill="#fff" stroke="{INK}" stroke-width="2"/>' + t(x + 9, y - 9, n, INK, 'start', 14)
+    return svg(o, w, h)
+def f_twee_E(opl):
+    w, h = 600, 290
+    q1, p_, q2 = (120, 90), (360, 90), (360, 250)
+    o = rooster(w, h) + lad(*q1, 1, 11) + t(q1[0], q1[1] + 30, 'Q₁ = +12 nC', INK, 'middle', 13) + lad(*q2, -1, 11) + t(q2[0] + 18, q2[1] + 5, 'Q₂ = −4,0 nC', INK, 'start', 13)
+    o += punt(*p_, INK, 4) + t(p_[0] - 8, p_[1] - 10, 'P', INK, 'end', 14)
+    o += f'<line x1="{q1[0]}" y1="50" x2="{p_[0]}" y2="50" stroke="{INK}" stroke-dasharray="4 3"/>' + t(240, 42, '30 cm', INK, 'middle', 12, 600)
+    o += f'<line x1="330" y1="{p_[1]}" x2="330" y2="{q2[1]}" stroke="{INK}" stroke-dasharray="4 3"/>' + t(322, 175, '20 cm', INK, 'end', 12, 600)
+    o += pijl(*p_, p_[0] + 4 * HK, p_[1], ORANJE) + label(p_[0] + 4 * HK + 6, p_[1] - 4, 'E', '1', ORANJE)
+    o += pijl(*p_, p_[0], p_[1] + 3 * HK, ORANJE) + label(p_[0] + 8, p_[1] + 3 * HK + 4, 'E', '2', ORANJE)
+    if opl:
+        o += f'<line x1="{p_[0]+4*HK}" y1="{p_[1]}" x2="{p_[0]+4*HK}" y2="{p_[1]+3*HK}" stroke="#94a3b8" stroke-dasharray="5 4"/><line x1="{p_[0]}" y1="{p_[1]+3*HK}" x2="{p_[0]+4*HK}" y2="{p_[1]+3*HK}" stroke="#94a3b8" stroke-dasharray="5 4"/>'
+        o += pijl(*p_, p_[0] + 4 * HK, p_[1] + 3 * HK, R) + label(p_[0] + 4 * HK + 8, p_[1] + 3 * HK + 10, 'E', 'r', R)
+    return svg(o, w, h)
 def f_equi(opl):
     w, h = 600, 260
     o = rooster(w, h) + f'<rect x="132" y="20" width="8" height="220" fill="{NEGK}"/><rect x="460" y="20" width="8" height="220" fill="{POSK}"/>' + t(126, 36, '−', NEGK, 'end', 18) + t(476, 36, '+', POSK, 'start', 18)
@@ -161,6 +200,9 @@ T['coulomb'] = [
    [('a', 'F₁₃ = 4 hokjes = 0,40 N · F₂₃ = 3 hokjes = 0,30 N'), ('b', 'Vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit Q₃ is F<sub>r</sub>.'), ('c', 'F<sub>r</sub> = √(0,40² + 0,30²) = 0,50 N (5 hokjes)')],
    'F<sub>r</sub> = 0,50 N, schuin naar linksboven.', driehoekQ(True))]
 T['veld'] = [
+ oef_fig('opl_x', 0, 'Lezen: een veldlijnenbeeld', 'Het veldlijnenbeeld hoort bij twee ladingen A en B.<ol class="deelvragen" type="a"><li>Welk teken heeft A? En B? Hoe zie je dat?</li><li>Welke lading is het grootst? Hoe zie je dat?</li><li>Is het veld sterker in P of in S? Leg uit.</li></ol>', f_lijnenbeeld(False),
+   [('a', 'de veldlijnen vertrekken uit A: A is positief · ze komen aan in B: B is negatief'), ('b', 'uit A vertrekken 16 lijnen, in B komen er maar 8 aan: A is twee keer zo groot'), ('c', 'in P liggen de veldlijnen dichter bij elkaar dan in S: het veld is sterker in P')],
+   'A is positief en het grootst; het veld is het sterkst waar de lijnen het dichtst liggen.', f_lijnenbeeld(True)),
  oef('opl_x', 0, 'Waar is het veld nul?', 'Werk met de ladder: zone, verhouding of gelijkstellen, wortel, oplossen, controle.<ol class="deelvragen" type="a"><li>Q₁ = +2,0 nC ligt in x = 0 en Q₂ = +8,0 nC in x = 15 cm. Waar tussen de ladingen is het elektrisch veld nul?</li><li>Q₁ = −4,0 nC ligt in x = 0 en Q₂ = +1,0 nC in x = 10 cm. Waar op de x-as is het elektrisch veld nul?</li></ol>',
    [('a · zone', 'gelijke tekens: tussen de ladingen, dichter bij de kleinste lading Q₁.'), ('a · oplossen', 'k · 2,0 / x² = k · 8,0 / (0,15 − x)²; wortel: 1/x = 2/(0,15 − x), dus 0,15 − x = 2x en x = 0,050 m.'),
     ('b · zone', 'tegengestelde tekens: buiten de ladingen, aan de kant van de kleinste lading Q₂, dus rechts van x = 10 cm.'), ('b · oplossen', 'k · 4,0 / x² = k · 1,0 / (x − 0,10)²; wortel: 2/x = 1/(x − 0,10), dus 2x − 0,20 = x en x = 0,20 m.'),
@@ -172,7 +214,11 @@ T['veld'] = [
  oef_fig('opl_x', 0, 'Tekenen: een radiaal veld', 'Een lading van +4,0 nC ligt in de stip. Eén hokje is 2,5 cm. P₁ ligt 10 cm rechts, P₂ 15 cm onder de lading.<ol class="deelvragen" type="a"><li>Bereken het veld in P₁ en in P₂.</li><li>Teken beide veldvectoren. Schaal: 1 hokje ≙ 400 N/C.</li></ol>', f_radiaal(False),
    [('a', 'P₁: E = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,10² = 3,6 · 10³ N/C · P₂: E = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,15² = 1,6 · 10³ N/C'),
     ('b', 'P₁: 9 hokjes naar rechts · P₂: 4 hokjes naar beneden. Beide weg van de positieve lading, vanuit het punt.')],
-   'Het veld wijst weg van de positieve lading en wordt snel kleiner met de afstand.', f_radiaal(True))]
+   'Het veld wijst weg van de positieve lading en wordt snel kleiner met de afstand.', f_radiaal(True)),
+ oef_fig('opl_x', 0, 'Tekenen: het veld van twee ladingen', 'In P zijn de velden van Q₁ en Q₂ al getekend. Schaal: 1 hokje ≙ 3,0 · 10² N/C.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte van Q₁ en van Q₂ in P. Klopt de lengte van de pijlen?</li><li>Teken het resulterende veld in P.</li><li>Bereken de grootte van het resulterende veld.</li></ol>', f_twee_E(False),
+   [('a · Q₁', 'E₁ = 8,99 · 10⁹ · 12 · 10⁻⁹ / 0,30² = 1,2 · 10³ N/C: 4 hokjes, weg van Q₁'), ('a · Q₂', 'E₂ = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,20² = 9,0 · 10² N/C: 3 hokjes, naar Q₂ toe'),
+    ('b', 'vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit P is E<sub>r</sub>'), ('c', 'de velden staan loodrecht op elkaar: E<sub>r</sub> = √(1,2² + 0,90²) · 10³ = 1,5 · 10³ N/C (5 hokjes)')],
+   'E<sub>r</sub> = 1,5 · 10³ N/C, schuin naar rechtsonder.', f_twee_E(True))]
 T['potentiaal'] = [
  oef_fig('opl_x', 0, 'Tekenen: equipotentiaalvlakken', 'Tussen twee platen op 4,0 cm staat een spanning van 2000 V.<ol class="deelvragen" type="a"><li>Teken de equipotentiaalvlakken van 500 V, 1000 V en 1500 V. Schrijf de potentiaal erbij.</li><li>Teken een veldlijn met de zin van het veld.</li><li>Bereken de veldsterkte.</li></ol>', f_equi(False),
    [('a', 'V = E · d stijgt gelijkmatig van 0 V (− plaat) tot 2000 V (+ plaat): elke 500 V is 1,0 cm verder, dus om de 4 hokjes een vlak evenwijdig aan de platen.'),
