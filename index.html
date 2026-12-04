@@ -76,6 +76,16 @@ section h2 + h3.jaar{margin-top:0}
 .richting-uitleg{margin:.75rem 0 0; color:var(--muted); font-size:.95rem; max-width:40rem}
 
 footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
+
+  .jaarblok{border:1px solid #e2e8f0;border-radius:12px;margin:10px 0;background:#fff}
+  .jaarblok>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px}
+  .jaarblok>summary::-webkit-details-marker{display:none}
+  .jaarblok>summary::before{content:"▸";color:var(--c);font-size:18px;transition:transform .15s}
+  .jaarblok[open]>summary::before{transform:rotate(90deg)}
+  .jaarblok>summary h3.jaar{margin:0}
+  .jaarblok>summary .aantal{color:#64748b;font-size:14px}
+  .jaarblok>summary:hover{background:#f8fafc;border-radius:12px}
+  .jaarblok>.grid{padding:0 14px 14px}
 </style>
 </head>
 <body>
@@ -558,10 +568,18 @@ function lijstHTML(rid){ return VAKKEN.map(v => {
   return `<section style="--c:var(${v.kleur})">
     <h2>${esc(v.naam)}</h2>
     ${[...groepen].map(([label, lijst]) => `
-    <h3 class="jaar">${label}</h3>
-    <div class="grid">${lijst.map(tegel).join("")}</div>`).join("")}
+    <details class="jaarblok" data-sleutel="${esc(rid + '|' + v.naam + '|' + label)}"${isOpen(rid + '|' + v.naam + '|' + label) ? " open" : ""}>
+      <summary><h3 class="jaar">${label}</h3><span class="aantal">${lijst.length} ${lijst.length === 1 ? "tool" : "tools"}</span></summary>
+      <div class="grid">${lijst.map(tegel).join("")}</div>
+    </details>`).join("")}
   </section>`;
 }).join(""); }
+/* openklapbare jaren: onthouden per browser (mag mislukken) */
+function isOpen(k){ try { return JSON.parse(localStorage.getItem("jaren-open") || "[]").includes(k); } catch(e) { return false; } }
+document.getElementById("lijst").addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList || !d.classList.contains("jaarblok")) return;
+  try { const o = new Set(JSON.parse(localStorage.getItem("jaren-open") || "[]")); d.open ? o.add(d.dataset.sleutel) : o.delete(d.dataset.sleutel); localStorage.setItem("jaren-open", JSON.stringify([...o])); } catch(err) {}
+}, true);
 toon(location.hash.slice(1));
 </script>
 </body>
