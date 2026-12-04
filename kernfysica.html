@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kernfysica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
@@ -13,7 +13,7 @@
   --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
   --ok-text:#1F7A4A; --ok-bg:#E3F3E9; --flag-text:#B3362B; --flag-bg:#FBE6E3;
   --fz:#7c3aed; --fn:#059669; --g:#d97706; --f:#2563eb; --fw:#dc2626; --fv:#0891b2;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font:'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -127,7 +127,7 @@ footer a{color:inherit;}
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 <header class="top">
   <div class="eyebrow">Fysica 5de jaar · Thema 4 · Kernfysica · hoofdstuk 1 tot 3</div>
@@ -404,7 +404,7 @@ const NAAM = {1: 'waterstof', 2: 'helium', 3: 'lithium', 6: 'koolstof', 7: 'stik
     o += `<circle cx="200" cy="180" r="${R + 60}" fill="none" stroke="#CBD5E1" stroke-dasharray="4 4"/>`;
     for (let i = 0; i < Math.min(Z, 12); i++){ const a = i / Math.min(Z, 12) * 6.283; o += `<circle cx="${200 + (R + 60) * Math.cos(a)}" cy="${180 + (R + 60) * Math.sin(a)}" r="5" fill="${BLAUW}"/>`; }
     if (A > 60) o += txt(200, 180 + R + 90, '(niet alle nucleonen getekend)', {s: 11, c: C.dim, a: 'middle'});
-    o += `<foreignObject x="400" y="110" width="220" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 54px Inter,sans-serif;color:#1D2A36">${nuc(A, Z, SYM[Z])}</div></foreignObject>`;
+    o += `<foreignObject x="400" y="110" width="220" height="120"><div xmlns="http://www.w3.org/1999/xhtml" style="font:700 54px Atkinson Hyperlegible,sans-serif;color:#1D2A36">${nuc(A, Z, SYM[Z])}</div></foreignObject>`;
     o += txt(410, 260, '● proton  ● neutron  ● elektron', {s: 12, c: C.dim});
     $('s_a1').innerHTML = o;
     $('r_a1').innerHTML = `atoomnummer Z = <b>${Z}</b> protonen<br>neutronental N = A − Z = <b>${N}</b><br>massagetal (nucleonental) A = <b>${A}</b><br>${Z} elektronen in het neutrale atoom<br><br>Isotopen: zelfde Z, ander N.`;

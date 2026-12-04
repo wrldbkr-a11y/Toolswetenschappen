@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Traagheid, resulterende kracht en beweging</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF2F5;
@@ -27,7 +27,7 @@
   --f2:#059669;
   --fr:#dc2626;
   --v:#d97706;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font:'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -160,7 +160,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 
 <header class="top">
@@ -553,11 +553,11 @@ function arrow(ctx,x1,y1,x2,y2,color,width=4,label='',lx=0,ly=-12){
   ctx.beginPath(); ctx.moveTo(x2,y2);
   ctx.lineTo(x2-hs*Math.cos(a-0.42),y2-hs*Math.sin(a-0.42));
   ctx.lineTo(x2-hs*Math.cos(a+0.42),y2-hs*Math.sin(a+0.42)); ctx.closePath(); ctx.fill();
-  if(label){ ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); vecC(ctx,label,(x1+x2)/2+lx,(y1+y2)/2+ly,'center'); }
+  if(label){ ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); vecC(ctx,label,(x1+x2)/2+lx,(y1+y2)/2+ly,'center'); }
   ctx.restore();
 }
 function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left',vec=false}={}){
-  ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); if(vec) vecC(ctx,t,x,y,align); ctx.restore();
+  ctx.save(); ctx.font=`${weight} ${size}px Atkinson Hyperlegible, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); if(vec) vecC(ctx,t,x,y,align); ctx.restore();
 }
 function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-0,0','0,0');
@@ -1004,7 +1004,7 @@ const fmt=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-0,0','0,0');
     // krachten op de bal
     const k=krachten(), K=14, fy=by-r-26;
     if(k.hand) { const hx=bx-r*0.87, hy=by+r*0.5; arrow(ctx,hx,hy,hx+k.hand*K,hy,'#2563eb',5); text(ctx,'F hand = '+k.hand+' N',hx+k.hand*K+8,hy+5,{size:14,weight:700,color:'#2563eb'}); }
-    if(k.wrijving){ arrow(ctx,bx,by+r+2-6,bx-k.wrijving*K*1.6,by+r+2-6,'#059669',5); const lx=bx-k.wrijving*K*1.6-8, ly=GY+30; ctx.save(); ctx.font='700 14px Inter, sans-serif'; const tw=ctx.measureText('F wrijving').width; ctx.fillStyle='rgba(255,255,255,0.9)'; roundRect(ctx,lx-tw-6,ly-14,tw+12,20,5); ctx.fill(); ctx.restore(); text(ctx,'F wrijving',lx,ly+1,{size:14,weight:700,color:'#059669',align:'right'}); }
+    if(k.wrijving){ arrow(ctx,bx,by+r+2-6,bx-k.wrijving*K*1.6,by+r+2-6,'#059669',5); const lx=bx-k.wrijving*K*1.6-8, ly=GY+30; ctx.save(); ctx.font='700 14px Atkinson Hyperlegible, sans-serif'; const tw=ctx.measureText('F wrijving').width; ctx.fillStyle='rgba(255,255,255,0.9)'; roundRect(ctx,lx-tw-6,ly-14,tw+12,20,5); ctx.fill(); ctx.restore(); text(ctx,'F wrijving',lx,ly+1,{size:14,weight:700,color:'#059669',align:'right'}); }
     if(k.fr) { arrow(ctx,bx,by-r*0.35,bx+k.fr*K,by-r*0.35,'#dc2626',6); text(ctx,'Fr',bx+k.fr*K+(k.fr>0?8:-8),by-r*0.35+5,{size:15,weight:700,color:'#dc2626',align:k.fr>0?'left':'right',vec:true}); }
     else if(fase!=='klaar') text(ctx,'Fr = 0',bx,fy-34,{size:15,weight:700,color:'#dc2626',align:'center'});
     if(v>0.02) arrow(ctx,bx,GY+58,bx+v*18,GY+58,'#d97706',4,'v',-v*9-12,5);
@@ -1118,7 +1118,7 @@ function svgArrow(x1,y1,x2,y2,col,w=3.5,lab='',lx=0,ly=-8){
   const p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)], p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
   return `<line x1="${x1}" y1="${y1}" x2="${x2-6*Math.cos(a)}" y2="${y2-6*Math.sin(a)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`+
     `<polygon points="${x2},${y2} ${p1} ${p2}" fill="${col}"/>`+
-    (lab?`<text x="${(x1+x2)/2+lx}" y="${(y1+y2)/2+ly}" fill="${col}" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">${lab}</text>`:'');
+    (lab?`<text x="${(x1+x2)/2+lx}" y="${(y1+y2)/2+ly}" fill="${col}" font-size="13" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible, sans-serif">${lab}</text>`:'');
 }
 const blok=(x,y,w=60,h=36,fill='#e8eef6')=>`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="5" fill="${fill}" stroke="#1D2A36" stroke-width="2"/>`;
 const grond=(y=140)=>`<line x1="10" y1="${y}" x2="290" y2="${y}" stroke="#cfd8e2" stroke-width="3"/>`;
@@ -1129,10 +1129,10 @@ const R='#dc2626', V='#d97706', B='#2563eb', G='#059669';
 (function(){
   const kaarten=[
     {tag:'F<sub>r</sub> = 0', titel:'Stilstaan blijft stilstaan',
-     svg:svgWrap(grond()+blok(150,140)+`<text x="150" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="${R}" font-family="Inter, sans-serif">Fr = 0</text>`),
+     svg:svgWrap(grond()+blok(150,140)+`<text x="150" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="${R}" font-family="Atkinson Hyperlegible, sans-serif">Fr = 0</text>`),
      tekst:'Er werkt geen resulterende kracht en het voorwerp staat stil. Het <b>blijft stilstaan</b>.'},
     {tag:'F<sub>r</sub> = 0', titel:'Even snel rechtdoor (ERB)',
-     svg:svgWrap(grond()+blok(150,140)+svgArrow(150,160,215,160,V,3.5,'v',0,-4)+`<text x="150" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="${R}" font-family="Inter, sans-serif">Fr = 0</text>`),
+     svg:svgWrap(grond()+blok(150,140)+svgArrow(150,160,215,160,V,3.5,'v',0,-4)+`<text x="150" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="${R}" font-family="Atkinson Hyperlegible, sans-serif">Fr = 0</text>`),
      tekst:'Het voorwerp beweegt en F<sub>r</sub> = 0. Het blijft <b>even snel rechtdoor</b> gaan: een eenparig rechtlijnige beweging. Dit is de <b>traagheidswet</b>.'},
     {tag:'F<sub>r</sub> mee met v', titel:'Sneller gaan',
      svg:svgWrap(grond()+blok(150,140)+svgArrow(150,160,215,160,V,3.5,'v',0,-4)+svgArrow(182,105,255,105,R,4.5,'Fr',0,-8)),
@@ -1152,7 +1152,7 @@ const R='#dc2626', V='#d97706', B='#2563eb', G='#059669';
   const auto=(x,y)=>`<path d="M${x-70} ${y-14} h140 v-22 l-24 -4 l-18 -22 h-62 l-20 22 l-16 4 z" fill="#9ec5ea" stroke="#1D2A36" stroke-width="2"/><circle cx="${x-40}" cy="${y-12}" r="11" fill="#333"/><circle cx="${x+40}" cy="${y-12}" r="11" fill="#333"/>`;
   const kaarten=[
     {tag:'traagheid', titel:'Gordel en hoofdsteun',
-     svg:svgWrap(grond(140)+auto(150,140)+svgArrow(220,45,268,45,V,3.5,'v auto',0,-8)+`<text x="150" y="160" text-anchor="middle" font-size="12" fill="#51606E" font-family="Inter, sans-serif">auto remt plots</text>`),
+     svg:svgWrap(grond(140)+auto(150,140)+svgArrow(220,45,268,45,V,3.5,'v auto',0,-8)+`<text x="150" y="160" text-anchor="middle" font-size="12" fill="#51606E" font-family="Atkinson Hyperlegible, sans-serif">auto remt plots</text>`),
      tekst:'Remt de auto plots, dan wil jouw lichaam <b>even snel verder</b> bewegen. De <b>gordel</b> houdt je tegen. Wordt de auto van achter aangereden, dan schiet de auto vooruit en blijft je hoofd achter: daarvoor dient de <b>hoofdsteun</b>.'},
     {tag:'traagheid', titel:'De tafelkleed-truc',
      svg:svgWrap(`<rect x="60" y="92" width="180" height="10" fill="#1D2A36"/><rect x="80" y="102" width="8" height="50" fill="#1D2A36"/><rect x="212" y="102" width="8" height="50" fill="#1D2A36"/><path d="M60 88 h180 v6 h-180 z" fill="#e6b4b4"/><rect x="120" y="58" width="22" height="30" rx="3" fill="#dbeafe" stroke="#1D2A36" stroke-width="2"/><circle cx="175" cy="80" r="10" fill="#fff" stroke="#1D2A36" stroke-width="2"/>`+svgArrow(60,120,12,120,B,3.5,'trek snel',8,-8)),
@@ -1164,7 +1164,7 @@ const R='#dc2626', V='#d97706', B='#2563eb', G='#059669';
      svg:svgWrap(`<rect x="0" y="0" width="300" height="170" fill="#16243a"/><circle cx="40" cy="30" r="1.5" fill="#fff"/><circle cx="260" cy="50" r="1.5" fill="#fff"/><circle cx="210" cy="140" r="1.5" fill="#fff"/><circle cx="70" cy="130" r="1.5" fill="#fff"/><rect x="120" y="72" width="40" height="26" fill="#c9d4df"/><rect x="88" y="78" width="30" height="14" fill="#2f6fb0"/><rect x="162" y="78" width="30" height="14" fill="#2f6fb0"/>`+svgArrow(200,120,262,120,'#fbbf24',3.5,'v',0,-8)),
      tekst:'Ver in de ruimte is er bijna geen kracht op een sonde. De motor staat uit, maar de sonde vliegt toch <b>jaren lang even snel rechtdoor</b>. Ze heeft geen kracht nodig om te blijven bewegen.'},
     {tag:'traagheid', titel:'Ketchup uit de fles',
-     svg:svgWrap(`<g transform="translate(0,170) scale(1,-1)"><path d="M135 30 h30 v20 l14 14 v70 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8 v-70 l14 -14 z" fill="#d23c2c" stroke="#1D2A36" stroke-width="2"/></g><rect x="133" y="120" width="34" height="22" fill="#fff" stroke="#1D2A36" stroke-width="2"/><circle cx="150" cy="156" r="5" fill="#d23c2c"/><circle cx="143" cy="166" r="3.5" fill="#d23c2c"/>`+svgArrow(108,30,108,110,V,3.5,'',0,0)+`<text x="98" y="70" text-anchor="end" font-size="12" fill="#51606E" font-family="Inter, sans-serif">snel omlaag</text><text x="98" y="86" text-anchor="end" font-size="12" fill="#51606E" font-family="Inter, sans-serif">en plots stop</text>`),
+     svg:svgWrap(`<g transform="translate(0,170) scale(1,-1)"><path d="M135 30 h30 v20 l14 14 v70 a8 8 0 0 1 -8 8 h-42 a8 8 0 0 1 -8 -8 v-70 l14 -14 z" fill="#d23c2c" stroke="#1D2A36" stroke-width="2"/></g><rect x="133" y="120" width="34" height="22" fill="#fff" stroke="#1D2A36" stroke-width="2"/><circle cx="150" cy="156" r="5" fill="#d23c2c"/><circle cx="143" cy="166" r="3.5" fill="#d23c2c"/>`+svgArrow(108,30,108,110,V,3.5,'',0,0)+`<text x="98" y="70" text-anchor="end" font-size="12" fill="#51606E" font-family="Atkinson Hyperlegible, sans-serif">snel omlaag</text><text x="98" y="86" text-anchor="end" font-size="12" fill="#51606E" font-family="Atkinson Hyperlegible, sans-serif">en plots stop</text>`),
      tekst:'Je houdt de fles ondersteboven, beweegt ze snel naar beneden en <b>stopt plots</b>. De fles stopt, maar de ketchup wil <b>verder bewegen</b> door zijn traagheid en schiet eruit.'},
     {tag:'F<sub>r</sub> ⊥ v', titel:'Een auto in een bocht',
      svg:svgWrap(`<path d="M30 150 Q60 40 170 30 L280 30" fill="none" stroke="#cfd8e2" stroke-width="26"/><circle cx="92" cy="72" r="10" fill="#2f6fb0"/>`+svgArrow(92,72,128,46,V,3.5,'v',8,-6)+svgArrow(92,72,120,102,R,4,'Fr',14,6)),

@@ -7,7 +7,8 @@ const UIT = process.argv[2] || '/home/claude/word/Cursus_Elektrostatica_5Wet.doc
 const META = Object.assign({ boven: 'FYSICA 5DE JAAR · THEMA 1', titel: 'Elektrostatica', sub: 'Ladingen · Krachten tussen ladingen · Elektrisch veld · Potentiaal', maker: 'Fysica 5de jaar',
   intro: 'Deze cursus hoort bij de tools op Oefentools wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
   process.argv[3] ? JSON.parse(process.argv[3]) : {});
-const SERIF = 'Cambria', SANS = 'Calibri';
+// Leesbaar voor alle leerlingen: een schreefloze letter met open vormen en ruime letterafstand (Verdana staat op elke computer).
+const SERIF = 'Verdana', SANS = 'Verdana';
 const J = META.jaar ? JSON.parse(fs.readFileSync(META.jaar)) : null;     // jaarcursus: thema's en hoofdstukken
 const HL = J ? [null, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3, HeadingLevel.HEADING_4, HeadingLevel.HEADING_5] : null;
 const kopNiv = n => J ? HL[n + 1] : [null, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3, HeadingLevel.HEADING_4][n];
@@ -24,7 +25,7 @@ const mathKids = rs => { const out = []; let buf = '';
 const runs = (rs, extra = {}) => (rs || []).map(r => r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
   new TextRun({ text: r.t, bold: r.b || extra.bold, italics: r.i || extra.italics, subScript: r.sub, superScript: r.sup, font: extra.font || SERIF, size: extra.size, color: extra.color }));
 const metBreuk = rs => Array.isArray(rs) && rs.some(r => r && r.frac);
-const par = (rs, o = {}) => new Paragraph({ spacing: metBreuk(rs) ? { before: 60, after: 140 } : { after: 100, line: 300 }, ...o, children: Array.isArray(rs) && (rs[0] instanceof TextRun || rs[0] instanceof OMath) ? rs : runs(rs, o.run || {}) });
+const par = (rs, o = {}) => new Paragraph({ spacing: metBreuk(rs) ? { before: 60, after: 140 } : { after: 100, line: 336 }, ...o, children: Array.isArray(rs) && (rs[0] instanceof TextRun || rs[0] instanceof OMath) ? rs : runs(rs, o.run || {}) });
 
 function doos(kinderen, { fill = 'FFFFFF', rand = NAVY, links = 24, stijl = BorderStyle.SINGLE, alle = 'D9D6CC' } = {}) {
   const b = { style: stijl, size: 4, color: alle };
@@ -47,11 +48,11 @@ function blokken(items, ctx) {
       case 'h4': out.push(new Paragraph({ heading: kopNiv(4), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'ul': {
         const ref = ctx.doelen ? 'vink' : 'bol';
-        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 324 }, children: runs(li) })));
         break; }
       case 'ol': {
         const inst = ++lijstInstantie;
-        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 290 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 324 }, children: runs(li) })));
         break; }
       case 'table': {
         const nk = Math.max(...it.rows.map(r => r.length));
@@ -128,7 +129,7 @@ if (J) {
   // ---------- Zo werkt deze cursus
   const T2 = (t, o = {}) => new TextRun({ text: t, font: SANS, ...o });
   const kopZW = t => new Paragraph({ keepNext: true, spacing: { before: 280, after: 120 }, children: [T2(t, { bold: true, size: 26, color: KL })] });
-  const tekst = (t, o = {}) => new Paragraph({ spacing: { after: 100, line: 290 }, children: [new TextRun({ text: t, font: SERIF, size: 22, ...o })] });
+  const tekst = (t, o = {}) => new Paragraph({ spacing: { after: 100, line: 324 }, children: [new TextRun({ text: t, font: SERIF, size: 22, ...o })] });
   const rand0 = { style: BorderStyle.SINGLE, size: 4, color: 'C9CFD6' }, rr = { top: rand0, bottom: rand0, left: rand0, right: rand0 };
   const tabelZW = (ws, kop, rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: [
     new TableRow({ tableHeader: true, children: kop.map((k, i) => new TableCell({ width: { size: ws[i], type: WidthType.DXA }, borders: rr, shading: { fill: 'E7EBF0', type: ShadingType.CLEAR, color: 'auto' }, margins: { top: 60, bottom: 60, left: 100, right: 100 }, children: [new Paragraph({ children: [T2(k, { bold: true, size: 20 })] })] })) }),
@@ -207,7 +208,7 @@ if (J) {
         new TableCell({ width: { size: 2600, type: WidthType.DXA }, borders: randLoos, children: [new Paragraph({ children: [img(T.icoon, 150, 150, T.titel)] })] }),
         new TableCell({ width: { size: W - 2600, type: WidthType.DXA }, borders: randLoos, margins: { left: 200 }, children: [
           new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: T.vraag, italics: true, font: SERIF, size: 34, color: '1D2A36' })] }),
-          new Paragraph({ spacing: { after: 100, line: 300 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] })] })] })] }));
+          new Paragraph({ spacing: { after: 100, line: 336 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] })] })] })] }));
     kids.push(new Paragraph({ spacing: { after: 300 }, children: [] }));
     if (T.kent) kids.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: 'Voorkennis · dit ken je al', bold: true, font: SANS, color: '1E5AA8', size: 20 })] }),
       new Paragraph({ children: [new TextRun({ text: T.kent.charAt(0).toUpperCase() + T.kent.slice(1) + '.', font: SERIF })] })], { fill: 'EAF2FC', rand: '1E5AA8', alle: 'C9DBF2' }));
@@ -267,7 +268,7 @@ bijlagen.forEach(B => {
   B.items.forEach(x => {
     const kop = x.soort === 'denk' ? `Denkvraag ${x.nr}` : `Oefening ${x.it.nr} · ${x.it.titel}`;
     kids.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 40 }, children: [new TextRun({ text: kop, bold: true, font: SANS, color: NAVY, size: 21 })] }));
-    x.it.stappen.forEach(s => kids.push(new Paragraph({ spacing: { after: 40, line: 280 }, indent: { left: 280 }, children: [new TextRun({ text: s.stap + ': ', bold: true, font: SERIF }), ...runs(s.runs.map((r, i) => i === 0 && r.t ? { ...r, t: r.t.replace(/^\s+/, '') } : r))] })));
+    x.it.stappen.forEach(s => kids.push(new Paragraph({ spacing: { after: 40, line: 312 }, indent: { left: 280 }, children: [new TextRun({ text: s.stap + ': ', bold: true, font: SERIF }), ...runs(s.runs.map((r, i) => i === 0 && r.t ? { ...r, t: r.t.replace(/^\s+/, '') } : r))] })));
     (x.it.opl || []).forEach(k => { const f = B.opl[k]; if (!f) return;
       if (f.w > 1000) { const s2 = Math.min(1000 / f.w, 600 / f.h); kids.push({ __liggend: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * s2), height: Math.round(f.h * s2) }, altText: { title: 'oplossing', description: 'oplossing', name: 'oplossing' } })] })] }); return; }
       const sch = Math.min(1, 520 / f.w);

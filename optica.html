@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Optica</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root{
   --bg: #EEF2F5;
@@ -26,7 +26,7 @@
   --dense-line: rgba(139,190,255,0.35);
   --ok-text: #1F7A4A;
   --flag-text: #B3362B;
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font: 'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -152,7 +152,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 
 <header class="top">
@@ -789,7 +789,7 @@ function angleArc(ctx,cx,cy,angleDeg,side,vert,radius,color,label){
   const lx = cx + Math.cos(mid)*(radius+16);
   const ly = cy + Math.sin(mid)*(radius+16);
   ctx.save();
-  ctx.fillStyle=color; ctx.font='600 13px Inter, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle=color; ctx.font='600 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(label, lx, ly);
   ctx.restore();
 }
@@ -990,7 +990,7 @@ function snellRefractDeg(n1,n2,i){
     // middenstoffen fill: top = ijl (light), bottom = dense
     ctx.save(); ctx.fillStyle='rgba(94,167,234,0.09)'; ctx.fillRect(0,cy,W,H-cy); ctx.restore();
     ctx.save(); ctx.strokeStyle='rgba(139,190,255,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(W-20,cy); ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif';
     ctx.fillText('ijle middenstof (n = '+n2+')', 26, cy-14);
     ctx.fillText('dichte middenstof (n = '+n1+')', 26, cy+22);
     ctx.restore();
@@ -999,7 +999,7 @@ function snellRefractDeg(n1,n2,i){
     glowLine(ctx,A.x,A.y,cx,cy,'#ff8a1e',2.4,0.7,7);
     // weak reflection back into dense middenstof
     glowLine(ctx,cx,cy,refl.x,refl.y,'#ff2d55',1.5,0.18,3);
-    ctx.save(); ctx.fillStyle='#a8455f'; ctx.globalAlpha=0.5; ctx.font='11px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.save(); ctx.fillStyle='#a8455f'; ctx.globalAlpha=0.5; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     ctx.fillText('altijd ook een beetje weerkaatsing', refl.x+8, refl.y);
     ctx.restore();
     if(B){
@@ -1040,14 +1040,14 @@ function snellRefractDeg(n1,n2,i){
     clear(ctx,W,H);
     ctx.save(); ctx.fillStyle='rgba(94,167,234,0.09)'; ctx.fillRect(0,cy,W,H-cy); ctx.restore();
     ctx.save(); ctx.strokeStyle='rgba(139,190,255,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(W-20,cy); ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif';
     ctx.fillText('ijle middenstof (n = '+n1+')', 26, cy-14);
     ctx.fillText('dichte middenstof (n = '+n2+')', 26, cy+22);
     ctx.restore();
     dashedNormal(ctx,cx,cy,L*0.9,L*0.9);
     glowLine(ctx,A.x,A.y,cx,cy,'#ff8a1e',2.4,0.7,7);
     glowLine(ctx,cx,cy,refl.x,refl.y,'#ff2d55',1.5,0.18,3);
-    ctx.save(); ctx.fillStyle='#a8455f'; ctx.globalAlpha=0.5; ctx.font='11px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.save(); ctx.fillStyle='#a8455f'; ctx.globalAlpha=0.5; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     ctx.fillText('altijd ook een beetje weerkaatsing', refl.x+8, refl.y);
     ctx.restore();
     if(B){
@@ -1091,7 +1091,7 @@ function snellRefractDeg(n1,n2,i){
     clear(ctx,W,H);
     ctx.save(); ctx.fillStyle='rgba(94,167,234,0.09)'; ctx.fillRect(0,cy,W,H-cy); ctx.restore();
     ctx.save(); ctx.strokeStyle='rgba(139,190,255,0.4)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(W-20,cy); ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif';
     ctx.fillText('ijle middenstof (n = '+n2+')', 26, cy-14);
     ctx.fillText('dichte middenstof (n = '+n1+')', 26, cy+22);
     ctx.restore();
@@ -1108,10 +1108,10 @@ function snellRefractDeg(n1,n2,i){
     angleArc(ctx,cx,cy,i,-1,1,44,'#ff8a1e','θi');
     dot(ctx,cx,cy,3,'#1a2430',8);
     if(tir){
-      ctx.save(); ctx.fillStyle='#ff2d55'; ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#ff2d55'; ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText('TOTALE WEERKAATSING', cx, 34);
       ctx.restore();
-      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText('↑ vindt plaats in het invalspunt, op het grensvlak', cx, 52);
       ctx.restore();
     }
@@ -1171,7 +1171,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.beginPath(); ctx.moveTo(0,coreTop); ctx.lineTo(W,coreTop); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0,coreBot); ctx.lineTo(W,coreBot); ctx.stroke();
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif';
     ctx.fillText('mantel (n = '+n2+')', 14, coreTop-12);
     ctx.fillText('kern (n = '+n1+')', 14, coreTop+22);
     ctx.fillText('mantel (n = '+n2+')', 14, coreBot+24);
@@ -1194,7 +1194,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.beginPath(); ctx.moveTo(p.x,p.y-16); ctx.lineTo(p.x,p.y+16); ctx.stroke(); ctx.restore();
     });
     if(!tir){
-      ctx.save(); ctx.fillStyle='#ff2d55'; ctx.font='700 14px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#ff2d55'; ctx.font='700 14px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText('licht lekt weg — geen totale weerkaatsing', W/2, 26);
       ctx.restore();
     }
@@ -1269,7 +1269,7 @@ function snellRefractDeg(n1,n2,i){
     }
     ctx.restore();
     if(label){
-      ctx.save(); ctx.globalAlpha=Math.min(1,alpha+0.35); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.globalAlpha=Math.min(1,alpha+0.35); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText(label, x, y+r+16);
       ctx.restore();
     }
@@ -1287,7 +1287,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.fillStyle='#00d9b0'; ctx.shadowColor='#00d9b0'; ctx.shadowBlur=0;
     ctx.beginPath(); ctx.arc(px,py,5*scale,0,Math.PI*2); ctx.fill();
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('oog van de waarnemer', x, y+34*scale);
     ctx.restore();
   }
@@ -1323,7 +1323,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.beginPath(); ctx.moveTo(0,roadY+(H-roadY)*0.55); ctx.lineTo(W,roadY+(H-roadY)*0.55); ctx.stroke();
     ctx.restore();
     ctx.save();
-    ctx.fillStyle='#e9eef0'; ctx.font='600 13px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.fillStyle='#e9eef0'; ctx.font='600 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     ctx.fillText('wegdek (asfalt)', 16, roadY + (H-roadY)*0.5 - 10);
     ctx.restore();
     // n-arrow + labels for the air layer
@@ -1332,10 +1332,10 @@ function snellRefractDeg(n1,n2,i){
     const ax=W*0.5-4, ay1=roadY-12, ay2=bandTop+8;
     ctx.beginPath(); ctx.moveTo(ax,ay1); ctx.lineTo(ax,ay2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ax,ay2); ctx.lineTo(ax-5,ay2+9); ctx.lineTo(ax+5,ay2+9); ctx.closePath(); ctx.fill();
-    ctx.font='11px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     ctx.fillText('n neemt toe', ax+10, (ay1+ay2)/2);
     ctx.restore();
-    ctx.save(); ctx.font='12px Inter, sans-serif'; ctx.fillStyle='#ffb98f';
+    ctx.save(); ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.fillStyle='#ffb98f';
     ctx.fillText('optisch ijle lucht — warm, vlak boven het wegdek', 16, roadY-10);
     ctx.fillStyle='#2f6fae';
     ctx.fillText('optisch dichtere lucht — koeler, hoger boven de weg', 16, bandTop+18);
@@ -1367,7 +1367,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.fillStyle='#ff2d55'; ctx.shadowColor='#ff2d55'; ctx.shadowBlur=0;
     ctx.beginPath(); ctx.arc(deepest.x,deepest.y,3.4,0,Math.PI*2); ctx.fill();
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#c23854'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#c23854'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('≈ "totale weerkaatsing" hier', deepest.x, deepest.y+18);
     ctx.restore();
 
@@ -1401,7 +1401,7 @@ function snellRefractDeg(n1,n2,i){
   const autoBtn=document.getElementById('s9-autorotate'), resetBtn=document.getElementById('s9-reset');
 
   if(typeof THREE === 'undefined'){
-    container.innerHTML = '<div style="padding:20px;color:#54687a;font-family:Inter,sans-serif;font-size:13px;">De 3D-bibliotheek kon niet geladen worden (controleer de internetverbinding).</div>';
+    container.innerHTML = '<div style="padding:20px;color:#54687a;font-family:Atkinson Hyperlegible, Verdana, system-ui, sans-serif,sans-serif;font-size:13px;">De 3D-bibliotheek kon niet geladen worden (controleer de internetverbinding).</div>';
     return;
   }
 
@@ -1619,13 +1619,13 @@ function snellRefractDeg(n1,n2,i){
     ctx.restore();
   }
   function labelNear(x,y,text,dy=-14){
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText(text,x,y+dy);
     ctx.restore();
   }
   function drawPoint(x,y,label){
     ctx.save(); ctx.fillStyle='#1a2430'; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText(label,x,y+20);
     ctx.restore();
   }
@@ -1698,7 +1698,7 @@ function snellRefractDeg(n1,n2,i){
     }
     // wat doet elke getoonde straal: korte notitie op het canvas + uitleg in het paneel
     const getoond=[1,2,3].filter(k=>toonStraal(k) && !(k===3 && atFocus));
-    ctx.save(); ctx.font='600 13px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.save(); ctx.font='600 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     getoond.forEach((k,j)=>{ ctx.fillStyle=RAYCOL[k]; ctx.fillText(straalTekst(k,D).kort,18,28+j*20); });
     ctx.restore();
     uitleg.innerHTML = getoond.length
@@ -1721,7 +1721,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.save(); ctx.strokeStyle='#0f8a7a'; ctx.globalAlpha=0.6; ctx.setLineDash([2,5]); ctx.lineWidth=1.2;
       ctx.beginPath(); ctx.moveTo(W-26,yTop); ctx.lineTo(W-26,axisY+lensHalf*0.3); ctx.stroke();
       ctx.restore();
-      ctx.save(); ctx.fillStyle='#0f8a7a'; ctx.font='600 12px Inter, sans-serif'; ctx.textAlign='right';
+      ctx.save(); ctx.fillStyle='#0f8a7a'; ctx.font='600 12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right';
       ctx.fillText('stralen evenwijdig → beeld op oneindig', W-30, 28);
       ctx.restore();
     } else {
@@ -1729,10 +1729,10 @@ function snellRefractDeg(n1,n2,i){
       drawArrowObj(IcBase.x,IcBase.y,IcTip.y, real?'#00d9b0':'#c23854', !real, real?0.95:0.8);
       labelNear(IcTip.x,IcTip.y, real?'beeld (reëel)':'beeld (virtueel)');
       if(frac()<1){ const Q=toC(xi,hip); ctx.save(); ctx.fillStyle='#c2410c'; ctx.beginPath(); ctx.arc(Q.x,Q.y,5,0,Math.PI*2); ctx.fill();
-        ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='left'; ctx.fillText("P'",Q.x+8,Q.y+4); ctx.restore(); }
+        ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left'; ctx.fillText("P'",Q.x+8,Q.y+4); ctx.restore(); }
     }
     if(frac()<1){ const Pp=toC(xo,hp); ctx.save(); ctx.fillStyle='#c2410c'; ctx.beginPath(); ctx.arc(Pp.x,Pp.y,5,0,Math.PI*2); ctx.fill();
-      ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='right'; ctx.fillText('P',Pp.x-8,Pp.y+4); ctx.restore(); }
+      ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right'; ctx.fillText('P',Pp.x-8,Pp.y+4); ctx.restore(); }
 
     if(!allesAan){
       read.innerHTML = `<span class="k">voorwerpsafstand do</span> <span class="v">${atFocus?'1,00 × f (in F1)':D.toFixed(2)+' × f'}</span><br>`+
@@ -1849,7 +1849,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.fillStyle='#00d9b0'; ctx.shadowColor='#00d9b0'; ctx.shadowBlur=0;
     ctx.beginPath(); ctx.arc(px,py,5.8*scale,0,Math.PI*2); ctx.fill();
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('oog', x, y+34*scale);
     ctx.restore();
   }
@@ -1861,13 +1861,13 @@ function snellRefractDeg(n1,n2,i){
     ctx.fillRect(P.x,P.y+3,BW,BH); ctx.strokeRect(P.x,P.y+3,BW,BH);
     ctx.restore();
     ctx.save(); ctx.fillStyle='#1a2430'; ctx.beginPath(); ctx.arc(P.x,P.y,3.6,0,Math.PI*2); ctx.fill();
-    ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='right'; ctx.fillText(ghost?"V'":'V',P.x-7,P.y+5);
-    if(label){ ctx.font='11px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillStyle=ghost?'#1d4f61':'#ffffff';
+    ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right'; ctx.fillText(ghost?"V'":'V',P.x-7,P.y+5);
+    if(label){ ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.fillStyle=ghost?'#1d4f61':'#ffffff';
       ctx.fillText(label,P.x+BW/2,ghost?P.y+BH+18:P.y+BH-1); }
     ctx.restore();
   }
   function tag(x,y,text,bg){
-    ctx.save(); ctx.font='700 13px Inter, sans-serif'; const w=ctx.measureText(text).width+18;
+    ctx.save(); ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; const w=ctx.measureText(text).width+18;
     ctx.fillStyle=bg; ctx.fillRect(x-w,y-15,w,22); ctx.fillStyle='#1a2430'; ctx.textAlign='center'; ctx.fillText(text,x-w/2,y+1);
     ctx.restore();
   }
@@ -1924,7 +1924,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.restore();
       if(step<4){
         ctx.save(); ctx.fillStyle='#1a2430'; ctx.beginPath(); ctx.arc(apparentX,apparentY,3.6,0,Math.PI*2); ctx.fill();
-        ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='right'; ctx.fillText("V'",apparentX-7,apparentY+5); ctx.restore();
+        ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right'; ctx.fillText("V'",apparentX-7,apparentY+5); ctx.restore();
       }
     }
     // stap 4: schijnbare vis
@@ -1956,7 +1956,7 @@ function snellRefractDeg(n1,n2,i){
   }
 
   function labelStub(x,y,text){
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText(text,x,y-4);
     ctx.restore();
   }
@@ -2065,7 +2065,7 @@ function snellRefractDeg(n1,n2,i){
 
   function labelDot(x,y,label,color){
     dot(ctx,x,y,3,color);
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='left';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
     ctx.fillText(label,x+8,y+4);
     ctx.restore();
   }
@@ -2085,7 +2085,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.restore();
     const mid=angA+sweep/2;
     const lx=M.x+Math.cos(mid)*(radius+13), ly=M.y+Math.sin(mid)*(radius+13);
-    ctx.save(); ctx.fillStyle=color; ctx.font='600 10.5px Inter, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.save(); ctx.fillStyle=color; ctx.font='600 10.5px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(label,lx,ly);
     ctx.restore();
   }
@@ -2122,7 +2122,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(px+g.n.x*10-g.u.x*6, py+g.n.y*10-g.u.y*6); ctx.stroke();
     }
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('spiegel', (g.mA.x+g.mB.x)/2, Math.min(g.mA.y,g.mB.y)-10);
     ctx.restore();
 
@@ -2154,7 +2154,7 @@ function snellRefractDeg(n1,n2,i){
     }
     if(step>=4){
       drawPencil(g.Itip,g.Iend,true,0.9);
-      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText('beeld (virtueel, even groot, zelfde afstand)', (g.Itip.x+g.Iend.x)/2, Math.min(g.Itip.y,g.Iend.y)-14);
       ctx.restore();
     }
@@ -2231,14 +2231,14 @@ function snellRefractDeg(n1,n2,i){
     ctx.fillStyle='#00d9b0';
     ctx.beginPath(); ctx.arc(px,py,5*scale,0,Math.PI*2); ctx.fill();
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('oogpunt O', x, y+30*scale);
     ctx.restore();
   }
 
   function labelDot(x,y,label,dx,dy){
     dot(ctx,x,y,3,'#1a2430');
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign=dx<0?'right':'left';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign=dx<0?'right':'left';
     ctx.fillText(label,x+dx,y+dy);
     ctx.restore();
   }
@@ -2259,7 +2259,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.save(); ctx.strokeStyle='#c7ccd2'; ctx.lineWidth=1.4;
     for(let y=yTop;y<=yBot;y+=14){ ctx.beginPath(); ctx.moveTo(mirrorX+2,y); ctx.lineTo(mirrorX+12,y+9); ctx.stroke(); }
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Inter, sans-serif'; ctx.textAlign='center';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
     ctx.fillText('spiegel', mirrorX, yTop-12);
     ctx.restore();
     labelDot(P1.x,P1.y,'uiteinde 1',10,-8);
@@ -2274,7 +2274,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.moveTo(P1.x,P1.y); ctx.lineTo(far1.x,far1.y); ctx.lineTo(far2.x,far2.y); ctx.lineTo(P2.x,P2.y);
       ctx.closePath(); ctx.fill();
       ctx.restore();
-      ctx.save(); ctx.fillStyle='#2f6fae'; ctx.font='600 13px Inter, sans-serif'; ctx.textAlign='left';
+      ctx.save(); ctx.fillStyle='#2f6fae'; ctx.font='600 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='left';
       ctx.fillText('gezichtsveld', Math.min(O.x,mirrorX)+20, (P1.y+P2.y)/2);
       ctx.restore();
     }
@@ -2297,7 +2297,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.save(); ctx.strokeStyle='#54687a'; ctx.setLineDash([4,4]); ctx.lineWidth=1.6; ctx.globalAlpha=0.9;
       ctx.beginPath(); ctx.arc(Oprime.x,Oprime.y,8,0,Math.PI*2); ctx.stroke();
       ctx.restore();
-      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText("spiegelbeeld van het oog (O')", Oprime.x, Oprime.y-16);
       ctx.restore();
     }
@@ -2385,11 +2385,11 @@ function snellRefractDeg(n1,n2,i){
   }
   function marker(x,y,k){
     ctx.save(); ctx.fillStyle='#1a2430'; ctx.beginPath(); ctx.arc(x,y,11,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#fff'; ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle='#fff'; ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(k,x,y+0.5); ctx.restore();
   }
   function label(x,y,t,color='#54687a',align='center'){
-    ctx.save(); ctx.fillStyle=color; ctx.font='12px Inter, sans-serif'; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
+    ctx.save(); ctx.fillStyle=color; ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
   }
   function radial(p,lenOut,lenIn){
     const u=out(p);
@@ -2446,7 +2446,7 @@ function snellRefractDeg(n1,n2,i){
       ctx.save(); ctx.strokeStyle='#e8261c'; ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.arc(S.x,S.y,60,a1,a0,false); ctx.stroke(); ctx.restore();
       const am=(a0+a1)/2;
-      ctx.save(); ctx.fillStyle='#e8261c'; ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='center';
+      ctx.save(); ctx.fillStyle='#e8261c'; ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText(R0.th.toFixed(0)+'°',S.x+Math.cos(am)*82,S.y+Math.sin(am)*82+4); ctx.restore();
     }
 
@@ -2492,7 +2492,7 @@ function snellRefractDeg(n1,n2,i){
     ctx.beginPath(); ctx.arc(x,hy,10,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x,hy+10); ctx.lineTo(x,ground-28); ctx.lineTo(x-12,ground);
     ctx.moveTo(x,ground-28); ctx.lineTo(x+12,ground); ctx.moveTo(x,hy+24); ctx.lineTo(x+14,hy+44); ctx.stroke();
-    ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText(name,x,ground+22);
+    ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.fillText(name,x,ground+22);
     ctx.restore();
     return {x:x+3,y:hy};
   }
@@ -2530,12 +2530,12 @@ function snellRefractDeg(n1,n2,i){
     for(let k=0;k<120;k++){ const x=rainX+8+(k*67)%(W-rainX-26), y=30+(k*41)%(ground-60);
       ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-3,y+10); ctx.stroke(); }
     ctx.restore();
-    ctx.save(); ctx.fillStyle='#4a6b8f'; ctx.font='12px Inter, sans-serif'; ctx.textAlign='right';
+    ctx.save(); ctx.fillStyle='#4a6b8f'; ctx.font='12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right';
     ctx.fillText('regendruppels',W-20,38); ctx.restore();
     // zon + evenwijdig zonlicht
     const sd={x:Math.cos(h*D2R), y:Math.sin(h*D2R)};
     dot(ctx,40,52,22,'#ffd21f',0);
-    ctx.save(); ctx.fillStyle='#8a6a00'; ctx.font='700 13px Inter, sans-serif'; ctx.fillText('zon ('+h+'°)',70,40); ctx.restore();
+    ctx.save(); ctx.fillStyle='#8a6a00'; ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.fillText('zon ('+h+'°)',70,40); ctx.restore();
     [0,1].forEach(k=>{ const x0=60, y0=95+k*45; glowLine(ctx,x0,y0,x0+sd.x*190,y0+sd.y*190,SUN,2.4,0.85,6,true,0.85); });
 
     const EA=person(xA,'#1a2430','jij');
@@ -2547,10 +2547,10 @@ function snellRefractDeg(n1,n2,i){
     if(A[42].ok){
       const a0=h*D2R, a1=-(42-h)*D2R;
       ctx.save(); ctx.strokeStyle=RED; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(EA.x,EA.y,62,a1,a0,false); ctx.stroke();
-      const am=(a0+a1)/2; ctx.fillStyle=RED; ctx.font='700 13px Inter, sans-serif'; ctx.textAlign='center';
+      const am=(a0+a1)/2; ctx.fillStyle=RED; ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center';
       ctx.fillText('42°',EA.x+Math.cos(am)*80,EA.y+Math.sin(am)*80+4); ctx.restore();
     }
-    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Inter, sans-serif';
+    ctx.save(); ctx.fillStyle='#54687a'; ctx.font='11px Atkinson Hyperlegible, sans-serif';
     if(A[42].ok){ ctx.textAlign='center';
       ctx.fillText('druppels voor jou',A[42].D.x,A[42].D.y-14);
       ctx.fillStyle='#1f8a4c'; ctx.fillText('druppels voor je buur',B[42].D.x,B[40].D.y+22); }
@@ -2582,7 +2582,7 @@ function snellRefractDeg(n1,n2,i){
 
 //////////////////// NIEUW: hulp voor de secties van 'Zien door licht' ////////////////////
 function zCanvas(id){ const c=document.getElementById(id); const ctx=hiDPI(c); return {c,ctx,W:c._lw,H:c._lh}; }
-function zText(ctx,t,x,y,{size=13,weight=500,color='#1D2A36',align='left'}={}){ ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore(); }
+function zText(ctx,t,x,y,{size=13,weight=500,color='#1D2A36',align='left'}={}){ ctx.save(); ctx.font=`${weight} ${size}px Atkinson Hyperlegible, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore(); }
 function zLoop(id,fn){ let last=performance.now(); (function lp(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; if(document.getElementById(id).classList.contains('active')) fn(dt,now); requestAnimationFrame(lp); })(last); }
 function zKies(sel,cb){ const bs=document.querySelectorAll(sel); bs.forEach(b=>b.addEventListener('click',()=>{ bs.forEach(o=>o.classList.toggle('secondary',o!==b)); cb(b); })); }
 function zLamp(ctx,x,y,aan){ ctx.save(); if(aan){ const g=ctx.createRadialGradient(x,y,4,x,y,46); g.addColorStop(0,'rgba(255,214,10,0.9)'); g.addColorStop(1,'rgba(255,214,10,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,46,0,Math.PI*2); ctx.fill(); }
@@ -2764,7 +2764,7 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
     const w=box3.clientWidth||800, h=box3.clientHeight||420;
     const scene=new THREE.Scene(); scene.background=new THREE.Color(0x475569);
     const camera=new THREE.PerspectiveCamera(40,w/h,1,5000);
-    const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(w,h); box3.appendChild(renderer.domElement); box3.style.position='relative'; const tip=document.createElement('div'); tip.textContent='Sleep om te draaien · scroll om te zoomen'; tip.style.cssText='position:absolute;left:12px;bottom:10px;color:#e2e8f0;font:600 12px Inter,sans-serif;pointer-events:none'; box3.appendChild(tip);
+    const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(w,h); box3.appendChild(renderer.domElement); box3.style.position='relative'; const tip=document.createElement('div'); tip.textContent='Sleep om te draaien · scroll om te zoomen'; tip.style.cssText='position:absolute;left:12px;bottom:10px;color:#e2e8f0;font:600 12px Atkinson Hyperlegible,sans-serif;pointer-events:none'; box3.appendChild(tip);
     scene.add(new THREE.AmbientLight(0xffffff,0.25));
     const zonlicht=new THREE.PointLight(0xffffff,1.6,0); scene.add(zonlicht);
     const zon=new THREE.Mesh(new THREE.SphereGeometry(S.r,32,24), new THREE.MeshBasicMaterial({color:0xfde047})); scene.add(zon);

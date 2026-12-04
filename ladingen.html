@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ladingen en elektrostatica</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF2F5;
@@ -26,7 +26,7 @@
   --f2:#059669;
   --fr:#dc2626;
   --v:#d97706;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font:'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -161,7 +161,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 
 <header class="top">
@@ -331,11 +331,11 @@ function arrow(ctx,x1,y1,x2,y2,color,width=4,label='',lx=0,ly=-12){
   ctx.beginPath(); ctx.moveTo(x2,y2);
   ctx.lineTo(x2-hs*Math.cos(a-0.42),y2-hs*Math.sin(a-0.42));
   ctx.lineTo(x2-hs*Math.cos(a+0.42),y2-hs*Math.sin(a+0.42)); ctx.closePath(); ctx.fill();
-  if(label){ ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); }
+  if(label){ ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); }
   ctx.restore();
 }
 function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left'}={}){
-  ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
+  ctx.save(); ctx.font=`${weight} ${size}px Atkinson Hyperlegible, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
 }
 function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-0,0','0,0');

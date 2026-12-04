@@ -119,29 +119,43 @@ def bundels():
     return svg(o, 640, 205)
 fig_bundels = bundels()
 
-def schaduw_fig(lampen, ox=270, oy=130, r=32, sx=520, oplossing=True, titel=''):
-    o = lijn(sx, 20, sx, 240, '#475569', 5) + t(sx - 10, 30, 'scherm', GRIJS, 'end', 12)
+
+_ARC = [0]
+ARC_KLEUR = ['#2563eb', '#ea580c']
+def arcering(kleur, hoek, dik=1.6, afst=7):
+    """patroon met evenwijdige lijntjes; geeft (defs, url)"""
+    _ARC[0] += 1; pid = f'arc{_ARC[0]}'
+    d = (f'<pattern id="{pid}" width="{afst}" height="{afst}" patternUnits="userSpaceOnUse" patternTransform="rotate({hoek})">'
+         f'<line x1="0" y1="0" x2="0" y2="{afst}" stroke="{kleur}" stroke-width="{dik}"/></pattern>')
+    return d, f'url(#{pid})'
+def schaduwvlak(px, py, ox, oy, r, xe):
+    """schaduw van lichtpunt P achter een bal (middelpunt O, straal r) tot x = xe"""
+    yb = py + (oy - r - py) * (xe - px) / (ox - px); yo = py + (oy + r - py) * (xe - px) / (ox - px)
+    return f'M{ox},{oy - r} L{xe},{yb:.1f} L{xe},{yo:.1f} L{ox},{oy + r} Z', yb, yo
+def schaduw_fig(lampen, ox=270, oy=130, r=32, sx=520, oplossing=True, titel='', namen=None):
+    """per lichtpunt twee randstralen; de schaduw van elk punt arceren; dubbel gearceerd = kernschaduw, enkel = bijschaduw"""
+    defs, o = '', ''
     bereik = []
-    for lx, ly in lampen:
-        boven = ly + (oy - r - ly) * (sx - lx) / (ox - lx)
-        onder = ly + (oy + r - ly) * (sx - lx) / (ox - lx)
-        bereik.append((boven, onder))
-        if oplossing:
-            o += lijn(lx, ly, sx, boven, LICHT, 1.6) + lijn(lx, ly, sx, onder, LICHT, 1.6)
+    if oplossing:
+        for i, (lx, ly) in enumerate(lampen):
+            kl = ARC_KLEUR[i % 2] if len(lampen) > 1 else '#334155'
+            d_, url = arcering(kl, 45 if i == 0 else -45); defs += d_
+            pad, yb, yo = schaduwvlak(lx, ly, ox, oy, r, sx); bereik.append((yb, yo))
+            o += f'<path d="{pad}" fill="{url}" stroke="none"/>'
+            o += lijn(lx, ly, sx, yb, kl if len(lampen) > 1 else LICHT, 1.6) + lijn(lx, ly, sx, yo, kl if len(lampen) > 1 else LICHT, 1.6)
+    o = f'<defs>{defs}</defs>' + o + lijn(sx, 20, sx, 240, '#475569', 5) + t(sx - 10, 30, 'scherm', GRIJS, 'end', 12)
     if oplossing:
         if len(lampen) == 1:
-            b, n = bereik[0]
-            o += f'<rect x="{sx-4}" y="{b:.1f}" width="8" height="{n-b:.1f}" fill="#111"/>' + t(sx + 12, (b + n) / 2 + 4, 'schaduw', INK, 'start', 13)
+            b_, n_ = bereik[0]; o += t(sx + 12, (b_ + n_) / 2 + 4, 'schaduw', INK, 'start', 13)
         else:
             (b1, n1), (b2, n2) = bereik
-            kb, kn = max(b1, b2), min(n1, n2)
-            tb, tn = min(b1, b2), max(n1, n2)
-            o += f'<rect x="{sx-4}" y="{tb:.1f}" width="8" height="{tn-tb:.1f}" fill="#94a3b8"/>'
-            if kn > kb: o += f'<rect x="{sx-4}" y="{kb:.1f}" width="8" height="{kn-kb:.1f}" fill="#111"/>'
-            o += t(sx + 12, (kb + kn) / 2 + 4, 'kernschaduw', INK, 'start', 13) + t(sx + 12, tb + 12, 'bijschaduw', GRIJS, 'start', 12) + t(sx + 12, tn - 4, 'bijschaduw', GRIJS, 'start', 12)
+            kb, kn, tb, tn = max(b1, b2), min(n1, n2), min(b1, b2), max(n1, n2)
+            o += t(sx + 12, (kb + kn) / 2 - 4, 'kernschaduw', INK, 'start', 13) + t(sx + 12, (kb + kn) / 2 + 12, '(2× gearceerd)', GRIJS, 'start', 11, 600)
+            o += t(sx + 12, (tb + kb) / 2 + 4, 'bijschaduw (1×)', GRIJS, 'start', 12) + t(sx + 12, (kn + tn) / 2 + 4, 'bijschaduw (1×)', GRIJS, 'start', 12)
     o += f'<circle cx="{ox}" cy="{oy}" r="{r}" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>'
     for i, (lx, ly) in enumerate(lampen):
-        o += f'<circle cx="{lx}" cy="{ly}" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' + t(lx - 14, ly + 4, f'L{i+1}' if len(lampen) > 1 else 'lamp', INK, 'end', 12)
+        naam = (namen[i] if namen else (f'L{i+1}' if len(lampen) > 1 else 'lamp'))
+        o += f'<circle cx="{lx}" cy="{ly}" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' + t(lx - 14, ly + 4, naam, INK, 'end', 12)
     if titel: o += t(320, 252, titel, GRIJS, 'middle', 12, 600)
     return svg(o, 640, 260)
 fig_schaduw1 = schaduw_fig([(70, 130)], titel='één kleine lichtbron: een scherpe schaduw')
@@ -169,10 +183,6 @@ def verduistering(soort):
     o = f'<rect width="{W_}" height="{H_}" fill="#0f172a"/>'
     # de schaduw van de maan stopt op het aardoppervlak (zonsverduistering): niet verder tekenen dan de aarde
     clip = f'<clipPath id="cl_{soort}"><rect x="0" y="0" width="{A[0]}" height="{H_}"/></clipPath>' if soort == 'zon' else ''
-    g0 = f'<g clip-path="url(#cl_{soort})">' if clip else '<g>'
-    o += clip + g0
-    o += f'<path d="M{Bx},{top_b} L{XE},{bb:.1f} L{XE},{bo:.1f} L{Bx},{bot_b}Z" fill="#64748b" opacity="0.55"/>'
-    o += f'<path d="M{Bx},{top_b} L{xe_k:.1f},{kb:.1f} L{xe_k:.1f},{ko:.1f} L{Bx},{bot_b}Z" fill="#000" opacity="0.85"/></g>'
     def eind(y0, yb):
         # een straal stopt waar ze het verste lichaam raakt (een donker lichaam laat geen licht door)
         x2, y2 = XE, lijn_y(Sx, y0, Bx, yb, XE)
@@ -183,11 +193,14 @@ def verduistering(soort):
             tt = (-b_ - D ** 0.5) / (2 * a_)
             if 0 < tt < 1: return Sx + tt * dx, y0 + tt * dy
         return x2, y2
-    # de vier randstralen
-    for (y0, y1) in [(Y - Sr, top_b), (Y + Sr, bot_b)]:
-        o += lijn(Sx, y0, *eind(y0, y1), '#fbbf24', 1.6)
-    for (y0, y1) in [(Y + Sr, top_b), (Y - Sr, bot_b)]:
-        o += lijn(Sx, y0, *eind(y0, y1), '#fde68a', 1.6, '6 4')
+    # twee uiterste punten van de zon: elk punt geeft een schaduw (gearceerd); dubbel gearceerd = kernschaduw
+    defs = clip; lagen = ''; stralen = ''
+    for py, kl, hoek in ((Y - Sr, '#93c5fd', 45), (Y + Sr, '#fdba74', -45)):
+        d_, url = arcering(kl, hoek, 1.4, 7); defs += d_
+        pad, _, _ = schaduwvlak(Sx, py, Bx, Y, Br, XE)
+        lagen += f'<path d="{pad}" fill="{url}"/>'
+        for yb_ in (top_b, bot_b): stralen += lijn(Sx, py, *eind(py, yb_), kl, 1.6)
+    o += f'<defs>{defs}</defs>' + (f'<g clip-path="url(#cl_{soort})">' if clip else '<g>') + lagen + '</g>' + stralen
     o += f'<circle cx="{Sx}" cy="{Y}" r="{Sr}" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>' + t(Sx, Y + 4, 'zon', '#78350f', 'middle', 14)
     o += f'<circle cx="{A[0]}" cy="{Y}" r="{A[1]}" fill="{A[3]}" stroke="{A[4]}" stroke-width="2"/>' + t(A[0], Y + A[1] + 20, A[2], '#e2e8f0', 'middle', 13)
     o += f'<circle cx="{Bx}" cy="{Y}" r="{Br}" fill="{B[3]}" stroke="{B[4]}" stroke-width="2"/>' + t(Bx, Y - Br - 10, B[2], '#e2e8f0', 'middle', 13)
@@ -196,7 +209,7 @@ def verduistering(soort):
         o += t(430, 238, 'kernschaduw: totale zonsverduistering (enkel in een klein gebied)', '#fef3c7', 'middle', 12) + lijn(450, 226, 424, 138, '#fef3c7', 1)
     else:
         o += t(470, 30, 'bijschaduw van de aarde', '#cbd5e1', 'middle', 12) + t(470, 238, 'maan in de kernschaduw: totale maansverduistering', '#fef3c7', 'middle', 12)
-    o += t(320, 262, 'volle lijn: randstralen van de kernschaduw · stippellijn: randstralen van de bijschaduw', '#94a3b8', 'middle', 11, 600)
+    o += t(320, 262, 'blauw: uit de bovenrand van de zon · oranje: uit de onderrand · dubbel gearceerd = kernschaduw, enkel = bijschaduw', '#cbd5e1', 'middle', 11, 600)
     return svg(o, W_, H_)
 fig_zons = verduistering('zon')
 fig_maans = verduistering('maan')
@@ -238,12 +251,13 @@ h1_2 = f'''{kader('Definitie', '<p>Een <b>optische middenstof</b> is een stof wa
 
 h1_3 = f'''<p>Licht plant zich voort in rechte lijnen. Staat er een donker lichaam in de weg, dan kan het licht er niet omheen buigen. Achter het voorwerp ontstaat een gebied zonder licht: de <b>schaduw</b>.</p>
 {kader('Schaduw', '<p><b>Schaduwvorming</b> is het gevolg van de <b>rechtlijnige voortplanting</b> van licht.</p><p><b>Kernschaduw</b>: het gebied dat van <b>geen enkele</b> lichtbron licht krijgt.<br><b>Bijschaduw</b>: het gebied dat van <b>een deel</b> van de lichtbron(nen) licht krijgt.</p>')}
-{figuur(fig_schaduw1, 'Met één kleine lichtbron teken je twee randstralen langs het voorwerp: daartussen ligt de schaduw.')}
-{figuur(fig_schaduw2, 'Twee lichtbronnen (of één grote): waar geen licht komt, is kernschaduw; waar licht van één bron komt, bijschaduw.')}
+{figuur(fig_schaduw1, 'Met één kleine lichtbron teken je twee randstralen langs het voorwerp. Arceer wat ertussen ligt, achter het voorwerp: dat is de schaduw.')}
+{figuur(fig_schaduw2, 'Twee lichtbronnen: teken voor elke lamp twee randstralen en arceer haar schaduw. Waar twee arceringen over elkaar liggen, komt van geen enkele lamp licht: kernschaduw. Waar maar één arcering ligt, komt licht van één lamp: bijschaduw.')}
+<p><b>Zo teken je kernschaduw en bijschaduw</b> (ook bij één grote lichtbron: neem de twee uiterste punten ervan):</p><ol><li>Teken vanuit het eerste lichtpunt twee randstralen langs de bovenkant en de onderkant van het voorwerp. Arceer de schaduw tussen die stralen, achter het voorwerp.</li><li>Doe hetzelfde vanuit het tweede lichtpunt. Arceer in een andere richting.</li><li>Twee arceringen over elkaar: daar komt van geen enkel punt licht. Dat is de <b>kernschaduw</b>. Eén arcering: daar komt licht van een deel van de lichtbron. Dat is de <b>bijschaduw</b>.</li></ol>
 <h3>Zons- en maansverduistering</h3>
 {figuur(fig_zons, 'Zonsverduistering: de maan staat tussen zon en aarde. In de kernschaduw van de maan is de zon helemaal bedekt, in de bijschaduw gedeeltelijk.')}
 {figuur(fig_maans, 'Maansverduistering: de aarde staat tussen zon en maan. De maan krijgt geen rechtstreeks zonlicht meer.')}
-<p><b>Zo teken je de schaduw met vier randstralen</b>: teken vanuit de bovenrand en de onderrand van de zon een rechte langs de rand van de maan (of de aarde) aan <b>dezelfde kant</b>: die twee stralen begrenzen de <b>kernschaduw</b>. Ze komen achter het lichaam samen: de kernschaduw is een kegel die maar tot dat punt reikt. Teken daarna twee <b>gekruiste</b> stralen (bovenrand zon langs de onderkant, onderrand zon langs de bovenkant): tussen de volle en de gekruiste stralen ligt de <b>bijschaduw</b>.</p>
+<p><b>Zo teken je de schaduw bij een verduistering</b>: de zon is een grote lichtbron. Neem de twee uiterste punten: de bovenrand en de onderrand van de zon. Teken vanuit elk punt twee randstralen langs de maan (of de aarde), en arceer de schaduw van elk punt. Waar de twee arceringen over elkaar liggen, is de <b>kernschaduw</b>. Waar maar één arcering ligt, is de <b>bijschaduw</b>. De dubbele arcering wordt achter het lichaam smaller en stopt: de kernschaduw is een kegel.</p>
 <table class="vb"><tr><td>Zonsverduistering</td><td>volgorde <b>zon – maan – aarde</b></td><td>de maan werpt schaduw op de aarde; totaal in de kernschaduw, gedeeltelijk in de bijschaduw</td></tr>
 <tr><td>Maansverduistering</td><td>volgorde <b>zon – aarde – maan</b></td><td>de maan zit in de schaduw van de aarde; totaal als de hele maan in de kernschaduw zit, gedeeltelijk als maar een deel erin zit</td></tr></table>
 <p>De zon is een <b>grote</b> lichtbron. Daarom maakt de maan een kleine kernschaduw en een grote bijschaduw op aarde. Wie in de bijschaduw staat, bv. in Brussel als de totale zonsverduistering in Spanje is, ziet maar een deel van de zon verdwijnen: een <b>gedeeltelijke zonsverduistering</b>.</p>
@@ -258,23 +272,11 @@ h1_3 = f'''<p>Licht plant zich voort in rechte lijnen. Staat er een donker licha
 ], 'Zon, maan en aarde staan maar zelden precies op één lijn.')}'''
 
 op_schaduw = schaduw_fig([(70, 110)], ox=280, oy=140, r=28, oplossing=False)
-def schaduw_buis(oplossing=True, lx=70, ya=90, yb=170, ox=300, oy=130, r=30, sx=540):
-    """grote lichtbron (TL-buis AB): randstralen vanuit A en B langs de bal -> kernschaduw en bijschaduw"""
-    o = ruit(640, 260) + lijn(sx, 10, sx, 250, '#475569', 5) + t(sx - 10, 22, 'scherm', GRIJS, 'end', 12)
-    if oplossing:
-        rb = []
-        for ly in (ya, yb):
-            boven = ly + (oy - r - ly) * (sx - lx) / (ox - lx); onder = ly + (oy + r - ly) * (sx - lx) / (ox - lx)
-            rb.append((boven, onder))
-            o += lijn(lx, ly, sx, boven, LICHT, 1.6) + lijn(lx, ly, sx, onder, LICHT, 1.6)
-        (b1, n1), (b2, n2) = rb
-        kb, kn, tb, tn = max(b1, b2), min(n1, n2), min(b1, b2), max(n1, n2)
-        o += f'<rect x="{sx-4}" y="{tb:.1f}" width="8" height="{tn-tb:.1f}" fill="#94a3b8"/><rect x="{sx-4}" y="{kb:.1f}" width="8" height="{kn-kb:.1f}" fill="#111"/>'
-        o += t(sx + 12, (kb + kn) / 2 + 4, 'kernschaduw', INK, 'start', 13) + t(sx + 12, tb + 14, 'bijschaduw', GRIJS, 'start', 12) + t(sx + 12, tn - 4, 'bijschaduw', GRIJS, 'start', 12)
-    o += f'<circle cx="{ox}" cy="{oy}" r="{r}" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>'
-    o += f'<rect x="{lx-7}" y="{ya-6}" width="14" height="{yb-ya+12}" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>'
-    o += t(lx - 14, ya + 4, 'A', INK, 'end', 13) + t(lx - 14, yb + 4, 'B', INK, 'end', 13) + t(lx, yb + 30, 'TL-buis', GRIJS, 'middle', 12)
-    return svg(o, 640, 260)
+def schaduw_buis(oplossing=True, lx=70, ya=90, yb=170, ox=290, oy=130, r=30, sx=500):
+    """grote lichtbron (TL-buis AB): vanuit de uiterste punten A en B telkens twee randstralen; elke schaduw arceren"""
+    o = schaduw_fig([(lx, ya), (lx, yb)], ox=ox, oy=oy, r=r, sx=sx, oplossing=oplossing, namen=['A', 'B'])
+    buis = f'<rect x="{lx-7}" y="{ya-6}" width="14" height="{yb-ya+12}" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' + t(lx, yb + 30, 'TL-buis', GRIJS, 'middle', 12)
+    return o.replace('</svg>', buis + t(lx - 14, ya + 4, 'A', INK, 'end', 13) + t(lx - 14, yb + 4, 'B', INK, 'end', 13) + '</svg>')
 op_buis, opl_buis = schaduw_buis(False), schaduw_buis(True)
 
 opl_schaduw = schaduw_fig([(70, 110)], ox=280, oy=140, r=28, oplossing=True)
@@ -290,11 +292,11 @@ h1_oef = f'''{oef('opl_1', 1, 'Lichtbron of donker lichaam?', 'Lichtbron of donk
 {oef_fig('opl_4', 4, 'Schaduw tekenen', 'Teken met twee randstralen de schaduw van de bal op het scherm. Kleur de schaduw.', op_schaduw, [
   ('Randstralen', 'Teken vanuit de lamp een rechte langs de bovenkant en een langs de onderkant van de bal, tot op het scherm.'),
   ('Schaduw', 'Tussen de twee randstralen komt geen licht op het scherm.')], 'De schaduw ligt op het scherm tussen de twee randstralen.', opl_schaduw)}
-{oef_fig('opl_5', 5, 'Kernschaduw en bijschaduw tekenen', 'Twee lampen L1 en L2 schijnen op een bal. Teken de randstralen van elke lamp. Duid de kernschaduw en de bijschaduw aan op het scherm.', op_schaduw2, [
-  ('Per lamp', 'Teken voor L1 en voor L2 telkens twee randstralen langs de bal.'),
-  ('Kernschaduw', 'Waar geen licht van L1 én geen licht van L2 komt.'), ('Bijschaduw', 'Waar licht van maar één lamp komt.')], 'Kernschaduw in het midden, bijschaduw erboven en eronder.', opl_schaduw2)}
-{oef_fig('opl_55', 5, 'Schaduw bij een grote lichtbron', 'Een TL-buis AB schijnt op een bal. De TL-buis is een grote lichtbron: elk punt ervan geeft licht.<ol class="deelvragen" type="a"><li>Teken vanuit A twee randstralen langs de bovenkant en de onderkant van de bal tot op het scherm. Doe hetzelfde vanuit B.</li><li>Duid de kernschaduw en de bijschaduw aan op het scherm.</li><li>Waarom is er bij een kleine lamp geen bijschaduw?</li><li>Wat heeft deze tekening te maken met een zonsverduistering?</li></ol>', op_buis, [
-  ('a', 'vier randstralen: twee uit A, twee uit B, elk rakend aan de bal.'), ('b', 'kernschaduw: daar komt geen licht van A én geen licht van B. Bijschaduw: daar komt licht van een deel van de buis.'),
+{oef_fig('opl_5', 5, 'Kernschaduw en bijschaduw tekenen', 'Twee lampen L1 en L2 schijnen op een bal. Teken voor elke lamp twee randstralen langs de bal en arceer haar schaduw, voor elke lamp in een andere richting. Duid de kernschaduw en de bijschaduw aan op het scherm.', op_schaduw2, [
+  ('Per lamp', 'teken voor L1 en voor L2 telkens twee randstralen langs de bal en arceer de schaduw ertussen.'),
+  ('Kernschaduw', 'waar de twee arceringen over elkaar liggen: geen licht van L1 én geen licht van L2.'), ('Bijschaduw', 'waar maar één arcering ligt: licht van één lamp.')], 'Dubbel gearceerd = kernschaduw, enkel gearceerd = bijschaduw.', opl_schaduw2)}
+{oef_fig('opl_55', 5, 'Schaduw bij een grote lichtbron', 'Een TL-buis AB schijnt op een bal. De TL-buis is een grote lichtbron: elk punt ervan geeft licht.<ol class="deelvragen" type="a"><li>Teken vanuit A twee randstralen langs de bovenkant en de onderkant van de bal tot op het scherm. Arceer de schaduw van A. Doe hetzelfde vanuit B en arceer in een andere richting.</li><li>Duid de kernschaduw en de bijschaduw aan op het scherm.</li><li>Waarom is er bij een kleine lamp geen bijschaduw?</li><li>Wat heeft deze tekening te maken met een zonsverduistering?</li></ol>', op_buis, [
+  ('a', 'twee randstralen uit A en twee uit B, langs de bal; de schaduw van A en de schaduw van B elk gearceerd.'), ('b', 'twee arceringen over elkaar: kernschaduw, want daar komt van geen enkel punt van de buis licht. Eén arcering: bijschaduw, daar komt licht van een deel van de buis.'),
   ('c', 'een kleine lamp is bijna één punt: een plek krijgt licht of niet. Er is geen "deels licht".'), ('d', 'de zon is ook een grote lichtbron. De maan maakt op aarde een kernschaduw (totale zonsverduistering) en een bijschaduw (gedeeltelijke).')],
   'Een grote lichtbron geeft een kernschaduw met een bijschaduw errond.', opl_buis)}
 {oef('opl_6', 6, 'Verduistering of niet?', 'Welke verduistering is het, of is er geen?<ol class="deelvragen" type="a"><li>zon – maan – aarde op één lijn</li><li>zon – aarde – maan op één lijn</li><li>de maan staat naast de lijn zon – aarde</li><li>je staat in de bijschaduw van de maan</li></ol>', [

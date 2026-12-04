@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Druk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
@@ -13,7 +13,7 @@
   --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
   --ok-text:#1F7A4A; --ok-bg:#E3F3E9; --flag-text:#B3362B; --flag-bg:#FBE6E3;
   --energie:#d97706; --materie:#2563eb; --warmte:#dc2626;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font:'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -127,7 +127,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 
 <header class="top">
@@ -368,7 +368,7 @@ function arrow(ctx,x1,y1,x2,y2,color,width=4){
   ctx.beginPath(); ctx.moveTo(x2,y2); ctx.lineTo(x2-hs*Math.cos(a-0.42),y2-hs*Math.sin(a-0.42)); ctx.lineTo(x2-hs*Math.cos(a+0.42),y2-hs*Math.sin(a+0.42)); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
-function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left'}={}){ ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore(); }
+function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left'}={}){ ctx.save(); ctx.font=`${weight} ${size}px Atkinson Hyperlegible, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore(); }
 function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 function nl(v,d=0){ const s=Math.abs(v).toFixed(d).split('.'); s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' '); return (v<0?'−':'')+s.join(','); }
 function loopFor(id,fn){ let last=performance.now(); (function lp(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; if(isActive(id)) fn(dt); requestAnimationFrame(lp); })(last); }
@@ -383,7 +383,7 @@ const VLOEISTOFFEN=[
 // SVG-hulp voor kaarten
 function sA(x1,y1,x2,y2,col,w=3.5){ const a=Math.atan2(y2-y1,x2-x1), s=10; const p1=[x2-s*Math.cos(a-0.42),y2-s*Math.sin(a-0.42)], p2=[x2-s*Math.cos(a+0.42),y2-s*Math.sin(a+0.42)];
   return `<line x1="${x1}" y1="${y1}" x2="${x2-6*Math.cos(a)}" y2="${y2-6*Math.sin(a)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${p1} ${p2}" fill="${col}"/>`; }
-const sT=(x,y,t,col='#1D2A36',size=13,anchor='middle',w=600)=>`<text x="${x}" y="${y}" fill="${col}" font-size="${size}" font-weight="${w}" text-anchor="${anchor}" font-family="Inter, sans-serif">${t}</text>`;
+const sT=(x,y,t,col='#1D2A36',size=13,anchor='middle',w=600)=>`<text x="${x}" y="${y}" fill="${col}" font-size="${size}" font-weight="${w}" text-anchor="${anchor}" font-family="Atkinson Hyperlegible, sans-serif">${t}</text>`;
 const svgW=(inner,h=170)=>`<svg viewBox="0 0 300 ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const kaart=(svg,tag,titel,tekst)=>`<div class="card">${svg}<div class="txt">${tag?`<span class="tag ${tag.cls||''}">${tag.t}</span>`:''}<h4>${titel}</h4><p>${tekst}</p></div></div>`;
 

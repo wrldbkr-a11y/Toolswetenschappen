@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biologie: water, prikkels en reacties</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF2F5;
@@ -26,7 +26,7 @@
   --f2:#059669;
   --fr:#dc2626;
   --v:#d97706;
-  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font:'Atkinson Hyperlegible', Verdana, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
@@ -177,7 +177,7 @@ td.ok-cel{background:var(--ok-bg);} td.fout-cel{background:var(--flag-bg);}
 .lpd{font-size:12px!important;opacity:.7}
 .lpd::before{content:"Leerplandoel (voor de leerkracht): ";font-weight:700}
 </style><!--/vakken-->
-</head>
+<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>
 <body>
 
 <header class="top">
@@ -508,11 +508,11 @@ function arrow(ctx,x1,y1,x2,y2,color,width=4,label='',lx=0,ly=-12){
   ctx.beginPath(); ctx.moveTo(x2,y2);
   ctx.lineTo(x2-hs*Math.cos(a-0.42),y2-hs*Math.sin(a-0.42));
   ctx.lineTo(x2-hs*Math.cos(a+0.42),y2-hs*Math.sin(a+0.42)); ctx.closePath(); ctx.fill();
-  if(label){ ctx.font='700 15px Inter, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); }
+  if(label){ ctx.font='700 15px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='center'; ctx.fillText(label,(x1+x2)/2+lx,(y1+y2)/2+ly); }
   ctx.restore();
 }
 function text(ctx,t,x,y,{size=14,weight=500,color='#1D2A36',align='left'}={}){
-  ctx.save(); ctx.font=`${weight} ${size}px Inter, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
+  ctx.save(); ctx.font=`${weight} ${size}px Atkinson Hyperlegible, sans-serif`; ctx.fillStyle=color; ctx.textAlign=align; ctx.fillText(t,x,y); ctx.restore();
 }
 function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 const fmt=(v,d=1)=>v.toFixed(d).replace('.',',').replace('-0,0','0,0');
@@ -560,7 +560,7 @@ function labelFig(o){
   let flits=null;
   function teken(behoudRead){
     const kant=x=>x;
-    let s=`<svg viewBox="${-ml} ${-top} ${W+ml+mr} ${H+top+bot}" style="display:block;width:100%;height:auto;font-family:Inter,sans-serif">`;
+    let s=`<svg viewBox="${-ml} ${-top} ${W+ml+mr} ${H+top+bot}" style="display:block;width:100%;height:auto;font-family:Atkinson Hyperlegible, Verdana, system-ui, sans-serif,sans-serif">`;
     s+=o.img?`<image href="${o.img}" x="0" y="0" width="${W}" height="${H}"/>`:o.inner;
     P.forEach(p=>{
       const on=sel===p.i, toonNaam=modus==='bekijk';
@@ -1247,7 +1247,7 @@ labelFig({wrap:'fig-oog',ctl:'ctl-oog',img:IMG.oog,w:900,h:791,ml:400,mr:260,fs:
   const ray=(p,yLens)=>[[p[0],p[1]],[22,p[1]+(yLens-p[1])*0.85],[113,yLens],[176,yLens],[650,p===obj[0]?455:300]];
   lus('r4',(dt,now)=>{
     const xmax=Math.min(ST[stap][1],ST[stap][1]>=650?650:ST[stap][1]), anim=Math.min(1,(now-t0)/900);
-    let s=`<svg viewBox="${-ML} 0 ${900+ML+40} 791" style="display:block;width:100%;height:auto;font-family:Inter,sans-serif"><image href="${IMG.oog}" width="900" height="791"/>`;
+    let s=`<svg viewBox="${-ML} 0 ${900+ML+40} 791" style="display:block;width:100%;height:auto;font-family:Atkinson Hyperlegible, Verdana, system-ui, sans-serif,sans-serif"><image href="${IMG.oog}" width="900" height="791"/>`;
     // voorwerp: kaars
     s+=`<rect x="-212" y="380" width="24" height="90" rx="4" fill="#f4e7c6" stroke="#b08b4a" stroke-width="2"/><path d="M-200,380 q-10,-22 0,-40 q10,18 0,40z" fill="#f59e0b"/><text x="-200" y="500" text-anchor="middle" font-size="18" font-weight="700" fill="#1D2A36">voorwerp</text>`;
     const top=[-200,345], bot=[-200,470];
@@ -1700,7 +1700,7 @@ $('gewrichten').innerHTML=[['schoudergewricht','kogelgewricht: bewegen in alle r
     const ST=['Rust: beide spierlagen ontspannen.','De brok komt eraan: de <b>lengtespieren trekken samen</b>. Dit stuk wordt korter en wijder. De ontspannen <b>kringspieren worden uitgerekt</b>.','De brok glijdt erdoor.','De brok is voorbij: de <b>kringspieren trekken samen</b>. Dit stuk wordt smal en duwt de brok verder. De ontspannen <b>lengtespieren worden uitgerekt</b>.','Rust: beide spierlagen weer ontspannen.'];
     const kort=echt?['rust','lengtespieren samen','brok passeert','beide samen','rust']:['rust','lengtespieren samen','brok passeert','kringspieren samen','rust'];
     kort.forEach((t,i)=>{ const x=480+i*84, on=i===fase; z+=`<rect x="${x}" y="40" width="78" height="44" rx="8" fill="${on?'#fef3c7':'#f1f5f9'}" stroke="${on?'#d97706':'#cbd5e1'}" stroke-width="${on?2.5:1}"/><text x="${x+39}" y="${t.length>12?58:66}" text-anchor="middle" font-size="10.5" font-weight="${on?700:500}" fill="#1D2A36">${t.length>12?t.split(' ')[0]:t}</text>${t.length>12?`<text x="${x+39}" y="74" text-anchor="middle" font-size="10.5" font-weight="${on?700:500}" fill="#1D2A36">${t.split(' ').slice(1).join(' ')}</text>`:''}`; if(i<4) z+=`<path d="M${x+79},62 h4" stroke="#94a3b8" stroke-width="2"/>`; });
-    z+=`<foreignObject x="480" y="100" width="410" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:15px/1.55 Inter,sans-serif;color:#1D2A36">${(echt?STe:ST)[fase]}<br/><span style="color:#51606E;font-size:13.5px">${echt?'Metingen tonen dat lengte- en kringspieren grotendeels tegelijk samentrekken. Na de golf worden ze door elkaar en door de elasticiteit van de wand weer uitgerekt.':'Trekt de ene laag samen, dan ontspant de andere en wordt ze uitgerekt. Kringspieren en lengtespieren zijn <b>antagonisten</b>.'}</span></div></foreignObject>`;
+    z+=`<foreignObject x="480" y="100" width="410" height="200"><div xmlns="http://www.w3.org/1999/xhtml" style="font:15px/1.55 Atkinson Hyperlegible,sans-serif;color:#1D2A36">${(echt?STe:ST)[fase]}<br/><span style="color:#51606E;font-size:13.5px">${echt?'Metingen tonen dat lengte- en kringspieren grotendeels tegelijk samentrekken. Na de golf worden ze door elkaar en door de elasticiteit van de wand weer uitgerekt.':'Trekt de ene laag samen, dan ontspant de andere en wordt ze uitgerekt. Kringspieren en lengtespieren zijn <b>antagonisten</b>.'}</span></div></foreignObject>`;
     $('svg-slok-zoom').innerHTML=z;
     if(echt&&p>=X0&&p<=X1){ read.innerHTML='<b style="color:#1e40af">Lengtespieren:</b> trekken samen vanaf net voor de brok tot net erachter. De slokdarm wordt daar <b>korter</b>: de wand wordt over de brok getrokken en wordt er <b>wijder</b>.<br><b style="color:#b91c1c">Kringspieren:</b> trekken samen achter de brok, <b>terwijl</b> de lengtespieren nog samengetrokken zijn. Doordat het stuk korter is, liggen de spiervezels dichter op elkaar en knijpen ze <b>krachtiger</b>.<br>Samen verplaatsen ze de brok sneller en met meer kracht. Deze golf heet <b>peristaltiek</b> en gebeurt onbewust.'; return; }
     read.innerHTML=(p<X0||p>X1)?'Klik op <b>Slikken</b> en volg de brok. Kijk naar de kleuren in de wand: <b style="color:#b91c1c">rood</b> zijn de kringspieren, <b style="color:#1e40af">blauw</b> de lengtespieren. Donker = samengetrokken.':
