@@ -432,14 +432,44 @@ C_i = dict(delen=[
 
 # ================================================================== T4 H1 HET ATOOMMODEL
 a_doelen = ['de bouw van een atoom en zijn kern beschrijven met <b>protonen</b>, <b>neutronen</b> en <b>elektronen</b>;', 'een kern beschrijven met het <b>protonental</b>, het <b>neutronental</b> en het <b>nucleonental</b>;',
-            'rekenen met <b>atomaire eenheden</b> (u en eV);', 'de ontstaansgeschiedenis van de kwantumtheorie kort omschrijven;',
+            'rekenen met <b>atomaire eenheden</b> (u en eV);', 'de ontstaansgeschiedenis van de <b>kwantumtheorie</b> kort omschrijven (Planck, Einstein, Bohr, De Broglie, Schrödinger, Heisenberg);', 'uitleggen waarom elk element een eigen <b>lijnenspectrum</b> heeft;',
             'de <b>elementaire deeltjes</b> en <b>wisselwerkingen</b> beschrijven met het <b>standaardmodel</b>;', 'de bijdragen van <b>Lemaître</b>, <b>Brout</b>, <b>Englert</b> en <b>Halzen</b> omschrijven;',
             'één toepassing van de <b>relativiteitstheorie</b> en één van de <b>kwantumfysica</b> geven.']
 a_vk = VK5('Atoomnummer Z, massagetal A en <b>isotopen</b> (chemie).', 'Lading Q en de <b>coulombkracht</b> (thema 1).', '<b>Energie</b> in joule; de elektronvolt komt van U = E / Q (thema 1).')
 a1 = f'''{kader('Bouw van de kern', '<ul><li>De kern bestaat uit <b>protonen</b> (+) en <b>neutronen</b> (neutraal): samen <b>nucleonen</b>.</li><li><b>Protonental Z</b> (atoomnummer), <b>neutronental N</b>, <b>nucleonental A</b> = Z + N (massagetal).</li><li>Notatie: ' + nucl(56, 26, 'Fe') + ' heeft 26 protonen en 30 neutronen.</li><li><b>Isotopen</b>: zelfde Z, ander N.</li></ul>')}
 {kader('Atomaire eenheden', '<ul><li><b>1 u</b> = 1,660539 · 10⁻²⁷ kg (1/12 van de massa van een C-12-atoom)</li><li><b>1 eV</b> = 1,60 · 10⁻¹⁹ J: de energie die een elektron krijgt bij een spanning van 1 V</li><li>m<sub>p</sub> = 1,007276 u · m<sub>n</sub> = 1,008665 u · m<sub>e</sub> = 5,4858 · 10⁻⁴ u</li></ul>')}
 {tool('kernfysica.html#a1', 'Bouw een kern in de tool')}'''
-a2 = f'''<p><b>Een korte geschiedenis.</b> Rond 1900 ontdekte <b>Planck</b> dat energie in pakketjes (kwanta) komt. <b>Einstein</b> verklaarde in 1905 licht als deeltjes: fotonen. <b>Bohr</b> zette in 1913 elektronen op vaste energieniveaus. Daaruit groeide de kwantumfysica, en later het standaardmodel.</p>
+def f_tijdlijn():
+    o = '<rect width="640" height="230" fill="#fff"/>' + ln(30, 120, 610, 120, INK, 2.5) + f'<path d="M610 114l12 6l-12 6z" fill="{INK}"/>'
+    jaren = [(1900, 'Planck', 'energie komt', 'in pakketjes'), (1905, 'Einstein', 'licht bestaat', 'uit fotonen'), (1913, 'Bohr', 'elektronen op vaste', 'energieniveaus'),
+             (1924, 'De Broglie', 'deeltjes zijn', 'ook golven'), (1926, 'Schrödinger', 'elektronenwolk', 'i.p.v. banen'), (1927, 'Heisenberg', 'plaats en snelheid', 'niet allebei exact')]
+    for i, (j, n, r1, r2) in enumerate(jaren):
+        x = 70 + i * 100
+        boven = i % 2 == 0
+        o += f'<circle cx="{x:.0f}" cy="120" r="7" fill="{ZZ}"/>' + t(x, 145 if boven else 105, str(j), INK, 'middle', 13)
+        y = 40 if boven else 172
+        o += ln(x, 113 if boven else 127, x, y + (22 if boven else -14), '#94a3b8', 1.2)
+        o += t(x, y, n, ZZ, 'middle', 14).replace('font-size', 'font-weight="700" font-size') + t(x, y + 16, r1, INK, 'middle', 12) + t(x, y + 30, r2, INK, 'middle', 12)
+    return svg(o, 640, 230)
+def f_bohr():
+    o = '<rect width="600" height="230" fill="#fff"/>'
+    for n, y in ((1, 190), (2, 120), (3, 85), (4, 65)):
+        o += ln(60, y, 300, y, INK, 2) + t(320, y + 5, f'n = {n}', INK, 'start', 13)
+    o += f'<circle cx="150" cy="85" r="7" fill="{NZ}"/>' + pijl(150, 93, 150, 112, NZ, 2.5) + f'<circle cx="150" cy="120" r="7" fill="{NZ}" fill-opacity=".35"/>'
+    o += '<path d="M165 102 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0" stroke="#d97706" stroke-width="2.5" fill="none"/>' + pijl(245, 102, 262, 102, '#d97706', 2.5)
+    o += t(205, 82, 'foton', '#d97706', 'middle', 13)
+    o += t(190, 222, 'Het elektron springt omlaag en zendt een foton uit.', INK, 'middle', 12)
+    for x, k in ((420, '#7c3aed'), (452, '#2563eb'), (520, '#16a34a'), (566, '#dc2626')):
+        o += f'<rect x="{x}" y="70" width="6" height="110" fill="{k}"/>'
+    o += f'<rect x="400" y="70" width="185" height="110" fill="none" stroke="{INK}"/>' + t(492, 200, 'lijnenspectrum van waterstof', INK, 'middle', 12)
+    return svg(o, 600, 230)
+a_kw = f'''{figuur(f_tijdlijn(), 'Tussen 1900 en 1927 ontstond de kwantumfysica.')}
+{kader('Ken dit · Kwantum en foton', '<ul><li>Een <b>kwantum</b> is het kleinste pakketje energie.</li><li>Licht bestaat uit <b>fotonen</b>. De energie van één foton: <b>E = h · f</b>, met h = 6,63 · 10⁻³⁴ J · s (constante van Planck).</li><li>Hoe hoger de frequentie, hoe meer energie per foton: een uv-foton heeft meer energie dan een rood foton.</li></ul>')}
+<p><b>Bohr.</b> Een elektron kan alleen op vaste <b>energieniveaus</b> zitten. Springt het naar een lager niveau, dan zendt het één foton uit. De energie van dat foton is precies het verschil tussen de twee niveaus. Elk element heeft andere niveaus en dus een eigen <b>lijnenspectrum</b>: een vingerafdruk van het element.</p>
+{figuur(f_bohr(), 'Elke sprong geeft een foton met een vaste energie, dus een vaste kleur.')}
+<p><b>Daarna.</b> <b>De Broglie</b> toonde dat deeltjes zoals elektronen zich ook als golf gedragen. <b>Schrödinger</b> beschreef het elektron daarom niet in een baan, maar als een <b>wolk</b>: waar het elektron waarschijnlijk is. <b>Heisenberg</b> toonde dat je de plaats en de snelheid van een deeltje niet allebei exact kan kennen.</p>
+<div style="background:#F1F5F9;border-left:4px solid #64748B;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b>Voorbeeld.</b> De oude oranje straatlampen langs Brusselse autowegen bevatten natrium. Natrium zendt vooral oranje fotonen uit. Ook de kleuren van vuurwerk komen van elementen: koper geeft groen, strontium rood.</div>'''
+a2 = f'''<p>In deel 2 zag je hoe de kwantumfysica ontstond. Het <b>standaardmodel</b> bouwt daarop verder: het beschrijft de kleinste deeltjes en de krachten tussen hen.</p>
 {ttabel(['Groep', 'Deeltjes', 'Uitleg'], [['<b>quarks</b>', 'up (u), down (d) en nog vier zwaardere', 'bouwstenen van protonen en neutronen'],
   ['<b>leptonen</b>', 'elektron, muon, tau en drie neutrino’s', 'het elektron zit rond de kern; neutrino’s gaan bijna overal doorheen'],
   ['<b>ijkbosonen</b>', 'foton, gluon, W- en Z-boson', 'brengen de wisselwerkingen over'], ['<b>higgsboson</b>', '1', 'hoort bij het veld dat deeltjes massa geeft']])}
@@ -469,11 +499,14 @@ a_oef = [
    ('a', 'Z = 92, N = 146, A = 238'), ('b', 'Z = 6, N = 8, A = 14'), ('c', 'Z = 53, N = 78, A = 131')], 'N = A − Z.'),
  oef('opl_x', 0, 'Atomaire eenheden', '<ol class="deelvragen" type="a"><li>Zet de massa van een proton om naar kg.</li><li>Een alfadeeltje heeft 5,0 MeV. Zet om naar J.</li><li>Hoeveel u is 1,0 · 10⁻²⁶ kg?</li></ol>', [
    ('a', '1,007276 · 1,660539 · 10⁻²⁷ = 1,672622 · 10⁻²⁷ kg'), ('b', '5,0 · 10⁶ · 1,60 · 10⁻¹⁹ = 8,0 · 10⁻¹³ J'), ('c', '1,0 · 10⁻²⁶ / 1,660539 · 10⁻²⁷ = 6,0 u')], '1 u = 1,660539 · 10⁻²⁷ kg; 1 eV = 1,60 · 10⁻¹⁹ J.'),
+ oef('opl_x', 0, 'De kwantumfysica', '<ol class="deelvragen" type="a"><li>Zet in de juiste volgorde: Bohr · Planck · Schrödinger · Einstein.</li><li>Een foton van uv-licht heeft een frequentie van 1,0 · 10¹⁵ Hz. Bereken de energie in J en in eV.</li><li>Een elektron springt van een hoog naar een laag energieniveau. Wat zendt het atoom uit?</li></ol>', [
+   ('a', 'Planck (1900), Einstein (1905), Bohr (1913), Schrödinger (1926)'), ('b', 'E = 6,63 · 10⁻³⁴ · 1,0 · 10¹⁵ = 6,6 · 10⁻¹⁹ J = 4,1 eV'), ('c', 'een foton met een energie gelijk aan het verschil tussen de niveaus')], 'E = h · f; elke sprong geeft één foton.'),
  oef('opl_x', 0, 'Het standaardmodel', '<ol class="deelvragen" type="a"><li>Welke wisselwerking houdt de quarks in een proton samen? Welk deeltje brengt ze over?</li><li>Bij welke wisselwerking hoort bètaverval?</li><li>Is een elektron een quark of een lepton?</li></ol>', [
    ('a', 'de sterke wisselwerking, via gluonen'), ('b', 'de zwakke wisselwerking (W-boson)'), ('c', 'een lepton')], 'Quarks voelen de sterke wisselwerking, leptonen niet.'),
  oef('opl_x', 0, 'Belgische fysici', 'Verbind: Lemaître · Englert · Halzen met: neutrino’s uit het heelal · het uitdijend heelal · het higgsmechanisme.', [
    ('Lemaître', 'het uitdijend heelal (oerknal)'), ('Englert', 'het higgsmechanisme (met Brout)'), ('Halzen', 'neutrino’s uit het heelal (IceCube)')], 'Drie Belgen in de moderne fysica.')]
 a_sam = '''<p>Kern: <b>Z</b> protonen + <b>N</b> neutronen = <b>A</b> nucleonen. Isotopen: zelfde Z, ander N. <b>1 u</b> = 1,660539 · 10⁻²⁷ kg; <b>1 eV</b> = 1,60 · 10⁻¹⁹ J.</p>
+<p><b>Kwantumfysica</b>: energie komt in pakketjes. Foton: <b>E = h · f</b>. Elektronen zitten op vaste energieniveaus; een sprong omlaag geeft een foton, dus elk element heeft een eigen lijnenspectrum. Het elektron is een wolk, geen planeet in een baan.</p>
 <p><b>Standaardmodel</b>: quarks (proton = uud, neutron = udd), leptonen (elektron, neutrino’s), ijkbosonen (gluon, foton, W/Z) en het higgsboson. Wisselwerkingen: sterk, elektromagnetisch, zwak (+ gravitatie, niet in het model).</p>
 <p>Belgen: <b>Lemaître</b> (uitdijend heelal), <b>Brout en Englert</b> (higgsmechanisme), <b>Halzen</b> (Nobelprijs 2026, neutrino’s, IceCube). Toepassingen: gps (relativiteit), led en laser (kwantumfysica).</p>'''
 C_a = dict(delen=[
@@ -482,6 +515,12 @@ C_a = dict(delen=[
     [('Onderaan', 'Z = 26: 26 protonen.'), ('Bovenaan', 'A = 56 nucleonen.'), ('Neutronen', 'N = A − Z = 30, want nucleonen = protonen + neutronen.')]),
    [('Waarom reken je in de kernfysica met u in plaats van kg?', 'De massa’s zijn heel klein; in u zijn het handige getallen rond 1.'), ('Wat zijn isotopen?', 'Kernen met evenveel protonen maar een ander aantal neutronen.')],
    ([('Wat is het atoomnummer?', 'het aantal protonen')], [('N = …', 'A − Z'), ('1 eV in J?', '1,60 · 10⁻¹⁹ J')], [('Hoe heten protonen en neutronen samen?', 'nucleonen')])),
+ D5('Rond 1900 kon de klassieke fysica het licht van atomen niet verklaren. De kwantumfysica zegt: energie komt in pakketjes, en elektronen zitten op vaste energieniveaus.',
+   ('De energie van een groen foton', 'Groen licht heeft een frequentie van 5,6 · 10¹⁴ Hz. Bereken de energie van één foton, in J en in eV.',
+    [('Formule', 'E = h · f, want de energie van een foton hangt alleen af van de frequentie.'), ('Invullen', 'E = 6,63 · 10⁻³⁴ · 5,6 · 10¹⁴ = 3,7 · 10⁻¹⁹ J.'), ('In eV', '3,7 · 10⁻¹⁹ / 1,60 · 10⁻¹⁹ = 2,3 eV, want 1 eV = 1,60 · 10⁻¹⁹ J.')]),
+   [('Waarom heeft elk element een eigen lijnenspectrum?', 'Elk element heeft andere energieniveaus. Dus zijn de sprongen anders, en daarmee de energie en de kleur van de fotonen.'), ('Waarom is uv-licht gevaarlijker voor je huid dan rood licht?', 'Een uv-foton heeft een hogere frequentie en dus meer energie. Het kan moleculen in je huid beschadigen.')],
+   ([('Wat is een foton?', 'een pakketje lichtenergie')], [('E van een foton = …', 'h · f'), ('Meer energie: blauw of rood foton?', 'blauw', 'rood (wie golflengte en frequentie verwart)')], [('Wie beschreef het elektron als een wolk?', 'Schrödinger')]),
+   letop='Het model van Bohr is een vereenvoudiging: elektronen draaien niet in banen zoals planeten.'),
  D5('Alle materie bestaat uit quarks en leptonen. Krachten worden overgebracht door ijkbosonen.',
    ('De lading van een proton', 'Toon met quarks aan dat een proton lading +1 heeft.',
     [('Samenstelling', 'proton = u + u + d.'), ('Ladingen', 'u = +⅔, d = −⅓.'), ('Optellen', '+⅔ + ⅔ − ⅓ = +1.')]),
@@ -495,7 +534,8 @@ C_a = dict(delen=[
         [('eV', 'E = Q · U: 1 e · 1000 V = 1000 eV'), ('J', '1000 · 1,60 · 10⁻¹⁹ = 1,60 · 10⁻¹⁶ J')], '1000 eV = 1,60 · 10⁻¹⁶ J.', None)],
  begrip=[('nucleon', 'proton of neutron'), ('protonental Z', 'aantal protonen (atoomnummer)'), ('neutronental N', 'aantal neutronen'), ('nucleonental A', 'Z + N (massagetal)'), ('isotopen', 'zelfde Z, ander N'),
          ('atomaire massa-eenheid u', '1,660539 · 10⁻²⁷ kg'), ('elektronvolt eV', '1,60 · 10⁻¹⁹ J'), ('quark', 'bouwsteen van protonen en neutronen'), ('lepton', 'elementair deeltje zoals het elektron of een neutrino'),
-         ('ijkboson', 'deeltje dat een wisselwerking overbrengt'), ('standaardmodel', 'theorie van de elementaire deeltjes en wisselwerkingen')])
+         ('ijkboson', 'deeltje dat een wisselwerking overbrengt'), ('standaardmodel', 'theorie van de elementaire deeltjes en wisselwerkingen'),
+         ('kwantum', 'kleinste pakketje energie'), ('foton', 'pakketje lichtenergie: E = h · f'), ('energieniveau', 'vaste energie die een elektron in een atoom kan hebben'), ('lijnenspectrum', 'reeks vaste kleuren die een element uitzendt')])
 
 # ================================================================== T4 H2 VERVAL VAN KERNEN
 v_doelen = ['de <b>(in)stabiliteit</b> van kernen verklaren (sterke interactie tegen elektrische afstoting; stochastisch proces);', 'op een <b>nuclidenkaart</b> de evolutie naar de stabiliteitsvallei duiden;',
@@ -689,7 +729,7 @@ P5 = [('cursus-magnetisme.html', T3e + '1', 'Magnetische verschijnselen', 'elekt
       ('cursus-inductie.html', T3e + '3', 'Elektromagnetische inductie', 'elektromagnetisme.html#i1', 'Elektromagnetisme', i_doelen, i_vk,
        [('Faraday en Lenz', i1), ('Bewegende geleider in een magnetisch veld', i2), ('Wervelstromen en de transformator', i3), ('De wisselspanningsgenerator', i4)], i_oef, i_sam, C_i),
       ('cursus-atoommodel.html', T4e + '1', 'Het atoommodel', 'kernfysica.html', 'Kernfysica', a_doelen, a_vk,
-       [('Bouw van het atoom en atomaire eenheden', a1), ('Het standaardmodel', a2)], a_oef, a_sam, C_a),
+       [('Bouw van het atoom en atomaire eenheden', a1), ('Hoe de kwantumfysica ontstond', a_kw), ('Het standaardmodel', a2)], a_oef, a_sam, C_a),
       ('cursus-kernverval.html', T4e + '2', 'Verval van kernen', 'kernfysica.html#v1', 'Kernfysica', v_doelen, v_vk,
        [('(In)stabiliteit en soorten verval', v1), ('Massa en energie', v2), ('Vervalreeksen', v3), ('Halveringstijd en activiteit', v4), ('Ioniserend en doordringend vermogen', v5)], v_oef, v_sam, C_v),
       ('cursus-radioactiviteit.html', T4e + '3', 'Radioactiviteit in de maatschappij', 'kernfysica.html#r1', 'Kernfysica', r_doelen, r_vk,

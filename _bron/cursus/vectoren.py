@@ -8,6 +8,7 @@ import re, html as H
 ZONDER = ('cursus-lenzen', 'cursus-weerkaatsing', 'cursus-lichtbreking', 'cursus-zien-door-licht', 'cursus-oog', 'cursus-chemie', 'cursus-homeostase',
           'cursus-receptoren', 'cursus-reageren', 'cursus-spieren', 'cursus-waterhuishouding')
 SYMBOOL = re.compile(r'^([FE])([A-Za-z0-9₀-₉,∥⊥]{0,8})$')
+GEEN_SYMBOOL = {'Einstein', 'Englert', 'Energie', 'Eind', 'Einde', 'Fusie', 'Fe', 'Fout', 'Fiets'}   # woorden, geen grootheid
 TEXT = re.compile(r'<text\b([^>]*)>(.*?)</text>', re.S)
 
 def _attr(a, naam, std=None):
@@ -31,7 +32,7 @@ def _svg(svg):
     for m in TEXT.finditer(svg):
         a, inhoud = m.group(1), m.group(2)
         plat = H.unescape(re.sub(r'<[^>]+>', '', inhoud)).strip()
-        if not SYMBOOL.match(plat): continue
+        if not SYMBOOL.match(plat) or plat in GEEN_SYMBOOL: continue
         try:
             x, y = float(_attr(a, 'x')), float(_attr(a, 'y'))
         except (TypeError, ValueError):
