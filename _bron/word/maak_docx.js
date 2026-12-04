@@ -68,7 +68,7 @@ function blokken(items, ctx) {
         const ws = [1900, W - 1900];
         out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
           rows: it.rows.map(r => new TableRow({ cantSplit: true, children: r.slice(0, 2).map((c, k) => new TableCell({ width: { size: ws[k], type: WidthType.DXA },
-            borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } },
+            borders: { top: geen, bottom: geen, left: geen, right: geen },
             margins: { top: 20, bottom: 20, left: 60, right: 60 }, children: [new Paragraph({ children: runs(c, k === 0 ? { bold: true, color: NAVY } : {}) })] })) })) }));
         out.push(ruimte()); break; }
       case 'fig': {
@@ -108,7 +108,7 @@ function blokken(items, ctx) {
 
 const kids = [];
 if (J) {
-  const KL = J.kleur.replace('#', ''), geen0 = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }, rl = { top: geen0, bottom: geen0, left: geen0, right: geen0 };
+  const KL = J.kleur.replace('#', ''), geen0 = { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' }, rl = { top: geen0, bottom: geen0, left: geen0, right: geen0 };
   kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, borders: rl,
     shading: { fill: KL, type: ShadingType.CLEAR, color: 'auto' }, margins: { top: 900, bottom: 700, left: 500, right: 500 }, children: [
       new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: 'FFFFFF', size: 24, characterSpacing: 30 })] }),
@@ -186,7 +186,8 @@ kids.push(new TableOfContents('Inhoud', { hyperlink: true, headingStyleRange: '1
 
 const bijlagen = [];
 const img = (f, w, h, alt) => new ImageRun({ type: 'png', data: fs.readFileSync(f), transformation: { width: w, height: h }, altText: { title: alt, description: alt, name: alt } });
-const geen = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+// geen onzichtbare tabellen: elke tabel heeft een dunne, lichte rand, zodat je in Word ziet wat een tabel is
+const geen = { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' };
 const randLoos = { top: geen, bottom: geen, left: geen, right: geen };
 if (J) {
   const KL = (J.kleur || '#2F6FB0').replace('#', '');
@@ -203,12 +204,10 @@ if (J) {
         new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: J.kopTekst.toUpperCase(), font: SANS, bold: true, color: 'FFFFFF', size: 24, characterSpacing: 30 })] }),
         new Paragraph({ heading: HeadingLevel.HEADING_1, spacing: { after: 0 }, children: [new TextRun({ text: `${T.nr} · ${T.titel}`, color: 'FFFFFF' })] })] })] })] }));
     kids.push(new Paragraph({ spacing: { after: 360 }, children: [] }));
-    kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2600, W - 2600], borders: { top: geen, bottom: geen, left: geen, right: geen, insideHorizontal: geen, insideVertical: geen },
-      rows: [new TableRow({ children: [
-        new TableCell({ width: { size: 2600, type: WidthType.DXA }, borders: randLoos, children: [new Paragraph({ children: [img(T.icoon, 150, 150, T.titel)] })] }),
-        new TableCell({ width: { size: W - 2600, type: WidthType.DXA }, borders: randLoos, margins: { left: 200 }, children: [
-          new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: T.vraag, italics: true, font: SERIF, size: 34, color: '1D2A36' })] }),
-          new Paragraph({ spacing: { after: 100, line: 312 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] })] })] })] }));
+    // icoon, vraag en idee als gewone alinea's (geen layouttabel)
+    kids.push(new Paragraph({ spacing: { after: 160 }, children: [img(T.icoon, 120, 120, T.titel)] }));
+    kids.push(new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: T.vraag, italics: true, font: SERIF, size: 34, color: '1D2A36' })] }));
+    kids.push(new Paragraph({ spacing: { after: 100, line: 312 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] }));
     kids.push(new Paragraph({ spacing: { after: 300 }, children: [] }));
     if (T.kent) kids.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: 'Voorkennis · dit ken je al', bold: true, font: SANS, color: '1E5AA8', size: 20 })] }),
       new Paragraph({ children: [new TextRun({ text: T.kent.charAt(0).toUpperCase() + T.kent.slice(1) + '.', font: SERIF })] })], { fill: 'EAF2FC', rand: '1E5AA8', alle: 'C9DBF2' }));
@@ -230,12 +229,12 @@ if (J) {
           new Paragraph({ children: [new TextRun({ text: c.wat.charAt(0).toUpperCase() + c.wat.slice(1), font: SERIF, size: 21, color: DIM })] })],
           { shading: { fill: LT, type: ShadingType.CLEAR, color: 'auto' }, margins: { left: 260, top: 200, bottom: 200, right: 200 }, borders: { top: geen, bottom: geen, right: geen, left: { style: BorderStyle.SINGLE, size: 36, color: KL } } })] })]));
       kids.push(new Paragraph({ spacing: { after: 200 }, children: [] }));
-      const deelNr = id => { const m = /^deel(\d+)$/.exec(id); return m ? +m[1] : null; };
+      const deelNr = id => { const m = /^(?:deel|oefeningen_d)(\d+)$/.exec(id); return m ? +m[1] : null; };   // oefeningen_dN: oefeningen na deel N
       const voor = ['voorkennis', 'lesdoelen'], na = ['oefeningen', 'begrippen', 'samenvatting'];
       const kies = H.secties.filter(S => S.id !== 'cornell' && (
         (c.eerste && voor.includes(S.id)) || (deelNr(S.id) !== null && deelNr(S.id) >= c.van && deelNr(S.id) <= c.tot) || (c.laatste && na.includes(S.id))));
       kies.forEach(S => {
-        kids.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
+        kids.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
         ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis'; ctx.eersteNaKop = true;
         kids.push(...blokken(S.body, ctx));
       });
@@ -251,7 +250,7 @@ D.forEach((H, hi) => {
   kids.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: H.eyebrow, font: SANS, size: 18, color: DIM })] }));
   H.secties.forEach(S => {
     if (S.id === 'cornell') return;
-    kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, pageBreakBefore: S.id === 'oefeningen', children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
+    kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
     ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis';
     kids.push(...blokken(S.body, ctx));
   });

@@ -246,6 +246,7 @@ _O = [
 ]
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_extra.py', encoding='utf-8').read())
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_begrip.py', encoding='utf-8').read())
+exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_meer.py', encoding='utf-8').read())
 def _groep(kop, items):
     return f'<h3>{kop}</h3>' + ''.join(items)
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/zinnen_inhoud.py', encoding='utf-8').read())
@@ -253,22 +254,25 @@ _ZIN = (kader('Ken dit · Van pijlen naar zinnen', VERBIND)
         + oef('opl_x', 0, 'Van pijlen naar zinnen', 'Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden.<ol class="deelvragen" type="a">'
               + ''.join(f'<li>{k}</li>' for k, _ in Z['cursus-krachten-3aso.html']) + '</ol>',
               [(chr(97 + i), m) for i, (_, m) in enumerate(Z['cursus-krachten-3aso.html'])], 'Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.'))
-oefs = STAP + ''.join([
-    _groep('Hoofdstuk 1 · Rekenen in de fysica', [_O[0], _O[1], n1a, _O[2], n1b]),
-    _groep('Hoofdstuk 2 · Krachten', [_O[3], _O[5], _O[4], n2]),
-    _groep('Hoofdstuk 3 · Kracht en beweging', [_O[8], _O[9], _O[10], n3, _O[7], n3b]),
-    _groep('Hoofdstuk 4 · Zwaartekracht, massa en gewicht', [_O[11], _O[12], _O[13], _O[6], _O[14], _O[15], _O[16]]),
-    _groep('Hoofdstuk 5 · Veerkracht', [_O[17], _O[18], _O[19], _O[20]]),
-    _groep('Gemengd', [g1, g2, g3, _ZIN]),
-    _groep('Uitdaging', [AANPAK, u1, u2, u3, u4, u5]),
-]) + tool('krachten-3aso.html#oef', 'Extra oefenen in de tool')
+# oefeningen na elk hoofdstuk (sectie oefeningen_dN staat na deel N); gemengd en uitdagingen achteraan
+OEF_H = [(1, 1, 'Rekenen in de fysica', STAP + ''.join([_O[0], _O[1], n1a, _O[2], n1b])),
+         (2, 3, 'Krachten', ''.join([_O[3], m2e, _O[5], m2c, _O[4], m2d, n2, m2a, m2b])),
+         (3, 6, 'Kracht en beweging', ''.join([_O[8], _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], n3b, m3b, m3c, m3d])),
+         (4, 9, 'Zwaartekracht, massa en gewicht', ''.join([_O[11], _O[12], m4c, _O[13], _O[6], _O[14], _O[15], m4a, _O[16], m4b])),
+         (5, 10, 'Veerkracht', ''.join([_O[17], m5b, _O[18], _O[19], _O[20], m5a]))]
+OEF_SLOT = _groep('Gemengd', [g1, g2, g3, _ZIN]) + _groep('Uitdaging', [AANPAK, u1, u2, u3, u4, u5]) + tool('krachten-3aso.html#oef', 'Extra oefenen in de tool')
+SCHEI = '<!--@@oefschei@@-->'
+_alle = SCHEI.join([x[3] for x in OEF_H] + [OEF_SLOT])
 # hernummeren in volgorde
 _n = [0]
 def _nr(m):
     _n[0] += 1
     return f'<div class="oef" data-vrij="opl_{_n[0]}">' + m.group(1) + f'<span class="nr">{_n[0]}</span>'
-oefs = re.sub(r'<div class="oef" data-vrij="opl_\w+">(\s*<div class="titel">)<span class="nr">\d+</span>', _nr, oefs)
+_alle = re.sub(r'<div class="oef" data-vrij="opl_\w+">(\s*<div class="titel">)<span class="nr">\d+</span>', _nr, _alle)
 N_OEF = _n[0]
+_stuk = _alle.split(SCHEI)
+OEF_H = [(h, d, k, _stuk[i]) for i, (h, d, k, _) in enumerate(OEF_H)]
+OEF_SLOT = _stuk[-1]
 
 samenv = kader('Samenvatting', '''<p><b>SI-eenheden</b>: m, kg, s, N. Wetenschappelijke notatie: a · 10<sup>n</sup> met 1 ≤ a &lt; 10. Rond af op het juiste aantal <b>beduidende cijfers</b>.</p>
 <p>Een <b>kracht</b> veroorzaakt een vormverandering (<b>statisch</b>) of een verandering van beweging (<b>dynamisch</b>). Een kracht is een <b>vector</b>: aangrijpingspunt, richting, zin, grootte. Teken op schaal.</p>
@@ -284,14 +288,19 @@ delen = [('Rekenen in de fysica', h1), ('Effect van een kracht', h2a), ('Een kra
          ('Zwaartekracht en zwaarteveld', h4a), ('Zwaartekracht berekenen', h4b), ('Massa, gewicht en normaalkracht', h4c), ('Veerkracht', h5)]
 blokken = [blok('lesdoelen', '', 'Lesdoelen', lesdoelen), blok('voorkennis', '', 'Voorkennis', voorkennis)]
 NRS = ['1', '2.1', '2.2', '3.1', '3.2', '3.2', '4.1', '4.2', '4.3–4.4', '5']  # hoofdstuknummers van het leerboek
-blokken += [blok(f'deel{i}', NRS[i - 1], kop, inh, f'deel{i}') for i, (kop, inh) in enumerate(delen, start=1)]
-blokken += [blok('oefeningen', '', 'Oefeningen op papier', oefs, 'oefeningen'), blok('begrippen', '', 'Begrippenlijst', begrippen), blok('samenvatting', '', 'Samenvatting', samenv, 'samenvatting')]
+NA = {d: (h, k, inh) for h, d, k, inh in OEF_H}
+for i, (kop, inh) in enumerate(delen, start=1):
+    blokken.append(blok(f'deel{i}', NRS[i - 1], kop, inh, f'deel{i}'))
+    if i in NA:
+        h, k, inh_o = NA[i]
+        blokken.append(blok(f'oefeningen_d{i}', '', f'Oefeningen hoofdstuk {h} · {k}', '<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Tekenoefeningen maak je op ruitjes. De oplossingen verschijnen hier nadat we ze in de les besproken hebben.</p>' + inh_o, f'oef_h{h}'))
+blokken += [blok('oefeningen', '', 'Gemengde oefeningen en uitdagingen', OEF_SLOT, 'oefeningen'), blok('begrippen', '', 'Begrippenlijst', begrippen), blok('samenvatting', '', 'Samenvatting', samenv, 'samenvatting')]
 alle = ''.join(blokken)
 denks = sorted(set(re.findall(r'data-vrij="(denk_\d+)"', alle)), key=lambda x: int(x.split('_')[1]))
 vrij = [(f'deel{i}', i == 1, kop) for i, (kop, _) in enumerate(delen, start=1)]
 vrij += [(d, False, ('antwoorden Test jezelf, deel ' + str(int(d.split('_')[1]) - 100)) if int(d.split('_')[1]) > 100 else 'redenering ' + d.replace('_', 'vraag ')) for d in denks]
 vrij += [(x, False, 'oplossing oefening ' + x.replace('opl_v', '5.')) for x in sorted(set(re.findall(r'data-vrij="(opl_v\d+)"', alle)))]
-vrij += [('oefeningen', False, 'de oefeningen zelf (opgaven)')] + [(f'opl_{i}', False, f'oplossing oefening {i}') for i in range(1, N_OEF + 1)] + [('samenvatting', False, 'samenvatting')]
+vrij += [(f'oef_h{h}', False, f'oefeningen hoofdstuk {h} (opgaven)') for h, *_ in OEF_H] + [('oefeningen', False, 'gemengde oefeningen en uitdagingen (opgaven)')] + [(f'opl_{i}', False, f'oplossing oefening {i}') for i in range(1, N_OEF + 1)] + [('samenvatting', False, 'samenvatting')]
 bouw('cursus-krachten-3aso.html', "Fysica 3de jaar · andere richtingen · Thema 1 Krachten · Hoofdstuk 1 tot 5", 'Krachten',
      'Werk dit thema samen met de tools <a href="rekenen-fysica-3aso.html">Rekenen in de fysica</a>, <a href="krachten-beweging-3aso.html">Traagheid, resulterende kracht en beweging</a> en <a href="krachten-3aso.html">Zwaartekracht en veerkracht</a>. Oefeningen maak je op papier.',
      blokken, vrij, [])

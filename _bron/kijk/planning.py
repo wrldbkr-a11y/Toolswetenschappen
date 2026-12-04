@@ -63,13 +63,16 @@ def kader(klas, thuis, uitd):
 def verwerk(pad):
     s = open(pad, encoding='utf-8').read()
     s = re.sub(r'<!--plan-->.*?<!--/plan-->', '', s, flags=re.S)
-    m = re.search(r'(<section[^>]*id="oefeningen"[^>]*>\s*<h2>.*?</h2>)(.*?)(?=<section|\Z)', s, re.S)
-    if not m: return None
-    klas, thuis, uitd = voorstel(m.group(2))
-    if not klas and not thuis: return None
-    s = s[:m.end(1)] + kader(klas, thuis, uitd) + s[m.end(1):]
+    tot = [0, 0, 0]
+    # elke oefeningensectie (ook oefeningen_dN: oefeningen na een hoofdstuk) krijgt een eigen voorstel; van achter naar voor invoegen
+    for m in reversed(list(re.finditer(r'(<section[^>]*id="oefeningen(?:_d\d+)?"[^>]*>\s*<h2>.*?</h2>)(.*?)(?=<section|\Z)', s, re.S))):
+        klas, thuis, uitd = voorstel(m.group(2))
+        if not klas and not thuis: continue
+        s = s[:m.end(1)] + kader(klas, thuis, uitd) + s[m.end(1):]
+        tot = [tot[0] + len(klas), tot[1] + len(thuis), tot[2] + len(uitd)]
+    if not any(tot): return None
     open(pad, 'w', encoding='utf-8').write(s)
-    return len(klas), len(thuis), len(uitd)
+    return tuple(tot)
 
 
 if __name__ == '__main__':

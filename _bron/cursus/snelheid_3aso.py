@@ -201,35 +201,72 @@ C = dict(delen=[
 LEEG = grafiek((), 50, 250, 10, 50, leeg=True)
 LEEG_V = grafiek((), 50, 10, 10, 2, 'v (m/s)', leeg=True)
 O3 = grafiek([(0, 100), (10, 100), (30, 300), (50, 300)], 50, 400, 10, 100)
-oefs = ''.join([
+TWEE = grafiek([(0, 0), (40, 200)], 50, 250, 10, 50, labels=((44, 212, 'A', BLAUW), (44, 108, 'B', ROOD)),
+              extra=lambda X0, Y0, sx, sy: lijn(X0, Y0 - 50 * sy, X0 + 40 * sx, Y0 - 100 * sy, ROOD, 3.5))
+OEF1 = ''.join([
  oef('opl_1', 1, 'Begrippen', 'Noteer bij elk zinsdeel het juiste begrip: positie, tijdstip, verplaatsing of tijdsverloop.<br>a) "Om 8.12 u vertrekt de tram."<br>b) "De rit duurt 25 minuten."<br>c) "De tram staat 300 m voorbij de oorsprong."<br>d) "De tram rijdt van 300 m naar 700 m."',
      [('a', 'tijdstip'), ('b', 'tijdsverloop'), ('c', 'positie'), ('d', 'verplaatsing (Δx = 400 m)')], 'Wanneer = tijdstip, hoelang = tijdsverloop, waar = positie, hoever veranderd = verplaatsing.'),
+
  oef('opl_2', 2, 'Omzetten', 'Zet om.<br>a) 15 m/s = … km/h &nbsp; b) 90 km/h = … m/s &nbsp; c) 30 km/h = … m/s (zone 30 in Brussel)',
      [('a', '15 × 3,6 = 54 km/h'), ('b', '90 ÷ 3,6 = 25 m/s'), ('c', '30 ÷ 3,6 ≈ 8,3 m/s')], 'm/s → km/h: × 3,6; km/h → m/s: ÷ 3,6.'),
+
+ oef('opl_1', 1, 'Positie en verplaatsing', 'Een tram vertrekt op de positie 200 m, om 8.05 u. Om 8.07 u is hij op de positie 650 m.<br>a) Bereken de verplaatsing.<br>b) Bereken het tijdsverloop in seconden.<br>c) Daarna rijdt de tram terug naar de positie 400 m. Bereken die verplaatsing. Wat betekent het minteken?',
+     [('a', 'Δx = x₂ − x₁ = 650 m − 200 m = 450 m'), ('b', 'Δt = 8.07 u − 8.05 u = 2 min = 120 s'), ('c', 'Δx = 400 m − 650 m = −250 m: de tram rijdt terug, in de andere zin')], 'Δx = 450 m; Δt = 120 s; daarna Δx = −250 m.'),
+ oef('opl_1', 1, 'Wie is het snelst?', 'Een fietser rijdt 36 km/h, een scooter 12 m/s en een loper 5,0 m/s. Zet alles om naar m/s en rangschik van traag naar snel.',
+     [('Fietser', '36 km/h ÷ 3,6 = 10 m/s'), ('Scooter', '12 m/s'), ('Loper', '5,0 m/s'), ('Rangschikken', 'loper (5,0 m/s), fietser (10 m/s), scooter (12 m/s)')], 'Vergelijk pas als alles in dezelfde eenheid staat.'),
+])
+OEF2 = ''.join([
  oef('opl_3', 3, 'Rekenen met de ERB', 'Een trein rijdt met een constante snelheid van 30 m/s.<br>a) Hoeveel meter legt hij af in 2,0 minuten?<br>b) Hoelang doet hij over 9,0 km?',
      [('a', 'Δt = 120 s; Δx = v · Δt = 30 m/s · 120 s = 3600 m = 3,6 km.'), ('b', 'Δx = 9000 m; Δt = Δx / v = 9000 m ÷ 30 m/s = 300 s = 5,0 min.')], 'Reken eerst om naar m en s.'),
+
  oef('opl_4', 4, 'Een grafiek lezen', 'Bekijk de x(t)-grafiek van een wandelaar.' + figuur(O3, '') + 'a) Wat doet de wandelaar tussen 0 s en 10 s?<br>b) Bereken zijn snelheid tussen 10 s en 30 s.<br>c) Hoe groot is zijn verplaatsing in de hele beweging?',
      [('a', 'de positie blijft 100 m: hij staat stil.'), ('b', 'Δx/Δt = (300 m − 100 m) ÷ (30 s − 10 s) = 10 m/s.'), ('c', 'Δx = 300 m − 100 m = 200 m.')], 'Horizontaal = stilstand; schuin = ERB.'),
+
  oef('opl_5', 5, 'Tekenen: x(t)-grafiek', 'Een skater vertrekt op de positie 50 m en rijdt 4 m/s, 50 s lang. Teken de x(t)-grafiek. Bereken eerst twee punten.' + figuur(LEEG, 'Teken op deze grafiek of op ruitjespapier.'),
      [('Punt 1', 't = 0 s: x = 50 m.'), ('Punt 2', 'na 50 s: Δx = 4 m/s · 50 s = 200 m, dus x = 250 m.'), ('Tekenen', 'verbind (0 s; 50 m) en (50 s; 250 m) met een lat.')], 'Een schuine rechte van 50 m naar 250 m.'),
+
  oef('opl_6', 6, 'Tekenen: v(t)-grafiek', 'Teken de v(t)-grafiek van de wandelaar uit oefening 4.' + figuur(LEEG_V, ''),
      [('0–10 s', 'v = 0 m/s: een lijn op de tijdas.'), ('10–30 s', 'v = 10 m/s: een horizontale lijn op 10 m/s.'), ('30–50 s', 'v = 0 m/s.')],
      'Drie horizontale stukken: 0, 10 en 0 m/s.'),
+ oef('opl_1', 1, 'Gemiddelde snelheid', 'Een bus rijdt van Brussel-Noord naar Leuven: 30 km in 40 min.<br>a) Bereken de gemiddelde snelheid in km/h.<br>b) Zet om naar m/s.<br>c) Onderweg stond de bus even stil aan een rood licht. Is de ogenblikkelijke snelheid dan ook 45 km/h? Leg uit.',
+     [('a', 'Δt = 40 min = 0,667 h; v<sub>gem</sub> = Δx / Δt = 30 km / 0,667 h = 45 km/h'), ('b', '45 km/h ÷ 3,6 = 12,5 m/s ≈ 13 m/s'), ('c', 'nee: aan het rood licht is de ogenblikkelijke snelheid 0 km/h; 45 km/h is een gemiddelde over de hele rit')],
+     'v<sub>gem</sub> = 45 km/h ≈ 13 m/s'),
+ oef('opl_1', 1, 'ERB of niet?', 'Is het een eenparig rechtlijnige beweging? Leg kort uit.<ol class="deelvragen" type="a"><li>Een roltrap in het station.</li><li>Een auto in de file.</li><li>Een bal die je laat vallen.</li><li>Een trein met cruise control op een recht spoor.</li></ol>',
+     [('a', 'ja: rechte baan, constante snelheid'), ('b', 'nee: hij stopt en vertrekt telkens'), ('c', 'nee: de bal gaat steeds sneller'), ('d', 'ja: recht en constante snelheid')], 'ERB: een rechte baan én een constante snelheid.'),
+ oef('opl_1', 1, 'Welke is sneller?', 'De grafiek toont de beweging van twee fietsers A en B.' + figuur(TWEE, '') + 'a) Waar vertrekken A en B?<br>b) Bereken de snelheid van A en van B.<br>c) Hoe zie je op de grafiek wie het snelst rijdt?',
+     [('a', 'A op 0 m, B op 50 m'), ('b', 'A: Δx/Δt = 200 m ÷ 40 s = 5,0 m/s · B: (100 m − 50 m) ÷ 40 s = 1,3 m/s'), ('c', 'de grafiek van A is steiler: steiler = sneller')], 'A rijdt sneller: de steilste lijn.'),
 ])
-oefs = g['oefblok'](oefs, ('snelheid-3aso.html', 'Oefen verder in de tool'))
+OEF1 = g['hernummer'](OEF1)
+OEF2 = g['hernummer'](OEF2).replace('data-vrij="opl_', 'data-vrij="opl_b')
+
 
 samenv = kader('Samenvatting', '''<p><b>Puntmassa</b>: voorwerp als punt. <b>Baan</b>: de lijn die het volgt. <b>Positie x</b> (m), <b>tijdstip t</b> (s). <b>Δx = x₂ − x₁</b>, <b>Δt = t₂ − t₁</b>.</p>
 <p><b>v<sub>gem</sub> = Δx / Δt</b> (m/s). <b>Ogenblikkelijke snelheid</b>: op één moment. 1 m/s = 3,6 km/h.</p>
 <p><b>ERB</b>: rechte baan, constante snelheid. Δx = v · Δt en Δt = Δx / v. x(t): schuine rechte (steiler = sneller, horizontaal = stilstand). v(t): horizontale rechte. <b>Helling = Δx/Δt = snelheid</b>.</p>''')
 
 # ------------------------------------------------------------------ bouwen
+INTRO_O = '<p>Maak deze oefeningen <b>op papier</b>, in je schrift. De oplossingen verschijnen hier nadat we ze in de les besproken hebben.</p>'
+# doorlopende nummering: hoofdstuk 1, dan hoofdstuk 2, dan het slot
+_n1 = OEF1.count('class="oef"')
+def _her(html, start):
+    k = [start - 1]
+    def f(m):
+        k[0] += 1
+        return f'<div class="oef" data-vrij="opl_{k[0]}">' + m.group(1) + f'<span class="nr">{k[0]}</span>'
+    return re.sub(r'<div class="oef" data-vrij="opl_b?\d+">(\s*<div class="titel">)<span class="nr">\d+</span>', f, html)
+OEF2 = _her(OEF2, _n1 + 1)
+_n2 = _n1 + OEF2.count('class="oef"')
+NA = {2: (1, 'Basisbegrippen van een beweging', OEF1), 5: (2, 'Snelheid', OEF2 + tool('snelheid-3aso.html', 'Oefen verder in de tool'))}
 blokken = [blok('lesdoelen', '', 'Lesdoelen', LD), blok('voorkennis', '', 'Voorkennis', VK)]
 for i, (k, inh) in enumerate(delen, start=1):
     inh = deel(inh, C['delen'][i - 1], i)
     if i == 1: inh = EDI_CSS + inh
     blokken.append(blok(f'deel{i}', NRS[i - 1], k, inh, f'deel{i}'))
-oefs += zinnen_oef('cursus-snelheid-3aso.html', False, oefs.count('class="oef"') + 1)
-blokken += [blok('oefeningen', '', 'Oefeningen op papier', oefs + uitdagingen(C['uitd'], False), 'oefeningen'),
+    if i in NA:
+        h, kop, o_ = NA[i]
+        blokken.append(blok(f'oefeningen_d{i}', '', f'Oefeningen hoofdstuk {h} · {kop}', INTRO_O + o_, f'oef_h{h}'))
+oefs = zinnen_oef('cursus-snelheid-3aso.html', False, _n2 + 1)
+blokken += [blok('oefeningen', '', 'Redeneren en uitdagingen', oefs + uitdagingen(C['uitd'], False), 'oefeningen'),
             blok('begrippen', '', 'Begrippenlijst', begrippen(C['begrip'])),
             blok('samenvatting', '', 'Samenvatting', samenv, 'samenvatting')]
 BM.bouw('cursus-snelheid-3aso.html', 'Fysica 3de jaar · andere richtingen · Thema 2 Rechtlijnige bewegingen · Hoofdstuk 1 en 2', 'Snelheid',

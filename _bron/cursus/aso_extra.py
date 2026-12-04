@@ -63,7 +63,7 @@ h4c = voor_tool(h4c,
 n1a = oef('opl_x', 0, 'Omzetten met voorvoegsels', 'Zet om naar de SI-eenheid.<ol class="deelvragen" type="a"><li>0,45 km</li><li>2500 mg</li><li>1,5 h</li></ol>',
     [('a', '0,45 · 1000 m = 450 m'), ('b', '2500 mg = 2,500 g = 0,002500 kg = 2,500 · 10<sup>−3</sup> kg'), ('c', '1,5 · 3600 s = 5400 s')], 'm, kg, s')
 n1b = oef('opl_x', 0, 'Rekenen met beduidende cijfers', 'Een fietser legt 120 m af in 15,0 s. Bereken de snelheid met het juiste aantal BC.',
-    [('Rekenen', '120 m / 15,0 s = 8 m/s'), ('BC', '120 (3 BC) en 15,0 (3 BC) → 3 BC')], 'v = 8,00 m/s')
+    [('Rekenen', 'v = 120 m / 15,0 s = 8 m/s'), ('Afronden', '120 (3 BC) en 15,0 (3 BC) → 3 BC: 8 m/s ≈ 8,00 m/s')], 'v = 8,00 m/s')
 n2 = oef_fig('opl_x', 0, 'Een duwkracht tekenen', 'Een kind duwt een kist met 80 N horizontaal naar rechts. Noteer de vier kenmerken en teken de kracht (schaal: 1 hokje ≙ 20 N).', sc_duw(False),
     [('Kenmerken', 'aangrijpingspunt: de stip · richting: horizontaal · zin: naar rechts · grootte: 80 N'), ('Lengte', '80 N : 20 N = 4 hokjes')], 'Een pijl van 4 hokjes naar rechts, vanuit de stip.', sc_duw(True))
 n3 = oef('opl_x', 0, 'Wat doet de resulterende kracht?', 'Wat gebeurt er met de beweging?<ol class="deelvragen" type="a"><li>Een fietser trapt harder: F<sub>r</sub> wijst mee met de beweging.</li><li>Een auto remt: F<sub>r</sub> wijst tegen de beweging in.</li><li>Een bal aan een touw: F<sub>r</sub> staat loodrecht op de beweging.</li><li>Een hockeypuck glijdt op glad ijs: F<sub>r</sub> = 0.</li></ol>',
