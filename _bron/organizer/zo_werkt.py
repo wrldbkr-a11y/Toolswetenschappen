@@ -25,12 +25,16 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
  ['<b>Na de les</b>', 'Lees het deel opnieuw. Dek het vak Ken dit af en zeg de leerstof op. Maak Test jezelf zonder te kijken (<i>toets jezelf</i>).'],
  ['<b>Elke week</b>', 'Herhaal ook een ouder hoofdstuk, een beetje per keer (<i>spreiden</i>). Maak oefeningen van verschillende delen door elkaar (<i>oefen door elkaar</i>).'],
  ['<b>Voor de toets</b>', 'Vink de lesdoelen af (<i>vertrek van doelen</i>). Wat nog niet lukt, oefen je in de tool. Kijk naar je fouten: waarom was het fout? (<i>leer uit je fouten</i>)'],
- ['<b>Altijd</b>', 'Leg een redenering uit in je eigen woorden, hardop of op papier (<i>leg de redenering uit</i>). Maak een schema of tekening.']])}'''
+ ['<b>Altijd</b>', 'Leg een redenering uit in je eigen woorden, hardop of op papier (<i>leg de redenering uit</i>). Maak een schema of tekening.']])}
+<h2>Beheers ik het echt?</h2>
+<p>Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:</p>
+<ul class="vink"><li>Ik kan het zonder te kijken.</li><li>Ik kan het nog na een week, zonder eerst te herhalen.</li><li>Ik kan het in een oefening die ik nog niet gezien heb.</li><li>Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.</li><li>Ik vind de fout in een fout antwoord.</li></ul>
+<p class="klein">Twijfel je bij een vakje? Dan weet je wat je nog moet oefenen.</p>'''
 html = f'''<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zo werkt deze cursus</title><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>body{{margin:0;background:#eef2f6;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#1d2a36;line-height:1.5}}main{{max-width:52rem;margin:0 auto;padding:2rem 1.25rem 4rem}}
 h1{{margin:.4rem 0 1rem}}h2{{margin:2rem 0 .6rem;color:#2f6fb0}}table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}}th,td{{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid #e2e8f0}}
-th{{background:#e7ebf0}}.klein{{color:#64748b;font-size:.92rem}}.terug{{color:#64748b;text-decoration:none}}@media print{{.terug{{display:none}}body{{background:#fff}}}}</style></head>
+th{{background:#e7ebf0}}.vink{{list-style:none;padding:0}}.vink li::before{{content:'☐  '}}.vink li{{margin:.3rem 0}}.klein{{color:#64748b;font-size:.92rem}}.terug{{color:#64748b;text-decoration:none}}@media print{{.terug{{display:none}}body{{background:#fff}}}}</style></head>
 <body><main><a class="terug" href="index.html">‹ Alle tools</a><h1>Zo werkt deze cursus</h1>{inhoud}</main></body></html>'''
 open(R + 'zo-werkt-de-cursus.html', 'w', encoding='utf-8').write(html)
 print('zo-werkt-de-cursus.html gemaakt')

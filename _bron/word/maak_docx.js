@@ -164,6 +164,11 @@ if (J) {
     ['Elke week', 'Herhaal ook een ouder hoofdstuk, een beetje per keer (spreiden). Maak oefeningen van verschillende delen door elkaar (oefen door elkaar).'],
     ['Voor de toets', 'Vink de lesdoelen af (vertrek van doelen). Wat nog niet lukt, oefen je in de tool. Kijk naar je fouten: waarom was het fout? (leer uit je fouten)'],
     ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of tekening.']]));
+  kids.push(kopZW('Beheers ik het echt?'));
+  kids.push(tekst('Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:'));
+  ['Ik kan het zonder te kijken.', 'Ik kan het nog na een week, zonder eerst te herhalen.', 'Ik kan het in een oefening die ik nog niet gezien heb.', 'Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.', 'Ik vind de fout in een fout antwoord.']
+    .forEach((x, k) => kids.push(new Paragraph({ keepNext: k < 4, spacing: { after: 60 }, indent: { left: 360 }, children: [T2('☐  ', { size: 22 }), new TextRun({ text: x, font: SERIF, size: 22 })] })));
+  kids.push(tekst('Twijfel je bij een vakje? Dan weet je wat je nog moet oefenen.', { size: 20, color: DIM }));
 } else {
 // titelpagina
 kids.push(new Paragraph({ spacing: { before: 2400, after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: NAVY, size: 22 })] }));
