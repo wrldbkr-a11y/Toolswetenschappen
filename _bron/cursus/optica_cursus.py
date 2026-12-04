@@ -59,6 +59,25 @@ def oef_fig(id, nr, titel, tekst, opgavefig, stappen, besluit, oplossingsfig):
     """oefening met een opgavefiguur (in de tekst) en een oplossingsfiguur (in de redenering)"""
     html = oef(id, nr, titel, tekst + figuur(opgavefig, ''), stappen, besluit)
     return html.replace('<div class="besluit">', oplfig(oplossingsfig) + '<div class="besluit">', 1)
+
+# ---- "Kan dit?": stralengangen door een glazen blok beoordelen
+def kan_dit(opl):
+    T = math.tan; R_ = math.radians
+    panelen = [('a', 45, 28.1, 45, True, 'ja: naar de normaal toe in het glas, evenwijdig eruit'),
+               ('b', 45, 55, 45, False, 'nee: lucht → glas moet naar de normaal toe breken'),
+               ('c', 0, 0, 0, True, 'ja: loodrecht invallend licht breekt niet'),
+               ('d', 45, 28.1, 15, False, 'nee: glas → lucht moet van de normaal weg breken')]
+    o = ''
+    for k, (letter, i, r, u, juist, uitleg) in enumerate(panelen):
+        ox, oy = (k % 2) * 300, (k // 2) * 250
+        x1, x2, yb, yo = ox + 40, ox + 260, oy + 85, oy + 175
+        o += f'<rect x="{x1}" y="{yb}" width="{x2-x1}" height="{yo-yb}" fill="{GLAS}" stroke="#7dd3fc" stroke-width="2"/>'
+        o += t(ox + 14, oy + 22, letter, INK, 'start', 16) + t(x2 - 6, yo - 8, 'glas', '#0369a1', 'end', 12, 600) + t(x2 - 6, yb - 8, 'lucht', GRIJS, 'end', 12, 600)
+        px = ox + (150 if i == 0 else 105); qx = px + (yo - yb) * T(R_(r))
+        o += lijn(px, yb - 45, px, yb + 30, GRIJS, 1.2, '4 4') + lijn(qx, yo - 30, qx, yo + 45, GRIJS, 1.2, '4 4')
+        o += straal(px - 70 * T(R_(i)), yb - 70, px, yb) + straal(px, yb, qx, yo) + straal(qx, yo, qx + 60 * T(R_(u)), yo + 60)
+        if opl: o += t(ox + 40, oy + 22, ('✓ ' if juist else '✗ ') + ('kan' if juist else 'kan niet'), GROEN if juist else ROOD, 'start', 14)
+    return svg(o, 600, 500)
 def oefblok(inhoud, toolref=None):
     s = f'''<p>Maak deze oefeningen <b>op papier</b>. Tekenoefeningen maak je op de afgedrukte figuur of je neemt ze over op ruitjespapier; gebruik een lat, een geodriehoek en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>
 <p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>
@@ -658,6 +677,13 @@ h3_oef = f'''{oef('opl_1', 1, 'Ijl of dicht?', 'Welke middenstof is optisch het 
 {oef_fig('opl_5', 5, 'Schijnbare verhoging: diep water', "Het voorwerp ligt dieper en het oog kijkt bijna recht naar beneden. Teken de schijnbare verhoging en vergelijk met de vorige oefeningen.", op_vh[2], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Hoe dieper het voorwerp, hoe groter de verhoging in cm.", opl_vh[2])}
 {oef('opl_6', 6, 'Totale weerkaatsing: ja of nee?', 'Is er totale weerkaatsing? Leg uit met de twee voorwaarden.<ol class="deelvragen" type="a"><li>van water naar lucht, i = 30°</li><li>van water naar lucht, i = 60°</li><li>van lucht naar glas, i = 80°</li><li>van glas naar lucht, i = 50°</li></ol>', [
   ('a', 'nee: i = 30° &lt; g = 49°'), ('b', 'ja: dicht naar ijl en 60° &gt; 49°'), ('c', 'nee: van ijl naar dicht'), ('d', 'ja: dicht naar ijl en 50° &gt; 42°')], 'Beide voorwaarden moeten kloppen.')}
+{oef_fig('opl_7', 7, 'Kan dit?', 'Je ziet vier lichtstralen door een glazen blok. De normalen zijn gestippeld. Kan dit? Noteer telkens ja of nee en leg uit met de regel van breking.<ol class="deelvragen" type="a"><li>tekening a</li><li>tekening b</li><li>tekening c</li><li>tekening d</li><li>Het licht van tekening a loopt nu in de omgekeerde zin, van onder naar boven. Welke weg volgt het? Welke eigenschap van licht gebruik je?</li></ol>', kan_dit(False), [
+  ('a', 'ja: van lucht naar glas breekt de straal naar de normaal toe, van glas naar lucht weer van de normaal weg. De straal komt evenwijdig met de invallende straal uit het blok.'),
+  ('b', 'nee: van lucht (ijl) naar glas (dicht) moet de straal naar de normaal toe breken. Hier breekt ze van de normaal weg.'),
+  ('c', 'ja: loodrecht invallend licht gaat rechtdoor.'),
+  ('d', 'nee: van glas (dicht) naar lucht (ijl) moet de straal van de normaal weg breken. Hier breekt ze naar de normaal toe.'),
+  ('e', 'het licht volgt precies dezelfde weg terug: de stralengang is omkeerbaar.')],
+  'Kijk bij elk grensvlak: van ijl naar dicht → naar de normaal toe; van dicht naar ijl → van de normaal weg.', kan_dit(True))}
 {oef('opl_7', 7, 'Speervissen', 'Een visser ziet een vis in het water en wil hem met een speer raken. Moet hij richten op de plaats waar hij de vis ziet, hoger of lager? Leg uit met breking.', [
   ('Overgang', 'Licht van de vis gaat van water naar lucht: van de normaal weg.'), ('Wat ziet de visser?', 'Hij verlengt de gebroken straal: de vis lijkt hoger te zitten.'), ('Besluit', 'De echte vis zit lager.')], 'Lager richten dan waar hij de vis ziet.')}
 {oef('opl_8', 8, 'Glasvezel en fata morgana', 'Leg uit.<ol class="deelvragen" type="a"><li>Waarom blijft het licht in een glasvezelkabel, ook in een bocht?</li><li>Waarom zie je op een hete dag "water" op de weg dat verdwijnt als je dichterbij komt?</li></ol>', [

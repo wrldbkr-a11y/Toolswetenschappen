@@ -16,6 +16,22 @@ def maat(x1, y1, x2, y2, s, k=G, boven=True):
     return o + t((x1 + x2) / 2, (y1 + y2) / 2 + (-8 if boven else 20), s, k, 'middle', 14)
 
 # ---------------- figuren
+def schema_hefboom(soort):
+    """A: draaipunt tussen; B: last tussen; C: uitgeoefende kracht tussen"""
+    w, h = 200, 150; y = 75; x1, x2 = 20, 180
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + f'<rect x="{x1}" y="{y-5}" width="{x2-x1}" height="10" rx="3" fill="#cbd5e1" stroke="{INK}" stroke-width="1.5"/>'
+    dp, last, kr = {'A': (70, 20, 175), 'B': (25, 90, 175), 'C': (25, 175, 90)}[soort]
+    o += f'<path d="M{dp},{y+5} l-12,22 l24,0z" fill="#fff" stroke="{INK}" stroke-width="2"/>'
+    o += vec(last, y - 5, last, y + 45, R) if soort != 'A' else vec(last, y + 5, last, y + 50, R)
+    if soort == 'A': o += vec(kr, y - 50, kr, y - 5, B)
+    else: o += vec(kr, y + 50, kr, y + 5, B)
+    o += t(last, y + 66 if soort == 'A' else y + 62, 'last', R, 'middle', 12) + t(kr, y - 56 if soort == 'A' else y + 66, 'kracht', B, 'middle', 12)
+    o += t(10, 16, soort, INK, 'start', 16)
+    return f'<g>{o}</g>'
+def schema_rij():
+    o = ''.join(f'<g transform="translate({i*210},0)">{schema_hefboom(s_)}</g>' for i, s_ in enumerate('ABC'))
+    return svg(o, 620, 150)
+
 def sleutel(hoek=90, opl=True, r_txt='r = 0,25 m', F_hok=4):
     """steeksleutel vanaf de bout (draaipunt) naar rechts; kracht op het uiteinde onder hoek α met de sleutel"""
     w, h = 600, 300
@@ -107,6 +123,14 @@ km3 = f'''{kader('Stabiel en labiel evenwicht', '<ul><li>Het <b>steunpunt</b> of
 {tool('krachten.html#ev1', 'Kantel de kast in de tool')}'''
 
 k7_oef = [
+ oef('opl_x', 0, 'Hefbomen in het dagelijks leven', 'Bij een hefboom werken een <b>last</b> en een <b>uitgeoefende kracht</b> (de kracht die jij uitoefent). Je ziet drie schema’s: het draaipunt, de last of de uitgeoefende kracht ligt in het midden.' + figuur(schema_rij(), 'A: draaipunt in het midden · B: last in het midden · C: uitgeoefende kracht in het midden') + 'Neem de tabel over. Noteer bij elk voorbeeld waar het draaipunt, de last en de uitgeoefende kracht liggen, welk schema past, en of je wint of verliest aan kracht. Leg uit met de krachtarmen.<ol class="deelvragen" type="a"><li>Een koevoet tilt een zware steen op. De koevoet steunt vlak bij de steen.</li><li>Een kruiwagen met zand.</li><li>Een notenkraker.</li><li>Een pincet.</li><li>Een schaar die karton knipt, dicht bij het scharnier.</li><li>Je onderarm tilt een boek. De biceps trekt aan de onderarm, net voor de elleboog.</li></ol>', [
+   ('a', 'draaipunt: het steunpunt; last: de steen; kracht: jouw hand aan het andere uiteinde → A. Je wint aan kracht: de krachtarm van je hand is veel groter dan die van de steen.'),
+   ('b', 'draaipunt: de as van het wiel; last: het zand in het midden; kracht: je handen aan de handvatten → B. Je wint aan kracht.'),
+   ('c', 'draaipunt: het scharnier; last: de noot in het midden; kracht: je hand aan de uiteinden → B. Je wint aan kracht.'),
+   ('d', 'draaipunt: het scharnier achteraan; kracht: je vingers in het midden; last: aan de punt → C. Je verliest aan kracht, maar je kan heel precies werken.'),
+   ('e', 'draaipunt: het scharnier; last: het karton; kracht: je hand aan de handvatten → A. Je wint aan kracht, want het karton zit dicht bij het scharnier.'),
+   ('f', 'draaipunt: de elleboog; kracht: de biceps, dicht bij de elleboog; last: het boek in je hand → C. Je verliest aan kracht: de biceps moet veel harder trekken dan het gewicht van het boek. Je hand beweegt wel veel verder dan de spier.')],
+   'Je wint aan kracht als de krachtarm van de uitgeoefende kracht groter is dan de krachtarm van de last.'),
  oef_fig('opl_x', 0, 'Tekenen: is de lat in evenwicht?', 'Aan een lat hangen twee massa’s (g ≈ 10 N/kg). Teken het gewicht F<sub>G</sub> van elke massa op de lat, in het ophangpunt. Schaal: 1 hokje ≙ 10 N. Duid de krachtarmen aan. Is de lat in evenwicht? Zo niet: naar welke kant draait ze?',
    hefboom([(8, 3)], [(5, 4)]), [('F<sub>G</sub>', 'links 30 N (3 hokjes), rechts 40 N (4 hokjes), naar beneden vanuit de ophangpunten'), ('Krachtarmen', 'links 0,8 m, rechts 0,5 m (1 hokje = 0,1 m)'),
     ('Momenten', 'links 30 N · 0,8 m = 24 N · m tegen wijzerzin; rechts 40 N · 0,5 m = 20 N · m in wijzerzin')], 'Niet in evenwicht: de lat draait tegen wijzerzin (links zakt).', hefboom([(8, 3)], [(5, 4)], True)),

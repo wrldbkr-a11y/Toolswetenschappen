@@ -207,11 +207,80 @@ o_w3 = oef_fig('opl_x', 0, 'Tekenen: een kist die niet beweegt', 'Je duwt een ki
 o_w4 = oef_fig('opl_x', 0, 'Tekenen: een kist die schuift', 'Dezelfde kist schuift nu met constante snelheid naar rechts. Je duwt met 15 N. Teken F<sub>w,d</sub>. Schaal: 1 hokje ≙ 5 N. Is F<sub>w,d</sub> groter of kleiner dan F<sub>w,s,max</sub>? Waarom?',
     kist(duw=3), [('Constante snelheid', 'F<sub>r</sub> = 0, dus F<sub>w,d</sub> = 15 N → 3 hokjes naar links'), ('Vergelijking', 'kleiner dan F<sub>w,s,max</sub>: de dynamische wrijving is kleiner dan de maximale statische')],
     'F<sub>w,d</sub> = 15 N naar links.', kist(True, True, duw=3, m_hok=8))
+
+# ---- nieuw: krachten bij een beweging, veer op een meetlat, drie veren
+def vracht(opl):
+    w, h = 600, 250
+    o = rooster(w, h) + '<rect x="0" y="222" width="600" height="28" fill="#d6d3d1" opacity=".6"/>'
+    o += '<rect x="120" y="80" width="220" height="110" rx="4" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>'
+    o += '<path d="M340,190 L340,110 L395,110 L425,150 L425,190 Z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><path d="M352,120 L390,120 L412,148 L352,148 Z" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>'
+    for x in (165, 300, 395): o += f'<circle cx="{x}" cy="207" r="15" fill="#334155"/><circle cx="{x}" cy="207" r="5" fill="#cbd5e1"/>'
+    zx, zy = 230, 140
+    o += pijl(zx, zy, zx + 4 * HK, zy, B) + label(zx + 2 * HK, zy - 10, 'F', 'a', B, 'middle')
+    if opl: o += pijl(zx, zy, zx - 4 * HK, zy, R) + label(zx - 2 * HK, zy - 10, 'F', 'w', R, 'middle')
+    o += punt(zx, zy, INK, 4) + t(zx + 4, zy + 20, 'Z', INK, 'start', 13)
+    o += t(590, 244, '1 hokje ≙ 500 N', INK, 'end', 13, 600)
+    return svg(o, w, h)
+def pakket(opl):
+    w, h = 600, 440; o = rooster(w, h)
+    for k, (cx, titel, fl) in enumerate([(150, 'a · net na het loslaten', 3), (450, 'b · later: constante snelheid', 8)]):
+        zy = 220
+        o += t(cx, 24, titel, INK, 'middle', 14, 700)
+        if k == 0: o += f'<rect x="{cx-12}" y="{zy-38}" width="24" height="18" rx="4" fill="#fee2e2" stroke="#991b1b" stroke-width="1.5"/>'
+        else:
+            o += f'<path d="M{cx-100},{zy-110} Q{cx},{zy-190} {cx+100},{zy-110} Z" fill="#fee2e2" stroke="#991b1b" stroke-width="2"/>'
+            o += f'<line x1="{cx-100}" y1="{zy-110}" x2="{cx-20}" y2="{zy-20}" stroke="#475569"/><line x1="{cx+100}" y1="{zy-110}" x2="{cx+20}" y2="{zy-20}" stroke="#475569"/>'
+        o += doos(cx - 25, zy - 20, 50, 40, '#e7c9a9', '#7c2d12')
+        if opl:
+            o += pijl(cx, zy, cx, zy + 8 * HK, PAARS) + label(cx + 8, zy + 8 * HK - 6, 'F', 'z', PAARS)
+            o += pijl(cx, zy, cx, zy - fl * HK, R) + label(cx + 16, zy - fl * HK + 6, 'F', 'lucht', R)
+        o += punt(cx, zy, INK, 4)
+    o += t(590, 432, '1 hokje ≙ 50 N', INK, 'end', 13, 600)
+    return svg(o, w, h)
+def veer_zz(x, y1, y2, n=9, b=14):
+    pts = [(x, y1), (x, y1 + 8)]; L = (y2 - 8) - (y1 + 8)
+    for i in range(n): pts.append((x + (b if i % 2 == 0 else -b), y1 + 8 + L * (i + 0.5) / n))
+    pts += [(x, y2 - 8), (x, y2)]
+    return '<polyline fill="none" stroke="#475569" stroke-width="2.2" points="' + ' '.join(f'{a:.1f},{c:.1f}' for a, c in pts) + '"/>'
+def veer_lat():
+    w, h = 600, 400; o = '<rect width="600" height="400" fill="#fff"/><rect x="40" y="26" width="520" height="14" fill="#94a3b8"/>'
+    for cx, eind, massa in ((170, 120, False), (420, 180, True)):
+        rx = cx + 40; top = 40
+        o += f'<rect x="{rx}" y="{top}" width="44" height="310" fill="#fde68a" stroke="#a16207" stroke-width="1.5"/>'
+        for c in range(0, 31):
+            y = top + c * 10; L = 16 if c % 5 == 0 else 8
+            o += f'<line x1="{rx}" y1="{y}" x2="{rx+L}" y2="{y}" stroke="{INK}" stroke-width="1.2"/>'
+            if c % 5 == 0: o += t(rx + 38, y + 4, str(c), INK, 'end', 11, 600)
+        o += t(rx + 22, top + 328, 'cm', INK, 'middle', 12, 600)
+        y2 = top + eind
+        o += veer_zz(cx, top, y2) + f'<line x1="{cx}" y1="{y2}" x2="{rx}" y2="{y2}" stroke="{INK}" stroke-dasharray="3 3"/>'
+        if massa: o += doos(cx - 22, y2, 44, 34, '#cbd5e1', '#334155') + t(cx, y2 + 22, '300 g', INK, 'middle', 12)
+    return svg(o, w, h)
+def drie_veren():
+    w, h = 600, 360; o = '<rect width="600" height="360" fill="#fff"/><rect x="40" y="26" width="520" height="14" fill="#94a3b8"/>'
+    for cx, letter, dl in ((130, 'A', 4), (300, 'B', 2), (470, 'C', 6)):
+        y2 = 40 + 100 + dl * 20
+        o += veer_zz(cx, 40, y2, 9, 12) + doos(cx - 20, y2, 40, 32, '#e7c9a9', '#7c2d12') + t(cx, y2 + 54, letter, INK, 'middle', 16)
+    o += t(300, 352, 'drie veren die even lang zijn zonder blokje · telkens hetzelfde blokje', INK, 'middle', 12, 600)
+    return svg(o, w, h)
+o_bew1 = oef_fig('opl_x', 0, 'Tekenen: een vrachtwagen die even snel rijdt', 'Een vrachtwagen rijdt met constante snelheid rechtdoor. De aandrijfkracht (2000 N) is getekend. Tegen de beweging werkt de wrijving van de weg en de lucht samen: noem die F<sub>w</sub>. Teken beide krachten vanuit het zwaartepunt Z.<ol class="deelvragen" type="a"><li>Hoe groot is de resulterende kracht? Leg uit met de traagheidswet.</li><li>Teken F<sub>w</sub> op schaal.</li><li>De chauffeur geeft gas: de aandrijfkracht wordt 3000 N, F<sub>w</sub> blijft even groot. Bereken de resulterende kracht. Wat gebeurt er met de snelheid?</li></ol>',
+    vracht(False), [('a', 'constante snelheid en rechtdoor: F<sub>r</sub> = 0 N.'), ('b', 'F<sub>w</sub> = 2000 N → 4 hokjes naar links, even lang als F<sub>a</sub>.'), ('c', 'F<sub>r</sub> = 3000 N − 2000 N = 1000 N vooruit: de snelheid neemt toe.')],
+    'Even snel rechtdoor: de krachten heffen elkaar op. Er is geen kracht nodig om te blijven bewegen.', vracht(True))
+o_bew2 = oef_fig('opl_x', 0, 'Tekenen: een hulppakket aan een parachute', 'Een vliegtuig laat een hulppakket van 40 kg vallen (g ≈ 10 N/kg). <b>a</b>: net na het loslaten is de parachute nog dicht en is de luchtweerstand 150 N. <b>b</b>: later is de parachute open en valt het pakket met constante snelheid. ' + TEKEN + '<ol class="deelvragen" type="a"><li>Teken in beide situaties de zwaartekracht en de luchtweerstand.</li><li>Bereken in beide situaties de resulterende kracht.</li><li>Wat gebeurt er telkens met de snelheid?</li></ol>',
+    pakket(False), [('F<sub>z</sub>', '40 kg · 10 N/kg = 400 N → 8 hokjes naar beneden, in beide situaties.'), ('Luchtweerstand', 'a: 150 N → 3 hokjes omhoog. b: constante snelheid, dus 400 N → 8 hokjes omhoog.'),
+     ('F<sub>r</sub>', 'a: 400 N − 150 N = 250 N naar beneden. b: 400 N − 400 N = 0 N.'), ('Snelheid', 'a: de snelheid naar beneden neemt toe. b: de snelheid blijft gelijk.')],
+    'De zwaartekracht blijft gelijk. De luchtweerstand groeit tot ze even groot is als de zwaartekracht: dan valt het pakket even snel.', pakket(True))
+o_v_lat = oef('opl_x', 0, 'Aflezen op een meetlat', 'Een veer hangt naast een meetlat. Links hangt er niets aan. Rechts hangt er een blokje van 300 g aan.' + figuur(veer_lat(), '') + '<ol class="deelvragen" type="a"><li>Lees de lengte van de veer af, zonder en met het blokje.</li><li>Bereken de uitrekking.</li><li>Bereken de veerkracht (g = 9,81 N/kg). Het blokje hangt stil.</li><li>Bereken de veerconstante.</li></ol>', [
+    ('a', 'zonder blokje 12,0 cm, met blokje 18,0 cm.'), ('b', 'Δl = 18,0 cm − 12,0 cm = 6,0 cm = 0,060 m.'), ('c', 'het blokje hangt stil: F<sub>v</sub> = F<sub>z</sub> = 0,300 kg · 9,81 N/kg = 2,94 N.'), ('d', 'k = F<sub>v</sub> / Δl = 2,94 N / 0,060 m = 49 N/m.')],
+    'k = 49 N/m: voor 1 m uitrekking is 49 N nodig.')
+o_v_drie = oef('opl_x', 0, 'Drie veren, één blokje', 'Aan drie veren hangt telkens hetzelfde blokje.' + figuur(drie_veren(), '') + '<ol class="deelvragen" type="a"><li>Is de veerkracht bij de drie veren even groot? Leg uit.</li><li>Welke veer is het stijfst? Welke is het slapst?</li><li>Hoeveel keer is de veerconstante van veer B groter dan die van veer A?</li></ol>', [
+    ('a', 'ja: elk blokje hangt stil, dus de veerkracht is telkens even groot als de zwaartekracht op hetzelfde blokje.'), ('b', 'B rekt het minst uit: de stijfste veer. C rekt het meest uit: de slapste.'),
+    ('c', 'B rekt half zo ver uit als A bij dezelfde kracht: k is 2 keer zo groot (k = F<sub>v</sub> / Δl).')], 'Dezelfde kracht, kleinere uitrekking: grotere veerconstante.')
 groepen = [('Hoofdstuk 1 · Rekenen in de fysica', [zoek('Eenheden omzetten'), zoek('Wetenschappelijke notatie'), zoek('Beduidende cijfers')]),
            ('Hoofdstuk 3 · Zwaartekracht, massa en gewicht', [zoek('Zwaartekracht berekenen'), zoek('Omvormen'), o_graf, zoek('Massa, zwaartekracht of gewicht?'), zoek('Drie krachten'),
                                                          zoek('Zwaartekracht tekenen'), zoek('Boek op tafel: drie krachten'), zoek('Een lamp aan het plafond')]),
-           ('Hoofdstuk 5 · Wrijving', [o_w1, o_w2, o_w3, o_w4]),
-           ('Hoofdstuk 6 · Veerkracht', [zoek('Veerkracht'), zoek('Een veertje in een balpen'), zoek('Twee veren vergelijken'), zoek('Veerkracht tekenen')])]
+           ('Hoofdstuk 5 · Wrijving', [o_w1, o_w2, o_w3, o_w4, o_bew1, o_bew2]),
+           ('Hoofdstuk 6 · Veerkracht', [zoek('Veerkracht'), zoek('Een veertje in een balpen'), zoek('Twee veren vergelijken'), zoek('Veerkracht tekenen'), o_v_lat, o_v_drie])]
 oefs = ('<p>Maak deze oefeningen <b>op papier</b>. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>'
         '<p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>'
         + ''.join(f'<h3 style="margin-top:22px">{k}</h3>' + ''.join(lst) for k, lst in groepen))

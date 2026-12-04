@@ -145,6 +145,18 @@ def paral(ox, oy, a, b, opl):
     o += pijl(ox, oy, *p1, B) + pijl(ox, oy, *p2, G) + punt(ox, oy, INK, 4)
     return o, p1, p2, pr
 
+
+# kenmerken vergelijken: zes krachten op een blokje
+KENM = [('a', (4, 0)), ('b', (0, 4)), ('c', (-4, 0)), ('d', (6, 0)), ('e', (0, -4)), ('f', (-6, 0))]
+def f_kenm():
+    w, h = 600, 360; o = rooster(w, h)
+    for k, (letter, (dx, dy)) in enumerate(KENM):
+        cx = 100 + (k % 3) * 200; cy = 90 + (k // 3) * 170
+        o += f'<rect x="{cx-14}" y="{cy-14}" width="28" height="28" fill="#e7c9a9" stroke="#7c2d12" stroke-width="2"/>'
+        o += pijl(cx, cy, *V(cx, cy, dx, dy), B) + punt(cx, cy, INK, 4) + t(cx - 85, cy - 60, letter, INK, 'start', 16, 700)
+    o += schaalbalk(470, 346, '≙ 10 N')
+    return svg(o, w, h)
+
 # 9 · loodrecht: twee kinderen trekken een slee over het ijs (bovenaanzicht)
 def f_lood(opl):
     w, h = 600, 260; ox, oy = 200, 200
@@ -334,6 +346,9 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', '250 N : 50 N = 5 → een pijl van 5,0 cm naar links'), ('b', '60 N : 20 N = 3 → een pijl van 3,0 cm horizontaal naar rechts, vanuit het punt waar je tegen de kast duwt')], 'Lengte = grootte : schaalwaarde.')}
 {oef('opl_4', 4, 'Grootte aflezen', 'Bepaal de grootte van de kracht.<ol class="deelvragen" type="a"><li>Een pijl van 4,5 cm. Schaal: 1 cm ≙ 50 N.</li><li>Een pijl van 3,2 cm. Schaal: 1 cm ≙ 5 N.</li><li>Een pijl van 6,0 cm. Schaal: 1 cm ≙ 0,5 N.</li></ol>', [
   ('a', '4,5 · 50 N = 225 N'), ('b', '3,2 · 5 N = 16 N'), ('c', '6,0 · 0,5 N = 3,0 N')], 'Grootte = lengte · schaalwaarde.')}
+{oef('opl_4b', 4, 'Kenmerken vergelijken', 'Op elke tekening werkt een kracht op een blokje. Het aangrijpingspunt is telkens het midden van het blokje.' + figuur(f_kenm(), '') + '<ol class="deelvragen" type="a"><li>Welke krachten hebben dezelfde richting als kracht a?</li><li>Welke krachten hebben dezelfde zin als kracht a?</li><li>Welke krachten hebben dezelfde grootte als kracht a? Hoe groot is die?</li><li>Welke twee krachten verschillen alleen in zin? Er zijn twee paren.</li><li>Hoe groot is kracht f?</li></ol>', [
+  ('a', 'c, d en f: ook horizontaal.'), ('b', 'alleen d: ook naar rechts.'), ('c', 'b, c en e: ook 4 hokjes, dus 40 N.'), ('d', 'a en c (horizontaal, 40 N), b en e (verticaal, 40 N).'), ('e', '6 hokjes · 10 N = 60 N.')],
+  'Richting = de rechte (horizontaal, verticaal …). Zin = naar welke kant op die rechte.')}
 {oef('opl_5', 5, 'Zelfde zin', 'Twee krachten van 30 N en 50 N werken op hetzelfde punt, in dezelfde richting en zin. Construeer F<sub>r</sub> met de schaal 1 cm ≙ 10 N en bereken F<sub>r</sub>.', [
   ('Constructie', 'F₁ = 3,0 cm, F₂ = 5,0 cm kop aan staart: F<sub>r</sub> = 8,0 cm.'), ('Berekening', 'F<sub>r</sub> = 30 N + 50 N = 80 N')], 'F<sub>r</sub> = 80 N, in dezelfde zin als beide krachten.')}
 {oef('opl_6', 6, 'Tegengestelde zin', 'Op een kar werkt een kracht van 70 N naar rechts en een kracht van 25 N naar links, in hetzelfde punt. Construeer F<sub>r</sub> (1 cm ≙ 10 N) en bereken F<sub>r</sub>. Welke zin heeft F<sub>r</sub>?', [
@@ -370,6 +385,11 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', 'Fout: om te blijven bewegen is geen kracht nodig. Een kracht is nodig om de snelheid te veranderen.'), ('b', 'Fout: het voorwerp staat stil óf beweegt even snel rechtdoor.'), ('c', 'Fout: de kracht van je hand bestaat alleen zolang je de bal raakt.'), ('d', 'Juist.')], 'Alleen d is juist.')}
 {tool('krachten-beweging.html#s7', 'Extra oefenen in de tool')}'''
 
+import re as _re3
+_n3 = [0]
+def _nr3(m):
+    _n3[0] += 1; return f'<div class="oef" data-vrij="opl_{_n3[0]}">' + m.group(1) + f'<span class="nr">{_n3[0]}</span>'
+oefs = _re3.sub(r'<div class="oef" data-vrij="opl_\w+">(\s*<div class="titel">)<span class="nr">\d+</span>', _nr3, oefs)
 samenv = kader('Samenvatting', '''<p>Een <b>kracht</b> veroorzaakt een vormverandering (<b>statisch effect</b>) of een verandering in bewegingstoestand (<b>dynamisch effect</b>).</p>
 <p>Een kracht is een <b>vector</b>: aangrijpingspunt, richting, zin en grootte (N). Lengte op de tekening = grootte : schaalwaarde.</p>
 <p><b>Samenstellen</b>: zelfde zin → F<sub>r</sub> = F₁ + F₂; tegengestelde zin → F<sub>r</sub> = F₁ − F₂, zin van de grootste (even groot: evenwicht); verschillende richting → parallellogrammethode (loodrecht: Pythagoras).</p>
