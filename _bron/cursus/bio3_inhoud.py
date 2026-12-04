@@ -231,7 +231,7 @@ C['oog'] = dict(delen=[
      ('Dan', 'pupil en lens: de lens breekt het licht zodat het beeld scherp is.'),
      ('Tot slot', 'glasachtig lichaam → netvlies: de fotoreceptoren vangen het licht op en de oogzenuw stuurt impulsen naar de hersenen.')]),
    [('Waarom zie je de wereld niet ondersteboven?', 'Het beeld op het netvlies is omgekeerd, maar de hersenen draaien het om.'),
-    ('Waarom moeten de delen vooraan doorzichtig zijn?', 'Anders bereikt het licht het netvlies niet.')],
+    ('Je kijkt van ver naar dichtbij. Wordt je lens boller of platter, en waarom?', 'Boller: licht van dichtbij moet sterker gebroken worden om scherp op het netvlies te vallen.')],
    ([('Wat doet een bolle lens met licht?', 'breekt het, maakt een omgekeerd beeld')],
     [('Wat komt na de pupil?', 'de lens', 'het hoornvlies'), ('Hoe is het beeld op het netvlies?', 'omgekeerd en verkleind', 'rechtop')],
     [('Noem de weg van het licht.', 'hoornvlies → voorste oogkamer → pupil → lens → glasachtig lichaam → netvlies')])),
@@ -274,7 +274,7 @@ C['oog'] = dict(delen=[
          ('Kunstlens', 'een doorzichtige lens breekt het licht weer naar het netvlies; de receptoren werken nog.')],
         'Het probleem zit in de lens, niet in het netvlies.', None)],
  begrip=[('hoornvlies', 'doorzichtig, bol vlies vooraan; breekt het licht'), ('regenboogvlies (iris)', 'gekleurde ring; regelt de grootte van de pupil'),
-         ('pupil', 'opening in de iris'), ('lens', 'breekt het licht voor een scherp beeld'), ('glasachtig lichaam', 'doorzichtige gelei; geeft het oog zijn vorm'),
+         ('pupil', 'opening in de iris'), ('lens', 'breekt het licht voor een scherp beeld'), ('accommoderen', 'de lens boller of platter maken om scherp te zien, dichtbij of veraf'), ('glasachtig lichaam', 'doorzichtige gelei; geeft het oog zijn vorm'),
          ('netvlies', 'laag met de fotoreceptoren'), ('gele vlek', 'meeste kegeltjes; scherp en in kleur'), ('blinde vlek', 'vertrek van de oogzenuw; geen receptoren'),
          ('oogzenuw', 'brengt impulsen naar de hersenen'), ('staafjes', 'fotoreceptoren voor weinig licht; geen kleur'), ('kegeltjes', 'fotoreceptoren voor veel licht en kleur'),
          ('optische illusie', 'beeld dat de hersenen anders verwerken dan het is')])

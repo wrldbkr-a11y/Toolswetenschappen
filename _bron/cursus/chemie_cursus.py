@@ -5,7 +5,7 @@ exec(_src.split('# =============================================================
 
 TECH = json.load(open('/home/claude/cursus/chemfig/tech.json'))
 EL = json.load(open('/home/claude/cursus/chemfig/el.json'))
-GHS = json.load(open('/home/claude/cursus/chemfig/ghs.json'))
+GHS = json.load(open('/home/claude/toolswetenschappen/_bron/chemie3/ghs_officieel.json', encoding='utf-8'))  # officiële symbolen (UNECE, publiek domein)
 ELZ = {e['Z']: e for e in EL.values()}
 import sys as _sys; _sys.path.insert(0, '/home/claude/cursus/chemfig')
 from pse_fig import pse_svg
@@ -48,7 +48,7 @@ def fig_fys_chem():
     return svg(o, 640, 200)
 
 def ghs_svg(code, x, y, s=86, naam=None, nr=None):
-    g = f'<g transform="translate({x},{y}) scale({s/100})"><polygon points="50,5 95,50 50,95 5,50" fill="#fff" stroke="#d6001c" stroke-width="6" stroke-linejoin="round"/><g fill="#111">{GHS[code]}</g></g>'
+    g = GHS[code].replace('<svg ', f'<svg x="{x}" y="{y}" width="{s}" height="{s}" ', 1)
     if naam:
         w = naam.split(' ')
         if len(naam) > 14:
@@ -148,7 +148,7 @@ h1_1 = f'''<p>Fysica en chemie zijn allebei <b>natuurwetenschappen</b>. Ze bestu
   ('Kan het terug?', 'Laat je het water verdampen, dan blijft de suiker over.')], 'Oplossen is een fysisch verschijnsel: de suiker blijft suiker.')}'''
 
 h1_2 = f'''<p>Veel stoffen zijn gevaarlijk: in het labo, maar ook thuis (ontstopper, bleekwater, aanstekergas). Op de verpakking staat dan een <b>gevarensymbool</b>: een zwarte tekening in een <b>rode ruit</b> op een witte achtergrond.</p>
-{figuur(fig_ghs(), 'De negen gevarensymbolen.')}
+{figuur(fig_ghs(), 'De negen gevarensymbolen. Bron: UNECE (GHS), publiek domein, via Wikimedia Commons.')}
 {ttabel(['Symbool', 'Betekenis', 'Voorbeeld'], [
   ['ontplofbaar', 'kan ontploffen door een schok, wrijving, vuur of warmte', 'vuurwerk'],
   ['ontvlambaar', 'vat heel gemakkelijk vlam', 'aceton, alcohol, aanstekergas, benzine'],

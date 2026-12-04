@@ -11,6 +11,20 @@ def tf(naam, breed=560):
     return re.sub(r'<svg\b', f'<svg style="width:100%;max-width:{breed}px;height:auto"', TF[naam], count=1)
 
 # ------------------------------------------------------------------ tekenhulp
+def e_plaatsen(cx, cy, r, cnt, binnen, s=1.0):
+    """elektronen op een schil zoals in de klas: K-schil als paar bovenaan; andere schillen
+    in de volgorde boven, rechts, onder, links, en dan opnieuw (paren). Gespreid over de hele schil."""
+    per = [0, 0, 0, 0]
+    for k in range(cnt):
+        per[0 if binnen else k % 4] += 1
+    uit = []
+    for j, n_ in enumerate(per):
+        for m in range(n_):
+            d = (m - (n_ - 1) / 2) * 11 * s / r
+            a = math.radians(-90 + 90 * j) + d
+            uit.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return uit
+
 def atoom(z, sch, cx, cy, s=0.8, onder='', leeg=False, lading=''):
     """schillenmodel met een vrije verdeling sch (ook voor ionen); leeg=True: alleen schillen en kern"""
     R = [r * s for r in (0, 34, 54, 74, 94)]
@@ -21,14 +35,9 @@ def atoom(z, sch, cx, cy, s=0.8, onder='', leeg=False, lading=''):
     if not leeg:
         for i, cnt in enumerate(sch):
             buiten = i == len(sch) - 1
-            per = [0, 0, 0, 0]                      # boven, oost, zuid, west
-            for k in range(cnt):
-                per[0 if i == 0 else (k % 4 if buiten else k // 2)] += 1   # K-schil: paar bovenaan; buitenste schil eerst los
             kl = VAL if buiten else ELEK
-            for j, n_ in enumerate(per):
-                for d in ([0] if n_ == 1 else [-1, 1] if n_ == 2 else []):
-                    a = math.radians(-90 + 90 * j) + d * 8.5 / R[i+1]
-                    o += f'<circle cx="{cx + R[i+1]*math.cos(a):.1f}" cy="{cy + R[i+1]*math.sin(a):.1f}" r="{5*s:.1f}" fill="{kl}" stroke="{INK}" stroke-width="1"/>'
+            for ex, ey in e_plaatsen(cx, cy, R[i+1], cnt, i == 0, s):
+                o += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{5*s:.1f}" fill="{kl}" stroke="{INK}" stroke-width="1"/>'
     if lading:
         o += t(cx + R[len(sch)] * 0.8 + 8, cy - R[len(sch)] * 0.8, lading, ROOD, 'start', 18)
     if onder:
@@ -58,6 +67,20 @@ def deeltje(x, y, f, r=13):
     vorm = VORM[f]
     # eerst H (achteraan), dan de rest
     return ''.join(bol(x + dx, y + dy, el, r) for dx, dy, el in sorted(vorm, key=lambda v: v[2] != 'H'))
+def fig_reactiemodel():
+    """modelvoorstelling: 2 H2 + O2 -> 2 H2O, met reagentia, reactiepijl en reactieproducten"""
+    o = doos(20, 40, 250, 150, deeltje(80, 85, 'H2') + deeltje(80, 145, 'H2') + deeltje(200, 115, 'O2'))
+    o += doos(370, 40, 250, 150, deeltje(450, 108, 'H2O') + deeltje(550, 128, 'H2O'))
+    o += t(80, 180, 'H₂', '#475569', size=12) + t(200, 150, 'O₂', '#475569', size=12) + t(450, 150, 'H₂O', '#475569', size=12) + t(550, 170, 'H₂O', '#475569', size=12)
+    o += f'<line x1="285" y1="115" x2="345" y2="115" stroke="{INK}" stroke-width="3"/><path d="M357,115 l-14,-8 v16 z" fill="{INK}"/>'
+    o += t(320, 100, 'reactiepijl', INK, size=13)
+    o += t(320, 140, 'reageert tot', '#475569', size=11, w=600)
+    o += t(145, 26, 'reagentia', ROOD, size=15) + t(495, 26, 'reactieproducten', ROOD, size=15)
+    o += t(145, 214, '2 H₂ + O₂', INK, size=17) + t(495, 214, '2 H₂O', INK, size=17)
+    o += t(145, 236, '4 H-atomen en 2 O-atomen', '#475569', size=12, w=600) + t(495, 236, '4 H-atomen en 2 O-atomen', '#475569', size=12, w=600)
+    o += t(320, 268, 'De bindingen tussen de atomen breken. De atomen hergroeperen tot nieuwe moleculen.', INK, size=13, w=600)
+    o += t(320, 286, 'Er gaan geen atomen verloren en er komen er geen bij.', INK, size=13, w=600)
+    return svg(o, 640, 300)
 def doos(x, y, w, h, inhoud, titel='', onder=''):
     o = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' + inhoud
     if titel: o += t(x + w / 2, y + h + 22, titel, INK, size=14)
@@ -425,6 +448,8 @@ r_vk = vk_('Het verschil tussen een <b>chemisch</b> en een <b>fysisch</b> versch
            'Het <b>deeltjesmodel</b> van een stof (thema 3).')
 r1 = f'''<p>Bij een chemische reactie verdwijnen stoffen en ontstaan er <b>nieuwe stoffen</b>. Je schrijft dat op met een <b>reactievergelijking</b>.</p>
 {figuur(tf('lesA svg[viewBox="0 0 600 190"]', 560), '')}
+<p>Wat gebeurt er met de deeltjes? Kijk naar het <b>model</b>: de atomen blijven dezelfde, maar ze worden anders gegroepeerd.</p>
+{figuur(fig_reactiemodel(), 'Modelvoorstelling van de reactie 2 H₂ + O₂ → 2 H₂O: links de reagentia, rechts de reactieproducten.')}
 {kader('Reagentia en reactieproducten', '<ul><li>Links van de pijl staan de <b>reagentia</b>: de stoffen die reageren.</li><li>Rechts van de pijl staan de <b>reactieproducten</b>: de stoffen die ontstaan.</li><li>Lees de pijl als ‘<b>reageert tot</b>’.</li></ul>')}
 {kader('Aflopende reactie', '<p>Een <b>aflopende reactie</b> verloopt in één richting, tot minstens één reagens volledig op is. Je schrijft één pijl: →.</p>')}
 {tool('chemie-reactie.html#lesA', 'Bekijk de reactievergelijking in de tool')}'''

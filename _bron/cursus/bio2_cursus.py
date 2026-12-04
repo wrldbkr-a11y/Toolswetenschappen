@@ -62,13 +62,28 @@ def fig_drempel(gewenning=False):
             o += t(x + 30, y0 + h + 40, 'impuls' if ok else 'geen impuls', GROEN if ok else GRIJS, 'middle', 13)
     o += grafiek_kader(x0, y0, w, h, 'sterkte van de prikkel')
     return svg(o, 720, 255 if gewenning else 245)
+def oog_vorm(cx, cy, R, hoek=33):
+    """oogbol met het hoornvlies als bolle uitstulping vooraan (links), regenboogvlies en pupil"""
+    th = math.radians(hoek); ax = cx - R * math.cos(th); ay = R * math.sin(th); rc = max(0.62 * R, ay * 1.2)
+    o = (f'<path d="M{ax:.1f},{cy-ay:.1f} A{R},{R} 0 1,1 {ax:.1f},{cy+ay:.1f} A{rc:.1f},{rc:.1f} 0 0,1 {ax:.1f},{cy-ay:.1f} Z" fill="#fff7ed" stroke="{INK}" stroke-width="2.5"/>'
+         f'<path d="M{ax:.1f},{cy-ay:.1f} A{rc:.1f},{rc:.1f} 0 0,0 {ax:.1f},{cy+ay:.1f} Z" fill="#e0f2fe" stroke="none"/>'
+         f'<path d="M{ax:.1f},{cy+ay:.1f} A{rc:.1f},{rc:.1f} 0 0,1 {ax:.1f},{cy-ay:.1f}" fill="none" stroke="#60a5fa" stroke-width="2.5"/>')
+    ix = ax + 5
+    for sg in (-1, 1):
+        o += f'<path d="M{ix},{cy + sg*(ay-2):.1f} L{ix},{cy + sg*17}" stroke="#7c5a3a" stroke-width="5" stroke-linecap="round"/>'
+    bulge = ax - (rc - math.sqrt(rc*rc - ay*ay))
+    return o, ax, ay, bulge
+def netvlies_boog(cx, cy, R, b, hoek=55):
+    r = R - b / 2 - 1.5; a = math.radians(hoek)
+    return (f'<path d="M{cx + r*math.cos(a):.1f},{cy - r*math.sin(a):.1f} A{r:.1f},{r:.1f} 0 0,1 {cx + r*math.cos(a):.1f},{cy + r*math.sin(a):.1f}" '
+            f'fill="none" stroke="#f59e0b" stroke-width="{b}" opacity=".75"/>')
 def fig_lichtweg():
     o = ''
     cx, cy, R = 470, 150, 105
-    o += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="#fff7ed" stroke="{INK}" stroke-width="2.5"/>'
-    o += f'<path d="M{cx-R+8},{cy-58} A70,70 0 0,0 {cx-R+8},{cy+58}" fill="#e0f2fe" stroke="#60a5fa" stroke-width="2"/>'
-    o += f'<ellipse cx="{cx-R+40}" cy="{cy}" rx="13" ry="34" fill="#e0e7ff" stroke="{INK}" stroke-width="2"/>'
-    o += f'<path d="M{cx+R-3},{cy-80} A{R-3},{R-3} 0 0,1 {cx+R-3},{cy+80}" fill="none" stroke="#f59e0b" stroke-width="7" opacity=".7"/>'
+    oog, ax, ay, bulge = oog_vorm(cx, cy, R)
+    o += oog
+    o += f'<ellipse cx="{cx-R+40}" cy="{cy}" rx="12" ry="32" fill="#e0e7ff" stroke="{INK}" stroke-width="2"/>'
+    o += netvlies_boog(cx, cy, R, 7)
     o += f'<path d="M{cx+R-6},{cy+40} L{cx+R+70},{cy+70}" stroke="#eab308" stroke-width="10" stroke-linecap="round"/>'
     # kaars (voorwerp)
     kx, kb, kt = 80, 210, 110
@@ -83,10 +98,52 @@ def fig_lichtweg():
     # omgekeerde kaars op het netvlies
     y_vl = cy + (cy - vlam[1]) * (ix - lx) / (lx - vlam[0]); y_vt = cy + (cy - voet[1]) * (ix - lx) / (lx - voet[0])
     o += f'<rect x="{ix-14}" y="{y_vt}" width="8" height="{y_vl-y_vt-6}" fill="#fde68a" stroke="{INK}" stroke-width="1"/><path d="M{ix-10},{y_vl+8} q4,-6 0,-11 q-4,5 0,11z" fill="#f97316"/>'
-    o += t(kx, kb + 22, 'voorwerp', INK, size=13) + t(cx - R + 2, cy - 72, 'hoornvlies', INK, 'end', 12) + t(lx, cy + 52, 'lens', INK, size=12)
+    o += t(kx, kb + 22, 'voorwerp', INK, size=13) + t(bulge + 8, cy - ay - 8, 'hoornvlies', INK, 'end', 12) + t(lx, cy + 52, 'lens', INK, size=12)
     o += t(cx + 10, cy - R - 10, 'glasachtig lichaam', GRIJS, size=12) + t(ix + 10, cy - 70, 'netvlies', INK, 'start', 12) + t(cx + R + 40, cy + 92, 'oogzenuw', INK, 'start', 12)
     o += t(cx + 20, cy + R + 24, 'op het netvlies: een omgekeerd en verkleind beeld', ROOD, 'middle', 12)
     return svg(o, 680, 300)
+def fig_accommodatie():
+    """scherpstellen: veraf (lens plat) en dichtbij (lens bol)"""
+    o = ''
+    for p, (titel, dicht) in enumerate([('Veraf kijken', False), ('Dichtbij kijken', True)]):
+        px = p * 360; cx, cy, R = px + 225, 135, 80
+        oog, ax, ay, bulge = oog_vorm(cx, cy, R, 40)
+        o += t(px + 180, 24, titel, INK, size=15)
+        o += oog
+        lx = ax + 26; rx_, ry_ = (13, 25) if dicht else (7, 29)
+        ret = cx + R - 4
+        o += netvlies_boog(cx, cy, R, 6)
+        # stralen
+        for dy in (-13, 0, 13):
+            ly = cy + dy
+            if dicht:
+                sx = px + 40
+                o += lijn(sx, cy, lx, ly, LICHT, 2)
+            else:
+                o += lijn(px + 12, ly, lx, ly, LICHT, 2)
+            o += lijn(lx, ly, ret, cy, LICHT, 2)
+        if dicht:
+            o += f'<circle cx="{px+40}" cy="{cy}" r="5" fill="#f97316"/>' + t(px + 40, cy + 24, 'dichtbij', GRIJS, size=12)
+        else:
+            o += t(px + 40, cy - 30, 'van ver', GRIJS, size=12)
+        o += f'<ellipse cx="{lx}" cy="{cy}" rx="{rx_}" ry="{ry_}" fill="#e0e7ff" stroke="{INK}" stroke-width="2"/>'
+        # straalvormig lichaam en lensbandjes, boven en onder
+        for sg in (-1, 1):
+            by = cy + sg * (ay - (9 if dicht else 6)); br = (9, 7) if dicht else (6, 5)
+            for k in (-4, 0, 4):
+                x1, y1 = lx + k, cy + sg * (ry_ - 3)
+                x2, y2 = lx + k * 1.6, by - sg * br[1]
+                if dicht:
+                    o += f'<path d="M{x1},{y1} Q{(x1+x2)/2 + 5},{(y1+y2)/2} {x2},{y2}" fill="none" stroke="#475569" stroke-width="1.3"/>'
+                else:
+                    o += lijn(x1, y1, x2, y2, '#475569', 1.3)
+            o += f'<ellipse cx="{lx}" cy="{by}" rx="{br[0]}" ry="{br[1]}" fill="#e07a7a" stroke="{INK}" stroke-width="1.5"/>'
+        o += f'<circle cx="{ret}" cy="{cy}" r="4" fill="{ROOD}"/>'
+        o += t(px + 180, 250, 'straalvormig lichaam ' + ('trekt samen' if dicht else 'ontspannen'), INK, size=12)
+        o += t(px + 180, 267, 'lensbandjes ' + ('slap' if dicht else 'gespannen'), INK, size=12)
+        o += t(px + 180, 284, 'lens ' + ('boller: breekt sterker' if dicht else 'platter: breekt minder'), ROOD, size=12)
+    o += lijn(360, 40, 360, 290, '#e5e7eb', 2)
+    return svg(o, 720, 300)
 def fig_blindevlek():
     o = f'<rect x="20" y="20" width="600" height="120" rx="10" fill="#fff" stroke="{GRIJS}" stroke-width="1.5"/>'
     o += t(160, 98, '✚', INK, size=44) + f'<circle cx="480" cy="82" r="18" fill="{INK}"/>'
@@ -269,6 +326,7 @@ OOG = namen('fig-oog'); NET = namen('fig-netvlies')
 b3_doelen = ['de <b>inwendige delen van het oog</b> benoemen, herkennen en hun functie geven;',
              'de delen van het <b>netvlies</b> benoemen en herkennen: zenuwcellen, fotoreceptoren, pigmentcellen;',
              'op tekeningen de <b>weg van het licht</b> in het oog aanduiden;',
+             'uitleggen dat de <b>lens van vorm verandert</b> om scherp te stellen op voorwerpen dichtbij en veraf, en het verband geven tussen de <b>kromming van de lens</b> en een scherp beeld op het netvlies;',
              '<b>staafjes</b> en <b>kegeltjes</b> vergelijken: vorm, aantal, plaats, waarneming en werking;',
              'uitleggen hoe de fotoreceptoren beelden en <b>kleuren</b> opvangen;',
              'uitleggen dat het beeld in de <b>hersenen</b> verwerkt wordt en wat een <b>optische illusie</b> is.']
@@ -292,6 +350,11 @@ b3_1 = f'''{figuur(lab('fig-oog'), 'Doorsnede van het oog. Het licht komt van li
 b3_2 = f'''<p>Het licht gaat door: <b>hoornvlies → voorste oogkamer → pupil → lens → glasachtig lichaam → netvlies</b>. De fotoreceptoren zetten het licht om in impulsen. De <b>oogzenuw</b> brengt ze naar de hersenen.</p>
 {figuur(fig_lichtweg(), 'Op het netvlies ontstaat een omgekeerd en verkleind beeld van de kaars.')}
 <p>Op het netvlies ontstaat een <b>omgekeerd en verkleind</b> beeld. Je hersenen draaien het om: je ziet de wereld rechtop.</p>
+<h3>Scherpstellen: veraf en dichtbij</h3>
+<p>Je kijkt van je gsm naar het bord. Toch zie je allebei scherp. Dat komt omdat de <b>lens van vorm verandert</b>.</p>
+{kader('Ken dit · Scherpstellen (accommoderen)', '<p>Rond de lens zit het <b>straalvormig lichaam</b>: een ring met spiertjes. De <b>lensbandjes</b> verbinden die ring met de lens.</p><ul><li><b>Veraf</b>: het straalvormig lichaam is ontspannen, de lensbandjes zijn gespannen en trekken de lens <b>platter</b>. De lens breekt het licht minder.</li><li><b>Dichtbij</b>: het straalvormig lichaam trekt samen, de lensbandjes worden slap en de lens wordt <b>boller</b>. De lens breekt het licht sterker.</li></ul><p>Zo valt het beeld altijd <b>scherp op het netvlies</b>. Dit heet <b>accommoderen</b>.</p>')}
+{figuur(fig_accommodatie(), 'Links kijk je veraf: de lens is plat. Rechts kijk je dichtbij: de lens is bol. In beide gevallen komen de stralen samen op het netvlies.')}
+<p>Hoe <b>boller</b> de lens, hoe sterker ze het licht breekt. Licht van dichtbij komt schuiner binnen en moet dus sterker gebroken worden.</p>
 {tool(TOOL + '#r4', 'Volg de weg van het licht stap voor stap')}
 {figuur(fig_blindevlek(), 'Proef: de blinde vlek.')}
 {denk('denk_1', 'Doe de proef met de figuur hierboven. Sluit je linkeroog. Kijk met je rechteroog naar het kruisje en breng het blad langzaam dichter. Op een bepaalde afstand verdwijnt de stip. Waarom?', [
@@ -325,8 +388,11 @@ b3_oef = f'''{oef_fig('opl_1', 1, 'Delen van het oog', 'Schrijf de naam van elk 
   ('Ogen', 'Je ogen vangen het licht juist op en sturen impulsen.'), ('Hersenen', 'Je hersenen verwerken de impulsen met ervaring en verwachtingen, en maken er een ander beeld van.')], 'Je ziet met je hersenen, niet alleen met je ogen.')}
 {oef('opl_8', 8, 'Kleuren zien', '<ol class="deelvragen" type="a"><li>Welke drie soorten kegeltjes heb je?</li><li>Het licht van een gele banaan prikkelt vooral je rode en groene kegeltjes. Welke kleur maken je hersenen?</li><li>Waarom zie je de kleur van de banaan niet in een donkere kamer?</li><li>Elke pixel op het scherm van je gsm of spelconsole heeft een rood, een groen en een blauw lichtje. Hoe kan je scherm dan geel tonen?</li></ol>', [
   ('a', 'kegeltjes voor rood, groen en blauw licht'), ('b', 'geel: de hersenen combineren de impulsen van de rode en groene kegeltjes'), ('c', 'Bij weinig licht werken alleen de staafjes, en die zien geen kleuren.'), ('d', 'De rode en groene lichtjes branden samen. Ze prikkelen je rode en groene kegeltjes, net als de banaan. Je hersenen maken er geel van.')], 'De hersenen maken de kleur uit de impulsen van de kegeltjes.')}'''
+{oef('opl_9', 9, 'Redeneren: van gsm naar bord', 'Je leest een bericht op je gsm en kijkt dan naar het bord achteraan in de klas.<ol class="deelvragen" type="a"><li>Wat gebeurt er met de vorm van je lens?</li><li>Wat doen het straalvormig lichaam en de lensbandjes daarbij?</li><li>Waarom is dat nodig?</li></ol>', [
+  ('a', 'De lens wordt platter: het bord is veraf.'), ('b', 'Het straalvormig lichaam ontspant, de lensbandjes worden gespannen en trekken de lens plat.'), ('c', 'Een plattere lens breekt het licht minder. Zo valt het beeld van het bord scherp op het netvlies.')], 'Veraf: platte lens. Dichtbij: bolle lens.')}
 b3_sam = '''<p><b>Delen</b>: hoornvlies, voorste oogkamer, iris, pupil, lens, straalvormig lichaam, lensbandjes, glasachtig lichaam, harde oogrok, vaatvlies, netvlies, gele vlek, blinde vlek, oogzenuw.</p>
 <p><b>Weg van het licht</b>: hoornvlies → voorste oogkamer → pupil → lens → glasachtig lichaam → netvlies. Op het netvlies: omgekeerd, verkleind beeld. Oogzenuw → hersenen.</p>
+<p><b>Scherpstellen</b>: veraf → lens platter (straalvormig lichaam ontspannen, lensbandjes gespannen); dichtbij → lens boller (straalvormig lichaam trekt samen, lensbandjes slap). Bollere lens = sterkere breking.</p>
 <p><b>Netvlies</b>: zenuwcellen, fotoreceptoren, pigmentcellen. <b>Staafjes</b>: veel, rand, weinig licht, geen kleur. <b>Kegeltjes</b>: minder, gele vlek, veel licht, kleur (rood, groen, blauw), scherp.</p>
 <p>De <b>hersenen</b> maken het beeld. <b>Optische illusie</b>: de hersenen verwerken een beeld anders dan het is.</p>'''
 

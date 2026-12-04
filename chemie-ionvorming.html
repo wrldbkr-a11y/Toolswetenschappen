@@ -356,7 +356,9 @@ function bohrSvg(p, n, e, opt={}){
   gemengd.forEach((d,i) => { const a=i*2.39996, r=Math.sqrt(i+0.5)*(kr-5)/Math.sqrt(Math.max(tot,1)); const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${tot>60?2.4:tot>24?3.2:4}" fill="${d==='p'?'var(--proton)':'var(--neutron)'}" stroke="var(--ink)" stroke-width=".5"/>`; });
   sch.forEach((cnt,i) => { const laatste = i===sch.length-1;
-    for(let k=0;k<cnt;k++){ const a = -Math.PI/2 + k*2*Math.PI/cnt + i*0.3; const x=cx+R[i+1]*Math.cos(a), y=cy+R[i+1]*Math.sin(a);
+    const per=[0,0,0,0], pos=[]; for(let k=0;k<cnt;k++) per[i===0?0:k%4]++;   // K-schil: paar bovenaan; dan boven, rechts, onder, links, opnieuw
+    per.forEach((m,j)=>{ for(let q=0;q<m;q++) pos.push(-Math.PI/2 + j*Math.PI/2 + (q-(m-1)/2)*(er*2.3)/R[i+1]); });
+    for(const a of pos){ const x=cx+R[i+1]*Math.cos(a), y=cy+R[i+1]*Math.sin(a);
       s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${er}" fill="${laatste&&opt.valentie!==false?'var(--valentie)':'var(--elektron)'}" stroke="var(--ink)" stroke-width="1"/>`; } });
   if (opt.labels) ['K','L','M','N','O'].slice(0,sch.length).forEach((l,i)=>{ s += `<text x="${cx+R[i+1]*0.71+4}" y="${cy-R[i+1]*0.71-4}" font-size="12" font-family="var(--f-mono)" fill="var(--muted)">${l}</text>`; });
   return s + '</svg>';

@@ -35,9 +35,8 @@ def met_elektronen(z, sch, cx, cy, schaal=0.8):
     o = bohr(z, cx, cy, schaal, naam=False, leeg=True)
     R = [r * schaal for r in (0, 34, 54, 74, 94)]
     for i, cnt in enumerate(sch):
-        for k in range(cnt):
-            a = -math.pi / 2 + k * 2 * math.pi / cnt + i * 0.3
-            o += f'<circle cx="{cx + R[i+1]*math.cos(a):.1f}" cy="{cy + R[i+1]*math.sin(a):.1f}" r="{5*schaal:.1f}" fill="{ELEK_}" stroke="{INK_}" stroke-width="1"/>'
+        for ex, ey in g['e_plaatsen'](cx, cy, R[i+1], cnt, i == 0, schaal):
+            o += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{5*schaal:.1f}" fill="{ELEK_}" stroke="{INK_}" stroke-width="1"/>'
     return o
 fig = g['fig_bohr']
 CONF = {5: '2/3', 13: '2/8/3', 19: '2/8/8/1'}
@@ -86,7 +85,7 @@ P('cursus-chemie-atomen-elementen.html', T2 + '1', 'Atomen en elementen', 'chemi
 P('cursus-chemie-atoombouw.html', T2 + '2', 'Bouw van het atoom', 'chemie-atoombouw.html', 'Bouw van het atoom', 'a2',
   ['Bouwstenen van het atoom', 'Schillen en valentie-elektronen', 'Atoomnummer en massagetal', 'Absolute en relatieve atoommassa'], C['bouw'])
 P('cursus-chemie-pse.html', T2 + '3', 'Het periodiek systeem', 'chemie-pse.html', 'Periodiek systeem', 'a3',
-  ['Het PSE lezen en de categorieën', 'Groep en periode', 'Elektronegativiteit en edelgasconfiguratie', "Drie PSE's om af te drukken"], C['pse'], pse=True)
+  ['Het PSE lezen en de categorieën', 'Groep en periode', 'Elektronegativiteit en edelgasconfiguratie'], C['pse'], pse=True)
 
 # ---- T2 H4, thema 3 en 4 (juni)
 exec(open(B + 'chemie3_t34.py', encoding='utf-8').read())

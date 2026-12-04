@@ -20,7 +20,6 @@ K = [
  ('chemie-pse', 1, 0, 'Welke drie dingen lees je af in één vakje?', 'In één vakje lees ik …', 'In één vakje lees ik het symbool, het atoomnummer en de atoommassa (of het massagetal) af.'),
  ('chemie-pse', 2, 0, 'Wat hebben deze drie atomen gemeen en wat verschilt?', 'Ze hebben allemaal …, maar …', 'Ze hebben allemaal 1 valentie-elektron (zelfde groep), maar een ander aantal schillen (andere periode).'),
  ('chemie-pse', 3, 1, 'Waarom reageren deze atomen bijna nooit?', 'Ze reageren niet, omdat …', 'Ze reageren niet, omdat hun buitenste schil al vol is: ze hebben een edelgasconfiguratie.'),
- ('chemie-pse', 4, 0, 'Waar ligt de grens tussen metalen en niet-metalen?', 'De grens is …', 'De grens is de trap. Links ervan staan de metalen, rechts de niet-metalen.'),
  ('chemie-reactiewetten', 1, 0, 'Welke stoffen verdwijnen en welke ontstaan? Waar staan ze in de vergelijking?', 'Links van de pijl staan …', 'Links van de pijl staan de reagentia die verdwijnen (waterstofgas en zuurstofgas). Rechts staat het reactieproduct dat ontstaat (water).'),
  ('chemie-reactiewetten', 2, 0, 'Waarom blijft de massa gelijk, ook al ontstaat er een gas?', 'De massa blijft gelijk, omdat …', 'De massa blijft gelijk, omdat de fles gesloten is: het gas kan niet ontsnappen. Er gaan geen atomen verloren.'),
  ('chemie-reactiewetten', 3, 0, 'Tel de atomen links en rechts. Wat is er veranderd en wat niet?', 'Het aantal atomen …, maar …', 'Het aantal atomen van elke soort is gelijk gebleven (4 H en 2 O), maar ze zijn anders gegroepeerd.'),

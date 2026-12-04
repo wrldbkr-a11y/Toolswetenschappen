@@ -10,7 +10,7 @@ def tx(x, y, s, size=10, kleur=INK, anker='middle', w=700, extra=''):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{w}" fill="{kleur}" text-anchor="{anker}" {FF} {extra}>{s}</text>'
 
 def pse_svg(soort='kat'):
-    """soort: 'kat' (categorieën + trap), 'en' (zelfde, EN in rood + pijlen), 'leeg' (wit, enkel Z en symbool, om in te kleuren)"""
+    """soort: 'blind' (wit, geen namen: Z, symbool, EN, atoommassa), 'kat' (categorieën + trap), 'en' (zelfde, EN in rood + pijlen), 'leeg' (wit, enkel Z en symbool, om in te kleuren)"""
     cw, ch, x0, y0 = 62, 64, 46, 58
     fy0 = y0 + 7 * ch + 26
     W = x0 + 18 * cw + (70 if soort == 'en' else 14)
@@ -33,7 +33,7 @@ def pse_svg(soort='kat'):
         pos = e['pos']
         if pos[0] == 'f': x, y = x0 + (3 + pos[2]) * cw, fy0 + pos[1] * ch
         else: x, y = x0 + (pos[1] - 1) * cw, y0 + (pos[0] - 1) * ch; cel[(pos[0], pos[1])] = e['cat']
-        f = '#fff' if soort in ('leeg', 'symbolen') else KLEUR[e['cat']]
+        f = '#fff' if soort in ('leeg', 'symbolen', 'blind') else KLEUR[e['cat']]
         o += f'<rect x="{x+1.5}" y="{y+1.5}" width="{cw-3}" height="{ch-3}" rx="4" fill="{f}" stroke="#64748b" stroke-width="1"/>'
         o += tx(x + 5, y + 13, str(e['Z']), 9.5, GRIJS, 'start', 700)
         if soort == 'leeg':
@@ -41,7 +41,7 @@ def pse_svg(soort='kat'):
         if soort == 'symbolen':
             o = o[:o.rfind(tx(x + 5, y + 13, str(e['Z']), 9.5, GRIJS, 'start', 700))]
             o += tx(x + cw / 2, y + 40, e['s'], 22, INK, w=800); continue
-        if soort == 'zonder':
+        if soort in ('zonder', 'blind'):
             if e['en']: o += tx(x + cw - 5, y + 13, f"{e['en']:.1f}".replace('.', ','), 9.5, GRIJS, 'end', 700)
             o += tx(x + cw / 2, y + 39, e['s'], 21, INK, w=800)
             ar = e['ar'] if e['ar'].startswith('(') else e['ar'].replace('.', ',')
@@ -64,19 +64,20 @@ def pse_svg(soort='kat'):
             x, y = x0 + (g - 1) * cw, y0 + (p - 1) * ch
             if cel.get((p, g - 1), 'm') == 'm': seg += f'M{x},{y} V{y+ch} '
             if cel.get((p + 1, g)) == 'm': seg += f'M{x},{y+ch} H{x+cw} '
-        o += f'<path d="{seg}" stroke="{ROOD}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+        if soort != 'blind': o += f'<path d="{seg}" stroke="{ROOD}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
         # legende + uitlegvakje in de lege ruimte boven de b-groepen
         lx, ly = x0 + 2 * cw + 14, y0 + 6
         if soort == 'symbolen':
             o += f'<line x1="{lx}" y1="{ly+10}" x2="{lx+22}" y2="{ly+10}" stroke="{ROOD}" stroke-width="4.5"/>' + tx(lx + 30, ly + 15, 'trap: metalen links, niet-metalen rechts', 13, INK, 'start')
             return f'<svg viewBox="0 0 {W} {H}" width="{W}" xmlns="http://www.w3.org/2000/svg">{o}</svg>'
-        for i, (k, n) in enumerate((('m', 'metalen'), ('nm', 'niet-metalen'), ('eg', 'edelgassen'))):
-            o += f'<rect x="{lx}" y="{ly + i*24}" width="22" height="17" rx="3" fill="{KLEUR[k]}" stroke="#64748b"/>' + tx(lx + 30, ly + 13 + i * 24, n, 13, INK, 'start')
-        o += f'<line x1="{lx}" y1="{ly+80}" x2="{lx+22}" y2="{ly+80}" stroke="{ROOD}" stroke-width="4.5"/>' + tx(lx + 30, ly + 85, 'trap', 13, INK, 'start')
+        if soort != 'blind':
+            for i, (k, n) in enumerate((('m', 'metalen'), ('nm', 'niet-metalen'), ('eg', 'edelgassen'))):
+                o += f'<rect x="{lx}" y="{ly + i*24}" width="22" height="17" rx="3" fill="{KLEUR[k]}" stroke="#64748b"/>' + tx(lx + 30, ly + 13 + i * 24, n, 13, INK, 'start')
+            o += f'<line x1="{lx}" y1="{ly+80}" x2="{lx+22}" y2="{ly+80}" stroke="{ROOD}" stroke-width="4.5"/>' + tx(lx + 30, ly + 85, 'trap', 13, INK, 'start')
         vx, vy = x0 + 7 * cw, y0 + 4
         o += f'<rect x="{vx}" y="{vy}" width="{cw*1.6}" height="{ch*1.6}" rx="5" fill="#f8fafc" stroke="#64748b"/>'
         o += tx(vx + 6, vy + 17, 'Z', 12, GRIJS, 'start') + tx(vx + cw * 1.6 - 6, vy + 17, 'EN', 12, ROOD if soort == 'en' else GRIJS, 'end')
-        o += tx(vx + cw * .8, vy + 56, 'symbool', 14, INK) + (tx(vx + cw * .8, vy + 72, 'naam', 11, INK, w=600) if soort != 'zonder' else '') + tx(vx + cw * .8, vy + 92, 'Ar', 12, GRIJS)
+        o += tx(vx + cw * .8, vy + 56, 'symbool', 14, INK) + (tx(vx + cw * .8, vy + 72, 'naam', 11, INK, w=600) if soort not in ('zonder', 'blind') else '') + tx(vx + cw * .8, vy + 92, 'Ar', 12, GRIJS)
         o += tx(vx + cw * 1.6 + 10, vy + 17, 'atoomnummer · elektronegativiteit', 11, GRIJS, 'start', 600)
         o += tx(vx + cw * 1.6 + 10, vy + 92, 'relatieve atoommassa', 11, GRIJS, 'start', 600)
         o += tx(vx + cw * 1.6 + 10, vy + 110, '(…) = radioactief: massagetal', 10, GRIJS, 'start', 600)

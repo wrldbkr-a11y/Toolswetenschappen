@@ -2,6 +2,20 @@
 PROT, NEUT, ELEK, VAL = '#ef4444', '#94a3b8', '#2563eb', '#facc15'
 ROM = {1: 'Ia', 2: 'IIa', 13: 'IIIa', 14: 'IVa', 15: 'Va', 16: 'VIa', 17: 'VIIa', 18: 'VIIIa'}
 
+def e_plaatsen(cx, cy, r, cnt, binnen, s=1.0):
+    """elektronen op een schil zoals in de klas: K-schil als paar bovenaan; andere schillen
+    in de volgorde boven, rechts, onder, links, en dan opnieuw (paren). Gespreid over de hele schil."""
+    per = [0, 0, 0, 0]
+    for k in range(cnt):
+        per[0 if binnen else k % 4] += 1
+    uit = []
+    for j, n_ in enumerate(per):
+        for m in range(n_):
+            d = (m - (n_ - 1) / 2) * 11 * s / r
+            a = math.radians(-90 + 90 * j) + d
+            uit.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return uit
+
 def schillen(z):
     s, cap = [], [2, 8, 8, 2]
     for c in cap:
@@ -23,9 +37,8 @@ def bohr(Z, cx, cy, schaal=1.0, naam=True, kerntekst=True, valentie=True, leeg=F
     if not leeg:
         for i, cnt in enumerate(sch):
             laatste = i == len(sch) - 1
-            for k in range(cnt):
-                a = -math.pi / 2 + k * 2 * math.pi / cnt + i * 0.3
-                o += f'<circle cx="{cx + R[i+1]*math.cos(a):.1f}" cy="{cy + R[i+1]*math.sin(a):.1f}" r="{5*schaal:.1f}" fill="{VAL if laatste and valentie else ELEK}" stroke="{INK}" stroke-width="1"/>'
+            for ex, ey in e_plaatsen(cx, cy, R[i+1], cnt, i == 0, schaal):
+                o += f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="{5*schaal:.1f}" fill="{VAL if laatste and valentie else ELEK}" stroke="{INK}" stroke-width="1"/>'
     if naam:
         o += t(cx, cy + R[len(sch)] + 20, f'{e["naam"]} ({e["s"]}) · {"/".join(map(str, sch))}', INK, size=13)
     return o
@@ -261,6 +274,10 @@ a3_2 = f'''{kader('Groep en periode', '<ul><li>Een <b>groep</b> is een <b>kolom<
 {tool('chemie-pse.html#lesC', 'Bekijk de proef met de alkalimetalen in de tool')}
 {denk('denk_1', 'Chloor wordt gebruikt om zwembadwater te ontsmetten. Waarom verwacht je dat broom ook ontsmet?', [
   ('PSE', 'Chloor en broom staan allebei in groep VIIa (halogenen).'), ('Valentie-elektronen', 'Ze hebben allebei 7 valentie-elektronen.')], 'Zelfde groep → zelfde chemische eigenschappen: broom reageert zoals chloor.')}'''
+a3_4 = f'''<div class="edi"><div class="kop">Voor de leerkracht: twee PSE's om af te drukken (niet in de cursus van de leerlingen)</div>
+<ul><li><b>In kleur</b>: met namen, metalen, niet-metalen en edelgassen in kleur.</li><li><b>Blind</b>: zonder namen en zonder kleuren, met atoomnummer, symbool, EN-waarde en atoommassa. Voor toetsen en proefwerken.</li></ul>
+{figuur_liggend(pse_svg('kat'), 'PSE in kleur.')}
+{figuur_liggend(pse_svg('blind'), 'Blind PSE: zonder namen en kleuren.')}</div>'''
 a3_3 = f'''{kader('Definitie', '<p>De <b>elektronegativiteit (EN)</b> is een maat voor hoe sterk een atoom elektronen naar zich toe trekt.</p>')}
 {ttabel(['', 'Hoge EN', 'Lage EN'], [['Wat betekent het?', 'het atoom trekt elektronen <b>sterk</b> aan en <b>neemt</b> gemakkelijk elektronen <b>op</b>', 'het atoom trekt elektronen <b>zwak</b> aan en <b>geeft</b> gemakkelijk elektronen <b>af</b>'],
   ['Welke elementen?', 'niet-metalen, rechtsboven; fluor heeft de hoogste waarde: 4,0', 'metalen, linksonder; cesium en francium: 0,7']])}
@@ -272,12 +289,8 @@ a3_3 = f'''{kader('Definitie', '<p>De <b>elektronegativiteit (EN)</b> is een maa
 {tool('elektronenconfiguratie.html', 'Zie in de tool Elektronenconfiguratie hoe atomen een edelgasconfiguratie bereiken')}
 {denk('denk_2', 'Natrium (2/8/1) en chloor (2/8/7) willen allebei een edelgasconfiguratie. Wat doet elk atoom het gemakkelijkst?', [
   ('Natrium', 'Lage EN (0,9): het geeft 1 elektron af en houdt 2/8 over, zoals neon.'), ('Chloor', 'Hoge EN (3,0): het neemt 1 elektron op en krijgt 2/8/8, zoals argon.')],
-  'Natrium geeft een elektron af, chloor neemt er een op.')}'''
-a3_4 = f'''<p>Hieronder staan drie versies van het PSE. Druk af wat je nodig hebt.</p>
-<ul><li><b>Met namen</b>: om te leren en op te zoeken.</li><li><b>Zonder namen</b>: om de namen van de elementen te oefenen.</li><li><b>Enkel symbolen</b>, met de trap: zoals je het op een toets kan krijgen.</li></ul>
-{figuur_liggend(pse_svg('kat'), 'PSE met de namen van de elementen.')}
-{figuur_liggend(pse_svg('zonder'), 'PSE zonder de namen van de elementen.')}
-{figuur_liggend(pse_svg('symbolen'), 'PSE met enkel de symbolen en de trap.')}'''
+  'Natrium geeft een elektron af, chloor neemt er een op.')}{a3_4}'''
+
 a3_oef = f'''{oef('opl_1', 1, 'Categorieën kleuren', 'Kleur in het PSE de <b>metalen</b> blauw, de <b>niet-metalen</b> groen en de <b>edelgassen</b> geel. Teken de trap.' + figuur_liggend(pse_svg('leeg'), ''), [
   ('Metalen', 'links van de trap (behalve H), ook alle b-groepen, lanthaniden en actiniden'), ('Niet-metalen', 'rechts van de trap, en H'), ('Edelgassen', 'groep VIIIa')], 'Waterstof staat links, maar is een niet-metaal.').replace('<div class="besluit">', oplfig(pse_svg('kat')) + '<div class="besluit">', 1)}
 {oef('opl_2', 2, 'Metaal, niet-metaal of edelgas?', '<ol class="deelvragen" type="a"><li>kalium</li><li>zwavel</li><li>argon</li><li>aluminium</li><li>waterstof</li><li>broom</li></ol>', [
@@ -309,4 +322,4 @@ maak('cursus-chemie-atoombouw.html', T2 + '2', 'Bouw van het atoom',
      a2_doelen, a2_vk, [('Bouwstenen van het atoom', a2_1), ('Schillen en valentie-elektronen', a2_2), ('Atoomnummer en massagetal', a2_3), ('Absolute en relatieve atoommassa', a2_4)], a2_oef, a2_samenv, ('chemie-atoombouw.html', 'Oefen verder in de tool'))
 maak('cursus-chemie-pse.html', T2 + '3', 'Het periodiek systeem',
      'Werk dit hoofdstuk samen met de tool <a href="chemie-pse.html">Periodiek systeem</a>. Gebruik je eigen PSE. Oefeningen maak je op papier.',
-     a3_doelen, a3_vk, [('Het PSE lezen en de categorieën', a3_1), ('Groep en periode', a3_2), ('Elektronegativiteit en edelgasconfiguratie', a3_3), ("Drie PSE's om af te drukken", a3_4)], a3_oef, a3_samenv, ('chemie-pse.html', 'Oefen verder in de tool'))
+     a3_doelen, a3_vk, [('Het PSE lezen en de categorieën', a3_1), ('Groep en periode', a3_2), ('Elektronegativiteit en edelgasconfiguratie', a3_3)], a3_oef, a3_samenv, ('chemie-pse.html', 'Oefen verder in de tool'))

@@ -328,7 +328,7 @@ C['pse'] = dict(delen=[
     [('Hoge EN: neemt op of geeft af?', 'neemt op', 'geeft af'), ('Edelgasconfiguratie van helium?', '2 elektronen')],
     [('Waar is de EN het hoogst?', 'rechtsboven', 'linksonder')]),
    'Een hoge EN betekent: het atoom <b>trekt</b> elektronen aan en <b>neemt</b> ze op. Niet: het heeft veel elektronen.'),
- None],
+ ],
  uitd=[('Uitdaging · Een element zoeken met aanwijzingen', 'Een element staat in dezelfde groep als zuurstof, maar heeft één schil meer. Welk element is het? Is het een metaal of een niet-metaal? Neemt het elektronen op of geeft het af? Leg uit.',
         [('Groep', 'zelfde groep als zuurstof: VIa, dus 6 valentie-elektronen.'),
          ('Periode', 'zuurstof heeft 2 schillen → dit element 3: periode 3 → zwavel (S), 2/8/6.'),
