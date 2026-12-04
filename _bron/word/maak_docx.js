@@ -125,6 +125,45 @@ if (J) {
   kids.push(new Paragraph({ spacing: { before: 700 }, children: [new TextRun({ text: 'Naam: ______________________________     Klas: ________', font: SANS, size: 22 })] }));
   kids.push(new Paragraph({ spacing: { before: 900, after: 60 }, children: [new TextRun({ text: 'Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI', font: SANS, size: 17, color: DIM })] }));
   kids.push(new Paragraph({ children: [new TextRun({ text: 'Licentie: CC BY-NC-SA 4.0. Je mag dit materiaal gebruiken en aanpassen, niet commercieel, met naamsvermelding en onder dezelfde licentie.', font: SANS, size: 17, color: DIM })] }));
+  // ---------- Zo werkt deze cursus
+  const T2 = (t, o = {}) => new TextRun({ text: t, font: SANS, ...o });
+  const kopZW = t => new Paragraph({ keepNext: true, spacing: { before: 280, after: 120 }, children: [T2(t, { bold: true, size: 26, color: KL })] });
+  const tekst = (t, o = {}) => new Paragraph({ spacing: { after: 100, line: 290 }, children: [new TextRun({ text: t, font: SERIF, size: 22, ...o })] });
+  const rand0 = { style: BorderStyle.SINGLE, size: 4, color: 'C9CFD6' }, rr = { top: rand0, bottom: rand0, left: rand0, right: rand0 };
+  const tabelZW = (ws, kop, rijen) => new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: [
+    new TableRow({ tableHeader: true, children: kop.map((k, i) => new TableCell({ width: { size: ws[i], type: WidthType.DXA }, borders: rr, shading: { fill: 'E7EBF0', type: ShadingType.CLEAR, color: 'auto' }, margins: { top: 60, bottom: 60, left: 100, right: 100 }, children: [new Paragraph({ children: [T2(k, { bold: true, size: 20 })] })] })) }),
+    ...rijen.map(r => new TableRow({ cantSplit: true, children: r.map((c, i) => new TableCell({ width: { size: ws[i], type: WidthType.DXA }, borders: rr, margins: { top: 60, bottom: 60, left: 100, right: 100 },
+      children: [new Paragraph({ children: i === 0 ? [T2(c, { bold: true, size: 20 })] : [new TextRun({ text: c, font: SERIF, size: 20 })] })] })) }))] });
+  kids.push(new Paragraph({ children: [new PageBreak()] }));
+  kids.push(new Paragraph({ spacing: { after: 120 }, children: [T2('Zo werkt deze cursus', { bold: true, size: 40, color: '1D2A36' })] }));
+  kids.push(tekst('Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak. Gebruik ze samen.'));
+  kids.push(tabelZW([2000, 3700, W - 5700], ['Onderdeel', 'Wat vind je er?', 'Wanneer gebruik je het?'], [
+    ['Deze cursus (papier)', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
+    ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, kijkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
+    ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
+  kids.push(tekst('Je vindt de online cursus en de tools op Oefentools wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
+  kids.push(kopZW('Zo is elk deel opgebouwd'));
+  kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
+    ['Het idee', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'],
+    ['Kijk en denk', 'Een vraag bij een figuur. Kijk goed en antwoord in een zin. Gebruik het zinsbegin.'],
+    ['Ken dit', 'De leerstof die je moet kennen: definities, regels en formules.'],
+    ['Uitgewerkt voorbeeld', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
+    ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
+    ['Voorbeeld', 'De leerstof in het dagelijks leven.'],
+    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken.'],
+    ['Denkvraag', 'Denk eerst zelf na. De redenering vind je online, na de les.']]));
+  kids.push(kopZW('Aan het einde van elk hoofdstuk'));
+  kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
+    ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op ruitjes, met een schaal.'],
+    ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
+    ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
+    ['Begrippen en samenvatting', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']]));
+  kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo studeer je met deze cursus', { bold: true, size: 26, color: KL })] }));
+  kids.push(tabelZW([2000, W - 2000], ['Wanneer?', 'Wat doe je?'], [
+    ['Na de les', 'Lees het deel opnieuw. Dek het vak Ken dit af en zeg de leerstof op. Maak Test jezelf zonder te kijken (toets jezelf).'],
+    ['Elke week', 'Herhaal ook een ouder hoofdstuk, een beetje per keer (spreiden). Maak oefeningen van verschillende delen door elkaar (oefen door elkaar).'],
+    ['Voor de toets', 'Vink de lesdoelen af (vertrek van doelen). Wat nog niet lukt, oefen je in de tool. Kijk naar je fouten: waarom was het fout? (leer uit je fouten)'],
+    ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of tekening.']]));
 } else {
 // titelpagina
 kids.push(new Paragraph({ spacing: { before: 2400, after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: NAVY, size: 22 })] }));
