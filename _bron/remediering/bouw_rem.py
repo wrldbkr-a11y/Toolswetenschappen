@@ -118,6 +118,7 @@ def doelen_van(cursus):
 
 exec(open('/home/claude/remediering/vragen.py', encoding='utf-8').read())
 VAKTAAL = json.load(open('/home/claude/remediering/vaktaal.json', encoding='utf-8'))
+exec(open(ROOT + '_bron/remediering/kaarten2.py', encoding='utf-8').read())   # 2de en 3de trimester, 3ASO fysica
 PAD = {'chemie-wetenschap': 'Hoofdstuk 1 · Chemie als wetenschap', 'chemie-mengsels': 'Hoofdstuk 2 · Zuivere stoffen', 'chemie-scheiding': 'Hoofdstuk 3 · Scheidingstechnieken',
  'chemie-atomen': 'Hoofdstuk 1 · Atomen en elementen', 'chemie-atoombouw': 'Hoofdstuk 2 · Bouw van het atoom', 'chemie-pse': 'Hoofdstuk 3 · Periodiek',
  'optica-zien': '1. Zien door licht', 'optica-weerkaatsing': '2. Zien door weerkaatsing', 'optica-breking': '3. Lichtbreking', 'optica-lenzen': '4. Lenzen',
@@ -126,6 +127,7 @@ PAD = {'chemie-wetenschap': 'Hoofdstuk 1 · Chemie als wetenschap', 'chemie-meng
  'potentiaal': 'Hoofdstuk 4 · Potentiaal', 'water-planten': 'Homeostase van de waterhuishouding', 'bio-homeostase': 'A. Basisbegrippen', 'bio-receptoren': 'Hoofdstuk 1 · Receptoren bij de mens', 'bio-oog': ('Hoofdstuk 2 · Bouw van het oog', 'Hoofdstuk 3 · Werking van het oog'), 'bio-organismen': 'Hoofdstuk 4 · Receptoren bij andere', 'bio-reageren': 'Hoofdstuk 1 · De mens reageert', 'bio-spieren': 'Hoofdstuk 2 · Reactie door spieren', 'schakelingen': 'GEEN'}
 def woorden(id_):
     uit, gezien = [], set()
+    if id_ not in PAD: return uit
     for p, v in VAKTAAL:
         keys = PAD[id_] if isinstance(PAD[id_], tuple) else (PAD[id_],)
         if any(k in p for k in keys):
@@ -152,7 +154,13 @@ for (id_, groep, titel, cursus, strat, opdr, tool, oef, extra) in K:
     assert all(n in oefs for n in oef), (id_, oef)
     kaarten.append(dict(id=id_, groep=groep, titel=titel, cursus=cursus, strat=strat, opdr=opdr, tool=tool,
                         oef=[[n, oefs[n]] for n in oef], rest=[[n, t] for n, t in oefs.items() if n not in oef], extra=extra, doelen=ds, woorden=woorden(id_), vragen=[vraag(x) for x in V[id_]]))
-    if not kaarten[-1]['woorden']: kaarten[-1]['woorden'] = EXTRA_WOORDEN[id_]
+    if not kaarten[-1]['woorden']:
+        if id_ in EXTRA_WOORDEN: kaarten[-1]['woorden'] = EXTRA_WOORDEN[id_]
+        else:   # begrippenlijst van de cursus
+            h = open(ROOT + cursus, encoding='utf-8').read()
+            sec = re.search(r'<section class="blok" id="begrippen".*?</section>', h, re.S).group(0)
+            rij = re.findall(r'<tr><th[^>]*>(.*?)</th><td>(.*?)</td></tr>', sec)
+            kaarten[-1]['woorden'] = [[re.sub('<[^>]+>', '', a), re.sub('<[^>]+>', '', b), ''] for a, b in rij][:10]
 
 tpl = open('/home/claude/remediering/sjabloon.html', encoding='utf-8').read()
 out = tpl.replace('/*KAARTEN*/', json.dumps(kaarten, ensure_ascii=False)).replace('/*STRAT*/', json.dumps(STRAT, ensure_ascii=False)).replace('/*ZIN*/', json.dumps(ZIN, ensure_ascii=False))

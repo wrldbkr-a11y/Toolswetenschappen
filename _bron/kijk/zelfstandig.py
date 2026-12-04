@@ -93,6 +93,54 @@ D = {
  'radioactiviteit': {'kernfysica.html#oef': oefen('het hoofdstuk over radioactiviteit')},
 }
 
+# ---------------- aanvulling: 3ASO fysica, enkele 3NW/5Wet-pagina's, chemie en biologie 3ASO
+D.update({
+ 'krachten-3aso': {
+  'krachten-beweging-3aso.html#s0b': ('Z', ['Teken 4 krachten op schaal. Controleer telkens.', 'Lees daarna 4 krachten af: noteer richting, zin en grootte.'],
+                                       'de schaal van één opgave en hoeveel hokjes de pijl moest zijn.'),
+  'krachten-beweging-3aso.html#s3': ('B', ['Kijk eerst samen naar de slee: twee krachten in tegengestelde zin.', 'Voorspel bij elke instelling: gaat de slee sneller, trager of blijft hij gelijk?', 'Controleer in de tool.'],
+                                      'één situatie waarin je voorspelling fout was, en waarom.'),
+  'krachten-3aso.html#oef': oefen('een onderwerp van dit thema (zwaartekracht, gewicht of veerkracht)')},
+ 'snelheid-3aso': {
+  'snelheid-3aso.html#s3': ('B', ['Kies een snelheid en een beginpositie.', 'Voorspel eerst: waar staat het voorwerp na 10 s? Schrijf het op.', 'Controleer met de grafiek in de tool. Doe het opnieuw met een grotere snelheid.'],
+                            'hoe de grafiek verandert als de snelheid groter wordt.'),
+  'snelheid-3aso.html': oefen('een onderwerp van dit hoofdstuk')},
+ 'lichtbreking': {
+  'optica.html#s5': ('B', ['Kies een invalshoek van 30°.', 'Voorspel: breekt de straal naar de normaal toe of ervan weg? Schrijf het op.', 'Controleer in de tool. Doe hetzelfde van dicht naar ijl.'],
+                     'de regel: van ijl naar dicht breekt de straal …')},
+ 'zien-door-licht': {
+  'optica.html#z3': ('B', ['Zet de lamp dichter bij het voorwerp.', 'Voorspel eerst: wordt de schaduw groter of kleiner? Schrijf het op.', 'Controleer in de tool.'],
+                     'wat er met de schaduw gebeurt als de lamp dichterbij komt.')},
+ 'elektrisch-veld': {
+  'elektrisch-veld.html#oefen3': oefen('rekenen en redeneren met het elektrisch veld')},
+ 'ladingen': {
+  'ladingen.html#l5': ('B', ['Breng een geladen staaf dicht bij de bol, zonder te raken.', 'Voorspel eerst: welke kant van de bol wordt positief, welke negatief?', 'Controleer in de tool.'],
+                       'hoe de ladingen in de bol verschuiven, en waarom.')},
+ # chemie 3ASO
+ 'chemie-wetenschap': {'chemie-stoffen.html#les12': ('Z', ['Oefen met de gevarensymbolen en het etiket.', 'Maak minstens 8 vragen.'], 'één symbool dat je nog verwarde, en wat het betekent.')},
+ 'chemie-mengsels': {'chemie-mengsels.html#les22': ('Z', ['Oefen de soorten mengsels.', 'Maak minstens 8 vragen.'], 'het verschil tussen een suspensie en een emulsie, met een voorbeeld.')},
+ 'chemie-scheidingstechnieken': {'chemie-scheidingstechnieken.html#lesov': ('Z', ['Oefen het overzicht en de voorbeelden.', 'Zeg bij elke techniek op welke stofeigenschap ze steunt.'], 'twee technieken die je verwarde, en hoe je ze nu uit elkaar houdt.')},
+ 'chemie-atomen-elementen': {'chemie-atoommodellen.html#les12': ('Z', ['Leer de symbolen met de tegels.', 'Doe de reeks tot je alles juist hebt.'], 'drie symbolen die je moeilijk vond.')},
+ 'chemie-atoombouw': {'chemie-atoombouw.html#les22': ('Z', ['Bouw het atoom uit de notatie.', 'Maak minstens 6 atomen.'], 'hoe je het aantal neutronen berekent.')},
+ 'chemie-pse': {'chemie-pse.html#lesB': ('Z', ['Klik op 6 elementen van verschillende groepen.', 'Zeg telkens eerst zelf: groep, periode, metaal of niet-metaal. Controleer dan.'], 'het verband tussen de groep en het aantal valentie-elektronen.')},
+ 'chemie-ionvorming': {'chemie-ionvorming.html#lesA': ('Z', ['Bouw 6 ionen.', 'Voorspel eerst: geeft het atoom elektronen af of neemt het er op?'], 'de lading van een ion van groep 2 en van groep 17.')},
+ 'chemie-samenstelling': {'chemie-samenstelling.html#lesB': ('Z', ['Lees 6 formules met de formulelezer.', 'Zeg eerst zelf hoeveel atomen van elke soort er zijn.'], 'het verschil tussen een index en een coëfficiënt.')},
+ 'chemie-bindingen': {'chemie-samenstelling.html#lesC': ('B', ['Bekijk eerst samen de ionbinding.', 'Voorspel bij NaCl, H₂O en Cu: ionbinding, atoombinding of metaalbinding?', 'Controleer in de tool.'], 'hoe je aan de soorten atomen ziet welke binding het is.')},
+ 'chemie-reactiewetten': {'chemie-reactie.html#lesB': ('Z', ['Balanceer 6 reacties in de tool.', 'Tel na elke coëfficiënt opnieuw de atomen.'], 'één reactie die eerst niet lukte: wat deed je fout?')},
+ 'chemie-energie': {'chemie-reactie.html#lesC': ('Z', ['Lees 6 energiediagrammen.', 'Zeg telkens: exo- of endo-energetisch, en waarom.'], 'hoe je in een diagram ziet of energie vrijkomt.')},
+ # biologie 3ASO
+ 'waterhuishouding-planten': {'biologie-prikkels.html#p2': ('Z', ['Duid de delen van het blad aan.', 'Doe het opnieuw tot alles juist is.'], 'de functie van dekweefsel en van vulweefsel.')},
+ 'homeostase': {'biologie-prikkels.html#f1': ('Z', ['Oefen: intern of extern milieu?', 'Maak minstens 8 vragen.'], 'één voorbeeld van een prikkel uit het interne milieu.')},
+ 'receptoren': {'biologie-prikkels.html#r2': ('B', ['Kies een prikkel en maak ze stap voor stap sterker.', 'Voorspel eerst: vanaf welke sterkte reageert de receptor?', 'Controleer in de tool.'], 'wat de prikkeldrempel is, in je eigen woorden.')},
+ 'oog': {'biologie-prikkels.html#r4': ('Z', ['Volg de weg van het licht stap voor stap.', 'Zeg bij elke stap eerst zelf welk deel volgt.'], 'de weg van het licht, van hoornvlies tot netvlies.')},
+ 'receptoren-organismen': {'biologie-prikkels.html#r8': ('Z', ['Bekijk de receptoren bij dieren en planten.', 'Kies twee dieren en één plant.'], 'welke prikkel elk organisme opvangt.')},
+ 'reageren': {'biologie-prikkels.html#e1': ('Z', ['Vul het schema in voor 4 situaties.', 'Prikkel → receptor → verwerking → effector → effect.'], 'één situatie in het schema, volledig ingevuld.')},
+ 'spieren': {'biologie-prikkels.html#e4': ('B', ['Kijk samen naar het buigen van de arm.', 'Voorspel: welke spier trekt samen, welke ontspant?', 'Controleer in de tool. Doe hetzelfde bij het strekken.'], 'wat antagonistische spieren zijn.')},
+ 'klieren': {'biologie-klieren.html#lesB': ('Z', ['Oefen met de exocriene klieren.', 'Maak minstens 8 vragen.'], 'het verschil tussen een exocriene en een endocriene klier.')},
+ 'zenuwstelsel': {'biologie-zenuwstelsel.html#lesB': ('B', ['Stuur samen een impuls door een neuron.', 'Voorspel: in welke richting loopt de impuls?', 'Bekijk daarna de synaps stap voor stap.'], 'wat er gebeurt in de synaptische spleet.')},
+ 'coordinatie': {'biologie-zenuwstelsel.html#lesD': ('B', ['Laat de bloedsuikerspiegel stijgen.', 'Voorspel: welk hormoon komt vrij, en wat doet het?', 'Controleer in de tool. Doe hetzelfde bij een daling.'], 'de rol van insuline en glucagon.')},
+})
+
 STIJL = ('<style id="zelfst-stijl">.zelfst{border:2px solid #0f766e;border-radius:10px;padding:10px 14px;margin:10px 0;background:#f0fdfa}'
          '.zelfst.begeleid{border-color:#4338ca;background:#eef2ff}.zelfst .kop{font-weight:700;margin-bottom:4px}'
          '.zelfst .uitleg{font-size:.9em;color:#475569;margin:0 0 6px}.zelfst ol{margin:4px 0 6px 20px;padding:0}.zelfst .noteer{margin:4px 0 0}</style>')
