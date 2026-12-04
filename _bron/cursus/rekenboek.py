@@ -66,7 +66,7 @@ r11 = NIV('In het 5de jaar · uitdaging') + f'''{kader('Eerst zonder formule', '
 {tab(['Q₁ / Q₂', '1', '4', '9', '16', '3'], [['r₁ / r₂', '1', '2', '3', '4', '√3 ≈ 1,73']])}
 {ladder('Waar is de kracht of het veld nul?', [('Schets:', 'teken de twee ladingen op een as. Noem de afstand tussen de ladingen d en de gezochte afstand x.'), ('Zone:', 'kies de zone waar de twee bijdragen een <b>tegengestelde zin</b> hebben. Bij gelijke tekens: tussen de ladingen. Bij tegengestelde tekens: buiten, aan de kant van de <b>kleinste</b> lading.'), ('Gelijkstellen:', 'k · Q₁ / x² = k · Q₂ / (d − x)², met letters. Schrap k.'), ('Wortel:', 'trek aan beide kanten de wortel: √Q₁/x = √Q₂/(d − x). Nu is het een eerstegraadsvergelijking.'), ('Oplossen en controleren:', 'los op naar x. Ligt het punt in de gekozen zone? Ligt het dichter bij de kleinste lading?')])}
 <p>Met de wortel vermijd je een vierkantsvergelijking. Dat werkt omdat beide kanten positief zijn.</p>'''
-r12 = NIV('3de tot 5de jaar, en ook voor chemie en biologie') + f'''<p>Elke soort vraag heeft een eigen ladder: vaste stappen in een vaste volgorde. De laatste stap is altijd <b>controleren</b>.</p>
+r12 = NIV('3de tot 5de jaar') + f'''<p>Elke soort vraag heeft een eigen ladder: vaste stappen in een vaste volgorde. De laatste stap is altijd <b>controleren</b>.</p>
 {tab(['Soort vraag', 'Ladder'], [
  ['Krachten en beweging', 'kies het voorwerp → teken alle krachten (soort, aangrijpingspunt) → resulterende kracht → wat doet de beweging (traagheid)? → controle'],
  ['Rekenvraagstuk', 'gegeven (SI) → gevraagd → formule → omvormen in letters → invullen met eenheden → controle'],
@@ -77,10 +77,6 @@ r12 = NIV('3de tot 5de jaar, en ook voor chemie en biologie') + f'''<p>Elke soor
  ['Rechterhandregel', 'wat beweegt (stroom of lading, + of −)? → zin van het magnetisch veld → hand plaatsen → zin van de kracht → controle: loodrecht'],
  ['Inductie (Lenz)', 'wat verandert er aan de flux? → de inductiestroom werkt die verandering tegen → pool van de spoel → zin van de stroom → gevolg (remmen)'],
  ['Grafiek lezen', 'assen en eenheden → vorm (stijgend, horizontaal, rechte) → betekenis van de helling of de oppervlakte → koppelen aan de situatie'],
- ['Chemie: ion of binding', 'elektronenconfiguratie → valentie-elektronen → afgeven of opnemen tot edelgasconfiguratie → lading → formule (som = 0)'],
- ['Chemie: reactievergelijking', 'juiste formules → atomen tellen links en rechts → coëfficiënten aanpassen (nooit de index) → opnieuw tellen'],
- ['Biologie: prikkel en reactie', 'prikkel → receptor → impuls (sensorisch) → verwerking (hersenen of ruggenmerg) → impuls (motorisch) → effector → effect; bewust of onbewust?'],
- ['Biologie: feedback', 'normwaarde → verstoring → receptor meet → regelcentrum → effector → tegengesteld effect → terug naar de normwaarde'],
  ['Een proef', 'onderzoeksvraag → wat verander je, wat meet je, wat houd je gelijk? → verwachting → resultaat → besluit']])}'''
 
 DELEN = [('Eenheden omzetten', r1), ('Machten van 10 en wetenschappelijke notatie', r2), ('Een formule omvormen', r3), ('Een rekenvraagstuk in zes stappen', r4),
@@ -156,11 +152,11 @@ C_rr = dict(delen=[
     ([('Gelijke tekens: punt waar?', 'tussen de ladingen')], [('Tegengestelde tekens: punt waar?', 'buiten, bij de kleinste lading', 'tussen de ladingen'), ('Wat valt weg?', 'k')], [('Waarom de wortel?', 'geen vierkantsvergelijking nodig')]),
     letop='Ligt je antwoord buiten de zone die je koos, dan klopt de zone of de berekening niet. Controleer altijd.'),
  D4('Voor elke soort vraag bestaat een vaste ladder. Leer de ladder, dan weet je altijd waar je moet beginnen.',
-    ('Een reflex met de ladder', 'Je trekt je hand weg van een hete pan. Beschrijf met de ladder van prikkel en reactie.',
-     [('Prikkel', 'de hitte van de pan.'), ('Receptor', 'thermoreceptoren en pijnreceptoren in de huid, want die vangen hitte op.'), ('Impuls en verwerking', 'via een sensorisch neuron naar het ruggenmerg; daar meteen terug via een motorisch neuron.'),
-      ('Effector en effect', 'de armspier trekt samen: je hand gaat weg.'), ('Bewust?', 'nee, een reflex: de hersenen krijgen de pijn pas daarna.')]),
+    ('Een lamp in serie met de ladder', 'Waarom brandt een lamp zwakker als je er een tweede, gelijke lamp in serie bij zet? Gebruik de ladder van de schakeling.',
+     [('Serie of parallel?', 'serie: er is maar één weg voor de stroom.'), ('Wat is gelijk?', 'de stroom is overal even groot, want de lading kan nergens anders heen.'), ('Vervangingsweerstand', 'twee gelijke weerstanden in serie: R wordt 2 keer zo groot.'),
+      ('Totale stroom', 'I = U / R: bij dezelfde bronspanning wordt de stroom 2 keer zo klein.'), ('Controle', 'over elke lamp staat nu de helft van de spanning: samen weer de bronspanning. Minder stroom en minder spanning per lamp: de lamp brandt zwakker.')]),
     [('Welke ladder gebruik je voor "waarom wordt een lamp zwakker als je een tweede lamp in serie zet?"', 'De ladder van de elektrische schakeling.'), ('Welke stap komt bij elke ladder als laatste?', 'Controleren.')],
-    ([('Laatste stap van elke ladder?', 'controleren')], [('Ladder bij een reactievergelijking?', 'formules → tellen → coëfficiënten → opnieuw tellen'), ('Index veranderen?', 'nooit')], [('Waarom een ladder?', 'je weet altijd waar je begint')]))],
+    ([('Laatste stap van elke ladder?', 'controleren')], [('Ladder bij krachten en beweging: eerste stap?', 'het voorwerp kiezen'), ('Rechterhandregel: wat bepaal je eerst?', 'wat beweegt: stroom of lading, + of −')], [('Waarom een ladder?', 'je weet altijd waar je begint')]))],
  uitd=[('Uitdaging · Een duikklok', 'Een omgekeerde glazen pot met lucht wordt in een aquarium naar beneden geduwd. Het water komt een stukje in de pot. Verklaar met de verklaringsladder. Bereken daarna de druk van de lucht in de pot op 0,50 m diepte (luchtdruk 1,013 · 10⁵ Pa).',
         [('Deeltjes', 'evenveel luchtdeeltjes in de pot, maar het water duwt het volume kleiner.'), ('Druk', 'dieper is de waterdruk groter; de lucht wordt samengedrukt tot de druk binnen gelijk is aan de druk van het water.'),
          ('Krachten', 'op het wateroppervlak in de pot zijn de kracht van de lucht en die van het water in evenwicht.'), ('Berekening', 'p = 1,013 · 10⁵ + 1000 · 9,81 · 0,50 = 1,062 · 10⁵ Pa.')],
