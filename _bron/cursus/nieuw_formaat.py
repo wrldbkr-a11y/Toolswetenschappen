@@ -39,7 +39,7 @@ def ken(s):
         if k.startswith(('Ken dit', 'Samenvatting', 'Voorbeeld', 'Let op', 'Zo pak', 'Denkstappen')): return m.group(0)
         k2 = 'Voorbeeld · ' + k if k.startswith('Brussel') else ('Ken dit' if k == 'Onthoud' else 'Ken dit · ' + k)
         return f'<div class="kader"><div class="kop">{k2}</div>'
-    return re.sub(r'<div class="kader"><div class="kop">([^<]*)</div>', f, s)
+    return re.sub(r'<div class="kader"><div class="kop">((?:(?!</div>).)*?)</div>', f, s)   # ook titels met <sub>
 
 def voor_tool(s, extra):
     # vóór de laatste groep toolknoppen (knoppen die vlak na elkaar staan, blijven samen)

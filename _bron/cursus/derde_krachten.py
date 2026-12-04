@@ -3,15 +3,36 @@ import sys, math
 sys.argv = ['x']
 from bouw import blok, denk, oef, tool, kader, figuur, bouw
 
+def f_vsnel(opl=True):
+    """snelheidsvectoren bij vier bewegingstoestanden: telkens drie opeenvolgende posities"""
+    B, INK, GRIJS, F = '#2563eb', '#1D2A36', '#64748b', 'font-family="Inter,sans-serif"'
+    o = '<rect width="640" height="300" fill="#fff"/>'
+    rijen = [('stilstand', [0, 0, 0], 0), ('eenparig (ERB)', [40, 40, 40], 0), ('versnellen', [20, 40, 60], 0), ('vertragen', [60, 40, 20], 0)]
+    for k, (naam, lengtes, _) in enumerate(rijen):
+        y = 40 + k * 68
+        o += f'<text x="20" y="{y + 5}" {F} font-size="14" font-weight="700" fill="{INK}">{naam}</text>'
+        for i, L in enumerate(lengtes):
+            x = 200 + i * 140
+            o += f'<circle cx="{x}" cy="{y}" r="7" fill="#94a3b8" stroke="{INK}"/>'
+            if opl and L:
+                o += f'<line x1="{x}" y1="{y}" x2="{x + L - 8}" y2="{y}" stroke="{B}" stroke-width="2"/><path d="M{x + L},{y} L{x + L - 10},{y - 5} L{x + L - 10},{y + 5} Z" fill="{B}"/>'
+                if i == 0:
+                    tx = x + L / 2
+                    o += (f'<text x="{tx}" y="{y - 9}" {F} font-size="14" font-weight="700" fill="{B}" text-anchor="middle">v</text>'
+                          f'<line x1="{tx - 5}" y1="{y - 24}" x2="{tx + 4}" y2="{y - 24}" stroke="{B}" stroke-width="1.3"/><path d="M{tx + 7},{y - 24} L{tx + 2},{y - 27} L{tx + 2},{y - 21} Z" fill="{B}"/>')
+            if opl and not L and i == 1: o += f'<text x="{x}" y="{y - 14}" {F} font-size="12" fill="{GRIJS}" text-anchor="middle">v = 0: geen pijl</text>'
+    return f'<svg viewBox="0 0 640 300" width="640" xmlns="http://www.w3.org/2000/svg">{o}</svg>'
+
 # oude delen traagheid en beweging hergebruiken
 ns = {}
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/oud_krachten.py').read().split("k_oef = f'''")[0].replace('k_cornell = d_cornell', ''), {**globals(), 'figuur': figuur, 'kader': kader, 'tool': tool, 'denk': denk}, ns)
 k_traag = ns['k3'].replace("denk('denk_3'", "denk('denk_6'")
 k_beweg_basis = ns['k4'].replace("denk('denk_4'", "denk('denk_7'").replace("denk('denk_5'", "denk('denk_8'")
 
-k_beweg = k_beweg_basis.replace("denk('denk_4'", "denk('denk_7'").replace("denk('denk_5'", "denk('denk_8'") + kader('Traagheid en resulterende kracht in het dagelijks leven', '<p><b>Gordel en hoofdsteun.</b> Remt de auto plots, dan wil je lichaam even snel verder: de gordel houdt je tegen. Wordt de auto van achter aangereden, dan schiet de auto vooruit en blijft je hoofd achter: daarvoor dient de hoofdsteun.</p><p><b>Ketchup uit de fles.</b> Je beweegt de fles snel naar beneden en stopt plots. De fles stopt, maar de ketchup wil verder bewegen en schiet eruit.</p><p><b>Fietsen aan constante snelheid.</b> De trapkracht is even groot als de wrijving: F<sub>r</sub> = 0, de snelheid blijft gelijk.</p><p><b>Een ruimtesonde.</b> Met de motor uit vliegt ze jaren lang even snel rechtdoor: geen kracht nodig om te blijven bewegen.</p><p><b>Een auto in een bocht.</b> De wrijving tussen banden en weg wijst naar de binnenkant van de bocht (F<sub>r</sub> loodrecht op v). Op ijs is die te klein: de auto gaat rechtdoor.</p>') + tool('krachten-beweging.html#s6', 'Bekijk de voorbeelden met tekening in de tool')
+k_beweg = k_beweg_basis.replace("denk('denk_4'", "denk('denk_7'").replace("denk('denk_5'", "denk('denk_8'") + kader('Ken dit · De snelheidsvector', '<p>De snelheid is ook een <b>vector</b>: een pijl met een aangrijpingspunt (het voorwerp), een richting, een zin en een grootte.</p><ul><li>Stilstand: v = 0, je tekent geen pijl.</li><li>Eenparige beweging: telkens even lange pijlen.</li><li>Versnellen: de pijlen worden langer. Vertragen: de pijlen worden korter.</li><li>Een bocht: de richting van de pijl verandert.</li></ul>') + figuur(f_vsnel(), 'Snelheidsvectoren bij vier bewegingstoestanden. Telkens drie posities na elkaar, met gelijke tijd ertussen.') + kader('Traagheid en resulterende kracht in het dagelijks leven', '<p><b>Gordel en hoofdsteun.</b> Remt de auto plots, dan wil je lichaam even snel verder: de gordel houdt je tegen. Wordt de auto van achter aangereden, dan schiet de auto vooruit en blijft je hoofd achter: daarvoor dient de hoofdsteun.</p><p><b>Ketchup uit de fles.</b> Je beweegt de fles snel naar beneden en stopt plots. De fles stopt, maar de ketchup wil verder bewegen en schiet eruit.</p><p><b>Fietsen aan constante snelheid.</b> De trapkracht is even groot als de wrijving: F<sub>r</sub> = 0, de snelheid blijft gelijk.</p><p><b>Een ruimtesonde.</b> Met de motor uit vliegt ze jaren lang even snel rechtdoor: geen kracht nodig om te blijven bewegen.</p><p><b>Een auto in een bocht.</b> De wrijving tussen banden en weg wijst naar de binnenkant van de bocht (F<sub>r</sub> loodrecht op v). Op ijs is die te klein: de auto gaat rechtdoor.</p>') + tool('krachten-beweging.html#s6', 'Bekijk de voorbeelden met tekening in de tool')
 B, G, R, INK, GRIJS = '#2563eb', '#059669', '#dc2626', '#1D2A36', '#64748b'
 F = 'font-family="Inter,sans-serif"'
+
 def svg(inner, w=600, h=200):
     return f'<svg viewBox="0 0 {w} {h}" width="{w}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>'
 def t(x, y, s, kleur=INK, anker='middle', size=14, w=700):
@@ -377,6 +398,9 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', 'de lamp hangt stil: F<sub>r</sub> = 0 N.'), ('b', 'F<sub>k</sub> heft F<sub>z</sub> op: 60 N (6 hokjes) verticaal omhoog, in hetzelfde punt.'),
   ('c', 'hulplijnen vanaf de kop van F<sub>k</sub>, evenwijdig met de kabels.'), ('d', 'elke component is ongeveer 3,75 hokjes lang ≙ ongeveer 38 N.'),
   ('e', 'de kabels trekken schuin. Een deel van hun kracht trekt opzij, en die delen heffen elkaar op. Alleen het verticale deel draagt de lamp.')], 'Elke kabel trekt met ongeveer 38 N. Hoe vlakker de kabels hangen, hoe groter die kracht.', f_lamp(True))}
+{oef_fig('opl_14', 14, 'Tekenen: snelheidsvectoren', 'Een fietser rijdt van links naar rechts. Je ziet telkens drie posities na elkaar, met gelijke tijd ertussen. Teken bij elke positie de snelheidsvector. Neem 1 hokje ≙ 1 m/s: bij de eenparige beweging rijdt de fietser 4 m/s.', f_vsnel(False), [
+  ('Stilstand', 'v = 0 m/s: geen pijl'), ('Eenparig', 'drie even lange pijlen naar rechts (4 hokjes)'), ('Versnellen', 'de pijlen worden langer: bv. 2, 4 en 6 hokjes'), ('Vertragen', 'de pijlen worden korter: bv. 6, 4 en 2 hokjes')],
+  'De lengte van de pijl toont de grootte van de snelheid; de zin toont waar de fietser naartoe rijdt.', f_vsnel(True))}
 {oef('opl_15', 15, 'Traagheid uitleggen', 'Leg telkens uit met het begrip traagheid.<ol class="deelvragen" type="a"><li>Waarom draag je een gordel in de auto?</li><li>Waarom kan je een tafelkleed snel wegtrekken zonder dat de borden vallen?</li><li>Waarom is een volle winkelkar moeilijker te stoppen dan een lege?</li></ol>', [
   ('a', 'Remt de auto plots, dan wil je lichaam even snel verder bewegen. De gordel houdt je tegen.'), ('b', 'De borden willen blijven stilstaan. Trek je snel, dan hebben ze geen tijd om mee te bewegen.'), ('c', 'De volle kar heeft een grotere massa, dus een grotere traagheid.')], 'Traagheid: een voorwerp wil blijven doen wat het deed.')}
 {oef('opl_16', 16, 'Wat gebeurt er met de snelheid?', 'Bepaal telkens F<sub>r</sub> (grootte en zin). Zeg dan of de snelheid toeneemt, afneemt of gelijk blijft.<ol class="deelvragen" type="a"><li>Een auto rijdt rechtdoor. De motorkracht is 2000 N naar voor, de wrijving 2000 N naar achter.</li><li>Een fietser stopt met trappen. Alleen de wrijving van 30 N naar achter werkt nog.</li><li>Een slee staat stil. Een kind trekt met 40 N naar voor, de wrijving is 15 N.</li><li>Een ruimtesonde vliegt ver in de ruimte met uitgeschakelde motor.</li></ol>', [

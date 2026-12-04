@@ -12,7 +12,8 @@ METAAL, RAND, ISO = '#e2e8f0', '#475569', '#fffdf5'
 
 # ---------------- hulpstukken ----------------
 def defi(kop, tekst, wet=False):
-    return f'<div class="def{" wet" if wet else ""}"><div class="kop">{kop}</div>{tekst}</div>'
+    # zelfde vak als overal: Ken dit (groen kader van de cursus)
+    return f'<div class="kader"><div class="kop">Ken dit · {kop}</div>{tekst}</div>'
 def vgl(f):
     return f'<div class="vgl"><span class="f">{f}</span></div>'
 def vb(kop, tekst):
