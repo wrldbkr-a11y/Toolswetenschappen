@@ -54,6 +54,24 @@ def wgraf():
     o += t(180, 196, 'kist staat stil: statisch', INK, 'middle', 13, 600) + t(430, 196, 'kist schuift: dynamisch', INK, 'middle', 13, 600)
     return svg(o, 600, 250)
 
+
+def ttabel4(kop, rijen):
+    h = '<table class="vb grid"><tr>' + ''.join(f'<th>{k}</th>' for k in kop) + '</tr>'
+    return h + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rijen) + '</table>'
+def f_rollen():
+    w, h = 600, 232; o = '<rect width="600" height="232" fill="#fff"/>'
+    for cx, titel, rolt in ((150, 'het wiel rolt', True), (450, 'het wiel blokkeert', False)):
+        o += f'<rect x="{cx-130}" y="160" width="260" height="14" fill="#a8a29e"/>'
+        o += f'<circle cx="{cx}" cy="110" r="50" fill="#f1f5f9" stroke="#334155" stroke-width="6"/><circle cx="{cx}" cy="110" r="5" fill="#334155"/>'
+        o += t(cx, 30, titel, INK, 'middle', 14, 700)
+        if rolt:
+            o += f'<path d="M{cx},70 a40,40 0 0,1 40,40" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#pk)"/>'
+            o += f'<circle cx="{cx}" cy="160" r="5" fill="#059669"/>' + t(cx, 196, 'het contactpunt staat even stil:', '#059669', 'middle', 12, 600) + t(cx, 214, 'statische wrijving (grip)', '#059669', 'middle', 12, 600)
+        else:
+            o += f'<path d="M{cx-120},163 L{cx-4},163" stroke="#111" stroke-width="4" stroke-dasharray="2 3"/>' + t(cx - 60, 152, 'glijspoor', '#111', 'middle', 11, 600)
+            o += t(cx, 196, 'de band schuift over de weg:', '#dc2626', 'middle', 12, 600) + t(cx, 214, 'dynamische wrijving (kleiner)', '#dc2626', 'middle', 12, 600)
+    o = '<defs><marker id="pk" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#2563eb"/></marker></defs>' + o
+    return svg(o, w, h)
 # ------------------------------------------------------------------ delen
 d1 = NW(a['h1'])
 d2 = NW(a['h4a'])
@@ -80,7 +98,24 @@ d7 = kader('Formule', f'''<p class="formule">{FWM} = {MU} · F<sub>N</sub></p>
 <p>{MU} = <b>statische wrijvingscoëfficiënt</b> (geen eenheid). Hij hangt af van de twee oppervlakken: rubber op droog asfalt ≈ 0,9, rubber op nat asfalt ≈ 0,5, ijzer op ijs ≈ 0,03.</p>
 <p>Omvormen: <b>{MU} = {FWM} / F<sub>N</sub></b> en <b>F<sub>N</sub> = {FWM} / {MU}</b>.</p>''') + \
     f'''<p>In woorden: hoe groter de normaalkracht, hoe groter de maximale statische wrijvingskracht (recht evenredig). Een volle kast duwt harder op de vloer, dus moet je harder duwen. Op een horizontale vloer is F<sub>N</sub> = F<sub>z</sub> = m · g.</p>''' + \
-    tool('krachten.html#wr2', 'Verander de normaalkracht en de oppervlakken in de tool')
+    tool('krachten.html#wr2', 'Verander de normaalkracht en de oppervlakken in de tool') + \
+    '<h3>Rollen, remmen en glijden</h3>' + figuur(f_rollen(), 'Links rolt het wiel: het stukje band dat de weg raakt, schuift niet. Rechts blokkeert het wiel bij hard remmen: de band schuift over de weg.') + \
+    kader('Rolweerstand en schuifwrijving', '<p><b>Rollen</b>: een wiel en een band vervormen een beetje. Dat geeft een kleine tegenwerkende kracht: de <b>rolweerstand</b>. Ze is veel kleiner dan de schuifwrijving. Daarom rolt een fiets lang uit.</p><p><b>Schuiven</b>: blokkeert het wiel, dan schuift de band over de weg. Dan werkt de <b>schuifwrijving</b>: de dynamische wrijving, en die is kleiner dan ' + FWM + '.</p>') + \
+    '''<p><b>Wanneer heb je grip nodig?</b> Rijd je even snel rechtdoor, dan heb je bijna geen wrijving nodig: alleen de rolweerstand werkt. Grip heb je nodig om je beweging te <b>veranderen</b>: vertrekken, remmen en sturen. Dan moet de wrijving tussen band en weg een kracht leveren. Is de nodige kracht groter dan ''' + FWM + ''', dan gaat het wiel schuiven: je glijdt.</p>''' + \
+    ttabel4(['Ondergrond', 'Even snel doorrijden', 'Hard remmen'], [
+        ['ruw en droog (asfalt)', 'geen probleem', 'grote wrijving: korte remafstand'],
+        ['glad en droog (tegels, een witte streep)', 'geen probleem', 'kleinere wrijving: langere remafstand'],
+        ['ruw en nat', 'geen probleem', 'iets kleinere wrijving: het water kan weg tussen de korrels'],
+        ['glad en nat', 'geen probleem', 'heel kleine wrijving: het wiel blokkeert snel en je glijdt']]) + \
+    '''<p><b>Aquaplaning</b>: rij je snel door een plas, dan kan het water niet weg onder de band. De band drijft op een laagje water. Er is bijna geen wrijving meer: je kan niet remmen en niet sturen. Groeven in de band voeren het water weg. Daarom moeten banden genoeg profiel hebben.</p>
+<p><b>ABS</b> laat de remmen heel snel los en weer dicht, zodat de wielen niet blokkeren. Zo blijft de wrijving <b>statisch</b> en groot, en kan je blijven sturen. Op de fiets doe je hetzelfde: rem stevig, maar niet zo hard dat het wiel blokkeert.</p>''' + \
+    '<div style="border:2px solid #0f766e;border-radius:12px;padding:12px 16px;margin:14px 0;background:#f0fdfa"><p style="font-weight:800;color:#0f766e;margin:0 0 6px">🔬 Proef: remmen met de fiets</p>' + '''<p><b>Onderzoeksvraag.</b> Hoe hangt de remafstand van een fiets af van de ondergrond? Wanneer gaat het wiel glijden?</p>
+<p><b>Veilig werken.</b> Niemand zit op de fiets. Je duwt de fiets aan de hand, op wandeltempo, en je remt alleen met de <b>achterrem</b>.</p>
+<p><b>Voorspel eerst.</b> Op welke ondergrond is de remafstand het kortst? Waar het langst? Glijdt het wiel ook als je zonder remmen over een natte, gladde strook duwt?</p>
+<ol><li>Duw de fiets op wandeltempo naar de startlijn. Knijp bij de startlijn de achterrem hard dicht.</li><li>Meet de remafstand: van de startlijn tot waar de fiets stilstaat. Kijk of het achterwiel glijdt (een glijspoor, een piepend geluid).</li><li>Doe de proef 3 keer per ondergrond: ruw en droog, glad en droog, ruw en nat, glad en nat. Neem het gemiddelde.</li><li>Duw de fiets daarna <b>zonder</b> te remmen over de natte, gladde strook. Wat zie je?</li></ol>
+<p><b>Noteer</b> je metingen in een tabel: ondergrond, remafstand 1, 2 en 3, gemiddelde, glijdt het wiel? Schrijf een besluit in zinnen met de woorden statische wrijving, dynamische wrijving en rolweerstand.</p>
+<p><b>Variant met een dynamometer.</b> Zet de achterrem vast (bv. met een spanbandje). Trek de fiets met een dynamometer horizontaal aan het zadel. Lees de grootste kracht af net voor de fiets schuift: dat is ''' + FWM + '''. Lees ook de kracht af terwijl ze schuift. Vergelijk de vier ondergronden.</p></div>''' + \
+    '<div class="edi"><div class="kop">Verwachte resultaten (alleen voor de leerkracht)</div><p>Remafstand: ruw en droog het kortst, glad en nat het langst. Op de gladde, natte strook blokkeert het achterwiel het snelst en glijdt het. Zonder remmen rolt de fiets gewoon over de natte strook: rollen vraagt bijna geen grip. Met de dynamometer is de kracht tijdens het schuiven kleiner dan de grootste kracht vlak ervoor (dynamisch kleiner dan statisch). Zorg voor een afgebakende zone en droge schoenen; giet het water op een strook die niet in een looproute ligt.</p></div>'
 d8 = ('<p>Hang je een massa aan een veer, dan rekt de veer uit. De veer trekt terug omhoog: dat is de <b>veerkracht F<sub>v</sub></b>. Hangt de massa stil, dan is F<sub>v</sub> even groot als F<sub>z</sub>.</p>'
       '<p>Amina hing telkens meer massa aan dezelfde veer en mat de uitrekking Δl (g ≈ 10 N/kg):</p>' + a['tab_meet']
       + figuur(a['grafiek']([(2, .5), (4, 1), (6, 1.5), (8, 2)], [(0, 0, 10, 2.5, B, '')]), 'De punten liggen op een rechte door de oorsprong: dubbel zoveel kracht geeft dubbel zoveel uitrekking.')
@@ -276,10 +311,19 @@ o_v_lat = oef('opl_x', 0, 'Aflezen op een meetlat', 'Een veer hangt naast een me
 o_v_drie = oef('opl_x', 0, 'Drie veren, één blokje', 'Aan drie veren hangt telkens hetzelfde blokje.' + figuur(drie_veren(), '') + '<ol class="deelvragen" type="a"><li>Is de veerkracht bij de drie veren even groot? Leg uit.</li><li>Welke veer is het stijfst? Welke is het slapst?</li><li>Hoeveel keer is de veerconstante van veer B groter dan die van veer A?</li></ol>', [
     ('a', 'ja: elk blokje hangt stil, dus de veerkracht is telkens even groot als de zwaartekracht op hetzelfde blokje.'), ('b', 'B rekt het minst uit: de stijfste veer. C rekt het meest uit: de slapste.'),
     ('c', 'B rekt half zo ver uit als A bij dezelfde kracht: k is 2 keer zo groot (k = F<sub>v</sub> / Δl).')], 'Dezelfde kracht, kleinere uitrekking: grotere veerconstante.')
+
+o_maan = oef('opl_x', 0, 'Redeneren: een astronaut op de maan', 'Een astronaut heeft op aarde een massa van 80 kg. Op de maan is de zwaarteveldsterkte 1,6 N/kg.<ol class="deelvragen" type="a"><li>Wat verandert er op de maan: haar massa, de zwaartekracht op haar, haar gewicht? Leg uit in zinnen.</li><li>Waarom kan ze op de maan veel hoger springen?</li><li>In het ruimtestation is ze gewichtloos. Werkt daar nog een zwaartekracht op haar?</li></ol>', [
+   ('a', 'de massa blijft 80 kg: ze bestaat uit evenveel stof. De zwaartekracht wordt kleiner: 80 kg · 1,6 N/kg = 128 N in plaats van ongeveer 785 N. Haar gewicht op de grond wordt ook kleiner.'),
+   ('b', 'de zwaartekracht trekt haar minder hard terug naar beneden, maar haar beenspieren duwen even hard.'),
+   ('c', 'ja: de zwaartekracht werkt nog, maar ze valt samen met het station rond de aarde. Ze drukt niet op een steun: haar gewicht is 0.')], 'Massa blijft gelijk. Zwaartekracht en gewicht hangen af van de plaats.')
+o_nat = oef('opl_x', 0, 'Redeneren: doorrijden of remmen op een natte strook', 'Een fietser rijdt over een natte, gladde witte streep.<ol class="deelvragen" type="a"><li>Ze rijdt gewoon even snel door. Glijdt ze weg? Leg uit.</li><li>Ze remt hard op de streep. Wat kan er gebeuren? Leg uit met statische en dynamische wrijving.</li><li>Een auto rijdt snel door een grote plas en kan plots niet meer sturen. Hoe heet dat, en wat gebeurt er tussen band en weg?</li></ol>', [
+   ('a', 'nee: even snel rechtdoor rijden vraagt bijna geen wrijving, alleen de kleine rolweerstand. Het contactpunt van de band schuift niet.'),
+   ('b', 'om te remmen moet de wrijving een grote kracht leveren. Op een natte, gladde streep is de maximale statische wrijvingskracht klein. Het wiel blokkeert en schuift: nu werkt de dynamische wrijving, die nog kleiner is. Ze glijdt en kan vallen.'),
+   ('c', 'aquaplaning: het water kan niet weg onder de band. De band drijft op een laagje water, er is bijna geen wrijving meer.')], 'Grip heb je nodig om te remmen en te sturen, niet om even snel door te rijden.')
 groepen = [('Hoofdstuk 1 · Rekenen in de fysica', [zoek('Eenheden omzetten'), zoek('Wetenschappelijke notatie'), zoek('Beduidende cijfers')]),
            ('Hoofdstuk 3 · Zwaartekracht, massa en gewicht', [zoek('Zwaartekracht berekenen'), zoek('Omvormen'), o_graf, zoek('Massa, zwaartekracht of gewicht?'), zoek('Drie krachten'),
-                                                         zoek('Zwaartekracht tekenen'), zoek('Boek op tafel: drie krachten'), zoek('Een lamp aan het plafond')]),
-           ('Hoofdstuk 5 · Wrijving', [o_w1, o_w2, o_w3, o_w4, o_bew1, o_bew2]),
+                                                         zoek('Zwaartekracht tekenen'), zoek('Boek op tafel: drie krachten'), zoek('Een lamp aan het plafond'), o_maan]),
+           ('Hoofdstuk 5 · Wrijving', [o_w1, o_w2, o_w3, o_w4, o_bew1, o_bew2, o_nat]),
            ('Hoofdstuk 6 · Veerkracht', [zoek('Veerkracht'), zoek('Een veertje in een balpen'), zoek('Twee veren vergelijken'), zoek('Veerkracht tekenen'), o_v_lat, o_v_drie])]
 oefs = ('<p>Maak deze oefeningen <b>op papier</b>. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>'
         '<p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>'
@@ -295,7 +339,7 @@ LD = ('<p>Na dit deel kan je:</p><ul class="doelen">' + ''.join(f'<li>{x}</li>' 
     'F<sub>z</sub> = m · g gebruiken en omvormen, en de juiste grafiek herkennen;',
     'het verschil uitleggen tussen <b>massa</b>, <b>gewicht</b> en <b>zwaartekracht</b>, en gewichtloosheid uitleggen;',
     'F<sub>N</sub>, F<sub>z</sub> en F<sub>G</sub> in woorden en als vector onderscheiden;',
-    'statische en dynamische wrijving onderscheiden en ABS en aquaplaning uitleggen;',
+    'statische en dynamische wrijving onderscheiden, het verschil tussen rollen en glijden (rolweerstand en schuifwrijving) uitleggen, en ABS en aquaplaning uitleggen;',
     'F<sub>w,s,max</sub> = μ<sub>s</sub> · F<sub>N</sub> gebruiken en omvormen;',
     'veerkracht tekenen, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']) + '</ul>')
 VK = '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Een kracht is een <b>vector</b>: aangrijpingspunt, richting, zin, grootte (N).</li><li>Een kracht tekenen op schaal.</li><li>Krachten <b>samenstellen</b> en <b>ontbinden</b> (hoofdstuk 2).</li><li>De <b>resulterende kracht</b> en de <b>traagheidswet</b>: F<sub>r</sub> = 0 → rust of ERB.</li><li>Recht evenredig: een rechte door de oorsprong (wiskunde).</li><li>Een formule omvormen.</li></ul>'

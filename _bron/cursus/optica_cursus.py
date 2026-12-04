@@ -258,6 +258,25 @@ h1_3 = f'''<p>Licht plant zich voort in rechte lijnen. Staat er een donker licha
 ], 'Zon, maan en aarde staan maar zelden precies op één lijn.')}'''
 
 op_schaduw = schaduw_fig([(70, 110)], ox=280, oy=140, r=28, oplossing=False)
+def schaduw_buis(oplossing=True, lx=70, ya=90, yb=170, ox=300, oy=130, r=30, sx=540):
+    """grote lichtbron (TL-buis AB): randstralen vanuit A en B langs de bal -> kernschaduw en bijschaduw"""
+    o = ruit(640, 260) + lijn(sx, 10, sx, 250, '#475569', 5) + t(sx - 10, 22, 'scherm', GRIJS, 'end', 12)
+    if oplossing:
+        rb = []
+        for ly in (ya, yb):
+            boven = ly + (oy - r - ly) * (sx - lx) / (ox - lx); onder = ly + (oy + r - ly) * (sx - lx) / (ox - lx)
+            rb.append((boven, onder))
+            o += lijn(lx, ly, sx, boven, LICHT, 1.6) + lijn(lx, ly, sx, onder, LICHT, 1.6)
+        (b1, n1), (b2, n2) = rb
+        kb, kn, tb, tn = max(b1, b2), min(n1, n2), min(b1, b2), max(n1, n2)
+        o += f'<rect x="{sx-4}" y="{tb:.1f}" width="8" height="{tn-tb:.1f}" fill="#94a3b8"/><rect x="{sx-4}" y="{kb:.1f}" width="8" height="{kn-kb:.1f}" fill="#111"/>'
+        o += t(sx + 12, (kb + kn) / 2 + 4, 'kernschaduw', INK, 'start', 13) + t(sx + 12, tb + 14, 'bijschaduw', GRIJS, 'start', 12) + t(sx + 12, tn - 4, 'bijschaduw', GRIJS, 'start', 12)
+    o += f'<circle cx="{ox}" cy="{oy}" r="{r}" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>'
+    o += f'<rect x="{lx-7}" y="{ya-6}" width="14" height="{yb-ya+12}" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>'
+    o += t(lx - 14, ya + 4, 'A', INK, 'end', 13) + t(lx - 14, yb + 4, 'B', INK, 'end', 13) + t(lx, yb + 30, 'TL-buis', GRIJS, 'middle', 12)
+    return svg(o, 640, 260)
+op_buis, opl_buis = schaduw_buis(False), schaduw_buis(True)
+
 opl_schaduw = schaduw_fig([(70, 110)], ox=280, oy=140, r=28, oplossing=True)
 op_schaduw2 = schaduw_fig([(70, 90), (70, 170)], ox=280, oy=130, r=28, oplossing=False)
 opl_schaduw2 = schaduw_fig([(70, 90), (70, 170)], ox=280, oy=130, r=28, oplossing=True)
@@ -274,6 +293,10 @@ h1_oef = f'''{oef('opl_1', 1, 'Lichtbron of donker lichaam?', 'Lichtbron of donk
 {oef_fig('opl_5', 5, 'Kernschaduw en bijschaduw tekenen', 'Twee lampen L1 en L2 schijnen op een bal. Teken de randstralen van elke lamp. Duid de kernschaduw en de bijschaduw aan op het scherm.', op_schaduw2, [
   ('Per lamp', 'Teken voor L1 en voor L2 telkens twee randstralen langs de bal.'),
   ('Kernschaduw', 'Waar geen licht van L1 én geen licht van L2 komt.'), ('Bijschaduw', 'Waar licht van maar één lamp komt.')], 'Kernschaduw in het midden, bijschaduw erboven en eronder.', opl_schaduw2)}
+{oef_fig('opl_55', 5, 'Schaduw bij een grote lichtbron', 'Een TL-buis AB schijnt op een bal. De TL-buis is een grote lichtbron: elk punt ervan geeft licht.<ol class="deelvragen" type="a"><li>Teken vanuit A twee randstralen langs de bovenkant en de onderkant van de bal tot op het scherm. Doe hetzelfde vanuit B.</li><li>Duid de kernschaduw en de bijschaduw aan op het scherm.</li><li>Waarom is er bij een kleine lamp geen bijschaduw?</li><li>Wat heeft deze tekening te maken met een zonsverduistering?</li></ol>', op_buis, [
+  ('a', 'vier randstralen: twee uit A, twee uit B, elk rakend aan de bal.'), ('b', 'kernschaduw: daar komt geen licht van A én geen licht van B. Bijschaduw: daar komt licht van een deel van de buis.'),
+  ('c', 'een kleine lamp is bijna één punt: een plek krijgt licht of niet. Er is geen "deels licht".'), ('d', 'de zon is ook een grote lichtbron. De maan maakt op aarde een kernschaduw (totale zonsverduistering) en een bijschaduw (gedeeltelijke).')],
+  'Een grote lichtbron geeft een kernschaduw met een bijschaduw errond.', opl_buis)}
 {oef('opl_6', 6, 'Verduistering of niet?', 'Welke verduistering is het, of is er geen?<ol class="deelvragen" type="a"><li>zon – maan – aarde op één lijn</li><li>zon – aarde – maan op één lijn</li><li>de maan staat naast de lijn zon – aarde</li><li>je staat in de bijschaduw van de maan</li></ol>', [
   ('a', 'zonsverduistering'), ('b', 'maansverduistering'), ('c', 'geen verduistering'), ('d', 'gedeeltelijke zonsverduistering')], 'Het middelste hemellichaam werpt de schaduw.')}
 {oef('opl_7', 7, 'Redeneren: verduistering', 'Bij een zonsverduistering is het maar op een smalle strook van de aarde volledig donker. Bij een maansverduistering kan iedereen aan de nachtkant van de aarde de verduistering zien. Leg uit.', [
