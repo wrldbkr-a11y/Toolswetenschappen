@@ -5,7 +5,7 @@ R = '/home/claude/toolswetenschappen/'
 NAAM = {1: 'eenheden omzetten', 2: 'machten van 10', 3: 'een formule omvormen', 4: 'een vraagstuk in zes stappen', 5: 'kwadraten, wortels en breuken',
         6: 'twee situaties vergelijken', 7: 'schatten', 8: 'de verklaringsladder', 9: 'rekenen met letters', 10: 'evenredigheid', 11: 'waar is het veld nul?'}
 V = {
- 'zwaartekracht-wrijving-veer': {1: [1, 2], 3: [3], 8: [1]}, 'snelheid': {3: [1], 4: [3]}, 'snelheid-3aso': {3: [1], 4: [3]}, 'lenzen': {3: [3]},
+ 'zwaartekracht-wrijving-veer': {1: [1, 2], 3: [3, 10], 8: [1, 10]}, 'snelheid': {3: [1], 4: [3, 10]}, 'snelheid-3aso': {3: [1], 4: [3, 10]}, 'lenzen': {3: [3]},
  'krachten-3aso': {1: [1, 2], 8: [3], 10: [1]},
  'druk-vaste-stoffen': {2: [1, 3], 4: [6]}, 'druk-vloeistoffen': {1: [4], 2: [6]}, 'druk-gassen': {1: [8], 2: [8]}, 'energie-systemen': {4: [5]},
  'energie-behoud': {2: [6]}, 'warmte': {5: [4]}, 'gaswetten': {1: [6]}, 'schakelingen-4nw': {2: [5]},

@@ -154,7 +154,7 @@ C = dict(delen=[
      ('Formule', 'Δt = Δx / v, want uit v = Δx / Δt haal je Δt door te wisselen.'),
      ('Oplossing', 'Δt = 40 m ÷ 0,50 m/s = 80 s.'),
      ('Antwoord', 'Je staat 80 s (1 min 20 s) op de roltrap.')]),
-   [('Waarom is een tram die vertrekt aan een halte geen ERB?', 'Zijn snelheid verandert: hij versnelt. Bij een ERB blijft de snelheid gelijk.'),
+   [('Waarom is een tram die vertrekt aan een halte geen ERB? Een tram in ERB rijdt een twee keer zo lange afstand. Hoe verandert het tijdsverloop?', 'Zijn snelheid verandert: hij versnelt. Bij een ERB blijft de snelheid gelijk. Dubbele afstand bij dezelfde snelheid: dubbel tijdsverloop, want Δt = Δx / v.'),
     ('Een tram rijdt 12 m/s. Hoe ver komt hij in 45 s?', 'Δx = v · Δt = 12 · 45 = 540 m.')],
    ([('a = b ÷ c. Hoe vind je b?', 'b = a · c')],
     [('v = 15 m/s, Δt = 4 s: Δx?', '60 m', '3,75 m'), ('ERB: wat blijft constant?', 'de snelheid', 'de positie')],
