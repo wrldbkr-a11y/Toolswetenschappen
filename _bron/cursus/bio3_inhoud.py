@@ -139,7 +139,7 @@ C['homeo'] = dict(delen=[
      ('Reactie', 'insuline laat de suiker dalen, dus de reactie gaat in de andere richting.'),
      ('Besluit', 'de reactie werkt de verandering tegen: negatieve feedback.')]),
    [('Waarom zorgt positieve feedback niet voor homeostase?', 'Ze versterkt de verandering: de waarde gaat steeds verder weg van de norm.'),
-    ('Hoe stopt een positief feedbacksysteem?', 'Door een gebeurtenis, bv. de geboorte van de baby of een wonde die dicht is.')],
+    ('Schets een grafiek van je lichaamstemperatuur na een warme douche. Duid de normwaarde aan.', 'De temperatuur stijgt even boven 37 °C en schommelt daarna terug rond de normwaarde van 37 °C: negatieve feedback.')],
    ([('Wat gebeurt er als je het koud hebt?', 'je rilt')],
     [('Bloedstolling: negatief of positief?', 'positief', 'negatief'), ('Hoe ziet de grafiek van negatieve feedback eruit?', 'golft rond de normwaarde', 'stijgt steeds')],
     [('Tegenwerken = …, versterken = …', 'negatief, positief', 'omgekeerd')]),

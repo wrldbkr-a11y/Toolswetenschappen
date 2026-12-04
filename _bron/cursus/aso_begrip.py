@@ -34,7 +34,7 @@ TEST = {
  'h2a': [('Een auto rijdt even snel door een bocht. Werkt er een kracht? Hoe weet je dat?', 'Ja: de richting van de beweging verandert. Dat is een dynamisch effect, dus er werkt een kracht.'),
          ('Kan een kracht werken zonder dat je iets ziet veranderen?', 'Ja, als andere krachten ze opheffen, bv. een boek op een tafel: de krachten heffen elkaar op.')],
  'h2b': [('Twee krachten van 50 N: kunnen ze een ander effect hebben? Hoe?', 'Ja: een ander aangrijpingspunt, een andere richting of een andere zin.'),
-         ('Waarom heb je een schaal nodig?', 'Een kracht in newton kan je niet meten met een lat. De schaal zegt hoeveel newton één cm of hokje voorstelt.')],
+         ('Teken op schaal (1 cm ≙ 20 N) een kracht van 70 N naar rechts op een doos.', 'Een dunne pijl van 3,5 cm, met het begin op de doos (aangrijpingspunt), horizontaal naar rechts.')],
  'h3a': [('Waarom is "even snel door een bocht" toch een andere bewegingstoestand?', 'De richting van de snelheid verandert, en de snelheid is een vector.'),
          ('Wat zegt een kortere snelheidsvector op een later tijdstip?', 'Het voorwerp gaat trager.')],
  'h3b': [('Waarom val je naar voor als de bus remt? Er duwt toch niemand?', 'Door je traagheid wil je even snel verder bewegen; de bus stopt onder je.'),
@@ -44,11 +44,11 @@ TEST = {
  'h4a': [('Waarom vallen mensen in Australië niet van de aarde?', 'De zwaartekracht wijst overal naar het middelpunt van de aarde, ook daar.'),
          ('Waarom begint de pijl van F<sub>z</sub> in het midden van het voorwerp?', 'De zwaartekracht trekt aan het hele voorwerp; je tekent ze in het zwaartepunt.')],
  'h4b': [('Je massa op de maan is 55 kg. Waarom is F<sub>z</sub> daar toch kleiner?', 'g is op de maan kleiner (1,62 N/kg), dus F<sub>z</sub> = m · g is kleiner.'),
-         ('Hoe kan je g van een planeet bepalen als je een voorwerp met gekende massa hebt?', 'Meet F<sub>z</sub> en reken g = F<sub>z</sub> / m.')],
+         ('Bereken de zwaartekracht op een rugzak van 6,5 kg op aarde.', 'F<sub>z</sub> = m · g = 6,5 · 9,81 = 64 N.')],
  'h4c': [('F<sub>z</sub> en F<sub>G</sub> zijn bij een boek op tafel even groot. Waarom zijn het toch verschillende krachten?', 'F<sub>z</sub> werkt op het boek (door de aarde), F<sub>G</sub> werkt op de tafel (door het boek).'),
          ('Waarom begint F<sub>N</sub> niet in het midden van het boek?', 'F<sub>N</sub> is een contactkracht van de tafel: ze werkt waar het boek de tafel raakt.')],
  'h5': [('Waarom duwt een samengedrukte veer naar buiten en trekt een uitgerekte veer naar binnen?', 'De veerkracht wil de veer altijd terug naar haar oorspronkelijke lengte brengen.'),
-        ('Twee veren rekken even ver uit onder verschillende massa\'s. Welke veer is het stijfst?', 'De veer met de grootste massa: ze heeft meer kracht nodig voor dezelfde uitrekking, dus een grotere k.')],
+        ('Een veer met een veerconstante van 40 N/m rekt 5,0 cm uit. Bereken de veerkracht.', 'Δl = 5,0 cm = 0,050 m. F<sub>v</sub> = k · Δl = 40 · 0,050 = 2,0 N.')],
 }
 
 D_KRACHT = denkstappen('Een kracht tekenen', [

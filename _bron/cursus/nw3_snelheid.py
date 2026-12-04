@@ -48,7 +48,7 @@ C['delen'].append(D('In de vorm van een grafiek lees je de bewegingstoestand. De
    ('Verplaatsing uit een v(t)-grafiek', 'Een fietser rijdt 30 s met 8 m/s en staat dan 20 s stil. Hoe groot is zijn verplaatsing?',
     [('Grafiek', 'eerst een horizontale lijn op 8 m/s, dan een lijn op de tijdas.'), ('Oppervlakte', 'rechthoek: 8 m/s · 30 s = 240 m, want oppervlakte = verplaatsing.'), ('Stilstand', 'de oppervlakte is 0: geen verplaatsing. Totaal: 240 m.')]),
    [('Waarom is de oppervlakte onder een v(t)-grafiek een verplaatsing?', 'De hoogte is een snelheid (m/s), de breedte een tijdsverloop (s): v · Δt = Δx in m.'),
-    ('Hoe herken je versnellen in een x(t)-grafiek?', 'De grafiek wordt steeds steiler: er komt elke seconde meer meter bij.')],
+    ('Een v(t)-grafiek is 4,0 s lang horizontaal op 3,0 m/s. Bereken de verplaatsing met de oppervlakte.', 'De oppervlakte is een rechthoek: Δx = 3,0 · 4,0 = 12 m.')],
    ([('Helling van een x(t)-grafiek = …', 'de snelheid')], [('Stijgende v(t)-lijn: …', 'versnellen', 'ERB'), ('v = 5 m/s gedurende 10 s: Δx?', '50 m')],
     [('Oppervlakte onder v(t) = …', 'de verplaatsing')]),
    'Een <b>stijgende rechte</b> in x(t) is een ERB, maar in v(t) is het <b>versnellen</b>. Kijk altijd eerst welke grootheid op de as staat.'))
