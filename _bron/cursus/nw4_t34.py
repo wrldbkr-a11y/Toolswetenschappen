@@ -20,6 +20,20 @@ def golfjes(x, y, k=RD, n=3):
     return ''.join(f'<path d="M{x},{y + i*8} q5,-5 10,0 t10,0 t10,0" fill="none" stroke="{k}" stroke-width="2" stroke-linecap="round"/>' for i in range(n))
 
 # ------------------------------------------------------------------ figuren
+def tq_graf(reeksen, xmax, ymin, ymax, xt, yt, xlab='Q (kJ)', ylab='T (°C)', w=600, h=300):
+    """T(Q)-grafiek met raster; reeksen: [(kleur, [(Q, T), ...], naam)]"""
+    x0, y0, bw, bh = 64, 250, 480, 215
+    X = lambda q: x0 + q / xmax * bw; Y = lambda T: y0 - (T - ymin) / (ymax - ymin) * bh
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    for v in xt: o += f'<line x1="{X(v):.1f}" y1="{y0}" x2="{X(v):.1f}" y2="{y0-bh}" stroke="#e2e8f0"/>' + t(X(v), y0 + 18, str(v).replace('.', ','), INK, 'middle', 12, 600)
+    for v in yt: o += f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x0+bw}" y2="{Y(v):.1f}" stroke="#e2e8f0"/>' + t(x0 - 8, Y(v) + 4, str(v), INK, 'end', 12, 600)
+    o += f'<line x1="{x0}" y1="{y0}" x2="{x0+bw+10}" y2="{y0}" stroke="{INK}" stroke-width="1.6"/><line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0-bh-10}" stroke="{INK}" stroke-width="1.6"/>'
+    o += t(x0 + bw + 8, y0 + 38, xlab, INK, 'end', 13) + t(x0 + 6, y0 - bh - 14, ylab, INK, 'start', 13)
+    for kl, pts, naam in reeksen:
+        o += f'<polyline fill="none" stroke="{kl}" stroke-width="3" points="' + ' '.join(f'{X(a):.1f},{Y(b):.1f}' for a, b in pts) + '"/>'
+        a, b = pts[-1]; o += t(X(a) + 8, Y(b) + 5, naam, kl, 'start', 15)
+    return svg(o, w, h)
+
 def wip(links, rechts, kop_l='toestand 1', kop_r='toestand 2', w=600, h=230):
     """energiebalans als wip: links de energievormen in toestand 1, rechts in toestand 2; evenwicht = E1 = E2"""
     KL = {'pot,g': ('#dbeafe', '#1e40af', '(hoogte)'), 'kin': ('#fef3c7', '#92400e', '(snelheid)'), 'therm': ('#fee2e2', '#991b1b', '(wrijving)'), 'pot,el': ('#dcfce7', '#166534', '(veer)')}
@@ -280,6 +294,10 @@ w3 = f'''{ttabel(['Manier', 'Wat doen de deeltjes?', 'Voorbeeld'], [
 w4 = f'''{kader('Specifieke warmtecapaciteit', '<p>Q = c · m · ΔT</p><p><b>c</b>: de warmte die nodig is om <b>1 kg</b> van een stof <b>1 °C</b> op te warmen, in J/(kg · °C).</p><p>Omvormen: c = Q / (m · ΔT)&emsp;&emsp;m = Q / (c · ΔT)&emsp;&emsp;ΔT = Q / (c · m)</p>')}
 {kader('Warmtecapaciteit', '<p>C = c · m (in J/°C): de warmte om een <b>voorwerp</b> 1 °C op te warmen.</p>')}
 {ttabel(['Stof', 'water', 'aluminium', 'glas', 'ijzer', 'koper', 'lood'], [['c in J/(kg · °C)', '4186', '900', '840', '450', '390', '130']])}
+<h3>Warmtecapaciteit aflezen uit een grafiek</h3>
+<p>Je geeft twee voorwerpen evenveel warmte. Het voorwerp met de <b>kleinste</b> warmtecapaciteit wordt het <b>warmst</b>: het heeft minder warmte nodig per graad.</p>
+{figuur(tq_graf([('#dc2626', [(0, 20), (10, 60)], 'A'), ('#2563eb', [(0, 20), (20, 40)], 'B')], 20, 20, 60, [0, 5, 10, 15, 20], [20, 30, 40, 50, 60]), 'A stijgt steiler dan B: bij dezelfde warmte wordt A warmer. A heeft de kleinste warmtecapaciteit.')}
+{kader('Zo lees je de grafiek', '<p>Steile lijn → weinig warmte per graad → <b>kleine</b> warmtecapaciteit. Vlakke lijn → <b>grote</b> warmtecapaciteit.</p><p>Berekenen: lees een punt af en gebruik C = Q / ΔT. Hebben de voorwerpen dezelfde massa, dan geldt hetzelfde voor c.</p><p>Staat de tijd op de horizontale as, met dezelfde warmtebron? Dan lees je de grafiek op dezelfde manier: meer tijd is meer warmte.</p>')}
 <p>Water heeft een <b>heel grote</b> c: het warmt traag op en koelt traag af. Daarom is het klimaat aan zee zachter, en gebruikt men water in de centrale verwarming en als koelvloeistof.</p>
 {tool('warmte-gassen.html#w3', 'Reken met de specifieke warmtecapaciteit in de tool')}'''
 w5 = f'''{kader('Warmtebalans', '<p>In een <b>geïsoleerd systeem</b> is de afgestane warmte gelijk aan de opgenomen warmte:</p><p>Q<sub>af</sub> = Q<sub>op</sub>&emsp;&emsp;c<sub>1</sub> · m<sub>1</sub> · (t<sub>1</sub> − t<sub>e</sub>) = c<sub>2</sub> · m<sub>2</sub> · (t<sub>e</sub> − t<sub>2</sub>)</p><p>Dat is de wet van behoud van energie.</p>')}
@@ -301,6 +319,11 @@ w_oef = [
    ('a', 'Q = c · m · ΔT = 4186 · 1,5 · 80 = 5,0 · 10⁵ J'), ('b', 'Q = 450 · 1,5 · 80 = 5,4 · 10⁴ J: bijna 10 keer minder')], 'Water heeft veel meer warmte nodig dan ijzer.'),
  oef('opl_x', 0, 'Rekenen: een onbekende stof', 'Een blok van 0,50 kg neemt 9,0 kJ op en warmt 20 °C op. Bereken c. Welke stof kan het zijn?', [
    ('Formule', 'c = Q / (m · ΔT)'), ('Invullen', 'c = 9000 J / (0,50 kg · 20 °C) = 900 J/(kg · °C)')], 'Het is waarschijnlijk aluminium.'),
+ oef('opl_x', 0, 'Grafiek: welk blokje heeft de grootste warmtecapaciteit?', 'Drie blokjes van 0,50 kg (A, B en C) krijgen warmte. Ze starten bij 20 °C.' + figuur(tq_graf([('#dc2626', [(0, 20), (9, 60)], 'A'), ('#2563eb', [(0, 20), (18, 60)], 'B'), ('#059669', [(0, 20), (2.6, 60)], 'C')], 20, 20, 60, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], [20, 30, 40, 50, 60]), '') + '<ol class="deelvragen" type="a"><li>Welk blokje heeft de grootste warmtecapaciteit? Welk de kleinste? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte blokje B nodig heeft om tot 60 °C op te warmen. Bereken de warmtecapaciteit van B.</li><li>Bereken de specifieke warmtecapaciteit van B. Van welk metaal is het blokje? Gebruik de tabel.</li><li>Je geeft elk blokje 2,6 kJ. Welk blokje is dan het warmst?</li></ol>', [
+   ('a', 'B is het minst steil: de grootste warmtecapaciteit. C is het steilst: de kleinste.'),
+   ('b', 'B: 18 kJ voor ΔT = 40 °C. C = Q / ΔT = 18 000 J / 40 °C = 450 J/°C.'),
+   ('c', 'c = C / m = 450 / 0,50 = 900 J/(kg · °C): aluminium.'),
+   ('d', 'C: het heeft de kleinste warmtecapaciteit en is dan al 60 °C.')], 'Steil = kleine warmtecapaciteit, vlak = grote warmtecapaciteit.'),
  oef('opl_x', 0, 'Rekenen: warmtebalans', 'Je legt een koperen blokje van 0,20 kg en 100 °C in 0,30 kg water van 20 °C, in een geïsoleerd vat. Bereken de eindtemperatuur.', [
    ('Balans', 'Q<sub>af</sub> = Q<sub>op</sub>: 390 · 0,20 · (100 − t<sub>e</sub>) = 4186 · 0,30 · (t<sub>e</sub> − 20)'), ('Uitwerken', '7800 − 78 t<sub>e</sub> = 1256 t<sub>e</sub> − 25 116 → 1334 t<sub>e</sub> = 32 916'), ('Resultaat', 't<sub>e</sub> = 24,7 °C')],
    't<sub>e</sub> ≈ 25 °C: het water verandert weinig, want c van water is groot.')]
@@ -364,6 +387,10 @@ f_vk = VKh('Q = c · m · ΔT en de <b>warmtebalans</b> Q<sub>af</sub> = Q<sub>o
 f1 = f'''{kader('Merkbare en latente warmte', '<ul><li><b>Merkbare warmte</b> doet de <b>temperatuur</b> veranderen: de deeltjes bewegen sneller of trager.</li><li><b>Latente warmte</b> veroorzaakt een <b>faseovergang</b>, zonder dat de temperatuur verandert: de <b>afstand</b> tussen de deeltjes verandert.</li></ul>')}
 {figuur(f_tq(), 'Je warmt 1 kg ijs van −20 °C gelijkmatig op (niet op schaal). Op de schuine stukken: merkbare warmte. Op de horizontale stukken: latente warmte.')}
 <p>Op het horizontale stuk bij 0 °C smelt het ijs: dat is het <b>smeltpunt</b>. Bij 100 °C kookt het water.</p>
+<h3>Smeltwarmte aflezen uit een grafiek</h3>
+<p>De <b>lengte</b> van het horizontale stuk is de warmte die nodig is om de stof te laten smelten. Hoe langer het stuk, hoe meer warmte.</p>
+{figuur(tq_graf([('#dc2626', [(0, 20), (4, 60), (10, 60), (14, 90)], 'A'), ('#2563eb', [(0, 10), (3, 40), (15, 40), (18, 70)], 'B')], 18, 0, 90, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18], [0, 20, 40, 60, 80]), '0,10 kg van stof A en 0,10 kg van stof B. A smelt bij 60 °C en heeft 6 kJ nodig om te smelten. B smelt bij 40 °C en heeft 12 kJ nodig: B heeft de grootste smeltwarmte.')}
+{kader('Zo lees je de grafiek', '<p>Hoogte van het horizontale stuk → het <b>smeltpunt</b>.</p><p>Lengte van het horizontale stuk → de warmte om te smelten. Bij dezelfde massa: langer stuk → <b>grotere smeltwarmte</b>. Berekenen: L<sub>s</sub> = Q / m.</p><p>De schuine stukken vóór en na het smelten mag je vergelijken zoals bij warmtecapaciteit: is het stuk na het smelten minder steil, dan heeft de vloeistof een grotere c dan de vaste stof. Zo is het bij water en ijs.</p>')}
 {tool('warmte-gassen.html#f1', 'Warm ijs op tot stoom in de tool')}'''
 f2 = f'''{figuur(f_fasen(), 'De zes faseovergangen. Rood: de stof neemt warmte op. Blauw: de stof staat warmte af.')}
 {kader('Rekenen met latente warmte', '<p>Q = m · L</p><p>L is de latente warmte per kilogram. Water: smelten L<sub>s</sub> = 334 kJ/kg, verdampen L<sub>v</sub> = 2257 kJ/kg.</p>')}
@@ -376,6 +403,11 @@ f_oef = [
  oef_fig('opl_x', 0, 'Grafiek: benoem de stukken', 'De grafiek toont hoe 1 kg ijs opwarmt. Schrijf bij elk stuk A tot E wat er gebeurt en of het merkbare of latente warmte is. Duid het smeltpunt aan.', f_tq(False),
    [('A', 'ijs warmt op (merkbaar)'), ('B', 'smelten bij 0 °C (latent)'), ('C', 'water warmt op (merkbaar)'), ('D', 'verdampen bij 100 °C (latent)'), ('E', 'stoom warmt op (merkbaar)'), ('Smeltpunt', '0 °C, het horizontale stuk B')],
    'Horizontaal = latente warmte, schuin = merkbare warmte.', f_tq(True)),
+ oef('opl_x', 0, 'Grafiek: welke stof heeft de grootste smeltwarmte?', 'Je warmt 0,20 kg van stof A en 0,20 kg van stof B gelijkmatig op.' + figuur(tq_graf([('#dc2626', [(0, 20), (5, 80), (17, 80), (23, 110)], 'A'), ('#2563eb', [(0, 10), (3, 50), (27, 50), (30, 90)], 'B')], 30, 0, 110, [0, 5, 10, 15, 20, 25, 30], [0, 20, 40, 60, 80, 100]), '') + '<ol class="deelvragen" type="a"><li>Wat is het smeltpunt van A en van B?</li><li>Welke stof heeft de grootste smeltwarmte? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte A nodig heeft om te smelten. Bereken de smeltwarmte van A.</li><li>Heeft vloeibare stof A een grotere of een kleinere specifieke warmtecapaciteit dan vaste stof A? Leg uit.</li></ol>', [
+   ('a', 'A: 80 °C, B: 50 °C (de hoogte van het horizontale stuk).'),
+   ('b', 'B: het horizontale stuk is langer (24 kJ tegen 12 kJ) bij dezelfde massa.'),
+   ('c', 'Q = 17 kJ − 5 kJ = 12 kJ. L<sub>s</sub> = Q / m = 12 000 J / 0,20 kg = 6,0 · 10⁴ J/kg.'),
+   ('d', 'groter: na het smelten is de lijn minder steil (6 kJ voor 30 °C, tegen 5 kJ voor 60 °C ervoor). Er is meer warmte per graad nodig.')], 'Horizontaal stuk: hoogte = smeltpunt, lengte = smeltwarmte.'),
  oef_fig('opl_x', 0, 'Tekenen: de faseovergangen', 'Schrijf bij elke pijl de naam van de faseovergang. Kleur de pijlen rood als de stof warmte opneemt en blauw als ze warmte afstaat.', f_fasen(False),
    [('Opnemen', 'smelten, verdampen, sublimeren'), ('Afstaan', 'stollen, condenseren, desublimeren')], 'Naar een toestand met meer beweging: warmte opnemen.', f_fasen(True)),
  oef('opl_x', 0, 'Welke faseovergang?', '<ol class="deelvragen" type="a"><li>Je bril beslaat als je binnenkomt.</li><li>Rijp op de autoruit in de winter.</li><li>Een plas droogt op.</li><li>Kaarsvet wordt hard.</li><li>Droog ijs (vast CO₂) verdwijnt zonder vloeistof.</li></ol>', [
