@@ -118,6 +118,115 @@ def fig_ontbind():
     return svg('<rect width="600" height="200" fill="#fff"/>' + o, 600, 200)
 fig_ontb = fig_ontbind()
 
+
+# ---------- tekenoefeningen op ruitjes (samenstellen en ontbinden) ----------
+HK = 20  # px per hokje (1 hokje = 0,5 cm)
+def rooster(w, h):
+    r = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="{h}" stroke="#dbe4ee" stroke-width="1"/>' for x in range(0, w + 1, HK))
+    r += ''.join(f'<line x1="0" y1="{y}" x2="{w}" y2="{y}" stroke="#dbe4ee" stroke-width="1"/>' for y in range(0, h + 1, HK))
+    return f'<rect width="{w}" height="{h}" fill="#fff"/>' + r
+def oplfig(code, onder=''):
+    return f'<figure class="oplfig">{code}<figcaption>{onder}</figcaption></figure>'
+def oef_fig(id, nr, titel, tekst, opgave, stappen, besluit, oplossing):
+    h = oef(id, nr, titel, tekst + figuur(opgave, ''), stappen, besluit)
+    return h.replace('<div class="besluit">', oplfig(oplossing) + '<div class="besluit">', 1)
+def V(ox, oy, dx, dy):  # hokjes -> pixels (dy positief = omhoog)
+    return ox + dx * HK, oy - dy * HK
+def schaalbalk(x, y, tekst):
+    return f'<line x1="{x}" y1="{y}" x2="{x + HK}" y2="{y}" stroke="{INK}" stroke-width="2"/><line x1="{x}" y1="{y-5}" x2="{x}" y2="{y+5}" stroke="{INK}" stroke-width="2"/><line x1="{x+HK}" y1="{y-5}" x2="{x+HK}" y2="{y+5}" stroke="{INK}" stroke-width="2"/>' + t(x + HK + 8, y + 5, tekst, INK, 'start', 13, 600)
+def lbl(x, y, s_, kleur, anker='start'):
+    return t(x, y, s_, kleur, anker, 14, 700)
+def paral(ox, oy, a, b, opl):
+    """twee krachten a, b (hokjes) vanuit O; opl: hulplijnen + Fr"""
+    p1, p2 = V(ox, oy, *a), V(ox, oy, *b); pr = V(ox, oy, a[0] + b[0], a[1] + b[1])
+    o = ''
+    if opl and (a[0] + b[0], a[1] + b[1]) != (0, 0):
+        o += lijn(*p1, *pr, '#94a3b8', 1.4, '5 4') + lijn(*p2, *pr, '#94a3b8', 1.4, '5 4') + pijl(ox, oy, *pr, R)
+    o += pijl(ox, oy, *p1, B) + pijl(ox, oy, *p2, G) + punt(ox, oy, INK, 4)
+    return o, p1, p2, pr
+
+# 9 · loodrecht: twee kinderen trekken een slee over het ijs (bovenaanzicht)
+def f_lood(opl):
+    w, h = 600, 260; ox, oy = 200, 200
+    o = rooster(w, h) + f'<rect x="{ox-50}" y="{oy-20}" width="50" height="40" rx="6" fill="#e7c9a9" stroke="#7c2d12" stroke-width="2"/>'
+    g, p1, p2, pr = paral(ox, oy, (8, 0), (0, 6), opl); o += g
+    o += lbl(p1[0] - 6, p1[1] + 24, 'F₁', B, 'end') + lbl(p2[0] + 8, p2[1] + 14, 'F₂', G)
+    if opl: o += lbl(pr[0] + 8, pr[1] + 4, 'Fr', R)
+    o += schaalbalk(440, 240, '≙ 5 N')
+    return svg(o, w, h)
+
+# 10 · situatieblad: zelfde F1 en F2 (50 N), steeds grotere hoek
+SIT = [('a', (3, 4)), ('b', (0, 5)), ('c', (-3, 4)), ('d', (-5, 0))]
+def f_sit(opl):
+    w, h = 600, 400; o = rooster(w, h)
+    for k, (letter, b) in enumerate(SIT):
+        cx = 150 + (k % 2) * 300; cy = 160 + (k // 2) * 200 - (20 if k < 2 else 0)
+        ox = cx - 30
+        g, p1, p2, pr = paral(ox, cy, (5, 0), b, opl); o += g
+        o += t(cx - 130, cy - 120 + (20 if k < 2 else 0), letter, INK, 'start', 16, 700)
+        o += lbl(p1[0] - 4, p1[1] + 22, 'F₁', B, 'end') + lbl(p2[0] + (8 if b[0] >= 0 else -8), p2[1] + 4, 'F₂', G, 'start' if b[0] >= 0 else 'end')
+        if opl and b != (-5, 0): o += lbl(pr[0] + 8, pr[1] + 4, 'Fr', R)
+        if opl and b == (-5, 0): o += t(ox, cy + 30, 'Fr = 0 N', R, 'middle', 13)
+    o += schaalbalk(470, 18, '≙ 10 N')
+    return svg(o, w, h)
+
+# 11 · twee sleepboten trekken een schip (bovenaanzicht)
+def f_boten(opl):
+    w, h = 600, 260; ox, oy = 240, 130
+    o = rooster(w, h) + f'<path d="M{ox},{oy} q-30,-28 -200,-28 l0,56 q170,0 200,-28z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>'
+    g, p1, p2, pr = paral(ox, oy, (4, 3), (4, -3), opl); o += g
+    o += lbl(p1[0] + 6, p1[1], 'F₁', B) + lbl(p2[0] + 6, p2[1] + 14, 'F₂', G)
+    if opl: o += lbl(pr[0] + 8, pr[1] + 5, 'Fr', R)
+    o += schaalbalk(440, 240, '≙ 1000 N')
+    return svg(o, w, h)
+
+# 12 · ontbinden langs twee schuine richtingen
+def f_ontb_schuin(opl):
+    w, h = 600, 280; ox, oy = 180, 230
+    o = rooster(w, h)
+    o += lijn(ox - 120, oy, ox + 300, oy, INK, 1.4, '6 5') + t(ox + 300, oy - 8, 'a', INK, 'end', 15)
+    e = V(ox, oy, 5, 10); b0 = V(ox, oy, -1, -2)
+    o += lijn(*b0, *e, INK, 1.4, '6 5') + t(e[0] + 8, e[1] + 14, 'b', INK, 'start', 15)
+    pF = V(ox, oy, 6, 4); o += pijl(ox, oy, *pF, R) + lbl(pF[0] + 8, pF[1] + 4, 'F', R) + punt(ox, oy, INK, 4)
+    if opl:
+        pa = V(ox, oy, 4, 0); pb = V(ox, oy, 2, 4)
+        o += lijn(*pF, *pa, '#94a3b8', 1.4, '4 4') + lijn(*pF, *pb, '#94a3b8', 1.4, '4 4')
+        o += pijl(ox, oy, *pa, B) + pijl(ox, oy, *pb, G) + lbl(pa[0] - 4, pa[1] + 22, 'Fa', B, 'end') + lbl(pb[0] - 10, pb[1] + 4, 'Fb', G, 'end')
+    o += schaalbalk(440, 260, '≙ 5 N')
+    return svg(o, w, h)
+
+# 13 · een bolderkar trekken: zelf een schaal kiezen
+def f_bolder(opl):
+    w, h = 600, 300; ox, oy = 200, 220
+    o = rooster(w, h) + '<rect x="0" y="260" width="600" height="40" fill="#d6d3d1" opacity=".55"/>'
+    o += f'<rect x="{ox-150}" y="{oy-10}" width="140" height="34" rx="4" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>'
+    o += f'<circle cx="{ox-125}" cy="250" r="10" fill="#475569"/><circle cx="{ox-35}" cy="250" r="10" fill="#475569"/>'
+    o += f'<line x1="{ox-10}" y1="{oy+7}" x2="{ox}" y2="{oy}" stroke="#1e3a8a" stroke-width="3"/>'
+    e = V(ox, oy, 14, 10.5); o += lijn(ox, oy, *e, '#a16207', 2.2, '') + t(e[0] - 6, e[1] + 22, 'touw', '#a16207', 'end', 13, 600) + punt(ox, oy, INK, 4) + t(ox - 6, oy - 10, 'A', INK, 'end', 14)
+    if opl:
+        pF = (ox + 9.6 * HK, oy - 7.2 * HK); px = (pF[0], oy); py = (ox, pF[1])
+        o += lijn(*pF, *px, '#94a3b8', 1.4, '4 4') + lijn(*pF, *py, '#94a3b8', 1.4, '4 4')
+        o += pijl(ox, oy, *pF, R) + pijl(ox, oy, *px, B) + pijl(ox, oy, *py, G)
+        o += lbl(pF[0] + 8, pF[1] + 4, 'F', R) + lbl((ox + px[0]) / 2, oy + 24, 'Fx', B, 'middle') + lbl(ox - 10, (oy + py[1]) / 2, 'Fy', G, 'end')
+    return svg(o, w, h)
+
+# 14 · een lamp aan twee kabels: evenwicht
+def f_lamp(opl):
+    w, h = 600, 340; ox, oy = 300, 160
+    o = rooster(w, h) + '<rect x="0" y="0" width="600" height="20" fill="#d6d3d1"/>'
+    l1 = V(ox, oy, -6, 8); l2 = V(ox, oy, 6, 8)
+    o += f'<line x1="{ox}" y1="{oy}" x2="{l1[0]}" y2="{max(l1[1],20)}" stroke="#475569" stroke-width="2"/><line x1="{ox}" y1="{oy}" x2="{l2[0]}" y2="{max(l2[1],20)}" stroke="#475569" stroke-width="2"/>'
+    o += f'<path d="M{ox-18},{oy+4} q18,-26 36,0 z" fill="#fde68a" stroke="#a16207" stroke-width="2"/>'
+    o += pijl(ox, oy, *V(ox, oy, 0, -6), PAARS_) + lbl(ox + 8, oy + 6 * HK - 4, 'Fz', PAARS_) + punt(ox, oy, INK, 4)
+    if opl:
+        pk = V(ox, oy, 0, 6); a1 = V(ox, oy, -2.25, 3); a2 = V(ox, oy, 2.25, 3)
+        o += lijn(*pk, *a1, '#94a3b8', 1.4, '4 4') + lijn(*pk, *a2, '#94a3b8', 1.4, '4 4')
+        o += pijl(ox, oy, *pk, R) + lbl(ox + 8, pk[1] + 4, 'Fk', R)
+        o += pijl(ox, oy, *a1, B) + pijl(ox, oy, *a2, G) + lbl(a1[0] - 8, a1[1] + 14, 'F₁', B, 'end') + lbl(a2[0] + 8, a2[1] + 14, 'F₂', G)
+    o += schaalbalk(440, 320, '≙ 10 N')
+    return svg(o, w, h)
+PAARS_ = '#7c3aed'
+
 # ---------- tekst ----------
 lesdoelen = '''<p>Na dit hoofdstuk kan je:</p><ul class="doelen">
 <li>het <b>statisch</b> en <b>dynamisch effect</b> van een kracht herkennen en noteren in concrete situaties;</li>
@@ -234,17 +343,30 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', 'F<sub>r</sub> = 12 000 N − 10 000 N = 2000 N omhoog'), ('b', 'F<sub>r</sub> = 800 N − 800 N = 0 N: evenwicht'), ('c', 'F<sub>r</sub> = 7500 N − 6000 N = 1500 N naar achter')], 'Trek af en neem de zin van de grootste kracht.')}
 {oef('opl_8', 8, 'Touwtrekken', 'Team A trekt met 4 kinderen van elk 150 N naar links. Team B trekt met 3 kinderen van elk 180 N naar rechts. Bereken F<sub>r</sub> op het touw. Welk team wint?', [
   ('Team A', '4 · 150 N = 600 N naar links'), ('Team B', '3 · 180 N = 540 N naar rechts'), ('F<sub>r</sub>', '600 N − 540 N = 60 N naar links')], 'F<sub>r</sub> = 60 N naar links: team A wint.')}
-{oef('opl_9', 9, 'Loodrechte krachten', 'F₁ = 40 N werkt horizontaal naar rechts, F₂ = 30 N verticaal naar boven, in hetzelfde punt. Construeer F<sub>r</sub> met de parallellogrammethode (1 cm ≙ 10 N). Meet F<sub>r</sub> en controleer met de stelling van Pythagoras.', [
-  ('Constructie', 'De diagonaal van de rechthoek (4,0 cm × 3,0 cm) is 5,0 cm lang.'), ('Pythagoras', 'F<sub>r</sub> = √(40² + 30²) = √2500 = 50 N')], 'F<sub>r</sub> = 50 N, schuin naar rechtsboven.')}
-{oef('opl_10', 10, 'Schuine krachten', 'Twee krachten van elk 50 N werken in hetzelfde punt. De hoek tussen beide is 60°. Construeer F<sub>r</sub> met de parallellogrammethode (1 cm ≙ 10 N) en meet de grootte.', [
-  ('Constructie', 'Het parallellogram is een ruit. De diagonaal meet ongeveer 8,7 cm.'), ('Controle', 'F<sub>r</sub> ligt tussen 0 N en 100 N en precies in het midden tussen beide krachten (30° met elk).')], 'F<sub>r</sub> ≈ 87 N')}
-{oef('opl_11', 11, 'Ontbinden', 'Een kracht van 60 N werkt schuin naar rechtsboven, onder 45° met de horizontale. Ontbind de kracht in een horizontale en een verticale component (1 cm ≙ 10 N). Meet beide componenten en controleer met Pythagoras.', [
-  ('Constructie', 'F = 6,0 cm onder 45°. Hulplijnen vanuit de kop: beide componenten meten ongeveer 4,2 cm.'), ('Grootte', 'F<sub>x</sub> ≈ F<sub>y</sub> ≈ 42 N'), ('Controle', '√(42² + 42²) ≈ 59 N ≈ 60 N')], 'F<sub>x</sub> ≈ 42 N en F<sub>y</sub> ≈ 42 N: onder 45° zijn beide componenten even groot.')}
-{oef('opl_12', 12, 'Traagheid uitleggen', 'Leg telkens uit met het begrip traagheid.<ol class="deelvragen" type="a"><li>Waarom draag je een gordel in de auto?</li><li>Waarom kan je een tafelkleed snel wegtrekken zonder dat de borden vallen?</li><li>Waarom is een volle winkelkar moeilijker te stoppen dan een lege?</li></ol>', [
+{oef_fig('opl_9', 9, 'Loodrechte krachten', 'Twee kinderen trekken een slee over het ijs. Je ziet de slee van boven. Teken op de figuur met lat en geodriehoek. Begin elke pijl in het aangrijpingspunt.<ol class="deelvragen" type="a"><li>Lees de grootte van F₁ en F₂ af met de schaal.</li><li>Construeer de resulterende kracht met de parallellogrammethode.</li><li>Meet de resulterende kracht en controleer met de stelling van Pythagoras.</li></ol>', f_lood(False), [
+  ('a', 'F₁: 8 hokjes · 5 N = 40 N. F₂: 6 hokjes · 5 N = 30 N.'), ('b', 'Hulplijnen vanaf de kop van elke kracht, evenwijdig met de andere kracht. De diagonaal vanuit het aangrijpingspunt is F<sub>r</sub>.'),
+  ('c', 'F<sub>r</sub> = 10 hokjes · 5 N = 50 N. Pythagoras: √(40² + 30²) = √2500 = 50 N.')], 'F<sub>r</sub> = 50 N, schuin tussen beide krachten in.', f_lood(True))}
+{oef_fig('opl_10', 10, 'Welke hoek geeft de grootste resulterende kracht?', 'Op elke tekening werken twee krachten van 50 N op hetzelfde punt. Alleen de hoek tussen de krachten verschilt. Teken op de figuur met lat en geodriehoek. Begin elke pijl in het aangrijpingspunt.<ol class="deelvragen" type="a"><li>Construeer telkens de resulterende kracht.</li><li>Meet telkens de grootte van de resulterende kracht.</li><li>Vul aan: hoe groter de hoek tussen de krachten, hoe … de resulterende kracht.</li><li>Bij welke hoek is de resulterende kracht 0 N? Hoe noem je die situatie?</li></ol>', f_sit(False), [
+  ('a', 'F<sub>r</sub> ≈ 9 hokjes ≙ 89 N'), ('b', 'F<sub>r</sub> ≈ 7,1 hokjes ≙ 71 N'), ('c', 'F<sub>r</sub> ≈ 4,5 hokjes ≙ 45 N'), ('d', 'F<sub>r</sub> = 0 N'),
+  ('Besluit', 'hoe groter de hoek, hoe kleiner de resulterende kracht. Bij 180° en even grote krachten is F<sub>r</sub> = 0 N: evenwicht.')], 'Twee krachten van 50 N geven samen hoogstens 100 N (hoek 0°) en minstens 0 N (hoek 180°).', f_sit(True))}
+{oef_fig('opl_11', 11, 'Twee sleepboten', 'Twee sleepboten trekken een vrachtschip de haven uit. Je ziet het schip van boven. Teken op de figuur met lat en geodriehoek. Begin elke pijl in het aangrijpingspunt.<ol class="deelvragen" type="a"><li>Lees de grootte van F₁ en F₂ af.</li><li>Construeer de resulterende kracht en bepaal haar grootte.</li><li>In welke richting vaart het schip weg?</li><li>Waarom is de resulterende kracht kleiner dan 5000 N + 5000 N?</li></ol>', f_boten(False), [
+  ('a', 'F₁ en F₂ zijn elk 5 hokjes lang (schuin: tel 4 hokjes opzij en 3 omhoog of omlaag, en meet): 5 · 1000 N = 5000 N.'), ('b', 'F<sub>r</sub> = 8 hokjes ≙ 8000 N, horizontaal naar rechts.'),
+  ('c', 'rechtdoor, in de richting van F<sub>r</sub>: de dwarse delen van F₁ en F₂ heffen elkaar op.'), ('d', 'de krachten staan onder een hoek. Alleen bij dezelfde richting en zin mag je de groottes optellen.')], 'F<sub>r</sub> = 8000 N, recht vooruit.', f_boten(True))}
+{oef_fig('opl_12', 12, 'Ontbinden langs schuine richtingen', 'Ontbind de kracht F volgens de richtingen a en b. Die richtingen staan niet loodrecht op elkaar. Teken op de figuur met lat en geodriehoek. Begin elke pijl in het aangrijpingspunt.<ol class="deelvragen" type="a"><li>Teken vanaf de kop van F hulplijnen evenwijdig met a en met b.</li><li>Teken de componenten F<sub>a</sub> en F<sub>b</sub> vanuit het aangrijpingspunt tot de snijpunten.</li><li>Meet de componenten en zet om met de schaal.</li></ol>', f_ontb_schuin(False), [
+  ('a', 'de hulplijn evenwijdig met b snijdt a; de hulplijn evenwijdig met a snijdt b.'), ('b', 'F<sub>a</sub> loopt langs a, F<sub>b</sub> langs b, allebei vanuit het aangrijpingspunt.'),
+  ('c', 'F<sub>a</sub> = 4 hokjes ≙ 20 N; F<sub>b</sub> ≈ 4,5 hokjes ≙ 22 N.')], 'F<sub>a</sub> ≈ 20 N en F<sub>b</sub> ≈ 22 N. Samen hebben ze hetzelfde effect als F (≈ 36 N).', f_ontb_schuin(True))}
+{oef_fig('opl_13', 13, 'Een bolderkar trekken', 'Een kind trekt een bolderkar met een kracht van 120 N langs het touw. <ol class="deelvragen" type="a"><li>Kies zelf een schaal, zodat de pijl 4 à 6 cm lang wordt (1 hokje = 0,5 cm). Noteer je schaal.</li><li>Teken de trekkracht in punt A, langs het touw.</li><li>Ontbind de trekkracht in een horizontale en een verticale component. Meet ze en zet om met je schaal.</li><li>Welke component trekt de kar vooruit? Wat doet de andere component?</li></ol>', f_bolder(False), [
+  ('a', 'bv. 1 cm ≙ 20 N: de pijl wordt 120 : 20 = 6,0 cm (12 hokjes). Of 1 cm ≙ 30 N: 4,0 cm.'), ('b', 'de pijl begint in A en ligt op het touw.'),
+  ('c', 'F<sub>x</sub> ≈ 96 N (4,8 cm bij 1 cm ≙ 20 N) en F<sub>y</sub> ≈ 72 N (3,6 cm).'), ('d', 'F<sub>x</sub> trekt de kar vooruit. F<sub>y</sub> tilt de voorkant een beetje op.')], 'F<sub>x</sub> ≈ 96 N vooruit en F<sub>y</sub> ≈ 72 N omhoog. Controle: √(96² + 72²) = 120 N.', f_bolder(True))}
+{oef_fig('opl_14', 14, 'Een lamp aan twee kabels', 'Een lamp hangt stil aan twee kabels. De zwaartekracht op de lamp is getekend. Teken op de figuur met lat en geodriehoek. Begin elke pijl in het aangrijpingspunt.<ol class="deelvragen" type="a"><li>De lamp hangt stil. Hoe groot is dan de resulterende kracht op de lamp?</li><li>Teken de kracht F<sub>k</sub> die de twee kabels <b>samen</b> op de lamp uitoefenen.</li><li>Ontbind F<sub>k</sub> volgens de richtingen van de twee kabels.</li><li>Hoe groot is de kracht in elke kabel?</li><li>Samen trekken de kabels harder dan 60 N. Hoe komt dat?</li></ol>', f_lamp(False), [
+  ('a', 'de lamp hangt stil: F<sub>r</sub> = 0 N.'), ('b', 'F<sub>k</sub> heft F<sub>z</sub> op: 60 N (6 hokjes) verticaal omhoog, in hetzelfde punt.'),
+  ('c', 'hulplijnen vanaf de kop van F<sub>k</sub>, evenwijdig met de kabels.'), ('d', 'elke component is ongeveer 3,75 hokjes lang ≙ ongeveer 38 N.'),
+  ('e', 'de kabels trekken schuin. Een deel van hun kracht trekt opzij, en die delen heffen elkaar op. Alleen het verticale deel draagt de lamp.')], 'Elke kabel trekt met ongeveer 38 N. Hoe vlakker de kabels hangen, hoe groter die kracht.', f_lamp(True))}
+{oef('opl_15', 15, 'Traagheid uitleggen', 'Leg telkens uit met het begrip traagheid.<ol class="deelvragen" type="a"><li>Waarom draag je een gordel in de auto?</li><li>Waarom kan je een tafelkleed snel wegtrekken zonder dat de borden vallen?</li><li>Waarom is een volle winkelkar moeilijker te stoppen dan een lege?</li></ol>', [
   ('a', 'Remt de auto plots, dan wil je lichaam even snel verder bewegen. De gordel houdt je tegen.'), ('b', 'De borden willen blijven stilstaan. Trek je snel, dan hebben ze geen tijd om mee te bewegen.'), ('c', 'De volle kar heeft een grotere massa, dus een grotere traagheid.')], 'Traagheid: een voorwerp wil blijven doen wat het deed.')}
-{oef('opl_13', 13, 'Wat gebeurt er met de snelheid?', 'Bepaal telkens F<sub>r</sub> (grootte en zin). Zeg dan of de snelheid toeneemt, afneemt of gelijk blijft.<ol class="deelvragen" type="a"><li>Een auto rijdt rechtdoor. De motorkracht is 2000 N naar voor, de wrijving 2000 N naar achter.</li><li>Een fietser stopt met trappen. Alleen de wrijving van 30 N naar achter werkt nog.</li><li>Een slee staat stil. Een kind trekt met 40 N naar voor, de wrijving is 15 N.</li><li>Een ruimtesonde vliegt ver in de ruimte met uitgeschakelde motor.</li></ol>', [
+{oef('opl_16', 16, 'Wat gebeurt er met de snelheid?', 'Bepaal telkens F<sub>r</sub> (grootte en zin). Zeg dan of de snelheid toeneemt, afneemt of gelijk blijft.<ol class="deelvragen" type="a"><li>Een auto rijdt rechtdoor. De motorkracht is 2000 N naar voor, de wrijving 2000 N naar achter.</li><li>Een fietser stopt met trappen. Alleen de wrijving van 30 N naar achter werkt nog.</li><li>Een slee staat stil. Een kind trekt met 40 N naar voor, de wrijving is 15 N.</li><li>Een ruimtesonde vliegt ver in de ruimte met uitgeschakelde motor.</li></ol>', [
   ('a', 'F<sub>r</sub> = 0 → snelheid blijft gelijk (ERB).'), ('b', 'F<sub>r</sub> = 30 N naar achter, tegen de beweging → snelheid neemt af.'), ('c', 'F<sub>r</sub> = 40 N − 15 N = 25 N naar voor → de slee begint te bewegen, de snelheid neemt toe.'), ('d', 'F<sub>r</sub> ≈ 0 → de sonde vliegt even snel rechtdoor.')], 'Vergelijk altijd de zin van F<sub>r</sub> met de zin van de beweging.')}
-{oef('opl_14', 14, 'Juist of fout?', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>Een voorwerp dat beweegt, heeft altijd een kracht nodig om te blijven bewegen.</li><li>Als F<sub>r</sub> = 0, dan staat het voorwerp zeker stil.</li><li>Een bal die je weggooit, krijgt een kracht mee van je hand.</li><li>Hoe groter de massa, hoe groter de traagheid.</li></ol>', [
+{oef('opl_17', 17, 'Juist of fout?', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>Een voorwerp dat beweegt, heeft altijd een kracht nodig om te blijven bewegen.</li><li>Als F<sub>r</sub> = 0, dan staat het voorwerp zeker stil.</li><li>Een bal die je weggooit, krijgt een kracht mee van je hand.</li><li>Hoe groter de massa, hoe groter de traagheid.</li></ol>', [
   ('a', 'Fout: om te blijven bewegen is geen kracht nodig. Een kracht is nodig om de snelheid te veranderen.'), ('b', 'Fout: het voorwerp staat stil óf beweegt even snel rechtdoor.'), ('c', 'Fout: de kracht van je hand bestaat alleen zolang je de bal raakt.'), ('d', 'Juist.')], 'Alleen d is juist.')}
 {tool('krachten-beweging.html#s7', 'Extra oefenen in de tool')}'''
 
