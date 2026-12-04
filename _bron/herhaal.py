@@ -7,7 +7,7 @@ Draai dit NA _bron/aso/bouw_3aso.py en _bron/ev/potentiaal.py: die maken bestand
 
 Per tool (DATA):
   vk   lijst met voorkennis (HTML), of None als de tool al een vak Voorkennis heeft
-  wjn  drie korte vragen over vorige lessen: (vraag, [opties], index juist, uitleg)
+  wjn  drie vragen over vorige lessen: (vraag, [opties], index juist, uitleg). Zie WJN onderaan: haalbaar, moeilijker en nodig, ander hoofdstuk.
   vs   voorspelvragen: (kopteksttekst, vraag, [opties], index juist, uitleg)
        Het vak komt net onder de kop (h2/h3/h4) waarvan de tekst begint met kopteksttekst.
 Het blok wordt in de browser onder de lesdoelen gezet (of onder de titel).
@@ -281,6 +281,157 @@ JS = r'''<script>
 })();
 </script>'''
 
+
+
+# ---------- 'Weet je nog?' (december 2026): vervangt de vroegere vragen hierboven ----------
+# Per tool drie vragen, met een bedoeling:
+#   1. haalbaar: de meeste leerlingen kennen het (succeservaring, maar geen weggever);
+#   2. moeilijker en nodig voor de nieuwe leerstof: vaak een typische fout of een omzetting;
+#   3. "Uit een ander hoofdstuk": gespreide herhaling van iets wat verder terug ligt.
+# Zo voelen leerlingen dat ze iets kennen, zonder een vals gevoel van beheersing.
+A = 'Uit een ander hoofdstuk: '
+WJN = {
+ 'optica': [
+  ('Hoeveel graden is een rechte hoek?', ['90°', '180°', '45°'], 0, 'Een rechte hoek is 90°. De normaal staat onder 90° op het oppervlak.'),
+  ('Een lichtstraal maakt een hoek van 35° met een spiegel. Hoe groot is de hoek met de loodlijn op de spiegel?', ['55°', '35°', '145°'], 0, '90° − 35° = 55°. In de optica meet je hoeken altijd vanaf de normaal, niet vanaf de spiegel.'),
+  ('Je ziet een boek op tafel. Hoe komt het licht in je oog?', ['Het boek weerkaatst licht van een lichtbron naar je oog.', 'Je ogen zenden licht uit naar het boek.', 'Het boek geeft zelf licht.'], 0, 'Je ziet een voorwerp doordat er licht van dat voorwerp in je oog komt. Je ogen zenden geen licht uit.')],
+ 'rekenen-fysica': [
+  ('Hoeveel m is 15 cm?', ['0,15 m', '1,5 m', '150 m'], 0, '1 m = 100 cm, dus deel door 100: 0,15 m.'),
+  ('Hoeveel is 3,0 · 10⁸ : 10³?', ['3,0 · 10⁵', '3,0 · 10¹¹', '0,3 · 10⁸'], 0, 'Bij delen trek je de exponenten af: 10⁸ : 10³ = 10⁵.'),
+  (A + 'een lichtstraal valt onder 30° met de normaal op een spiegel. Hoe groot is de terugkaatsingshoek?', ['30°', '60°', '90°'], 0, 'Hoek van inval = hoek van terugkaatsing, allebei gemeten vanaf de normaal.')],
+ 'rekenen-fysica-3aso': [
+  ('Hoeveel m is 15 cm?', ['0,15 m', '1,5 m', '150 m'], 0, '1 m = 100 cm, dus deel door 100: 0,15 m.'),
+  ('Hoeveel is 3,0 · 10⁸ : 10³?', ['3,0 · 10⁵', '3,0 · 10¹¹', '0,3 · 10⁸'], 0, 'Bij delen trek je de exponenten af: 10⁸ : 10³ = 10⁵.'),
+  ('Wiskunde: los op: 4 · x = 20.', ['x = 5', 'x = 16', 'x = 80'], 0, 'Deel beide kanten door 4. Zo vorm je straks ook formules om.')],
+ 'krachten-construeren': [
+  ('Schaal: 1 cm ≙ 20 N. Hoe lang teken je een kracht van 70 N?', ['3,5 cm', '7 cm', '1,4 cm'], 0, '70 : 20 = 3,5 cm.'),
+  ('Twee krachten van 30 N en 40 N werken op hetzelfde punt, in tegengestelde zin. Hoe groot is de resulterende kracht?', ['10 N', '70 N', '50 N'], 0, 'Op één lijn in tegengestelde zin trek je af: 40 − 30 = 10 N. 50 N geldt alleen als ze loodrecht op elkaar staan.'),
+  (A + 'hoeveel m is 0,045 km?', ['45 m', '4,5 m', '450 m'], 0, '1 km = 1000 m, dus maal 1000: 45 m.')],
+ 'krachten-beweging': [
+  ('Twee krachten van 3 N en 4 N staan loodrecht op elkaar. Hoe groot is de resulterende kracht?', ['5 N', '7 N', '1 N'], 0, 'Loodrecht: stelling van Pythagoras. √(3² + 4²) = 5 N.'),
+  ('Een kracht van 60 N wijst schuin omhoog, onder 30° met de horizontale. Welke component is het grootst?', ['de horizontale', 'de verticale', 'ze zijn even groot'], 0, 'De kracht ligt dichter bij de horizontale, dus de horizontale component is het grootst (52 N tegen 30 N).'),
+  (A + 'waarom lijkt een rietje in een glas water geknakt?', ['Licht breekt als het van water naar lucht gaat.', 'Het water duwt het rietje krom.', 'Licht weerkaatst op het water.'], 0, 'Licht breekt aan het scheidingsoppervlak. Je ogen volgen de stralen terug in een rechte lijn.')],
+ 'krachten-beweging-3aso': [
+  ('Hoeveel kg is 350 g?', ['0,35 kg', '3,5 kg', '35 kg'], 0, '1 kg = 1000 g, dus deel door 1000.'),
+  ('Op een kaart is 1 cm ≙ 50 m. Hoe lang is een weg van 4,5 cm op de kaart?', ['225 m', '45 m', '90 m'], 0, '4,5 · 50 = 225 m. Met een schaal teken je straks ook krachten.'),
+  ('Een astronaut gaat naar de maan. Wat blijft gelijk?', ['zijn massa', 'zijn gewicht', 'zijn massa en zijn gewicht'], 0, 'Massa is de hoeveelheid stof: die blijft gelijk. De zwaartekracht op de maan is kleiner.')],
+ 'krachten': [
+  ('Hoeveel N is 2,5 kN?', ['2500 N', '250 N', '25 N'], 0, 'k = kilo = 1000.'),
+  ('Een tram rijdt aan constante snelheid rechtdoor. Wat weet je over de krachten op de tram?', ['De resulterende kracht is 0 N.', 'De trekkracht is groter dan de wrijving.', 'Er werkt geen enkele kracht.'], 0, 'Constante snelheid = geen verandering van beweging, dus F<sub>r</sub> = 0 N. Trekkracht en wrijving zijn even groot.'),
+  (A + 'een voorwerp staat tussen F en 2F voor een bolle lens. Wat voor beeld krijg je?', ['vergroot en omgekeerd', 'verkleind en omgekeerd', 'vergroot en rechtop'], 0, 'Tussen F en 2F: een reëel beeld voorbij 2F, vergroot en omgekeerd (zoals een beamer).')],
+ 'krachten-3aso': [
+  ('Op een doos werken 20 N naar links en 35 N naar rechts. Hoe groot is de resulterende kracht?', ['15 N naar rechts', '55 N naar rechts', '15 N naar links'], 0, 'Tegengestelde zin: aftrekken. De grootste kracht bepaalt de zin.'),
+  ('Een auto rijdt rechtdoor aan constante snelheid. Hoe groot is de resulterende kracht?', ['0 N', 'groter dan 0 N, in de rijzin', 'dat hangt af van de snelheid'], 0, 'Traagheid: bij constante snelheid is F<sub>r</sub> = 0 N. Je hebt geen resulterende kracht nodig om te blijven bewegen.'),
+  (A + 'hoe schrijf je 0,004 in wetenschappelijke notatie?', ['4 · 10⁻³', '4 · 10³', '0,4 · 10⁻²'], 0, 'Eén cijfer voor de komma. De komma schuift 3 plaatsen naar rechts: 10⁻³.')],
+ 'snelheid-afgelegde-weg': [
+  ('Een bal rolt zonder wrijving over een vlakke vloer. Wat doet zijn snelheid?', ['Die blijft gelijk.', 'Die daalt tot 0.', 'Die stijgt.'], 0, 'Geen resulterende kracht, dus geen verandering van snelheid: een eenparige beweging.'),
+  ('Hoeveel m/s is 36 km/h?', ['10 m/s', '36 m/s', '129,6 m/s'], 0, 'Van km/h naar m/s deel je door 3,6.'),
+  (A + 'een veer met k = 200 N/m rekt 5 cm uit. Hoe groot is de veerkracht?', ['10 N', '1000 N', '40 N'], 0, 'Eerst omzetten: 5 cm = 0,05 m. F = 200 · 0,05 = 10 N.')],
+ 'snelheid-3aso': [
+  ('Hoeveel s is 2,5 min?', ['150 s', '25 s', '250 s'], 0, '1 min = 60 s, dus 2,5 · 60 = 150 s.'),
+  ('Een bal rolt zonder wrijving over een vlakke vloer. Wat doet zijn snelheid?', ['Die blijft gelijk.', 'Die daalt tot 0.', 'Die stijgt.'], 0, 'Geen resulterende kracht, dus geen verandering van snelheid: een eenparige beweging.'),
+  (A + 'een veer rekt 2 cm uit bij 4 N. Hoeveel rekt ze uit bij 10 N?', ['5 cm', '8 cm', '20 cm'], 0, 'Per 2 N rekt ze 1 cm uit. 10 N geeft 5 cm: recht evenredig.')],
+ 'druk': [
+  ('Een rugzak heeft een massa van 8,0 kg. Hoe groot is de zwaartekracht? (g = 9,81 N/kg)', ['78 N', '8,0 N', '0,82 N'], 0, 'F<sub>z</sub> = m · g = 8,0 · 9,81 = 78 N.'),
+  ('Hoeveel m² is 25 cm²?', ['0,0025 m²', '0,25 m²', '0,025 m²'], 0, '1 m² = 10 000 cm² (100 · 100). 25 : 10 000 = 0,0025 m². Een typische fout bij druk!'),
+  (A + 'een fietser legt 300 m af in 1 min. Hoe groot is zijn snelheid?', ['5 m/s', '300 m/s', '18 m/s'], 0, 'Eerst 1 min = 60 s. v = 300 : 60 = 5 m/s (dat is 18 km/h).')],
+ 'energie-vermogen': [
+  ('Je tilt een doos van 5,0 kg op aan constante snelheid. Hoe groot is de kracht die je uitoefent? (g = 9,81 N/kg)', ['49 N', '5,0 N', '98 N'], 0, 'Constante snelheid: je kracht is even groot als de zwaartekracht, 5,0 · 9,81 = 49 N.'),
+  ('Een ijzeren en een houten blok hebben hetzelfde volume en zijn helemaal onder water. Op welk blok werkt de grootste archimedeskracht?', ['even groot', 'op het ijzeren blok', 'op het houten blok'], 0, 'De archimedeskracht hangt af van het verplaatste volume vloeistof, niet van het materiaal.'),
+  (A + 'een auto rijdt 90 km/h. Hoeveel m legt hij af in 10 s?', ['250 m', '900 m', '25 m'], 0, '90 km/h = 25 m/s. Δx = 25 · 10 = 250 m.')],
+ 'warmte-gassen': [
+  ('Een lamp krijgt 60 J en geeft 6 J licht. Hoe groot is het rendement?', ['10 %', '90 %', '54 %'], 0, 'η = nuttig / toegevoerd = 6 / 60 = 0,10 = 10 %.'),
+  ('Een bal van 0,50 kg valt van 2,0 m hoog. Hoeveel gravitationele energie wordt omgezet? (g = 9,81 N/kg)', ['9,8 J', '1,0 J', '98 J'], 0, 'E<sub>g</sub> = m · g · h = 0,50 · 9,81 · 2,0 = 9,8 J.'),
+  (A + 'hoe groot is de druk van het water op 2,0 m diepte? (ρ = 1000 kg/m³, g = 9,81 N/kg)', ['19 620 Pa', '2000 Pa', '19,6 Pa'], 0, 'p = ρ · g · h = 1000 · 9,81 · 2,0 = 19 620 Pa.')],
+ 'elektriciteit': [
+  ('Hoe verschilt een Na⁺-ion van een natriumatoom?', ['Het ion heeft één elektron minder.', 'Het ion heeft één proton meer.', 'Het ion heeft één neutron minder.'], 0, 'Bij ionvorming veranderen alleen de elektronen. Ook bij elektrische lading draait alles om elektronen.'),
+  ('Een waterkoker van 2000 W staat 3,0 min aan. Hoeveel energie zet hij om?', ['360 000 J', '6000 J', '667 J'], 0, 'Eerst 3,0 min = 180 s. E = P · Δt = 2000 · 180 = 360 000 J.'),
+  (A + 'waarom stijgt de temperatuur niet terwijl ijs smelt?', ['De warmte maakt de deeltjes los van elkaar.', 'Het ijs neemt geen warmte op.', 'De warmte gaat verloren naar de lucht.'], 0, 'Tijdens het smelten gaat de warmte naar het losmaken van de deeltjes (latente warmte).')],
+ 'ladingen': [
+  ('In welke eenheid meet je lading?', ['coulomb (C)', 'ampère (A)', 'volt (V)'], 0, 'Lading meet je in coulomb. Ampère is de eenheid van stroomsterkte.'),
+  ('Een metalen bol is positief geladen. Wat is er gebeurd?', ['Hij heeft elektronen verloren.', 'Hij heeft protonen gekregen.', 'Hij heeft elektronen gekregen.'], 0, 'Protonen zitten vast in de kernen. Alleen elektronen verplaatsen: een tekort aan elektronen geeft een positieve lading.'),
+  (A + 'een gas wordt in een gesloten fles opgewarmd. Wat gebeurt er met de druk?', ['Die stijgt.', 'Die daalt.', 'Die blijft gelijk.'], 0, 'De deeltjes bewegen sneller en botsen vaker en harder tegen de wand.')],
+ 'elektrostatica': [
+  ('Waarom kunnen elektronen in een metaal bewegen, maar in plastic niet?', ['Een metaal heeft vrije elektronen.', 'In plastic zitten geen elektronen.', 'Plastic heeft vrije protonen.'], 0, 'In een geleider zijn de buitenste elektronen vrij. In een isolator zitten ze vast.'),
+  ('Een geladen geleider raakt de aarde. Wat gebeurt er?', ['Elektronen stromen van of naar de aarde tot de geleider neutraal is.', 'Protonen stromen naar de aarde.', 'Er gebeurt niets, want de aarde is neutraal.'], 0, 'De aarde is zo groot dat ze elektronen kan opnemen of afgeven zonder zelf merkbaar geladen te worden.'),
+  (A + 'een lamp van 60 W brandt 2,0 h. Hoeveel energie is dat in kWh?', ['0,12 kWh', '120 kWh', '30 kWh'], 0, 'E = P · Δt = 0,060 kW · 2,0 h = 0,12 kWh.')],
+ 'krachten-op-ladingen': [
+  ('Hoeveel C is 3,2 nC?', ['3,2 · 10⁻⁹ C', '3,2 · 10⁻⁶ C', '3,2 · 10⁻³ C'], 0, 'n = nano = 10⁻⁹. µ = 10⁻⁶, m = 10⁻³.'),
+  ('Een kracht van 10 N maakt een hoek van 30° met de x-as. Hoe groot is de x-component?', ['8,7 N', '5,0 N', '10 N'], 0, 'F<sub>x</sub> = F · cos 30° = 8,7 N. Bij twee of drie ladingen ontbind je zo de krachten.'),
+  (A + 'twee krachten van 3,0 N en 4,0 N staan loodrecht op elkaar. Hoe groot is de resulterende kracht?', ['5,0 N', '7,0 N', '1,0 N'], 0, 'Pythagoras: √(3,0² + 4,0²) = 5,0 N.')],
+ 'elektrisch-veld': [
+  ('Twee negatieve ladingen liggen dicht bij elkaar. Wat doen ze?', ['Ze stoten elkaar af.', 'Ze trekken elkaar aan.', 'Ze oefenen geen kracht uit.'], 0, 'Gelijke ladingen stoten elkaar af.'),
+  ('De afstand tussen twee ladingen wordt drie keer zo groot. Wat gebeurt er met de coulombkracht?', ['Ze wordt 9 keer zo klein.', 'Ze wordt 3 keer zo klein.', 'Ze wordt 9 keer zo groot.'], 0, 'F is omgekeerd evenredig met r²: 3² = 9 keer kleiner. Het veld van een puntlading gedraagt zich net zo.'),
+  (A + 'een astronaut zweeft in een ruimtestation op 400 km hoogte. Hoe groot is de zwaartekracht op hem?', ['bijna even groot als op aarde', '0 N', 'veel groter dan op aarde'], 0, 'Op 400 km is g nog ongeveer 8,7 N/kg. Hij zweeft omdat hij samen met het station valt.')],
+ 'potentiaal': [
+  ('In een homogeen veld van 2000 N/C ligt een lading van 3,0 µC. Hoe groot is de elektrische kracht?', ['6,0 · 10⁻³ N', '6,0 · 10³ N', '667 N'], 0, 'F = Q · E = 3,0 · 10⁻⁶ · 2000 = 6,0 · 10⁻³ N.'),
+  ('Een kracht van 5,0 N verplaatst een voorwerp 2,0 m loodrecht op de kracht. Hoe groot is de arbeid?', ['0 J', '10 J', '2,5 J'], 0, 'Een kracht loodrecht op de verplaatsing levert geen arbeid. Daarom is de potentiaal gelijk langs een equipotentiaalvlak.'),
+  (A + 'een steen van 2,0 kg ligt 3,0 m hoog. Hoeveel gravitationele energie heeft hij? (g = 9,81 N/kg)', ['59 J', '6,0 J', '0,67 J'], 0, 'E<sub>g</sub> = m · g · h = 59 J. De elektrische potentiële energie werkt op dezelfde manier.')],
+ 'schakelingen': [
+  ('Over een weerstand van 40 Ω staat 12 V. Hoe groot is de stroomsterkte?', ['0,30 A', '480 A', '3,3 A'], 0, 'I = U / R = 12 / 40 = 0,30 A.'),
+  ('Twee lampjes staan in serie op 9,0 V. Over het eerste staat 6,0 V. Hoeveel staat er over het tweede?', ['3,0 V', '9,0 V', '6,0 V'], 0, 'In serie verdeelt de spanning zich: 9,0 − 6,0 = 3,0 V.'),
+  (A + 'tussen twee punten staat 5,0 V. Hoeveel energie krijgt een lading van 2,0 C?', ['10 J', '2,5 J', '0,40 J'], 0, 'E = Q · U = 2,0 · 5,0 = 10 J. Spanning is energie per coulomb.')],
+ 'elektromagnetisme': [
+  ('Waar is een veld het sterkst?', ['waar de veldlijnen dicht bij elkaar liggen', 'waar de veldlijnen ver uit elkaar liggen', 'overal even sterk'], 0, 'Dichte veldlijnen = sterk veld. Dat geldt ook voor magnetische velden.'),
+  ('Elektronen bewegen in een draad naar rechts. In welke zin loopt de stroom?', ['naar links', 'naar rechts', 'er loopt geen stroom'], 0, 'De afgesproken stroomzin is die van positieve lading: tegengesteld aan de elektronen. Gebruik die bij de rechterhandregel.'),
+  (A + 'twee weerstanden van 6 Ω staan parallel. Hoe groot is de vervangingsweerstand?', ['3 Ω', '12 Ω', '6 Ω'], 0, '1/R = 1/6 + 1/6 = 2/6, dus R = 3 Ω. Parallel wordt de weerstand kleiner.')],
+ 'kernfysica': [
+  ('C-12 en C-14 zijn isotopen. Wat is het verschil?', ['C-14 heeft 2 neutronen meer.', 'C-14 heeft 2 protonen meer.', 'C-14 heeft 2 elektronen meer.'], 0, 'Isotopen: zelfde aantal protonen, ander aantal neutronen.'),
+  ('Een elektron doorloopt een spanning van 100 V. Hoeveel energie krijgt het?', ['1,6 · 10⁻¹⁷ J', '100 J', '1,6 · 10⁻²¹ J'], 0, 'E = Q · U = 1,60 · 10⁻¹⁹ · 100 = 1,6 · 10⁻¹⁷ J = 100 eV.'),
+  (A + 'twee protonen in een kern liggen maar 2 · 10⁻¹⁵ m uit elkaar. Wat weet je over de coulombkracht tussen hen?', ['Ze is heel groot en afstotend.', 'Ze is heel klein, want protonen zijn klein.', 'Ze is aantrekkend.'], 0, 'Bij zo een kleine r is de afstoting enorm. Er is dus een nog sterkere kracht nodig om de kern bij elkaar te houden.')],
+ # ---- chemie
+ 'chemie-stoffen': [
+  ('Welke drie aggregatietoestanden bestaan er?', ['vast, vloeibaar en gas', 'vast, zacht en hard', 'ijs, water en lucht'], 0, 'Een stof is vast, vloeibaar of gasvormig.'),
+  ('Water verdampt. Wat gebeurt er met de waterdeeltjes zelf?', ['Ze blijven dezelfde deeltjes, maar liggen verder uit elkaar.', 'Ze worden groter.', 'Ze veranderen in luchtdeeltjes.'], 0, 'Bij verdampen verandert alleen de afstand en de beweging van de deeltjes, niet de deeltjes zelf.'),
+  ('Wiskunde: hoeveel mL is 0,25 L?', ['250 mL', '25 mL', '2,5 mL'], 0, '1 L = 1000 mL. In het labo meet je vaak in mL.')],
+ 'chemie-mengsels': [
+  ('Hout verbrandt. Wat voor verschijnsel is dat?', ['een chemisch verschijnsel', 'een fysisch verschijnsel', 'een mengsel'], 0, 'Er ontstaan nieuwe stoffen: as, rook en gassen.'),
+  ('Suiker lost op in thee. Is dat een chemisch verschijnsel?', ['Nee, de suiker is er nog: een fysisch verschijnsel.', 'Ja, want de suiker verdwijnt.', 'Ja, want er ontstaat een nieuwe stof.'], 0, 'De suiker is niet verdwenen: je proeft ze nog. Er ontstaat geen nieuwe stof.'),
+  (A + 'waarom ruik je in het labo nooit rechtstreeks aan een stof?', ['De damp kan giftig of bijtend zijn.', 'Je kan de stof zo vervuilen.', 'Dat is alleen bij vaste stoffen gevaarlijk.'], 0, 'Waaier de geur met je hand naar je neus. Zo adem je maar een klein beetje in.')],
+ 'chemie-scheidingstechnieken': [
+  ('Zand in water is een ...', ['heterogeen mengsel (suspensie)', 'homogeen mengsel (oplossing)', 'zuivere stof'], 0, 'Je ziet de zandkorrels: het is heterogeen.'),
+  ('Zout water is helder. Is het een zuivere stof?', ['Nee, het is een homogeen mengsel.', 'Ja, want je ziet maar één fase.', 'Ja, want water is een zuivere stof.'], 0, 'Helder betekent niet zuiver. Er zitten twee stoffen in: water en zout.'),
+  (A + 'hoe herken je een chemisch verschijnsel?', ['Er ontstaan nieuwe stoffen.', 'De stof verandert van aggregatietoestand.', 'De stof wordt warm.'], 0, 'Smelten of verdampen is fysisch. Alleen bij nieuwe stoffen is het chemisch.')],
+ 'chemie-atoommodellen': [
+  ('Hoe haal je het zout terug uit zout water?', ['indampen', 'filtreren', 'decanteren'], 0, 'Bij indampen verdampt het water en blijft het zout achter.'),
+  ('Je wil alcohol en water scheiden. Welke techniek gebruik je?', ['destilleren', 'filtreren', 'decanteren'], 0, 'Alcohol en water mengen volledig. Ze verschillen wel in kooktemperatuur.'),
+  (A + 'is lucht een zuivere stof of een mengsel?', ['een homogeen mengsel', 'een zuivere stof', 'een heterogeen mengsel'], 0, 'Lucht bestaat uit stikstofgas, zuurstofgas en andere gassen, overal goed gemengd.')],
+ 'chemie-atoombouw': [
+  ('Wat is het symbool van natrium?', ['Na', 'N', 'So'], 0, 'Natrium komt van het Latijnse natrium: Na.'),
+  ('Waarom paste Rutherford het atoommodel aan?', ['Bijna alle alfadeeltjes gingen door goudfolie, maar enkele botsten terug: er is een kleine, zware kern.', 'Hij zag elektronen in schillen.', 'Atomen bleken uit quarks te bestaan.'], 0, 'Een model wordt aangepast als een proef iets toont wat het oude model niet verklaart.'),
+  (A + 'met welke techniek scheid je de kleurstoffen in inkt?', ['chromatografie', 'filtreren', 'indampen'], 0, 'De kleurstoffen bewegen verschillend snel mee met het loopmiddel.')],
+ 'chemie-pse': [
+  ('Een atoom heeft atoomnummer 11. Hoeveel protonen heeft het?', ['11', '23', '12'], 0, 'Atoomnummer = aantal protonen.'),
+  ('Hoeveel valentie-elektronen heeft zwavel (atoomnummer 16)?', ['6', '8', '2'], 0, 'Verdeling over de schillen: 2, 8, 6. De buitenste schil heeft 6 elektronen.'),
+  (A + 'is een zuivere stof altijd een element?', ['Nee, water is een zuivere stof maar geen element.', 'Ja, altijd.', 'Nee, een element is altijd een mengsel.'], 0, 'Een zuivere stof kan enkelvoudig (één soort atomen) of samengesteld zijn.')],
+ 'chemie-ionvorming': [
+  ('Natrium staat in groep I. Hoeveel valentie-elektronen heeft het?', ['1', '11', '8'], 0, 'Het groepsnummer (I tot VIII) geeft het aantal valentie-elektronen.'),
+  ('Hoeveel valentie-elektronen heeft magnesium (atoomnummer 12)?', ['2', '12', '8'], 0, 'Verdeling: 2, 8, 2. Met 2 valentie-elektronen staat magnesium in groep II.'),
+  (A + 'een atoom heeft 20 protonen en 20 neutronen. Wat is het massagetal?', ['40', '20', '60'], 0, 'Massagetal = protonen + neutronen.')],
+ 'chemie-samenstelling': [
+  ('Een natriumatoom geeft 1 elektron af. Welk ion ontstaat?', ['Na⁺', 'Na⁻', 'Na²⁺'], 0, 'Eén elektron (−) minder: het ion is positief.'),
+  ('Welk ion vormt magnesium?', ['Mg²⁺', 'Mg²⁻', 'Mg⁺'], 0, 'Magnesium heeft 2 valentie-elektronen en geeft ze allebei af.'),
+  (A + 'hoe scheid je ijzervijlsel en zand?', ['met een magneet', 'door te filtreren', 'door te destilleren'], 0, 'IJzer is magnetisch, zand niet.')],
+ 'chemie-reactie': [
+  ('Wat betekent de 2 in H₂O?', ['Er zitten 2 waterstofatomen in één molecule.', 'Er zijn 2 moleculen water.', 'Er zitten 2 zuurstofatomen in één molecule.'], 0, 'De index hoort bij het atoom ervoor.'),
+  ('Hoeveel atomen zitten er in 2 CO₂?', ['6', '3', '4'], 0, 'Eén CO₂ heeft 3 atomen. De 2 vooraan (coëfficiënt) geeft 2 moleculen: 6 atomen.'),
+  (A + 'wat is het verschil tussen een atoom en een ion?', ['Een ion heeft meer of minder elektronen dan protonen.', 'Een ion heeft meer protonen.', 'Een ion heeft geen kern.'], 0, 'Een ion is een atoom dat elektronen heeft afgegeven of opgenomen.')],
+ # ---- biologie
+ 'biologie-prikkels': [
+  ('Wat maakt een plant bij fotosynthese?', ['glucose en zuurstofgas', 'water en koolstofdioxide', 'alleen zuurstofgas'], 0, 'Met licht maakt een plant uit water en koolstofdioxide glucose en zuurstofgas.'),
+  ('Een plantencel komt in zout water. Wat gebeurt er?', ['De cel verliest water en krimpt.', 'De cel neemt water op en zwelt.', 'Er gebeurt niets.'], 0, 'Osmose: water gaat naar de kant met de meeste opgeloste stoffen, hier naar buiten.'),
+  ('Uit een ander vak (fysica): waarom zie je een blad groen?', ['Het blad weerkaatst vooral groen licht.', 'Het blad zendt zelf groen licht uit.', 'Het blad neemt alleen groen licht op.'], 0, 'Bladgroen neemt rood en blauw licht op voor de fotosynthese. Groen wordt weerkaatst.')],
+ 'biologie-klieren': [
+  ('Welke receptoren vangen licht op?', ['fotoreceptoren', 'thermoreceptoren', 'mechanoreceptoren'], 0, 'Foto = licht.'),
+  ('Je trekt je hand weg van een hete pan. Wat is hier de effector?', ['de armspier', 'de huid', 'de hersenen'], 0, 'De effector voert de reactie uit: de spier trekt je arm weg. De huid bevat de receptoren.'),
+  (A + 'wat doet de lens in je oog als je naar iets dichtbij kijkt?', ['Ze wordt boller.', 'Ze wordt platter.', 'Ze verandert niet.'], 0, 'Een bollere lens breekt het licht sterker, zodat het beeld scherp op het netvlies valt.')],
+ 'biologie-zenuwstelsel': [
+  ('Hoe heet de stof die een endocriene klier in het bloed afgeeft?', ['een hormoon', 'een enzym', 'zweet'], 0, 'Endocriene klieren geven hormonen af in het bloed.'),
+  ('Waarom komt adrenaline overal in je lichaam terecht?', ['Ze wordt in het bloed afgegeven.', 'Ze gaat via de zenuwen.', 'Alle cellen maken adrenaline.'], 0, 'Het bloed brengt het hormoon overal. Alleen cellen met de juiste receptor reageren.'),
+  (A + 'wat is negatieve feedback?', ['De reactie werkt de verandering tegen.', 'De reactie versterkt de verandering.', 'Er volgt geen reactie.'], 0, 'Zo blijft bv. je lichaamstemperatuur rond 37 °C.')],
+}
+for _k, _w in WJN.items():
+    if _k in DATA: DATA[_k] = dict(DATA[_k], wjn=_w)
 
 def blok(naam):
     d = DATA[naam]
