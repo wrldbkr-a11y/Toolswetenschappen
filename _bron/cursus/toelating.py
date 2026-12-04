@@ -13,7 +13,7 @@ def tgraf(pts, xlab, ylab, xt, yt, xmax, ymax, lijnen=None):
     for kl, reeks, naam in (lijnen or [('#2563eb', pts, '')]):
         o += '<polyline fill="none" stroke="' + kl + '" stroke-width="2.5" points="' + ' '.join(f'{X(a):.0f},{Y(b):.0f}' for a, b in reeks) + '"/>'
         if naam: o += f'<text x="{X(reeks[-1][0]) + 4:.0f}" y="{Y(reeks[-1][1]) + 4:.0f}" font-size="12" font-weight="700" fill="{kl}">{naam}</text>'
-    return '<div style="margin:6px 0">' + svg(o, W, H) + '</div>'
+    return '<figure class="figuur" style="margin:6px 0">' + svg(o, W, H) + '<figcaption></figcaption></figure>'
 TV = {3: [
  ('Hoeveel m/s is 3,6 km/h?', ['1,0 m/s', '3,6 m/s', '13 m/s', '0,36 m/s'], 0, 'Van km/h naar m/s deel je door 3,6. Typische fout: vermenigvuldigen met 3,6 (C).', 'snelheid', 1),
  ('Hoeveel is (2 · 10³) · (3 · 10⁻⁵)?', ['6 · 10⁻²', '6 · 10⁻¹⁵', '5 · 10⁻²', '6 · 10⁸'], 0, 'Getallen vermenigvuldigen (2 · 3 = 6), exponenten optellen (3 − 5 = −2). Typische fout: exponenten vermenigvuldigen (B).', 'zwaartekracht-wrijving-veer', 2),
