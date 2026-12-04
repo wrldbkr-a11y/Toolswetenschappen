@@ -251,9 +251,9 @@ for i, (bron, k, hfst, bestand, eyebrow, titel, intro) in enumerate(PAG):
 ns = laad('schakel_cursus.py', '\nmaak(')
 bestand, eyebrow, titel, intro, doelen, voork, delen, oefs, samenv, toolref = ns['_maak']
 schema, S_, P_, R_ = ns['schema'], ns['S'], ns['P'], ns['R']
-T5 = [oef_opl('Tekenen: een schakelschema', 'Teken het schakelschema: een bron van 12 V, een weerstand R₁ in serie met een paralleldeel van R₂ en R₃. Duid aan waar je een ampèremeter zet om de totale stroom te meten, en waar een voltmeter de spanning over R₁ meet.',
-              [('Schema', 'R₁ na de bron, daarna twee takken naast elkaar met R₂ en R₃, terug naar de bron.'), ('Ampèremeter', 'in serie, in de hoofdleiding (bv. vlak na de bron): daar loopt de totale stroom.'),
-               ('Voltmeter', 'parallel over R₁: de twee aansluitingen links en rechts van R₁.')], 'Ampèremeter in serie, voltmeter parallel.', schema(S_(R_('R1'), P_(R_('R2'), R_('R3'))), '12 V')),
+T5 = [oef_opl('Tekenen: een schakelschema', 'Teken het schakelschema: een bron van 12 V, eerst een paralleldeel van R₁ en R₂, daarna R₃ in serie. Duid aan waar je een ampèremeter zet om alleen de stroom door R₂ te meten, en waar een voltmeter de spanning over R₃ meet.',
+              [('Schema', 'na de bron twee takken naast elkaar met R₁ en R₂; die komen weer samen; daarna R₃, terug naar de bron.'), ('Ampèremeter', 'in serie in de tak van R₂: alleen daar loopt de stroom door R₂.'),
+               ('Voltmeter', 'parallel over R₃: de twee aansluitingen links en rechts van R₃.')], 'Ampèremeter in serie, voltmeter parallel.', schema(S_(P_(R_('R1'), R_('R2')), R_('R3')), '12 V')),
       oef_opl('Tekenen: twee takken met elk twee weerstanden', 'Teken het schakelschema van (R₁ + R₂) // (R₃ + R₄) op 6,0 V. Neem R₁ = R₂ = 10 Ω en R₃ = R₄ = 5,0 Ω, en bereken de substitutieweerstand en de totale stroom.',
               [('Schema', 'twee takken parallel; in de eerste tak R₁ en R₂ na elkaar, in de tweede R₃ en R₄ na elkaar.'), ('Takken', 'R<sub>12</sub> = 20 Ω · R<sub>34</sub> = 10 Ω'),
                ('R<sub>s</sub>', '20 · 10 / 30 = 6,7 Ω'), ('I', '6,0 / 6,7 = 0,90 A')], 'R<sub>s</sub> = 6,7 Ω en I = 0,90 A.', schema(P_(S_(R_('R1', '10 Ω'), R_('R2', '10 Ω')), S_(R_('R3', '5 Ω'), R_('R4', '5 Ω'))), '6 V'))]

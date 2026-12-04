@@ -499,12 +499,12 @@ h2_5 = f'''<p>In een spiegel zie je maar een deel van de ruimte. Dat deel noem j
   ('Samen', 'De spiegel moet dus van halverwege kruin–oog tot halverwege oog–voeten lopen: de helft van je lengte.'),
 ], 'Nee: een spiegel van de helft van je lengte is genoeg, als hij op de juiste hoogte hangt.')}'''
 
-op_w1, opl_w1 = weerk_fig(35, labels=False, opl=False), weerk_fig(35, labels=True, opl=True)
+op_w1, opl_w1 = weerk_fig(55, labels=False, opl=False), weerk_fig(55, labels=True, opl=True)
 op_p1, opl_p1 = potlood_stralen((240, 80), (240, 200), (100, 160), (180, 260), opl=False), potlood_stralen((240, 80), (240, 200), (100, 160), (180, 260))
 op_p2, opl_p2 = potlood_stralen((260, 100), (180, 200), (60, 140), (160, 240), opl=False), potlood_stralen((260, 100), (180, 200), (60, 140), (160, 240))
 op_p3, opl_p3 = potlood_stralen((300, 140), (180, 140), (100, 180), (80, 200), opl=False, merk=False), potlood_stralen((300, 140), (180, 140), (100, 180), (80, 200), merk=False)
 PTS = (('P', (100, 60)), ('Q', (160, 220)), ('R', (60, 140)))
-op_g1, opl_g1 = gezicht_fig((300, 200), punten=PTS, opl=False), gezicht_fig((300, 200), punten=PTS)
+op_g1, opl_g1 = gezicht_fig((240, 150), punten=PTS, opl=False), gezicht_fig((240, 150), punten=PTS)
 PTS2 = (('P', (120, 80)), ('Q', (220, 230)), ('R', (80, 200)))
 op_g2, opl_g2 = gezicht_fig((360, 130), y1=100, y2=160, punten=PTS2, opl=False), gezicht_fig((360, 130), y1=100, y2=160, punten=PTS2)
 
@@ -516,7 +516,7 @@ def zin_pts(O, mx, y1, y2, pts):
     return f"zichtbaar in de spiegel: {', '.join(z) or 'geen'} · niet zichtbaar: {', '.join(nz) or 'geen'}"
 
 h2_oef = f'''{oef_fig('opl_1', 1, 'Weerkaatste straal tekenen', 'Teken de normaal in het invalspunt, meet de invalshoek en teken de weerkaatste straal. Duid i en r aan.', op_w1, [
-  ('Normaal', 'loodlijn op de spiegel in het invalspunt'), ('Invalshoek', 'i = 35°'), ('Weerkaatste straal', 'aan de andere kant van de normaal, r = 35°')], 'i = r = 35°', opl_w1)}
+  ('Normaal', 'loodlijn op de spiegel in het invalspunt'), ('Invalshoek', 'i = 55°'), ('Weerkaatste straal', 'aan de andere kant van de normaal, r = 55°')], 'i = r = 55°', opl_w1)}
 {oef('opl_2', 2, 'Hoeken berekenen', 'Bereken telkens de invalshoek en de weerkaatsingshoek.<ol class="deelvragen" type="a"><li>De invallende straal maakt 25° met de spiegel.</li><li>De invallende en de weerkaatste straal maken samen een hoek van 80°.</li><li>De weerkaatste straal maakt 50° met de spiegel.</li></ol>', [
   ('a', 'i = 90° − 25° = 65°, r = 65°'), ('b', 'i + r = 80° en i = r, dus i = r = 40°'), ('c', 'r = 90° − 50° = 40°, i = 40°')], 'Meet altijd t.o.v. de normaal.')}
 {oef('opl_3', 3, 'Regelmatig of diffuus?', 'Regelmatige of diffuse weerkaatsing? Leg uit met het woord "weerkaatste stralen".<ol class="deelvragen" type="a"><li>een blad papier</li><li>het water van de vijver in het Warandepark als het niet waait</li><li>een glanzende metalen lift in het Atomium</li><li>een witte muur</li></ol>', [
@@ -535,7 +535,7 @@ h2_oef = f'''{oef_fig('opl_1', 1, 'Weerkaatste straal tekenen', 'Teken de normaa
   ('Stralen', 'kies per punt twee invalspunten, teken de normaal, weerkaatst met i = r, verleng achter de spiegel'), ("A'", '2 hokjes achter de spiegel'), ("B'", '8 hokjes achter de spiegel'),
   ('Besluit', 'de punt van het beeld wijst ook naar de spiegel: voor en achter zijn omgewisseld')], "Het beeld wijst naar de spiegel toe, net als het potlood.", opl_p3)}
 {oef_fig('opl_8', 8, 'Gezichtsveld tekenen', 'Teken het gezichtsveld van de spiegel vanuit oogpunt O. Welke punten (P, Q, R) ziet het oog in de spiegel?', op_g1, [
-  ("O'", 'spiegelbeeld van O, even ver achter de spiegel'), ('Randen', "rechten van O' door de uiteinden van de spiegel, verlengd vóór de spiegel"), ('Punten', zin_pts((300, 200), 420, 90, 170, PTS))], 'Alleen punten in het gezichtsveld zie je in de spiegel.', opl_g1)}
+  ("O'", 'spiegelbeeld van O, even ver achter de spiegel'), ('Randen', "rechten van O' door de uiteinden van de spiegel, verlengd vóór de spiegel"), ('Punten', zin_pts((240, 150), 420, 90, 170, PTS))], 'Alleen punten in het gezichtsveld zie je in de spiegel.', opl_g1)}
 {oef_fig('opl_9', 9, 'Gezichtsveld bij een kleinere spiegel', 'Teken het gezichtsveld vanuit O. Welke punten ziet het oog in de spiegel?', op_g2, [
   ("O'", 'spiegelbeeld van O'), ('Randen', "rechten van O' door de uiteinden"), ('Punten', zin_pts((360, 130), 420, 100, 160, PTS2))], 'Een kleinere spiegel geeft een kleiner gezichtsveld.', opl_g2)}
 {oef('opl_10', 10, 'Redeneren: gezichtsveld', 'Leg uit.<ol class="deelvragen" type="a"><li>Wat gebeurt er met het gezichtsveld als je dichter bij de spiegel gaat staan?</li><li>Een chauffeur van een vrachtwagen ziet een fietser naast zich niet. Waarom?</li><li>Waarom hangt er aan een uitrit van een parking soms een spiegel?</li></ol>', [
@@ -772,16 +772,35 @@ maak('cursus-lichtbreking.html', 'Fysica 3de jaar · Thema 1 Optische fenomenen 
 # ================================================================ H4 LENZEN
 S, FH = 20, 3       # 20 px per hokje, brandpuntsafstand 3 hokjes
 XL, YA = 320, 130   # lens en hoofdas
-def lens_fig(v, h=2.0, opl=True, ruitjes=True, labels=True, w=640, H=260, nummers=False):
+def lens_sym():
+    """symbool van een bolle lens: een lijn met een pijlpunt naar buiten aan beide uiteinden"""
+    return lijn(XL, YA - 96, XL, YA + 96, '#1d4ed8', 2.5) + kop(XL, YA - 100, -math.pi / 2, '#1d4ed8', 12) + kop(XL, YA + 100, math.pi / 2, '#1d4ed8', 12)
+def spiegel_svg(code, w=640):
+    """spiegel een figuur links-rechts (licht komt van rechts), maar houd de tekst leesbaar"""
+    import re as _re
+    m = _re.match(r'(<svg[^>]*>)(.*)(</svg>)$', code, _re.S)
+    kop_, binnen, staart = m.groups()
+    teksten = _re.findall(r'<text[^>]*>.*?</text>', binnen, _re.S)
+    zonder = _re.sub(r'<text[^>]*>.*?</text>', '', binnen, flags=_re.S)
+    def flip(tx):
+        tx = _re.sub(r'x="([\d.]+)"', lambda q: f'x="{w - float(q.group(1)):.1f}"', tx, count=1)
+        if 'text-anchor="start"' in tx: return tx.replace('text-anchor="start"', 'text-anchor="end"')
+        if 'text-anchor="end"' in tx: return tx.replace('text-anchor="end"', 'text-anchor="start"')
+        return tx
+    return kop_ + f'<g transform="translate({w},0) scale(-1,1)">' + zonder + '</g>' + ''.join(flip(x) for x in teksten) + staart
+def lens_fig(v, h=2.0, opl=True, ruitjes=True, labels=True, w=640, H=260, nummers=False, extra=None):
     o = ruit(w, H) if ruitjes else ''
     o += lijn(0, YA, w, YA, INK, 1.5)
-    o += f'<path d="M{XL},{YA-100} Q{XL+14},{YA} {XL},{YA+100} Q{XL-14},{YA} {XL},{YA-100}Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2" opacity="0.9"/>'
+    o += lens_sym()
     for k, naam in [(-2, '2F'), (-1, 'F'), (1, "F'"), (2, "2F'")]:
         x = XL + k * FH * S
         o += lijn(x, YA - 5, x, YA + 5, INK, 2) + t(x, YA + 20, naam, INK, 'middle', 12)
     o += punt(XL, YA, INK, 3) + t(XL + 6, YA - 6, 'O', INK, 'start', 11)
     x0, y0 = XL - v * S, YA - h * S
-    o += lijn(x0, YA, x0, y0 + 4, ROOD, 3.5) + kop(x0, y0, -math.pi / 2, ROOD, 13) + t(x0 - 6, y0 - 6, 'V', ROOD, 'end', 13)
+    o += lijn(x0, YA, x0, y0 + (4 if h > 0 else -4), ROOD, 3.5) + kop(x0, y0, -math.pi / 2 if h > 0 else math.pi / 2, ROOD, 13) + t(x0 - 6, y0 - 6 if h > 0 else y0 + 16, 'V', ROOD, 'end', 13)
+    if extra is not None:   # een willekeurige straal vanuit de top van V naar de lens (groen)
+        yh = YA - extra * S
+        o += straal(x0, y0, XL, yh, GROEN, 2)
     if not opl: return svg(o, w, H)
     f = FH * S; vp = v * S; hp = h * S
     xF1, xF2 = XL - f, XL + f
@@ -813,7 +832,13 @@ def lens_fig(v, h=2.0, opl=True, ruitjes=True, labels=True, w=640, H=260, nummer
     else:
         # virtueel beeld: verlengden naar links
         o += lijn(XL, y0, xb, yb, LICHT, 1.3, '4 4') + lijn(XL, YA, xb, yb, LICHT, 1.3, '4 4') + lijn(XL, y3, xb, yb, LICHT, 1.3, '4 4')
-        o += lijn(xb, YA, xb, yb + 4, BLAUW, 3, '6 4') + kop(xb, yb, -math.pi / 2, BLAUW, 13) + t(xb - 8, yb - 4, 'B (virtueel)', BLAUW, 'end', 13)
+        o += lijn(xb, YA, xb, yb + (4 if hb > 0 else -4), BLAUW, 3, '6 4') + kop(xb, yb, -math.pi / 2 if hb > 0 else math.pi / 2, BLAUW, 13) + t(xb - 8, yb - 4, 'B (virtueel)', BLAUW, 'end', 13)
+    if extra is not None:
+        yh = YA - extra * S
+        if b > 0:   # de gebroken straal gaat door de top van het beeld
+            k = (yb - yh) / (xb - XL); o += straal(XL, yh, w, yh + k * (w - XL), GROEN, 2, pos=0.3)
+        else:       # de gebroken straal komt uit de top van het virtuele beeld: verlengde stippelen
+            k = (yh - yb) / (XL - xb); o += lijn(xb, yb, XL, yh, GROEN, 1.3, '4 4') + straal(XL, yh, w, yh + k * (w - XL), GROEN, 2, pos=0.3)
     return svg(o, w, H)
 
 POS = [
@@ -831,7 +856,7 @@ def vergroting_fig():
     v, h = 7.5, 2.0
     f = FH * S; vp, hp = v * S, h * S; b = vp * f / (vp - f); hb = hp * b / vp
     x0, y0, xb, yb = XL - vp, YA - hp, XL + b, YA + hb
-    o = lijn(0, YA, 640, YA, INK, 1.5) + f'<path d="M{XL},{YA-100} Q{XL+14},{YA} {XL},{YA+100} Q{XL-14},{YA} {XL},{YA-100}Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>'
+    o = lijn(0, YA, 640, YA, INK, 1.5) + lens_sym()
     o += f'<path d="M{x0},{YA} L{x0},{y0} L{XL},{YA}Z" fill="{ROOD}" opacity="0.12"/><path d="M{xb},{YA} L{xb},{yb} L{XL},{YA}Z" fill="{BLAUW}" opacity="0.12"/>'
     o += lijn(x0, YA, x0, y0, ROOD, 3.5) + lijn(xb, YA, xb, yb, BLAUW, 3.5) + straal(x0, y0, xb, yb, LICHT, 2)
     o += t(x0 - 8, (YA + y0) / 2, 'V', ROOD, 'end', 14) + t(xb + 8, (YA + yb) / 2 + 4, 'B', BLAUW, 'start', 14)
@@ -848,12 +873,16 @@ h4_doelen = ['in een figuur de <b>drie hoofdstralen</b> tekenen die door een bol
 h4_vk = vk('<b>Lichtbreking</b>: van ijl naar dicht naar de normaal toe, van dicht naar ijl van de normaal weg (hoofdstuk 3).', 'Een <b>virtueel</b> beeld ontstaat waar de <b>verlengden</b> van stralen samenkomen (hoofdstuk 2).', '<b>Convergerende</b> en <b>evenwijdige</b> lichtbundels (hoofdstuk 1).', 'Een formule met een breuk <b>omvormen</b>, bv. a = b / c → b = a · c.')
 
 h4_1 = f'''<p>Een <b>bolle lens</b> (convergerende lens) is in het midden dikker dan aan de rand. Evenwijdige stralen worden door de lens gebroken en komen samen in één punt: het <b>brandpunt</b>.</p>
+<p>In een tekening teken je de lens niet echt. Je gebruikt het <b>symbool van een bolle lens</b>: een rechte lijn met een pijlpunt naar buiten aan beide uiteinden.</p>
+{figuur(svg('<rect width="420" height="150" fill="#fff"/><path d="M110,20 Q140,75 110,130 Q80,75 110,20Z" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>' + t(110, 146, 'de echte lens', INK, 'middle', 12) + lijn(170, 75, 244, 75, INK, 2) + kop(250, 75, 0, INK, 10) + lijn(310, 26, 310, 124, '#1d4ed8', 2.5) + kop(310, 22, -math.pi / 2, '#1d4ed8', 12) + kop(310, 128, math.pi / 2, '#1d4ed8', 12) + t(310, 146, 'het symbool', INK, 'middle', 12), 420, 150), 'Een bolle lens en haar symbool.')}
 <table class="vb"><tr><td>Hoofdas</td><td>de rechte door het midden van de lens, loodrecht op de lens</td></tr>
 <tr><td>Optisch middelpunt O</td><td>het midden van de lens</td></tr>
 <tr><td>Brandpunt F'</td><td>het punt waar stralen evenwijdig met de hoofdas na de lens samenkomen; aan de andere kant ligt F</td></tr>
 <tr><td>Brandpuntsafstand f</td><td>de afstand van O tot F (= de afstand van O tot F')</td></tr></table>
 {kader('De drie hoofdstralen', '<p><b>1.</b> Een straal <b>evenwijdig met de hoofdas</b> gaat na de lens <b>door F\'</b>.<br><b>2.</b> Een straal <b>door O</b> gaat <b>rechtdoor</b>.<br><b>3.</b> Een straal <b>door F</b> gaat na de lens <b>evenwijdig met de hoofdas</b>.</p>')}
 {figuur(fig_hoofd, 'De drie hoofdstralen vanuit de top van het voorwerp V. Waar ze samenkomen, ligt de top van het beeld B.')}
+{kader('Elke straal gaat naar hetzelfde beeldpunt', '<p>Alle stralen die uit één punt van het voorwerp vertrekken, komen na de lens samen in <b>één punt van het beeld</b>. Bij een virtueel beeld komen hun <b>verlengden</b> samen.</p><p>Met twee hoofdstralen vind je dat beeldpunt. Daarna kan je elke andere straal tekenen: na de lens gaat ze door dat beeldpunt.</p>')}
+{figuur(lens_fig(7.5, extra=-1.0), 'Een vierde straal (groen) is geen hoofdstraal. Toch gaat ze na de lens ook door de top van het beeld B.')}
 <p>We tekenen de breking voor het gemak in één keer op de middellijn van de lens.</p>
 {tool('optica.html#s10', 'Teken de hoofdstralen in de tool')}
 {denk('denk_1', 'De straal door O gaat rechtdoor. Breekt hij dan niet bij het binnengaan en buitengaan van de lens?', [
@@ -897,12 +926,16 @@ h4_3 = f'''{kader('Vergrotingsfactor', '<p>De <b>vergrotingsfactor N</b> zegt ho
 {denk('denk_4', 'Bij een fototoestel is het beeld op de sensor veel kleiner dan het voorwerp. Is N dan groter of kleiner dan 1? Wat weet je dan over b en v?', [
   ('Grootte', 'B is veel kleiner dan V: N = B/V &lt; 1.'), ('Afstanden', 'N = b/v &lt; 1, dus b &lt; v: het beeld ligt dichter bij de lens dan het voorwerp.')], 'N < 1 en b < v.')}'''
 
-op_l1, opl_l1 = lens_fig(7.5, opl=False), lens_fig(7.5)
-op_l2, opl_l2 = lens_fig(4.5, opl=False), lens_fig(4.5)
-op_l3, opl_l3 = lens_fig(1.5, h=1.5, opl=False), lens_fig(1.5, h=1.5)
-op_l4, opl_l4 = lens_fig(6.0, opl=False), lens_fig(6.0)
+op_l1, opl_l1 = lens_fig(8.0, h=2.5, opl=False), lens_fig(8.0, h=2.5)   # bewust anders dan de theoriefiguren
+op_l2, opl_l2 = lens_fig(4.0, h=1.0, opl=False), lens_fig(4.0, h=1.0)
+op_l3, opl_l3 = lens_fig(2.0, h=1.5, opl=False), lens_fig(2.0, h=1.5)
+op_l4, opl_l4 = lens_fig(6.0, h=1.5, opl=False), lens_fig(6.0, h=1.5)
 EXTRA = [(9.0, 3.0), (5.0, 1.5), (3.0, 2.0), (2.0, 1.0)]
 op_ex = [lens_fig(v, h=h, opl=False) for v, h in EXTRA]
+op_sp, opl_sp = spiegel_svg(lens_fig(5.0, h=2.0, opl=False)), spiegel_svg(lens_fig(5.0, h=2.0))
+op_on, opl_on = lens_fig(9.0, h=-2.0, opl=False), lens_fig(9.0, h=-2.0)
+op_x1, opl_x1 = lens_fig(6.0, h=2.0, opl=False, extra=-1.0), lens_fig(6.0, h=2.0, extra=-1.0)
+op_x2, opl_x2 = lens_fig(2.0, h=1.0, opl=False, extra=-1.5), lens_fig(2.0, h=1.0, extra=-1.5)
 opl_ex = [lens_fig(v, h=h) for v, h in EXTRA]
 
 h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen" type="a"><li>Een straal evenwijdig met de hoofdas gaat na de lens door …</li><li>Een straal door het optisch middelpunt …</li><li>Een straal door F gaat na de lens …</li></ol>', [
@@ -914,7 +947,7 @@ h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen"
 {oef_fig('opl_4', 4, 'Constructie: voorwerp tussen F en de lens', 'Construeer het beeld. De gebroken stralen komen niet samen: verleng ze. Noteer de kenmerken en een toepassing.', op_l3, [
   ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links (stippellijn)'), ('Beeld', 'aan dezelfde kant als het voorwerp, waar de verlengden snijden'), ('Kenmerken', 'rechtop, vergroot, virtueel'), ('Toepassing', 'vergrootglas')], 'Rechtop, vergroot, virtueel.', opl_l3)}
 {oef_fig('opl_5', 5, 'Constructie: voorwerp in 2F', 'Construeer het beeld en meet de grootte van het beeld en de beeldafstand. Bereken N.', op_l4, [
-  ('Beeld', "in 2F': b = 6 cm"), ('Grootte', 'B = 2 cm, even groot als V'), ('N', 'N = b/v = 6/6 = 1')], 'Omgekeerd, even groot, reëel; N = 1.', opl_l4)}
+  ('Beeld', "in 2F': b = 6 cm"), ('Grootte', 'B = 1,5 cm, even groot als V'), ('N', 'N = b/v = 6/6 = 1')], 'Omgekeerd, even groot, reëel; N = 1.', opl_l4)}
 {oef_fig('opl_5', 5, 'Constructie: groot voorwerp ver van de lens', 'Construeer het beeld vanuit de top van de pijl. Noteer de kenmerken. Meet B en b en bereken N.', op_ex[0], [
   ('Beeld', "tussen F' en 2F': b = 4,5 cm"), ('Kenmerken', 'omgekeerd, verkleind, reëel'), ('N', 'B = 1,5 cm, V = 3 cm: N = 0,5 (controle: b/v = 4,5/9 = 0,5)')], 'Omgekeerd, verkleind, reëel; N = 0,5.', opl_ex[0])}
 {oef_fig('opl_5', 5, 'Constructie: klein voorwerp tussen F en 2F', 'Construeer het beeld vanuit de top van de pijl en noteer de kenmerken.', op_ex[1], [
@@ -923,6 +956,14 @@ h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen"
   ('Stralen', 'na de lens lopen de gebroken stralen evenwijdig'), ('Beeld', 'ze snijden niet en ook hun verlengden niet: geen beeld')], 'Voorwerp in F: geen beeld (zaklamp, schijnwerper).', opl_ex[2])}
 {oef_fig('opl_5', 5, 'Constructie: vergrootglas', 'Construeer het beeld vanuit de top van de pijl. Verleng de gebroken stralen. Noteer de kenmerken.', op_ex[3], [
   ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links'), ('Beeld', 'snijpunt van de verlengden: b = 6 cm aan dezelfde kant'), ('Kenmerken', 'rechtop, vergroot (N = 3), virtueel')], 'Rechtop, vergroot, virtueel: een vergrootglas.', opl_ex[3])}
+{oef_fig('opl_5', 5, 'Constructie: het licht komt van rechts', 'Nu staat het voorwerp rechts van de lens. Construeer het beeld vanuit de top van de pijl en noteer de kenmerken. Let op: welk brandpunt gebruik je nu na de lens?', op_sp, [
+  ('Brandpunten', "het licht komt van rechts: F ligt nu rechts, F' links, na de lens"), ('Hoofdstralen', "evenwijdige straal door F' (links); straal door O rechtdoor; straal door F (rechts) en daarna evenwijdig"), ('Beeld', "links van de lens, voorbij 2F': b = 7,5 cm"), ('Kenmerken', 'omgekeerd, vergroot, reëel')], "Dezelfde regels, alleen in spiegelbeeld: F' ligt altijd na de lens.", opl_sp)}
+{oef_fig('opl_5', 5, 'Constructie: voorwerp onder de hoofdas', 'Het voorwerp hangt onder de hoofdas. Construeer het beeld vanuit de punt van de pijl en noteer de kenmerken.', op_on, [
+  ('Hoofdstralen', "dezelfde drie hoofdstralen, maar ze vertrekken onder de hoofdas"), ('Beeld', "tussen F' en 2F', nu boven de hoofdas: b = 4,5 cm"), ('Kenmerken', 'omgekeerd (de pijl wijst nu naar boven), verkleind, reëel')], 'Omgekeerd betekent: aan de andere kant van de hoofdas, ook als het voorwerp onderaan staat.', opl_on)}
+{oef_fig('opl_5', 5, 'Constructie: een straal die geen hoofdstraal is', 'De groene straal vertrekt uit de top van het voorwerp. Ze is geen hoofdstraal. Teken hoe ze verder loopt na de lens. Tip: zoek eerst het beeld met twee hoofdstralen.', op_x1, [
+  ('Beeld', "met twee hoofdstralen: het beeld staat in 2F', omgekeerd"), ('Regel', 'alle stralen uit de top van V komen samen in de top van B'), ('Groene straal', 'teken ze na de lens van het punt op de lens door de top van B, en verder')], 'Elke straal uit hetzelfde voorwerpspunt gaat door hetzelfde beeldpunt.', opl_x1)}
+{oef_fig('opl_5', 5, 'Constructie: een straal bij een virtueel beeld', 'Ook hier is de groene straal geen hoofdstraal. Teken hoe ze verder loopt na de lens. Verleng ze naar achteren.', op_x2, [
+  ('Beeld', 'met twee hoofdstralen en hun verlengden: een virtueel beeld aan dezelfde kant als het voorwerp'), ('Regel', 'de verlengden van alle gebroken stralen komen samen in de top van het virtuele beeld'), ('Groene straal', 'teken de rechte van de top van B (virtueel) door het punt op de lens; na de lens is ze de echte straal, ervoor een stippellijn')], 'Bij een virtueel beeld komt elke gebroken straal uit het beeldpunt, als je ze verlengt.', opl_x2)}
 {oef('opl_6', 6, 'Vergrotingsfactor berekenen', 'Bereken telkens N. Is het beeld vergroot of verkleind?<ol class="deelvragen" type="a"><li>B = 6,0 cm en V = 2,0 cm</li><li>b = 12 cm en v = 36 cm</li><li>b = 50 cm en v = 20 cm</li></ol>', [
   ('a', 'N = 6,0 / 2,0 = 3,0: vergroot'), ('b', 'N = 12 / 36 = 0,33: verkleind'), ('c', 'N = 50 / 20 = 2,5: vergroot')], 'N > 1: vergroot. N < 1: verkleind.')}
 {oef('opl_7', 7, 'Omvormen', 'Bereken.<ol class="deelvragen" type="a"><li>N = 2,5 en V = 4,0 cm. Bereken B.</li><li>N = 0,50 en v = 24 cm. Bereken b.</li><li>B = 9,0 cm en N = 3,0. Bereken V.</li><li>b = 45 cm en N = 1,5. Bereken v.</li></ol>', [

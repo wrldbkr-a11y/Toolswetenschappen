@@ -103,6 +103,7 @@ VINGERS = ('<p><b>Een veer tussen twee vingers.</b> Je vingers oefenen een krach
     + LET + 'De veerkracht werkt altijd zo dat de veer terug naar haar <b>oorspronkelijke lengte</b> wil: samengedrukt duwt ze naar buiten, uitgerekt trekt ze naar binnen.</div>')
 
 TWEE = [(0, 0, 4, 2.5, R, 'A'), (0, 0, 10, 1.5, B, 'B')]
+TWEE2 = [(0, 0, 10, 1.0, R, 'A'), (0, 0, 4, 2.0, B, 'B')]   # oefening: anders dan de theoriefiguur
 
 DRAAIBOEK = edi([
  ('Start', '<ol>'
@@ -134,5 +135,5 @@ h5 = (DRAAIBOEK
 # ---- extra oefeningen voor de oefenreeks (zelfstandige inoefening) ----
 o_balpen = oef('opl_x', 0, 'Een veertje in een balpen', 'In een balpen zit een veertje met k = 200 N/m. Je drukt er met 3,0 N op. Hoeveel wordt het veertje ingedrukt?',
     [('Gegeven', 'F<sub>v</sub> = 3,0 N · k = 200 N/m'), ('Formule', 'Δl = F<sub>v</sub> / k'), ('Berekening', '3,0 N / 200 N/m = 0,015 m')], 'Δl = 0,015 m = 1,5 cm')
-o_twee = oef_fig('opl_x', 0, 'Twee veren vergelijken', 'De grafiek toont veer A en veer B. a) Welke veer is het stijfst? b) Bereken k van veer A.', grafiek(lijnen=TWEE),
-    [('a', 'bij dezelfde kracht rekt A minder uit: A is het stijfst (steilere lijn)'), ('b', 'A: 2,5 N bij 4 cm = 0,04 m → k = 2,5 N / 0,04 m = 62,5 N/m')], 'Steilere lijn = stijvere veer = grotere k.', grafiek(lijnen=TWEE))
+o_twee = oef_fig('opl_x', 0, 'Twee veren vergelijken', 'De grafiek toont veer A en veer B. a) Welke veer is het stijfst? b) Bereken de veerconstante van veer B.', grafiek(lijnen=TWEE2),
+    [('a', 'bij dezelfde kracht rekt B minder uit: B is het stijfst (steilere lijn)'), ('b', 'B: 2,0 N bij 4 cm = 0,04 m → k = 2,0 N / 0,04 m = 50 N/m')], 'Steilere lijn = stijvere veer = grotere k.', grafiek(lijnen=TWEE2))

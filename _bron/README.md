@@ -158,6 +158,7 @@ Bron: `_bron/cursus/rekenboek.py` (wordt uitgevoerd aan het einde van `nw4_nieuw
 Na de bouw: zet in die pagina alle delen, denkvragen, oefeningen en de samenvatting open (de oplossingen blijven dicht).
 Verwijzingen 🧮 in de cursus: `_bron/kijk/rekenverwijzingen.py` (draai na de cursusbouw, samen met `kijkvragen.py`).
 Planningsvoorstel (klas of thuis) per hoofdstuk, alleen in de leerkrachtversie: `_bron/kijk/planning.py` (draai als laatste, na `rekenverwijzingen.py`; ook na elke herbouw van een cursuspagina).
+Vakken "Zelfstandig met de tool" en "Met de tool, begeleid" na de toolknoppen: `_bron/kijk/zelfstandig.py` (draai na `planning.py`, vóór `lettertype.py`; de plekken en opdrachten staan in het script). Zelfstandig = de tool geeft zelf feedback; begeleid = de leerkracht start kort, daarna voorspellen en controleren.
 Lettertype op alle pagina's: `_bron/lettertype.py` zet Inter om naar Atkinson Hyperlegible (reserve: Verdana) en geeft iets meer woord- en regelafstand. Draai als allerlaatste stap, na `planning.py`. Word gebruikt Arial 11 pt, regelafstand 1,3 (`_bron/word/maak_docx.js`).
 Word: twee `mk`-regels onderaan `bouw_word.sh`.
 

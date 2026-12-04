@@ -50,7 +50,25 @@ def wip(links, rechts, kop_l='toestand 1', kop_r='toestand 2', w=600, h=230):
     o += t(300, h - 6, 'de wip blijft in evenwicht: E₁ = E₂', GRIJS, 'middle', 12, 600)
     return svg(o, w, h)
 
-def f_helling(opl=False, w=600, h=260):
+def f_helling_c(opl=False, w=600, h=260):
+    """oefening: van A (1,25 m) naar C (0,45 m) op de helling"""
+    o = rooster(w, h) + '<path d="M40 60 Q200 60 300 200 L560 200 L560 240 L40 240 Z" fill="#e7e5e4" stroke="#57534e" stroke-width="2"/>'
+    o += '<circle cx="62" cy="46" r="14" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>' + t(62, 22, 'A', INK, size=14)
+    o += '<circle cx="270" cy="139" r="14" fill="#fcd34d" stroke="#92400e" stroke-width="2" stroke-dasharray="4 3"/>' + t(292, 128, 'C', INK, 'start', 14)
+    o += lijnx(20, 60, 20, 200, GRIJS, 1.5) + t(28, 135, 'h = 1,25 m', GRIJS, 'start', 13, 600)
+    o += lijnx(286, 150, 330, 150, GRIJS, 1.2, '4 3') + lijnx(330, 150, 330, 200, GRIJS, 1.5) + t(338, 182, '0,45 m', GRIJS, 'start', 13, 600)
+    if opl:
+        o += t(62, 92, 'E<tspan baseline-shift="sub" font-size="10">pot,g</tspan> = 4,9 J', RD, 'start', 13)
+        o += t(400, 110, 'E<tspan baseline-shift="sub" font-size="10">pot,g</tspan> = 1,8 J', RD, 'start', 13) + t(400, 130, 'E<tspan baseline-shift="sub" font-size="10">kin</tspan> = 3,1 J', BL, 'start', 13)
+    return svg(o, w, h)
+def f_helling(opl=False, w=600, h=260, spiegel=False, hoogte='1,8 m', E='8,8 J'):
+    if spiegel:   # helling rechts, de bal rolt naar links (oefening: bewust anders dan de theorie)
+        o = rooster(w, h) + f'<g transform="translate({w},0) scale(-1,1)"><path d="M40 60 Q200 60 300 200 L560 200 L560 240 L40 240 Z" fill="#e7e5e4" stroke="#57534e" stroke-width="2"/>'
+        o += '<circle cx="62" cy="46" r="14" fill="#f59e0b" stroke="#92400e" stroke-width="2"/><circle cx="430" cy="186" r="14" fill="#fcd34d" stroke="#92400e" stroke-width="2" stroke-dasharray="4 3"/></g>'
+        o += t(w - 62, 22, 'A', INK, size=14) + t(w - 430, 162, 'B', INK, size=14) + lijnx(w - 20, 60, w - 20, 200, GRIJS, 1.5) + t(w - 90, 28, f'h = {hoogte}', GRIJS, 'end', 13, 600)
+        if opl:
+            o += t(w - 62, 92, f'E<tspan baseline-shift="sub" font-size="10">pot,g</tspan> = {E}', RD, 'end', 13) + t(w - 430, 228, f'E<tspan baseline-shift="sub" font-size="10">kin</tspan> = {E}', BL, 'middle', 13)
+        return svg(o, w, h)
     o = rooster(w, h) + '<path d="M40 60 Q200 60 300 200 L560 200 L560 240 L40 240 Z" fill="#e7e5e4" stroke="#57534e" stroke-width="2"/>'
     o += '<circle cx="62" cy="46" r="14" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>' + t(62, 22, 'A', INK, size=14)
     o += '<circle cx="430" cy="186" r="14" fill="#fcd34d" stroke="#92400e" stroke-width="2" stroke-dasharray="4 3"/>' + t(430, 162, 'B', INK, size=14)
@@ -77,12 +95,21 @@ def f_pan(opl=False, w=600, h=280):
         o += pijl(310, 100, 410, 100, RD) + pijl(410, 100, 410, 205, BL) + pijl(410, 205, 310, 205, BL)
         o += t(300, 140, 'warm', RD, size=12) + t(190, 150, 'koud', BL, 'end', 12)
     return svg(o, w, h)
-def f_tq(labels=True, w=620, h=320):
-    """opwarmen van ijs tot stoom (niet op schaal)"""
+def f_kamer(opl=False, w=600, h=280):
+    """klaslokaal: radiator links onder, koud raam rechts"""
+    o = rooster(w, h) + '<rect x="60" y="30" width="480" height="220" fill="#f8fafc" stroke="#334155" stroke-width="3"/>'
+    o += '<rect x="70" y="190" width="40" height="50" rx="3" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>' + ''.join(f'<line x1="{x}" y1="194" x2="{x}" y2="236" stroke="#991b1b" stroke-width="1.5"/>' for x in (80, 90, 100)) + t(90, 268, 'radiator', INK, size=12)
+    o += '<rect x="534" y="70" width="12" height="110" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>' + t(560, 60, 'koud raam', INK, 'end', 12)
+    if opl:
+        o += pijl(90, 180, 90, 60, RD) + pijl(100, 50, 500, 50, RD) + pijl(515, 60, 515, 220, BL) + pijl(505, 232, 125, 232, BL)
+        o += t(300, 42, 'warme lucht stijgt en stroomt naar het raam', RD, 'middle', 12) + t(300, 222, 'koude lucht daalt en stroomt terug naar de radiator', BL, 'middle', 12)
+    return svg(o, w, h)
+def f_tq(labels=True, w=620, h=320, afkoelen=False):
+    """opwarmen van ijs tot stoom (niet op schaal); afkoelen: van stoom tot ijs"""
     x0, y0 = 60, 270
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + pijl(x0, y0, x0, 20, INK, 3) + pijl(x0, y0, 600, y0, INK, 3)
-    o += t(48, 30, 'T (°C)', INK, 'end', 13) + t(590, 298, 'Q (J)', INK, 'end', 13)
-    P = [(x0, 250), (110, 210), (240, 210), (300, 90), (540, 90), (590, 50)]
+    o += t(48, 30, 'T (°C)', INK, 'end', 13) + t(590, 298, 'afgestane warmte Q (J)' if afkoelen else 'Q (J)', INK, 'end', 13)
+    P = [(x0, 50), (110, 90), (350, 90), (410, 210), (540, 210), (590, 250)] if afkoelen else [(x0, 250), (110, 210), (240, 210), (300, 90), (540, 90), (590, 50)]
     o += '<polyline points="' + ' '.join(f'{a},{b}' for a, b in P) + f'" fill="none" stroke="{RD}" stroke-width="3"/>'
     for y, s in [(250, '−20'), (210, '0'), (90, '100')]:
         o += lijnx(x0 - 5, y, x0, y, INK, 2) + t(x0 - 9, y + 5, s, INK, 'end', 12) + lijnx(x0, y, 600, y, '#cbd5e1', 1, '4 4')
@@ -93,8 +120,8 @@ def f_tq(labels=True, w=620, h=320):
         for (a, b), (c, d), s in zip(P, P[1:], 'ABCDE'):
             o += t((a + c) / 2, (b + d) / 2 - 10, s, BL, 'middle', 14)
     return svg(o, w, h)
-def f_fasen(namen=True, w=600, h=300):
-    pos = {'vast': (110, 240), 'vloeibaar': (490, 240), 'gas': (300, 50)}
+def f_fasen(namen=True, w=600, h=300, pos=None):
+    pos = pos or {'vast': (110, 240), 'vloeibaar': (490, 240), 'gas': (300, 50)}
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
     for k, (x, y) in pos.items():
         o += f'<rect x="{x - 60}" y="{y - 22}" width="120" height="44" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>' + t(x, y + 6, k, INK, size=15)
@@ -110,6 +137,21 @@ def f_fasen(namen=True, w=600, h=300):
         o += pijl(ax, ay, bx, by, k, 4)
         mx, my = (ax + bx) / 2 + nx * s * 1.9, (ay + by) / 2 + ny * s * 1.9
         o += t(mx, my + 4, n if namen else '…………', k, 'middle', 12)
+    return svg(o, w, h)
+def f_keten(opl=False, w=640, h=200):
+    """een ijsblok smelt, het water verdampt, de damp wordt ijs op een koude ruit"""
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    vakken = [('ijsblok', 'vast'), ('water', 'vloeibaar'), ('waterdamp', 'gas'), ('ijs op de ruit', 'vast')]
+    for i, (n, toest) in enumerate(vakken):
+        x = 20 + i * 160
+        o += f'<rect x="{x}" y="50" width="120" height="50" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>' + t(x + 60, 80, n, INK, size=14) + t(x + 60, 118, toest, GRIJS, 'middle', 12)
+        if i < 3:
+            o += pijl(x + 124, 75, x + 156, 75, INK, 3)
+            if opl:
+                naam, opn = [('smelten', True), ('verdampen', True), ('desublimeren', False)][i]
+                o += t(x + 140, 38, naam, RD if opn else BL, 'middle', 12) + t(x + 140, 150, 'neemt op' if opn else 'staat af', RD if opn else BL, 'middle', 12)
+            else:
+                o += t(x + 140, 38, '…………', GRIJS, 'middle', 12) + t(x + 140, 150, '…………', GRIJS, 'middle', 12)
     return svg(o, w, h)
 def f_zuiger(opl=False, w=600, h=260):
     o = rooster(w, h) + '<rect x="80" y="60" width="300" height="140" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>'
@@ -130,6 +172,10 @@ def f_grafiek(soort, w=320, h=230):
         o += lijnx(x0, y0, w - 40, 40, RD, 3) + t(x0 - 8, 25, 'p', INK, 'end', 14) + t(w - 15, y0 + 22, 'T (K)', INK, 'end', 14) + t(x0, y0 + 18, '0', INK, 'middle', 12) + t(150, 60, 'V constant', GRIJS, 'start', 12, 500)
     elif soort == 'VT':
         o += lijnx(x0, y0, w - 40, 40, RD, 3) + t(x0 - 8, 25, 'V', INK, 'end', 14) + t(w - 15, y0 + 22, 'T (K)', INK, 'end', 14) + t(x0, y0 + 18, '0', INK, 'middle', 12) + t(150, 60, 'p constant', GRIJS, 'start', 12, 500)
+    elif soort == 'IU':
+        for R_, k in [(2, RD), (1, BL)]:
+            o += lijnx(x0, y0, x0 + 160 * R_ / 2 + 80, y0 - (160 * R_ / 2 + 80) / R_ * 0.6 * 1.2, k, 3)
+        o += t(x0 - 8, 25, 'I (A)', INK, 'end', 13) + t(w - 15, y0 + 22, 'U (V)', INK, 'end', 13) + t(150, 70, 'A', BL, 'start', 13) + t(260, 120, 'B', RD, 'start', 13)
     elif soort == 'UI':
         for R_, k in [(2, RD), (1, BL)]:
             o += lijnx(x0, y0, x0 + 160 / R_ + 80, y0 - (160 / R_ + 80) * R_ * 0.6, k, 3)
@@ -148,10 +194,10 @@ def weerst(x, y, naam='', hor=True):
     return r + (t(x, y - 16, naam, INK, 'middle', 13) if hor and naam else (t(x + 16, y + 5, naam, INK, 'start', 13) if naam else ''))
 def meter(x, y, s):
     return f'<circle cx="{x}" cy="{y}" r="15" fill="#fff" stroke="{INK}" stroke-width="2"/>' + t(x, y + 5, s, INK, 'middle', 14)
-def kring_serie(meters=False, vx=230, w=560, h=240):
+def kring_serie(meters=False, vx=230, w=560, h=240, lamp=False):
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + lijnx(80, 40, 480, 40) + lijnx(480, 40, 480, 200) + lijnx(480, 200, 80, 200) + lijnx(80, 200, 80, 40)
     o += f'<rect x="70" y="105" width="20" height="30" fill="#fff"/>' + bron(80, 120) + f'<rect x="200" y="30" width="60" height="20" fill="#fff"/>' + weerst(230, 40, 'R₁')
-    o += f'<rect x="330" y="30" width="60" height="20" fill="#fff"/>' + weerst(360, 40, 'R₂')
+    o += (f'<rect x="340" y="24" width="40" height="32" fill="#fff"/>' + lampje(360, 40, 'L')) if lamp else (f'<rect x="330" y="30" width="60" height="20" fill="#fff"/>' + weerst(360, 40, 'R₂'))
     if meters:
         o += f'<rect x="460" y="105" width="40" height="30" fill="#fff"/>' + meter(480, 120, 'A')
         o += lijnx(vx - 30, 40, vx - 30, 100, INK) + lijnx(vx + 30, 40, vx + 30, 100, INK) + lijnx(vx - 30, 100, vx - 15, 100) + lijnx(vx + 15, 100, vx + 30, 100) + meter(vx, 100, 'V')
@@ -175,11 +221,47 @@ def kring_gemengd(namen=('R₁', 'R₂', 'R₃'), lampen=False, schakelaar=None,
     for x, y in ((310, 40), (470, 40), (310, 130), (470, 130)):
         o += f'<circle cx="{x}" cy="{y}" r="3.5" fill="{INK}"/>' if (x, y) in ((310, 40), (470, 40)) else ''
     return svg(o, w, h)
+def kring_vrij(soort, w=560, h=260):
+    """oplossingsschema's voor de tekenoefeningen, bewust anders dan de theorie"""
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    if soort == 'serie':   # batterij, lamp, weerstand, schakelaar, ampèremeter in serie
+        o += lijnx(80, 40, 480, 40) + lijnx(480, 40, 480, 210) + lijnx(480, 210, 80, 210) + lijnx(80, 210, 80, 40)
+        o += f'<rect x="70" y="110" width="20" height="30" fill="#fff"/>' + bron(80, 125)
+        o += f'<rect x="170" y="24" width="40" height="32" fill="#fff"/>' + lampje(190, 40, 'L') + f'<rect x="300" y="30" width="60" height="20" fill="#fff"/>' + weerst(330, 40, 'R')
+        o += f'<rect x="460" y="110" width="40" height="30" fill="#fff"/>' + meter(480, 125, 'A')
+        o += f'<rect x="250" y="200" width="60" height="20" fill="#fff"/><circle cx="260" cy="210" r="3" fill="{INK}"/><circle cx="300" cy="210" r="3" fill="{INK}"/>' + lijnx(260, 210, 296, 194, INK, 2.5) + t(280, 236, 'S', INK, 'middle', 13)
+        o += pijl(120, 40, 150, 40, RD, 2) + t(135, 30, 'I', RD, 'middle', 13)
+    else:                 # drie weerstanden parallel, A in de hoofdleiding, V over R₃
+        o += lijnx(80, 40, 470, 40) + lijnx(80, 220, 470, 220) + lijnx(80, 40, 80, 220)
+        o += f'<rect x="70" y="115" width="20" height="30" fill="#fff"/>' + bron(80, 130) + f'<rect x="125" y="25" width="40" height="30" fill="#fff"/>' + meter(145, 40, 'A')
+        for x, n in [(230, 'R₁'), (330, 'R₂'), (430, 'R₃')]:
+            o += lijnx(x, 40, x, 220) + f'<rect x="{x - 12}" y="105" width="24" height="50" fill="#fff"/>' + weerst(x, 130, n, hor=False)
+        o += lijnx(430, 80, 510, 80) + lijnx(510, 80, 510, 115) + lijnx(510, 145, 510, 180) + lijnx(510, 180, 430, 180) + meter(510, 130, 'V')
+        for x, y in ((430, 80), (430, 180)): o += f'<circle cx="{x}" cy="{y}" r="3.5" fill="{INK}"/>'
+    return svg(o, w, h)
+def kring_gemengd2(namen=('R₁', 'R₂', 'R₃'), w=560, h=250):
+    """(R₂ // R₃) eerst, daarna R₁ in serie: gespiegelde opbouw van kring_gemengd"""
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    o += lijnx(80, 40, 150, 40) + lijnx(150, 40, 150, 130) + lijnx(150, 40, 310, 40) + lijnx(150, 130, 310, 130) + lijnx(310, 40, 310, 130) + lijnx(310, 40, 470, 40) + lijnx(470, 40, 470, 210) + lijnx(470, 210, 80, 210) + lijnx(80, 210, 80, 40)
+    o += f'<rect x="70" y="110" width="20" height="30" fill="#fff"/>' + bron(80, 125)
+    for x, y, n in ((230, 40, namen[1]), (230, 130, namen[2]), (390, 40, namen[0])):
+        o += f'<rect x="{x-26}" y="{y-12}" width="52" height="24" fill="#fff"/>' + weerst(x, y, n)
+    for x, y in ((150, 40), (310, 40)): o += f'<circle cx="{x}" cy="{y}" r="3.5" fill="{INK}"/>'
+    return svg(o, w, h)
 def kring_parallel(w=560, h=260):
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>' + lijnx(80, 40, 400, 40) + lijnx(80, 220, 400, 220) + lijnx(80, 40, 80, 220)
     o += f'<rect x="70" y="115" width="20" height="30" fill="#fff"/>' + bron(80, 130)
     for x, n in [(260, 'R₁'), (400, 'R₂')]:
         o += lijnx(x, 40, x, 220) + f'<rect x="{x - 12}" y="105" width="24" height="50" fill="#fff"/>' + weerst(x, 130, n, hor=False)
+    return svg(o, w, h)
+def f_glas(opl=False, w=600, h=240):
+    """glazen staaf en zijden doek: elektronen gaan van het glas naar de zijde"""
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    o += '<rect x="60" y="100" width="300" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' + t(210, 165, 'glazen staaf', INK, size=13)
+    o += '<path d="M420 70 Q470 50 530 80 Q560 140 520 190 Q470 210 430 185 Q400 130 420 70 Z" fill="#f5d0fe" stroke="#86198f" stroke-width="2"/>' + t(480, 225, 'zijden doek', INK, size=13)
+    if opl:
+        for i in range(8): o += t(90 + i * 34, 123, '+', RD, 'middle', 18)
+        for x, y in ((445, 95), (490, 85), (525, 110), (440, 140), (485, 135), (525, 155), (455, 180), (500, 180)): o += t(x, y, '−', BL, 'middle', 20)
     return svg(o, w, h)
 def f_ballon(opl=False, w=600, h=260):
     o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
@@ -220,9 +302,9 @@ eb_oef = [
  oef_opl('Tekenen: energiestroomdiagram van een gloeilamp', 'Een oude gloeilamp krijgt 60 J elektrische energie. Ze geeft 3 J licht. Teken het energiestroomdiagram: de breedte van elke pijl past bij de energie. Bereken het rendement.',
    [('Pijlen', 'in: 60 J elektrisch; nuttig: 3 J licht (heel smal); niet nuttig: 57 J warmte (breed)'), ('Rendement', 'η = 3 J / 60 J · 100 % = 5 %')], 'Een gloeilamp is vooral een kachel: 95 % wordt warmte.',
    sankey(60, 3, '60 J elektrisch', '3 J licht', '57 J warmte')),
- oef_fig('opl_x', 0, 'Tekenen: de bal op de helling', 'Een bal van 0,50 kg vertrekt vanuit rust in A, 1,8 m hoog. Er is geen wrijving.<ol class="deelvragen" type="a"><li>Schrijf bij A en bij B welke energie de bal heeft en hoe groot ze is.</li><li>Bereken de snelheid in B.</li></ol>', f_helling(False),
-   [('a', 'A: E<sub>pot,g</sub> = 0,50 · 9,81 · 1,8 = 8,8 J, E<sub>kin</sub> = 0 · B: E<sub>pot,g</sub> = 0, E<sub>kin</sub> = 8,8 J'), ('Wip', 'links E<sub>pot,g</sub>, rechts E<sub>kin</sub>'), ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>'), ('Voluit', 'm · g · h = ½ · m · v²'), ('b', 'schrap m: v = √(2 · g · h) = √(2 · 9,81 · 1,8) = 5,9 m/s')],
-   'v<sub>B</sub> = 5,9 m/s.', f_helling(True)),
+ oef_fig('opl_x', 0, 'Tekenen: de bal halverwege de helling', 'Een bal van 0,40 kg vertrekt vanuit rust in A, 1,25 m hoog. Er is geen wrijving. Punt C ligt op de helling, 0,45 m hoog.<ol class="deelvragen" type="a"><li>Welke energie heeft de bal in A? En in C? Let op: in C heeft hij er twee.</li><li>Bereken de snelheid in C.</li></ol>', f_helling_c(False),
+   [('a', 'A: alleen E<sub>pot,g</sub> = 0,40 · 9,81 · 1,25 = 4,9 J · C: E<sub>pot,g</sub> = 0,40 · 9,81 · 0,45 = 1,8 J én E<sub>kin</sub>'), ('Wip', 'links E<sub>pot,g,A</sub>, rechts E<sub>pot,g,C</sub> + E<sub>kin,C</sub>'), ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>'), ('Voluit', 'm · g · h<sub>A</sub> = m · g · h<sub>C</sub> + ½ · m · v²'), ('Kinetisch', 'E<sub>kin,C</sub> = 4,9 − 1,8 = 3,1 J'), ('b', 'v = √(2 · E<sub>kin</sub> / m) = √(2 · 3,1 / 0,40) = 3,9 m/s')],
+   'v<sub>C</sub> = 3,9 m/s: minder dan onderaan, want een deel van de energie is nog potentiële energie.', f_helling_c(True)),
  oef('opl_x', 0, 'Energiebalans', 'Stel de energiebalans op in woorden. Wat is nuttig, wat niet?<ol class="deelvragen" type="a"><li>een waterkoker</li><li>een gsm-oplader</li><li>een fietser die bergop rijdt</li></ol>', [
    ('a', 'elektrisch → thermisch in het water (nuttig) + thermisch naar de omgeving (niet nuttig)'), ('b', 'elektrisch → chemisch in de batterij (nuttig) + thermisch (de oplader wordt warm)'),
    ('c', 'chemisch → gravitationeel en kinetisch (nuttig) + thermisch (lichaamswarmte, wrijving)')], 'Toegevoerd = nuttig + niet nuttig.'),
@@ -325,9 +407,9 @@ w5 = f'''{kader('Warmtebalans', '<p>In een <b>geïsoleerd systeem</b> is de afge
 <p>Zet het warme voorwerp links (het staat af: t<sub>1</sub> − t<sub>e</sub>) en het koude rechts (het neemt op: t<sub>e</sub> − t<sub>2</sub>). Zo zijn beide kanten positief.</p>
 {tool('warmte-gassen.html#w4', 'Maak een warmtebalans in de tool')}'''
 w_oef = [
- oef_fig('opl_x', 0, 'Tekenen: convectie in een kookpot', 'Teken met pijlen hoe het water stroomt als de kookplaat aanstaat. Kleur warme stroming rood en koude blauw. Leg uit waarom het warme water stijgt.', f_pan(False),
-   [('Stroming', 'boven de kookplaat stijgt het water, bovenaan gaat het naar de zijkant, langs de wand daalt het, onderaan terug naar het midden'), ('Waarom', 'warm water zet uit: het heeft een kleinere dichtheid en stijgt; koud water daalt')],
-   'Convectie: de deeltjes verplaatsen zich zelf.', f_pan(True)),
+ oef_fig('opl_x', 0, 'Tekenen: convectie in de klas', 'De radiator staat aan en het raam is koud. Teken met pijlen hoe de lucht stroomt. Kleur warme lucht rood en koude lucht blauw. Leg uit waarom de warme lucht stijgt.', f_kamer(False),
+   [('Stroming', 'boven de radiator stijgt de lucht, langs het plafond naar het raam, aan het raam daalt ze, langs de vloer terug naar de radiator'), ('Waarom', 'warme lucht zet uit: ze heeft een kleinere dichtheid en stijgt; koude lucht daalt')],
+   'Convectie: de deeltjes verplaatsen zich zelf.', f_kamer(True)),
  oef_opl('Tekenen: deeltjes bij twee temperaturen', 'Teken twee dozen met elk 8 deeltjes van hetzelfde gas: één bij 20 °C en één bij 80 °C. Teken bij elk deeltje een snelheidspijl. Wat is het verschil?',
    [('20 °C', 'korte snelheidspijlen in alle richtingen'), ('80 °C', 'langere pijlen: de deeltjes bewegen gemiddeld sneller')], 'Hogere temperatuur = grotere gemiddelde bewegingsenergie.',
    svg(''.join(f'<rect x="{x0}" y="20" width="240" height="160" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2"/>' for x0 in (20, 320))
@@ -421,17 +503,18 @@ f3 = f'''{kader('Warmtebalans met een faseovergang', '<p>Q<sub>af</sub> = Q<sub>
 <p>Het ijs neemt eerst warmte op om te <b>smelten</b> (latente warmte), daarna om als water <b>op te warmen</b> (merkbare warmte).</p>
 {tool('warmte-gassen.html#f2', 'Leg ijsblokjes in je drankje in de tool')}'''
 f_oef = [
- oef_fig('opl_x', 0, 'Grafiek: benoem de stukken', 'De grafiek toont hoe 1 kg ijs opwarmt. Schrijf bij elk stuk A tot E wat er gebeurt en of het merkbare of latente warmte is. Duid het smeltpunt aan.', f_tq(False),
-   [('A', 'ijs warmt op (merkbaar)'), ('B', 'smelten bij 0 °C (latent)'), ('C', 'water warmt op (merkbaar)'), ('D', 'verdampen bij 100 °C (latent)'), ('E', 'stoom warmt op (merkbaar)'), ('Smeltpunt', '0 °C, het horizontale stuk B')],
-   'Horizontaal = latente warmte, schuin = merkbare warmte.', f_tq(True)),
+ oef_fig('opl_x', 0, 'Grafiek: benoem de stukken', 'De grafiek toont hoe 1 kg stoom afkoelt tot ijs. Schrijf bij elk stuk A tot E wat er gebeurt en of het merkbare of latente warmte is. Duid het stolpunt aan.', f_tq(False, afkoelen=True),
+   [('A', 'stoom koelt af (merkbaar)'), ('B', 'condenseren bij 100 °C (latent)'), ('C', 'water koelt af (merkbaar)'), ('D', 'stollen bij 0 °C (latent)'), ('E', 'ijs koelt af (merkbaar)'), ('Stolpunt', '0 °C, het horizontale stuk D')],
+   'Horizontaal = latente warmte, schuin = merkbare warmte. Bij afkoelen staat de stof warmte af.', f_tq(False, afkoelen=True).replace('>A<', '>A stoom<').replace('>B<', '>B condenseren<').replace('>C<', '>C water<').replace('>D<', '>D stollen<').replace('>E<', '>E ijs<')),
  oef('opl_x', 0, 'Grafiek: welke stof heeft de grootste smeltwarmte?', 'Je warmt 0,20 kg van stof A en 0,20 kg van stof B gelijkmatig op.' + figuur(tq_graf([('#dc2626', [(0, 20), (5, 80), (17, 80), (23, 110)], 'A'), ('#2563eb', [(0, 10), (3, 50), (27, 50), (30, 90)], 'B')], 30, 0, 110, [0, 5, 10, 15, 20, 25, 30], [0, 20, 40, 60, 80, 100]), '') + '<ol class="deelvragen" type="a"><li>Wat is het smeltpunt van A en van B?</li><li>Welke stof heeft de grootste smeltwarmte? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte A nodig heeft om te smelten. Bereken de smeltwarmte van A.</li><li>Heeft vloeibare stof A een grotere of een kleinere specifieke warmtecapaciteit dan vaste stof A? Leg uit.</li></ol>', [
    ('a', 'A: 80 °C, B: 50 °C (de hoogte van het horizontale stuk).'),
    ('b', 'B: het horizontale stuk is langer (24 kJ tegen 12 kJ) bij dezelfde massa.'),
    ('c', 'Q = 17 kJ − 5 kJ = 12 kJ. L<sub>s</sub> = Q / m = 12 000 J / 0,20 kg = 6,0 · 10⁴ J/kg.'),
    ('d', 'groter: na het smelten is de lijn minder steil (6 kJ voor 30 °C, tegen 5 kJ voor 60 °C ervoor). Er is meer warmte per graad nodig.')], 'Horizontaal stuk: hoogte = smeltpunt, lengte = smeltwarmte.'),
- oef_fig('opl_x', 0, 'Tekenen: de faseovergangen', 'Schrijf bij elke pijl de naam van de faseovergang. Kleur de pijlen rood als de stof warmte opneemt en blauw als ze warmte afstaat.', f_fasen(False),
-   [('Opnemen', 'smelten, verdampen, sublimeren'), ('Afstaan', 'stollen, condenseren, desublimeren')], 'Naar een toestand met meer beweging: warmte opnemen.', f_fasen(True)),
- oef('opl_x', 0, 'Welke faseovergang?', '<ol class="deelvragen" type="a"><li>Je bril beslaat als je binnenkomt.</li><li>Rijp op de autoruit in de winter.</li><li>Een plas droogt op.</li><li>Kaarsvet wordt hard.</li><li>Droog ijs (vast CO₂) verdwijnt zonder vloeistof.</li></ol>', [
+ oef_fig('opl_x', 0, 'Tekenen: van ijsblok tot ijs op de ruit', 'Een ijsblok smelt in een pan. Het water verdampt. In de winter wordt waterdamp in de lucht meteen een laagje ijs op een koude autoruit, zonder dat er eerst water was. Schrijf boven elke pijl de naam van de faseovergang. Schrijf eronder of de stof warmte opneemt of afstaat.', f_keten(False),
+   [('1', 'vast → vloeibaar: smelten, de stof neemt warmte op'), ('2', 'vloeibaar → gas: verdampen, neemt warmte op'), ('3', 'gas → vast, zonder vloeistof ertussen: desublimeren, de stof staat warmte af aan de koude ruit')],
+   'Naar een toestand met meer beweging: warmte opnemen. Naar minder beweging: warmte afstaan.', f_keten(True)),
+ oef('opl_x', 0, 'Welke faseovergang?', '<ol class="deelvragen" type="a"><li>Je komt in de winter binnen en je bril wordt nat en wazig.</li><li>In de winter zit er een laagje ijs op de autoruit, zonder dat het geregend heeft.</li><li>Een plas droogt op.</li><li>Kaarsvet wordt hard.</li><li>Droog ijs (vast CO₂) verdwijnt zonder vloeistof.</li></ol>', [
    ('a', 'condenseren'), ('b', 'desublimeren'), ('c', 'verdampen'), ('d', 'stollen'), ('e', 'sublimeren')], 'Kijk van welke toestand naar welke toestand.'),
  oef('opl_x', 0, 'Rekenen: ijs smelten', 'Hoeveel warmte heb je nodig om 250 g ijs van 0 °C te smelten? En om daarna het water tot 20 °C op te warmen?', [
    ('Smelten', 'Q = m · L<sub>s</sub> = 0,250 · 334 000 = 8,35 · 10⁴ J'), ('Opwarmen', 'Q = 4186 · 0,250 · 20 = 2,09 · 10⁴ J'), ('Samen', '1,04 · 10⁵ J')], 'Smelten kost 4 keer meer dan opwarmen tot 20 °C.'),
@@ -518,10 +601,10 @@ g_oef = [
    ('a', 'A: (2 L; 2 · 10⁵ Pa) en (4 L; 1 · 10⁵ Pa) → het product p · V is 4 (10⁵ Pa · L). B: (2 L; 3 · 10⁵ Pa) en (3 L; 2 · 10⁵ Pa) → het product p · V is 6. Op één kromme is p · V constant.'),
    ('b', 'B: p · V = n · R · T is groter, en n is gelijk. B ligt verder van de assen.'),
    ('c', 'T is evenredig met p · V: T<sub>B</sub> = 300 K · 6 / 4 = 450 K.')], 'Hogere temperatuur: de kromme ligt verder van de assen.'),
- oef('opl_x', 0, 'Grafiek: welk volume is het kleinst?', 'In twee gesloten vaten zit evenveel gas. Je verwarmt ze en meet de druk.' + figuur(tq_graf([('#2563eb', [(0, 0), (400, 2)], 'vat 1'), ('#dc2626', [(0, 0), (400, 6)], 'vat 2')], 450, 0, 8, [0, 100, 200, 300, 400], [0, 2, 4, 6, 8], 'T (K)', 'p (10⁵ Pa)'), '') + '<ol class="deelvragen" type="a"><li>Waarom gaan beide rechten door de oorsprong?</li><li>Welk vat heeft het kleinste volume? Leg uit met het deeltjesmodel.</li><li>Hoeveel keer is het volume van vat 1 groter dan dat van vat 2?</li><li>Teken (in gedachten) de rechte voor vat 2 als je er dubbel zoveel gas in doet. Is ze steiler of minder steil?</li></ol>', [
+ oef('opl_x', 0, 'Grafiek: welk volume is het kleinst?', 'In twee gesloten vaten zit evenveel gas. Je verwarmt ze en meet de druk.' + figuur(tq_graf([('#2563eb', [(0, 0), (400, 3)], 'vat 1'), ('#dc2626', [(0, 0), (400, 6)], 'vat 2')], 450, 0, 8, [0, 100, 200, 300, 400], [0, 2, 4, 6, 8], 'T (K)', 'p (10⁵ Pa)'), '') + '<ol class="deelvragen" type="a"><li>Waarom gaan beide rechten door de oorsprong?</li><li>Welk vat heeft het kleinste volume? Leg uit met het deeltjesmodel.</li><li>Hoeveel keer is het volume van vat 1 groter dan dat van vat 2?</li><li>Teken (in gedachten) de rechte voor vat 2 als je er dubbel zoveel gas in doet. Is ze steiler of minder steil?</li></ol>', [
    ('a', 'bij constant volume zijn p en T recht evenredig (T in kelvin): bij 0 K is de druk 0.'),
    ('b', 'vat 2: bij dezelfde temperatuur is de druk groter. Evenveel deeltjes in een kleinere ruimte botsen vaker tegen de wand.'),
-   ('c', 'bij 400 K: 2 · 10⁵ Pa tegen 6 · 10⁵ Pa. p is omgekeerd evenredig met V: V<sub>1</sub> = 3 · V<sub>2</sub>.'),
+   ('c', 'bij 400 K: 3 · 10⁵ Pa tegen 6 · 10⁵ Pa. p is omgekeerd evenredig met V: V<sub>1</sub> = 2 · V<sub>2</sub>.'),
    ('d', 'steiler: p = (n · R / V) · T, dus dubbele n geeft een dubbele helling.')], 'Bij constant volume: kleiner volume of meer gas = steilere rechte.'),
  oef('opl_x', 0, 'Ideale gaswet', 'Hoeveel mol lucht zit er in een klaslokaal van 200 m³ bij 20 °C en 1,0 · 10⁵ Pa?', [
    ('Formule', 'n = p · V / (R · T)'), ('Invullen', 'n = 1,0 · 10⁵ · 200 / (8,31 · 293) = 8,2 · 10³ mol')], 'Ongeveer 8,2 · 10³ mol lucht.')]
@@ -580,8 +663,8 @@ def f_kring_pijlen(opl=False, w=560, h=240):
         o += pijl(220, 220, 300, 220, BL) + pijl(500, 160, 500, 80, BL) + t(260, 236, 'elektronen', BL, 'middle', 12)
     return svg(o, w, h)
 l_oef = [
- oef_fig('opl_x', 0, 'Tekenen: ballon en trui', 'Je wrijft een ballon over je trui. Er gaan 10 elektronen naar de ballon. Teken de overtollige ladingen: + op de trui en − op de ballon. Verdeel ze gelijkmatig.', f_ballon(False),
-   [('Ballon', '10 keer −, gelijkmatig over de ballon'), ('Trui', '10 keer +: er ontbreken 10 elektronen')], 'Samen blijft de lading 0: er is niets bijgekomen.', f_ballon(True)),
+ oef_fig('opl_x', 0, 'Tekenen: glas en zijde', 'Je wrijft een glazen staaf met een zijden doek. Er gaan 8 elektronen van het glas naar de zijde. Teken de overtollige ladingen op de staaf en op de doek. Welk voorwerp is positief?', f_glas(False),
+   [('Glas', 'verliest 8 elektronen: 8 keer +, het glas is positief'), ('Zijde', 'krijgt 8 elektronen: 8 keer −')], 'Samen blijft de lading 0: de elektronen gaan alleen over van het ene voorwerp naar het andere.', f_glas(True)),
  oef_fig('opl_x', 0, 'Tekenen: de stroomzin', 'Teken met rode pijlen de conventionele stroomzin en met blauwe pijlen de bewegingsrichting van de elektronen.', f_kring_pijlen(False),
    [('Conventioneel', 'van de pluspool door de lamp naar de minpool'), ('Elektronen', 'omgekeerd: van de minpool naar de pluspool')], 'Twee tegengestelde zinnen.', f_kring_pijlen(True)),
  oef('opl_x', 0, 'Geleider of isolator?', 'Leg uit met de elektronen.<ol class="deelvragen" type="a"><li>een koperdraad</li><li>de plastic mantel rond de draad</li><li>een potloodstift (grafiet)</li></ol>', [
@@ -655,12 +738,12 @@ k3 = f'''{ttabel(['Gevaar', 'Oorzaak', 'Beveiliging'], [
 <p>Een <b>automatische zekering</b> onderbreekt de kring als de stroom te groot wordt. De <b>aarding</b> leidt stroom van een metalen behuizing naar de grond. De <b>verliesstroomschakelaar</b> schakelt uit als er stroom "weglekt", bv. door je lichaam.</p>
 {tool('elektriciteit.html#e7', 'Steek toestellen in de stroomkring in de tool')}'''
 k_oef = [
- oef_fig('opl_x', 0, 'Tekenen: meters aansluiten', 'Teken in het schema een ampèremeter die de stroom door R₁ meet en een voltmeter die de spanning over R₂ meet.', kring_serie(False),
-   [('Ampèremeter', 'in serie, ergens in de kring (de stroom is overal gelijk)'), ('Voltmeter', 'parallel over R₂: één draad voor en één draad na R₂')], 'A in serie, V parallel.',
-   kring_serie(True, vx=360)),
- oef_fig('opl_x', 0, 'Grafiek: welke weerstand is groter?', 'De grafiek toont U(I) voor twee weerstanden. Welke rechte hoort bij de grootste weerstand? Leg uit. Teken een rechte voor een nog kleinere weerstand.', f_grafiek('UI'),
-   [('Groter', 'de steilste rechte: bij dezelfde stroom is er meer spanning nodig'), ('Kleiner', 'een rechte die minder steil is, onder de blauwe')], 'Steiler = grotere weerstand.', f_grafiek('UI')),
- oef('opl_x', 0, 'Rekenen: wet van Ohm', '<ol class="deelvragen" type="a"><li>Over een weerstand staat 12 V. Er loopt 0,40 A. Bereken R.</li><li>Door een weerstand van 220 Ω loopt 25 mA. Bereken U.</li><li>Een weerstand van 1,5 kΩ staat op 9,0 V. Bereken I.</li></ol>', [
+ oef_fig('opl_x', 0, 'Tekenen: meters aansluiten', 'Teken in het schema een ampèremeter die de stroom door de lamp meet en een voltmeter die de spanning over de lamp meet.', kring_serie(False, lamp=True),
+   [('Ampèremeter', 'in serie, ergens in de kring (de stroom is overal gelijk)'), ('Voltmeter', 'parallel over de lamp: één draad voor en één draad na de lamp')], 'A in serie, V parallel.',
+   kring_serie(True, vx=360, lamp=True)),
+ oef_fig('opl_x', 0, 'Grafiek: welke weerstand is groter?', 'Let op: deze grafiek toont I(U), met de stroomsterkte verticaal. Welke rechte hoort bij de grootste weerstand, A of B? Leg uit. Teken een rechte voor een nog kleinere weerstand.', f_grafiek('IU'),
+   [('Lezen', 'kies één spanning: bij B loopt er minder stroom dan bij A'), ('Groter', 'B: minder stroom bij dezelfde spanning, dus een grotere weerstand'), ('Kleiner', 'een rechte die steiler is dan A')], 'In een I(U)-grafiek: minder steil = grotere weerstand. Kijk altijd welke grootheid op welke as staat.', f_grafiek('IU')),
+ oef('opl_x', 0, 'Rekenen: wet van Ohm', '<ol class="deelvragen" type="a"><li>Over een weerstand staat 12 V. Er loopt 0,40 A. Bereken de weerstand.</li><li>Door een weerstand van 220 Ω loopt 25 mA. Bereken de spanning.</li><li>Een weerstand van 1,5 kΩ staat op 9,0 V. Bereken de stroomsterkte.</li></ol>', [
    ('a', 'R = 12 / 0,40 = 30 Ω'), ('b', 'U = 220 · 0,025 = 5,5 V'), ('c', 'I = 9,0 / 1500 = 6,0 · 10⁻³ A = 6,0 mA')], 'Zet mA en kΩ eerst om naar A en Ω.'),
  oef('opl_x', 0, 'Geleidbaarheid', 'Bereken de geleidbaarheid van een weerstand van 50 Ω. Welke geleidt beter: 50 Ω of 200 Ω?', [('G', 'G = 1 / 50 = 0,020 S'), ('Vergelijken', '200 Ω: G = 0,0050 S, kleiner')], '50 Ω geleidt beter.'),
  oef('opl_x', 0, 'Veiligheid', 'Welk gevaar en welke beveiliging?<ol class="deelvragen" type="a"><li>Op één stekkerdoos: waterkoker, microgolf en strijkijzer tegelijk.</li><li>Een kabel met een kapotte isolatie: twee draden raken elkaar.</li><li>De metalen kast van een wasmachine komt onder spanning.</li></ol>', [
@@ -719,22 +802,22 @@ s2 = f'''{kader('Substitutieweerstand R<sub>s</sub>', '<p>De ene weerstand die h
 {kader('Denkstappen · Een gemengde schakeling', '<ol><li>Zoek de stukken die in <b>parallel</b> staan en vervang ze door hun R<sub>s</sub>.</li><li>Tel de weerstanden in <b>serie</b> op: R<sub>s,totaal</sub>.</li><li>Bereken de totale stroom: I = U / R<sub>s,totaal</sub>.</li><li>Werk terug: spanning over elk stuk (U = R · I), dan de stroom in elke tak.</li></ol>')}
 {tool('elektriciteit.html#e8', 'Verander de weerstanden in de tool')}'''
 s_oef = [
- oef_opl('Tekenen: een serieschakeling', 'Teken het schema van een batterij met twee lampen in serie, een schakelaar en een ampèremeter. Teken met een pijl de conventionele stroomzin.',
-   [('Bouw', 'alles achter elkaar in één kring'), ('Ampèremeter', 'in serie, waar je wil: de stroom is overal gelijk'), ('Stroomzin', 'van de pluspool door de kring naar de minpool')], 'Eén weg voor de stroom.', kring_serie(False)),
- oef_opl('Tekenen: een parallelschakeling', 'Teken het schema van een batterij met twee weerstanden in parallel. Zet een voltmeter over R₂ en een ampèremeter die alleen de stroom door R₁ meet.',
-   [('Bouw', 'twee takken naast elkaar tussen dezelfde twee punten'), ('Voltmeter', 'parallel over R₂'), ('Ampèremeter', 'in de tak van R₁, in serie met R₁')], 'Elke tak krijgt dezelfde spanning.', kring_parallel()),
- oef('opl_x', 0, 'Rekenen: serie', 'R₁ = 20 Ω en R₂ = 40 Ω staan in serie op 12 V. Bereken R<sub>s</sub>, de stroom en de spanning over elke weerstand.', [
+ oef_opl('Tekenen: een serieschakeling', 'Teken het schema van een batterij met een lamp en een weerstand in serie, een schakelaar en een ampèremeter. Teken met een pijl de conventionele stroomzin.',
+   [('Bouw', 'alles achter elkaar in één kring'), ('Ampèremeter', 'in serie, waar je wil: de stroom is overal gelijk'), ('Stroomzin', 'van de pluspool door de kring naar de minpool')], 'Eén weg voor de stroom.', kring_vrij('serie')),
+ oef_opl('Tekenen: een parallelschakeling', 'Teken het schema van een batterij met drie weerstanden in parallel. Zet een ampèremeter die de totale stroom meet en een voltmeter over R₃.',
+   [('Bouw', 'drie takken naast elkaar tussen dezelfde twee punten'), ('Ampèremeter', 'in de hoofdleiding, vóór de stroom zich verdeelt'), ('Voltmeter', 'parallel over R₃')], 'Elke tak krijgt dezelfde spanning.', kring_vrij('parallel')),
+ oef('opl_x', 0, 'Rekenen: serie', 'R₁ = 20 Ω en R₂ = 40 Ω staan in serie op 12 V. Bereken de substitutieweerstand, de stroomsterkte en de spanning over elke weerstand.', [
    ('R<sub>s</sub>', '20 + 40 = 60 Ω'), ('I', 'I = 12 / 60 = 0,20 A, overal gelijk'), ('Spanningen', 'U₁ = 20 · 0,20 = 4,0 V; U₂ = 40 · 0,20 = 8,0 V; samen 12 V')], 'De grootste weerstand krijgt de grootste spanning.'),
- oef('opl_x', 0, 'Rekenen: parallel', 'R₁ = 30 Ω en R₂ = 60 Ω staan parallel op 12 V. Bereken R<sub>s</sub>, de stroom in elke tak en de totale stroom.', [
+ oef('opl_x', 0, 'Rekenen: parallel', 'R₁ = 30 Ω en R₂ = 60 Ω staan parallel op 12 V. Bereken de substitutieweerstand, de stroomsterkte in elke tak en de totale stroomsterkte.', [
    ('R<sub>s</sub>', '1 / R<sub>s</sub> = 1/30 + 1/60 = 3/60 → R<sub>s</sub> = 20 Ω'), ('Takken', 'I₁ = 12 / 30 = 0,40 A; I₂ = 12 / 60 = 0,20 A'), ('Totaal', 'I = 0,60 A = 12 / 20')], 'R<sub>s</sub> = 20 Ω, kleiner dan 30 Ω.'),
  oef('opl_x', 0, 'Redeneren: een lamp erbij', 'Je zet een derde lamp parallel bij twee lampen. Wat gebeurt er met de totale weerstand en de totale stroom? En als je ze in serie bijzet?', [
    ('Parallel', 'een extra weg: R<sub>s</sub> daalt, de totale stroom stijgt'), ('Serie', 'R<sub>s</sub> stijgt, de stroom daalt: de lampen branden zwakker')], 'Parallel bijzetten verkleint de totale weerstand.'),
  oef('opl_x', 0, 'Rekenen: gemengde schakeling', 'R₂ = 20 Ω en R₃ = 20 Ω staan parallel. Daarmee staat R₁ = 10 Ω in serie. De bron geeft 12 V. Bereken de totale stroom en de stroom door R₂.', [
    ('Parallel', 'R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω'), ('Totaal', 'R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A'), ('Terug', 'U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A')], 'I = 0,60 A; I₂ = 0,30 A.'),
- oef_fig('opl_x', 0, 'Rekenen: een gemengde schakeling met schema', 'De bron geeft 24 V. R₁ = 6,0 Ω, R₂ = 12 Ω en R₃ = 6,0 Ω.<ol class="deelvragen" type="a"><li>Bereken de substitutieweerstand van het parallelle stuk.</li><li>Bereken de substitutieweerstand van de hele schakeling en de totale stroom.</li><li>Bereken de spanning over R₁ en over het parallelle stuk.</li><li>Bereken de stroom door R₂ en door R₃. Controleer: samen even groot als de totale stroom?</li></ol>', kring_gemengd(),
-   [('a', '1 / R<sub>23</sub> = 1/12 + 1/6,0 = 3/12 → R<sub>23</sub> = 4,0 Ω'), ('b', 'R<sub>s</sub> = 6,0 + 4,0 = 10 Ω → I = 24 / 10 = 2,4 A'),
-    ('c', 'U₁ = 6,0 · 2,4 = 14,4 V; U<sub>23</sub> = 4,0 · 2,4 = 9,6 V; samen 24 V'), ('d', 'I₂ = 9,6 / 12 = 0,80 A; I₃ = 9,6 / 6,0 = 1,6 A; samen 2,4 A')],
-   'I = 2,4 A; I₂ = 0,80 A; I₃ = 1,6 A.', kring_gemengd()),
+ oef_fig('opl_x', 0, 'Rekenen: een gemengde schakeling met schema', 'De bron geeft 12 V. R₁ = 9,0 Ω, R₂ = 4,0 Ω en R₃ = 12 Ω.<ol class="deelvragen" type="a"><li>Bereken de substitutieweerstand van het parallelle stuk.</li><li>Bereken de substitutieweerstand van de hele schakeling en de totale stroomsterkte.</li><li>Bereken de spanning over R₁ en over het parallelle stuk.</li><li>Bereken de stroomsterkte door R₂ en door R₃. Controleer: samen even groot als de totale stroomsterkte?</li></ol>', kring_gemengd2(),
+   [('a', '1 / R<sub>23</sub> = 1/4,0 + 1/12 = 4/12 → R<sub>23</sub> = 3,0 Ω'), ('b', 'R<sub>s</sub> = 9,0 + 3,0 = 12 Ω → I = 12 / 12 = 1,0 A'),
+    ('c', 'U₁ = 9,0 · 1,0 = 9,0 V; U<sub>23</sub> = 3,0 · 1,0 = 3,0 V; samen 12 V'), ('d', 'I₂ = 3,0 / 4,0 = 0,75 A; I₃ = 3,0 / 12 = 0,25 A; samen 1,0 A')],
+   'I = 1,0 A; I₂ = 0,75 A; I₃ = 0,25 A.', kring_gemengd2()),
  oef_fig('opl_x', 0, 'Lampjes: wat gebeurt er als je de schakelaar opent?', 'Drie gelijke lampjes A, B en C. De schakelaar S staat in de tak van C. Hoe feller een lampje brandt, hoe groter de stroom erdoor. Werk met redeneringen, niet met getallen.<ol class="deelvragen" type="a"><li>S is dicht. Rangschik de lampjes van fel naar zwak. Leg uit.</li><li>Je opent S. Wat gebeurt er met de totale weerstand en de totale stroom?</li><li>Brandt A dan feller, zwakker of even fel? En B?</li><li>S is weer dicht. Je verbindt de twee uiteinden van lampje A met een draad. Wat gebeurt er met A, B en C?</li></ol>', kring_gemengd(('A', 'B', 'C'), True, 'dicht'),
    [('a', 'alle stroom gaat door A; die verdeelt zich gelijk over B en C. A brandt het felst, B en C even fel en zwakker.'),
     ('b', 'C valt weg: er is maar één weg meer. De totale weerstand stijgt (van 1,5 · R naar 2 · R), de totale stroom daalt.'),
