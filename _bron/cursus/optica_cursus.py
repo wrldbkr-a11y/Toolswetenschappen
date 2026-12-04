@@ -152,7 +152,7 @@ def verduistering(soort):
     W_, H_, Y = 640, 270, 135
     Sx, Sr = 60, 55
     if soort == 'zon':
-        B = (330, 20, 'maan', '#9ca3af', '#4b5563'); A = (525, 55, 'aarde', '#93c5fd', '#1d4ed8')
+        B = (330, 20, 'maan', '#9ca3af', '#4b5563'); A = (480, 60, 'aarde', '#93c5fd', '#1d4ed8')
     else:
         B = (330, 40, 'aarde', '#93c5fd', '#1d4ed8'); A = (560, 14, 'maan', '#9ca3af', '#4b5563')
     Bx, Br = B[0], B[1]
@@ -167,19 +167,33 @@ def verduistering(soort):
     # binnenste (gekruiste) randstralen: grens bijschaduw
     bb, bo = lijn_y(Sx, Y + Sr, Bx, top_b, XE), lijn_y(Sx, Y - Sr, Bx, bot_b, XE)
     o = f'<rect width="{W_}" height="{H_}" fill="#0f172a"/>'
+    # de schaduw van de maan stopt op het aardoppervlak (zonsverduistering): niet verder tekenen dan de aarde
+    clip = f'<clipPath id="cl_{soort}"><rect x="0" y="0" width="{A[0]}" height="{H_}"/></clipPath>' if soort == 'zon' else ''
+    g0 = f'<g clip-path="url(#cl_{soort})">' if clip else '<g>'
+    o += clip + g0
     o += f'<path d="M{Bx},{top_b} L{XE},{bb:.1f} L{XE},{bo:.1f} L{Bx},{bot_b}Z" fill="#64748b" opacity="0.55"/>'
-    o += f'<path d="M{Bx},{top_b} L{xe_k:.1f},{kb:.1f} L{xe_k:.1f},{ko:.1f} L{Bx},{bot_b}Z" fill="#000" opacity="0.85"/>'
+    o += f'<path d="M{Bx},{top_b} L{xe_k:.1f},{kb:.1f} L{xe_k:.1f},{ko:.1f} L{Bx},{bot_b}Z" fill="#000" opacity="0.85"/></g>'
+    def eind(y0, yb):
+        # een straal stopt waar ze het verste lichaam raakt (een donker lichaam laat geen licht door)
+        x2, y2 = XE, lijn_y(Sx, y0, Bx, yb, XE)
+        dx, dy = x2 - Sx, y2 - y0; fx, fy = Sx - A[0], y0 - Y
+        a_, b_, c_ = dx * dx + dy * dy, 2 * (fx * dx + fy * dy), fx * fx + fy * fy - A[1] ** 2
+        D = b_ * b_ - 4 * a_ * c_
+        if D >= 0:
+            tt = (-b_ - D ** 0.5) / (2 * a_)
+            if 0 < tt < 1: return Sx + tt * dx, y0 + tt * dy
+        return x2, y2
     # de vier randstralen
     for (y0, y1) in [(Y - Sr, top_b), (Y + Sr, bot_b)]:
-        o += lijn(Sx, y0, XE, lijn_y(Sx, y0, Bx, y1, XE), '#fbbf24', 1.6)
+        o += lijn(Sx, y0, *eind(y0, y1), '#fbbf24', 1.6)
     for (y0, y1) in [(Y + Sr, top_b), (Y - Sr, bot_b)]:
-        o += lijn(Sx, y0, XE, lijn_y(Sx, y0, Bx, y1, XE), '#fde68a', 1.6, '6 4')
+        o += lijn(Sx, y0, *eind(y0, y1), '#fde68a', 1.6, '6 4')
     o += f'<circle cx="{Sx}" cy="{Y}" r="{Sr}" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>' + t(Sx, Y + 4, 'zon', '#78350f', 'middle', 14)
     o += f'<circle cx="{A[0]}" cy="{Y}" r="{A[1]}" fill="{A[3]}" stroke="{A[4]}" stroke-width="2"/>' + t(A[0], Y + A[1] + 20, A[2], '#e2e8f0', 'middle', 13)
     o += f'<circle cx="{Bx}" cy="{Y}" r="{Br}" fill="{B[3]}" stroke="{B[4]}" stroke-width="2"/>' + t(Bx, Y - Br - 10, B[2], '#e2e8f0', 'middle', 13)
     if soort == 'zon':
-        o += t(450, 30, 'bijschaduw: gedeeltelijke zonsverduistering', '#cbd5e1', 'middle', 12) + lijn(450, 36, 470, 95, '#cbd5e1', 1)
-        o += t(430, 238, 'kernschaduw: totale zonsverduistering (enkel in een klein gebied)', '#fef3c7', 'middle', 12) + lijn(450, 226, 472, 138, '#fef3c7', 1)
+        o += t(450, 30, 'bijschaduw: gedeeltelijke zonsverduistering', '#cbd5e1', 'middle', 12) + lijn(450, 36, 430, 102, '#cbd5e1', 1)
+        o += t(430, 238, 'kernschaduw: totale zonsverduistering (enkel in een klein gebied)', '#fef3c7', 'middle', 12) + lijn(450, 226, 424, 138, '#fef3c7', 1)
     else:
         o += t(470, 30, 'bijschaduw van de aarde', '#cbd5e1', 'middle', 12) + t(470, 238, 'maan in de kernschaduw: totale maansverduistering', '#fef3c7', 'middle', 12)
     o += t(320, 262, 'volle lijn: randstralen van de kernschaduw · stippellijn: randstralen van de bijschaduw', '#94a3b8', 'middle', 11, 600)
