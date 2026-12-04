@@ -81,15 +81,49 @@ def vraagblok(nr, v, jaar):
 def jaarblok(j):
     return (f'<p>Vijftien vragen over leerstof van het {j}de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p>'
             + ''.join(vraagblok(i, v, j) for i, v in enumerate(TV[j], start=1)))
-tv_delen = [('Vragen uit het 3de jaar', jaarblok(3)), ('Vragen uit het 4de jaar', jaarblok(4)), ('Vragen uit het 5de jaar', jaarblok(5))]
-tv_c = dict(delen=[None, None, None], uitd=[], begrip=[('KIW', 'Kennis en Inzicht in de Wetenschappen: het wetenschapsdeel van het toelatingsexamen'), ('afleider', 'een fout antwoord dat lijkt op een juist antwoord, vaak door een typische fout'),
-                                                        ('schatten', 'rekenen met afgeronde getallen om de grootteorde te zien')])
+LEER = 'https://assets.vlaanderen.be/image/upload/v1779172623/leerstof_kiw_2025_finaal_v3_0_yfxg4j.pdf'
+VBV = 'https://assets.vlaanderen.be/image/upload/v1727183535/02_Voorbeeldvragen_Fysica_2025_aqikuf.pdf'
+FORM = 'https://assets.vlaanderen.be/image/upload/v1763468228/formularium2025_18.09.24_v2_jj9pbp.pdf'
 ARCH = 'https://www.vlaanderen.be/onderwijs-en-vorming/toelatingsexamens/voorbereiden/proefexamen'
-tv_oef = (f'<p>Oefen daarna met <b>echte examenvragen</b> van vroegere jaren. Die staan gratis online in het '
-          f'<a href="{ARCH}">archief van de toelatingsexamens</a> (Vlaamse overheid). Doe het in examenomstandigheden: alle vragen fysica in één keer, zonder rekenmachine.</p>')
+TB = '<table style="border-collapse:collapse;width:100%;margin:10px 0">'
+td = lambda x, b=False: f'<td style="border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top{";font-weight:700;background:#f1f5f9" if b else ""}">{x}</td>'
+rij = lambda *c, b=False: '<tr>' + ''.join((f'<th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;background:#f1f5f9">{x}</th>' if b else td(x)) for x in c) + '</tr>'
+wegwijzer = (
+    '<p>De echte examens van vroegere jaren staan gratis online. Ze gaan over de leerstof tot het einde van het 6de jaar. '
+    'Jij kent nog niet alles. Kies dus alleen de vragen over onderwerpen die je al gezien hebt.</p>'
+    '<h3>Waar vind je wat?</h3>' + TB
+    + rij('Wat', 'Waar', 'Waarvoor', b=True)
+    + rij('Examens fysica, apart', f'<a href="{ARCH}">archief</a>: 2015 tot 2019', 'Alleen fysicavragen. Het best om mee te starten.')
+    + rij('Examens KIW', f'<a href="{ARCH}">archief</a>: 2020 tot 2026', 'Biologie, chemie, fysica en wiskunde samen. Zoek de fysicavragen.')
+    + rij('Voorbeeldvragen fysica', f'<a href="{VBV}">pdf</a>', 'Korte reeks om de stijl te leren kennen.')
+    + rij('Formularium', f'<a href="{FORM}">pdf</a>', 'Deze formules en constanten krijg je op het examen. Leer ze vinden, niet vanbuiten.')
+    + rij('Leerstoflijst', f'<a href="{LEER}">pdf</a>', 'De officiële lijst. Kijk hier wat precies gevraagd wordt.')
+    + '</table>'
+    '<h3>Welk onderwerp, welk hoofdstuk?</h3>' + TB
+    + rij('Onderwerp in het examen', 'Hoofdstuk in deze cursus', 'Jaar', b=True)
+    + rij('licht: weerkaatsing, breking, lenzen', 'Zien door weerkaatsing · Lichtbreking · Lenzen', '3de')
+    + rij('krachten en beweging', 'Krachten · Kracht en beweging · Snelheid', '3de (meer in het 6de)')
+    + rij('druk en archimedeskracht', 'Druk bij vaste stoffen, gassen en vloeistoffen · Archimedeskracht', '4de')
+    + rij('arbeid, energie, vermogen', 'Arbeid en vermogen · Behoud van energie en rendement', '4de')
+    + rij('warmte en gassen', 'Warmte · Faseovergangen · De gaswetten', '4de')
+    + rij('stroomkringen', 'Enkelvoudige stroomkring · Schakelingen · Gemengde schakelingen', '4de en 5de')
+    + rij('lading, elektrisch veld, potentiaal', 'Krachten tussen ladingen · Elektrisch veld · Potentiaal', '5de')
+    + rij('magnetisme en inductie', 'Magnetische verschijnselen · Kracht op een elektrische stroom · Elektromagnetische inductie', '5de')
+    + rij('atoom en kernen', 'Het atoommodel · Verval van kernen', '5de')
+    + rij('andere onderwerpen (bv. trillingen en golven)', 'nog niet in deze cursus', '6de')
+    + '</table>'
+    '<h3>Een plan</h3><ul>'
+    '<li><b>3de en 4de jaar:</b> na een thema 2 of 3 echte vragen over dat onderwerp.</li>'
+    '<li><b>5de jaar:</b> één keer per maand een examen fysica (2015 tot 2019). Sla de vragen over die je nog niet kent.</li>'
+    '<li><b>6de jaar:</b> volledige examens KIW, met de tijd van het echte examen.</li></ul>'
+    '<p>Verbeter jezelf. Bij elke fout: welke typische fout maakte je? Herhaal dan het hoofdstuk uit de tabel.</p>')
+tv_delen = [('Vragen uit het 3de jaar', jaarblok(3)), ('Vragen uit het 4de jaar', jaarblok(4)), ('Vragen uit het 5de jaar', jaarblok(5)), ('Wegwijzer naar de echte examens', wegwijzer)]
+tv_c = dict(delen=[None, None, None, None], uitd=[], begrip=[('KIW', 'Kennis en Inzicht in de Wetenschappen: het wetenschapsdeel van het toelatingsexamen'), ('afleider', 'een fout antwoord dat lijkt op een juist antwoord, vaak door een typische fout'),
+                                                        ('schatten', 'rekenen met afgeronde getallen om de grootteorde te zien')])
+tv_oef = (f'<p>Oefen daarna met <b>echte examenvragen</b> van vroegere jaren: zie de wegwijzer hierboven. Doe het in examenomstandigheden: alle vragen fysica in één keer, zonder rekenmachine.</p>')
 pagina('cursus-toelatingsexamen.html', 'Fysica 3de tot 5de jaar · Extra', 'Oefenen voor het toelatingsexamen',
        'Wil je arts, tandarts of dierenarts worden? Dan leg je een toelatingsexamen af. Het deel fysica bestaat uit meerkeuzevragen die vooral <b>inzicht</b> toetsen. '
        'Deze bijlage is extra: vijfenveertig eigen vragen in die stijl, vijftien per jaar. Bij elk antwoord staat welk hoofdstuk en welk deel van het rekenboekje je kan herhalen.',
-       LDh(['meerkeuzevragen over fysica oplossen zonder rekenmachine;', 'schatten en evenredigheid gebruiken om snel het juiste antwoord te kiezen;', 'afleiders herkennen: antwoorden die uit een typische fout komen.']),
+       LDh(['meerkeuzevragen over fysica oplossen zonder rekenmachine;', 'schatten en evenredigheid gebruiken om snel het juiste antwoord te kiezen;', 'afleiders herkennen: antwoorden die uit een typische fout komen;', 'echte examenvragen kiezen die passen bij de leerstof die je al kent.']),
        VKh('De leerstof fysica van het jaar (of de jaren) dat je oefent.', 'Het boekje <a href="cursus-rekenen-redeneren.html">Rekenen en redeneren in de fysica</a>.'),
        tv_delen, tv_oef, SAMh('<p>Werk zonder rekenmachine · schat eerst · zoek de afleider: welke typische fout geeft dit antwoord? · herhaal het hoofdstuk en het deel van het rekenboekje bij elke fout.</p>'), tv_c)
