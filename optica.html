@@ -2714,16 +2714,22 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
     const sU=d*B.r/(S.r-B.r);
     return {ux,uy,nx,ny,d,ru,rp,sU};
   }
-  function kegels(B,K){
+  function kegels(B,K,X){
+    ctx.save(); if(X){ ctx.beginPath(); ctx.rect(0,0,W,H); ctx.rect(X.x,X.y-X.r,W,2*X.r); ctx.clip('evenodd'); }
     const L=900, sK=Math.min(L,K.sU), P=(s,r)=>[B.x+K.ux*s+K.nx*r, B.y+K.uy*s+K.ny*r];
     ctx.fillStyle='rgba(100,116,139,0.45)'; ctx.beginPath(); ctx.moveTo(...P(0,B.r)); ctx.lineTo(...P(L,K.rp(L))); ctx.lineTo(...P(L,-K.rp(L))); ctx.lineTo(...P(0,-B.r)); ctx.closePath(); ctx.fill();
     ctx.fillStyle='rgba(0,0,0,0.85)'; ctx.beginPath(); ctx.moveTo(...P(0,B.r)); ctx.lineTo(...P(sK,K.ru(sK))); ctx.lineTo(...P(sK,-K.ru(sK))); ctx.lineTo(...P(0,-B.r)); ctx.closePath(); ctx.fill();
+    ctx.restore();
   }
-  function randstralen(B,K){ // 4 stralen vanuit de rand van de zon langs de rand van B
+  function randstralen(B,K,X){ // 4 stralen vanuit de rand van de zon langs de rand van B
     const sP=(k)=>[S.x+K.nx*S.r*k, S.y+K.ny*S.r*k], bP=(k)=>[B.x+K.nx*B.r*k, B.y+K.ny*B.r*k];
     const verleng=(p,q)=>{ const vx=q[0]-p[0], vy=q[1]-p[1], t=(W+50-p[0])/vx; return [p[0]+vx*t, p[1]+vy*t]; };
     [[1,1,false],[-1,-1,false],[1,-1,true],[-1,1,true]].forEach(([ks,kb,gekruist])=>{
-      const p=sP(ks), q=bP(kb), e=verleng(p,q);
+      const p=sP(ks), q=bP(kb); let e=verleng(p,q);
+      if(X){ // een straal stopt op het lichaam erachter: een donker lichaam laat geen licht door
+        const dx=e[0]-p[0], dy=e[1]-p[1], fx=p[0]-X.x, fy=p[1]-X.y, A=dx*dx+dy*dy, Bq=2*(fx*dx+fy*dy), Cq=fx*fx+fy*fy-X.r*X.r, D=Bq*Bq-4*A*Cq;
+        if(D>=0){ const t=(-Bq-Math.sqrt(D))/(2*A); if(t>0&&t<1) e=[p[0]+t*dx,p[1]+t*dy]; }
+      }
       ctx.save(); ctx.strokeStyle=gekruist?'#fde68a':'#fbbf24'; ctx.lineWidth=1.6; if(gekruist) ctx.setLineDash([6,4]);
       ctx.beginPath(); ctx.moveTo(...p); ctx.lineTo(...e); ctx.stroke(); ctx.restore();
     });
@@ -2819,8 +2825,9 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
     for(let k=0;k<60;k++){ ctx.fillStyle='rgba(255,255,255,0.5)'; ctx.fillRect((k*137)%W,(k*71)%H,1.5,1.5); }
     // alleen de schaduw van het lichaam dat het dichtst bij de zon staat
     const B=maanVoor?M:E, K=maanVoor?KM:KE;
-    kegels(B,K);
-    if(chk.checked) randstralen(B,K);
+    const X=maanVoor?E:M;
+    kegels(B,K,maanVoor?E:null);
+    if(chk.checked) randstralen(B,K,X);
     const g=ctx.createRadialGradient(S.x,S.y,10,S.x,S.y,S.r+20); g.addColorStop(0,'#fff7cc'); g.addColorStop(0.7,'#fbbf24'); g.addColorStop(1,'rgba(251,191,36,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(S.x,S.y,S.r+20,0,Math.PI*2); ctx.fill();
     zText(ctx,'zon',S.x,S.y+S.r+28,{size:13,weight:700,color:'#fde68a',align:'center'});
     ctx.strokeStyle='rgba(203,213,225,0.35)'; ctx.setLineDash([4,6]); ctx.beginPath(); ctx.ellipse(E.x,M.y3,RB,RB*0.32,0,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
