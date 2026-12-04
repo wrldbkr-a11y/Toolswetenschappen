@@ -161,6 +161,11 @@ T['coulomb'] = [
    [('a', 'F₁₃ = 4 hokjes = 0,40 N · F₂₃ = 3 hokjes = 0,30 N'), ('b', 'Vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit Q₃ is F<sub>r</sub>.'), ('c', 'F<sub>r</sub> = √(0,40² + 0,30²) = 0,50 N (5 hokjes)')],
    'F<sub>r</sub> = 0,50 N, schuin naar linksboven.', driehoekQ(True))]
 T['veld'] = [
+ oef('opl_x', 0, 'Waar is het veld nul?', 'Werk met de ladder: zone, verhouding of gelijkstellen, wortel, oplossen, controle.<ol class="deelvragen" type="a"><li>Q₁ = +2,0 nC ligt in x = 0 en Q₂ = +8,0 nC in x = 15 cm. Waar tussen de ladingen is het elektrisch veld nul?</li><li>Q₁ = −4,0 nC ligt in x = 0 en Q₂ = +1,0 nC in x = 10 cm. Waar op de x-as is het elektrisch veld nul?</li></ol>',
+   [('a · zone', 'gelijke tekens: tussen de ladingen, dichter bij de kleinste lading Q₁.'), ('a · oplossen', 'k · 2,0 / x² = k · 8,0 / (0,15 − x)²; wortel: 1/x = 2/(0,15 − x), dus 0,15 − x = 2x en x = 0,050 m.'),
+    ('b · zone', 'tegengestelde tekens: buiten de ladingen, aan de kant van de kleinste lading Q₂, dus rechts van x = 10 cm.'), ('b · oplossen', 'k · 4,0 / x² = k · 1,0 / (x − 0,10)²; wortel: 2/x = 1/(x − 0,10), dus 2x − 0,20 = x en x = 0,20 m.'),
+    ('Controle', 'a: 5 cm van Q₁ en 10 cm van Q₂ (verhouding 1 : 2, want 8,0 / 2,0 = 4 = 2²). b: 20 cm van Q₁ en 10 cm van Q₂ (verhouding 2 : 1, want 4,0 / 1,0 = 4).')],
+   'a: x = 5,0 cm · b: x = 20 cm, rechts van Q₂.'),
  oef_fig('opl_x', 0, 'Tekenen: een homogeen veld', 'Tussen de platen is het veld 2,5 · 10⁴ N/C. In P ligt een proton, in Q een elektron.<ol class="deelvragen" type="a"><li>Teken het veld in R. Schaal: 1 hokje ≙ 5,0 · 10³ N/C.</li><li>Bereken de kracht op het proton en op het elektron.</li><li>Teken beide krachten. Schaal: 1 hokje ≙ 1,0 · 10⁻¹⁵ N.</li></ol>', f_homogeen(False),
    [('a', 'Van de + plaat naar de − plaat: 5 hokjes naar rechts, vanuit R'), ('b', 'F = 1,602 · 10⁻¹⁹ · 2,5 · 10⁴ = 4,0 · 10⁻¹⁵ N, voor beide even groot'),
     ('c', 'proton: 4 hokjes mee met het veld (naar rechts) · elektron: 4 hokjes tegen het veld in (naar links)')], 'Even grote krachten, tegengestelde zin.', f_homogeen(True)),
