@@ -20,13 +20,29 @@ def golfjes(x, y, k=RD, n=3):
     return ''.join(f'<path d="M{x},{y + i*8} q5,-5 10,0 t10,0 t10,0" fill="none" stroke="{k}" stroke-width="2" stroke-linecap="round"/>' for i in range(n))
 
 # ------------------------------------------------------------------ figuren
+def wip(links, rechts, kop_l='toestand 1', kop_r='toestand 2', w=600, h=230):
+    """energiebalans als wip: links de energievormen in toestand 1, rechts in toestand 2; evenwicht = E1 = E2"""
+    KL = {'pot,g': ('#dbeafe', '#1e40af', '(hoogte)'), 'kin': ('#fef3c7', '#92400e', '(snelheid)'), 'therm': ('#fee2e2', '#991b1b', '(wrijving)'), 'pot,el': ('#dcfce7', '#166534', '(veer)')}
+    yb = 150
+    o = f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    o += f'<path d="M300,{yb+6} l-26,46 l52,0z" fill="#cbd5e1" stroke="{INK}" stroke-width="2"/>'
+    o += f'<rect x="40" y="{yb-4}" width="520" height="10" rx="4" fill="#a16207"/>'
+    for x0, lijst in ((60, links), (340, rechts)):
+        for i, e in enumerate(lijst):
+            f, k, uitleg = KL[e]; y = yb - 6 - 34 * (i + 1)
+            o += f'<rect x="{x0}" y="{y}" width="200" height="30" rx="6" fill="{f}" stroke="{k}" stroke-width="1.5"/>'
+            o += t(x0 + 100, y + 20, f'E<tspan baseline-shift="sub" font-size="10">{e}</tspan> {uitleg}', k, 'middle', 13)
+    o += t(160, yb + 34, kop_l, INK, 'middle', 13, 600) + t(440, yb + 34, kop_r, INK, 'middle', 13, 600)
+    o += t(300, h - 6, 'de wip blijft in evenwicht: E₁ = E₂', GRIJS, 'middle', 12, 600)
+    return svg(o, w, h)
+
 def f_helling(opl=False, w=600, h=260):
     o = rooster(w, h) + '<path d="M40 60 Q200 60 300 200 L560 200 L560 240 L40 240 Z" fill="#e7e5e4" stroke="#57534e" stroke-width="2"/>'
     o += '<circle cx="62" cy="46" r="14" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>' + t(62, 22, 'A', INK, size=14)
     o += '<circle cx="430" cy="186" r="14" fill="#fcd34d" stroke="#92400e" stroke-width="2" stroke-dasharray="4 3"/>' + t(430, 162, 'B', INK, size=14)
     o += lijnx(20, 60, 20, 200, GRIJS, 1.5) + t(28, 135, 'h = 1,8 m', GRIJS, 'start', 13, 600)
     if opl:
-        o += t(62, 92, 'E<tspan baseline-shift="sub" font-size="10">grav</tspan> = 8,8 J', RD, 'start', 13) + t(430, 228, 'E<tspan baseline-shift="sub" font-size="10">kin</tspan> = 8,8 J', BL, 'middle', 13)
+        o += t(62, 92, 'E<tspan baseline-shift="sub" font-size="10">pot,g</tspan> = 8,8 J', RD, 'start', 13) + t(430, 228, 'E<tspan baseline-shift="sub" font-size="10">kin</tspan> = 8,8 J', BL, 'middle', 13)
     return svg(o, w, h)
 def sankey(totaal, nuttig, lab_in, lab_nut, lab_af, w=600, h=230, leeg=False):
     """energiestroomdiagram: breedte van de pijl ∝ energie"""
@@ -146,14 +162,17 @@ eb_doelen = ['kwalitatief de <b>energiebalans</b> opstellen bij een omzetting va
              'een onbekende grootheid berekenen met het <b>behoud van energie</b>;', '<b>energiedissipatie</b> omschrijven als het verlies aan nuttige energie en berekenen;',
              'het <b>rendement</b> omschrijven, de formule gebruiken en omvormen.']
 eb_vk = VKh('Vormen van energie en <b>energieomzettingen</b> (hoofdstuk 1).', 'Open, gesloten en <b>geïsoleerd systeem</b> (hoofdstuk 1).',
-            'E<sub>grav</sub> = m · g · h&emsp;&emsp;E<sub>kin</sub> = ½ · m · v² (hoofdstuk 1), met g = 9,81 N/kg.', '<b>Vermogen</b>: P = E / Δt (hoofdstuk 2).', 'Een vierkantswortel berekenen met je rekenmachine.')
+            'E<sub>pot,g</sub> = m · g · h&emsp;&emsp;E<sub>kin</sub> = ½ · m · v² (hoofdstuk 1), met g = 9,81 N/kg.', '<b>Vermogen</b>: P = E / Δt (hoofdstuk 2).', 'Een vierkantswortel berekenen met je rekenmachine.')
 eb1 = f'''{kader('Wet van behoud van energie', '<p>Energie gaat nooit verloren en ontstaat nooit uit het niets. Ze wordt alleen <b>omgezet</b> van de ene vorm in de andere. In een <b>geïsoleerd systeem</b> blijft de <b>totale energie constant</b>.</p>')}
 {kader('Energiebalans', '<p>toegevoerde energie = nuttige energie + niet-nuttige energie</p><p>De niet-nuttige energie is bijna altijd <b>thermische energie</b>. Ze gaat niet verloren, maar je kan ze moeilijk nog gebruiken.</p>')}
 {figuur(keten(['elektrische|energie', 'stralings-|energie'], ['lamp'], '+ thermische energie'), 'Een lamp zet elektrische energie om in licht (nuttig) en warmte (niet nuttig).')}
 {tool('energie-vermogen.html#s4', 'Bekijk energieomzettingen en energiebalansen in de tool')}'''
 eb2 = f'''<p>Zonder wrijving wordt gravitationele energie volledig kinetische energie, en omgekeerd.</p>
-{kader('Rekenen met behoud van energie', '<p>E<sub>begin</sub> = E<sub>eind</sub></p><p>E<sub>grav,1</sub> + E<sub>kin,1</sub> = E<sub>grav,2</sub> + E<sub>kin,2</sub></p><p>Met wrijving: E<sub>begin</sub> = E<sub>eind</sub> + E<sub>therm</sub></p>')}
+{kader('Rekenen met behoud van energie', '<p>E<sub>begin</sub> = E<sub>eind</sub></p><p>E<sub>pot,g,1</sub> + E<sub>kin,1</sub> = E<sub>pot,g,2</sub> + E<sub>kin,2</sub></p><p>Met wrijving: E<sub>begin</sub> = E<sub>eind</sub> + E<sub>therm</sub></p>')}
 {figuur(f_helling(True), 'Een bal rolt zonder wrijving van A naar B. Bovenaan: alleen gravitationele energie. Onderaan: alleen kinetische energie, even groot.')}
+{figuur(wip(['pot,g'], ['kin']), 'De energiebalans als een wip. Links staat de energie in toestand 1 (bovenaan), rechts in toestand 2 (onderaan). De wip blijft in evenwicht: de totale energie is links en rechts even groot.')}
+{figuur(wip(['pot,g', 'kin'], ['kin', 'therm']), 'Met wrijving: een deel van de energie wordt thermische energie. Die blokjes zet je ook op de wip, aan de kant van toestand 2.')}
+{kader('Zo pak je het aan', '<ol><li><b>Schets</b> de situatie. Duid toestand 1 en toestand 2 aan, met de hoogte en de snelheid.</li><li><b>Wip</b>: welke energievormen zijn er in toestand 1, welke in toestand 2? Is er wrijving, zet dan E<sub>therm</sub> bij toestand 2.</li><li><b>Vergelijking</b>: schrijf E<sub>1</sub> = E<sub>2</sub> voluit met de energievormen van de wip. Laat weg wat nul is.</li><li><b>Formules</b> invullen in letters. Staat m in elke term? Schrap m. Vorm om naar de onbekende.</li><li>Pas dan <b>getallen</b> invullen. Controleer de eenheid.</li></ol>')}
 <p>Valt een voorwerp vanuit rust van een hoogte h, dan volgt uit m · g · h = ½ · m · v² dat <b>v = √(2 · g · h)</b>. De massa valt weg.</p>
 {tool('energie-vermogen.html#s9c', 'Laat de skater rijden in de halfpipe')}
 {denk('denk_1', 'Een zware en een lichte bal rollen zonder wrijving van dezelfde hoogte. Welke is onderaan het snelst?', [
@@ -167,13 +186,30 @@ eb_oef = [
    [('Pijlen', 'in: 60 J elektrisch; nuttig: 3 J licht (heel smal); niet nuttig: 57 J warmte (breed)'), ('Rendement', 'η = 3 J / 60 J · 100 % = 5 %')], 'Een gloeilamp is vooral een kachel: 95 % wordt warmte.',
    sankey(60, 3, '60 J elektrisch', '3 J licht', '57 J warmte')),
  oef_fig('opl_x', 0, 'Tekenen: de bal op de helling', 'Een bal van 0,50 kg vertrekt vanuit rust in A, 1,8 m hoog. Er is geen wrijving.<ol class="deelvragen" type="a"><li>Schrijf bij A en bij B welke energie de bal heeft en hoe groot ze is.</li><li>Bereken de snelheid in B.</li></ol>', f_helling(False),
-   [('a', 'A: E<sub>grav</sub> = 0,50 · 9,81 · 1,8 = 8,8 J, E<sub>kin</sub> = 0 · B: E<sub>grav</sub> = 0, E<sub>kin</sub> = 8,8 J'), ('b', '½ · m · v² = 8,8 J → v = √(2 · 9,81 · 1,8) = 5,9 m/s')],
+   [('a', 'A: E<sub>pot,g</sub> = 0,50 · 9,81 · 1,8 = 8,8 J, E<sub>kin</sub> = 0 · B: E<sub>pot,g</sub> = 0, E<sub>kin</sub> = 8,8 J'), ('Wip', 'links E<sub>pot,g</sub>, rechts E<sub>kin</sub>'), ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>'), ('Voluit', 'm · g · h = ½ · m · v²'), ('b', 'schrap m: v = √(2 · g · h) = √(2 · 9,81 · 1,8) = 5,9 m/s')],
    'v<sub>B</sub> = 5,9 m/s.', f_helling(True)),
  oef('opl_x', 0, 'Energiebalans', 'Stel de energiebalans op in woorden. Wat is nuttig, wat niet?<ol class="deelvragen" type="a"><li>een waterkoker</li><li>een gsm-oplader</li><li>een fietser die bergop rijdt</li></ol>', [
    ('a', 'elektrisch → thermisch in het water (nuttig) + thermisch naar de omgeving (niet nuttig)'), ('b', 'elektrisch → chemisch in de batterij (nuttig) + thermisch (de oplader wordt warm)'),
    ('c', 'chemisch → gravitationeel en kinetisch (nuttig) + thermisch (lichaamswarmte, wrijving)')], 'Toegevoerd = nuttig + niet nuttig.'),
  oef('opl_x', 0, 'Rekenen: een appel valt', 'Een appel valt van 2,5 m hoog uit een boom. Verwaarloos de luchtweerstand. Met welke snelheid raakt hij de grond?', [
-   ('Gegeven', 'h = 2,5 m, v<sub>1</sub> = 0, g = 9,81 N/kg'), ('Behoud', 'm · g · h = ½ · m · v² → v = √(2 · g · h)'), ('Invullen', 'v = √(2 · 9,81 · 2,5) = 7,0 m/s')], 'v = 7,0 m/s.'),
+   ('Schets', 'toestand 1: in de boom, h<sub>1</sub> = 2,5 m, v<sub>1</sub> = 0. Toestand 2: net boven de grond, h<sub>2</sub> = 0.'), ('Wip', 'links E<sub>pot,g</sub>, rechts E<sub>kin</sub>'),
+   ('Vergelijking', 'm · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>² → schrap m → v<sub>2</sub> = √(2 · g · h<sub>1</sub>)'), ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 · 2,5) = 7,0 m/s')], 'v = 7,0 m/s.'),
+ oef('opl_x', 0, 'Rekenen: een bal omhoog gooien', 'Je gooit een bal van 0,20 kg recht omhoog met een snelheid van 8,0 m/s. Verwaarloos de luchtweerstand. Hoe hoog komt de bal boven het punt waar je hem loslaat? Teken eerst de wip.', [
+   ('Schets', 'toestand 1: bij het loslaten, h<sub>1</sub> = 0, v<sub>1</sub> = 8,0 m/s. Toestand 2: in het hoogste punt, v<sub>2</sub> = 0.'), ('Wip', 'links E<sub>kin</sub>, rechts E<sub>pot,g</sub>'),
+   ('Vergelijking', '½ · m · v<sub>1</sub>² = m · g · h<sub>2</sub> → schrap m → h<sub>2</sub> = v<sub>1</sub>² / (2 · g)'), ('Getallen', 'h<sub>2</sub> = 8,0² / (2 · 9,81) = 3,3 m')], 'De bal komt 3,3 m hoog. De massa had je niet nodig.'),
+ oef('opl_x', 0, 'Rekenen: de achtbaan', 'Een karretje van een achtbaan rijdt in punt A, 30 m hoog, met een snelheid van 4,0 m/s. Verwaarloos de wrijving.<ol class="deelvragen" type="a"><li>Teken de wip voor A (toestand 1) en B (toestand 2). Punt B ligt 12 m hoog.</li><li>Bereken de snelheid in B. De massa van het karretje is niet gegeven.</li></ol>', [
+   ('a', 'links E<sub>pot,g</sub> en E<sub>kin</sub>, rechts ook E<sub>pot,g</sub> en E<sub>kin</sub>.'),
+   ('Vergelijking', 'm · g · h<sub>1</sub> + ½ · m · v<sub>1</sub>² = m · g · h<sub>2</sub> + ½ · m · v<sub>2</sub>²'),
+   ('Letters', 'm staat in elke term: schrap m. v<sub>2</sub>² = v<sub>1</sub>² + 2 · g · (h<sub>1</sub> − h<sub>2</sub>)'),
+   ('Getallen', 'v<sub>2</sub> = √(4,0² + 2 · 9,81 · 18) = √369 = 19 m/s')], 'v<sub>B</sub> ≈ 19 m/s. Je hebt de massa niet nodig, want ze valt weg.'),
+ oef('opl_x', 0, 'Rekenen: een speelgoedpistool', 'In een speelgoedpistool zit een veer met veerconstante 200 N/m. Je drukt ze 5,0 cm in. Ze schiet een balletje van 10 g horizontaal weg. Verwaarloos de wrijving. Bereken de snelheid van het balletje. Teken eerst de wip.', [
+   ('Wip', 'links (ingedrukte veer) E<sub>pot,el</sub>, rechts (balletje vertrekt) E<sub>kin</sub>'),
+   ('Vergelijking', '½ · k · Δl² = ½ · m · v² → v = √(k · Δl² / m) = Δl · √(k / m)'),
+   ('Getallen', 'Δl = 0,050 m, m = 0,010 kg: v = 0,050 · √(200 / 0,010) = 0,050 · 141 = 7,1 m/s')], 'v = 7,1 m/s.'),
+ oef('opl_x', 0, 'Redeneren: de stuiterbal', 'Een stuiterbal valt vanuit rust van 2,0 m hoog. Bij elke botsing met de grond wordt 25 % van zijn energie thermische energie. Verwaarloos de luchtweerstand.<ol class="deelvragen" type="a"><li>Teken de wip voor toestand 1 (de bal op 2,0 m) en toestand 2 (het hoogste punt na de eerste botsing).</li><li>Hoe hoog komt de bal na de eerste botsing?</li><li>En na de tweede botsing?</li></ol>', [
+   ('a', 'links E<sub>pot,g</sub>, rechts E<sub>pot,g</sub> en E<sub>therm</sub> (25 % van het begin).'),
+   ('b', 'Er blijft 75 % over: m · g · h<sub>2</sub> = 0,75 · m · g · h<sub>1</sub> → h<sub>2</sub> = 0,75 · 2,0 m = 1,5 m. De hoogte is evenredig met de energie.'),
+   ('c', 'h<sub>3</sub> = 0,75 · 1,5 m = 1,1 m')], 'Na elke botsing is de hoogte 75 % van de vorige.'),
  oef('opl_x', 0, 'Rekenen: rendement van een motor', 'Een elektrische motor krijgt 500 J. Hij levert 400 J arbeid.<ol class="deelvragen" type="a"><li>Bereken het rendement.</li><li>Bereken de energiedissipatie. In welke vorm?</li><li>Een andere motor met rendement 85 % moet 680 J leveren. Hoeveel energie moet je toevoeren?</li></ol>', [
    ('a', 'η = 400 / 500 · 100 % = 80 %'), ('b', '500 J − 400 J = 100 J, vooral thermische energie'), ('c', 'E<sub>toegevoerd</sub> = 680 J / 0,85 = 800 J')], 'η = 80 %; 100 J dissipatie; 800 J.'),
  oef('opl_x', 0, 'Redeneren: de skater met wrijving', 'Een skater start zonder snelheid op 3,0 m hoogte in een halfpipe. Aan de overkant komt hij maar tot 2,4 m. Hij weegt 50 kg.<ol class="deelvragen" type="a"><li>Waar is de energie gebleven?</li><li>Hoeveel energie werd thermische energie?</li></ol>', [
@@ -192,10 +228,14 @@ C_eb = dict(delen=[
    'Energie gaat <b>niet verloren</b>. Ze wordt <b>omgezet</b>, soms in een vorm die je niet kan gebruiken.'),
  D4('Zonder wrijving wordt hoogte-energie volledig bewegingsenergie. Zo bereken je een snelheid of een hoogte.',
    ('Een bal valt', 'Een bal valt vanuit rust van 5,0 m. Hoe snel is hij net voor de grond?',
-    [('Systeem', 'bal en aarde, zonder luchtweerstand: de totale energie blijft gelijk.'), ('Balans', 'boven alleen E<sub>grav</sub>, onder alleen E<sub>kin</sub>: m · g · h = ½ · m · v².'), ('Rekenen', 'v = √(2 · 9,81 · 5,0) = 9,9 m/s, want de massa valt weg.')]),
+    [('Schets', 'toestand 1: bovenaan, h<sub>1</sub> = 5,0 m en v<sub>1</sub> = 0. Toestand 2: net boven de grond, h<sub>2</sub> = 0. Waarom: zo zie je welke energie er in elke toestand is.'),
+     ('Wip', 'links (toestand 1) alleen E<sub>pot,g</sub>, rechts (toestand 2) alleen E<sub>kin</sub>. Geen luchtweerstand: geen E<sub>therm</sub>.'),
+     ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>. Waarom: zonder wrijving blijft de totale energie gelijk.'), ('Voluit', 'm · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>²'),
+     ('Letters', 'm staat links en rechts: schrap m. v<sub>2</sub> = √(2 · g · h<sub>1</sub>). Waarom: eerst omvormen, dan pas getallen.'),
+     ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 · 5,0) = 9,9 m/s.')]),
    [('Waarom hangt de snelheid onderaan niet af van de massa?', 'De massa staat aan beide kanten van m · g · h = ½ · m · v² en valt weg.'),
     ('Een bal valt van 5,0 m hoog, zonder luchtweerstand. Bereken zijn snelheid vlak boven de grond.', 'm · g · h = ½ · m · v², dus v = √(2 · g · h) = √(2 · 9,81 · 5,0) = 9,9 m/s.')],
-   ([('Formule van E<sub>kin</sub>?', '½ · m · v²')], [('Halverwege de val: welke energie?', 'de helft E<sub>grav</sub>, de helft E<sub>kin</sub>'), ('Dubbele hoogte: dubbele snelheid?', 'nee, √2 keer', 'ja')],
+   ([('Formule van E<sub>kin</sub>?', '½ · m · v²')], [('Halverwege de val: welke energie?', 'de helft E<sub>pot,g</sub>, de helft E<sub>kin</sub>'), ('Dubbele hoogte: dubbele snelheid?', 'nee, √2 keer', 'ja')],
     [('Behoud: E<sub>begin</sub> = …', 'E<sub>eind</sub>')]),
    'De snelheid is <b>niet</b> evenredig met de hoogte: bij dubbele hoogte is v maar √2 ≈ 1,4 keer zo groot.'),
  D4('Geen toestel zet alles om in nuttige energie. Het rendement zegt welk deel nuttig is.',
@@ -207,7 +247,7 @@ C_eb = dict(delen=[
     [('Dissipatie = …', 'toegevoerd − nuttig')]),
    'Reken je met η in een formule, gebruik dan het <b>kommagetal</b>: 80 % = 0,80.')],
  uitd=[('Uitdaging · De pompcentrale van Coo', 'De pompcentrale pompt ’s nachts 1,0 · 10⁶ kg water 250 m omhoog. Overdag stroomt het terug. De turbine heeft een rendement van 85 %. Hoeveel elektrische energie levert het water overdag? Hoeveel wordt thermische energie?',
-        [('Opgeslagen', 'E<sub>grav</sub> = m · g · h = 1,0 · 10⁶ · 9,81 · 250 = 2,5 · 10⁹ J'), ('Nuttig', 'E<sub>elek</sub> = 0,85 · 2,5 · 10⁹ J = 2,1 · 10⁹ J'), ('Dissipatie', '2,5 · 10⁹ − 2,1 · 10⁹ = 0,4 · 10⁹ J thermisch')],
+        [('Opgeslagen', 'E<sub>pot,g</sub> = m · g · h = 1,0 · 10⁶ · 9,81 · 250 = 2,5 · 10⁹ J'), ('Nuttig', 'E<sub>elek</sub> = 0,85 · 2,5 · 10⁹ J = 2,1 · 10⁹ J'), ('Dissipatie', '2,5 · 10⁹ − 2,1 · 10⁹ = 0,4 · 10⁹ J thermisch')],
         'Ongeveer 2,1 · 10⁹ J elektrische energie.', 'Bereken eerst de opgeslagen energie met hoofdstuk 1. Gebruik daarna het rendement. Controleer met de energiebalans.'),
        ('Uitdaging · Remmen op de fiets', 'Je fietst met 6,0 m/s (jij + fiets: 70 kg) en remt tot stilstand. Hoeveel energie wordt thermische energie in de remmen? Wat merk je daarvan?',
         [('Begin', 'E<sub>kin</sub> = ½ · 70 · 6,0² = 1,3 · 10³ J'), ('Eind', 'E<sub>kin</sub> = 0: alles werd thermische energie'), ('Merkbaar', 'de remblokken en de velg worden warm')], '1,3 · 10³ J wordt warmte.', 'Gebruik behoud van energie.'),
