@@ -89,7 +89,7 @@ TB = '<table style="border-collapse:collapse;width:100%;margin:10px 0">'
 td = lambda x, b=False: f'<td style="border:1px solid #cbd5e1;padding:6px 8px;vertical-align:top{";font-weight:700;background:#f1f5f9" if b else ""}">{x}</td>'
 rij = lambda *c, b=False: '<tr>' + ''.join((f'<th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;background:#f1f5f9">{x}</th>' if b else td(x)) for x in c) + '</tr>'
 wegwijzer = (
-    '<p>De echte examens van vroegere jaren staan gratis online. Ze gaan over de leerstof tot het einde van het 6de jaar. '
+    '<p>De echte examens van vroegere jaren staan gratis online. Ze gaan over de leerstof van het hele secundair. '
     'Jij kent nog niet alles. Kies dus alleen de vragen over onderwerpen die je al gezien hebt.</p>'
     '<h3>Waar vind je wat?</h3>' + TB
     + rij('Wat', 'Waar', 'Waarvoor', b=True)
@@ -102,7 +102,7 @@ wegwijzer = (
     '<h3>Welk onderwerp, welk hoofdstuk?</h3>' + TB
     + rij('Onderwerp in het examen', 'Hoofdstuk in deze cursus', 'Jaar', b=True)
     + rij('licht: weerkaatsing, breking, lenzen', 'Zien door weerkaatsing · Lichtbreking · Lenzen', '3de')
-    + rij('krachten en beweging', 'Krachten · Kracht en beweging · Snelheid', '3de (meer in het 6de)')
+    + rij('krachten en beweging', 'Krachten · Kracht en beweging · Snelheid', '3de')
     + rij('druk en archimedeskracht', 'Druk bij vaste stoffen, gassen en vloeistoffen · Archimedeskracht', '4de')
     + rij('arbeid, energie, vermogen', 'Arbeid en vermogen · Behoud van energie en rendement', '4de')
     + rij('warmte en gassen', 'Warmte · Faseovergangen · De gaswetten', '4de')
@@ -110,12 +110,12 @@ wegwijzer = (
     + rij('lading, elektrisch veld, potentiaal', 'Krachten tussen ladingen · Elektrisch veld · Potentiaal', '5de')
     + rij('magnetisme en inductie', 'Magnetische verschijnselen · Kracht op een elektrische stroom · Elektromagnetische inductie', '5de')
     + rij('atoom en kernen', 'Het atoommodel · Verval van kernen', '5de')
-    + rij('andere onderwerpen (bv. trillingen en golven)', 'nog niet in deze cursus', '6de')
+    + rij('andere onderwerpen (bv. trillingen en golven)', 'niet in deze cursus: zie de leerstoflijst', 'later')
     + '</table>'
     '<h3>Een plan</h3><ul>'
     '<li><b>3de en 4de jaar:</b> na een thema 2 of 3 echte vragen over dat onderwerp.</li>'
     '<li><b>5de jaar:</b> één keer per maand een examen fysica (2015 tot 2019). Sla de vragen over die je nog niet kent.</li>'
-    '<li><b>6de jaar:</b> volledige examens KIW, met de tijd van het echte examen.</li></ul>'
+    '<li><b>Later:</b> volledige examens KIW, met de tijd van het echte examen.</li></ul>'
     '<p>Verbeter jezelf. Bij elke fout: welke typische fout maakte je? Herhaal dan het hoofdstuk uit de tabel.</p>')
 tv_delen = [('Vragen uit het 3de jaar', jaarblok(3)), ('Vragen uit het 4de jaar', jaarblok(4)), ('Vragen uit het 5de jaar', jaarblok(5)), ('Wegwijzer naar de echte examens', wegwijzer)]
 tv_c = dict(delen=[None, None, None, None], uitd=[], begrip=[('KIW', 'Kennis en Inzicht in de Wetenschappen: het wetenschapsdeel van het toelatingsexamen'), ('afleider', 'een fout antwoord dat lijkt op een juist antwoord, vaak door een typische fout'),
