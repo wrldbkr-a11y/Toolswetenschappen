@@ -432,7 +432,7 @@ C_i = dict(delen=[
 
 # ================================================================== T4 H1 HET ATOOMMODEL
 a_doelen = ['de bouw van een atoom en zijn kern beschrijven met <b>protonen</b>, <b>neutronen</b> en <b>elektronen</b>;', 'een kern beschrijven met het <b>protonental</b>, het <b>neutronental</b> en het <b>nucleonental</b>;',
-            'rekenen met <b>atomaire eenheden</b> (u en eV);', 'de ontstaansgeschiedenis van de <b>kwantumtheorie</b> kort omschrijven (Planck, Einstein, Bohr, De Broglie, Schrödinger, Heisenberg);', 'uitleggen waarom elk element een eigen <b>lijnenspectrum</b> heeft;',
+            'rekenen met <b>atomaire eenheden</b> (u en eV);', 'de ontstaansgeschiedenis van de <b>kwantumtheorie</b> omschrijven (Planck, Einstein, Bohr, De Broglie, Schrödinger, Heisenberg);', 'het <b>foto-elektrisch effect</b> verklaren met fotonen en de energie van een foton berekenen (E = h · f);', 'met het <b>model van Bohr</b> emissie, absorptie en het <b>lijnenspectrum</b> van een element uitleggen;', 'uitleggen dat deeltjes ook golven zijn en waarom we spreken van een <b>elektronenwolk</b>;', 'uitleggen wat kwantumfysica is, waarom ze moeilijk is en welke <b>gevolgen</b> ze had voor de maatschappij;',
             'de <b>elementaire deeltjes</b> en <b>wisselwerkingen</b> beschrijven met het <b>standaardmodel</b>;', 'de bijdragen van <b>Lemaître</b>, <b>Brout</b>, <b>Englert</b> en <b>Halzen</b> omschrijven;',
             'één toepassing van de <b>relativiteitstheorie</b> en één van de <b>kwantumfysica</b> geven.']
 a_vk = VK5('Atoomnummer Z, massagetal A en <b>isotopen</b> (chemie).', 'Lading Q en de <b>coulombkracht</b> (thema 1).', '<b>Energie</b> in joule; de elektronvolt komt van U = E / Q (thema 1).')
@@ -451,25 +451,106 @@ def f_tijdlijn():
         o += ln(x, 113 if boven else 127, x, y + (22 if boven else -14), '#94a3b8', 1.2)
         o += t(x, y, n, ZZ, 'middle', 14).replace('font-size', 'font-weight="700" font-size') + t(x, y + 16, r1, INK, 'middle', 12) + t(x, y + 30, r2, INK, 'middle', 12)
     return svg(o, 640, 230)
+def golfje(x, y, n, k):
+    return f'<path d="M{x} {y}' + ''.join(' q4 -7 8 0 t8 0' for _ in range(n)) + f'" stroke="{k}" stroke-width="2.5" fill="none"/>'
+def f_fotoel():
+    o = '<rect width="640" height="240" fill="#fff"/>'
+    for x0, kleur, naam, uit in ((20, '#dc2626', 'rood licht', False), (340, '#7c3aed', 'uv-licht', True)):
+        o += f'<rect x="{x0 + 30}" y="40" width="44" height="30" rx="6" fill="#e2e8f0" stroke="{INK}"/>' + t(x0 + 52, 30, naam, kleur, 'middle', 13)
+        for d in (0, 18, 36):
+            o += f'<g transform="rotate(38 {x0 + 80} {80 + d})">' + golfje(x0 + 80, 80 + d, 5, kleur) + '</g>'
+        o += f'<rect x="{x0 + 120}" y="168" width="170" height="26" fill="#cbd5e1" stroke="{INK}"/>' + t(x0 + 205, 186, 'zink', INK, 'middle', 13)
+        if uit:
+            for ex, ey in ((x0 + 190, 140), (x0 + 235, 125), (x0 + 270, 148)):
+                o += f'<circle cx="{ex}" cy="{ey}" r="6" fill="{ZZ}"/>' + t(ex, ey + 4, '−', '#fff', 'middle', 11) + pijl(ex + 6, ey - 6, ex + 28, ey - 30, ZZ, 2)
+            o += t(x0 + 205, 225, 'elektronen vliegen eruit', INK, 'middle', 13)
+        else:
+            o += t(x0 + 205, 225, 'geen elektronen, ook niet bij fel licht', INK, 'middle', 13)
+    return svg(o, 640, 240)
 def f_bohr():
-    o = '<rect width="600" height="230" fill="#fff"/>'
-    for n, y in ((1, 190), (2, 120), (3, 85), (4, 65)):
-        o += ln(60, y, 300, y, INK, 2) + t(320, y + 5, f'n = {n}', INK, 'start', 13)
-    o += f'<circle cx="150" cy="85" r="7" fill="{NZ}"/>' + pijl(150, 93, 150, 112, NZ, 2.5) + f'<circle cx="150" cy="120" r="7" fill="{NZ}" fill-opacity=".35"/>'
-    o += '<path d="M165 102 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0" stroke="#d97706" stroke-width="2.5" fill="none"/>' + pijl(245, 102, 262, 102, '#d97706', 2.5)
-    o += t(205, 82, 'foton', '#d97706', 'middle', 13)
-    o += t(190, 222, 'Het elektron springt omlaag en zendt een foton uit.', INK, 'middle', 12)
-    for x, k in ((420, '#7c3aed'), (452, '#2563eb'), (520, '#16a34a'), (566, '#dc2626')):
-        o += f'<rect x="{x}" y="70" width="6" height="110" fill="{k}"/>'
-    o += f'<rect x="400" y="70" width="185" height="110" fill="none" stroke="{INK}"/>' + t(492, 200, 'lijnenspectrum van waterstof', INK, 'middle', 12)
-    return svg(o, 600, 230)
-a_kw = f'''{figuur(f_tijdlijn(), 'Tussen 1900 en 1927 ontstond de kwantumfysica.')}
-{kader('Ken dit · Kwantum en foton', '<ul><li>Een <b>kwantum</b> is het kleinste pakketje energie.</li><li>Licht bestaat uit <b>fotonen</b>. De energie van één foton: <b>E = h · f</b>, met h = 6,63 · 10⁻³⁴ J · s (constante van Planck).</li><li>Hoe hoger de frequentie, hoe meer energie per foton: een uv-foton heeft meer energie dan een rood foton.</li></ul>')}
-<p><b>Bohr.</b> Een elektron kan alleen op vaste <b>energieniveaus</b> zitten. Springt het naar een lager niveau, dan zendt het één foton uit. De energie van dat foton is precies het verschil tussen de twee niveaus. Elk element heeft andere niveaus en dus een eigen <b>lijnenspectrum</b>: een vingerafdruk van het element.</p>
-{figuur(f_bohr(), 'Elke sprong geeft een foton met een vaste energie, dus een vaste kleur.')}
-<p><b>Daarna.</b> <b>De Broglie</b> toonde dat deeltjes zoals elektronen zich ook als golf gedragen. <b>Schrödinger</b> beschreef het elektron daarom niet in een baan, maar als een <b>wolk</b>: waar het elektron waarschijnlijk is. <b>Heisenberg</b> toonde dat je de plaats en de snelheid van een deeltje niet allebei exact kan kennen.</p>
-<div style="background:#F1F5F9;border-left:4px solid #64748B;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b>Voorbeeld.</b> De oude oranje straatlampen langs Brusselse autowegen bevatten natrium. Natrium zendt vooral oranje fotonen uit. Ook de kleuren van vuurwerk komen van elementen: koper geeft groen, strontium rood.</div>'''
-a2 = f'''<p>In deel 2 zag je hoe de kwantumfysica ontstond. Het <b>standaardmodel</b> bouwt daarop verder: het beschrijft de kleinste deeltjes en de krachten tussen hen.</p>
+    o = '<rect width="640" height="260" fill="#fff"/>'
+    niv = ((1, 225, '−13,6 eV'), (2, 120, '−3,40 eV'), (3, 82, '−1,51 eV'), (4, 64, '−0,85 eV'))
+    for n, y, e in niv:
+        o += ln(70, y, 310, y, INK, 2) + t(320, y + 5, f'n = {n}', INK, 'start', 13) + t(62, y + 5, e, GRIJS5, 'end', 12)
+    o += ln(70, 40, 310, 40, '#94a3b8', 1.5, '5 4') + t(320, 44, '0 eV (los)', GRIJS5, 'start', 12)
+    o += f'<circle cx="110" cy="82" r="7" fill="{NZ}"/>' + pijl(110, 90, 110, 112, NZ, 2.5) + f'<circle cx="110" cy="120" r="7" fill="{NZ}" fill-opacity=".35"/>'
+    o += golfje(122, 101, 3, '#dc2626') + pijl(170, 101, 184, 101, '#dc2626', 2.5) + t(150, 150, 'emissie', '#dc2626', 'middle', 12)
+    o += golfje(205, 101, 3, '#0891b2') + pijl(253, 101, 266, 101, '#0891b2', 2.5)
+    o += f'<circle cx="280" cy="120" r="7" fill="{NZ}" fill-opacity=".35"/>' + pijl(280, 112, 280, 72, NZ, 2.5) + f'<circle cx="280" cy="64" r="7" fill="{NZ}"/>' + t(250, 150, 'absorptie', '#0891b2', 'middle', 12)
+    o += t(320, 252, 'Omlaag: het atoom zendt een foton uit. Omhoog: het atoom neemt een foton op.', INK, 'middle', 12)
+    for x, k in ((440, '#7c3aed'), (462, '#4f46e5'), (500, '#0891b2'), (590, '#dc2626')):
+        o += f'<rect x="{x}" y="80" width="6" height="100" fill="{k}"/>'
+    o += f'<rect x="420" y="80" width="190" height="100" fill="#0f172a" fill-opacity=".04" stroke="{INK}"/>' + t(515, 200, 'lijnenspectrum van waterstof', INK, 'middle', 12) + t(593, 72, '656 nm', '#dc2626', 'middle', 11)
+    return svg(o, 640, 260)
+def f_spleet():
+    o = '<rect width="640" height="230" fill="#fff"/>'
+    o += f'<rect x="30" y="95" width="50" height="40" rx="6" fill="#e2e8f0" stroke="{INK}"/>' + t(55, 85, 'elektronen', INK, 'middle', 12)
+    for y in (105, 115, 125):
+        o += f'<circle cx="{95 + (y % 20)}" cy="{y}" r="3" fill="{ZZ}"/>'
+    o += ln(230, 20, 230, 95, INK, 6) + ln(230, 105, 230, 125, INK, 6) + ln(230, 135, 230, 210, INK, 6)
+    import random
+    rnd = random.Random(3)
+    o += f'<rect x="440" y="20" width="40" height="190" fill="#f8fafc" stroke="{INK}"/>'
+    for k in range(-3, 4):
+        yc = 115 + k * 26; dichte = int(26 * math.cos(k * 0.45) ** 2)
+        for _ in range(dichte):
+            o += f'<circle cx="{445 + rnd.random() * 30:.1f}" cy="{yc + rnd.gauss(0, 4):.1f}" r="1.8" fill="{ZZ}"/>'
+    for k in range(-3, 4):
+        yc = 115 + k * 26; h = 60 * math.cos(k * 0.45) ** 2
+        o += f'<rect x="500" y="{yc - 5}" width="{h:.0f}" height="10" fill="{ZZ}" fill-opacity=".35"/>'
+    o += t(460, 225, 'scherm', INK, 'middle', 12) + t(555, 225, 'aantal treffers', INK, 'middle', 12) + t(230, 225, 'twee spleten', INK, 'middle', 12)
+    for y0 in (100, 130):
+        for r in (40, 80, 120, 160):
+            o += f'<path d="M{230 + r * .7:.0f} {y0 - r * .7:.0f} A{r} {r} 0 0 1 {230 + r * .7:.0f} {y0 + r * .7:.0f}" stroke="{ZZ}" stroke-opacity=".25" fill="none"/>'
+    return svg(o, 640, 230)
+def f_wolk():
+    import random
+    rnd = random.Random(5)
+    o = '<rect width="600" height="200" fill="#fff"/>'
+    o += t(150, 20, 'Bohr: vaste baan', INK, 'middle', 13) + f'<circle cx="150" cy="105" r="62" fill="none" stroke="{INK}" stroke-width="1.5"/><circle cx="150" cy="105" r="7" fill="{NZ}"/><circle cx="212" cy="105" r="6" fill="{ZZ}"/>'
+    o += t(450, 20, 'Schrödinger: elektronenwolk', INK, 'middle', 13)
+    for _ in range(700):
+        r = abs(rnd.gauss(0, 34)); a = rnd.random() * 6.283
+        o += f'<circle cx="{450 + r * math.cos(a):.1f}" cy="{105 + r * math.sin(a):.1f}" r="1.3" fill="{ZZ}" fill-opacity=".45"/>'
+    o += f'<circle cx="450" cy="105" r="7" fill="{NZ}"/>' + t(450, 192, 'veel puntjes = grote kans op het elektron', INK, 'middle', 12)
+    return svg(o, 600, 200)
+VB = lambda tekst: f'<div style="background:#F1F5F9;border-left:4px solid #64748B;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b>Voorbeeld.</b> {tekst}</div>'
+a_kw1 = f'''{kader('Ken dit · Wat is kwantumfysica?', '<p>Kwantumfysica is de fysica van het heel kleine: atomen, elektronen, fotonen. Daar gelden andere regels dan in ons dagelijks leven:</p><ul><li>energie komt in <b>pakketjes</b> (kwanta), niet in elke hoeveelheid;</li><li>licht en materie zijn <b>golf én deeltje</b>;</li><li>de natuur werkt met <b>kansen</b>: je kan voorspellen hoe vaak iets gebeurt, niet wat één deeltje zal doen.</li></ul>')}
+{figuur(f_tijdlijn(), 'Tussen 1900 en 1927 ontstond de kwantumfysica. In dit deel: Planck en Einstein.')}
+<p>Rond 1900 dachten fysici dat licht een <b>golf</b> is. Dat verklaart breking en interferentie. Maar sommige proeven kon het golfmodel niet verklaren.</p>
+<p><b>Planck (1900)</b> bestudeerde het licht van gloeiende voorwerpen. Zijn metingen klopten alleen als een voorwerp energie in kleine pakketjes uitzendt. Zo een pakketje heet een <b>kwantum</b>.</p>
+<p><b>Het foto-elektrisch effect.</b> Schijn je licht op een zinkplaat, dan kan het licht elektronen uit het metaal slaan. Maar:</p>
+<ul><li>met rood licht komt er <b>nooit</b> een elektron uit, ook niet met een heel felle lamp;</li><li>met uv-licht komen er <b>meteen</b> elektronen uit, ook met een zwakke lamp;</li><li>feller uv-licht geeft <b>meer</b> elektronen, maar niet snellere.</li></ul>
+{figuur(f_fotoel(), 'Het foto-elektrisch effect: alleen licht met een hoge frequentie maakt elektronen vrij.')}
+<p><b>Einstein (1905)</b> verklaarde dit: licht bestaat uit pakketjes, <b>fotonen</b>. Eén foton geeft al zijn energie aan één elektron. Heeft één foton te weinig energie, dan komt het elektron niet los, hoeveel fotonen er ook zijn.</p>
+{kader('Ken dit · Het foton', '<ul><li>Energie van één foton: <b>E = h · f</b>, met h = 6,63 · 10⁻³⁴ J · s (constante van Planck).</li><li>Met c = λ · f geldt ook E = h · c / λ: korte golflengte = veel energie.</li><li>Een elektron komt los als E<sub>foton</sub> ≥ W<sub>u</sub> (uittree-arbeid van het metaal). Wat overblijft, wordt kinetische energie: <b>E<sub>kin</sub> = h · f − W<sub>u</sub></b>.</li><li>Licht is dus golf én deeltje: <b>golf-deeltjedualiteit</b>.</li></ul>')}
+{VB('Een zonnepaneel werkt met fotonen. Elk foton dat genoeg energie heeft, maakt een elektron vrij in het silicium. Daarom geeft een zonnepaneel stroom bij daglicht, maar niet bij het licht van een rode lamp.')}'''
+a_kw2 = f'''<p><b>Rutherford</b> toonde dat een atoom een kleine kern heeft met elektronen errond. Maar volgens de klassieke fysica zou een draaiend elektron energie verliezen en in de kern vallen. Atomen zijn toch stabiel.</p>
+<p><b>Bohr (1913)</b> stelde: een elektron kan alleen op vaste <b>energieniveaus</b> zitten. Op zo een niveau verliest het geen energie. Het laagste niveau heet de <b>grondtoestand</b>.</p>
+{figuur(f_bohr(), 'Energieniveaus van waterstof. Elke sprong hoort bij één foton met een vaste kleur.')}
+{kader('Ken dit · Het model van Bohr', '<ul><li>Springt een elektron naar een <b>lager</b> niveau, dan zendt het atoom één foton uit (<b>emissie</b>).</li><li>Neemt het atoom een foton op met precies de juiste energie, dan springt het elektron naar een <b>hoger</b> niveau (<b>absorptie</b>).</li><li>Energie van het foton = verschil tussen de niveaus: <b>E<sub>foton</sub> = E<sub>hoog</sub> − E<sub>laag</sub></b>.</li><li>Elk element heeft andere niveaus, dus een eigen <b>lijnenspectrum</b>: een vingerafdruk van het element.</li></ul>')}
+<p>Zo weten we ook waaruit sterren bestaan. In het licht van de zon ontbreken bepaalde kleuren: atomen in de buitenlaag van de zon absorberen precies die fotonen. Zo vond men helium eerst in de zon, en pas later op aarde.</p>
+{VB('De oude oranje straatlampen langs Brusselse autowegen bevatten natrium: natrium zendt vooral oranje fotonen uit. De kleuren van vuurwerk komen van elementen: koper geeft groen, strontium rood. Een led en een laser werken ook met sprongen tussen energieniveaus.')}'''
+a_kw3 = f'''<p><b>De Broglie (1924)</b> dacht: als licht een golf én een deeltje is, dan is een elektron misschien ook een deeltje én een golf. De golflengte van een deeltje is <b>λ = h / (m · v)</b>.</p>
+<p>Dat werd bevestigd met de <b>proef met twee spleten</b>. Stuur elektronen één voor één door twee smalle spleten. Elk elektron komt als één puntje op het scherm aan. Maar na veel elektronen zie je strepen: een <b>interferentiepatroon</b>, zoals bij golven.</p>
+{figuur(f_spleet(), 'Elektronen door twee spleten: elk elektron is een puntje, samen vormen ze strepen zoals bij een golf.')}
+<p><b>Heisenberg (1927)</b>: je kan de plaats en de snelheid van een deeltje <b>niet allebei exact</b> kennen. Hoe nauwkeuriger je de plaats kent, hoe minder je weet over de snelheid. Dat is geen fout van het meettoestel: zo werkt de natuur.</p>
+<p><b>Schrödinger (1926)</b> beschreef het elektron daarom niet met een baan, maar met een golf. Die golf vertelt waar je het elektron <b>waarschijnlijk</b> vindt. Zo ontstaat het beeld van een <b>elektronenwolk</b>. De vormen van die wolk heten <b>orbitalen</b> (zie chemie).</p>
+{figuur(f_wolk(), 'Van een vaste baan (Bohr) naar een elektronenwolk (Schrödinger).')}
+{kader('Ken dit · Deeltjes zijn ook golven', '<ul><li>Golflengte van een deeltje: <b>λ = h / (m · v)</b> (De Broglie).</li><li>Voor gewone voorwerpen is λ veel te klein om te merken. Voor elektronen is λ zo groot als een atoom.</li><li>Plaats en snelheid kan je niet allebei exact kennen (<b>onzekerheidsrelatie</b> van Heisenberg).</li><li>Een elektron zit niet in een baan, maar in een <b>wolk van waarschijnlijkheid</b>.</li></ul>')}
+{VB('Een elektronenmicroscoop gebruikt de golflengte van elektronen. Die is veel kleiner dan die van licht. Daarom zie je er virussen en zelfs atomen mee.')}'''
+a_kw4 = f'''<p><b>Hoe complex is het?</b> Kwantumfysica is moeilijk, ook voor fysici. Ze gaat in tegen wat we elke dag zien: een bal is nooit op twee plaatsen tegelijk, maar een elektron gedraagt zich soms wel zo. Om ermee te rekenen heb je zware wiskunde nodig. Toch is het de best geteste theorie die we hebben: haar voorspellingen kloppen tot op vele cijfers na de komma.</p>
+<p>Ook grote fysici hadden er moeite mee. <b>Einstein</b> hielp de kwantumfysica starten, maar vond het niet aanvaardbaar dat de natuur met toeval werkt. Hij discussieerde daar jarenlang over met <b>Bohr</b>. Proeven hebben later Bohr gelijk gegeven: toeval hoort echt bij de natuur.</p>
+{ttabel(['Toepassing', 'Kwantumidee', 'Waar je het tegenkomt'], [
+  ['<b>transistor en chip</b>', 'elektronen in halfgeleiders zitten op vaste energieniveaus (energiebanden)', 'smartphone, computer, auto, wasmachine'],
+  ['<b>laser</b>', 'veel atomen springen tegelijk omlaag en zenden identieke fotonen uit', 'barcodescanner, glasvezelinternet, oogoperatie'],
+  ['<b>led</b>', 'een elektron valt naar een lager niveau en zendt een foton uit', 'verlichting, schermen'],
+  ['<b>zonnepaneel en camera</b>', 'foto-elektrisch effect: een foton maakt een elektron vrij', 'zonnepanelen op Brusselse daken, camera van je gsm'],
+  ['<b>MRI-scanner</b>', 'kernen gedragen zich als kleine kwantummagneetjes', 'ziekenhuis'],
+  ['<b>atoomklok</b>', 'een vaste sprong in een atoom geeft een heel precieze frequentie', 'gps, internet, banken']])}
+<p><b>Gevolgen voor de maatschappij.</b> Zonder kwantumfysica geen computers, geen internet en geen smartphones. Bijna alle elektronica van de voorbije zeventig jaar steunt erop. Ze veranderde hoe we werken, communiceren en leren. Ze bracht ook vragen: over privacy (alles wordt digitaal) en over energie (datacenters verbruiken veel stroom).</p>
+<p><b>De toekomst.</b> Onderzoekers bouwen nu <b>kwantumcomputers</b>. Die kunnen sommige problemen veel sneller oplossen, bv. nieuwe medicijnen of materialen ontwerpen. Ze kunnen ook de beveiliging van het internet breken. Daarom werkt men aan <b>kwantumcryptografie</b>: berichten versleutelen met fotonen, zodat afluisteren altijd opvalt.</p>'''
+a2 = f'''<p>In de delen 2 tot 5 zag je wat kwantumfysica is en hoe ze ontstond. Het <b>standaardmodel</b> bouwt daarop verder: het beschrijft de kleinste deeltjes en de krachten tussen hen.</p>
 {ttabel(['Groep', 'Deeltjes', 'Uitleg'], [['<b>quarks</b>', 'up (u), down (d) en nog vier zwaardere', 'bouwstenen van protonen en neutronen'],
   ['<b>leptonen</b>', 'elektron, muon, tau en drie neutrino’s', 'het elektron zit rond de kern; neutrino’s gaan bijna overal doorheen'],
   ['<b>ijkbosonen</b>', 'foton, gluon, W- en Z-boson', 'brengen de wisselwerkingen over'], ['<b>higgsboson</b>', '1', 'hoort bij het veld dat deeltjes massa geeft']])}
@@ -499,14 +580,21 @@ a_oef = [
    ('a', 'Z = 92, N = 146, A = 238'), ('b', 'Z = 6, N = 8, A = 14'), ('c', 'Z = 53, N = 78, A = 131')], 'N = A − Z.'),
  oef('opl_x', 0, 'Atomaire eenheden', '<ol class="deelvragen" type="a"><li>Zet de massa van een proton om naar kg.</li><li>Een alfadeeltje heeft 5,0 MeV. Zet om naar J.</li><li>Hoeveel u is 1,0 · 10⁻²⁶ kg?</li></ol>', [
    ('a', '1,007276 · 1,660539 · 10⁻²⁷ = 1,672622 · 10⁻²⁷ kg'), ('b', '5,0 · 10⁶ · 1,60 · 10⁻¹⁹ = 8,0 · 10⁻¹³ J'), ('c', '1,0 · 10⁻²⁶ / 1,660539 · 10⁻²⁷ = 6,0 u')], '1 u = 1,660539 · 10⁻²⁷ kg; 1 eV = 1,60 · 10⁻¹⁹ J.'),
- oef('opl_x', 0, 'De kwantumfysica', '<ol class="deelvragen" type="a"><li>Zet in de juiste volgorde: Bohr · Planck · Schrödinger · Einstein.</li><li>Een foton van uv-licht heeft een frequentie van 1,0 · 10¹⁵ Hz. Bereken de energie in J en in eV.</li><li>Een elektron springt van een hoog naar een laag energieniveau. Wat zendt het atoom uit?</li></ol>', [
-   ('a', 'Planck (1900), Einstein (1905), Bohr (1913), Schrödinger (1926)'), ('b', 'E = 6,63 · 10⁻³⁴ · 1,0 · 10¹⁵ = 6,6 · 10⁻¹⁹ J = 4,1 eV'), ('c', 'een foton met een energie gelijk aan het verschil tussen de niveaus')], 'E = h · f; elke sprong geeft één foton.'),
+ oef('opl_x', 0, 'Het foto-elektrisch effect', 'De uittree-arbeid van natrium is 2,3 eV.<ol class="deelvragen" type="a"><li>Bereken de energie van een foton van groen licht (f = 5,6 · 10¹⁴ Hz) in J en in eV.</li><li>Komen er elektronen vrij? Zo ja, met hoeveel kinetische energie?</li><li>Je maakt het groene licht twee keer zo fel. Wat verandert er?</li></ol>', [
+   ('a', 'E = 6,63 · 10⁻³⁴ · 5,6 · 10¹⁴ = 3,7 · 10⁻¹⁹ J = 2,3 eV'), ('b', 'net wel: 2,3 eV ≥ 2,3 eV, E<sub>kin</sub> ≈ 0 eV'), ('c', 'twee keer zoveel fotonen, dus meer elektronen; hun energie blijft gelijk')], 'E = h · f; E<sub>kin</sub> = h · f − W<sub>u</sub>.'),
+ oef('opl_x', 0, 'Het lijnenspectrum van waterstof', 'Gebruik de niveaus van waterstof: n = 1: −13,6 eV; n = 2: −3,40 eV; n = 4: −0,85 eV.<ol class="deelvragen" type="a"><li>Een elektron springt van n = 4 naar n = 2. Bereken de energie van het foton in eV.</li><li>Bereken de golflengte. Welke kleur is dat?</li><li>Hoeveel energie moet een foton hebben om een elektron van n = 1 los te maken uit het atoom?</li></ol>', [
+   ('a', 'E = −0,85 − (−3,40) = 2,55 eV'), ('b', 'E = 4,08 · 10⁻¹⁹ J; f = 6,15 · 10¹⁴ Hz; λ = 4,88 · 10⁻⁷ m ≈ 488 nm: blauwgroen'), ('c', '13,6 eV (van −13,6 eV naar 0 eV)')], 'E<sub>foton</sub> = E<sub>hoog</sub> − E<sub>laag</sub>; λ = c / f.'),
+ oef('opl_x', 0, 'Golf of deeltje?', '<ol class="deelvragen" type="a"><li>Zet in de juiste volgorde: Bohr · Planck · Schrödinger · Einstein · De Broglie.</li><li>Een elektron in een elektronenmicroscoop heeft een snelheid van 4,0 · 10⁷ m/s. Bereken zijn golflengte.</li><li>Leg met de proef met twee spleten uit dat een elektron zich als golf gedraagt.</li></ol>', [
+   ('a', 'Planck (1900), Einstein (1905), Bohr (1913), De Broglie (1924), Schrödinger (1926)'), ('b', 'λ = 6,63 · 10⁻³⁴ / (9,11 · 10⁻³¹ · 4,0 · 10⁷) = 1,8 · 10⁻¹¹ m'), ('c', 'na veel elektronen ontstaan strepen op het scherm: een interferentiepatroon, zoals bij golven')], 'λ = h / (m · v).'),
  oef('opl_x', 0, 'Het standaardmodel', '<ol class="deelvragen" type="a"><li>Welke wisselwerking houdt de quarks in een proton samen? Welk deeltje brengt ze over?</li><li>Bij welke wisselwerking hoort bètaverval?</li><li>Is een elektron een quark of een lepton?</li></ol>', [
    ('a', 'de sterke wisselwerking, via gluonen'), ('b', 'de zwakke wisselwerking (W-boson)'), ('c', 'een lepton')], 'Quarks voelen de sterke wisselwerking, leptonen niet.'),
  oef('opl_x', 0, 'Belgische fysici', 'Verbind: Lemaître · Englert · Halzen met: neutrino’s uit het heelal · het uitdijend heelal · het higgsmechanisme.', [
    ('Lemaître', 'het uitdijend heelal (oerknal)'), ('Englert', 'het higgsmechanisme (met Brout)'), ('Halzen', 'neutrino’s uit het heelal (IceCube)')], 'Drie Belgen in de moderne fysica.')]
 a_sam = '''<p>Kern: <b>Z</b> protonen + <b>N</b> neutronen = <b>A</b> nucleonen. Isotopen: zelfde Z, ander N. <b>1 u</b> = 1,660539 · 10⁻²⁷ kg; <b>1 eV</b> = 1,60 · 10⁻¹⁹ J.</p>
-<p><b>Kwantumfysica</b>: energie komt in pakketjes. Foton: <b>E = h · f</b>. Elektronen zitten op vaste energieniveaus; een sprong omlaag geeft een foton, dus elk element heeft een eigen lijnenspectrum. Het elektron is een wolk, geen planeet in een baan.</p>
+<p><b>Licht als deeltje</b>: licht bestaat uit fotonen, <b>E = h · f</b>. Foto-elektrisch effect: één foton maakt één elektron vrij als E ≥ W<sub>u</sub>; E<sub>kin</sub> = h · f − W<sub>u</sub>.</p>
+<p><b>Bohr</b>: vaste energieniveaus. Sprong omlaag = emissie, sprong omhoog = absorptie; E<sub>foton</sub> = E<sub>hoog</sub> − E<sub>laag</sub>. Elk element heeft een eigen lijnenspectrum.</p>
+<p><b>Kwantumfysica</b>: de fysica van het heel kleine. Energie in pakketjes, golf én deeltje, kansen. Basis van chips, laser, led, zonnepaneel, MRI en atoomklok; in de toekomst kwantumcomputers.</p>
+<p><b>Deeltjes als golf</b>: λ = h / (m · v) (De Broglie). Plaats en snelheid kan je niet allebei exact kennen (Heisenberg). Het elektron is een wolk van waarschijnlijkheid (Schrödinger).</p>
 <p><b>Standaardmodel</b>: quarks (proton = uud, neutron = udd), leptonen (elektron, neutrino’s), ijkbosonen (gluon, foton, W/Z) en het higgsboson. Wisselwerkingen: sterk, elektromagnetisch, zwak (+ gravitatie, niet in het model).</p>
 <p>Belgen: <b>Lemaître</b> (uitdijend heelal), <b>Brout en Englert</b> (higgsmechanisme), <b>Halzen</b> (Nobelprijs 2026, neutrino’s, IceCube). Toepassingen: gps (relativiteit), led en laser (kwantumfysica).</p>'''
 C_a = dict(delen=[
@@ -515,12 +603,36 @@ C_a = dict(delen=[
     [('Onderaan', 'Z = 26: 26 protonen.'), ('Bovenaan', 'A = 56 nucleonen.'), ('Neutronen', 'N = A − Z = 30, want nucleonen = protonen + neutronen.')]),
    [('Waarom reken je in de kernfysica met u in plaats van kg?', 'De massa’s zijn heel klein; in u zijn het handige getallen rond 1.'), ('Wat zijn isotopen?', 'Kernen met evenveel protonen maar een ander aantal neutronen.')],
    ([('Wat is het atoomnummer?', 'het aantal protonen')], [('N = …', 'A − Z'), ('1 eV in J?', '1,60 · 10⁻¹⁹ J')], [('Hoe heten protonen en neutronen samen?', 'nucleonen')])),
- D5('Rond 1900 kon de klassieke fysica het licht van atomen niet verklaren. De kwantumfysica zegt: energie komt in pakketjes, en elektronen zitten op vaste energieniveaus.',
-   ('De energie van een groen foton', 'Groen licht heeft een frequentie van 5,6 · 10¹⁴ Hz. Bereken de energie van één foton, in J en in eV.',
-    [('Formule', 'E = h · f, want de energie van een foton hangt alleen af van de frequentie.'), ('Invullen', 'E = 6,63 · 10⁻³⁴ · 5,6 · 10¹⁴ = 3,7 · 10⁻¹⁹ J.'), ('In eV', '3,7 · 10⁻¹⁹ / 1,60 · 10⁻¹⁹ = 2,3 eV, want 1 eV = 1,60 · 10⁻¹⁹ J.')]),
-   [('Waarom heeft elk element een eigen lijnenspectrum?', 'Elk element heeft andere energieniveaus. Dus zijn de sprongen anders, en daarmee de energie en de kleur van de fotonen.'), ('Waarom is uv-licht gevaarlijker voor je huid dan rood licht?', 'Een uv-foton heeft een hogere frequentie en dus meer energie. Het kan moleculen in je huid beschadigen.')],
-   ([('Wat is een foton?', 'een pakketje lichtenergie')], [('E van een foton = …', 'h · f'), ('Meer energie: blauw of rood foton?', 'blauw', 'rood (wie golflengte en frequentie verwart)')], [('Wie beschreef het elektron als een wolk?', 'Schrödinger')]),
-   letop='Het model van Bohr is een vereenvoudiging: elektronen draaien niet in banen zoals planeten.'),
+ D5('Licht is een golf, maar het geeft zijn energie af in pakketjes: fotonen. Dat verklaart het foto-elektrisch effect.',
+   ('Rood en uv-licht op zink', 'De uittree-arbeid van zink is 4,3 eV. Komen er elektronen vrij met rood licht (f = 4,6 · 10¹⁴ Hz)? En met uv-licht (f = 1,5 · 10¹⁵ Hz)?',
+    [('Rood foton', 'E = h · f = 6,63 · 10⁻³⁴ · 4,6 · 10¹⁴ = 3,0 · 10⁻¹⁹ J = 1,9 eV, want één foton geeft zijn energie aan één elektron.'),
+     ('Vergelijken', '1,9 eV < 4,3 eV: geen elektronen, ook niet met meer fotonen, want fotonen tellen niet op.'),
+     ('Uv-foton', 'E = 6,63 · 10⁻³⁴ · 1,5 · 10¹⁵ = 9,9 · 10⁻¹⁹ J = 6,2 eV > 4,3 eV: wel elektronen.'),
+     ('Rest', 'E<sub>kin</sub> = 6,2 − 4,3 = 1,9 eV, want de rest van de energie wordt bewegingsenergie van het elektron.')]),
+   [('Waarom maakt een heel felle rode lamp geen elektronen vrij uit zink?', 'Elk rood foton heeft te weinig energie. Feller licht geeft meer fotonen, maar niet meer energie per foton.'), ('Waarom is uv-licht gevaarlijker voor je huid dan rood licht?', 'Een uv-foton heeft een hogere frequentie en dus meer energie. Het kan moleculen in je huid beschadigen.')],
+   ([('Wat is een foton?', 'een pakketje lichtenergie')], [('E van een foton = …', 'h · f'), ('Meer energie: blauw of rood foton?', 'blauw', 'rood (wie golflengte en frequentie verwart)')], [('Wat verandert feller licht: het aantal of de energie van de fotonen?', 'het aantal')]),
+   letop='Feller licht betekent meer fotonen, niet sterkere fotonen. De energie van één foton hangt alleen af van de frequentie.'),
+ D5('Een elektron in een atoom kan alleen op vaste energieniveaus zitten. Bij een sprong omlaag zendt het atoom één foton uit.',
+   ('De rode lijn van waterstof', 'Een elektron in waterstof springt van n = 3 (−1,51 eV) naar n = 2 (−3,40 eV). Bereken de energie, de frequentie en de golflengte van het foton.',
+    [('Energie', 'E = −1,51 − (−3,40) = 1,89 eV, want het foton krijgt het verschil tussen de niveaus.'), ('In joule', '1,89 · 1,60 · 10⁻¹⁹ = 3,02 · 10⁻¹⁹ J.'),
+     ('Frequentie', 'f = E / h = 3,02 · 10⁻¹⁹ / 6,63 · 10⁻³⁴ = 4,56 · 10¹⁴ Hz.'), ('Golflengte', 'λ = c / f = 3,00 · 10⁸ / 4,56 · 10¹⁴ = 6,58 · 10⁻⁷ m ≈ 656 nm: rood licht.')]),
+   [('Waarom heeft elk element een eigen lijnenspectrum?', 'Elk element heeft andere energieniveaus. Dus zijn de sprongen anders, en daarmee de energie en de kleur van de fotonen.'), ('Hoe weten we welke elementen in de zon zitten?', 'In het zonlicht ontbreken kleuren: atomen in de zon absorberen precies die fotonen. Elk element heeft eigen ontbrekende lijnen.')],
+   ([('Wat gebeurt er als een elektron naar een lager niveau springt?', 'het atoom zendt een foton uit')], [('E<sub>foton</sub> = …', 'E<sub>hoog</sub> − E<sub>laag</sub>'), ('Hoe heet het laagste niveau?', 'de grondtoestand')], [('Emissie of absorptie: een foton opnemen?', 'absorptie')]),
+   letop='Energieniveaus zijn negatief: 0 eV betekent dat het elektron los is. Een niveau dichter bij 0 is dus een hoger niveau.'),
+ D5('Elektronen zijn deeltjes én golven. Daarom kan je niet zeggen waar een elektron precies is, alleen waar het waarschijnlijk is.',
+   ('Golflengte van een elektron en een tennisbal', 'Bereken de golflengte van een elektron (m = 9,11 · 10⁻³¹ kg, v = 2,0 · 10⁶ m/s) en van een tennisbal (m = 0,058 kg, v = 50 m/s).',
+    [('Elektron', 'λ = h / (m · v) = 6,63 · 10⁻³⁴ / (9,11 · 10⁻³¹ · 2,0 · 10⁶) = 3,6 · 10⁻¹⁰ m: zo groot als een atoom.'),
+     ('Tennisbal', 'λ = 6,63 · 10⁻³⁴ / (0,058 · 50) = 2,3 · 10⁻³⁴ m: veel kleiner dan een atoomkern.'), ('Besluit', 'Bij een tennisbal merk je niets van het golfgedrag; bij een elektron wel.')]),
+   [('Waarom zie je bij de proef met twee spleten strepen, ook al komt elk elektron als één puntje aan?', 'Elk elektron gaat als een golf door beide spleten. De golf bepaalt waar het waarschijnlijk aankomt; samen vormen de puntjes een interferentiepatroon.'), ('Waarom spreken we van een elektronenwolk en niet van een baan?', 'Je kan plaats en snelheid niet allebei exact kennen. Je kan alleen zeggen waar het elektron waarschijnlijk is.')],
+   ([('Wie zei dat deeltjes ook golven zijn?', 'De Broglie')], [('λ van een deeltje = …', 'h / (m · v)'), ('Grote massa: grote of kleine golflengte?', 'kleine')], [('Wat beschrijft de wolk van Schrödinger?', 'waar het elektron waarschijnlijk is')]),
+   letop='De onzekerheid van Heisenberg is geen meetfout. Ook met een perfect toestel kan je plaats en snelheid niet allebei exact kennen.'),
+ D5('Kwantumfysica is moeilijk en vreemd, maar ze is de basis van bijna alle moderne technologie.',
+   ('Kwantumfysica in je smartphone', 'Leg in stappen uit waarom er zonder kwantumfysica geen smartphone zou bestaan.',
+    [('Chip', 'Een smartphone werkt met een chip, want die verwerkt alle informatie.'), ('Transistors', 'Een chip bevat miljarden transistors: kleine schakelaars voor stroom.'),
+     ('Halfgeleider', 'Een transistor werkt omdat elektronen in een halfgeleider alleen bepaalde energieën kunnen hebben, want dat volgt uit de kwantumfysica.'), ('Meer', 'Ook het scherm (led), de camera (foto-elektrisch effect) en de gps (atoomklok) steunen op kwantumfysica.')]),
+   [('Waarom vond Einstein de kwantumfysica moeilijk te aanvaarden?', 'Volgens de kwantumfysica werkt de natuur met toeval. Einstein geloofde dat alles vastligt; proeven gaven later de kwantumfysica gelijk.'), ('Noem een voordeel en een risico van kwantumcomputers.', 'Voordeel: sneller nieuwe medicijnen of materialen ontwerpen. Risico: ze kunnen de beveiliging van het internet breken.')],
+   ([('Noem een toestel dat werkt dankzij kwantumfysica.', 'bv. smartphone, laser, led, zonnepaneel')], [('Welk kwantumidee zit in een led?', 'een elektron springt omlaag en zendt een foton uit'), ('Waarom is een atoomklok zo precies?', 'een sprong in een atoom geeft een vaste frequentie')], [('Wat is kwantumcryptografie?', 'versleutelen met fotonen, zodat afluisteren opvalt')]),
+   letop='Kwantumfysica is moeilijk, maar niet vaag: het is de best geteste theorie van de fysica.'),
  D5('Alle materie bestaat uit quarks en leptonen. Krachten worden overgebracht door ijkbosonen.',
    ('De lading van een proton', 'Toon met quarks aan dat een proton lading +1 heeft.',
     [('Samenstelling', 'proton = u + u + d.'), ('Ladingen', 'u = +⅔, d = −⅓.'), ('Optellen', '+⅔ + ⅔ − ⅓ = +1.')]),
@@ -535,7 +647,10 @@ C_a = dict(delen=[
  begrip=[('nucleon', 'proton of neutron'), ('protonental Z', 'aantal protonen (atoomnummer)'), ('neutronental N', 'aantal neutronen'), ('nucleonental A', 'Z + N (massagetal)'), ('isotopen', 'zelfde Z, ander N'),
          ('atomaire massa-eenheid u', '1,660539 · 10⁻²⁷ kg'), ('elektronvolt eV', '1,60 · 10⁻¹⁹ J'), ('quark', 'bouwsteen van protonen en neutronen'), ('lepton', 'elementair deeltje zoals het elektron of een neutrino'),
          ('ijkboson', 'deeltje dat een wisselwerking overbrengt'), ('standaardmodel', 'theorie van de elementaire deeltjes en wisselwerkingen'),
-         ('kwantum', 'kleinste pakketje energie'), ('foton', 'pakketje lichtenergie: E = h · f'), ('energieniveau', 'vaste energie die een elektron in een atoom kan hebben'), ('lijnenspectrum', 'reeks vaste kleuren die een element uitzendt')])
+         ('kwantum', 'kleinste pakketje energie'), ('foton', 'pakketje lichtenergie: E = h · f'), ('foto-elektrisch effect', 'licht slaat elektronen uit een metaal'), ('uittree-arbeid', 'minimale energie om een elektron uit een metaal te halen'),
+         ('golf-deeltjedualiteit', 'licht en materie gedragen zich als golf én als deeltje'), ('energieniveau', 'vaste energie die een elektron in een atoom kan hebben'), ('grondtoestand', 'laagste energieniveau'),
+         ('emissie', 'een atoom zendt een foton uit'), ('absorptie', 'een atoom neemt een foton op'), ('lijnenspectrum', 'reeks vaste kleuren die een element uitzendt'),
+         ('onzekerheidsrelatie', 'plaats en snelheid kan je niet allebei exact kennen'), ('elektronenwolk', 'gebied waar je het elektron waarschijnlijk vindt')])
 
 # ================================================================== T4 H2 VERVAL VAN KERNEN
 v_doelen = ['de <b>(in)stabiliteit</b> van kernen verklaren (sterke interactie tegen elektrische afstoting; stochastisch proces);', 'op een <b>nuclidenkaart</b> de evolutie naar de stabiliteitsvallei duiden;',
@@ -729,7 +844,7 @@ P5 = [('cursus-magnetisme.html', T3e + '1', 'Magnetische verschijnselen', 'elekt
       ('cursus-inductie.html', T3e + '3', 'Elektromagnetische inductie', 'elektromagnetisme.html#i1', 'Elektromagnetisme', i_doelen, i_vk,
        [('Faraday en Lenz', i1), ('Bewegende geleider in een magnetisch veld', i2), ('Wervelstromen en de transformator', i3), ('De wisselspanningsgenerator', i4)], i_oef, i_sam, C_i),
       ('cursus-atoommodel.html', T4e + '1', 'Het atoommodel', 'kernfysica.html', 'Kernfysica', a_doelen, a_vk,
-       [('Bouw van het atoom en atomaire eenheden', a1), ('Hoe de kwantumfysica ontstond', a_kw), ('Het standaardmodel', a2)], a_oef, a_sam, C_a),
+       [('Bouw van het atoom en atomaire eenheden', a1), ('Licht als deeltje: Planck en Einstein', a_kw1), ('Het atoommodel van Bohr', a_kw2), ('Deeltjes als golf: De Broglie, Heisenberg en Schrödinger', a_kw3), ('Kwantumfysica en de maatschappij', a_kw4), ('Het standaardmodel', a2)], a_oef, a_sam, C_a),
       ('cursus-kernverval.html', T4e + '2', 'Verval van kernen', 'kernfysica.html#v1', 'Kernfysica', v_doelen, v_vk,
        [('(In)stabiliteit en soorten verval', v1), ('Massa en energie', v2), ('Vervalreeksen', v3), ('Halveringstijd en activiteit', v4), ('Ioniserend en doordringend vermogen', v5)], v_oef, v_sam, C_v),
       ('cursus-radioactiviteit.html', T4e + '3', 'Radioactiviteit in de maatschappij', 'kernfysica.html#r1', 'Kernfysica', r_doelen, r_vk,
