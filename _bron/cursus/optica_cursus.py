@@ -352,6 +352,31 @@ def potlood_fig(A, B, E, mx=340, y1=30, y2=250, opl=True, ruitjes=True, w=640, h
             o += straal(P[0], P[1], mx, Iy, LICHT, 2) + straal(mx, Iy, E[0] + 12, E[1], LICHT, 2) + lijn(mx, Iy, Pb[0], Pb[1], LICHT, 1.5, '5 4')
     return svg(o, w, h)
 fig_potlood = potlood_fig((240, 90), (180, 190), (120, 230))
+ROOS = '#e11d48'
+def potlood_stralen(A, B, invA, invB, mx=340, w=640, h=300, opl=True, merk=True):
+    """beeld van een potlood met lichtstralen: twee stralen per punt, i = r, verlengden snijden in het beeldpunt"""
+    o = ruit(w, h) + spiegel_v(mx, 10, h - 10) + potlood(*A, *B)
+    o += t(A[0] + (14 if A[0] >= B[0] else -14), A[1] - 8, 'A', INK, 'start' if A[0] >= B[0] else 'end', 13) + t(B[0] - 12, B[1] + 16, 'B', INK, 'end', 13)
+    if merk:
+        for k, y in enumerate(list(invA) + list(invB), start=1):
+            o += punt(mx, y, INK, 3.5) + t(mx + 16, y + 5, str(k), GRIJS, 'start', 12)
+    if opl:
+        for P, ys in ((A, invA), (B, invB)):
+            Pb = (2 * mx - P[0], P[1])
+            for y in ys:
+                dx, dy = mx - P[0], y - P[1]
+                s_ = 1.0
+                for _ in range(20):  # weerkaatste straal binnen de figuur houden
+                    ex, ey = mx - s_ * dx, y + s_ * dy
+                    if 4 <= ex and 4 <= ey <= h - 4: break
+                    s_ *= 0.85
+                o += lijn(mx - 30, y, mx + 30, y, GRIJS, 1, '3 3')
+                o += straal(P[0], P[1], mx, y, LICHT, 2) + straal(mx, y, ex, ey, ROOS, 2) + lijn(mx, y, *Pb, ROOS, 1.3, '5 4')
+        Ab, Bb = (2 * mx - A[0], A[1]), (2 * mx - B[0], B[1])
+        o += potlood(*Ab, *Bb, '#d6b98a', '6 4') + t(Ab[0] + 10, Ab[1] - 8, "A'", INK, 'start', 13) + t(Bb[0] + 12, Bb[1] + 16, "B'", INK, 'start', 13)
+    return svg(o, w, h)
+fig_potlood_str = potlood_stralen((240, 80), (240, 200), (100, 160), (180, 240), h=280, merk=False)
+
 
 def gezicht_fig(O, mx=420, y1=90, y2=170, punten=(), opl=True, w=640, h=260):
     o = ruit(w, h) + spiegel_v(mx, y1, y2)
@@ -421,12 +446,14 @@ h2_3 = f'''{figuur(fig_regdif, 'Links een glad oppervlak, rechts een ruw oppervl
 h2_4 = f'''<p>Kijk je in een spiegel, dan lijkt het alsof er een voorwerp <b>achter</b> de spiegel staat. Dat noem je het <b>beeld</b>. De weerkaatste stralen komen niet echt van achter de spiegel: je hersenen verlengen ze in een rechte lijn naar achter.</p>
 {kader('Kenmerken van het beeld bij een vlakke spiegel', '<p>1. Het beeld is <b>virtueel</b> (schijnbaar): je kan het niet opvangen op een scherm.<br>2. Het beeld staat <b>rechtop</b>.<br>3. Het beeld is <b>even groot</b> als het voorwerp.<br>4. Het beeld staat <b>even ver achter</b> de spiegel als het voorwerp ervoor staat.<br>5. Het beeld is <b>spiegelbeeldig</b>: links en rechts zijn omgewisseld.</p>')}
 <h3>Stappenplan: het beeld van een potlood construeren</h3>
-{figuur(fig_potlood, "Beeld A'B' van het potlood AB. De weerkaatste stralen lijken uit het beeld te komen (stippellijnen achter de spiegel).")}
-<ol><li>Teken vanuit de punt <b>A</b> een loodlijn op de spiegel en verleng ze achter de spiegel. Zet <b>A'</b> even ver achter de spiegel als A ervoor staat (tel de hokjes).</li>
-<li>Doe hetzelfde voor het einde <b>B</b>: zo vind je <b>B'</b>.</li>
-<li>Verbind A' en B' met een <b>stippellijn</b>: dat is het beeld (virtueel).</li>
-<li>Teken nu de lichtstralen naar het oog: trek een rechte van A' naar het oog. Waar ze de spiegel snijdt, ligt het invalspunt. Teken de straal van A naar dat invalspunt en van daar naar het oog. Achter de spiegel teken je het verlengde in stippellijn.</li>
-<li>Herhaal stap 4 voor B.</li></ol>
+{figuur(fig_potlood_str, "Uit A en uit B vertrekken telkens twee lichtstralen naar de spiegel (geel). Ze weerkaatsen met i = r (rood). Hun verlengden achter de spiegel (stippellijn) snijden elkaar in A' en B': daar zie je het beeld.")}
+<ol><li>Teken vanuit de punt <b>A</b> een lichtstraal naar de spiegel. Teken in het invalspunt de <b>normaal</b>.</li>
+<li>Teken de <b>weerkaatste straal</b>: de weerkaatsingshoek is even groot als de invalshoek (i = r). Op ruitjes tel je de hokjes: de weerkaatste straal gaat even veel hokjes terug als de invallende straal naar de spiegel ging, en even veel naar boven of naar onder.</li>
+<li><b>Verleng</b> de weerkaatste straal achter de spiegel in <b>stippellijn</b>.</li>
+<li>Doe hetzelfde met een tweede lichtstraal vanuit A. Waar de twee verlengden <b>snijden</b>, ligt <b>A'</b>.</li>
+<li>Herhaal stap 1 tot 4 voor <b>B</b>: zo vind je <b>B'</b>. Verbind A' en B' met een stippellijn: dat is het beeld.</li>
+<li><b>Controleer</b>: A' ligt op de loodlijn vanuit A, even ver achter de spiegel als A ervoor staat (kenmerk 4).</li></ol>
+<p>Je oog volgt de weerkaatste stralen in een rechte lijn terug. Daarom lijkt het licht uit A' te komen. Het beeld is <b>virtueel</b>: alleen de verlengden snijden elkaar, niet de stralen zelf.</p>
 {tool('optica.html#s12', 'Construeer het beeld van het potlood in de tool')}
 {denk('denk_4', 'Op een ambulance staat AMBULANCE in spiegelschrift. Waarom?', [
   ('Wie leest het?', 'Een chauffeur vóór de ambulance, in zijn binnenspiegel.'), ('Kenmerk 5', 'Een spiegel wisselt links en rechts om.'), ('Gevolg', 'Het spiegelschrift wordt in de spiegel weer gewoon leesbaar.')], 'In de achteruitkijkspiegel lees je AMBULANCE gewoon.')}'''
@@ -448,9 +475,9 @@ h2_5 = f'''<p>In een spiegel zie je maar een deel van de ruimte. Dat deel noem j
 ], 'Nee: een spiegel van de helft van je lengte is genoeg, als hij op de juiste hoogte hangt.')}'''
 
 op_w1, opl_w1 = weerk_fig(35, labels=False, opl=False), weerk_fig(35, labels=True, opl=True)
-op_p1, opl_p1 = potlood_fig((240, 80), (240, 190), (110, 230), opl=False), potlood_fig((240, 80), (240, 190), (110, 230))
-op_p2, opl_p2 = potlood_fig((260, 120), (160, 180), (140, 60), opl=False), potlood_fig((260, 120), (160, 180), (140, 60))
-op_p3, opl_p3 = potlood_fig((200, 70), (280, 170), (100, 200), opl=False), potlood_fig((200, 70), (280, 170), (100, 200))
+op_p1, opl_p1 = potlood_stralen((240, 80), (240, 200), (100, 160), (180, 260), opl=False), potlood_stralen((240, 80), (240, 200), (100, 160), (180, 260))
+op_p2, opl_p2 = potlood_stralen((260, 100), (180, 200), (60, 140), (160, 240), opl=False), potlood_stralen((260, 100), (180, 200), (60, 140), (160, 240))
+op_p3, opl_p3 = potlood_stralen((300, 140), (180, 140), (100, 180), (80, 200), opl=False, merk=False), potlood_stralen((300, 140), (180, 140), (100, 180), (80, 200), merk=False)
 PTS = (('P', (100, 60)), ('Q', (160, 220)), ('R', (60, 140)))
 op_g1, opl_g1 = gezicht_fig((300, 200), punten=PTS, opl=False), gezicht_fig((300, 200), punten=PTS)
 PTS2 = (('P', (120, 80)), ('Q', (220, 230)), ('R', (80, 200)))
@@ -475,12 +502,13 @@ h2_oef = f'''{oef_fig('opl_1', 1, 'Weerkaatste straal tekenen', 'Teken de normaa
   ('Wit blad', 'Diffuse weerkaatsing: de weerkaatste stralen gaan in alle richtingen. Iedereen ziet de vlek.')], 'Op een glad oppervlak zie je de lichtvlek niet, op een ruw oppervlak zie je ze vanuit elke richting.')}
 {oef('opl_4', 4, 'Kenmerken van het beeld', 'Sara staat 1,5 m voor een vlakke spiegel. Ze heft haar rechterhand op.<ol class="deelvragen" type="a"><li>Hoe ver staat haar beeld van de spiegel? En van Sara?</li><li>Welke hand heft het beeld op?</li><li>Sara stapt 0,5 m naar de spiegel toe. Hoe ver staat ze nu van haar beeld?</li><li>Kan je het beeld opvangen op een scherm? Waarom niet?</li></ol>', [
   ('a', '1,5 m achter de spiegel; 3,0 m van Sara'), ('b', 'de linkerhand (spiegelbeeldig)'), ('c', 'Sara staat 1,0 m van de spiegel, het beeld 1,0 m erachter: 2,0 m'), ('d', 'Nee: het beeld is virtueel, er komt geen licht van achter de spiegel.')], 'Even ver achter de spiegel, even groot, rechtop, virtueel, spiegelbeeldig.')}
-{oef_fig('opl_5', 5, 'Beeld van een potlood (rechtop)', "Construeer het beeld A'B' van het potlood. Teken vanuit A en vanuit B de lichtstraal die via de spiegel in het oog komt.", op_p1, [
-  ("A' en B'", 'loodlijn op de spiegel, even veel hokjes erachter'), ('Beeld', "A'B' in stippellijn: even groot, rechtop"), ('Stralen', "rechte van A' (en B') naar het oog: invalspunt op de spiegel; straal van A naar het invalspunt en verder naar het oog")], 'Het beeld staat even ver achter de spiegel als het potlood ervoor.', opl_p1)}
-{oef_fig('opl_6', 6, 'Beeld van een schuin potlood', "Construeer het beeld A'B' van het schuine potlood en teken de stralen vanuit A en B naar het oog.", op_p2, [
-  ("A'", 'loodlijn vanuit A, even ver achter de spiegel'), ("B'", 'loodlijn vanuit B, even ver achter de spiegel'), ('Stand', 'het beeld helt de andere kant op: spiegelbeeldig')], "A'B' is even lang als AB en helt in spiegelbeeld.", opl_p2)}
-{oef_fig('opl_7', 7, 'Nog een potlood', "Construeer het beeld A'B'. Teken de stralen vanuit A en B naar het oog.", op_p3, [
-  ('Werkwijze', 'zoals oefening 5: eerst de beeldpunten, dan de stralen via het beeld naar het oog')], 'Elke straal naar het oog lijkt te komen uit het beeldpunt.', opl_p3)}
+{oef_fig('opl_5', 5, 'Beeld van een potlood (rechtop)', "Construeer het beeld A'B' met lichtstralen. Teken vanuit A een lichtstraal naar invalspunt 1 en naar invalspunt 2. Teken in elk invalspunt de normaal en de weerkaatste straal (i = r). Verleng de weerkaatste stralen achter de spiegel in stippellijn: waar ze snijden, ligt A'. Doe hetzelfde voor B met invalspunt 3 en 4. Teken het beeld A'B' in stippellijn. Controleer: ligt A' even ver achter de spiegel als A ervoor?", op_p1, [
+  ('Stralen uit A', 'naar invalspunt 1 en 2; normaal horizontaal; weerkaatst met i = r (tel de hokjes)'), ("A'", 'de verlengden snijden 5 hokjes achter de spiegel, op dezelfde hoogte als A'), ("B'", 'zo ook voor B met invalspunt 3 en 4'), ('Controle', "A' en B' liggen even ver achter de spiegel als A en B ervoor")], "Het beeld A'B' is virtueel, rechtop en even groot.", opl_p1)}
+{oef_fig('opl_6', 6, 'Beeld van een schuin potlood', "Construeer het beeld A'B' van het schuine potlood met lichtstralen, zoals in de vorige oefening. Gebruik invalspunt 1 en 2 voor A, en 3 en 4 voor B.", op_p2, [
+  ("A'", 'twee weerkaatste stralen uit A verlengen: snijpunt 4 hokjes achter de spiegel'), ("B'", 'twee weerkaatste stralen uit B verlengen: snijpunt 8 hokjes achter de spiegel'), ('Stand', 'het beeld helt de andere kant op: spiegelbeeldig')], "A'B' is even lang als AB en helt in spiegelbeeld.", opl_p2)}
+{oef_fig('opl_7', 7, 'Een potlood dat naar de spiegel wijst', "Het potlood ligt loodrecht op de spiegel, met de punt A naar de spiegel. Construeer het beeld A'B' met twee lichtstralen per punt. Kies zelf de invalspunten. Waar ligt de punt van het beeld?", op_p3, [
+  ('Stralen', 'kies per punt twee invalspunten, teken de normaal, weerkaatst met i = r, verleng achter de spiegel'), ("A'", '2 hokjes achter de spiegel'), ("B'", '8 hokjes achter de spiegel'),
+  ('Besluit', 'de punt van het beeld wijst ook naar de spiegel: voor en achter zijn omgewisseld')], "Het beeld wijst naar de spiegel toe, net als het potlood.", opl_p3)}
 {oef_fig('opl_8', 8, 'Gezichtsveld tekenen', 'Teken het gezichtsveld van de spiegel vanuit oogpunt O. Welke punten (P, Q, R) ziet het oog in de spiegel?', op_g1, [
   ("O'", 'spiegelbeeld van O, even ver achter de spiegel'), ('Randen', "rechten van O' door de uiteinden van de spiegel, verlengd vóór de spiegel"), ('Punten', zin_pts((300, 200), 420, 90, 170, PTS))], 'Alleen punten in het gezichtsveld zie je in de spiegel.', opl_g1)}
 {oef_fig('opl_9', 9, 'Gezichtsveld bij een kleinere spiegel', 'Teken het gezichtsveld vanuit O. Welke punten ziet het oog in de spiegel?', op_g2, [
