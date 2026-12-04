@@ -15,7 +15,8 @@ def test(nr, vragen):
 def drie(start, tijdens, einde):
     ol = lambda l: '<ol>' + ''.join(W(*v) for v in l) + '</ol>'
     return edi([('Start', ol(start)), ('Tijdens de uitleg', ol(tijdens)), ('Einde', ol(einde))])
-def aanpak(t_): return f'<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> {t_}</p>'
+def aanpak(t_): return ('<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">'
+            f'💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">{t_}</p></details>')
 AANPAK = kader('Zo pak je een uitdaging aan', f'''<p>Deze oefeningen combineren leerstof. Vlieg er niet blind in. De tips worden telkens korter: bij de laatste oefening kies je de aanpak zelf.</p>
 <ol><li><b>Lees</b> de opgave twee keer. Onderstreep {AANPAK_LEES} en de vraag.</li>
 <li><b>Analyseer:</b> welke leerstof heb je nodig (welk deel, welk hoofdstuk)?</li>

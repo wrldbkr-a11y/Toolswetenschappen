@@ -96,7 +96,8 @@ AANPAK = kader('Zo pak je een uitdaging aan', '''<p>Deze oefeningen combineren l
 <li><b>Controleer:</b> is je antwoord logisch? Klopt de eenheid?</li></ol>''')
 
 def aanpak(t_):
-    return f'<p style="margin-top:6px;font-size:.95em;color:#475569"><i>Tip voor de aanpak:</i> {t_}</p>'
+    return ('<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">'
+            f'💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">{t_}</p></details>')
 
 def sc_boekhand(opl):
     w, h = 600, 280
