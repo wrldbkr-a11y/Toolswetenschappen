@@ -202,7 +202,7 @@ from bouw import STAP
 TEKEN = 'Teken op de figuur. Begin elke pijl in het aangrijpingspunt (de stip) en zet het symbool erbij.'
 t_lees = oef_fig('opl_x', 0, 'Een kracht aflezen', 'Schaal: 1 hokje ≙ 25 N. Noteer de vier kenmerken van F.', sc_lees(),
     [('Aangrijpingspunt', 'de stip op de linkerkant van de doos'), ('Richting', 'horizontaal'), ('Zin', 'naar links'), ('Grootte', '5 hokjes · 25 N = 125 N')], 'F = 125 N, horizontaal naar links.', sc_lees())
-t_doos = oef_fig('opl_x', 0, 'Zwaartekracht tekenen', 'Een doos van 3,0 kg staat op de vloer. Bereken F<sub>z</sub> (neem g ≈ 10 N/kg) en teken F<sub>z</sub>. Schaal: 1 hokje ≙ 10 N. ' + TEKEN, sc_doos(False),
+t_doos = oef_fig('opl_x', 0, 'Zwaartekracht tekenen', 'Een doos van 3,0 kg staat op de vloer. Bereken de zwaartekracht (neem g ≈ 10 N/kg) en teken F<sub>z</sub>. Schaal: 1 hokje ≙ 10 N. ' + TEKEN, sc_doos(False),
     [('Berekening', 'F<sub>z</sub> = m · g = 3,0 kg · 10 N/kg = 30 N'), ('Lengte', '30 N : 10 N = 3 hokjes'), ('Tekening', 'vanuit het zwaartepunt (midden), verticaal naar beneden')], 'Een pijl van 3 hokjes vanuit het midden naar beneden.', sc_doos(True))
 t_slee = oef_fig('opl_x', 0, 'De resulterende kracht op een slee', 'Sara trekt de slee met F<sub>1</sub> = 40 N naar rechts, haar broer met F<sub>2</sub> = 20 N naar links (schaal: 1 hokje ≙ 5 N). Teken de resulterende kracht F<sub>r</sub> boven de slee. Gaat de slee sneller naar rechts of naar links?', sc_slee(False),
     [('Zelfde richting, tegengestelde zin', 'F<sub>r</sub> = 40 N − 20 N = 20 N'), ('Zin', 'die van de grootste kracht: naar rechts'), ('Tekening', '20 N : 5 N = 4 hokjes naar rechts')], 'F<sub>r</sub> = 20 N naar rechts: de slee gaat sneller naar rechts.', sc_slee(True))

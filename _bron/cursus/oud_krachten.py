@@ -69,7 +69,7 @@ k_oef = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik j
   ('Constructie', 'F₁ = 3,0 cm, F₂ = 5,0 cm kop aan staart: F<sub>r</sub> = 8,0 cm.'), ('Berekening', 'F<sub>r</sub> = 30 N + 50 N = 80 N')], 'F<sub>r</sub> = 80 N, in dezelfde zin als beide krachten.')}
 {oef('opl_2', 2, 'Tegengestelde zin', 'Op een kar werkt een kracht van 70 N naar rechts en een kracht van 25 N naar links. Construeer F<sub>r</sub> (1 cm ≙ 10 N) en bereken F<sub>r</sub>. Welke zin heeft F<sub>r</sub>?', [
   ('Berekening', 'F<sub>r</sub> = 70 N − 25 N = 45 N'), ('Zin', 'de zin van de grootste kracht: naar rechts')], 'F<sub>r</sub> = 45 N naar rechts (4,5 cm op de tekening).')}
-{oef('opl_3', 3, 'Touwtrekken', 'Team A trekt met 4 kinderen van elk 150 N naar links. Team B trekt met 3 kinderen van elk 180 N naar rechts. Bereken F<sub>r</sub> op het touw. Welk team wint?', [
+{oef('opl_3', 3, 'Touwtrekken', 'Team A trekt met 4 kinderen van elk 150 N naar links. Team B trekt met 3 kinderen van elk 180 N naar rechts. Bereken de resulterende kracht op het touw. Welk team wint?', [
   ('Team A', '4 · 150 N = 600 N naar links'), ('Team B', '3 · 180 N = 540 N naar rechts'), ('F<sub>r</sub>', '600 N − 540 N = 60 N naar links')], 'F<sub>r</sub> = 60 N naar links: team A wint.')}
 {oef('opl_4', 4, 'Loodrechte krachten', 'F₁ = 40 N werkt horizontaal naar rechts, F₂ = 30 N verticaal naar boven, in hetzelfde punt. Construeer F<sub>r</sub> met de parallellogrammethode (1 cm ≙ 10 N). Meet F<sub>r</sub> en controleer met de stelling van Pythagoras.', [
   ('Constructie', 'De diagonaal van de rechthoek (4,0 cm × 3,0 cm) is 5,0 cm lang.'), ('Pythagoras', 'F<sub>r</sub> = √(40² + 30²) = √2500 = 50 N')], 'F<sub>r</sub> = 50 N, schuin naar rechtsboven.')}
