@@ -113,7 +113,7 @@ C['veld'] = dict(delen=[
     [('Veldlijnen dicht bij elkaar betekent?', 'sterk veld'), ('Veld binnen in een geladen geleidende bol?', 'nul', 'het sterkst')],
     [('Veld tussen twee evenwijdige platen?', 'homogeen')]),
    'Een veldlijn is geen baan van een lading. De <b>raaklijn</b> geeft de richting van het veld, en dus van de kracht op een positieve lading.')],
- uitd=[('Uitdaging · Een zwevend oliedruppeltje', 'Een oliedruppeltje van 3,3 · 10⁻¹⁵ kg zweeft tussen twee horizontale platen. Het veld is 2,0 · 10⁴ N/C, naar beneden. Welk teken en welke lading heeft het druppeltje? Hoeveel elektronen is dat?',
+ uitd=[('Uitdaging · Een zwevend oliedruppeltje', 'Een oliedruppeltje van 3,3 · 10⁻¹⁵ kg zweeft tussen twee horizontale platen. Het veld is 2,0 · 10⁴ N/C, naar beneden. Welk teken en welke lading heeft het druppeltje? Hoeveel elektronen zijn dat?',
         [('Evenwicht', 'zweven: de elektrische kracht is even groot als de zwaartekracht en wijst naar boven.'), ('Teken', 'de kracht wijst tegen het veld in: de lading is negatief.'),
          ('Lading', '|Q| = m · g / E = 3,3 · 10⁻¹⁵ · 9,81 / 2,0 · 10⁴ = 1,6 · 10⁻¹⁸ C'), ('Elektronen', '1,6 · 10⁻¹⁸ / 1,602 · 10⁻¹⁹ = 10')],
         'Het druppeltje is negatief en heeft 10 elektronen te veel (zo vond Millikan de elementaire lading).',

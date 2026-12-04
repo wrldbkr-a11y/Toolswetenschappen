@@ -491,7 +491,7 @@ l_sam = '''<p><b>Teveel</b> elektronen: negatief; <b>tekort</b>: positief. Gelij
 C_l = dict(delen=[
  D4('Alleen elektronen kunnen van het ene voorwerp naar het andere gaan. Wie elektronen krijgt, wordt negatief; wie ze verliest, positief.',
    ('Een kam door je haar', 'Na het kammen is de kam negatief. Wat is je haar?',
-    [('Welke deeltjes?', 'alleen elektronen verplaatsen, want protonen zitten vast in de kern.'), ('Kam', 'kreeg elektronen: teveel, dus negatief.'), ('Haar', 'verloor elektronen: tekort, dus positief.')]),
+    [('Welke deeltjes?', 'alleen elektronen verplaatsen, want protonen zitten vast in de kern.'), ('Kam', 'kreeg elektronen: een teveel, dus negatief.'), ('Haar', 'verloor elektronen: tekort, dus positief.')]),
    [('Waarom kunnen protonen niet van voorwerp wisselen?', 'Ze zitten vast in de atoomkern.'), ('Waarom gaan je haren na het kammen uit elkaar staan?', 'Ze zijn allemaal positief: gelijke ladingen stoten af.')],
    ([('Lading van een elektron: + of −?', '−')], [('Teveel elektronen: …', 'negatief'), ('Eenheid van lading?', 'coulomb (C)', 'ampère')], [('Twee positieve ballonnen: aantrekken of afstoten?', 'afstoten')]),
    'Een positief voorwerp heeft <b>niet</b> meer protonen gekregen. Het heeft <b>elektronen verloren</b>.'),
@@ -512,7 +512,7 @@ C_l = dict(delen=[
    [('Waarom loopt de conventionele stroomzin tegengesteld aan de elektronen?', 'Men sprak de stroomzin af vóór men wist dat elektronen bewegen. De afspraak bleef.'), ('Wat betekent 2 A?', 'Elke seconde stroomt er 2 C lading door de geleider.')],
    ([('Wat beweegt in een koperdraad?', 'de vrije elektronen')], [('Conventionele zin: van … naar …', '+ naar −', '− naar +'), ('I = …', 'Q / Δt')], [('Eenheid stroomsterkte?', 'ampère (A)')]),
    'Zet de tijd om naar <b>seconden</b>: 1 min = 60 s, 1 h = 3600 s.')],
- uitd=[('Uitdaging · De batterij van je gsm', 'Een gsm-batterij van 3,7 V is vol na 2,0 h laden met 1,5 A. Hoeveel lading is opgeslagen? Hoeveel elektronen is dat? Hoeveel energie bevat de batterij, in J en in Wh? Je gsm verbruikt gemiddeld 0,60 W: hoe lang gaat de batterij mee?',
+ uitd=[('Uitdaging · De batterij van je gsm', 'Een gsm-batterij van 3,7 V is vol na 2,0 h laden met 1,5 A. Hoeveel lading is opgeslagen? Hoeveel elektronen zijn dat? Hoeveel energie bevat de batterij, in J en in Wh? Je gsm verbruikt gemiddeld 0,60 W: hoe lang gaat de batterij mee?',
         [('Lading', 'Q = I · Δt = 1,5 · 7200 = 1,1 · 10⁴ C (eerst 2,0 h = 7200 s).'), ('Elektronen', 'N = Q / e = 1,08 · 10⁴ / 1,6 · 10⁻¹⁹ = 6,8 · 10²² elektronen.'),
          ('Energie', 'E = Q · U = 1,08 · 10⁴ · 3,7 = 4,0 · 10⁴ J = 11 Wh.'), ('Duur', 'Δt = E / P = 4,0 · 10⁴ / 0,60 = 6,7 · 10⁴ s ≈ 18,5 h (thema 2: vermogen).')],
         'Ongeveer 6,8 · 10²² elektronen, 4,0 · 10⁴ J (11 Wh), goed voor ongeveer 18,5 uur.', 'Zet eerst de tijd om naar seconden. Stroomsterkte is lading per seconde, spanning is energie per coulomb en vermogen is energie per seconde. Werk die drie stappen na elkaar af.'),

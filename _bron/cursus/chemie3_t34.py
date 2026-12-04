@@ -291,7 +291,7 @@ C['samen'] = dict(delen=[
    ([('Wat is een zuivere stof?', 'één soort deeltjes')],
     [('Fe: enkelvoudig of samengesteld?', 'enkelvoudig'), ('H₂: enkelvoudig of samengesteld?', 'enkelvoudig', 'samengesteld, want 2 atomen')],
     [('Waar kijk je naar?', 'het aantal soorten atomen in één deeltje')]),
-   'Tel de <b>soorten</b> atomen, niet het <b>aantal</b> atomen. O₂ heeft 2 atomen, maar maar één soort.'),
+   'Tel de <b>soorten</b> atomen, niet het <b>aantal</b> atomen. O₂ heeft 2 atomen, maar die zijn van dezelfde soort.'),
  D('Een samengestelde stof kan je ontleden in eenvoudigere stoffen: een analyse. Omgekeerd maak je ze uit eenvoudigere stoffen: een synthese.',
    ('Suiker verwarmen', 'Je verwarmt suiker sterk. Er blijft een zwarte stof over en er ontsnapt waterdamp. Wat besluit je?',
     [('Wat gebeurt er?', 'uit één stof ontstaan twee nieuwe stoffen: koolstof en water.'), ('Soort', 'een stof wordt ontleed, met warmte: een analyse (thermolyse).'), ('Besluit', 'suiker is een samengestelde stof, want je kan ze ontleden.')]),

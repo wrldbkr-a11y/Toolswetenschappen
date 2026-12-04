@@ -241,7 +241,7 @@ Z.update({
   ('gas warmer → deeltjes sneller → harder en vaker botsen → druk groter',
    'Als het gas warmer wordt, bewegen de deeltjes sneller. Ze botsen vaker en harder tegen de wand, zodat de druk stijgt.')],
  'cursus-lading-stroom.html': [
-  ('ballon krijgt elektronen → teveel elektronen → negatief geladen',
+  ('ballon krijgt elektronen → een teveel aan elektronen → negatief geladen',
    'Doordat de ballon elektronen krijgt, heeft hij een teveel aan elektronen. Daarom is hij negatief geladen.'),
   ('metaal heeft vrije elektronen → elektronen kunnen bewegen → geleider',
    'Een metaal heeft vrije elektronen die kunnen bewegen. Daardoor is het een geleider.')],

@@ -377,7 +377,7 @@ b5_oef = f'''{oef('opl_1', 1, 'Schema invullen', 'Vul het schema in en noteer of
 {oef('opl_2', 2, 'Spier of klier?', '<ol class="deelvragen" type="a"><li>tranen bij het snijden van ajuin</li><li>je hoofd draaien</li><li>kippenvel</li><li>maagsap na het eten</li></ol>', [
   ('a', 'klier (traanklier)'), ('b', 'spier'), ('c', 'spier (haarspiertjes)'), ('d', 'klier')], '')}
 {oef('opl_3', 3, 'Redeneren: reflex', 'Waarom is het nuttig dat je je hand van een hete kookplaat terugtrekt <b>zonder</b> erover na te denken?', [
-  ('Sneller', 'Bij een reflex gaat de impuls via het ruggenmerg en niet eerst naar de bewuste hersenen.'), ('Gevolg', 'Je reageert sneller en verbrandt je minder erg.')], 'Een reflex beschermt je.')}
+  ('Sneller', 'Bij een reflex gaat de impuls via het ruggenmerg en niet eerst naar de bewuste hersenen.'), ('Gevolg', 'Je reageert sneller en je verbrandt je minder erg.')], 'Een reflex beschermt je.')}
 {oef('opl_4', 4, 'Eigen voorbeeld', 'Bedenk zelf een voorbeeld van een bewuste reactie en een onbewuste reactie uit je dag. Vul telkens het volledige schema in.', [
   ('Bewust', 'bv. je ziet de tram aankomen → je loopt sneller: licht → fotoreceptoren → hersenen → beenspieren'), ('Onbewust', 'bv. fel zonlicht → je pupil wordt kleiner: licht → fotoreceptoren → hersenen → spiertjes van de iris')], 'Controleer: elke stap van het schema moet erin staan.')}'''
 b5_sam = '''<p><b>Effectoren</b> voeren de reactie uit: <b>spieren</b> (beweging) en <b>klieren</b> (afscheiding van een stof).</p>
