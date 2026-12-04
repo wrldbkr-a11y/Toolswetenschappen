@@ -152,3 +152,9 @@ De Word-export neemt de vraag en het zinsbegin mee, het antwoord niet (`kijk-ant
 2. `python3 _bron/word/bouw_jaar.py [id ...]` bouwt per vak `Cursus_<Vak>_<jaar>_volledig_jaar(.docx|_leerkracht.docx)` in /home/claude/word.
 De indeling (thema's, hoofdstukken, welke delen van een cursuspagina bij welk hoofdstuk horen) komt uit `_bron/organizer/organizer_inhoud.py`.
 De opmaak staat in `maak_docx.js` (jaarmodus via `META.jaar`): titelpagina, inhoud, voorblad per thema, elk hoofdstuk een eigen sectie, en titels, inleidende zinnen, figuren en korte lijsten blijven bij wat volgt.
+
+## Boekje "Rekenen en redeneren in de fysica" (3de tot 5de jaar)
+Bron: `_bron/cursus/rekenboek.py` (wordt uitgevoerd aan het einde van `nw4_nieuw.py`) → `cursus-rekenen-redeneren.html`.
+Na de bouw: zet in die pagina alle delen, denkvragen, oefeningen en de samenvatting open (de oplossingen blijven dicht).
+Verwijzingen 🧮 in de cursus: `_bron/kijk/rekenverwijzingen.py` (draai na de cursusbouw, samen met `kijkvragen.py`).
+Word: twee `mk`-regels onderaan `bouw_word.sh`.

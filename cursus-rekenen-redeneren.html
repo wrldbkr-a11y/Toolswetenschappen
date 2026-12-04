@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekenen en redeneren in de fysica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 3de tot 5de jaar · Bij alle hoofdstukken</div>
+  <h1>Rekenen en redeneren in de fysica</h1>
+  <p class="intro">Dit boekje gebruik je naast je cursus, drie jaar lang. Elk deel is één vaardigheid. In je cursus verwijst een pictogram 🧮 naar het deel dat je nodig hebt. Deel 1 tot 4 heb je nodig vanaf het 3de jaar, deel 5 tot 8 vanaf het 4de jaar, deel 9 tot 11 in het 5de jaar. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Rekenen met kommagetallen en breuken (wiskunde).</li><li>Een vergelijking oplossen met één onbekende (wiskunde).</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>eenheden omzetten naar SI, ook oppervlakte en volume (3de jaar);</li><li>rekenen met machten van 10 en de wetenschappelijke notatie (3de jaar);</li><li>een formule omvormen voor je invult (3de jaar);</li><li>een rekenvraagstuk oplossen in zes stappen (3de jaar);</li><li>rekenen met kwadraten, wortels en breuken (4de jaar);</li><li>twee situaties vergelijken door te schrappen (4de jaar);</li><li>een uitkomst schatten met afgeronde getallen (4de jaar);</li><li>een verschijnsel verklaren met deeltjes, druk en krachten, in de juiste volgorde (4de jaar);</li><li>met letters rekenen tot het einde en substitueren (5de jaar);</li><li>met evenredigheid voorspellen hoe een grootheid verandert (5de jaar);</li><li>het punt zoeken waar een kracht of veld nul is (5de jaar);</li><li>bij elke soort vraag de juiste redeneerladder kiezen.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Eenheden omzetten</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Hoeveel cm in 1 m?</span> <span class="antw">→ 100</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Hoeveel cm² in 1 m²?</span> <span class="antw">→ 10 000</span> <span class="fout">(fout: 100)</span></li><li><span class="wb">72 km/h in m/s?</span> <span class="antw">→ 20 m/s</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waarom eerst omzetten?</span> <span class="antw">→ formules werken met SI-eenheden</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Je kan alleen rekenen met grootheden in dezelfde eenheden. Daarom zet je eerst om naar SI-eenheden.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 3de jaar</i></p><div class="kader"><div class="kop">Ken dit · Omzetten</div><ul><li>Reken altijd in <b>SI-eenheden</b>: m, kg, s, N, Pa, J, W.</li><li>Lengte: 1 km = 1000 m · 1 m = 100 cm = 1000 mm.</li><li>Oppervlakte: 1 m² = 100 cm · 100 cm = <b>10 000 cm²</b>. Volume: 1 m³ = <b>1 000 000 cm³</b> = 1000 L.</li><li>Tijd: 1 h = 60 min = 3600 s. Snelheid: van km/h naar m/s deel je door 3,6.</li></ul></div>
+<table class="vb grid"><tr><th>Van</th><th>Naar</th><th>Hoe?</th><th>Voorbeeld</th></tr><tr><td>cm</td><td>m</td><td>: 100</td><td>35 cm = 0,35 m</td></tr><tr><td>cm²</td><td>m²</td><td>: 10 000</td><td>25 cm² = 0,0025 m²</td></tr><tr><td>cm³</td><td>m³</td><td>: 1 000 000</td><td>500 cm³ = 0,000 5 m³</td></tr><tr><td>g</td><td>kg</td><td>: 1000</td><td>250 g = 0,250 kg</td></tr><tr><td>min</td><td>s</td><td>· 60</td><td>2,5 min = 150 s</td></tr><tr><td>km/h</td><td>m/s</td><td>: 3,6</td><td>72 km/h = 20 m/s</td></tr></table><p><b>Uitgewerkt voorbeeld · De druk van een boek.</b> Een boek van 1,2 kg ligt op een tafel. Het contactoppervlak is 300 cm². Bereken de druk.</p><ol><li><b>Omzetten:</b> 300 cm² = 300 : 10 000 = 0,030 m², want 1 m² = 10 000 cm².</li><li><b>Kracht:</b> F = m · g = 1,2 · 9,81 = 11,8 N, want het boek duwt met zijn gewicht op de tafel.</li><li><b>Druk:</b> p = F / A = 11,8 / 0,030 = 3,9 · 10² Pa.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> 1 m² is geen 100 cm², maar 10 000 cm²: je deelt twee keer door 100.</div><div class="denk" data-vrij="denk_101">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Hoeveel m² is 40 cm²?<br>2. Hoeveel m/s is 90 km/h?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> 40 : 10 000 = 0,0040 m².</li><li><span class="stap">2</span> 90 : 3,6 = 25 m/s.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Machten van 10 en wetenschappelijke notatie</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">10³ = ?</span> <span class="antw">→ 1000</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">10⁻² = ?</span> <span class="antw">→ 0,01</span></li><li><span class="wb">μ = ?</span> <span class="antw">→ 10⁻⁶</span></li></ol><h4>Einde</h4><ol><li><span class="wb">10⁶ : 10² = ?</span> <span class="antw">→ 10⁴</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Heel grote en heel kleine getallen schrijf je met een macht van 10. Zo reken je er makkelijk mee.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 3de jaar</i></p><div class="kader"><div class="kop">Ken dit · Wetenschappelijke notatie</div><ul><li>Eén cijfer (niet 0) voor de komma, maal een macht van 10: 2500 = 2,5 · 10³ en 0,004 = 4 · 10⁻³.</li><li>Vermenigvuldigen: tel de exponenten op. 10³ · 10⁴ = 10⁷.</li><li>Delen: trek de exponenten af. 10⁸ : 10³ = 10⁵.</li><li>Voorvoegsels: k = 10³, M = 10⁶, m = 10⁻³, μ = 10⁻⁶, n = 10⁻⁹.</li></ul></div>
+<p>Op je rekenmachine tik je 2,5 · 10³ in met de toets <b>EXP</b> of <b>×10ˣ</b>: 2,5 EXP 3. Tik niet "× 10 EXP 3": dan reken je met 10⁴.</p><p><b>Uitgewerkt voorbeeld · Licht naar de maan.</b> Licht gaat 3,0 · 10⁸ m/s. De maan staat 3,8 · 10⁸ m ver. Hoe lang doet het licht erover?</p><ol><li><b>Formule:</b> Δt = Δx / v, want v = Δx / Δt.</li><li><b>Getallen:</b> 3,8 : 3,0 = 1,3.</li><li><b>Machten:</b> 10⁸ : 10⁸ = 10⁰ = 1, want je trekt de exponenten af. Dus Δt = 1,3 s.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Tik op je rekenmachine 2,5 EXP 3 voor 2,5 · 10³, niet 2,5 × 10 EXP 3.</div><div class="denk" data-vrij="denk_102">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Schrijf 0,000 45 m in wetenschappelijke notatie.<br>2. Hoeveel is (2 · 10³) · (4 · 10⁻⁵)?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> 4,5 · 10⁻⁴ m.</li><li><span class="stap">2</span> 8 · 10⁻² = 0,08.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Een formule omvormen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">F = m · g, m = ?</span> <span class="antw">→ F / g</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">v = de verplaatsing / het tijdsverloop, het tijdsverloop = ?</span> <span class="antw">→ Δx / v</span> <span class="fout">(fout: v · Δx)</span></li><li><span class="wb">Wat doe je eerst bij een noemer?</span> <span class="antw">→ vermenigvuldigen met de noemer</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Eerst omvormen of eerst invullen?</span> <span class="antw">→ eerst omvormen</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een formule is een balans: wat je aan de ene kant doet, doe je ook aan de andere kant. Zo krijg je de gezochte grootheid alleen.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 3de jaar</i></p><div class="kader"><div class="kop">Ken dit · Omvormen met de balans</div><ul><li>Een formule is een <b>balans</b>: wat je links doet, doe je ook rechts.</li><li>Staat de gezochte grootheid in een <b>product</b>? Deel beide kanten door de andere factor.</li><li>Staat ze in een <b>noemer</b>? Vermenigvuldig eerst beide kanten met de noemer.</li><li>Vorm altijd <b>eerst</b> om, met letters. Vul pas daarna getallen in.</li></ul></div>
+<table class="vb grid"><tr><th>Formule</th><th>Gezocht</th><th>Stap</th><th>Resultaat</th></tr><tr><td>F = m · g</td><td>m</td><td>deel beide kanten door g</td><td><span class="fm">m = <span class="fr"><span>F</span><span>g</span></span></span></td></tr><tr><td><span class="fm">p = <span class="fr"><span>F</span><span>A</span></span></span></td><td>F</td><td>vermenigvuldig beide kanten met A</td><td>F = p · A</td></tr><tr><td><span class="fm">p = <span class="fr"><span>F</span><span>A</span></span></span></td><td>A</td><td>eerst · A, dan : p</td><td><span class="fm">A = <span class="fr"><span>F</span><span>p</span></span></span></td></tr><tr><td><span class="fm">v = <span class="fr"><span>Δx</span><span>Δt</span></span></span></td><td>Δt</td><td>eerst · Δt, dan : v</td><td><span class="fm">Δt = <span class="fr"><span>Δx</span><span>v</span></span></span></td></tr></table>
+<p><b>Uitgewerkt voorbeeld · Een veer.</b> Een veer met veerconstante 50 N/m geeft een veerkracht van 4,0 N. Bereken de uitrekking.</p><ol><li><b>Formule:</b> F<sub>v</sub> = k · Δl.</li><li><b>Omvormen:</b> deel beide kanten door k: <span class="fm">Δl = <span class="fr"><span>F<sub>v</sub></span><span>k</span></span></span>, want zo staat Δl alleen.</li><li><b>Invullen:</b> Δl = 4,0 N / 50 N/m = 0,080 m = 8,0 cm.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Vul nooit getallen in voor je omgevormd hebt: zo zie je niet meer welke stap je zet.</div><a class="toolknop" href="formuleredeneertool.html" target="_blank" rel="noopener">▶ Oefen omvormen in de tool Formules omvormen</a><div class="denk" data-vrij="denk_103">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Vorm p = F / A om naar A.<br>2. Vorm E<sub>kin</sub> = ½ · m · v² om naar m.</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> A = F / p.</li><li><span class="stap">2</span> m = 2 · E<sub>kin</sub> / v².</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel4" data-vrij="deel4">
+<h2><span class="nr">4</span>Een rekenvraagstuk in zes stappen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Eerste stap?</span> <span class="antw">→ gegeven</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Wanneer zet je om naar SI?</span> <span class="antw">→ bij het gegeven</span></li><li><span class="wb">Laatste stap?</span> <span class="antw">→ controleren</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Wat controleer je?</span> <span class="antw">→ eenheid en grootte</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een vaste volgorde helpt je bij elk vraagstuk, ook als het moeilijk wordt.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 3de jaar</i></p><div class="kader"><div class="kop">Ken dit · Een rekenvraagstuk in zes stappen</div><ol class="ladder"><li><b>Gegeven:</b> schrijf elke grootheid met haar symbool en eenheid. Zet om naar SI.</li><li><b>Gevraagd:</b> welke grootheid zoek je? In welke eenheid?</li><li><b>Formule:</b> welk verband koppelt het gegeven aan het gevraagde?</li><li><b>Omvormen:</b> zet de gezochte grootheid alleen, met letters.</li><li><b>Invullen:</b> vul getallen <b>met eenheden</b> in en reken uit.</li><li><b>Controleren:</b> klopt de eenheid? Is de grootte logisch? Rond af.</li></ol></div>
+<p>Waarom zo uitgebreid? Bij een makkelijke opgave lijkt het overbodig. Bij een moeilijke opgave voorkomt het dat je verdwaalt: je ziet altijd waar je bent.</p><p><b>Uitgewerkt voorbeeld · De lift.</b> Een lift met 600 kg gaat in 15 s 30 m omhoog aan constante snelheid. Bereken het vermogen.</p><ol><li><b>Gegeven:</b> m = 600 kg; Δx = h = 30 m; Δt = 15 s; g = 9,81 N/kg.</li><li><b>Gevraagd:</b> het vermogen P, in W.</li><li><b>Formule:</b> P = W / Δt en W = F · Δx met F = m · g, want bij constante snelheid is de kracht gelijk aan de zwaartekracht.</li><li><b>Omvormen:</b> P = m · g · h / Δt.</li><li><b>Invullen:</b> P = 600 · 9,81 · 30 / 15 = 1,2 · 10⁴ W.</li><li><b>Controleren:</b> J/s = W klopt; 12 kW is logisch voor een lift.</li></ol><div class="denk" data-vrij="denk_104">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Welke stap vergeten leerlingen het vaakst?<br>2. Waarom schrijf je bij het invullen de eenheden erbij?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> De controle: eenheid en grootte nakijken.</li><li><span class="stap">2</span> Zo zie je of je in SI rekent en welke eenheid de uitkomst krijgt.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel5" data-vrij="deel5">
+<h2><span class="nr">5</span>Rekenfit: kwadraten, wortels en breuken</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">5² = ?</span> <span class="antw">→ 25</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">0,1² = ?</span> <span class="antw">→ 0,01</span> <span class="fout">(fout: 0,2)</span></li><li><span class="wb">√(10⁶) = ?</span> <span class="antw">→ 10³</span></li></ol><h4>Einde</h4><ol><li><span class="wb">6 : ½ = ?</span> <span class="antw">→ 12</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Bij formules met een kwadraat of een wortel gaat het vaak fout in het rekenwerk, niet in de fysica. Oefen dat apart.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 4de jaar</i></p><div class="kader"><div class="kop">Ken dit · Kwadraten, wortels en breuken</div><ul><li>Kwadraat: 3² = 9, (0,2)² = 0,04, (2 · 10³)² = 4 · 10⁶.</li><li>Een getal kleiner dan 1 in het kwadraat wordt <b>kleiner</b>: 0,5² = 0,25.</li><li>Wortel: √16 = 4 en √(4 · 10⁶) = 2 · 10³. Controleer: (2 · 10³)² = 4 · 10⁶.</li><li>Delen door een breuk = vermenigvuldigen met het omgekeerde: 6 : ½ = 6 · 2 = 12.</li><li>Breuken optellen: zelfde noemer. ⅙ + ⅓ = ⅙ + 2/6 = 3/6 = ½.</li></ul></div>
+<table class="vb grid"><tr><th>Opgave</th><th>Fout</th><th>Juist</th></tr><tr><td>(3 · 10⁴)²</td><td>3 · 10⁸</td><td>9 · 10⁸</td></tr><tr><td>√(9 · 10⁻⁶)</td><td>3 · 10⁻⁶</td><td>3 · 10⁻³</td></tr><tr><td>1/6 + 1/3</td><td>2/9</td><td>1/2</td></tr><tr><td>12 : 0,5</td><td>6</td><td>24</td></tr></table><p><b>Uitgewerkt voorbeeld · Rekenen met een kwadraat.</b> Een auto van 1200 kg rijdt 20 m/s. Bereken de kinetische energie.</p><ol><li><b>Formule:</b> E<sub>kin</sub> = ½ · m · v².</li><li><b>Kwadraat eerst:</b> v² = 20² = 400, want het kwadraat hoort alleen bij v.</li><li><b>Uitrekenen:</b> E<sub>kin</sub> = ½ · 1200 · 400 = 2,4 · 10⁵ J.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Bij ½ · m · v² neem je alleen v in het kwadraat, niet m · v.</div><div class="denk" data-vrij="denk_105">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Hoeveel is (4 · 10⁻³)²?<br>2. Hoeveel is √(2,5 · 10⁵)?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> 16 · 10⁻⁶ = 1,6 · 10⁻⁵.</li><li><span class="stap">2</span> √(25 · 10⁴) = 5 · 10² = 500.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel6" data-vrij="deel6">
+<h2><span class="nr">6</span>Twee situaties vergelijken</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wat schrap je?</span> <span class="antw">→ wat gelijk blijft</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">A × 2 → p?</span> <span class="antw">→ p : 2</span></li><li><span class="wb">v × 2 → E<sub>kin</sub>?</span> <span class="antw">→ × 4</span> <span class="fout">(fout: × 2)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waarom werkt schrappen?</span> <span class="antw">→ het staat boven en onder de breukstreep</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Vergelijk je twee situaties, dan schrap je wat gelijk blijft. Zo zie je meteen wat het verschil maakt.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 4de jaar</i></p><div class="kader"><div class="kop">Ken dit · Twee situaties vergelijken</div><ul><li>Schrijf de formule voor <b>beide</b> situaties.</li><li>Deel de twee formules door elkaar.</li><li><b>Schrap</b> wat in beide situaties gelijk is.</li><li>Wat overblijft, geeft de verhouding: "2 keer zo groot", "4 keer zo klein" …</li></ul></div>
+<p>Zo hoef je de getallen niet te kennen. Je ziet meteen welke grootheden ertoe doen.</p><p><b>Uitgewerkt voorbeeld · Twee schoenen in de sneeuw.</b> Dezelfde persoon staat op gewone schoenen (oppervlakte 300 cm²) en op sneeuwschoenen (oppervlakte 1500 cm²). Hoeveel keer kleiner is de druk op de sneeuwschoenen?</p><ol><li><b>Twee formules:</b> p<sub>1</sub> = F / A<sub>1</sub> en p<sub>2</sub> = F / A<sub>2</sub>.</li><li><b>Delen:</b> p<sub>2</sub> / p<sub>1</sub> = A<sub>1</sub> / A<sub>2</sub>, want F is in beide situaties gelijk en valt weg.</li><li><b>Uitrekenen:</b> 300 / 1500 = 1/5: de druk is 5 keer kleiner.</li></ol><div class="denk" data-vrij="denk_106">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Een fietser rijdt 3 keer zo snel. Hoeveel keer groter wordt zijn kinetische energie?<br>2. Welke grootheid schrap je bij twee voorwerpen die van dezelfde hoogte vallen?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> 9 keer: E<sub>kin</sub> hangt af van v².</li><li><span class="stap">2</span> g en h; alleen de massa kan verschillen.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel7" data-vrij="deel7">
+<h2><span class="nr">7</span>Schatten met afgeronde getallen</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">g ≈ ?</span> <span class="antw">→ 10 N/kg</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Wanneer schat je?</span> <span class="antw">→ bij meerkeuze en ter controle</span></li><li><span class="wb">Is schatten slordig?</span> <span class="antw">→ nee, een bewuste stap</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Wanneer reken je exact?</span> <span class="antw">→ als een exacte uitkomst gevraagd is</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Schatten met ronde getallen toont je de grootteorde. Zo kies je sneller bij meerkeuze en zie je fouten in je eigen berekening.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 4de jaar</i></p><div class="kader"><div class="kop">Ken dit · Schatten</div><ul><li>Rond af tot een makkelijk getal: g ≈ 10 N/kg, π ≈ 3, 4186 ≈ 4000.</li><li>Reken met machten van 10 en zie de <b>grootteorde</b>.</li><li>Gebruik schatten bij meerkeuzevragen en om je eigen uitkomst te controleren.</li><li>Bij een berekening waar een exact antwoord gevraagd wordt, reken je met de echte waarde (g = 9,81 N/kg).</li></ul></div><p><b>Uitgewerkt voorbeeld · Meerkeuze met schatten.</b> Hoe groot is de zwaartekracht op een kind van 32 kg? A. 3,3 N   B. 31 N   C. 314 N   D. 3140 N</p><ol><li><b>Afronden:</b> g ≈ 10 N/kg, m ≈ 30 kg.</li><li><b>Schatten:</b> F ≈ 30 · 10 = 300 N.</li><li><b>Kiezen:</b> het enige antwoord rond 300 N is C (32 · 9,81 = 314 N).</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Bij een vraagstuk waar een exacte uitkomst gevraagd wordt, reken je met 9,81 N/kg. Schatten is een controle, geen vervanging.</div><div class="denk" data-vrij="denk_107">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Schat de energie om 2,0 kg water 50 °C op te warmen (c ≈ 4000 J/(kg · °C)).<br>2. Je berekent dat een auto 2,5 · 10⁴ m/s rijdt. Wat besluit je?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> ≈ 4000 · 2 · 50 = 4 · 10⁵ J.</li><li><span class="stap">2</span> Dat kan niet (90 000 km/h): er zit een fout in je berekening, wellicht in de eenheden.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel8" data-vrij="deel8">
+<h2><span class="nr">8</span>Verklaren met deeltjes: de verklaringsladder</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Druk = kracht?</span> <span class="antw">→ nee</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Welke trede na de deeltjes?</span> <span class="antw">→ druk</span></li><li><span class="wb">Zuigt lage druk?</span> <span class="antw">→ nee</span> <span class="fout">(fout: ja)</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Wanneer stopt de ballon met groeien?</span> <span class="antw">→ als binnen en buiten in evenwicht zijn</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Een verklaring met deeltjes gebeurt op verschillende niveaus: deeltjes, druk en krachten. Houd die niveaus uit elkaar en zet ze in een vaste volgorde.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>Vanaf het 4de jaar</i></p><p>Een ballon zit onder een stolp. Je pompt de lucht onder de stolp weg. De ballon wordt groter. Waarom?</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><figure class="figuur"><svg viewBox="0 0 300 240" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="240" fill="#fff"/><path d="M40 200 V80 Q40 30 150 30 Q260 30 260 80 V200" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><rect x="20" y="200" width="260" height="12" fill="#94a3b8"/><path d="M150 212 V236" stroke="#475569" stroke-width="6"/><circle cx="150" cy="130" r="32" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><circle cx="172" cy="124" r="3" fill="#b91c1c"/><circle cx="152" cy="131" r="3" fill="#b91c1c"/><circle cx="159" cy="115" r="3" fill="#b91c1c"/><circle cx="146" cy="124" r="3" fill="#b91c1c"/><circle cx="139" cy="121" r="3" fill="#b91c1c"/><circle cx="147" cy="128" r="3" fill="#b91c1c"/><circle cx="141" cy="134" r="3" fill="#b91c1c"/><circle cx="146" cy="106" r="3" fill="#b91c1c"/><circle cx="162" cy="126" r="3" fill="#b91c1c"/><circle cx="144" cy="132" r="3" fill="#b91c1c"/><circle cx="151" cy="130" r="3" fill="#b91c1c"/><circle cx="143" cy="132" r="3" fill="#b91c1c"/><circle cx="134" cy="145" r="3" fill="#b91c1c"/><circle cx="137" cy="128" r="3" fill="#b91c1c"/><circle cx="97" cy="49" r="3" fill="#2563eb"/><circle cx="115" cy="66" r="3" fill="#2563eb"/><circle cx="152" cy="195" r="3" fill="#2563eb"/><circle cx="185" cy="72" r="3" fill="#2563eb"/><circle cx="229" cy="165" r="3" fill="#2563eb"/><circle cx="197" cy="181" r="3" fill="#2563eb"/><circle cx="203" cy="163" r="3" fill="#2563eb"/><circle cx="121" cy="192" r="3" fill="#2563eb"/><circle cx="242" cy="69" r="3" fill="#2563eb"/><circle cx="201" cy="152" r="3" fill="#2563eb"/><circle cx="148" cy="184" r="3" fill="#2563eb"/><circle cx="121" cy="177" r="3" fill="#2563eb"/><circle cx="230" cy="114" r="3" fill="#2563eb"/><circle cx="164" cy="183" r="3" fill="#2563eb"/><circle cx="195" cy="118" r="3" fill="#2563eb"/><circle cx="94" cy="94" r="3" fill="#2563eb"/><circle cx="190" cy="70" r="3" fill="#2563eb"/><circle cx="232" cy="85" r="3" fill="#2563eb"/><circle cx="232" cy="91" r="3" fill="#2563eb"/><circle cx="241" cy="151" r="3" fill="#2563eb"/><circle cx="112" cy="76" r="3" fill="#2563eb"/><circle cx="152" cy="185" r="3" fill="#2563eb"/><circle cx="175" cy="56" r="3" fill="#2563eb"/><circle cx="214" cy="154" r="3" fill="#2563eb"/><circle cx="232" cy="74" r="3" fill="#2563eb"/><circle cx="199" cy="54" r="3" fill="#2563eb"/></svg><figcaption>Voor het wegpompen: veel deeltjes buiten de ballon.</figcaption></figure><figure class="figuur"><svg viewBox="0 0 300 240" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="240" fill="#fff"/><path d="M40 200 V80 Q40 30 150 30 Q260 30 260 80 V200" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><rect x="20" y="200" width="260" height="12" fill="#94a3b8"/><path d="M150 212 V236" stroke="#475569" stroke-width="6"/><circle cx="150" cy="130" r="52" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/><circle cx="150" cy="135" r="3" fill="#b91c1c"/><circle cx="145" cy="134" r="3" fill="#b91c1c"/><circle cx="166" cy="137" r="3" fill="#b91c1c"/><circle cx="181" cy="113" r="3" fill="#b91c1c"/><circle cx="151" cy="120" r="3" fill="#b91c1c"/><circle cx="138" cy="127" r="3" fill="#b91c1c"/><circle cx="152" cy="134" r="3" fill="#b91c1c"/><circle cx="159" cy="170" r="3" fill="#b91c1c"/><circle cx="167" cy="99" r="3" fill="#b91c1c"/><circle cx="153" cy="122" r="3" fill="#b91c1c"/><circle cx="140" cy="156" r="3" fill="#b91c1c"/><circle cx="146" cy="93" r="3" fill="#b91c1c"/><circle cx="153" cy="127" r="3" fill="#b91c1c"/><circle cx="127" cy="112" r="3" fill="#b91c1c"/><circle cx="145" cy="58" r="3" fill="#2563eb"/><circle cx="237" cy="175" r="3" fill="#2563eb"/><circle cx="232" cy="131" r="3" fill="#2563eb"/><circle cx="226" cy="172" r="3" fill="#2563eb"/><circle cx="82" cy="91" r="3" fill="#2563eb"/><circle cx="213" cy="51" r="3" fill="#2563eb"/></svg><figcaption>Na het wegpompen: binnen evenveel deeltjes, buiten veel minder.</figcaption></figure></div>
+<div class="kader"><div class="kop">Ken dit · De verklaringsladder</div><ol class="ladder"><li><b>Waarneming:</b> wat zie je? (de ballon wordt groter)</li><li><b>Deeltjes:</b> wat gebeurt er met de deeltjes binnen en buiten? (buiten minder deeltjes, binnen evenveel)</li><li><b>Druk:</b> wat doet dat met de druk binnen en buiten? (buiten minder botsingen per seconde op de wand: lagere druk; binnen dezelfde druk)</li><li><b>Krachten:</b> welke krachten werken op een stukje wand? (de kracht van binnen is groter dan die van buiten: F = p · A)</li><li><b>Gevolg:</b> wat gebeurt er, en wanneer stopt het? (de wand gaat naar buiten tot binnen en buiten weer in evenwicht zijn)</li></ol></div>
+<figure class="figuur"><svg viewBox="0 0 600 210" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="210" fill="#fff"/><rect x="0" y="0" width="300" height="210" fill="#fef2f2"/><text x="120" y="30" fill="#b91c1c" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">binnen de ballon</text><text x="470" y="30" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">buiten de ballon</text><path d="M300 30 Q312 110 300 190" stroke="#b91c1c" stroke-width="8" fill="none"/><line x1="308" y1="100" x2="459.6" y2="100.0" stroke="#b91c1c" stroke-width="1.25" stroke-linecap="round"/><path d="M470.0,100.0 L458.1,105.3 L458.1,94.7Z" fill="#b91c1c"/><text x="400" y="88" fill="#b91c1c" font-size="16" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">F</text><text x="400" y="125" fill="#b91c1c" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">van binnen: groot</text><line x1="304" y1="140" x2="260.4" y2="140.0" stroke="#2563eb" stroke-width="1.25" stroke-linecap="round"/><path d="M250.0,140.0 L261.9,134.7 L261.9,145.3Z" fill="#2563eb"/><text x="262" y="130" fill="#2563eb" font-size="16" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">F</text><text x="240" y="165" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">van buiten: klein</text><text x="300" y="205" fill="#1D2A36" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">een stukje wand van de ballon</text><path d="M395.5,73.3 H404.5 M401.5,70.3 L404.5,73.3 L401.5,76.3" stroke="#b91c1c" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5,115.3 H266.5 M263.5,112.3 L266.5,115.3 L263.5,118.3" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Stap 4: twee krachten op hetzelfde stukje wand. Beide pijlen beginnen op de wand. De grootste kracht bepaalt waar de wand naartoe gaat.</figcaption></figure>
+<div class="kader"><div class="kop">Ken dit · Woorden per trede</div><ul><li><b>Deeltjes</b>: aantal, botsen, sneller of trager bewegen.</li><li><b>Druk</b>: groter, kleiner, binnen, buiten (in Pa). Druk is <b>geen</b> kracht.</li><li><b>Kracht</b>: op een oppervlak, binnen naar buiten of buiten naar binnen (in N).</li><li>Niet gebruiken: "zuigen", "de druk duwt", "de deeltjes worden groter".</li></ul></div><p><b>Uitgewerkt voorbeeld · De chipszak in het vliegtuig.</b> Een dichte chipszak wordt bol in een vliegtuig op grote hoogte. De luchtdruk in de cabine is lager dan op de grond. Verklaar met de ladder.</p><ol><li><b>Waarneming:</b> de zak wordt bol.</li><li><b>Deeltjes:</b> in de zak blijven evenveel deeltjes; in de cabine zijn er minder deeltjes per m³.</li><li><b>Druk:</b> buiten de zak botsen minder deeltjes per seconde op de wand: lagere druk buiten; binnen blijft de druk gelijk.</li><li><b>Krachten:</b> F = p · A: op elk stukje wand is de kracht van binnen groter dan die van buiten.</li><li><b>Gevolg:</b> de wand gaat naar buiten tot de druk binnen weer gelijk is aan die buiten.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> "Zuigen" bestaat niet in de fysica. Op een wand is de kracht van de kant met de grootste druk het grootst. Druk zelf is geen kracht: F = p · A.</div><div class="denk" data-vrij="denk_108">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Zoek de fout: "De lage druk buiten zuigt de ballon groter."<br>2. Zoek de fout: "Door het wegpompen worden de deeltjes in de ballon groter."</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Lage druk zuigt niet. Binnen is de druk groter, dus is de kracht van binnen op de wand groter dan die van buiten.</li><li><span class="stap">2</span> De deeltjes veranderen niet. Ze blijven even groot; de ruimte tussen de deeltjes in de ballon wordt groter.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel9" data-vrij="deel9">
+<h2><span class="nr">9</span>Rekenen met letters tot het einde</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Wanneer vul je getallen in?</span> <span class="antw">→ op het einde</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Wat is substitutie?</span> <span class="antw">→ een formule in een andere invullen</span></li><li><span class="wb">Wat zie je met letters?</span> <span class="antw">→ van welke grootheden het antwoord afhangt</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Hangt v bij de vrije val af van m?</span> <span class="antw">→ nee</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Werk je tot het einde met letters, dan zie je van welke grootheden het antwoord afhangt, en welke wegvallen.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>In het 5de jaar</i></p><div class="kader"><div class="kop">Ken dit · Rekenen met letters tot het einde</div><ul><li>Schrijf elke formule met <b>letters</b>. Zet ze gelijk of vul de ene in de andere in (<b>substitutie</b>).</li><li>Werk de formule uit tot de gezochte grootheid alleen staat.</li><li>Kijk naar die formule: welke grootheden vallen weg? Van welke hangt het antwoord af?</li><li>Vul pas op het einde getallen in.</li></ul></div>
+<p>Voordeel: je ziet <b>waarom</b> een antwoord zo is. Bij de vrije val valt de massa weg: v = √(2 · g · h). Een zware en een lichte bal komen dus even snel beneden (zonder luchtweerstand). Met getallen zie je dat niet.</p><p><b>Uitgewerkt voorbeeld · Hangende bolletjes.</b> Twee gelijke bolletjes met dezelfde lading Q hangen aan draden. Ze stoten elkaar af tot hun afstand r is. De coulombkracht is in evenwicht met de horizontale component van de spankracht. Druk Q uit met letters als je weet dat F<sub>C</sub> = m · g · tan α.</p><ol><li><b>Formules:</b> F<sub>C</sub> = k · Q² / r² en F<sub>C</sub> = m · g · tan α.</li><li><b>Gelijkstellen:</b> k · Q² / r² = m · g · tan α, want beide geven dezelfde kracht.</li><li><b>Omvormen:</b> Q² = m · g · tan α · r² / k, dus Q = r · √(m · g · tan α / k).</li><li><b>Kijken:</b> Q is recht evenredig met r: dubbele afstand bij dezelfde hoek betekent dubbele lading.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Schrijf geen tussenuitkomsten in getallen op. Elke afronding onderweg maakt je eindantwoord minder nauwkeurig.</div><div class="denk" data-vrij="denk_109">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Een bal valt van een hoogte h zonder luchtweerstand. Leid af: v = √(2 · g · h). Hangt v af van de massa?<br>2. Een proton wordt versneld door een spanning U. Leid af met letters hoe groot zijn snelheid wordt.</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> m · g · h = ½ · m · v², m valt weg: v = √(2 · g · h). Nee.</li><li><span class="stap">2</span> Q · U = ½ · m · v², dus v = √(2 · Q · U / m).</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel10" data-vrij="deel10">
+<h2><span class="nr">10</span>Evenredigheid: wat als … verdubbelt?</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">y = k · x, x × 2?</span> <span class="antw">→ y × 2</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="fm"><span class="wb">y = <span class="fr"><span>k</span><span>x²</span></span></span>, x × 2?</span> <span class="antw">→ y : 4</span> <span class="fout">(fout: y : 2)</span></li><li><span class="wb">y = k · x², x × 3?</span> <span class="antw">→ y × 9</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Coulomb: r : 2?</span> <span class="antw">→ F × 4</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Uit de vorm van een formule zie je meteen hoe een grootheid verandert, zonder te rekenen.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>In het 5de jaar</i></p><div class="kader"><div class="kop">Ken dit · Evenredigheid</div><ul><li><b>Recht evenredig</b> (y = k · x): x × 2 → y × 2.</li><li><b>Omgekeerd evenredig</b> (y = k / x): x × 2 → y : 2.</li><li><b>Kwadratisch</b> (y = k · x²): x × 2 → y × 4.</li><li><b>Omgekeerd kwadratisch</b> (y = k / x²): x × 2 → y : 4. Zo werken de coulombkracht en het veld van een puntlading.</li></ul></div>
+<table class="vb grid"><tr><th>Formule</th><th>Wat verandert?</th><th>Gevolg</th></tr><tr><td><span class="fm">F = <span class="fr"><span>k · Q₁ · Q₂</span><span>r²</span></span></span></td><td>r × 3</td><td>F : 9</td></tr><tr><td>E<sub>kin</sub> = ½ · m · v²</td><td>v × 2</td><td>E<sub>kin</sub> × 4</td></tr><tr><td><span class="fm">p = <span class="fr"><span>F</span><span>A</span></span></span></td><td>A × 2</td><td>p : 2</td></tr><tr><td><span class="fm">E = <span class="fr"><span>k · Q</span><span>r²</span></span></span></td><td>Q × 2 en r × 2</td><td>E × 2 : 4 = E : 2</td></tr></table><p><b>Uitgewerkt voorbeeld · Het veld van een puntlading.</b> Een proeflading staat op 20 cm van een puntlading. Je verplaatst ze naar 60 cm. Hoe verandert de veldsterkte?</p><ol><li><b>Formule:</b> E = k · Q / r²: omgekeerd kwadratisch in r.</li><li><b>Factor:</b> r × 3, want 60 / 20 = 3.</li><li><b>Gevolg:</b> E : 3² = E : 9.</li></ol><div class="denk" data-vrij="denk_110">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. De lading van een puntlading verdubbelt en de afstand verdubbelt ook. Wat gebeurt er met de veldsterkte?<br>2. Bij een weerstand verdubbelt de spanning. Wat gebeurt er met de stroomsterkte?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> E × 2 : 4 = E : 2: de veldsterkte halveert.</li><li><span class="stap">2</span> Ook × 2: I = U / R is recht evenredig met U.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel11" data-vrij="deel11">
+<h2><span class="nr">11</span>Waar is de kracht of het veld nul?</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Gelijke tekens: punt waar?</span> <span class="antw">→ tussen de ladingen</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Tegengestelde tekens: punt waar?</span> <span class="antw">→ buiten, bij de kleinste lading</span> <span class="fout">(fout: tussen de ladingen)</span></li><li><span class="wb">Wat valt weg?</span> <span class="antw">→ k</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waarom de wortel?</span> <span class="antw">→ geen vierkantsvergelijking nodig</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Waar twee ladingen elkaars werking opheffen, zijn twee krachten even groot en tegengesteld. Met letters en een wortel los je dat netjes op.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>In het 5de jaar</i></p><div class="kader"><div class="kop">Ken dit · Waar is de kracht of het veld nul?</div><ol class="ladder"><li><b>Schets:</b> teken de twee ladingen op een as. Noem de afstand tussen de ladingen d en de gezochte afstand x.</li><li><b>Zone:</b> kies de zone waar de twee bijdragen een <b>tegengestelde zin</b> hebben. Bij gelijke tekens: tussen de ladingen. Bij tegengestelde tekens: buiten, aan de kant van de <b>kleinste</b> lading.</li><li><b>Gelijkstellen:</b> k · Q₁ / x² = k · Q₂ / (d − x)², met letters. Schrap k.</li><li><b>Wortel:</b> trek aan beide kanten de wortel: <span class="fm"><span class="fr"><span>√Q₁</span><span>x</span></span> = <span class="fr"><span>√Q₂</span><span>d − x</span></span></span>. Nu is het een eerstegraadsvergelijking.</li><li><b>Oplossen en controleren:</b> los op naar x. Ligt het punt in de gekozen zone? Ligt het dichter bij de kleinste lading?</li></ol></div>
+<p>Met de wortel vermijd je een vierkantsvergelijking. Dat werkt omdat beide kanten positief zijn.</p><p><b>Uitgewerkt voorbeeld · Twee positieve ladingen.</b> Q₁ = +9,0 nC ligt in x = 0 en Q₂ = +1,0 nC in x = 40 cm. Waar tussen de ladingen is het veld nul?</p><ol><li><b>Zone:</b> gelijke tekens: tussen de ladingen, dichter bij de kleinste lading Q₂.</li><li><b>Gelijkstellen:</b> k · Q₁ / x² = k · Q₂ / (d − x)²; k valt weg.</li><li><b>Wortel:</b> √Q₁/x = √Q₂/(d − x), dus 3 / x = 1 / (0,40 − x), want √9 = 3 en √1 = 1.</li><li><b>Oplossen:</b> 3 · (0,40 − x) = x, dus 1,2 = 4x en x = 0,30 m.</li><li><b>Controle:</b> 30 cm van Q₁, 10 cm van Q₂: dichter bij de kleinste lading. Klopt.</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Ligt je antwoord buiten de zone die je koos, dan klopt de zone of de berekening niet. Controleer altijd.</div><div class="denk" data-vrij="denk_111">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Waarom mag je de wortel trekken aan beide kanten?<br>2. Q₁ = +4,0 μC in x = 0 en Q₂ = +1,0 μC in x = 0,30 m. Waar is de kracht op een proeflading nul?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> Omdat beide kanten positief zijn: zo blijft de gelijkheid behouden.</li><li><span class="stap">2</span> 2 / x = 1 / (0,30 − x), dus x = 0,20 m.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="deel12" data-vrij="deel12">
+<h2><span class="nr">12</span>Redeneerladders voor elke soort vraag</h2>
+<div class="edi"><div class="kop">Wisbordvragen (alleen voor de leerkracht)</div><h4>Start</h4><ol><li><span class="wb">Laatste stap van elke ladder?</span> <span class="antw">→ controleren</span></li></ol><h4>Tijdens de uitleg</h4><ol><li><span class="wb">Ladder bij een reactievergelijking?</span> <span class="antw">→ formules → tellen → coëfficiënten → opnieuw tellen</span></li><li><span class="wb">Index veranderen?</span> <span class="antw">→ nooit</span></li></ol><h4>Einde</h4><ol><li><span class="wb">Waarom een ladder?</span> <span class="antw">→ je weet altijd waar je begint</span></li></ol></div><div class="idee" style="background:#FEF9C3;border-left:4px solid #CA8A04;border-radius:0 10px 10px 0;padding:10px 14px;margin:6px 0 14px"><b style="color:#854D0E">Het idee.</b> Voor elke soort vraag bestaat een vaste ladder. Leer de ladder, dan weet je altijd waar je moet beginnen.</div><p style="font-size:.9em;color:#475569;margin:0 0 8px">📘 <i>3de tot 5de jaar, en ook voor chemie en biologie</i></p><p>Elke soort vraag heeft een eigen ladder: vaste stappen in een vaste volgorde. De laatste stap is altijd <b>controleren</b>.</p>
+<table class="vb grid"><tr><th>Soort vraag</th><th>Ladder</th></tr><tr><td>Krachten en beweging</td><td>kies het voorwerp → teken alle krachten (soort, aangrijpingspunt) → resulterende kracht → wat doet de beweging (traagheid)? → controle</td></tr><tr><td>Rekenvraagstuk</td><td>gegeven (SI) → gevraagd → formule → omvormen in letters → invullen met eenheden → controle</td></tr><tr><td>Verklaren met deeltjes</td><td>waarneming → deeltjes binnen en buiten → druk → krachten op de wand → gevolg en nieuw evenwicht</td></tr><tr><td>Energie</td><td>baken het systeem af → energie bij het begin → energie op het einde → wat ging naar buiten? → energiebalans of rendement</td></tr><tr><td>Elektrische schakeling</td><td>serie of parallel? → wat is gelijk (stroom of spanning)? → vervangingsweerstand → totale stroom → terug verdelen → controle met de bronspanning</td></tr><tr><td>Optica</td><td>welke middenstoffen of waar staat het voorwerp? → normaal of hoofdstralen tekenen → regel toepassen → snijpunt → kenmerken van het beeld</td></tr><tr><td>Rechterhandregel</td><td>wat beweegt (stroom of lading, + of −)? → zin van het magnetisch veld → hand plaatsen → zin van de kracht → controle: loodrecht</td></tr><tr><td>Inductie (Lenz)</td><td>wat verandert er aan de flux? → de inductiestroom werkt die verandering tegen → pool van de spoel → zin van de stroom → gevolg (remmen)</td></tr><tr><td>Grafiek lezen</td><td>assen en eenheden → vorm (stijgend, horizontaal, rechte) → betekenis van de helling of de oppervlakte → koppelen aan de situatie</td></tr><tr><td>Chemie: ion of binding</td><td>elektronenconfiguratie → valentie-elektronen → afgeven of opnemen tot edelgasconfiguratie → lading → formule (som = 0)</td></tr><tr><td>Chemie: reactievergelijking</td><td>juiste formules → atomen tellen links en rechts → coëfficiënten aanpassen (nooit de index) → opnieuw tellen</td></tr><tr><td>Biologie: prikkel en reactie</td><td>prikkel → receptor → impuls (sensorisch) → verwerking (hersenen of ruggenmerg) → impuls (motorisch) → effector → effect; bewust of onbewust?</td></tr><tr><td>Biologie: feedback</td><td>normwaarde → verstoring → receptor meet → regelcentrum → effector → tegengesteld effect → terug naar de normwaarde</td></tr><tr><td>Een proef</td><td>onderzoeksvraag → wat verander je, wat meet je, wat houd je gelijk? → verwachting → resultaat → besluit</td></tr></table><p><b>Uitgewerkt voorbeeld · Een reflex met de ladder.</b> Je trekt je hand weg van een hete pan. Beschrijf met de ladder van prikkel en reactie.</p><ol><li><b>Prikkel:</b> de hitte van de pan.</li><li><b>Receptor:</b> thermoreceptoren en pijnreceptoren in de huid, want die vangen hitte op.</li><li><b>Impuls en verwerking:</b> via een sensorisch neuron naar het ruggenmerg; daar meteen terug via een motorisch neuron.</li><li><b>Effector en effect:</b> de armspier trekt samen: je hand gaat weg.</li><li><b>Bewust?:</b> nee, een reflex: de hersenen krijgen de pijn pas daarna.</li></ol><div class="denk" data-vrij="denk_112">
+  <div class="vraag"><div class="kop">Denkvraag</div><p><b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?<br>1. Welke ladder gebruik je voor "waarom wordt een lamp zwakker als je een tweede lamp in serie zet?"<br>2. Welke stap komt bij elke ladder als laatste?</p></div>
+  <div class="onder"><div class="redenering"><ol><li><span class="stap">1</span> De ladder van de elektrische schakeling.</li><li><span class="stap">2</span> Controleren.</li></ol><div class="besluit">Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.</div></div></div>
+</div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik telkens het stappenplan. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+  <div class="titel"><span class="nr">1</span>Omzetten en wetenschappelijke notatie</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>350 cm² in m²</li><li>2,5 L in m³</li><li>54 km/h in m/s</li><li>Schrijf 0,000 072 m in wetenschappelijke notatie.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 0,035 m²</li><li><span class="stap">b</span> 2,5 · 10⁻³ m³</li><li><span class="stap">c</span> 15 m/s</li><li><span class="stap">d</span> 7,2 · 10⁻⁵ m</li></ol><div class="besluit">1 m² = 10 000 cm²; 1 m³ = 1000 L.</div></div>
+</div><div class="oef" data-vrij="opl_2">
+  <div class="titel"><span class="nr">2</span>Omvormen</div>
+  <div class="tekst">Vorm om naar de gevraagde grootheid.<ol class="deelvragen" type="a"><li>p = ρ · g · h, naar h</li><li>P = E / het tijdsverloop, naar Δt</li><li>E<sub>kin</sub> = ½ · m · v², naar v</li><li><span class="fm">F = <span class="fr"><span>k · Q₁ · Q₂</span><span>r²</span></span></span>, naar r</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="fm"><span class="stap">a</span> h = <span class="fr"><span>p</span><span>ρ · g</span></span></span></li><li><span class="fm"><span class="stap">b</span> Δt = <span class="fr"><span>E</span><span>P</span></span></span></li><li><span class="fm"><span class="stap">c</span> v = √(<span class="fr"><span>2 · E<sub>kin</sub></span><span>m</span></span>)</span></li><li><span class="fm"><span class="stap">d</span> r = √(<span class="fr"><span>k · Q₁ · Q₂</span><span>F</span></span>)</span></li></ol><div class="besluit">Bij een kwadraat trek je op het einde de wortel.</div></div>
+</div><div class="oef" data-vrij="opl_3">
+  <div class="titel"><span class="nr">3</span>Rekenfit</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>(3 · 10⁴)²</li><li>√(9 · 10⁻⁶)</li><li>1/6 + 1/3</li><li>12 : 0,5</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 9 · 10⁸</li><li><span class="stap">b</span> 3 · 10⁻³</li><li><span class="stap">c</span> 1/2</li><li><span class="stap">d</span> 24</li></ol><div class="besluit">Kwadraat en wortel: ook op de macht van 10.</div></div>
+</div><div class="oef" data-vrij="opl_4">
+  <div class="titel"><span class="nr">4</span>Vergelijken en evenredigheid</div>
+  <div class="tekst"><ol class="deelvragen" type="a"><li>De oppervlakte onder een kist wordt 3 keer kleiner. Wat gebeurt er met de druk?</li><li>De snelheid van een bal halveert. Wat gebeurt er met de kinetische energie?</li><li>De afstand tussen twee ladingen wordt 4 keer zo klein. Wat gebeurt er met de coulombkracht?</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> 3 keer groter</li><li><span class="stap">b</span> 4 keer kleiner</li><li><span class="stap">c</span> 16 keer groter</li></ol><div class="besluit">Kijk naar de vorm van de formule.</div></div>
+</div><div class="oef" data-vrij="opl_5">
+  <div class="titel"><span class="nr">5</span>Tekenen: deeltjes en krachten bij de zuignap</div>
+  <div class="tekst">Een zuignap kleeft op een tegel. Teken (a) de luchtdeeltjes binnen en buiten de zuignap en (b) de krachten van de lucht op de zuignap, met dunne pijlen. Verklaar daarna met de verklaringsladder.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> onder de zuignap bijna geen deeltjes, buiten veel</li><li><span class="stap">b</span> grote kracht van buiten naar de tegel toe, bijna geen kracht van binnen</li><li><span class="stap">Ladder</span> minder deeltjes onder de zuignap → lagere druk → kracht van buiten groter → zuignap wordt tegen de tegel gedrukt</li></ol><div class="besluit">De luchtdruk buiten drukt de zuignap tegen de tegel; er zuigt niets.</div></div>
+</div><div class="oef" data-vrij="opl_6">
+  <div class="titel"><span class="nr">6</span>Tekenen: zoek het punt</div>
+  <div class="tekst">Teken op ruitjes een as met Q₁ = +4,0 μC in x = 0 en Q₂ = +1,0 μC in x = 6 hokjes (1 hokje ≙ 5 cm). Duid de zone aan waar het veld nul kan zijn, en bereken de plaats.</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Zone</span> tussen de ladingen, dichter bij Q₂</li><li><span class="stap">Wortel</span> 2 / x = 1 / (0,30 − x)</li><li><span class="stap">Plaats</span> x = 0,20 m = 4 hokjes van Q₁</li></ol><div class="besluit">Het veld is nul op 4 hokjes van Q₁.</div></div>
+</div><a class="toolknop" href="formuleredeneertool.html" target="_blank" rel="noopener">▶ Oefen omvormen in de tool Formules omvormen</a><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+  <div class="titel"><span class="nr">U1</span>Een duikklok</div>
+  <div class="tekst">Een omgekeerde glazen pot met lucht wordt in een aquarium naar beneden geduwd. Het water komt een stukje in de pot. Verklaar met de verklaringsladder. Bereken daarna de druk van de lucht in de pot op 0,50 m diepte (luchtdruk 1,013 · 10⁵ Pa).<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Doorloop eerst de ladder: deeltjes, druk, krachten, gevolg. Gebruik dan p<sub>tot</sub> = p<sub>lucht</sub> + ρ · g · h.</p></details></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Deeltjes</span> evenveel luchtdeeltjes in de pot, maar het water duwt het volume kleiner.</li><li><span class="stap">Druk</span> dieper is de waterdruk groter; de lucht wordt samengedrukt tot de druk binnen gelijk is aan de druk van het water.</li><li><span class="stap">Krachten</span> op het wateroppervlak in de pot zijn de kracht van de lucht en die van het water in evenwicht.</li><li><span class="stap">Berekening</span> p = 1,013 · 10⁵ + 1000 · 9,81 · 0,50 = 1,062 · 10⁵ Pa.</li></ol><div class="besluit">De lucht in de pot heeft dezelfde druk als het water op die diepte: 1,062 · 10⁵ Pa.</div></div>
+</div><div class="oef" data-vrij="opl_u2">
+  <div class="titel"><span class="nr">U2</span>Remweg met letters</div>
+  <div class="tekst">Een auto remt met een constante remkracht tot stilstand. Leid met letters af hoe de remweg afhangt van de beginsnelheid. Hoeveel keer langer is de remweg bij 50 km/h dan bij 30 km/h?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Stel de energie gelijk aan de arbeid. Kijk dan naar de vorm.</p></details></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Energie</span> de kinetische energie wordt arbeid van de remkracht: ½ · m · v² = F<sub>rem</sub> · Δx.</li><li><span class="stap">Omvormen</span> Δx = m · v² / (2 · F<sub>rem</sub>): kwadratisch in v.</li><li><span class="stap">Vergelijken</span> (50 / 30)² = 2,8: de remweg is 2,8 keer langer.</li></ol><div class="besluit">De remweg is evenredig met v²: 2,8 keer langer.</div></div>
+</div><div class="oef" data-vrij="opl_u3">
+  <div class="titel"><span class="nr">U3</span>Veld nul bij tegengestelde ladingen</div>
+  <div class="tekst">Q₁ = +8,0 nC ligt in x = 0 en Q₂ = −2,0 nC in x = 0,30 m. Waar op de x-as is het veld nul?</div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">Zone</span> tegengestelde tekens: buiten de ladingen, aan de kant van de kleinste lading, dus rechts van Q₂ (x > 0,30 m).</li><li><span class="stap">Gelijkstellen</span> k · 8,0 / x² = k · 2,0 / (x − 0,30)².</li><li><span class="stap">Wortel</span> √8,0 / x = √2,0 / (x − 0,30), en √8,0 = 2 · √2,0, dus 2 / x = 1 / (x − 0,30).</li><li><span class="stap">Oplossen</span> 2x − 0,60 = x, dus x = 0,60 m.</li></ol><div class="besluit">Het veld is nul in x = 0,60 m, rechts van Q₂.</div></div>
+</div>
+</section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">SI-eenheden</th><td>m, kg, s en de eenheden die ervan afgeleid zijn</td></tr><tr><th style="text-align:left;white-space:nowrap">wetenschappelijke notatie</th><td>één cijfer voor de komma maal een macht van 10</td></tr><tr><th style="text-align:left;white-space:nowrap">omvormen</th><td>een formule herschrijven tot de gezochte grootheid alleen staat</td></tr><tr><th style="text-align:left;white-space:nowrap">substitutie</th><td>een formule invullen in een andere formule</td></tr><tr><th style="text-align:left;white-space:nowrap">schrappen</th><td>een grootheid die boven en onder de breukstreep staat, wegdelen</td></tr><tr><th style="text-align:left;white-space:nowrap">recht evenredig</th><td>x × 2 → y × 2</td></tr><tr><th style="text-align:left;white-space:nowrap">omgekeerd evenredig</th><td>x × 2 → y : 2</td></tr><tr><th style="text-align:left;white-space:nowrap">grootteorde</th><td>de macht van 10 van een uitkomst</td></tr><tr><th style="text-align:left;white-space:nowrap">verklaringsladder</th><td>waarneming → deeltjes → druk → krachten → gevolg</td></tr><tr><th style="text-align:left;white-space:nowrap">redeneerladder</th><td>vaste stappen in een vaste volgorde voor één soort vraag</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p><b>3de jaar</b>: eerst omzetten naar SI · rekenen met machten van 10 · eerst omvormen, dan invullen · het vraagstuk in zes stappen.</p>
+<p><b>4de jaar</b>: rekenfit (kwadraten, wortels, breuken) · vergelijken door te schrappen · schatten met ronde getallen · de verklaringsladder: waarneming → deeltjes → druk → krachten → gevolg.</p>
+<p><b>5de jaar</b>: letters tot het einde · evenredigheid · veld of kracht nul: zone → gelijkstellen → wortel → oplossen → controle.</p>
+<p><b>Altijd</b>: kies de juiste redeneerladder en eindig met controleren.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-rekenen-redeneren.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Eenheden omzetten
+  denk_101: true,           // antwoorden Test jezelf, deel 1
+  deel2: true,              // Machten van 10 en wetenschappelijke notatie
+  denk_102: true,           // antwoorden Test jezelf, deel 2
+  deel3: true,              // Een formule omvormen
+  denk_103: true,           // antwoorden Test jezelf, deel 3
+  deel4: true,              // Een rekenvraagstuk in zes stappen
+  denk_104: true,           // antwoorden Test jezelf, deel 4
+  deel5: true,              // Rekenfit: kwadraten, wortels en breuken
+  denk_105: true,           // antwoorden Test jezelf, deel 5
+  deel6: true,              // Twee situaties vergelijken
+  denk_106: true,           // antwoorden Test jezelf, deel 6
+  deel7: true,              // Schatten met afgeronde getallen
+  denk_107: true,           // antwoorden Test jezelf, deel 7
+  deel8: true,              // Verklaren met deeltjes: de verklaringsladder
+  denk_108: true,           // antwoorden Test jezelf, deel 8
+  deel9: true,              // Rekenen met letters tot het einde
+  denk_109: true,           // antwoorden Test jezelf, deel 9
+  deel10: true,             // Evenredigheid: wat als … verdubbelt?
+  denk_110: true,           // antwoorden Test jezelf, deel 10
+  deel11: true,             // Waar is de kracht of het veld nul?
+  denk_111: true,           // antwoorden Test jezelf, deel 11
+  deel12: true,             // Redeneerladders voor elke soort vraag
+  denk_112: true,           // antwoorden Test jezelf, deel 12
+  oefeningen: true,         // oefeningen
+  opl_1: false,              // oplossing oefening 1
+  opl_2: false,              // oplossing oefening 2
+  opl_3: false,              // oplossing oefening 3
+  opl_4: false,              // oplossing oefening 4
+  opl_5: false,              // oplossing oefening 5
+  opl_6: false,              // oplossing oefening 6
+  opl_u1: false,             // oplossing uitdaging 1
+  opl_u2: false,             // oplossing uitdaging 2
+  opl_u3: false,             // oplossing uitdaging 3
+  samenvatting: true,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Rekenen en redeneren in de fysica · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Rekenen en redeneren in de fysica · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

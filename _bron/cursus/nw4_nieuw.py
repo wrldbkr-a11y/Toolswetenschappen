@@ -223,3 +223,5 @@ for (bestand, eyebrow, titel, intro, delen, oefeningen, samenv, n_oef, toolref),
 
 # ---- Thema 2 H3, thema 3 en 4 (2de en 3de trimester)
 exec(open(B_ + 'nw4_t34.py', encoding='utf-8').read())
+# ---- boekje Rekenen en redeneren (3de tot 5de jaar)
+exec(open(B_ + 'rekenboek.py', encoding='utf-8').read())
