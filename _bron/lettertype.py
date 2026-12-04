@@ -21,9 +21,10 @@ def verwerk(s):
     s = s.replace("font-family='Inter,sans-serif'", "font-family='Atkinson Hyperlegible, Verdana, sans-serif'")
     s = re.sub(r'font-family:\s*Inter\b', 'font-family:' + STAPEL.replace("'", ''), s)
     s = s.replace('Inter,Atkinson Hyperlegible', 'Atkinson Hyperlegible')
-    # iets meer ruimte tussen woorden en regels: rustiger lezen
-    if '<style id="leesbaar">' not in s and '</head>' in s:
-        s = s.replace('</head>', '<style id="leesbaar">body{word-spacing:.06em;line-height:1.6}</style></head>', 1)
+    # genoeg regelafstand: rustiger lezen (geen extra woordafstand: Atkinson is al open)
+    s = re.sub(r'<style id="leesbaar">.*?</style>', '', s)
+    if '</head>' in s:
+        s = s.replace('</head>', '<style id="leesbaar">body{line-height:1.6}</style></head>', 1)
     return s
 
 
