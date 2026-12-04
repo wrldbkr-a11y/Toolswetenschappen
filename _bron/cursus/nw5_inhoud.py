@@ -118,13 +118,18 @@ C['veld'] = dict(delen=[
          ('Lading', '|Q| = m · g / E = 3,3 · 10⁻¹⁵ · 9,81 / 2,0 · 10⁴ = 1,6 · 10⁻¹⁸ C'), ('Elektronen', '1,6 · 10⁻¹⁸ / 1,602 · 10⁻¹⁹ = 10')],
         'Het druppeltje is negatief en heeft 10 elektronen te veel (zo vond Millikan de elementaire lading).',
         'Teken eerst de twee krachten op het druppeltje. Zweven betekent evenwicht. In welke zin moet de elektrische kracht wijzen, en wat zegt dat over het teken?'),
-       ('Uitdaging · Veld nul tussen twee ladingen', 'Q₁ = +9,0 nC in x = 0 en Q₂ = +1,0 nC in x = 40 cm. Waar tussen de ladingen is het veld nul?',
-        [('Voorwaarde', 'k · 9,0 / x² = k · 1,0 / (0,40 − x)²'), ('Oplossing', '3(0,40 − x) = x → x = 0,30 m')],
-        'Op 30 cm van Q₁, dichter bij de kleinste lading.', 'Waar wijzen de twee velden tussen de ladingen?'),
+       ('Uitdaging · Veld nul, stap voor stap', 'Q₁ = +9,0 nC ligt in x = 0 en Q₂ = +1,0 nC in x = 40 cm. Waar is het elektrisch veld nul? Werk in stappen.<ol class="deelvragen" type="a"><li>Teken de as met de twee ladingen. Teken in een punt tussen de ladingen en in een punt rechts van Q₂ de zin van de twee velden. In welke zone kan het veld nul zijn?</li><li>Q₁ is 9 keer zo groot als Q₂. Hoeveel keer verder van Q₁ dan van Q₂ moet het punt liggen? Gebruik E = k · Q / r².</li><li>Verdeel de afstand van 40 cm in die verhouding. Waar ligt het punt?</li><li>Controleer met de formule: stel de twee velden gelijk en trek de wortel.</li></ol>',
+        [('a', 'tussen de ladingen wijzen de twee velden in tegengestelde zin, rechts van Q₂ in dezelfde zin: alleen tussen de ladingen kan het veld nul zijn.'), ('b', '9 = (r₁ / r₂)², dus r₁ = 3 · r₂: drie keer verder van de grootste lading.'),
+         ('c', 'r₁ + r₂ = 40 cm en r₁ = 3 · r₂, dus 4 · r₂ = 40 cm: r₂ = 10 cm en r₁ = 30 cm.'), ('d', 'k · 9,0 / x² = k · 1,0 / (0,40 − x)²; wortel: 3/x = 1/(0,40 − x), dus x = 0,30 m. Hetzelfde resultaat.')],
+        'Het veld is nul op 30 cm van Q₁, dichter bij de kleinste lading.', 'Kies eerst de zone. Zoek dan hoeveel keer verder het punt van de grootste lading ligt: denk aan het kwadraat in de formule.'),
        ('Uitdaging · Bliksemafleider of boom?', 'Leg uit waarom het veld aan de top van een spitse bliksemafleider veel sterker is dan op een vlakke dakpan, en waarom je tijdens een onweer niet onder een alleenstaande boom gaat staan.',
         [('Spits', 'aan een spits liggen de veldlijnen heel dicht bij elkaar: het veld is er het sterkst. Daar wordt de lucht het eerst geleidend.'), ('Afleider', 'de spits trekt de ontlading aan en voert de lading via een dikke geleider naar de aarde.'),
          ('Boom', 'een boom is hoog en geleidt een beetje: de bliksem kan inslaan en via de grond of een zijsprong door jou gaan.')],
-        'Spitse geleiders concentreren het veld; ga schuilen in een auto of een gebouw.', None)],
+        'Spitse geleiders concentreren het veld; ga schuilen in een auto of een gebouw.', None),
+       ('Uitdaging · Een verhouding zonder mooi kwadraat', 'Q₁ = +3,0 nC ligt in x = 0 en Q₂ = −1,0 nC in x = 20 cm. Waar op de x-as is het elektrisch veld nul?',
+        [('Zone', 'tegengestelde tekens: buiten de ladingen, aan de kant van de kleinste lading, dus rechts van Q₂.'), ('Verhouding', '3 = (r₁ / r₂)², dus r₁ = √3 · r₂ ≈ 1,73 · r₂.'),
+         ('Afstand', 'het punt ligt rechts van Q₂: r₁ − r₂ = 0,20 m, dus 0,73 · r₂ = 0,20 m en r₂ = 0,27 m.'), ('Plaats', 'r₁ = 0,47 m: x = 0,47 m. Controle: 3 / 0,47² ≈ 1 / 0,27² ≈ 14.')],
+        'Het veld is nul in x ≈ 0,47 m, rechts van Q₂.', None)],
  extra=[('elektrisch veld', 'ruimte waarin een lading een kracht ondervindt'), ('raaklijn', 'rechte die een kromme in één punt raakt')])
 
 # ======================================================================= H4 POTENTIAAL
