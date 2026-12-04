@@ -238,25 +238,25 @@ v2 = f'''{kader('Beginsel van Pascal', '<p>Een druk die je uitoefent op een inge
 ], 'Je wint kracht, maar je moet de kleine zuiger veel verder duwen. Energie krijg je niet gratis.')}'''
 
 v_oef = f'''{oef('opl_1', 1, 'Zwembad', 'Bereken de hydrostatische druk op de bodem van een zwembad van 4,0 m diep.', [
-  ('Gegeven', 'ρ = 1000 kg/m³ · g = 9,81 N/kg · h = 4,0 m'), ('Gevraagd', 'p<sub>h</sub>'), ('Formule', 'p<sub>h</sub> = ρ · g · h'), ('Oplossing', 'p<sub>h</sub> = 1000 · 9,81 · 4,0 = 39 240 Pa')], 'p<sub>h</sub> = 3,9 · 10⁴ Pa')}
+  ('Gegeven', 'ρ = 1000 kg/m³ · g = 9,81 N/kg · h = 4,0 m'), ('Gevraagd', 'p<sub>h</sub>'), ('Formule', 'p<sub>h</sub> = ρ · g · h'), ('Oplossing', 'p<sub>h</sub> = ρ · g · h = 1000 kg/m³ · 9,81 N/kg · 4,0 m = 3,924 · 10⁴ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,924 · 10⁴ Pa ≈ 3,9 · 10⁴ Pa')], 'p<sub>h</sub> = 3,9 · 10⁴ Pa')}
 {oef('opl_2', 2, 'Duiken in zee', 'Een duiker zwemt 10 m diep in zee (ρ = 1030 kg/m³). De luchtdruk is 101 300 Pa.<ol class="deelvragen" type="a"><li>Bereken de hydrostatische druk.</li><li>Bereken de totale druk.</li><li>Hoeveel keer zo groot is de totale druk als de luchtdruk?</li></ol>', [
-  ('a', 'p<sub>h</sub> = 1030 · 9,81 · 10 = 101 043 Pa'), ('b', 'p<sub>tot</sub> = 101 300 + 101 043 = 202 343 Pa ≈ 2,02 · 10⁵ Pa'), ('c', '202 343 / 101 300 ≈ 2,0')], 'Op 10 m diepte in zee is de totale druk ongeveer 2 keer de luchtdruk.')}
+  ('a', 'p<sub>h</sub> = 1030 kg/m³ · 9,81 N/kg · 10 m = 1,01 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,01 · 10⁵ Pa ≈ 1,0 · 10⁵ Pa'), ('b', 'p<sub>tot</sub> = 101 300 + 101 043 = 202 343 Pa ≈ 2,02 · 10⁵ Pa'), ('c', '202 343 / 101 300 ≈ 2,0')], 'Op 10 m diepte in zee is de totale druk ongeveer 2 keer de luchtdruk.')}
 {oef('opl_3', 3, 'Hoe diep?', 'Op welke diepte in water is de hydrostatische druk 50 kPa?', [
   ('Gegeven', 'p<sub>h</sub> = 50 kPa = 50 000 Pa · ρ = 1000 kg/m³ · g = 9,81 N/kg'), ('Formule', 'h = p<sub>h</sub> / (ρ · g)'), ('Oplossing', 'h = 50 000 / (1000 · 9,81) = 5,10 m')], 'h = 5,1 m')}
 {oef('opl_4', 4, 'Welke vloeistof?', 'Op 20 cm diepte in een onbekende vloeistof meet je een hydrostatische druk van 1570 Pa. Bereken de massadichtheid van de vloeistof.', [
-  ('Gegeven', 'p<sub>h</sub> = 1570 Pa · h = 20 cm = 0,20 m · g = 9,81 N/kg'), ('Formule', 'ρ = p<sub>h</sub> / (g · h)'), ('Oplossing', 'ρ = 1570 / (9,81 · 0,20) = 800 kg/m³')], 'ρ = 8,0 · 10² kg/m³ (bv. alcohol)')}
+  ('Gegeven', 'p<sub>h</sub> = 1570 Pa · h = 20 cm = 0,20 m · g = 9,81 N/kg'), ('Formule', 'ρ = p<sub>h</sub> / (g · h)'), ('Oplossing', 'ρ = p<sub>h</sub> / (g · h) = 1570 Pa / (9,81 N/kg · 0,20 m) = 800,2 kg/m³'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 800,2 kg/m³ ≈ 8,0 · 10² kg/m³')], 'ρ = 8,0 · 10² kg/m³ (bv. alcohol)')}
 {oef('opl_5', 5, 'Op de maan', 'Een astronaut meet op de maan in een vat water op 1,0 m diepte een hydrostatische druk van 1620 Pa. Bereken de zwaarteveldsterkte op de maan.', [
-  ('Gegeven', 'p<sub>h</sub> = 1620 Pa · ρ = 1000 kg/m³ · h = 1,0 m'), ('Formule', 'g = p<sub>h</sub> / (ρ · h)'), ('Oplossing', 'g = 1620 / (1000 · 1,0) = 1,62 N/kg')], 'g<sub>maan</sub> = 1,62 N/kg')}
+  ('Gegeven', 'p<sub>h</sub> = 1620 Pa · ρ = 1000 kg/m³ · h = 1,0 m'), ('Formule', 'g = p<sub>h</sub> / (ρ · h)'), ('Oplossing', 'g = p<sub>h</sub> / (ρ · h) = 1620 Pa / (1000 kg/m³ · 1,0 m) = 1,62 N/kg')], 'g<sub>maan</sub> = 1,62 N/kg')}
 {oef('opl_6', 6, 'Proefopstelling', 'Welke factor wordt onderzocht? Wat is het besluit?<ol class="deelvragen" type="a"><li>Het drukdoosje zit telkens 10 cm diep: eerst in water, daarna in zout water.</li><li>Het drukdoosje zit in water, eerst 5 cm, dan 10 cm, dan 15 cm diep.</li><li>Het drukdoosje zit telkens 10 cm diep in water, maar de opening wijst naar boven, opzij en naar onder.</li><li>Drie vaten met een verschillende vorm zijn tot dezelfde hoogte gevuld met water. Je meet de druk op de bodem.</li></ol>', [
   ('a', 'de massadichtheid: in zout water is de druk groter'), ('b', 'de diepte: hoe dieper, hoe groter de druk'),
   ('c', 'de richting: de druk is in alle richtingen even groot'), ('d', 'de vorm van het vat: de druk op de bodem is overal even groot')], 'De hydrostatische druk hangt af van ρ, g en h, niet van de richting en niet van de vorm of de hoeveelheid.')}
 {oef('opl_7', 7, 'Redeneren', 'Wat gebeurt er met de hydrostatische druk? <ol class="deelvragen" type="a"><li>De diepte wordt 3 keer zo groot.</li><li>Je meet op dezelfde diepte in een vloeistof met een 2 keer zo kleine massadichtheid.</li><li>Je giet water bij in een breed vat, maar meet op dezelfde diepte onder het oppervlak.</li></ol>', [
   ('a', 'p<sub>h</sub> × 3'), ('b', 'p<sub>h</sub> × 1/2: de druk wordt 2 keer zo klein'), ('c', 'p<sub>h</sub> blijft gelijk: de diepte onder het oppervlak verandert niet')], 'p<sub>h</sub> is recht evenredig met ρ, g en h.')}
 {oef('opl_8', 8, 'Garagekrik', 'In een garage in Anderlecht tilt een hydraulische krik een auto van 1200 kg op. De grote zuiger heeft een oppervlakte van 200 cm², de kleine zuiger 4,0 cm².<ol class="deelvragen" type="a"><li>Hoe groot moet de kracht van de grote zuiger zijn?</li><li>Welke kracht moet de garagist op de kleine zuiger uitoefenen?</li></ol>', [
-  ('a', 'F₂ = m · g = 1200 · 9,81 = 11 772 N'),
+  ('a', 'F₂ = m · g = 1200 kg · 9,81 N/kg = 1,177 · 10⁴ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 3: 1,177 · 10⁴ N ≈ 1,18 · 10⁴ N'),
   ('b', 'F₁ / A₁ = F₂ / A₂ → F₁ = F₂ · A₁ / A₂ = 11 772 · 4,0 / 200 = 235 N')], 'F₂ = 1,18 · 10⁴ N en F₁ = 2,4 · 10² N: 50 keer kleiner.')}
 {oef('opl_9', 9, 'Reservoir', 'Het wateroppervlak in een drinkwaterreservoir ligt 40 m hoger dan een kraan op het gelijkvloers. Hoe groot is de hydrostatische druk aan die kraan als de kraan dicht is?', [
-  ('Gegeven', 'ρ = 1000 kg/m³ · g = 9,81 N/kg · h = 40 m'), ('Formule', 'p<sub>h</sub> = ρ · g · h'), ('Oplossing', 'p<sub>h</sub> = 1000 · 9,81 · 40 = 392 400 Pa')], 'p<sub>h</sub> = 3,9 · 10⁵ Pa, bijna 4 keer de luchtdruk.')}'''
+  ('Gegeven', 'ρ = 1000 kg/m³ · g = 9,81 N/kg · h = 40 m'), ('Formule', 'p<sub>h</sub> = ρ · g · h'), ('Oplossing', 'p<sub>h</sub> = 1000 kg/m³ · 9,81 N/kg · 40 m = 3,924 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,924 · 10⁵ Pa ≈ 3,9 · 10⁵ Pa')], 'p<sub>h</sub> = 3,9 · 10⁵ Pa, bijna 4 keer de luchtdruk.')}'''
 
 v_samenv = '''<p><b>Hydrostatische druk</b> ontstaat door het gewicht van de vloeistof erboven: <b>p<sub>h</sub> = ρ · g · h</b>.</p>
 <p>Hangt af van diepte, massadichtheid en zwaarteveldsterkte; <b>niet</b> van vorm, hoeveelheid of richting.</p>
@@ -375,7 +375,7 @@ a2 = f"""<p>Op een voorwerp in een vloeistof werken twee krachten: de <b>zwaarte
 {denk('denk_2', 'Een ijzeren bout zinkt in water. Gooi je dezelfde bout in een bak kwik, dan drijft hij. Hoe kan dat?', [
   ('Vergelijk met water', 'ρ<sub>ijzer</sub> = 7870 kg/m³ &gt; ρ<sub>water</sub> = 1000 kg/m³: F<sub>A</sub> &lt; F<sub>z</sub>, de bout zinkt.'),
   ('Vergelijk met kwik', 'ρ<sub>ijzer</sub> = 7870 kg/m³ &lt; ρ<sub>kwik</sub> = 13 600 kg/m³: helemaal ondergedompeld zou F<sub>A</sub> &gt; F<sub>z</sub>.'),
-  ('Hoe diep zakt hij?', 'V<sub>ond</sub> / V = 7870 / 13 600 ≈ 0,58: iets meer dan de helft zit onder het kwikoppervlak.'),
+  ('Hoe diep zakt hij?', 'V<sub>ond</sub> / V = 7870 kg/m³ / 13 600 kg/m³ ≈ 0,58: iets meer dan de helft zit onder het kwikoppervlak.'),
 ], 'Of iets zinkt of drijft, hangt niet af van het voorwerp alleen, maar van ρ<sub>v</sub> tegenover ρ<sub>vl</sub>.')}
 <h3>De vis en zijn zwemblaas</h3>
 <p>Een vis heeft een <b>zwemblaas</b>: een zakje met gas in zijn buik. De massa van de vis verandert niet, dus F<sub>z</sub> blijft gelijk. Wel kan de vis het volume van de zwemblaas veranderen. Daarmee verandert hij zijn volume en dus zijn gemiddelde massadichtheid:</p>
@@ -402,36 +402,36 @@ a3 = f'''<p>Ook een gas oefent een archimedeskracht uit. De wet van Archimedes g
 ], 'De piloot laat de lucht in de ballon afkoelen: de ballon wordt zwaarder en daalt.')}'''
 
 a_oef = f'''{oef('opl_1', 1, 'Steen in water', 'Een steen met een volume van 0,50 dm³ ligt helemaal onder water. Bereken de archimedeskracht.', [
-  ('Gegeven', 'V<sub>ond</sub> = 0,50 dm³ = 5,0 · 10⁻⁴ m³ · ρ<sub>vl</sub> = 1000 kg/m³ · g = 9,81 N/kg'), ('Formule', 'F<sub>A</sub> = ρ<sub>vl</sub> · g · V<sub>ond</sub>'), ('Oplossing', 'F<sub>A</sub> = 1000 · 9,81 · 5,0 · 10⁻⁴ = 4,9 N')], 'F<sub>A</sub> = 4,9 N')}
+  ('Gegeven', 'V<sub>ond</sub> = 0,50 dm³ = 5,0 · 10⁻⁴ m³ · ρ<sub>vl</sub> = 1000 kg/m³ · g = 9,81 N/kg'), ('Formule', 'F<sub>A</sub> = ρ<sub>vl</sub> · g · V<sub>ond</sub>'), ('Oplossing', 'F<sub>A</sub> = ρ<sub>vl</sub> · g · V<sub>ond</sub> = 1000 kg/m³ · 9,81 N/kg · 5,0 · 10⁻⁴ m³ = 4,905 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 4,905 N ≈ 4,9 N')], 'F<sub>A</sub> = 4,9 N')}
 {oef('opl_2', 2, 'Zinkt de steen?', 'Dezelfde steen heeft een massa van 1,3 kg.<ol class="deelvragen" type="a"><li>Bereken de zwaartekracht op de steen.</li><li>Zinkt de steen? Leg uit met de krachtenbalans.</li><li>Hoe groot is de kracht die je nodig hebt om de steen onder water omhoog te houden?</li></ol>', [
-  ('a', 'F<sub>z</sub> = 1,3 · 9,81 = 12,8 N'), ('b', 'F<sub>z</sub> = 12,8 N &gt; F<sub>A</sub> = 4,9 N: de steen zinkt.'), ('c', 'F = F<sub>z</sub> − F<sub>A</sub> = 12,75 − 4,91 = 7,8 N')], 'Onder water heb je maar 7,8 N nodig in plaats van 12,8 N.')}
+  ('a', 'F<sub>z</sub> = m · g = 1,3 kg · 9,81 N/kg = 12,8 N'), ('b', 'F<sub>z</sub> = 12,8 N &gt; F<sub>A</sub> = 4,9 N: de steen zinkt.'), ('c', 'F = F<sub>z</sub> − F<sub>A</sub> = 12,75 N − 4,91 N = 7,84 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 7,84 N ≈ 7,8 N')], 'Onder water heb je maar 7,8 N nodig in plaats van 12,8 N.')}
 {oef('opl_3', 3, 'Volume berekenen', 'Op een voorwerp dat helemaal onder water zit, werkt een archimedeskracht van 2,0 N. Bereken het volume van het voorwerp in cm³.', [
-  ('Formule', 'V<sub>ond</sub> = F<sub>A</sub> / (ρ<sub>vl</sub> · g)'), ('Oplossing', 'V = 2,0 / (1000 · 9,81) = 2,04 · 10⁻⁴ m³ = 204 cm³')], 'V = 2,0 · 10² cm³')}
+  ('Formule', 'V<sub>ond</sub> = F<sub>A</sub> / (ρ<sub>vl</sub> · g)'), ('Oplossing', 'V = F<sub>A</sub> / (ρ · g) = 2,0 N / (1000 kg/m³ · 9,81 N/kg) = 2,039 · 10⁻⁴ m³ = 204 cm³'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,039 · 10⁻⁴ m³ ≈ 2,0 · 10⁻⁴ m³')], 'V = 2,0 · 10² cm³')}
 {oef('opl_4', 4, 'Welke vloeistof?', 'Een blokje van 100 cm³ zit helemaal ondergedompeld in een vloeistof. De archimedeskracht is 0,78 N. Bereken de massadichtheid van de vloeistof.', [
-  ('Gegeven', 'V<sub>ond</sub> = 100 cm³ = 1,00 · 10⁻⁴ m³ · F<sub>A</sub> = 0,78 N · g = 9,81 N/kg'), ('Formule', 'ρ<sub>vl</sub> = F<sub>A</sub> / (g · V<sub>ond</sub>)'), ('Oplossing', 'ρ<sub>vl</sub> = 0,78 / (9,81 · 1,00 · 10⁻⁴) = 795 kg/m³')], 'ρ<sub>vl</sub> = 8,0 · 10² kg/m³')}
+  ('Gegeven', 'V<sub>ond</sub> = 100 cm³ = 1,00 · 10⁻⁴ m³ · F<sub>A</sub> = 0,78 N · g = 9,81 N/kg'), ('Formule', 'ρ<sub>vl</sub> = F<sub>A</sub> / (g · V<sub>ond</sub>)'), ('Oplossing', 'ρ<sub>vl</sub> = F<sub>A</sub> / (g · V) = 0,78 N / (9,81 N/kg · 1,00 · 10⁻⁴ m³) = 795,1 kg/m³'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 795,1 kg/m³ ≈ 8,0 · 10² kg/m³')], 'ρ<sub>vl</sub> = 8,0 · 10² kg/m³')}
 {oef('opl_5', 5, 'Zinken, zweven of stijgen?', 'Drie voorwerpen worden helemaal onder water geduwd en losgelaten. Bereken telkens F<sub>z</sub> en F<sub>A</sub> en zeg wat er gebeurt.<ol class="deelvragen" type="a"><li>m = 200 g, V = 250 cm³</li><li>m = 300 g, V = 300 cm³</li><li>m = 500 g, V = 200 cm³</li></ol>', [
-  ('a', 'F<sub>z</sub> = 0,200 · 9,81 = 1,96 N · F<sub>A</sub> = 1000 · 9,81 · 2,50 · 10⁻⁴ = 2,45 N → stijgt (en gaat drijven)'),
+  ('a', 'F<sub>z</sub> = 0,200 kg · 9,81 N/kg = 1,96 N · F<sub>A</sub> = 1000 kg/m³ · 9,81 N/kg · 2,50 · 10⁻⁴ m³ = 2,45 N → stijgt (en gaat drijven)'),
   ('b', 'F<sub>z</sub> = 2,94 N · F<sub>A</sub> = 2,94 N → zweeft'),
   ('c', 'F<sub>z</sub> = 4,91 N · F<sub>A</sub> = 1,96 N → zinkt')], 'Vergelijk F<sub>A</sub> met F<sub>z</sub> (of ρ<sub>voorwerp</sub> met ρ<sub>vl</sub>).')}
 {oef('opl_6', 6, 'Binnenvaartschip', 'Een binnenvaartschip met een massa van 1500 ton drijft in het kanaal in Brussel (ρ = 1000 kg/m³).<ol class="deelvragen" type="a"><li>Hoe groot is de archimedeskracht op het schip?</li><li>Hoeveel m³ water verplaatst het schip?</li><li>Het schip laadt 500 ton zand. Hoeveel water verplaatst het nu?</li></ol>', [
-  ('a', 'Het schip drijft: F<sub>A</sub> = F<sub>z</sub> = 1 500 000 · 9,81 = 1,47 · 10⁷ N'),
+  ('a', 'Het schip drijft: F<sub>A</sub> = F<sub>z</sub> = 1 500 000 kg · 9,81 N/kg = 1,472 · 10⁷ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,472 · 10⁷ N ≈ 1,5 · 10⁷ N'),
   ('b', 'V<sub>ond</sub> = F<sub>A</sub> / (ρ · g) = m / ρ = 1 500 000 / 1000 = 1500 m³'),
   ('c', 'm = 2000 ton → V<sub>ond</sub> = 2 000 000 / 1000 = 2000 m³')], 'Een drijvend schip verplaatst zijn eigen massa aan water: 1500 m³, en 2000 m³ als het geladen is.')}
 {oef('opl_7', 7, 'De vis', 'Leg met de krachtenbalans uit wat een vis doet met zijn zwemblaas om (a) naar de bodem te zakken en (b) op dezelfde diepte te blijven.', [
   ('a', 'Zwemblaas kleiner maken → V kleiner → F<sub>A</sub> kleiner dan F<sub>z</sub> → de vis zinkt.'),
   ('b', 'Het volume zo regelen dat F<sub>A</sub> = F<sub>z</sub> → de vis zweeft.')], 'De vis verandert zijn volume en dus F<sub>A</sub>; F<sub>z</sub> blijft gelijk.')}
 {oef('opl_8', 8, 'Heliumballon', 'Een heliumballon heeft een volume van 6,0 L. De ballon met het helium heeft een massa van 5,0 g. De massadichtheid van lucht is 1,29 kg/m³.<ol class="deelvragen" type="a"><li>Bereken de archimedeskracht op de ballon.</li><li>Bereken de zwaartekracht op de ballon.</li><li>Stijgt de ballon?</li></ol>', [
-  ('a', 'V = 6,0 L = 6,0 · 10⁻³ m³ → F<sub>A</sub> = 1,29 · 9,81 · 6,0 · 10⁻³ = 0,076 N'),
-  ('b', 'F<sub>z</sub> = 0,0050 · 9,81 = 0,049 N'), ('c', 'F<sub>A</sub> &gt; F<sub>z</sub>: de ballon stijgt op.')], 'De ballon stijgt: F<sub>A</sub> = 0,076 N &gt; F<sub>z</sub> = 0,049 N.')}
+  ('a', 'V = 6,0 L = 6,0 · 10⁻³ m³ → F<sub>A</sub> = 1,29 kg/m³ · 9,81 N/kg · 6,0 · 10⁻³ m³ = 0,076 N'),
+  ('b', 'F<sub>z</sub> = 0,0050 kg · 9,81 N/kg = 0,049 N'), ('c', 'F<sub>A</sub> &gt; F<sub>z</sub>: de ballon stijgt op.')], 'De ballon stijgt: F<sub>A</sub> = 0,076 N &gt; F<sub>z</sub> = 0,049 N.')}
 {oef('opl_9', 9, 'Heteluchtballon', 'Een heteluchtballon heeft een volume van 2500 m³. De buitenlucht heeft een massadichtheid van 1,2 kg/m³.<ol class="deelvragen" type="a"><li>Bereken de archimedeskracht.</li><li>Hoe groot mag de totale massa (ballon, mand, mensen én de warme lucht erin) ten hoogste zijn om te kunnen opstijgen?</li></ol>', [
-  ('a', 'F<sub>A</sub> = 1,2 · 9,81 · 2500 = 29 430 N'), ('b', 'Opstijgen als F<sub>z</sub> &lt; F<sub>A</sub>: m &lt; F<sub>A</sub> / g = 29 430 / 9,81 = 3000 kg')], 'F<sub>A</sub> = 2,9 · 10⁴ N; de totale massa moet kleiner zijn dan 3,0 · 10³ kg.')}'''
+  ('a', 'F<sub>A</sub> = ρ<sub>lucht</sub> · g · V = 1,2 kg/m³ · 9,81 N/kg · 2500 m³ = 2,943 · 10⁴ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,943 · 10⁴ N ≈ 2,9 · 10⁴ N'), ('b', 'Opstijgen als F<sub>z</sub> &lt; F<sub>A</sub>: m &lt; F<sub>A</sub> / g = 29 430 / 9,81 = 3000 kg')], 'F<sub>A</sub> = 2,9 · 10⁴ N; de totale massa moet kleiner zijn dan 3,0 · 10³ kg.')}'''
 
 a_oef += f'''
 {oef('opl_10', 10, 'Zinkt het of drijft het?', 'Gebruik de tabel met massadichtheden. Zinkt of drijft het voorwerp in water, in spiritus en in kwik?<ol class="deelvragen" type="a"><li>een kurk</li><li>een kaars (paraffine, 900 kg/m³)</li><li>een blokje aluminium</li><li>een ijzeren spijker</li></ol>', [
   ('a', 'kurk (240): drijft in water, spiritus en kwik'), ('b', 'kaars (900): drijft in water en kwik, zinkt in spiritus (800)'),
   ('c', 'aluminium (2700): zinkt in water en spiritus, drijft in kwik'), ('d', 'ijzer (7870): zinkt in water en spiritus, drijft in kwik')], 'ρ<sub>v</sub> &lt; ρ<sub>vl</sub>: drijven · ρ<sub>v</sub> &gt; ρ<sub>vl</sub>: zinken.')}
 {oef('opl_11', 11, 'Het topje van de ijsberg', 'Een ijsberg (ρ = 917 kg/m³) drijft in zeewater (ρ = 1030 kg/m³). Welk deel van de ijsberg zit onder water? Welk deel steekt erboven uit?', [
-  ('Drijven', 'F<sub>A</sub> = F<sub>z</sub> → V<sub>ond</sub> / V = ρ<sub>v</sub> / ρ<sub>vl</sub>'), ('Oplossing', 'V<sub>ond</sub> / V = 917 / 1030 = 0,89')], 'Ongeveer 89 % zit onder water, maar 11 % steekt erboven uit.')}
+  ('Drijven', 'F<sub>A</sub> = F<sub>z</sub> → V<sub>ond</sub> / V = ρ<sub>v</sub> / ρ<sub>vl</sub>'), ('Oplossing', 'V<sub>ond</sub> / V = 917 kg/m³ / 1030 kg/m³ = 0,8903'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 3: 0,8903 ≈ 0,890')], 'Ongeveer 89 % zit onder water, maar 11 % steekt erboven uit.')}
 {oef('opl_12', 12, 'Krachten tekenen', 'Teken telkens het voorwerp in de vloeistof met F<sub>z</sub> en F<sub>A</sub>. Let op het aangrijpingspunt en op de lengte van de pijlen.<ol class="deelvragen" type="a"><li>een stalen kogel die naar de bodem zakt (nog in het water)</li><li>een vis die op dezelfde diepte zweeft</li><li>een houten blok (700 kg/m³) dat drijft in water</li></ol>', [
   ('a', 'Kogel helemaal onder water. Beide pijlen starten in het midden van de kogel. F<sub>z</sub> naar beneden is veel langer dan F<sub>A</sub> naar boven (ρ<sub>staal</sub> ≈ 8 keer ρ<sub>water</sub>, dus F<sub>z</sub> ≈ 8 keer F<sub>A</sub>).'),
   ('b', 'Vis helemaal onder water. Beide pijlen starten in het midden van de vis en zijn even lang.'),
@@ -536,17 +536,17 @@ e_oef = f'''{oef('opl_1', 1, 'Welk systeem?', 'Open, gesloten of geïsoleerd? Le
   ('a', 'elektrische → stralingsenergie (+ thermische)'), ('b', 'chemische → elektrische → stralingsenergie (+ thermische)'), ('c', 'gravitationele potentiële → kinetische'),
   ('d', 'elastische potentiële → kinetische (van de pijl)'), ('e', 'kernenergie → thermische → kinetische (turbine) → elektrische'), ('f', 'elektrische → thermische')], 'Bij bijna elke omzetting ontstaat er ook wat thermische energie.')}
 {oef('opl_3', 3, 'Op het Atomium', 'Een leerling van 55 kg neemt de lift naar een uitkijkplatform op 90 m hoogte. Bereken de toename van zijn gravitationele potentiële energie.', [
-  ('Gegeven', 'm = 55 kg · g = 9,81 N/kg · h = 90 m'), ('Formule', 'E<sub>pot,g</sub> = m · g · h'), ('Oplossing', 'E<sub>pot,g</sub> = 55 · 9,81 · 90 = 48 560 J')], 'E<sub>pot,g</sub> = 4,9 · 10⁴ J')}
+  ('Gegeven', 'm = 55 kg · g = 9,81 N/kg · h = 90 m'), ('Formule', 'E<sub>pot,g</sub> = m · g · h'), ('Oplossing', 'E<sub>pot,g</sub> = m · g · h = 55 kg · 9,81 N/kg · 90 m = 4,856 · 10⁴ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 4,856 · 10⁴ J ≈ 4,9 · 10⁴ J')], 'E<sub>pot,g</sub> = 4,9 · 10⁴ J')}
 {oef('opl_4', 4, 'Tram', 'Een tram van 40 ton rijdt 36 km/h. Bereken zijn kinetische energie.', [
   ('Gegeven', 'm = 40 ton = 40 000 kg · v = 36 km/h = 10 m/s'), ('Formule', 'E<sub>kin</sub> = ½ · m · v²'), ('Oplossing', 'E<sub>kin</sub> = ½ · 40 000 · 10² = 2 000 000 J')], 'E<sub>kin</sub> = 2,0 · 10⁶ J')}
 {oef('opl_5', 5, 'Veer', 'Een veer met een veerconstante van 200 N/m wordt 5,0 cm ingedrukt. Bereken de elastische potentiële energie.', [
-  ('Gegeven', 'k = 200 N/m · Δl = 5,0 cm = 0,050 m'), ('Formule', 'E<sub>pot,el</sub> = ½ · k · Δl²'), ('Oplossing', 'E<sub>pot,el</sub> = ½ · 200 · 0,050² = 0,25 J')], 'E<sub>pot,el</sub> = 0,25 J')}
+  ('Gegeven', 'k = 200 N/m · Δl = 5,0 cm = 0,050 m'), ('Formule', 'E<sub>pot,el</sub> = ½ · k · Δl²'), ('Oplossing', 'E<sub>pot,el</sub> = ½ · k · Δl² = ½ · 200 N/m · (0,050 m)² = 0,25 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,25 J')], 'E<sub>pot,el</sub> = 0,25 J')}
 {oef('opl_6', 6, 'Snelheid berekenen', 'Een voetbal van 0,45 kg heeft na een trap een kinetische energie van 20 J. Bereken zijn snelheid.', [
-  ('Formule', 'v = √(2 · E<sub>kin</sub> / m)'), ('Oplossing', 'v = √(2 · 20 / 0,45) = √88,9 = 9,4 m/s')], 'v = 9,4 m/s')}
+  ('Formule', 'v = √(2 · E<sub>kin</sub> / m)'), ('Oplossing', 'v = √(2 · E<sub>kin</sub> / m) = √(2 · 20 J / 0,45 kg) = 9,428 m/s'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,428 m/s ≈ 9,4 m/s')], 'v = 9,4 m/s')}
 {oef('opl_7', 7, 'Hoogte berekenen', 'Een boek van 2,0 kg ligt op een kast. Zijn gravitationele potentiële energie ten opzichte van de vloer is 30 J. Hoe hoog is de kast?', [
-  ('Formule', 'h = E<sub>pot,g</sub> / (m · g)'), ('Oplossing', 'h = 30 / (2,0 · 9,81) = 1,53 m')], 'h = 1,5 m')}
+  ('Formule', 'h = E<sub>pot,g</sub> / (m · g)'), ('Oplossing', 'h = E<sub>pot,g</sub> / (m · g) = 30 J / (2,0 kg · 9,81 N/kg) = 1,529 m'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,529 m ≈ 1,5 m')], 'h = 1,5 m')}
 {oef('opl_8', 8, 'Pompcentrale', 'Een pompcentrale pompt ’s nachts 1000 m³ water (1000 ton) 250 m omhoog.<ol class="deelvragen" type="a"><li>Hoeveel gravitationele potentiële energie wordt er opgeslagen?</li><li>Welke energieomzetting gebeurt er ’s nachts? En overdag, bij een tekort?</li></ol>', [
-  ('a', 'm = 1 000 000 kg → E<sub>pot,g</sub> = 1 000 000 · 9,81 · 250 = 2,45 · 10⁹ J'),
+  ('a', 'm = 1 000 000 kg → E<sub>pot,g</sub> = 1 000 000 kg · 9,81 N/kg · 250 m = 2,453 · 10⁹ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,453 · 10⁹ J ≈ 2,5 · 10⁹ J'),
   ('b', '’s Nachts: elektrische → gravitationele potentiële energie. Bij een tekort: gravitationele potentiële → kinetische → elektrische energie (+ thermische).')], 'E<sub>pot,g</sub> = 2,5 · 10⁹ J')}
 {oef('opl_9', 9, 'Redeneren', 'Wat gebeurt er met de energie?<ol class="deelvragen" type="a"><li>Een fietser rijdt 3 keer zo snel: wat gebeurt er met E<sub>kin</sub>?</li><li>Je tilt een doos 2 keer zo hoog: wat gebeurt er met E<sub>pot,g</sub>?</li><li>Je drukt een veer 2 keer zo ver in: wat gebeurt er met E<sub>pot,el</sub>?</li></ol>', [
   ('a', 'v × 3 → E<sub>kin</sub> × 3² = × 9'), ('b', 'h × 2 → E<sub>pot,g</sub> × 2'), ('c', 'Δl × 2 → E<sub>pot,el</sub> × 2² = × 4')], 'Let op de kwadraten bij v en Δl.')}
@@ -632,8 +632,8 @@ w1 = f'''<p>Duw je een kar vooruit, dan geef je energie aan de kar: ze gaat snel
 <div class="formule">W<sub>res</sub> = ΔE<sub>kin</sub> = E<sub>k,eind</sub> − E<sub>k,begin</sub></div>
 <p>Voorbeeld: een tram van de MIVB remt af voor een halte. De resulterende kracht staat tegen de beweging in: W<sub>res</sub> is negatief, dus E<sub>kin</sub> neemt af en de tram vertraagt. Trekt de tram weer op, dan is W<sub>res</sub> positief en neemt E<sub>kin</sub> toe.</p>
 {denk('denk_1', 'Je trekt een valies met een kracht van 50 N over 10 m. Eerst trek je horizontaal, daarna schuin omhoog onder 60°. In welk geval lever je de meeste arbeid?', [
-  ('Horizontaal', 'α = 0°: W = 50 · 10 · cos 0° = 500 J.'),
-  ('Onder 60°', 'W = 50 · 10 · cos 60° = 50 · 10 · 0,5 = 250 J.'),
+  ('Horizontaal', 'α = 0°: W = 50 N · 10 m · cos 0° = 500 J.'),
+  ('Onder 60°', 'W = 50 N · 10 m · cos 60° = 50 N · 10 m · 0,5 = 250 J.'),
   ('Waarom het verschil?', 'Onder een hoek werkt maar een deel van de kracht in de richting van de verplaatsing. De rest trekt de valies omhoog.'),
 ], 'Horizontaal trekken levert de meeste arbeid: 500 J tegenover 250 J.')}'''
 
@@ -652,30 +652,30 @@ w2 = f'''<p>Twee leerlingen van 60 kg lopen dezelfde trap op. De ene loopt in 10
 ], 'Ze zetten (ongeveer) evenveel energie om, maar de waterkoker van 2000 W is 2 keer zo snel klaar.')}'''
 
 w_oef = f'''{oef('opl_1', 1, 'Kar duwen', 'Je duwt een winkelkar met een horizontale kracht van 150 N over 20 m. Bereken de arbeid.', [
-  ('Gegeven', 'F = 150 N · Δx = 20 m · α = 0°'), ('Formule', 'W = F · Δx · cos α'), ('Oplossing', 'W = 150 · 20 · 1 = 3000 J')], 'W = 3,0 · 10³ J')}
+  ('Gegeven', 'F = 150 N · Δx = 20 m · α = 0°'), ('Formule', 'W = F · Δx · cos α'), ('Oplossing', 'W = F · Δx · cos α = 150 N · 20 m · 1 = 3000 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,0 · 10³ J')], 'W = 3,0 · 10³ J')}
 {oef('opl_2', 2, 'Valies onder een hoek', 'In het Zuidstation trek je een valies met een kracht van 50 N onder een hoek van 30° met de grond. Je wandelt 40 m. Bereken de arbeid van je kracht.', [
-  ('Gegeven', 'F = 50 N · Δx = 40 m · α = 30°'), ('Formule', 'W = F · Δx · cos α'), ('Oplossing', 'W = 50 · 40 · cos 30° = 2000 · 0,866 = 1732 J')], 'W = 1,7 · 10³ J')}
+  ('Gegeven', 'F = 50 N · Δx = 40 m · α = 30°'), ('Formule', 'W = F · Δx · cos α'), ('Oplossing', 'W = 50 N · 40 m · cos 30° = 2000 J · 0,866 = 1732 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1732 J ≈ 1,7 · 10³ J')], 'W = 1,7 · 10³ J')}
 {oef('opl_3', 3, 'Geen arbeid?', 'Leg uit of de kracht arbeid levert.<ol class="deelvragen" type="a"><li>Je houdt een zware boekentas 5 minuten stil vast.</li><li>Je draagt een rugzak horizontaal over de speelplaats: de kracht van je schouders op de rugzak.</li><li>De wrijvingskracht op een fietser die uitbolt.</li><li>Je tilt een doos van de grond op een tafel: de kracht van je handen op de doos.</li><li>De zwaartekracht op diezelfde doos, terwijl je ze optilt.</li><li>De zwaartekracht op een appel die van de boom valt.</li></ol>', [
   ('a', 'Geen arbeid: er is geen verplaatsing (Δx = 0).'), ('b', 'Geen arbeid: de kracht staat loodrecht op de verplaatsing (cos 90° = 0).'),
   ('c', 'Negatieve arbeid: de kracht staat tegen de beweging in (cos 180° = −1).'), ('d', 'Positieve arbeid: kracht en verplaatsing zijn naar boven gericht (cos 0° = 1).'),
   ('e', 'Negatieve arbeid: de zwaartekracht wijst omlaag, de verplaatsing omhoog (cos 180° = −1).'), ('f', 'Positieve arbeid: zwaartekracht en verplaatsing wijzen allebei omlaag (cos 0° = 1).')], 'Kijk telkens naar de hoek tussen de kracht en de verplaatsing. Dezelfde zwaartekracht levert omhoog negatieve en omlaag positieve arbeid.')}
 {oef('opl_4', 4, 'Kracht berekenen', 'Een kraan levert een arbeid van 600 J om een balk 4,0 m verticaal omhoog te hijsen. Bereken de kracht van de kraan op de balk.', [
-  ('Gegeven', 'W = 600 J · Δx = 4,0 m · α = 0°'), ('Formule', 'F = W / (Δx · cos α)'), ('Oplossing', 'F = 600 / (4,0 · 1) = 150 N')], 'F = 1,5 · 10² N')}
+  ('Gegeven', 'W = 600 J · Δx = 4,0 m · α = 0°'), ('Formule', 'F = W / (Δx · cos α)'), ('Oplossing', 'F = W / (Δx · cos α) = 600 J / (4,0 m · 1) = 150 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,5 · 10² N')], 'F = 1,5 · 10² N')}
 {oef('opl_4b', 4, 'Hijsen en laten zakken', 'Een kraan hijst een balk van 50 kg 4,0 m omhoog. Daarna laat ze de balk weer 4,0 m zakken.<ol class="deelvragen" type="a"><li>Bereken de arbeid van de zwaartekracht bij het hijsen.</li><li>Bereken de arbeid van de zwaartekracht bij het zakken.</li><li>Hoeveel arbeid levert de zwaartekracht over de hele beweging?</li></ol>', [
-  ('Zwaartekracht', 'F<sub>z</sub> = m · g = 50 · 9,81 = 490,5 N, altijd naar beneden'),
-  ('a', 'Verplaatsing omhoog: α = 180°. W<sub>z</sub> = 490,5 · 4,0 · cos 180° = −1962 J'),
-  ('b', 'Verplaatsing omlaag: α = 0°. W<sub>z</sub> = 490,5 · 4,0 · cos 0° = +1962 J'),
+  ('Zwaartekracht', 'F<sub>z</sub> = m · g = 50 kg · 9,81 N/kg = 490,5 N, altijd naar beneden'),
+  ('a', 'Verplaatsing omhoog: α = 180°. W<sub>z</sub> = 490,5 N · 4,0 m · cos 180° = −1962 J'),
+  ('b', 'Verplaatsing omlaag: α = 0°. W<sub>z</sub> = 490,5 N · 4,0 m · cos 0° = +1962 J'),
   ('c', 'W = −1962 J + 1962 J = 0 J: de balk is terug op dezelfde hoogte.')], 'a: −2,0 · 10³ J · b: +2,0 · 10³ J · c: 0 J')}
 {oef('opl_5', 5, 'Arbeid-energietheorema', 'Een fietser en zijn fiets hebben samen een massa van 70 kg. Ze vertrekken uit stilstand en halen na 30 m een snelheid van 6,0 m/s.<ol class="deelvragen" type="a"><li>Bereken de arbeid van de resulterende kracht.</li><li>Bereken de grootte van de resulterende kracht.</li></ol>', [
-  ('a', 'W<sub>res</sub> = ΔE<sub>kin</sub> = ½ · 70 · 6,0² − 0 = 1260 J'), ('b', 'F<sub>res</sub> = W<sub>res</sub> / Δx = 1260 / 30 = 42 N')], 'W<sub>res</sub> = 1,26 · 10³ J en F<sub>res</sub> = 42 N')}
+  ('a', 'W<sub>res</sub> = ΔE<sub>kin</sub> = ½ · 70 kg · (6,0 m/s)² − 0 J = 1260 J'), ('b', 'F<sub>res</sub> = W<sub>res</sub> / Δx = 1260 J / 30 m = 42 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 42 N')], 'W<sub>res</sub> = 1,26 · 10³ J en F<sub>res</sub> = 42 N')}
 {oef('opl_6', 6, 'De trap op', 'Lina (60 kg) loopt de trap op naar de derde verdieping, 9,0 m hoger, in 12 s.<ol class="deelvragen" type="a"><li>Hoeveel energie zet ze om in gravitationele potentiële energie?</li><li>Bereken haar vermogen.</li></ol>', [
-  ('a', 'E = m · g · h = 60 · 9,81 · 9,0 = 5297 J'), ('b', 'P = E / Δt = 5297 / 12 = 441 W')], 'E = 5,3 · 10³ J en P = 4,4 · 10² W')}
+  ('a', 'E = m · g · h = 60 kg · 9,81 N/kg · 9,0 m = 5297 J'), ('b', 'P = E / Δt = 5297 J / 12 s = 441,4 W'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 441,4 W ≈ 4,4 · 10² W')], 'E = 5,3 · 10³ J en P = 4,4 · 10² W')}
 {oef('opl_7', 7, 'Waterkoker', 'Een waterkoker van 2000 W heeft 330 kJ nodig om water aan de kook te brengen. Hoe lang duurt dat?', [
   ('Gegeven', 'P = 2000 W · E = 330 kJ = 330 000 J'), ('Formule', 'Δt = E / P'), ('Oplossing', 'Δt = 330 000 / 2000 = 165 s')], 'Δt = 165 s = 2 min 45 s')}
 {oef('opl_8', 8, 'Ledlamp', 'Een ledlamp van 8,0 W brandt 5,0 uur. Hoeveel elektrische energie zet ze om?', [
-  ('Gegeven', 'P = 8,0 W · Δt = 5,0 h = 5,0 · 3600 s = 18 000 s'), ('Formule', 'E = P · Δt'), ('Oplossing', 'E = 8,0 · 18 000 = 144 000 J')], 'E = 1,4 · 10⁵ J')}
+  ('Gegeven', 'P = 8,0 W · Δt = 5,0 h = 5,0 · 3600 s = 18 000 s'), ('Formule', 'E = P · Δt'), ('Oplossing', 'E = P · Δt = 8,0 W · 18 000 s = 1,44 · 10⁵ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,44 · 10⁵ J ≈ 1,4 · 10⁵ J')], 'E = 1,4 · 10⁵ J')}
 {oef('opl_9', 9, 'De lift', 'Een lift tilt een cabine met mensen, samen 3000 kg, in 25 s naar een uitkijkplatform 90 m hoger. Bereken het vermogen van de liftmotor (zonder verliezen).', [
-  ('Energie', 'E = m · g · h = 3000 · 9,81 · 90 = 2 648 700 J'), ('Vermogen', 'P = E / Δt = 2 648 700 / 25 = 105 948 W')], 'P = 1,1 · 10⁵ W (ongeveer 106 kW)')}'''
+  ('Energie', 'E = m · g · h = 3000 kg · 9,81 N/kg · 90 m = 2 648 700 J'), ('Vermogen', 'P = E / Δt = 2 648 700 / 25 = 105 948 W')], 'P = 1,1 · 10⁵ W (ongeveer 106 kW)')}'''
 
 w_samenv = '''<p><b>Arbeid</b> is de energie die een kracht overdraagt bij een verplaatsing: <b>W = F · Δx · cos α</b>, in joule.</p>
 <p>α = 0°: W = F · Δx · α = 90°: W = 0 · α = 180°: W negatief.</p>

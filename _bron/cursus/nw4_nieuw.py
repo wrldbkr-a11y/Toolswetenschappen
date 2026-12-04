@@ -146,7 +146,7 @@ T['druk-vast'] = [
     ('b', 'p = F / A = 300 N / 0,20 m² = 1500 Pa')], 'F<sub>G</sub>: 6 hokjes naar beneden, vanuit het contactvlak. p = 1,5 · 10³ Pa.', f_kist(True)),
  oef_fig('opl_x', 0, 'Tekenen: de punaise', 'Je duwt met je duim een punaise in een houten plank, met een kracht van 20 N. Schaal: 1 hokje ≙ 5 N.<ol class="deelvragen" type="a"><li>Teken de kracht van je duim op de kop van de punaise (stip links).</li><li>Teken de kracht van de punt op het hout (stip rechts). Die is even groot.</li><li>De kop heeft een oppervlakte van 1,0 cm², de punt 0,10 mm². Bereken de druk onder de kop en onder de punt.</li></ol>', f_punaise(False),
    [('a', '20 N : 5 N = 4 hokjes, naar rechts, vanuit de stip op de kop'), ('b', '4 hokjes naar rechts, vanuit de punt, in het hout'),
-    ('c', 'kop: A = 1,0 · 10⁻⁴ m² → p = 20 / 1,0 · 10⁻⁴ = 2,0 · 10⁵ Pa · punt: A = 0,10 mm² = 1,0 · 10⁻⁷ m² → p = 20 / 1,0 · 10⁻⁷ = 2,0 · 10⁸ Pa')],
+    ('c', 'kop: A = 1,0 · 10⁻⁴ m² → p = 20 N / 1,0 · 10⁻⁴ m² = 2,0 · 10⁵ Pa · punt: A = 0,10 mm² = 1,0 · 10⁻⁷ m² → p = 20 N / 1,0 · 10⁻⁷ m² = 2,0 · 10⁸ Pa')],
    'Twee even lange pijlen, maar de druk onder de punt is 1000 keer zo groot.', f_punaise(True))]
 T['gassen'] = [
  oef_fig('opl_x', 0, 'Tekenen: de zuignap', 'Een zuignap met een oppervlakte van 10 cm² zit op een tegel. Onder de zuignap zit (bijna) geen lucht meer. De luchtdruk is 100 kPa.<ol class="deelvragen" type="a"><li>Bereken de kracht van de buitenlucht op de zuignap.</li><li>Teken die kracht. Schaal: 1 hokje ≙ 25 N. Begin in de stip.</li></ol>', f_zuignap(False),
@@ -160,15 +160,15 @@ T['vloeistoffen'] = [
    [('a', 'F₁ / A₁ = F₂ / A₂ → F₂ = F₁ · A₂ / A₁ = 40 N · 3 = 120 N'), ('b', '120 N : 10 N = 12 hokjes, naar boven, vanuit de onderkant van de grote zuiger')],
    'F<sub>2</sub> = 120 N: een pijl van 12 hokjes, 3 keer zo lang als F<sub>1</sub>.', f_pers(True)),
  oef_fig('opl_x', 0, 'Tekenen: water tegen een wand', 'Op de wand van een waterbassin zitten drie luikjes van 0,010 m² elk, op 1,0 m, 2,0 m en 3,0 m diepte (g ≈ 10 N/kg).<ol class="deelvragen" type="a"><li>Bereken de kracht van het water op elk luikje (alleen de hydrostatische druk).</li><li>Teken de drie krachten op de wand. Schaal: 1 hokje ≙ 50 N.</li><li>Waarom is een stuwdam onderaan dikker dan bovenaan?</li></ol>', f_wand(False),
-   [('a', 'p<sub>h</sub> = ρ · g · h = 1000 · 10 · 1,0 = 10 000 Pa → F = p · A = 10 000 · 0,010 = 100 N. Op 2,0 m: 200 N. Op 3,0 m: 300 N.'),
+   [('a', 'p<sub>h</sub> = ρ · g · h = 1000 kg/m³ · 10 N/kg · 1,0 m = 10 000 Pa → F = p · A = 10 000 Pa · 0,010 m² = 100 N. Op 2,0 m: 200 N. Op 3,0 m: 300 N.'),
     ('b', '2, 4 en 6 hokjes, loodrecht op de wand, vanuit de stippen, de wand in'), ('c', 'Dieper is de druk groter, dus de kracht van het water op de wand ook. Onderaan moet de wand het sterkst zijn.')],
    'Hoe dieper, hoe langer de pijl: de kracht neemt evenredig toe met de diepte.', f_wand(True))]
 T['archimedes'] = [
  oef_fig('opl_x', 0, 'Tekenen: een steen onder water', 'Een steen van 1,2 kg met een volume van 0,40 dm³ ligt helemaal onder water (g ≈ 10 N/kg). Schaal: 1 hokje ≙ 2 N.<ol class="deelvragen" type="a"><li>Bereken de zwaartekracht en de archimedeskracht.</li><li>Teken beide krachten op de steen. Begin in de stip.</li><li>Zinkt de steen? Leg uit met de krachten.</li></ol>', f_steen(False),
-   [('a', 'F<sub>z</sub> = 1,2 · 10 = 12 N · F<sub>A</sub> = 1000 · 10 · 0,40 · 10⁻³ = 4,0 N'), ('b', 'F<sub>z</sub>: 6 hokjes naar beneden · F<sub>A</sub>: 2 hokjes naar boven, allebei vanuit het midden (de steen is helemaal ondergedompeld)'),
+   [('a', 'F<sub>z</sub> = 1,2 kg · 10 N/kg = 12 N · F<sub>A</sub> = 1000 kg/m³ · 10 N/kg · 0,40 · 10⁻³ m³ = 4,0 N'), ('b', 'F<sub>z</sub>: 6 hokjes naar beneden · F<sub>A</sub>: 2 hokjes naar boven, allebei vanuit het midden (de steen is helemaal ondergedompeld)'),
     ('c', 'F<sub>z</sub> &gt; F<sub>A</sub>: de steen zinkt.')], 'Een lange pijl naar beneden, een korte naar boven: de steen zinkt.', f_steen(True)),
  oef_fig('opl_x', 0, 'Tekenen: een drijvend blok', 'Een houten blok van 0,80 kg drijft in water (g ≈ 10 N/kg). Schaal: 1 hokje ≙ 2 N. De bovenste stip is het zwaartepunt van het blok, de onderste het midden van het ondergedompelde deel.<ol class="deelvragen" type="a"><li>Hoe groot is de archimedeskracht? Leg uit.</li><li>Teken de zwaartekracht en de archimedeskracht, elk in het juiste aangrijpingspunt.</li></ol>', f_blok(False),
-   [('a', 'Het blok drijft: het is in evenwicht, dus F<sub>A</sub> = F<sub>z</sub> = 0,80 · 10 = 8,0 N.'), ('b', 'F<sub>z</sub>: 4 hokjes naar beneden vanuit het zwaartepunt · F<sub>A</sub>: 4 hokjes naar boven vanuit het midden van het ondergedompelde deel. Beide op dezelfde verticale lijn.')],
+   [('a', 'Het blok drijft: het is in evenwicht, dus F<sub>A</sub> = F<sub>z</sub> = 0,80 kg · 10 N/kg = 8,0 N.'), ('b', 'F<sub>z</sub>: 4 hokjes naar beneden vanuit het zwaartepunt · F<sub>A</sub>: 4 hokjes naar boven vanuit het midden van het ondergedompelde deel. Beide op dezelfde verticale lijn.')],
    'Twee even lange pijlen op dezelfde werklijn, met een ander aangrijpingspunt.', f_blok(True))]
 T['energie'] = [
  oef_opl('Tekenen: de energieketen van een fietslamp', 'Kenza fietst ’s avonds. Een dynamo aan haar wiel laat de lamp branden. Teken de energieketen met vakjes en pijlen: schrijf in elk vakje een energievorm en bij elke pijl het toestel of het voorwerp dat de energie omzet. Teken ook de energie die niet nuttig is.',
@@ -180,10 +180,10 @@ T['energie'] = [
 T['arbeid'] = [
  oef_fig('opl_x', 0, 'Tekenen: kracht ontbinden bij een valies', 'Je trekt een valies schuin omhoog met een kracht F van 50 N (getekend, schaal: 1 hokje ≙ 10 N). Je wandelt 20 m.<ol class="deelvragen" type="a"><li>Ontbind F in een component evenwijdig met de verplaatsing en een component loodrecht erop.</li><li>Lees de grootte van beide componenten af.</li><li>Bereken de arbeid van F. Welke component levert arbeid?</li></ol>', f_valies(False),
    [('a', 'Teken vanuit het aangrijpingspunt een horizontale en een verticale component; de kop van F is de overstaande hoek van de rechthoek.'), ('b', 'evenwijdig: 4 hokjes = 40 N · loodrecht: 3 hokjes = 30 N'),
-    ('c', 'Alleen de component evenwijdig met de verplaatsing levert arbeid: W = 40 N · 20 m = 800 J. (Controle: W = F · Δx · cos α = 50 · 20 · 0,80 = 800 J.)')],
+    ('c', 'Alleen de component evenwijdig met de verplaatsing levert arbeid: W = 40 N · 20 m = 800 J. (Controle: W = F · Δx · cos α = 50 N · 20 m · 0,80 = 800 J.)')],
    'W = 8,0 · 10² J: alleen het deel van F in de richting van de verplaatsing telt.', f_valies(True)),
  oef_fig('opl_x', 0, 'Tekenen: een doos optillen en dragen', 'Je tilt een doos van 2,0 kg met constante snelheid 1,5 m op (g ≈ 10 N/kg). Daarna draag je ze 5,0 m horizontaal.<ol class="deelvragen" type="a"><li>Teken de kracht van je handen op de doos. Schaal: 1 hokje ≙ 5 N. Begin in de stip.</li><li>Bereken de arbeid van je kracht bij het optillen.</li><li>Hoeveel arbeid levert dezelfde kracht bij het horizontaal dragen? Waarom?</li><li>Bereken de arbeid van de zwaartekracht bij het optillen. Vergelijk met b.</li></ol>', f_doos(False),
-   [('a', 'Constante snelheid: F<sub>hand</sub> = F<sub>z</sub> = 2,0 · 10 = 20 N → 4 hokjes naar boven, vanuit het contactvlak onder de doos'),
+   [('a', 'Constante snelheid: F<sub>hand</sub> = F<sub>z</sub> = 2,0 kg · 10 N/kg = 20 N → 4 hokjes naar boven, vanuit het contactvlak onder de doos'),
     ('b', 'W = F · Δx · cos 0° = 20 N · 1,5 m = 30 J'), ('c', 'W = 0 J: de kracht staat loodrecht op de verplaatsing (cos 90° = 0).'),
     ('d', 'De zwaartekracht wijst omlaag, de verplaatsing omhoog: W<sub>z</sub> = 20 N · 1,5 m · cos 180° = −30 J. Even groot als b, maar negatief: samen 0 J, want de snelheid is constant (W<sub>res</sub> = ΔE<sub>kin</sub> = 0).')],
    'Optillen: 30 J (handen) en −30 J (zwaartekracht). Horizontaal dragen: 0 J.', f_doos(True))]

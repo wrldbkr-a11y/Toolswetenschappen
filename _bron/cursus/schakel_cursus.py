@@ -76,7 +76,7 @@ d1 = f'''{kader('Wet van Ohm', '<p>Bij een ohmse weerstand (bij constante temper
 <p>In een U(I)-grafiek is een ohmse weerstand een rechte door de oorsprong. Hoe steiler de rechte, hoe groter R.</p>
 {tool(TOOL + '#ohm', 'Experimenteer met de wet van Ohm')}
 {denk('denk_1', 'Een lamp van een fietslicht werkt op 6 V en er loopt 0,30 A door. Hoe groot is haar weerstand? Wat gebeurt er met de stroom als de batterij nog maar 3 V geeft (R blijft gelijk)?', [
-  ('Weerstand', 'R = U / I = 6 V / 0,30 A = 20 Ω'), ('Halve spanning', 'I = 3 V / 20 Ω = 0,15 A: de stroom halveert.')], 'R = 20 Ω; bij de halve spanning loopt de halve stroom.')}'''
+  ('Weerstand', 'R = U / I = 6 V / 0,30 A = 20 Ω'), ('Halve spanning', 'I = U / R = 3 V / 20 Ω = 0,15 A: de stroom halveert.')], 'R = 20 Ω; bij de halve spanning loopt de halve stroom.')}'''
 
 d2 = f'''{figuur(f_serie, 'Serieschakeling: de weerstanden staan na elkaar.')}
 {figuur(f_par, 'Parallelschakeling: de weerstanden staan naast elkaar, in aparte takken.')}
@@ -97,33 +97,33 @@ d3 = f'''<p>In een <b>gemengde schakeling</b> staan sommige weerstanden in serie
 {kader('Stappenplan', '<ol><li><b>Van binnen naar buiten</b>: zoek een deel dat zuiver serie of zuiver parallel is. Vervang het door één substitutieweerstand. Herhaal tot je één R<sub>s</sub> hebt.</li><li>Bereken de <b>totale stroom</b>: I = U / R<sub>s</sub>.</li><li><b>Van buiten naar binnen</b>: verdeel spanning en stroom terug over de delen, met de regels van serie en parallel en de wet van Ohm.</li><li><b>Controleer</b>: tellen de deelspanningen en de deelstromen juist op?</li></ol>')}
 {figuur(f_gem, 'Een gemengde schakeling: R₁ in serie met (R₂ parallel R₃).')}
 {ttabel(['Stap', 'Berekening'], [
-  ['1. binnenste deel', 'R₂ // R₃: R<sub>23</sub> = 6 · 12 / (6 + 12) = 4 Ω'],
-  ['2. hele schakeling', 'R<sub>s</sub> = R₁ + R<sub>23</sub> = 4 + 4 = 8 Ω'],
+  ['1. binnenste deel', 'R₂ // R₃: R<sub>23</sub> = 6 Ω · 12 Ω / (6 Ω + 12 Ω) = 4 Ω'],
+  ['2. hele schakeling', 'R<sub>s</sub> = R₁ + R<sub>23</sub> = 4 Ω + 4 Ω = 8 Ω'],
   ['3. totale stroom', 'I = U / R<sub>s</sub> = 12 V / 8 Ω = 1,5 A (die gaat door R₁)'],
-  ['4. spanningen', 'U₁ = R₁ · I = 4 · 1,5 = 6 V; U<sub>23</sub> = 12 − 6 = 6 V'],
+  ['4. spanningen', 'U₁ = R₁ · I = 4 Ω · 1,5 A = 6 V; U<sub>23</sub> = 12 V − 6 V = 6 V'],
   ['5. stromen in de takken', 'I₂ = 6 V / 6 Ω = 1,0 A; I₃ = 6 V / 12 Ω = 0,5 A'],
   ['6. controle', 'I₂ + I₃ = 1,5 A = I ✓ · U₁ + U<sub>23</sub> = 12 V ✓']])}
 {tool(TOOL + '#gemengd', 'Los gemengde schakelingen stap voor stap op in de tool')}
 {denk('denk_3', 'In de schakeling hierboven brandt R₃ door (de tak is onderbroken). Wordt de stroom door R₁ groter of kleiner? Redeneer zonder te rekenen, en controleer daarna.', [
   ('Redeneren', 'Er is één tak minder: het paralleldeel wordt alleen R₂ = 6 Ω, groter dan 4 Ω. R<sub>s</sub> wordt groter, dus de totale stroom kleiner.'),
-  ('Controle', 'R<sub>s</sub> = 4 + 6 = 10 Ω; I = 12 / 10 = 1,2 A, kleiner dan 1,5 A.')], 'De stroom door R₁ wordt kleiner.')}'''
+  ('Controle', 'R<sub>s</sub> = 4 Ω + 6 Ω = 10 Ω; I = 12 V / 10 Ω = 1,2 A, kleiner dan 1,5 A.')], 'De stroom door R₁ wordt kleiner.')}'''
 
 oefs = f'''{oef('opl_1', 1, 'Wet van Ohm', '<ol class="deelvragen" type="a"><li>Over een weerstand van 220 Ω staat 9,0 V. Bereken I.</li><li>Door een weerstand loopt 25 mA bij 5,0 V. Bereken R.</li><li>Door een weerstand van 47 Ω loopt 0,20 A. Bereken U.</li></ol>', [
-  ('a', 'I = U / R = 9,0 / 220 = 0,041 A = 41 mA'), ('b', 'R = U / I = 5,0 / 0,025 = 200 Ω'), ('c', 'U = R · I = 47 · 0,20 = 9,4 V')], 'U = R · I, en omgevormd.')}
+  ('a', 'I = U / R = 9,0 V / 220 Ω = 0,041 A = 41 mA'), ('b', 'R = U / I = 5,0 V / 0,025 A = 200 Ω'), ('c', 'U = R · I = 47 Ω · 0,20 A = 9,4 V'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,4 V')], 'U = R · I, en omgevormd.')}
 {oef('opl_2', 2, 'Serie', 'Drie weerstanden van 2,0 Ω, 3,0 Ω en 5,0 Ω staan in serie op 20 V. Bereken R<sub>s</sub>, I en de spanning over elke weerstand.', [
   ('R<sub>s</sub>', '2,0 + 3,0 + 5,0 = 10 Ω'), ('I', '20 / 10 = 2,0 A, overal'), ('U', 'U₁ = 4,0 V · U₂ = 6,0 V · U₃ = 10 V (samen 20 V)')], 'In serie: zelfde stroom, de spanning verdeelt zich.')}
 {oef('opl_3', 3, 'Parallel', 'Twee weerstanden van 6,0 Ω en 3,0 Ω staan parallel op 12 V. Bereken R<sub>s</sub>, de totale stroom en de stroom in elke tak.', [
-  ('R<sub>s</sub>', '6 · 3 / (6 + 3) = 2,0 Ω'), ('I', '12 / 2,0 = 6,0 A'), ('Takken', 'I₁ = 12 / 6 = 2,0 A · I₂ = 12 / 3 = 4,0 A (samen 6,0 A)')], 'Parallel: zelfde spanning, de stroom verdeelt zich.')}
+  ('R<sub>s</sub>', '6 · 3 / (6 + 3) = 2,0 Ω'), ('I', '12 / 2,0 = 6,0 A'), ('Takken', 'I₁ = 12 V / 6 Ω = 2,0 A · I₂ = 12 V / 3 Ω = 4,0 A (samen 6,0 A)')], 'Parallel: zelfde spanning, de stroom verdeelt zich.')}
 {oef_fig('opl_4', 4, 'Gemengd: (R₁ + R₂) // R₃', 'U = 12 V, R₁ = 2,0 Ω, R₂ = 4,0 Ω, R₃ = 6,0 Ω. Bereken R<sub>s</sub>, I, de stroom in elke tak en U₁ en U₂.', schema(P(S(R('R1'), R('R2')), R('R3')), '12 V'), [
-  ('R<sub>12</sub>', '2 + 4 = 6,0 Ω'), ('R<sub>s</sub>', '6 · 6 / (6 + 6) = 3,0 Ω'), ('I', '12 / 3 = 4,0 A'), ('Takken', 'I<sub>12</sub> = 12 / 6 = 2,0 A · I₃ = 12 / 6 = 2,0 A'), ('Spanningen', 'U₁ = 2 · 2 = 4,0 V · U₂ = 4 · 2 = 8,0 V')],
+  ('R<sub>12</sub>', '2 + 4 = 6,0 Ω'), ('R<sub>s</sub>', '6 · 6 / (6 + 6) = 3,0 Ω'), ('I', '12 / 3 = 4,0 A'), ('Takken', 'I<sub>12</sub> = 12 V / 6 Ω = 2,0 A · I₃ = 12 V / 6 Ω = 2,0 A'), ('Spanningen', 'U₁ = 2 Ω · 2,0 A = 4,0 V · U₂ = 4 Ω · 2,0 A = 8,0 V')],
   'Eerst de serie in de tak, dan parallel.', schema(P(S(R('R1', '2 Ω'), R('R2', '4 Ω')), R('R3', '6 Ω')), '12 V'))}
 {oef_fig('opl_5', 5, 'Gemengd: R₁ + (R₂ // (R₃ + R₄))', 'U = 20 V, R₁ = 5,0 Ω, R₂ = 10 Ω, R₃ = 4,0 Ω, R₄ = 6,0 Ω. Bereken R<sub>s</sub>, I, U₁ en de stroom en spanning bij R₂, R₃ en R₄.', schema(S(R('R1'), P(R('R2'), S(R('R3'), R('R4')))), '20 V'), [
   ('R<sub>34</sub>', '4 + 6 = 10 Ω'), ('Paralleldeel', '10 // 10 = 5,0 Ω'), ('R<sub>s</sub>', '5 + 5 = 10 Ω'), ('I', '20 / 10 = 2,0 A'),
-  ('U₁', '5 · 2 = 10 V, dus over het paralleldeel 10 V'), ('Takken', 'I₂ = 10 / 10 = 1,0 A · I<sub>34</sub> = 1,0 A · U₃ = 4,0 V · U₄ = 6,0 V')],
+  ('U₁', '5 · 2 = 10 V, dus over het paralleldeel 10 V'), ('Takken', 'I₂ = 10 V / 10 Ω = 1,0 A · I<sub>34</sub> = 1,0 A · U₃ = 4,0 V · U₄ = 6,0 V')],
   'Van binnen naar buiten, dan van buiten naar binnen.', schema(S(R('R1', '5 Ω'), P(R('R2', '10 Ω'), S(R('R3', '4 Ω'), R('R4', '6 Ω')))), '20 V'))}
 {oef_fig('opl_6', 6, 'Gemengd: (R₁ // R₂) + (R₃ // R₄)', 'U = 18 V, R₁ = R₂ = 6,0 Ω, R₃ = 12 Ω, R₄ = 4,0 Ω. Bereken R<sub>s</sub>, I en de stroom door elke weerstand.', schema(S(P(R('R1'), R('R2')), P(R('R3'), R('R4'))), '18 V'), [
   ('R<sub>12</sub>', '6 // 6 = 3,0 Ω'), ('R<sub>34</sub>', '12 · 4 / 16 = 3,0 Ω'), ('R<sub>s</sub>', '3 + 3 = 6,0 Ω'), ('I', '18 / 6 = 3,0 A'),
-  ('Spanningen', 'U<sub>12</sub> = 3 · 3 = 9,0 V · U<sub>34</sub> = 9,0 V'), ('Stromen', 'I₁ = I₂ = 1,5 A · I₃ = 9 / 12 = 0,75 A · I₄ = 9 / 4 = 2,25 A')],
+  ('Spanningen', 'U<sub>12</sub> = 3 Ω · 3,0 A = 9,0 V · U<sub>34</sub> = 9,0 V'), ('Stromen', 'I₁ = I₂ = 1,5 A · I₃ = 9,0 V / 12 Ω = 0,75 A · I₄ = 9,0 V / 4 Ω = 2,25 A')],
   'Controleer: I₁ + I₂ = I₃ + I₄ = 3,0 A.', schema(S(P(R('R1', '6 Ω'), R('R2', '6 Ω')), P(R('R3', '12 Ω'), R('R4', '4 Ω'))), '18 V'))}
 {oef('opl_7', 7, 'Redeneren: een lamp erbij', 'Op een batterij staat één lamp. Je plaatst er een tweede, identieke lamp bij.<ol class="deelvragen" type="a"><li>in serie: wat gebeurt er met R<sub>s</sub>, met de stroom uit de batterij en met de helderheid?</li><li>parallel: idem.</li></ol>', [
   ('a', 'R<sub>s</sub> verdubbelt, de stroom halveert; elke lamp krijgt de halve spanning en brandt zwakker.'), ('b', 'R<sub>s</sub> halveert, de stroom uit de batterij verdubbelt; elke lamp krijgt de volle spanning en brandt even fel.')],

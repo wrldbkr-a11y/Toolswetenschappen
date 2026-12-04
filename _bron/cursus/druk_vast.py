@@ -78,25 +78,25 @@ d_oef = f'''<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik tel
   ('a', '25 / 10 000 = 0,0025 m²'), ('b', '0,30 · 10 000 = 3000 cm²'), ('c', '4 / 1 000 000 = 0,000004 m² = 4 · 10⁻⁶ m²'), ('d', '3,5 · 1000 = 3500 Pa')], 'Van cm² naar m²: ÷ 10 000. Van mm² naar m²: ÷ 1 000 000.')}
 {oef('opl_2', 2, 'Druk van een kist', 'Een kist van 30 kg staat op een vloer. Het contactoppervlak is 0,25 m². Bereken de druk op de vloer.', [
   ('Gegeven', 'm = 30 kg · A = 0,25 m² · g = 9,81 N/kg'), ('Gevraagd', 'p'), ('Formule', 'F = m · g en p = F / A'),
-  ('Oplossing', 'F = 30 · 9,81 = 294,3 N &nbsp;→&nbsp; p = 294,3 N / 0,25 m² = 1177 Pa')], 'p = 1,18 · 10³ Pa')}
+  ('Oplossing', 'F = m · g = 30 kg · 9,81 N/kg = 294,3 N &nbsp;→&nbsp; p = F / A = 294,3 N / 0,25 m² = 1177 Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1177 Pa ≈ 1,2 · 10³ Pa')], 'p = 1,2 · 10³ Pa')}
 {oef('opl_3', 3, 'Naaldhak of olifant?', 'Een vrouw van 60 kg staat even op één naaldhak met een oppervlakte van 1,0 cm². Een olifant van 4000 kg staat op 4 poten van elk 700 cm².<ol class="deelvragen" type="a"><li>Bereken de druk onder de naaldhak.</li><li>Bereken de druk onder de olifant.</li><li>Wie veroorzaakt de grootste druk? Hoeveel keer zo groot?</li></ol>', [
-  ('a', 'F = 60 · 9,81 = 588,6 N · A = 1,0 cm² = 1,0 · 10⁻⁴ m² · p = 588,6 / 1,0 · 10⁻⁴ = 5,9 · 10⁶ Pa'),
-  ('b', 'F = 4000 · 9,81 = 39 240 N · A = 4 · 700 cm² = 2800 cm² = 0,28 m² · p = 39 240 / 0,28 = 1,4 · 10⁵ Pa'),
+  ('a', 'F = 60 kg · 9,81 N/kg = 588,6 N · A = 1,0 cm² = 1,0 · 10⁻⁴ m² · p = 588,6 N / 1,0 · 10⁻⁴ m² = 5,9 · 10⁶ Pa'),
+  ('b', 'F = 4000 kg · 9,81 N/kg = 39 240 N · A = 4 · 700 cm² = 2800 cm² = 0,28 m² · p = 39 240 N / 0,28 m² = 1,401 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,401 · 10⁵ Pa ≈ 1,4 · 10⁵ Pa'),
   ('c', '5,9 · 10⁶ / 1,4 · 10⁵ ≈ 42')], 'De naaldhak geeft een ongeveer 42 keer zo grote druk als de olifant!')}
 {oef('opl_4', 4, 'Kracht berekenen', 'De band van een tractor oefent een druk van 80 kPa uit op de grond. Het contactoppervlak van de band is 0,15 m². Hoe groot is de kracht van die band op de grond?', [
   ('Gegeven', 'p = 80 kPa = 80 000 Pa · A = 0,15 m²'), ('Gevraagd', 'F'), ('Formule', 'F = p · A'), ('Oplossing', 'F = 80 000 Pa · 0,15 m² = 12 000 N')], 'F = 1,2 · 10⁴ N')}
 {oef('opl_5', 5, 'Oppervlakte berekenen', 'Een kast oefent een kracht van 900 N uit op een houten vloer. De vloer kan een druk van ten hoogste 30 kPa verdragen. Hoe groot moet het contactoppervlak minstens zijn? Geef je antwoord in cm².', [
-  ('Gegeven', 'F = 900 N · p = 30 kPa = 30 000 Pa'), ('Gevraagd', 'A (in cm²)'), ('Formule', 'A = F / p'), ('Oplossing', 'A = 900 N / 30 000 Pa = 0,030 m² = 0,030 · 10 000 cm² = 300 cm²')], 'Het contactoppervlak moet minstens 300 cm² zijn.')}
+  ('Gegeven', 'F = 900 N · p = 30 kPa = 30 000 Pa'), ('Gevraagd', 'A (in cm²)'), ('Formule', 'A = F / p'), ('Oplossing', 'A = F / p = 900 N / 30 000 Pa = 0,03 m² = 0,030 · 10 000 cm² = 300 cm²'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,030 m²')], 'Het contactoppervlak moet minstens 300 cm² zijn.')}
 {oef('opl_6', 6, 'Redeneren', 'Wat gebeurt er met de druk? Leg uit met de formule.<ol class="deelvragen" type="a"><li>F wordt 3 keer zo groot, A blijft gelijk.</li><li>F blijft gelijk, A wordt 2 keer zo klein.</li><li>F wordt 2 keer zo groot, A wordt 4 keer zo groot.</li><li>F en A worden allebei 2 keer zo klein.</li></ol>', [
   ('a', 'p × 3: de druk wordt 3 keer zo groot.'), ('b', 'p × 1 / (1/2) = × 2: de druk wordt 2 keer zo groot.'), ('c', 'p × 2/4 = × 1/2: de druk wordt 2 keer zo klein.'), ('d', 'p × (1/2)/(1/2) = × 1: de druk blijft gelijk.')], 'Factor van F boven, factor van A onder de breuk.')}
 {oef('opl_7', 7, 'Uitleggen', 'Is het drukverhogend of drukverlagend? Leg telkens uit met de oppervlakte en de druk.<ol class="deelvragen" type="a"><li>Een rugzak heeft brede schouderbanden.</li><li>Een spijker heeft een scherpe punt.</li><li>Een vrachtwagen voor zacht terrein heeft brede banden.</li><li>Een schaats heeft een dun ijzer.</li></ol>', [
   ('a', 'Drukverlagend: grote oppervlakte → kleine druk op je schouders.'), ('b', 'Drukverhogend: kleine oppervlakte → grote druk, de spijker gaat makkelijk in het hout.'),
   ('c', 'Drukverlagend: grote oppervlakte → kleine druk, de vrachtwagen zakt niet weg.'), ('d', 'Drukverhogend: kleine oppervlakte → grote druk op het ijs.')], 'Kleine A → grote p (drukverhogend). Grote A → kleine p (drukverlagend).')}
 {oef('opl_8', 8, 'De baksteen', 'Een baksteen van 2,0 kg is 20 cm lang, 10 cm breed en 5,0 cm hoog. Bereken de druk op de grond als de steen (a) plat ligt, (b) op de zijkant ligt en (c) rechtop staat. Wanneer is de druk het grootst?', [
-  ('Kracht', 'F = 2,0 · 9,81 = 19,6 N (in alle gevallen gelijk)'),
-  ('a', 'A = 20 · 10 = 200 cm² = 0,020 m² → p = 19,6 / 0,020 = 981 Pa'),
-  ('b', 'A = 20 · 5,0 = 100 cm² = 0,010 m² → p = 1962 Pa'),
-  ('c', 'A = 10 · 5,0 = 50 cm² = 0,0050 m² → p = 3924 Pa')], 'Rechtop is de druk het grootst: het kleinste contactoppervlak.')}
+  ('Kracht', 'F = m · g = 2,0 kg · 9,81 N/kg = 19,6 N (in alle gevallen gelijk)'),
+  ('a', 'A = 20 cm · 10 cm = 200 cm² = 0,020 m² → p = 19,6 N / 0,020 m² = 981 Pa'),
+  ('b', 'A = 20 cm · 5,0 cm = 100 cm² = 0,010 m² → p = 19,6 N / 0,010 m² = 1962 Pa'),
+  ('c', 'A = 10 cm · 5,0 cm = 50 cm² = 0,0050 m² → p = 19,6 N / 0,0050 m² = 3920 Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3920 Pa ≈ 3,9 · 10³ Pa')], 'Rechtop is de druk het grootst: het kleinste contactoppervlak.')}
 {tool('druk.html#s12', 'Extra oefenen in de tool (kies: vaste stoffen)')}'''
 
 d_cornell = f'''<p>Op het bord bouwen we samen een <b>Cornellschema</b> op. Links staan de vragen, rechts noteer je de antwoorden die we samen opbouwen. Onderaan vat je alles samen in je eigen woorden. Dek thuis de rechterkolom af en overhoor jezelf met de vragen links.</p>

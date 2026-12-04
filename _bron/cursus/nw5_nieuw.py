@@ -194,7 +194,7 @@ T['ladingen'] = [
    'Influentie: de elektronen verschuiven naar de verre kant; de bol wordt aangetrokken.', f_influentie(True))]
 T['coulomb'] = [
  oef_fig('opl_x', 0, 'Tekenen: twee ladingen', 'Q₁ = +2,0 μC en Q₂ = +4,0 μC liggen 30 cm uit elkaar.<ol class="deelvragen" type="a"><li>Bereken de coulombkracht.</li><li>Teken de kracht op elke lading. Schaal: 1 hokje ≙ 0,20 N.</li></ol>', lijnQ(False),
-   [('a', 'F = 8,99 · 10⁹ · 2,0 · 10⁻⁶ · 4,0 · 10⁻⁶ / 0,30² = 0,80 N'), ('b', 'gelijke ladingen stoten af: op Q₁ 4 hokjes naar links, op Q₂ 4 hokjes naar rechts, elk vanuit de lading')],
+   [('a', 'F = k · |Q₁| · |Q₂| / r² = 8,99 · 10⁹ N·m²/C² · 2,0 · 10⁻⁶ C · 4,0 · 10⁻⁶ C / (0,30 m)² = 0,7991 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,7991 N ≈ 0,80 N'), ('b', 'gelijke ladingen stoten af: op Q₁ 4 hokjes naar links, op Q₂ 4 hokjes naar rechts, elk vanuit de lading')],
    'Twee even lange pijlen van 4 hokjes, weg van elkaar.', lijnQ(True)),
  oef_fig('opl_x', 0, 'Tekenen: de resulterende kracht', 'Op Q₃ werken twee coulombkrachten (getekend). Schaal: 1 hokje ≙ 0,10 N.<ol class="deelvragen" type="a"><li>Lees de grootte van beide krachten af.</li><li>Teken de resulterende kracht met de parallellogrammethode.</li><li>Bereken de grootte van de resulterende kracht.</li></ol>', driehoekQ(False),
    [('a', 'F₁₃ = 4 hokjes = 0,40 N · F₂₃ = 3 hokjes = 0,30 N'), ('b', 'Vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit Q₃ is F<sub>r</sub>.'), ('c', 'F<sub>r</sub> = √(0,40² + 0,30²) = 0,50 N (5 hokjes)')],
@@ -209,23 +209,23 @@ T['veld'] = [
     ('Controle', 'a: 5 cm van Q₁ en 10 cm van Q₂ (verhouding 1 : 2, want 8,0 / 2,0 = 4 = 2²). b: 20 cm van Q₁ en 10 cm van Q₂ (verhouding 2 : 1, want 4,0 / 1,0 = 4).')],
    'a: x = 5,0 cm · b: x = 20 cm, rechts van Q₂.'),
  oef_fig('opl_x', 0, 'Tekenen: een homogeen veld', 'Tussen de platen is het veld 2,5 · 10⁴ N/C. In P ligt een proton, in Q een elektron.<ol class="deelvragen" type="a"><li>Teken het veld in R. Schaal: 1 hokje ≙ 5,0 · 10³ N/C.</li><li>Bereken de kracht op het proton en op het elektron.</li><li>Teken beide krachten. Schaal: 1 hokje ≙ 1,0 · 10⁻¹⁵ N.</li></ol>', f_homogeen(False),
-   [('a', 'Van de + plaat naar de − plaat: 5 hokjes naar rechts, vanuit R'), ('b', 'F = 1,602 · 10⁻¹⁹ · 2,5 · 10⁴ = 4,0 · 10⁻¹⁵ N, voor beide even groot'),
+   [('a', 'Van de + plaat naar de − plaat: 5 hokjes naar rechts, vanuit R'), ('b', 'F = |Q| · E = 1,602 · 10⁻¹⁹ C · 2,5 · 10⁴ N/C = 4,005 · 10⁻¹⁵ N, voor beide even groot'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 4,005 · 10⁻¹⁵ N ≈ 4,0 · 10⁻¹⁵ N'),
     ('c', 'proton: 4 hokjes mee met het veld (naar rechts) · elektron: 4 hokjes tegen het veld in (naar links)')], 'Even grote krachten, tegengestelde zin.', f_homogeen(True)),
  oef_fig('opl_x', 0, 'Tekenen: een radiaal veld', 'Een lading van +4,0 nC ligt in de stip. Eén hokje is 2,5 cm. P₁ ligt 10 cm rechts, P₂ 15 cm onder de lading.<ol class="deelvragen" type="a"><li>Bereken het veld in P₁ en in P₂.</li><li>Teken beide veldvectoren. Schaal: 1 hokje ≙ 400 N/C.</li></ol>', f_radiaal(False),
-   [('a', 'P₁: E = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,10² = 3,6 · 10³ N/C · P₂: E = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,15² = 1,6 · 10³ N/C'),
+   [('a', 'P₁: E = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,10 m)² = 3,6 · 10³ N/C · P₂: E = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,15 m)² = 1,6 · 10³ N/C'),
     ('b', 'P₁: 9 hokjes naar rechts · P₂: 4 hokjes naar beneden. Beide weg van de positieve lading, vanuit het punt.')],
    'Het veld wijst weg van de positieve lading en wordt snel kleiner met de afstand.', f_radiaal(True)),
  oef_fig('opl_x', 0, 'Tekenen: het veld van twee ladingen', 'In P zijn de velden van Q₁ en Q₂ al getekend. Schaal: 1 hokje ≙ 3,0 · 10² N/C.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte van Q₁ en van Q₂ in P. Klopt de lengte van de pijlen?</li><li>Teken het resulterende veld in P.</li><li>Bereken de grootte van het resulterende veld.</li></ol>', f_twee_E(False),
-   [('a · Q₁', 'E₁ = 8,99 · 10⁹ · 12 · 10⁻⁹ / 0,30² = 1,2 · 10³ N/C: 4 hokjes, weg van Q₁'), ('a · Q₂', 'E₂ = 8,99 · 10⁹ · 4,0 · 10⁻⁹ / 0,20² = 9,0 · 10² N/C: 3 hokjes, naar Q₂ toe'),
-    ('b', 'vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit P is E<sub>r</sub>'), ('c', 'de velden staan loodrecht op elkaar: E<sub>r</sub> = √(1,2² + 0,90²) · 10³ = 1,5 · 10³ N/C (5 hokjes)')],
+   [('a · Q₁', 'E₁ = 8,99 · 10⁹ N·m²/C² · 12 · 10⁻⁹ C / (0,30 m)² = 1,2 · 10³ N/C: 4 hokjes, weg van Q₁'), ('a · Q₂', 'E₂ = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,20 m)² = 9,0 · 10² N/C: 3 hokjes, naar Q₂ toe'),
+    ('b', 'vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit P is E<sub>r</sub>'), ('c', 'de velden staan loodrecht op elkaar: E<sub>r</sub> = √((1,2 · 10³ N/C)² + (9,0 · 10² N/C)²) = 1500 N/C (5 hokjes)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,5 · 10³ N/C')],
    'E<sub>r</sub> = 1,5 · 10³ N/C, schuin naar rechtsonder.', f_twee_E(True))]
 T['potentiaal'] = [
  oef_fig('opl_x', 0, 'Tekenen: equipotentiaalvlakken', 'Tussen twee platen op 4,0 cm staat een spanning van 2000 V.<ol class="deelvragen" type="a"><li>Teken de equipotentiaalvlakken van 500 V, 1000 V en 1500 V. Schrijf de potentiaal erbij.</li><li>Teken een veldlijn met de zin van het veld.</li><li>Bereken de veldsterkte.</li></ol>', f_equi(False),
    [('a', 'V = E · d stijgt gelijkmatig van 0 V (− plaat) tot 2000 V (+ plaat): elke 500 V is 1,0 cm verder, dus om de 4 hokjes een vlak evenwijdig aan de platen.'),
-    ('b', 'loodrecht op de vlakken, van de + plaat naar de − plaat'), ('c', 'E = U / D = 2000 / 0,040 = 5,0 · 10⁴ N/C')],
+    ('b', 'loodrecht op de vlakken, van de + plaat naar de − plaat'), ('c', 'E = U / d = 2000 V / 0,040 m = 5 · 10⁴ N/C'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 5,0 · 10⁴ N/C')],
    'Equipotentiaalvlakken op gelijke afstanden, loodrecht op de veldlijnen.', f_equi(True)),
  oef_fig('opl_x', 0, 'Tekenen: een elektron en een proton tussen de platen', 'Tussen de platen is het veld 5,0 · 10⁴ N/C. Een elektron en een proton liggen eerst stil.<ol class="deelvragen" type="a"><li>Bereken de kracht op elk deeltje.</li><li>Teken beide krachten. Schaal: 1 hokje ≙ 2,0 · 10⁻¹⁵ N.</li><li>Neemt de potentiële energie van elk deeltje toe of af als je ze loslaat?</li></ol>', f_eldeeltjes(False),
-   [('a', 'F = 1,602 · 10⁻¹⁹ · 5,0 · 10⁴ = 8,0 · 10⁻¹⁵ N'), ('b', 'elektron: 4 hokjes naar de + plaat · proton: 4 hokjes naar de − plaat'),
+   [('a', 'F = |Q| · E = 1,602 · 10⁻¹⁹ C · 5,0 · 10⁴ N/C = 8,01 · 10⁻¹⁵ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8,01 · 10⁻¹⁵ N ≈ 8,0 · 10⁻¹⁵ N'), ('b', 'elektron: 4 hokjes naar de + plaat · proton: 4 hokjes naar de − plaat'),
     ('c', 'Bij beide neemt de potentiële energie af: het veld verricht positieve arbeid en ze winnen kinetische energie.')], 'Een vrije lading beweegt altijd zo dat haar potentiële energie daalt.', f_eldeeltjes(True))]
 
 # ------------------------------------------------------------------ elektrostatica (H1-H4)

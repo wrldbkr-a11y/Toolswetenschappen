@@ -300,17 +300,17 @@ eb3 = f'''{kader('Energiedissipatie', '<p><b>Energiedissipatie</b> is het verlie
 {tool('energie-vermogen.html#s9', 'Vergelijk het rendement van toestellen in de tool')}'''
 eb_oef = [
  oef_opl('Tekenen: energiestroomdiagram van een gloeilamp', 'Een oude gloeilamp krijgt 60 J elektrische energie. Ze geeft 3 J licht. Teken het energiestroomdiagram: de breedte van elke pijl past bij de energie. Bereken het rendement.',
-   [('Pijlen', 'in: 60 J elektrisch; nuttig: 3 J licht (heel smal); niet nuttig: 57 J warmte (breed)'), ('Rendement', 'η = 3 J / 60 J · 100 % = 5 %')], 'Een gloeilamp is vooral een kachel: 95 % wordt warmte.',
+   [('Pijlen', 'in: 60 J elektrisch; nuttig: 3 J licht (heel smal); niet nuttig: 57 J warmte (breed)'), ('Rendement', 'η = E<sub>nuttig</sub> / E<sub>toe</sub> · 100 % = 3 J / 60 J · 100 % = 5 %'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 1: 5 %')], 'Een gloeilamp is vooral een kachel: 95 % wordt warmte.',
    sankey(60, 3, '60 J elektrisch', '3 J licht', '57 J warmte')),
  oef_fig('opl_x', 0, 'Tekenen: de bal halverwege de helling', 'Een bal van 0,40 kg vertrekt vanuit rust in A, 1,25 m hoog. Er is geen wrijving. Punt C ligt op de helling, 0,45 m hoog.<ol class="deelvragen" type="a"><li>Welke energie heeft de bal in A? En in C? Let op: in C heeft hij er twee.</li><li>Bereken de snelheid in C.</li></ol>', f_helling_c(False),
-   [('a', 'A: alleen E<sub>pot,g</sub> = 0,40 · 9,81 · 1,25 = 4,9 J · C: E<sub>pot,g</sub> = 0,40 · 9,81 · 0,45 = 1,8 J én E<sub>kin</sub>'), ('Wip', 'links E<sub>pot,g,A</sub>, rechts E<sub>pot,g,C</sub> + E<sub>kin,C</sub>'), ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>'), ('Voluit', 'm · g · h<sub>A</sub> = m · g · h<sub>C</sub> + ½ · m · v²'), ('Kinetisch', 'E<sub>kin,C</sub> = 4,9 − 1,8 = 3,1 J'), ('b', 'v = √(2 · E<sub>kin</sub> / m) = √(2 · 3,1 / 0,40) = 3,9 m/s')],
+   [('a', 'A: alleen E<sub>pot,g</sub> = 0,40 kg · 9,81 N/kg · 1,25 m = 4,9 J · C: E<sub>pot,g</sub> = 0,40 kg · 9,81 N/kg · 0,45 m = 1,8 J én E<sub>kin</sub>'), ('Wip', 'links E<sub>pot,g,A</sub>, rechts E<sub>pot,g,C</sub> + E<sub>kin,C</sub>'), ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>'), ('Voluit', 'm · g · h<sub>A</sub> = m · g · h<sub>C</sub> + ½ · m · v²'), ('Kinetisch', 'E<sub>kin,C</sub> = 4,9 J − 1,8 J = 3,1 J'), ('b', 'v = √(2 · E<sub>kin</sub> / m) = √(2 · 3,1 J / 0,40 kg) = 3,937 m/s'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,937 m/s ≈ 3,9 m/s')],
    'v<sub>C</sub> = 3,9 m/s: minder dan onderaan, want een deel van de energie is nog potentiële energie.', f_helling_c(True)),
  oef('opl_x', 0, 'Energiebalans', 'Stel de energiebalans op in woorden. Wat is nuttig, wat niet?<ol class="deelvragen" type="a"><li>een waterkoker</li><li>een gsm-oplader</li><li>een fietser die bergop rijdt</li></ol>', [
    ('a', 'elektrisch → thermisch in het water (nuttig) + thermisch naar de omgeving (niet nuttig)'), ('b', 'elektrisch → chemisch in de batterij (nuttig) + thermisch (de oplader wordt warm)'),
    ('c', 'chemisch → gravitationeel en kinetisch (nuttig) + thermisch (lichaamswarmte, wrijving)')], 'Toegevoerd = nuttig + niet nuttig.'),
  oef('opl_x', 0, 'Rekenen: een appel valt', 'Een appel valt van 2,5 m hoog uit een boom. Verwaarloos de luchtweerstand. Met welke snelheid raakt hij de grond?', [
    ('Schets', 'toestand 1: in de boom, h<sub>1</sub> = 2,5 m, v<sub>1</sub> = 0. Toestand 2: net boven de grond, h<sub>2</sub> = 0.'), ('Wip', 'links E<sub>pot,g</sub>, rechts E<sub>kin</sub>'),
-   ('Vergelijking', 'm · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>² → schrap m → v<sub>2</sub> = √(2 · g · h<sub>1</sub>)'), ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 · 2,5) = 7,0 m/s')], 'v = 7,0 m/s.'),
+   ('Vergelijking', 'm · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>² → schrap m → v<sub>2</sub> = √(2 · g · h<sub>1</sub>)'), ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 N/kg · 2,5 m) = 7,004 m/s'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 7,004 m/s ≈ 7,0 m/s')], 'v = 7,0 m/s.'),
  oef('opl_x', 0, 'Rekenen: een bal omhoog gooien', 'Je gooit een bal van 0,20 kg recht omhoog met een snelheid van 8,0 m/s. Verwaarloos de luchtweerstand. Hoe hoog komt de bal boven het punt waar je hem loslaat? Teken eerst de wip.', [
    ('Schets', 'toestand 1: bij het loslaten, h<sub>1</sub> = 0, v<sub>1</sub> = 8,0 m/s. Toestand 2: in het hoogste punt, v<sub>2</sub> = 0.'), ('Wip', 'links E<sub>kin</sub>, rechts E<sub>pot,g</sub>'),
    ('Vergelijking', '½ · m · v<sub>1</sub>² = m · g · h<sub>2</sub> → schrap m → h<sub>2</sub> = v<sub>1</sub>² / (2 · g)'), ('Getallen', 'h<sub>2</sub> = 8,0² / (2 · 9,81) = 3,3 m')], 'De bal komt 3,3 m hoog. De massa had je niet nodig.'),
@@ -322,13 +322,13 @@ eb_oef = [
  oef('opl_x', 0, 'Rekenen: een speelgoedpistool', 'In een speelgoedpistool zit een veer met veerconstante 200 N/m. Je drukt ze 5,0 cm in. Ze schiet een balletje van 10 g horizontaal weg. Verwaarloos de wrijving. Bereken de snelheid van het balletje. Teken eerst de wip.', [
    ('Wip', 'links (ingedrukte veer) E<sub>pot,el</sub>, rechts (balletje vertrekt) E<sub>kin</sub>'),
    ('Vergelijking', '½ · k · Δl² = ½ · m · v² → v = √(k · Δl² / m) = Δl · √(k / m)'),
-   ('Getallen', 'Δl = 0,050 m, m = 0,010 kg: v = 0,050 · √(200 / 0,010) = 0,050 · 141 = 7,1 m/s')], 'v = 7,1 m/s.'),
+   ('Getallen', 'Δl = 0,050 m, m = 0,010 kg: v = Δl · √(k / m) = 0,050 m · √(200 N/m / 0,010 kg) = 7,071 m/s'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 7,071 m/s ≈ 7,1 m/s')], 'v = 7,1 m/s.'),
  oef('opl_x', 0, 'Redeneren: de stuiterbal', 'Een stuiterbal valt vanuit rust van 2,0 m hoog. Bij elke botsing met de grond wordt 25 % van zijn energie thermische energie. Verwaarloos de luchtweerstand.<ol class="deelvragen" type="a"><li>Teken de wip voor toestand 1 (de bal op 2,0 m) en toestand 2 (het hoogste punt na de eerste botsing).</li><li>Hoe hoog komt de bal na de eerste botsing?</li><li>En na de tweede botsing?</li></ol>', [
    ('a', 'links E<sub>pot,g</sub>, rechts E<sub>pot,g</sub> en E<sub>therm</sub> (25 % van het begin).'),
    ('b', 'Er blijft 75 % over: m · g · h<sub>2</sub> = 0,75 · m · g · h<sub>1</sub> → h<sub>2</sub> = 0,75 · 2,0 m = 1,5 m. De hoogte is evenredig met de energie.'),
    ('c', 'h<sub>3</sub> = 0,75 · 1,5 m = 1,1 m')], 'Na elke botsing is de hoogte 75 % van de vorige.'),
  oef('opl_x', 0, 'Rekenen: rendement van een motor', 'Een elektrische motor krijgt 500 J. Hij levert 400 J arbeid.<ol class="deelvragen" type="a"><li>Bereken het rendement.</li><li>Bereken de energiedissipatie. In welke vorm?</li><li>Een andere motor met rendement 85 % moet 680 J leveren. Hoeveel energie moet je toevoeren?</li></ol>', [
-   ('a', 'η = 400 / 500 · 100 % = 80 %'), ('b', '500 J − 400 J = 100 J, vooral thermische energie'), ('c', 'E<sub>toegevoerd</sub> = 680 J / 0,85 = 800 J')], 'η = 80 %; 100 J dissipatie; 800 J.'),
+   ('a', 'η = 400 J / 500 J · 100 % = 80 %'), ('b', '500 J − 400 J = 100 J, vooral thermische energie'), ('c', 'E<sub>toegevoerd</sub> = 680 J / 0,85 = 800 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8,0 · 10² J')], 'η = 80 %; 100 J dissipatie; 800 J.'),
  oef('opl_x', 0, 'Redeneren: de skater met wrijving', 'Een skater start zonder snelheid op 3,0 m hoogte in een halfpipe. Aan de overkant komt hij maar tot 2,4 m. Hij weegt 50 kg.<ol class="deelvragen" type="a"><li>Waar is de energie gebleven?</li><li>Hoeveel energie werd thermische energie?</li></ol>', [
    ('a', 'De wrijving zette een deel om in thermische energie. Ze is niet verdwenen.'), ('b', 'E<sub>therm</sub> = m · g · (h<sub>1</sub> − h<sub>2</sub>) = 50 · 9,81 · 0,6 = 2,9 · 10² J')], 'Er werd 2,9 · 10² J thermische energie.')]
 eb_sam = '''<p><b>Wet van behoud van energie</b>: energie gaat niet verloren en ontstaat niet uit het niets; ze wordt omgezet. In een geïsoleerd systeem blijft de totale energie constant.</p>
@@ -349,7 +349,7 @@ C_eb = dict(delen=[
      ('Wip', 'links (toestand 1) alleen E<sub>pot,g</sub>, rechts (toestand 2) alleen E<sub>kin</sub>. Geen luchtweerstand: geen E<sub>therm</sub>.'),
      ('Vergelijking', 'E<sub>1</sub> = E<sub>2</sub>. Waarom: zonder wrijving blijft de totale energie gelijk.'), ('Voluit', 'm · g · h<sub>1</sub> = ½ · m · v<sub>2</sub>²'),
      ('Letters', 'm staat links en rechts: schrap m. v<sub>2</sub> = √(2 · g · h<sub>1</sub>). Waarom: eerst omvormen, dan pas getallen.'),
-     ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 · 5,0) = 9,9 m/s.')]),
+     ('Getallen', 'v<sub>2</sub> = √(2 · 9,81 N/kg · 5,0 m) = 9,905 m/s'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,905 m/s ≈ 9,9 m/s')]),
    [('Waarom hangt de snelheid onderaan niet af van de massa?', 'De massa staat aan beide kanten van m · g · h = ½ · m · v² en valt weg.'),
     ('Een bal valt van 5,0 m hoog, zonder luchtweerstand. Bereken zijn snelheid vlak boven de grond.', 'm · g · h = ½ · m · v², dus v = √(2 · g · h) = √(2 · 9,81 · 5,0) = 9,9 m/s.')],
    ([('Formule van E<sub>kin</sub>?', '½ · m · v²')], [('Halverwege de val: welke energie?', 'de helft E<sub>pot,g</sub>, de helft E<sub>kin</sub>'), ('Dubbele hoogte: dubbele snelheid?', 'nee, √2 keer', 'ja')],
@@ -364,12 +364,12 @@ C_eb = dict(delen=[
     [('Dissipatie = …', 'toegevoerd − nuttig')]),
    'Reken je met η in een formule, gebruik dan het <b>kommagetal</b>: 80 % = 0,80.')],
  uitd=[('Uitdaging · De pompcentrale van Coo', 'De pompcentrale pompt ’s nachts 1,0 · 10⁶ kg water 250 m omhoog. Overdag stroomt het terug. De turbine heeft een rendement van 85 %. Hoeveel elektrische energie levert het water overdag? Hoeveel wordt thermische energie?',
-        [('Opgeslagen', 'E<sub>pot,g</sub> = m · g · h = 1,0 · 10⁶ · 9,81 · 250 = 2,5 · 10⁹ J'), ('Nuttig', 'E<sub>elek</sub> = 0,85 · 2,5 · 10⁹ J = 2,1 · 10⁹ J'), ('Dissipatie', '2,5 · 10⁹ − 2,1 · 10⁹ = 0,4 · 10⁹ J thermisch')],
+        [('Opgeslagen', 'E<sub>pot,g</sub> = m · g · h = 1,0 · 10⁶ kg · 9,81 N/kg · 250 m = 2,5 · 10⁹ J'), ('Nuttig', 'E<sub>elek</sub> = 0,85 · 2,5 · 10⁹ J = 2,1 · 10⁹ J'), ('Dissipatie', 'E<sub>therm</sub> = 2,5 · 10⁹ J − 2,1 · 10⁹ J = 4 · 10⁸ J thermisch'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 1: 4 · 10⁸ J')],
         'Ongeveer 2,1 · 10⁹ J elektrische energie.', 'Bereken eerst de opgeslagen energie met hoofdstuk 1. Gebruik daarna het rendement. Controleer met de energiebalans.'),
        ('Uitdaging · Remmen op de fiets', 'Je fietst met 6,0 m/s (jij + fiets: 70 kg) en remt tot stilstand. Hoeveel energie wordt thermische energie in de remmen? Wat merk je daarvan?',
-        [('Begin', 'E<sub>kin</sub> = ½ · 70 · 6,0² = 1,3 · 10³ J'), ('Eind', 'E<sub>kin</sub> = 0: alles werd thermische energie'), ('Merkbaar', 'de remblokken en de velg worden warm')], '1,3 · 10³ J wordt warmte.', 'Gebruik behoud van energie.'),
+        [('Begin', 'E<sub>kin</sub> = ½ · m · v² = ½ · 70 kg · (6,0 m/s)² = 1,3 · 10³ J'), ('Eind', 'E<sub>kin</sub> = 0: alles werd thermische energie'), ('Merkbaar', 'de remblokken en de velg worden warm')], '1,3 · 10³ J wordt warmte.', 'Gebruik behoud van energie.'),
        ('Uitdaging · Twee lampen vergelijken', 'Een gloeilamp van 60 W en een ledlamp van 8,0 W geven evenveel licht. Het rendement van de gloeilamp is 5,0 %. Bereken het rendement van de ledlamp. Hoeveel energie bespaar je per uur?',
-        [('Licht', 'P<sub>nuttig</sub> = 0,050 · 60 W = 3,0 W (voor beide lampen)'), ('Rendement led', 'η = 3,0 / 8,0 · 100 % = 38 %'), ('Besparing', '(60 − 8,0) W · 3600 s = 1,9 · 10⁵ J per uur')],
+        [('Licht', 'P<sub>nuttig</sub> = 0,050 · 60 W = 3,0 W (voor beide lampen)'), ('Rendement led', 'η = 3,0 W / 8,0 W · 100 % = 38 %'), ('Besparing', '(60 W − 8,0 W) · 3600 s = 1,872 · 10⁵ J per uur'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,872 · 10⁵ J ≈ 1,9 · 10⁵ J')],
         'De ledlamp heeft een rendement van 38 % en bespaart 1,9 · 10⁵ J per uur.', None)],
  begrip=[('wet van behoud van energie', 'energie gaat niet verloren en ontstaat niet uit het niets'), ('energiebalans', 'toegevoerde energie = nuttige + niet-nuttige energie'),
          ('geïsoleerd systeem', 'wisselt geen energie en geen materie uit'), ('energiedissipatie', 'verlies aan nuttige energie, meestal als thermische energie'),
@@ -419,16 +419,16 @@ w_oef = [
  oef('opl_x', 0, 'Kelvin en graden Celsius', 'Zet om.<ol class="deelvragen" type="a"><li>25 °C</li><li>−18 °C (diepvries)</li><li>300 K</li><li>Een temperatuurstijging van 15 °C, in K</li></ol>', [
    ('a', '298 K'), ('b', '255 K'), ('c', '27 °C'), ('d', '15 K')], 'T = t + 273; een verschil is in °C en K gelijk.'),
  oef('opl_x', 0, 'Rekenen: water opwarmen', 'Je warmt 1,5 kg water op van 20 °C tot 100 °C.<ol class="deelvragen" type="a"><li>Hoeveel warmte is nodig?</li><li>Hoeveel warmte heb je nodig om evenveel ijzer even sterk op te warmen?</li></ol>', [
-   ('a', 'Q = c · m · ΔT = 4186 · 1,5 · 80 = 5,0 · 10⁵ J'), ('b', 'Q = 450 · 1,5 · 80 = 5,4 · 10⁴ J: bijna 10 keer minder')], 'Water heeft veel meer warmte nodig dan ijzer.'),
+   ('a', 'Q = c · m · ΔT = 4186 J/(kg·°C) · 1,5 kg · 80 °C = 5,0 · 10⁵ J'), ('b', 'Q = 450 J/(kg·°C) · 1,5 kg · 80 °C = 5,4 · 10⁴ J: bijna 10 keer minder'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 5,4 · 10⁴ J')], 'Water heeft veel meer warmte nodig dan ijzer.'),
  oef('opl_x', 0, 'Rekenen: een onbekende stof', 'Een blok van 0,50 kg neemt 9,0 kJ op en warmt 20 °C op. Bereken c. Welke stof kan het zijn?', [
-   ('Formule', 'c = Q / (m · ΔT)'), ('Invullen', 'c = 9000 J / (0,50 kg · 20 °C) = 900 J/(kg · °C)')], 'Het is waarschijnlijk aluminium.'),
+   ('Formule', 'c = Q / (m · ΔT)'), ('Invullen', 'c = Q / (m · ΔT) = 9000 J / (0,50 kg · 20 °C) = 900 J/(kg·°C)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,0 · 10² J/(kg·°C)')], 'Het is waarschijnlijk aluminium.'),
  oef('opl_x', 0, 'Grafiek: welk blokje heeft de grootste warmtecapaciteit?', 'Drie blokjes van 0,50 kg (A, B en C) krijgen warmte. Ze starten bij 20 °C.' + figuur(tq_graf([('#dc2626', [(0, 20), (9, 60)], 'A'), ('#2563eb', [(0, 20), (18, 60)], 'B'), ('#059669', [(0, 20), (2.6, 60)], 'C')], 20, 20, 60, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], [20, 30, 40, 50, 60]), '') + '<ol class="deelvragen" type="a"><li>Welk blokje heeft de grootste warmtecapaciteit? Welk de kleinste? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte blokje B nodig heeft om tot 60 °C op te warmen. Bereken de warmtecapaciteit van B.</li><li>Bereken de specifieke warmtecapaciteit van B. Van welk metaal is het blokje? Gebruik de tabel.</li><li>Je geeft elk blokje 2,6 kJ. Welk blokje is dan het warmst?</li></ol>', [
    ('a', 'B is het minst steil: de grootste warmtecapaciteit. C is het steilst: de kleinste.'),
    ('b', 'B: 18 kJ voor ΔT = 40 °C. C = Q / ΔT = 18 000 J / 40 °C = 450 J/°C.'),
-   ('c', 'c = C / m = 450 / 0,50 = 900 J/(kg · °C): aluminium.'),
+   ('c', 'c = C / m = 450 J/°C / 0,50 kg = 900 J/(kg·°C): aluminium.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,0 · 10² J/(kg·°C)'),
    ('d', 'C: het heeft de kleinste warmtecapaciteit en is dan al 60 °C.')], 'Steil = kleine warmtecapaciteit, vlak = grote warmtecapaciteit.'),
  oef('opl_x', 0, 'Rekenen: warmtebalans', 'Je legt een koperen blokje van 0,20 kg en 100 °C in 0,30 kg water van 20 °C, in een geïsoleerd vat. Bereken de eindtemperatuur.', [
-   ('Balans', 'Q<sub>af</sub> = Q<sub>op</sub>: 390 · 0,20 · (100 − t<sub>e</sub>) = 4186 · 0,30 · (t<sub>e</sub> − 20)'), ('Uitwerken', '7800 − 78 t<sub>e</sub> = 1256 t<sub>e</sub> − 25 116 → 1334 t<sub>e</sub> = 32 916'), ('Resultaat', 't<sub>e</sub> = 24,7 °C')],
+   ('Balans', 'Q<sub>af</sub> = Q<sub>op</sub>: 390 J/(kg·°C) · 0,20 kg · (100 °C − t<sub>e</sub>) = 4186 J/(kg·°C) · 0,30 kg · (t<sub>e</sub> − 20 °C)'), ('Uitwerken', '7800 − 78 t<sub>e</sub> = 1256 t<sub>e</sub> − 25 116 → 1334 t<sub>e</sub> = 32 916'), ('Resultaat', 't<sub>e</sub> = 24,7 °C')],
    't<sub>e</sub> ≈ 25 °C: het water verandert weinig, want c van water is groot.')]
 w_sam = '''<p><b>Temperatuur</b>: gemiddelde bewegingsenergie van de deeltjes. <b>Thermische energie</b>: totale bewegingsenergie. <b>Warmte Q</b>: energie die door een temperatuurverschil van warm naar koud gaat, tot <b>thermisch evenwicht</b>.</p>
 <p><b>Absolute nulpunt</b>: 0 K = −273 °C. T = t + 273. <b>Cohesiekracht</b>: aantrekking tussen deeltjes van dezelfde stof.</p>
@@ -445,7 +445,7 @@ C_w = dict(delen=[
    'Er stroomt geen "kou" naar binnen. Het is <b>warmte</b> die naar buiten gaat.'),
  D4('Kouder dan −273 °C kan niet: dan bewegen de deeltjes (bijna) niet meer. Vanaf daar tel je in kelvin.',
    ('Kelvin', 'Een kamer is 21 °C. Hoeveel kelvin is dat?',
-    [('Formule', 'T = t + 273, want 0 K ligt 273 graden onder 0 °C.'), ('Invullen', 'T = 21 + 273 = 294 K.'), ('Controle', 'kelvin is nooit negatief.')]),
+    [('Formule', 'T = t + 273, want 0 K ligt 273 graden onder 0 °C.'), ('Invullen', 'T = 21 °C + 273 = 294 K.'), ('Controle', 'kelvin is nooit negatief.')]),
    [('Waarom bestaan er geen negatieve temperaturen in kelvin?', '0 K is de laagst mogelijke temperatuur: de deeltjes hebben dan de kleinste bewegingsenergie.'),
     ('Waarom is een vaste stof vast?', 'De cohesiekracht tussen de deeltjes is groot: ze houden elkaar op hun plaats.')],
    ([('0 °C in kelvin?', '273 K')], [('−273 °C = …', '0 K'), ('ΔT = 5 °C in K?', '5 K', '278 K')], [('Cohesiekracht: tussen welke deeltjes?', 'deeltjes van dezelfde stof')]),
@@ -458,23 +458,23 @@ C_w = dict(delen=[
    'Bij <b>convectie</b> verplaatsen de deeltjes zich zelf. Bij <b>geleiding</b> blijven ze op hun plaats.'),
  D4('Hoeveel warmte je nodig hebt, hangt af van de soort stof (c), de massa en de temperatuurstijging.',
    ('Pasta koken', 'Hoeveel warmte heb je nodig om 2,0 kg water van 15 °C tot 100 °C op te warmen?',
-    [('Gegeven', 'c = 4186 J/(kg · °C), m = 2,0 kg, ΔT = 100 − 15 = 85 °C.'), ('Formule', 'Q = c · m · ΔT.'), ('Invullen', 'Q = 4186 · 2,0 · 85 = 7,1 · 10⁵ J.')]),
+    [('Gegeven', 'c = 4186 J/(kg·°C), m = 2,0 kg, ΔT = 100 °C − 15 °C = 85 °C.'), ('Formule', 'Q = c · m · ΔT.'), ('Invullen', 'Q = 4186 J/(kg·°C) · 2,0 kg · 85 °C = 7,116 · 10⁵ J.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 7,116 · 10⁵ J ≈ 7,1 · 10⁵ J')]),
    [('Wat betekent c = 900 J/(kg · °C) voor aluminium?', 'Je hebt 900 J nodig om 1 kg aluminium 1 °C op te warmen.'), ('Bereken de warmte die nodig is om 2,0 kg water van 20 °C tot 70 °C op te warmen (c = 4186 J/(kg · °C)).', 'Q = c · m · ΔT = 4186 · 2,0 · 50 = 4,2 · 10⁵ J.')],
    ([('Eenheid van warmte?', 'joule (J)')], [('Dubbele massa: hoeveel warmte?', 'dubbel'), ('C = …', 'c · m')], [('Welke stof warmt het traagst op: water of ijzer?', 'water')]),
    '<b>c</b> hoort bij een <b>stof</b>, <b>C</b> bij een <b>voorwerp</b>.'),
  D4('In een geïsoleerd systeem gaat geen warmte verloren: wat het warme voorwerp afgeeft, neemt het koude op.',
    ('Thee afkoelen', 'Je giet 0,20 kg thee van 90 °C bij 0,10 kg water van 15 °C. Wat is de eindtemperatuur? (c thee = c water)',
-    [('Balans', 'Q<sub>af</sub> = Q<sub>op</sub>, want het systeem is geïsoleerd.'), ('Invullen', '4186 · 0,20 · (90 − t<sub>e</sub>) = 4186 · 0,10 · (t<sub>e</sub> − 15). c valt weg.'), ('Oplossen', '18 − 0,20 t<sub>e</sub> = 0,10 t<sub>e</sub> − 1,5 → t<sub>e</sub> = 65 °C.')]),
+    [('Balans', 'Q<sub>af</sub> = Q<sub>op</sub>, want het systeem is geïsoleerd.'), ('Invullen', '4186 J/(kg·°C) · 0,20 kg · (90 °C − t<sub>e</sub>) = 4186 J/(kg·°C) · 0,10 kg · (t<sub>e</sub> − 15 °C). c valt weg.'), ('Oplossen', '18 − 0,20 t<sub>e</sub> = 0,10 t<sub>e</sub> − 1,5 → t<sub>e</sub> = 65 °C.')]),
    [('Waarom ligt de eindtemperatuur altijd tussen de twee begintemperaturen?', 'Het warme voorwerp koelt af, het koude warmt op, tot ze even warm zijn.'), ('Je mengt in een geïsoleerd vat 1,0 kg water van 80 °C met 1,0 kg water van 20 °C. Bereken de eindtemperatuur.', 'Q<sub>af</sub> = Q<sub>op</sub>: 4186 · 1,0 · (80 − T) = 4186 · 1,0 · (T − 20), dus T = 50 °C.')],
    ([('Behoud van energie: wat betekent het?', 'energie gaat niet verloren')], [('Q<sub>af</sub> = …', 'Q<sub>op</sub>'), ('Eindtemperatuur 120 °C bij 90 °C en 15 °C?', 'onmogelijk')], [('Wie staat warmte af?', 'het warme voorwerp')]),
    'Schrijf het verschil zo dat het <b>positief</b> is: (t<sub>1</sub> − t<sub>e</sub>) voor het warme, (t<sub>e</sub> − t<sub>2</sub>) voor het koude voorwerp.')],
  uitd=[('Uitdaging · De douche', 'Je douchet 5 minuten. Er stroomt 40 kg water door, van 10 °C tot 40 °C. Een elektrische boiler heeft een rendement van 90 %. Hoeveel elektrische energie gebruikt hij? Hoe lang moet een waterkoker van 2000 W werken om evenveel energie te gebruiken?',
-        [('Warmte', 'Q = 4186 · 40 · 30 = 5,0 · 10⁶ J'), ('Elektrisch', 'E = 5,0 · 10⁶ / 0,90 = 5,6 · 10⁶ J'), ('Waterkoker', 'Δt = E / P = 5,6 · 10⁶ / 2000 = 2,8 · 10³ s ≈ 47 min')],
+        [('Warmte', 'Q = 4186 J/(kg·°C) · 40 kg · 30 °C = 5,0 · 10⁶ J'), ('Elektrisch', 'E = Q / η = 5,0 · 10⁶ J / 0,90 = 5,6 · 10⁶ J'), ('Waterkoker', 'Δt = E / P = 5,6 · 10⁶ J / 2000 W = 2800 s ≈ 47 min'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,8 · 10³ s')],
         'Eén douche ≈ 47 minuten waterkoker.', 'Bereken eerst de warmte met Q = c · m · ΔT. Gebruik dan het rendement (thema 2) en tot slot P = E / Δt.'),
        ('Uitdaging · Het zeeklimaat', 'In de zomer is het aan zee overdag koeler dan in het binnenland, en ’s nachts minder koud. Leg uit met de specifieke warmtecapaciteit van water en van zand (830 J/(kg · °C)).',
         [('Overdag', 'water heeft een veel grotere c: het warmt trager op dan het land en koelt de lucht.'), ('’s Nachts', 'het water koelt traag af en geeft warmte aan de lucht.')], 'Zee dempt de temperatuurschommelingen.', 'Vergelijk de c-waarden.'),
        ('Uitdaging · Een onbekend metaal', 'Een metalen blokje van 0,10 kg en 95 °C komt in 0,20 kg water van 20 °C in een geïsoleerd vat. De eindtemperatuur is 23 °C. Bereken c van het metaal. Welk metaal is het?',
-        [('Opgenomen', 'Q<sub>op</sub> = 4186 · 0,20 · 3 = 2,5 · 10³ J'), ('Afgestaan', 'c · 0,10 · 72 = 2,5 · 10³ J'), ('c', 'c = 2,5 · 10³ / 7,2 = 3,5 · 10² J/(kg · °C), het dichtst bij koper (390)')],
+        [('Opgenomen', 'Q<sub>op</sub> = 4186 J/(kg·°C) · 0,20 kg · 3 °C = 2,5 · 10³ J'), ('Afgestaan', 'c · 0,10 kg · 72 °C = 2,5 · 10³ J'), ('c', 'c = 2,5 · 10³ J / 7,2 kg·°C = 347,2 J/(kg·°C), het dichtst bij koper (390)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 347,2 J/(kg·°C) ≈ 3,5 · 10² J/(kg·°C)')],
         'Waarschijnlijk koper.', None)],
  begrip=[('temperatuur', 'maat voor de gemiddelde bewegingsenergie van de deeltjes'), ('thermische energie', 'totale bewegingsenergie van alle deeltjes'), ('warmte Q', 'energie die door een temperatuurverschil overgaat'),
          ('thermisch evenwicht', 'gelijke temperatuur; geen warmte meer'), ('absolute nulpunt', '0 K = −273 °C'), ('absolute temperatuur T', 'temperatuur in kelvin'),
@@ -509,7 +509,7 @@ f_oef = [
  oef('opl_x', 0, 'Grafiek: welke stof heeft de grootste smeltwarmte?', 'Je warmt 0,20 kg van stof A en 0,20 kg van stof B gelijkmatig op.' + figuur(tq_graf([('#dc2626', [(0, 20), (5, 80), (17, 80), (23, 110)], 'A'), ('#2563eb', [(0, 10), (3, 50), (27, 50), (30, 90)], 'B')], 30, 0, 110, [0, 5, 10, 15, 20, 25, 30], [0, 20, 40, 60, 80, 100]), '') + '<ol class="deelvragen" type="a"><li>Wat is het smeltpunt van A en van B?</li><li>Welke stof heeft de grootste smeltwarmte? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte A nodig heeft om te smelten. Bereken de smeltwarmte van A.</li><li>Heeft vloeibare stof A een grotere of een kleinere specifieke warmtecapaciteit dan vaste stof A? Leg uit.</li></ol>', [
    ('a', 'A: 80 °C, B: 50 °C (de hoogte van het horizontale stuk).'),
    ('b', 'B: het horizontale stuk is langer (24 kJ tegen 12 kJ) bij dezelfde massa.'),
-   ('c', 'Q = 17 kJ − 5 kJ = 12 kJ. L<sub>s</sub> = Q / m = 12 000 J / 0,20 kg = 6,0 · 10⁴ J/kg.'),
+   ('c', 'Q = 17 kJ − 5 kJ = 12 kJ. L<sub>s</sub> = Q / m = 12 000 J / 0,20 kg = 6 · 10⁴ J/kg.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 6,0 · 10⁴ J/kg'),
    ('d', 'groter: na het smelten is de lijn minder steil (6 kJ voor 30 °C, tegen 5 kJ voor 60 °C ervoor). Er is meer warmte per graad nodig.')], 'Horizontaal stuk: hoogte = smeltpunt, lengte = smeltwarmte.'),
  oef_fig('opl_x', 0, 'Tekenen: van ijsblok tot ijs op de ruit', 'Een ijsblok smelt in een pan. Het water verdampt. In de winter wordt waterdamp in de lucht meteen een laagje ijs op een koude autoruit, zonder dat er eerst water was. Schrijf boven elke pijl de naam van de faseovergang. Schrijf eronder of de stof warmte opneemt of afstaat.', f_keten(False),
    [('1', 'vast → vloeibaar: smelten, de stof neemt warmte op'), ('2', 'vloeibaar → gas: verdampen, neemt warmte op'), ('3', 'gas → vast, zonder vloeistof ertussen: desublimeren, de stof staat warmte af aan de koude ruit')],
@@ -517,11 +517,11 @@ f_oef = [
  oef('opl_x', 0, 'Welke faseovergang?', '<ol class="deelvragen" type="a"><li>Je komt in de winter binnen en je bril wordt nat en wazig.</li><li>In de winter zit er een laagje ijs op de autoruit, zonder dat het geregend heeft.</li><li>Een plas droogt op.</li><li>Kaarsvet wordt hard.</li><li>Droog ijs (vast CO₂) verdwijnt zonder vloeistof.</li></ol>', [
    ('a', 'condenseren'), ('b', 'desublimeren'), ('c', 'verdampen'), ('d', 'stollen'), ('e', 'sublimeren')], 'Kijk van welke toestand naar welke toestand.'),
  oef('opl_x', 0, 'Rekenen: ijs smelten', 'Hoeveel warmte heb je nodig om 250 g ijs van 0 °C te smelten? En om daarna het water tot 20 °C op te warmen?', [
-   ('Smelten', 'Q = m · L<sub>s</sub> = 0,250 · 334 000 = 8,35 · 10⁴ J'), ('Opwarmen', 'Q = 4186 · 0,250 · 20 = 2,09 · 10⁴ J'), ('Samen', '1,04 · 10⁵ J')], 'Smelten kost 4 keer meer dan opwarmen tot 20 °C.'),
+   ('Smelten', 'Q = m · L<sub>s</sub> = 0,250 kg · 334 000 J/kg = 8,35 · 10⁴ J'), ('Opwarmen', 'Q = 4186 J/(kg·°C) · 0,250 kg · 20 °C = 2,093 · 10⁴ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,093 · 10⁴ J ≈ 2,1 · 10⁴ J'), ('Samen', '1,04 · 10⁵ J')], 'Smelten kost 4 keer meer dan opwarmen tot 20 °C.'),
  oef('opl_x', 0, 'Rekenen: water verdampen', 'Een waterkoker brengt 0,50 kg water op 100 °C. Hoeveel energie extra is nodig om al het water te laten verdampen?', [
-   ('Formule', 'Q = m · L<sub>v</sub>'), ('Invullen', 'Q = 0,50 · 2 257 000 = 1,1 · 10⁶ J')], 'Q = 1,1 · 10⁶ J.'),
+   ('Formule', 'Q = m · L<sub>v</sub>'), ('Invullen', 'Q = m · L<sub>v</sub> = 0,50 kg · 2 257 000 J/kg = 1,129 · 10⁶ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,129 · 10⁶ J ≈ 1,1 · 10⁶ J')], 'Q = 1,1 · 10⁶ J.'),
  oef('opl_x', 0, 'Rekenen: ijsblokjes in je drankje', 'Je doet 40 g ijs van 0 °C in 0,30 kg cola van 25 °C (c = c water). Al het ijs smelt. Bereken de eindtemperatuur.', [
-   ('Balans', '4186 · 0,30 · (25 − t<sub>e</sub>) = 0,040 · 334 000 + 4186 · 0,040 · t<sub>e</sub>'), ('Uitwerken', '31 395 − 1256 t<sub>e</sub> = 13 360 + 167 t<sub>e</sub>'), ('Resultaat', 't<sub>e</sub> = 18 035 / 1423 = 12,7 °C')], 't<sub>e</sub> ≈ 13 °C.')]
+   ('Balans', '4186 J/(kg·°C) · 0,30 kg · (25 °C − t<sub>e</sub>) = 0,040 kg · 334 000 J/kg + 4186 J/(kg·°C) · 0,040 kg · t<sub>e</sub>'), ('Uitwerken', '31 395 − 1256 t<sub>e</sub> = 13 360 + 167 t<sub>e</sub>'), ('Resultaat', 't<sub>e</sub> = 18 035 / 1423 = 12,7 °C')], 't<sub>e</sub> ≈ 13 °C.')]
 f_sam = '''<p><b>Merkbare warmte</b>: de temperatuur verandert. <b>Latente warmte</b>: een faseovergang, de temperatuur blijft gelijk; de afstand tussen de deeltjes verandert.</p>
 <p>Warmte opnemen: <b>smelten</b>, <b>verdampen</b>, <b>sublimeren</b>. Warmte afstaan: <b>stollen</b>, <b>condenseren</b>, <b>desublimeren</b>. Op een T(Q)-grafiek: horizontaal stuk = faseovergang.</p>
 <p><b>Q = m · L</b>. Water: L<sub>s</sub> = 334 kJ/kg, L<sub>v</sub> = 2257 kJ/kg. Warmtebalans: tel de latente warmte mee.</p>'''
@@ -540,7 +540,7 @@ C_f = dict(delen=[
    '<b>Verdampen</b> neemt warmte op, ook al voelt het koud aan. Je voelt koude omdat de warmte uit je huid gaat.'),
  D4('Bij een warmtebalans met ijs tel je twee dingen: de warmte om het ijs te smelten en de warmte om het smeltwater op te warmen.',
    ('IJs in water', '20 g ijs van 0 °C in 0,20 kg water van 30 °C. Smelt al het ijs?',
-    [('Smelten kost', 'Q = 0,020 · 334 000 = 6680 J.'), ('Water kan geven tot 0 °C', 'Q = 4186 · 0,20 · 30 = 25 116 J.'), ('Besluit', '25 116 J > 6680 J: al het ijs smelt, en de eindtemperatuur ligt boven 0 °C.')]),
+    [('Smelten kost', 'Q = 0,020 kg · 334 000 J/kg = 6680 J.'), ('Water kan geven tot 0 °C', 'Q = 4186 J/(kg·°C) · 0,20 kg · 30 °C = 25 116 J.'), ('Besluit', '25 116 J > 6680 J: al het ijs smelt, en de eindtemperatuur ligt boven 0 °C.')]),
    [('Waarom kijk je eerst of al het ijs kan smelten?', 'Is er niet genoeg warmte, dan blijft er ijs over en is de eindtemperatuur 0 °C.'), ('Welke twee termen staan bij Q<sub>op</sub> van het ijs?', 'm · L<sub>s</sub> (smelten) en c · m · (t<sub>e</sub> − 0) (opwarmen).')],
    ([('Formule latente warmte?', 'Q = m · L')], [('L<sub>s</sub> van water?', '334 kJ/kg'), ('Te weinig warmte: t<sub>e</sub> = ?', '0 °C')], [('Warmtebalans = …', 'Q<sub>af</sub> = Q<sub>op</sub>')]),
    'Vergeet het <b>opwarmen van het smeltwater</b> niet: na het smelten is het ijs water van 0 °C.')],
@@ -548,7 +548,7 @@ C_f = dict(delen=[
         [('Nodig', '0,200 · 334 000 = 66 800 J om alles te smelten'), ('Beschikbaar', '4186 · 0,10 · 40 = 16 744 J tot 0 °C'), ('Gesmolten', 'm = 16 744 / 334 000 = 0,050 kg = 50 g; t<sub>e</sub> = 0 °C')],
         '50 g ijs smelt, de eindtemperatuur is 0 °C.', 'Vergelijk eerst de warmte die het water kan geven met de warmte die nodig is om al het ijs te smelten. Beslis dan welke formule je gebruikt.'),
        ('Uitdaging · Stoom of kokend water?', 'Bereken hoeveel warmte 10 g kokend water (100 °C) afgeeft als het afkoelt tot 37 °C op je huid. Doe hetzelfde voor 10 g stoom van 100 °C. Leg het verschil uit.',
-        [('Water', '4186 · 0,010 · 63 = 2,6 · 10³ J'), ('Stoom', '0,010 · 2 257 000 + 2,6 · 10³ = 2,5 · 10⁴ J'), ('Verschil', 'stoom geeft eerst zijn latente warmte af bij het condenseren: bijna 10 keer meer')],
+        [('Water', '4186 J/(kg·°C) · 0,010 kg · 63 °C = 2,6 · 10³ J'), ('Stoom', '0,010 kg · 2 257 000 J/kg + 2,6 · 10³ J = 2,517 · 10⁴ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,517 · 10⁴ J ≈ 2,5 · 10⁴ J'), ('Verschil', 'stoom geeft eerst zijn latente warmte af bij het condenseren: bijna 10 keer meer')],
         'Stoom geeft 10 keer meer warmte af.', 'Denk aan condenseren.'),
        ('Uitdaging · Een grafiek lezen', 'Een stof wordt gelijkmatig opgewarmd. De grafiek heeft een horizontaal stuk bij 80 °C en een tweede bij 218 °C. Het eerste stuk is korter dan het tweede. Wat gebeurt er op elk stuk? Welke latente warmte is het grootst?',
         [('80 °C', 'smelten: dat is het smeltpunt'), ('218 °C', 'verdampen: het kookpunt'), ('Grootst', 'het langste stuk kost de meeste warmte: de latente warmte van verdampen')], 'Verdampen kost meer energie dan smelten.', None)],
@@ -562,6 +562,20 @@ g_doelen = ['de gaswet bij <b>constante temperatuur</b>, bij <b>constant volume<
             'de <b>algemene gaswet</b> en de <b>ideale gaswet</b> gebruiken en omvormen;', 'het <b>molair volume</b> afleiden in normomstandigheden;', 'verschijnselen uit het dagelijks leven verklaren met het deeltjesmodel.']
 g_vk = VKh('<b>Druk</b>: p = F / A, in Pa (thema 1). 1 bar = 10⁵ Pa.', '<b>Absolute temperatuur</b>: T = t + 273 (hoofdstuk 1).', 'Volume omzetten: 1 m³ = 1000 dm³ = 1000 L.',
            'Recht en omgekeerd evenredig verband.')
+
+def phet_onderzoek(titel, url, knop, vraag, voorspel, variabelen, stappen, noteer, besluit):
+    """onderzoeksfiche met een PhET-simulatie: vraag, voorspelling, variabelen, werkwijze, noteren; het besluit alleen voor de leerkracht"""
+    var = ''.join(f'<li><b>{k}</b>: {v}</li>' for k, v in variabelen)
+    st = ''.join(f'<li>{x}</li>' for x in stappen)
+    return (f'<div style="border:2px solid #0f766e;border-radius:12px;padding:12px 16px;margin:14px 0;background:#f0fdfa">'
+            f'<div style="font-weight:800;color:#0f766e;margin-bottom:6px">🔬 Onderzoek met PhET · {titel}</div>'
+            f'<p><b>Onderzoeksvraag.</b> {vraag}</p><p><b>Voorspel eerst.</b> {voorspel}</p>'
+            f'<ul>{var}</ul><p><b>Werkwijze</b></p><ol>{st}</ol>'
+            f'<p>✍ <b>Noteer in je schrift:</b> {noteer}</p>'
+            f'<p><a href="{url}" target="_blank" rel="noopener" style="display:inline-block;border:1.5px solid #0f766e;border-radius:8px;padding:6px 12px;color:#0f766e;font-weight:700;text-decoration:none">▶ {knop}</a></p></div>'
+            f'<div class="edi"><div class="kop">Verwacht resultaat (alleen voor de leerkracht)</div>{besluit}</div>')
+CCK = 'https://phet.colorado.edu/nl/simulations/circuit-construction-kit-dc'
+GAS = 'https://phet.colorado.edu/nl/simulations/gas-properties'
 g1 = f'''<p>Een gas bestaat uit deeltjes die tegen de wand botsen. Hoe vaker en hoe harder ze botsen, hoe groter de kracht op de wand, en dus de druk.</p>
 {ttabel(['Constant', 'Wet', 'Verband', 'Deeltjesmodel'], [
   ['<b>T</b> (temperatuur)', '<span style="white-space:nowrap">p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub></span>', 'p en V omgekeerd evenredig', 'kleiner volume → de deeltjes botsen vaker tegen de wand'],
@@ -574,7 +588,14 @@ g1 = f'''<p>Een gas bestaat uit deeltjes die tegen de wand botsen. Hoe vaker en 
 <p>Vaak staan twee grafieken op één figuur. Schrijf de wet dan zo, dat je ziet wat <b>vast</b> blijft op één grafiek.</p>
 {grafieken2(tq_graf([('#2563eb', [(6, 0.333), (5, 0.4), (4, 0.5), (3, 0.667), (2.5, 0.8), (2, 1.0), (1.5, 1.333), (1.25, 1.6), (1, 2.0), (0.8, 2.5), (0.7, 2.857), (0.6, 3.333), (0.5, 4.0)], 'T₁'), ('#dc2626', [(6, 0.667), (5, 0.8), (4, 1.0), (3, 1.333), (2.5, 1.6), (2, 2.0), (1.5, 2.667), (1.25, 3.2), (1, 4.0), (0.8, 5.0), (0.7, 5.714), (0.6, 6.667), (0.5, 8.0)], 'T₂')], 6, 0, 8, [0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8], 'V (L)', 'p (10⁵ Pa)'), tq_graf([('#2563eb', [(0, 0), (400, 4)], 'V₁'), ('#dc2626', [(0, 0), (400, 8)], 'V₂')], 450, 0, 8, [0, 100, 200, 300, 400], [0, 2, 4, 6, 8], 'T (K)', 'p (10⁵ Pa)'))}
 {kader('Zo lees je de grafieken', '<p><b>p(V) bij constante temperatuur</b>: p · V = n · R · T. Op één kromme is p · V overal even groot. Bij een <b>hogere temperatuur</b> is p · V groter: de kromme ligt <b>verder van de assen</b>. Links: T₂ is hoger dan T₁.</p><p><b>p(T) bij constant volume</b>: p = (n · R / V) · T. Dat is een rechte door de oorsprong. Hoe <b>kleiner het volume</b>, hoe <b>steiler</b> de rechte. Rechts: V₂ is kleiner dan V₁.</p><p><b>V(T) bij constante druk</b>: V = (n · R / p) · T. Hoe <b>kleiner de druk</b>, hoe steiler de rechte.</p><p>Meer gas (grotere n) werkt zoals een hogere temperatuur: p · V wordt groter.</p>')}
-{tool('warmte-gassen.html#g1', 'Duw de zuiger in en warm het gas op in de tool')}'''
+{tool('warmte-gassen.html#g1', 'Duw de zuiger in en warm het gas op in de tool')}
+{phet_onderzoek('de wet van Boyle', GAS, 'Open de PhET-simulatie Eigenschappen van gassen',
+  'Hoe hangt de druk van een gas af van het volume, als de temperatuur gelijk blijft?',
+  'Wat gebeurt er met de druk als je het volume halveert? Schrijf je voorspelling op.',
+  [('Verander', 'het volume (schuif de wand van de doos)'), ('Meet', 'de druk'), ('Hou gelijk', 'de temperatuur en het aantal deeltjes: kies bij <i>Constante parameter</i> de temperatuur')],
+  ['Kies het scherm <i>Ideaal</i>. Pomp ongeveer 100 deeltjes in de doos.', 'Zet de breedte aan, zodat je het volume kan aflezen.', 'Lees de druk af bij 5 verschillende breedtes. Wacht telkens tot de druk niet meer verandert.', 'Bereken telkens p · V.'],
+  'een tabel met V, p en p · V. Klopt je voorspelling? Wat blijft er gelijk?',
+  '<p>Halveer je het volume, dan verdubbelt de druk. Het product p · V blijft (ongeveer) gelijk: p en V zijn <b>omgekeerd evenredig</b>. De deeltjes botsen vaker tegen de wand, omdat ze minder ruimte hebben. Typische fout: de temperatuur niet constant houden.</p>')}'''
 g2 = f'''{kader('Algemene gaswet', '<p>Voor een vaste hoeveelheid gas: p<sub>1</sub> · V<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> / T<sub>2</sub></p><p>p, V en T zijn de <b>toestandsgrootheden</b>.</p>')}
 {kader('Ideale gaswet', '<p>p · V = n · R · T&emsp;&emsp;R = 8,31 J/(mol · K)</p><p>p in Pa, V in m³, n (stofhoeveelheid) in mol, T in K.</p><p>Omvormen: p = n · R · T / V&emsp;&emsp;V = n · R · T / p&emsp;&emsp;n = p · V / (R · T)&emsp;&emsp;T = p · V / (n · R)</p>')}
 {kader('Ideaal en reëel gas', '<p>Een <b>ideaal gas</b> is een model: de deeltjes hebben geen eigen volume en trekken elkaar niet aan. Het kan dus nooit condenseren. Een <b>reëel gas</b> condenseert bij lage temperatuur of hoge druk, want dan trekken de deeltjes elkaar wel aan.</p>')}
@@ -582,7 +603,7 @@ g2 = f'''{kader('Algemene gaswet', '<p>Voor een vaste hoeveelheid gas: p<sub>1</
 {tool('warmte-gassen.html#g4', 'Reken met de ideale gaswet in de tool')}'''
 g_oef = [
  oef_fig('opl_x', 0, 'Tekenen: de kracht van het gas op de zuiger', 'In een cilinder zit gas met een druk van 1,2 · 10⁵ Pa. De zuiger heeft een oppervlakte van 1,0 · 10⁻³ m².<ol class="deelvragen" type="a"><li>Bereken de kracht van het gas op de zuiger.</li><li>Teken die kracht. Schaal: 1 hokje ≙ 20 N. Begin in de stip.</li><li>Teken in de doos hoe de deeltjes zitten als je het volume halveert bij constante temperatuur. Hoe groot wordt de druk?</li></ol>', f_zuiger(False),
-   [('a', 'F = p · A = 1,2 · 10⁵ · 1,0 · 10⁻³ = 120 N'), ('b', '120 N : 20 N = 6 hokjes, naar rechts, vanuit de stip op de zuiger'), ('c', 'evenveel deeltjes in de halve ruimte; p<sub>2</sub> = 2,4 · 10⁵ Pa')],
+   [('a', 'F = p · A = 1,2 · 10⁵ Pa · 1,0 · 10⁻³ m² = 120 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,2 · 10² N'), ('b', '120 N : 20 N = 6 hokjes, naar rechts, vanuit de stip op de zuiger'), ('c', 'evenveel deeltjes in de halve ruimte; p<sub>2</sub> = 2,4 · 10⁵ Pa')],
    'Het gas duwt met 120 N op de zuiger.', f_zuiger(True)),
  oef_opl('Tekenen: deeltjesmodel bij opwarmen', 'Een gesloten fles met lucht wordt opgewarmd in de zon. Teken de deeltjes vóór en na het opwarmen, met snelheidspijlen. Leg uit waarom de druk stijgt.',
    [('Vóór', 'deeltjes met korte pijlen'), ('Na', 'evenveel deeltjes, op dezelfde ruimte, met langere pijlen'), ('Druk', 'de deeltjes botsen vaker en harder tegen de wand')], 'V constant: p stijgt met T.',
@@ -591,12 +612,12 @@ g_oef = [
                  for x0, L in ((20, 18), (320, 40)) for (x, y, a) in [(x0 + 40, 50, 0.3), (x0 + 120, 60, 2.5), (x0 + 190, 50, 1.9), (x0 + 60, 120, -1.2), (x0 + 130, 130, 0.9), (x0 + 200, 140, 3.6)])
        + t(140, 200, 'vóór', INK, size=13) + t(440, 200, 'na opwarmen', INK, size=13), 580, 210)),
  oef('opl_x', 0, 'Constante temperatuur', 'Een fietspomp bevat 0,50 L lucht bij 1,0 · 10⁵ Pa. Je duwt de zuiger in tot 0,20 L. De temperatuur blijft gelijk. Bereken de druk.', [
-   ('Wet', 'p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> → p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / V<sub>2</sub>'), ('Invullen', 'p<sub>2</sub> = 1,0 · 10⁵ · 0,50 / 0,20 = 2,5 · 10⁵ Pa')], 'p<sub>2</sub> = 2,5 · 10⁵ Pa (V mag in L, want het valt weg).'),
+   ('Wet', 'p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> → p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / V<sub>2</sub>'), ('Invullen', 'p<sub>2</sub> = 1,0 · 10⁵ Pa · 0,50 L / 0,20 L = 2,5 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,5 · 10⁵ Pa')], 'p<sub>2</sub> = 2,5 · 10⁵ Pa (V mag in L, want het valt weg).'),
  oef('opl_x', 0, 'Constant volume', 'Een spuitbus heeft bij 20 °C een druk van 3,0 · 10⁵ Pa. Iemand gooit hem in een vuur: 400 °C. Bereken de druk. Waarom staat er "niet verbranden" op?', [
-   ('Kelvin', 'T<sub>1</sub> = 293 K, T<sub>2</sub> = 673 K'), ('Wet', 'p<sub>2</sub> = p<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub> = 3,0 · 10⁵ · 673 / 293 = 6,9 · 10⁵ Pa'), ('Gevaar', 'de druk verdubbelt meer dan: de bus kan ontploffen')],
+   ('Kelvin', 'T<sub>1</sub> = 293 K, T<sub>2</sub> = 673 K'), ('Wet', 'p<sub>2</sub> = p<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub> = 3,0 · 10⁵ Pa · 673 K / 293 K = 6,891 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 6,891 · 10⁵ Pa ≈ 6,9 · 10⁵ Pa'), ('Gevaar', 'de druk verdubbelt meer dan: de bus kan ontploffen')],
    'p<sub>2</sub> = 6,9 · 10⁵ Pa.'),
  oef('opl_x', 0, 'Constante druk', 'Een ballon heeft bij 22 °C een volume van 3,0 L. Je legt hem in de diepvries (−18 °C). Bereken het nieuwe volume.', [
-   ('Kelvin', 'T<sub>1</sub> = 295 K, T<sub>2</sub> = 255 K'), ('Wet', 'V<sub>2</sub> = V<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub> = 3,0 · 255 / 295 = 2,6 L')], 'De ballon krimpt tot 2,6 L.'),
+   ('Kelvin', 'T<sub>1</sub> = 295 K, T<sub>2</sub> = 255 K'), ('Wet', 'V<sub>2</sub> = V<sub>1</sub> · T<sub>2</sub> / T<sub>1</sub> = 3,0 L · 255 K / 295 K = 2,593 L'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,593 L ≈ 2,6 L')], 'De ballon krimpt tot 2,6 L.'),
  oef('opl_x', 0, 'Grafiek: welke kromme hoort bij de hoogste temperatuur?', 'Je ziet p(V) van dezelfde hoeveelheid gas bij twee temperaturen.' + figuur(tq_graf([('#2563eb', [(6, 0.667), (5, 0.8), (4, 1.0), (3, 1.333), (2.5, 1.6), (2, 2.0), (1.5, 2.667), (1.25, 3.2), (1, 4.0), (0.8, 5.0), (0.7, 5.714), (0.6, 6.667), (0.5, 8.0)], 'A'), ('#dc2626', [(6, 1.0), (5, 1.2), (4, 1.5), (3, 2.0), (2.5, 2.4), (2, 3.0), (1.5, 4.0), (1.25, 4.8), (1, 6.0), (0.8, 7.5)], 'B')], 6, 0, 8, [0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8], 'V (L)', 'p (10⁵ Pa)'), '') + '<ol class="deelvragen" type="a"><li>Lees bij elke kromme twee punten af. Bereken telkens p · V. Wat stel je vast?</li><li>Bij welke kromme is de temperatuur het hoogst? Leg uit.</li><li>Kromme A hoort bij 300 K. Bereken de temperatuur van kromme B.</li></ol>', [
    ('a', 'A: (2 L; 2 · 10⁵ Pa) en (4 L; 1 · 10⁵ Pa) → het product p · V is 4 (10⁵ Pa · L). B: (2 L; 3 · 10⁵ Pa) en (3 L; 2 · 10⁵ Pa) → het product p · V is 6. Op één kromme is p · V constant.'),
    ('b', 'B: p · V = n · R · T is groter, en n is gelijk. B ligt verder van de assen.'),
@@ -607,30 +628,30 @@ g_oef = [
    ('c', 'bij 400 K: 3 · 10⁵ Pa tegen 6 · 10⁵ Pa. p is omgekeerd evenredig met V: V<sub>1</sub> = 2 · V<sub>2</sub>.'),
    ('d', 'steiler: p = (n · R / V) · T, dus dubbele n geeft een dubbele helling.')], 'Bij constant volume: kleiner volume of meer gas = steilere rechte.'),
  oef('opl_x', 0, 'Ideale gaswet', 'Hoeveel mol lucht zit er in een klaslokaal van 200 m³ bij 20 °C en 1,0 · 10⁵ Pa?', [
-   ('Formule', 'n = p · V / (R · T)'), ('Invullen', 'n = 1,0 · 10⁵ · 200 / (8,31 · 293) = 8,2 · 10³ mol')], 'Ongeveer 8,2 · 10³ mol lucht.')]
+   ('Formule', 'n = p · V / (R · T)'), ('Invullen', 'n = p · V / (R · T) = 1,0 · 10⁵ Pa · 200 m³ / (8,31 J/(mol·K) · 293 K) = 8214 mol'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8214 mol ≈ 8,2 · 10³ mol')], 'Ongeveer 8,2 · 10³ mol lucht.')]
 g_sam = '''<p>T constant: <b>p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub></b> (omgekeerd evenredig). V constant: <b>p<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> / T<sub>2</sub></b>. p constant: <b>V<sub>1</sub> / T<sub>1</sub> = V<sub>2</sub> / T<sub>2</sub></b>. T altijd in kelvin.</p>
 <p><b>Algemene gaswet</b>: p<sub>1</sub> · V<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> / T<sub>2</sub>. <b>Ideale gaswet</b>: p · V = n · R · T, R = 8,31 J/(mol · K).</p>
 <p><b>Ideaal gas</b>: model, deeltjes zonder volume en zonder aantrekking, condenseert nooit. <b>Reëel gas</b> condenseert. <b>Molair volume</b> in normomstandigheden: 22,4 L/mol.</p>'''
 C_g = dict(delen=[
  D4('Een gas duwt op de wand doordat de deeltjes ertegen botsen. Kleiner volume of hogere temperatuur betekent meer botsingen, dus een grotere druk.',
    ('Een fietsband in de zon', 'Een fietsband staat op 3,0 · 10⁵ Pa bij 17 °C. In de zon wordt hij 47 °C. Hoe groot wordt de druk (het volume blijft gelijk)?',
-    [('Welke wet?', 'V constant: p<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> / T<sub>2</sub>.'), ('Kelvin', 'T<sub>1</sub> = 290 K, T<sub>2</sub> = 320 K, want de wet werkt alleen in kelvin.'), ('Rekenen', 'p<sub>2</sub> = 3,0 · 10⁵ · 320 / 290 = 3,3 · 10⁵ Pa.')]),
+    [('Welke wet?', 'V constant: p<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> / T<sub>2</sub>.'), ('Kelvin', 'T<sub>1</sub> = 290 K, T<sub>2</sub> = 320 K, want de wet werkt alleen in kelvin.'), ('Rekenen', 'p<sub>2</sub> = 3,0 · 10⁵ Pa · 320 K / 290 K = 3,31 · 10⁵ Pa.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,31 · 10⁵ Pa ≈ 3,3 · 10⁵ Pa')]),
    [('Waarom moet T in kelvin?', 'p en T zijn alleen recht evenredig vanaf het absolute nulpunt. In °C kan je delen door 0 of door een negatief getal.'), ('Een gas heeft bij constante temperatuur een volume van 6,0 L en een druk van 1,0 · 10⁵ Pa. Je drukt het samen tot 2,0 L. Bereken de nieuwe druk.', 'p<sub>1</sub> · V<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub>, dus p<sub>2</sub> = 1,0 · 10⁵ · 6,0 / 2,0 = 3,0 · 10⁵ Pa.')],
    ([('Formule van druk?', 'p = F / A')], [('Volume halveren bij constante T: druk?', 'verdubbelt'), ('20 °C in K?', '293 K')], [('p en V: recht of omgekeerd evenredig?', 'omgekeerd')]),
    'Reken <b>altijd in kelvin</b>. Bij 20 °C → 40 °C verdubbelt de druk <b>niet</b>: 293 K → 313 K.'),
  D4('De algemene gaswet combineert de drie wetten. De ideale gaswet verbindt ook het aantal mol.',
    ('Een gasfles', 'Een fles van 0,010 m³ bevat helium bij 2,0 · 10⁶ Pa en 20 °C. Hoeveel mol helium zit erin?',
-    [('Formule', 'p · V = n · R · T → n = p · V / (R · T).'), ('SI', 'p in Pa, V in m³, T = 293 K.'), ('Rekenen', 'n = 2,0 · 10⁶ · 0,010 / (8,31 · 293) = 8,2 mol.')]),
+    [('Formule', 'p · V = n · R · T → n = p · V / (R · T).'), ('SI', 'p in Pa, V in m³, T = 293 K.'), ('Rekenen', 'n = 2,0 · 10⁶ Pa · 0,010 m³ / (8,31 J/(mol·K) · 293 K) = 8,214 mol.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8,214 mol ≈ 8,2 mol')]),
    [('Waarom kan een ideaal gas niet condenseren?', 'De deeltjes trekken elkaar niet aan in het model.'), ('Bereken het volume van 2,0 mol gas bij 0 °C en 1,013 · 10⁵ Pa.', 'T = 273 K. V = n · R · T / p = 2,0 · 8,31 · 273 / 1,013 · 10⁵ = 4,5 · 10⁻² m³ = 45 L.')],
    ([('Eenheid van stofhoeveelheid?', 'mol')], [('R = …', '8,31 J/(mol · K)'), ('V in de ideale gaswet in …?', 'm³', 'L')], [('Noem de drie toestandsgrootheden.', 'p, V, T')]),
    'In de <b>ideale gaswet</b> moet alles in SI: V in <b>m³</b>, niet in L.')],
  uitd=[('Uitdaging · Een ballon stijgt', 'Een weerballon bevat 5,0 m³ helium bij 1,0 · 10⁵ Pa en 20 °C. Op 10 km hoogte is de druk 2,6 · 10⁴ Pa en de temperatuur −50 °C. Bereken het volume. Waarom is de ballon bij de start niet helemaal opgeblazen?',
-        [('Kelvin', 'T<sub>1</sub> = 293 K, T<sub>2</sub> = 223 K'), ('Algemene gaswet', 'V<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> · T<sub>2</sub> / (T<sub>1</sub> · p<sub>2</sub>) = 1,0 · 10⁵ · 5,0 · 223 / (293 · 2,6 · 10⁴) = 15 m³'), ('Waarom', 'het volume wordt 3 keer zo groot: anders scheurt de ballon')],
+        [('Kelvin', 'T<sub>1</sub> = 293 K, T<sub>2</sub> = 223 K'), ('Algemene gaswet', 'V<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> · T<sub>2</sub> / (T<sub>1</sub> · p<sub>2</sub>) = 1,0 · 10⁵ Pa · 5,0 m³ · 223 K / (293 K · 2,6 · 10⁴ Pa) = 14,64 m³'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 14,64 m³ ≈ 15 m³'), ('Waarom', 'het volume wordt 3 keer zo groot: anders scheurt de ballon')],
         'V ≈ 15 m³.', 'Noteer de gegevens in twee kolommen (toestand 1 en 2). Zet T om naar kelvin. Kies de algemene gaswet, want p, V en T veranderen alle drie.'),
        ('Uitdaging · Duiken', 'Een duiker ademt op 20 m diepte lucht in bij 3,0 · 10⁵ Pa. Zijn longen bevatten dan 4,0 L. Hij stijgt zonder uit te ademen naar het oppervlak (1,0 · 10⁵ Pa). Wat gebeurt er met het volume? Waarom is dat gevaarlijk?',
-        [('Wet', 'T constant: V<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / p<sub>2</sub> = 3,0 · 4,0 / 1,0 = 12 L'), ('Gevaar', 'de longen kunnen zo ver niet uitzetten: ze kunnen scheuren')], 'Uitademen tijdens het stijgen!', 'Welke grootheid blijft constant?'),
+        [('Wet', 'T constant: V<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / p<sub>2</sub> = 3,0 · 10⁵ Pa · 4,0 L / 1,0 · 10⁵ Pa = 12 L'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 12 L'), ('Gevaar', 'de longen kunnen zo ver niet uitzetten: ze kunnen scheuren')], 'Uitademen tijdens het stijgen!', 'Welke grootheid blijft constant?'),
        ('Uitdaging · Molair volume', 'Toon met de ideale gaswet aan dat 1 mol gas bij 20 °C en 1,0 · 10⁵ Pa ongeveer 24 L inneemt. Waarom is dat meer dan 22,4 L?',
-        [('Rekenen', 'V = n · R · T / p = 1 · 8,31 · 293 / 1,0 · 10⁵ = 0,024 m³ = 24 L'), ('Waarom', 'hogere temperatuur (en iets lagere druk) dan in normomstandigheden: het gas zet uit')], 'Ongeveer 24 L.', None)],
+        [('Rekenen', 'V = n · R · T / p = 1 mol · 8,31 J/(mol·K) · 293 K / 1,0 · 10⁵ Pa = 0,02435 m³ = 24 L'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,02435 m³ ≈ 0,024 m³'), ('Waarom', 'hogere temperatuur (en iets lagere druk) dan in normomstandigheden: het gas zet uit')], 'Ongeveer 24 L.', None)],
  begrip=[('toestandsgrootheden', 'druk p, volume V en temperatuur T van een gas'), ('stofhoeveelheid n', 'hoeveelheid gas in mol'), ('algemene gaswet', 'p<sub>1</sub> · V<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> / T<sub>2</sub>'),
          ('ideale gaswet', 'p · V = n · R · T'), ('ideaal gas', 'model: deeltjes zonder volume en zonder aantrekking'), ('reëel gas', 'echt gas; condenseert bij lage T of hoge p'),
          ('normomstandigheden', '0 °C en 101 325 Pa'), ('molair volume', 'volume van 1 mol gas: 22,4 L in normomstandigheden')])
@@ -669,9 +690,9 @@ l_oef = [
    [('Conventioneel', 'van de pluspool door de lamp naar de minpool'), ('Elektronen', 'omgekeerd: van de minpool naar de pluspool')], 'Twee tegengestelde zinnen.', f_kring_pijlen(True)),
  oef('opl_x', 0, 'Geleider of isolator?', 'Leg uit met de elektronen.<ol class="deelvragen" type="a"><li>een koperdraad</li><li>de plastic mantel rond de draad</li><li>een potloodstift (grafiet)</li></ol>', [
    ('a', 'geleider: metaalbinding, vrije elektronen'), ('b', 'isolator: elektronen zitten vast'), ('c', 'geleider: grafiet heeft vrije elektronen')], 'Vrije elektronen = geleider.'),
- oef('opl_x', 0, 'Rekenen: spanning', 'Een batterij van 9,0 V laat 50 C lading door de kring stromen. Hoeveel energie geeft ze af?', [('Formule', 'E = U · Q'), ('Invullen', 'E = 9,0 V · 50 C = 450 J')], 'E = 4,5 · 10² J.'),
+ oef('opl_x', 0, 'Rekenen: spanning', 'Een batterij van 9,0 V laat 50 C lading door de kring stromen. Hoeveel energie geeft ze af?', [('Formule', 'E = U · Q'), ('Invullen', 'E = U · Q = 9,0 V · 50 C = 450 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 4,5 · 10² J')], 'E = 4,5 · 10² J.'),
  oef('opl_x', 0, 'Rekenen: stroomsterkte', '<ol class="deelvragen" type="a"><li>Door een lamp stroomt 120 C in 2,0 minuten. Bereken de stroomsterkte.</li><li>Een gsm laadt 1,5 uur met 2,0 A. Hoeveel lading stroomt er?</li></ol>', [
-   ('a', 'I = Q / Δt = 120 C / 120 s = 1,0 A'), ('b', 'Q = I · Δt = 2,0 A · 5400 s = 1,1 · 10⁴ C')], 'Zet de tijd altijd om naar seconden.'),
+   ('a', 'I = Q / Δt = 120 C / 120 s = 1,0 A'), ('b', 'Q = I · Δt = 2,0 A · 5400 s = 1,08 · 10⁴ C'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,08 · 10⁴ C ≈ 1,1 · 10⁴ C')], 'Zet de tijd altijd om naar seconden.'),
  oef('opl_x', 0, 'Redeneren: aantrekken', 'Een negatief geladen kam trekt kleine papiersnippers aan, hoewel die neutraal zijn. Leg uit.', [
    ('Papier', 'In het papier verschuiven de elektronen een beetje weg van de kam.'), ('Gevolg', 'De kant bij de kam wordt een beetje positief: + en − trekken aan.')], 'De kam trekt de positieve kant van het papier aan.')]
 l_sam = '''<p><b>Teveel</b> elektronen: negatief; <b>tekort</b>: positief. Gelijke ladingen stoten af, ongelijke trekken aan. Lading Q in coulomb; elektron: −1,6 · 10⁻¹⁹ C.</p>
@@ -692,25 +713,25 @@ C_l = dict(delen=[
    ([('Noem een metaal.', 'koper, aluminium, ijzer')], [('Rubber: geleider of isolator?', 'isolator'), ('Vrije elektronen in …?', 'een geleider')], [('Link met chemie?', 'metaalbinding')])),
  D4('Spanning zegt hoeveel energie elke coulomb lading meekrijgt van de bron.',
    ('Een autobatterij', 'Een autobatterij van 12 V laat 200 C lading door de startmotor gaan. Hoeveel energie levert ze?',
-    [('Betekenis', '12 V = 12 J per coulomb.'), ('Formule', 'E = U · Q.'), ('Rekenen', 'E = 12 · 200 = 2400 J.')]),
+    [('Betekenis', '12 V = 12 J per coulomb.'), ('Formule', 'E = U · Q.'), ('Rekenen', 'E = U · Q = 12 V · 200 C = 2400 J.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,4 · 10³ J')]),
    [('Wat betekent "1,5 V" op een batterij?', 'Elke coulomb lading krijgt 1,5 J energie mee.'), ('Een batterij van 9,0 V verplaatst een lading van 2,0 C. Hoeveel energie levert ze?', 'E = U · Q = 9,0 · 2,0 = 18 J.')],
    ([('Eenheid van energie?', 'joule')], [('1 V = …', '1 J/C'), ('Spanning stopcontact?', '230 V')], [('U = …', 'E / Q')]),
    '<b>Spanning</b> is geen stroom. Een batterij die niet aangesloten is, heeft spanning, maar er loopt geen stroom.'),
  D4('Stroom is lading die beweegt. De stroomsterkte zegt hoeveel coulomb per seconde voorbijkomt.',
    ('Een lamp', 'Door een lamp stroomt in 1 minuut 30 C. Bereken de stroomsterkte.',
-    [('SI', 'Δt = 60 s, want 1 A = 1 C/s.'), ('Formule', 'I = Q / Δt.'), ('Rekenen', 'I = 30 / 60 = 0,50 A.')]),
+    [('SI', 'Δt = 60 s, want 1 A = 1 C/s.'), ('Formule', 'I = Q / Δt.'), ('Rekenen', 'I = Q / Δt = 30 C / 60 s = 0,5 A.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,50 A')]),
    [('Waarom loopt de conventionele stroomzin tegengesteld aan de elektronen?', 'Men sprak de stroomzin af vóór men wist dat elektronen bewegen. De afspraak bleef.'), ('Door een lamp loopt 0,25 A. Bereken de lading die er in 2,0 min door stroomt.', 'Δt = 120 s. Q = I · Δt = 0,25 · 120 = 30 C.')],
    ([('Wat beweegt in een koperdraad?', 'de vrije elektronen')], [('Conventionele zin: van … naar …', '+ naar −', '− naar +'), ('I = …', 'Q / Δt')], [('Eenheid stroomsterkte?', 'ampère (A)')]),
    'Zet de tijd om naar <b>seconden</b>: 1 min = 60 s, 1 h = 3600 s.')],
  uitd=[('Uitdaging · De batterij van je gsm', 'Een gsm-batterij van 3,7 V is vol na 2,0 h laden met 1,5 A. Hoeveel lading is opgeslagen? Hoeveel elektronen zijn dat? Hoeveel energie bevat de batterij, in J en in Wh? Je gsm verbruikt gemiddeld 0,60 W: hoe lang gaat de batterij mee?',
-        [('Lading', 'Q = I · Δt = 1,5 · 7200 = 1,1 · 10⁴ C (eerst 2,0 h = 7200 s).'), ('Elektronen', 'N = Q / e = 1,08 · 10⁴ / 1,6 · 10⁻¹⁹ = 6,8 · 10²² elektronen.'),
-         ('Energie', 'E = Q · U = 1,08 · 10⁴ · 3,7 = 4,0 · 10⁴ J = 11 Wh.'), ('Duur', 'Δt = E / P = 4,0 · 10⁴ / 0,60 = 6,7 · 10⁴ s ≈ 18,5 h (thema 2: vermogen).')],
+        [('Lading', 'Q = I · Δt = 1,5 A · 7200 s = 1,08 · 10⁴ C (eerst 2,0 h = 7200 s).'), ('Elektronen', 'N = Q / e = 1,08 · 10⁴ C / 1,6 · 10⁻¹⁹ C = 6,8 · 10²² elektronen.'),
+         ('Energie', 'E = Q · U = 1,08 · 10⁴ C · 3,7 V = 4,0 · 10⁴ J = 11 Wh.'), ('Duur', 'Δt = E / P = 4,0 · 10⁴ J / 0,60 W = 6,667 · 10⁴ s ≈ 18,5 h (thema 2: vermogen).'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 6,667 · 10⁴ s ≈ 6,7 · 10⁴ s')],
         'Ongeveer 6,8 · 10²² elektronen, 4,0 · 10⁴ J (11 Wh), goed voor ongeveer 18,5 uur.', 'Zet eerst de tijd om naar seconden. Stroomsterkte is lading per seconde, spanning is energie per coulomb en vermogen is energie per seconde. Werk die drie stappen na elkaar af.'),
        ('Uitdaging · Batterijen vergelijken', 'Een AA-batterij (1,5 V) kan 2,5 · 10³ C leveren, een platte batterij (4,5 V) 4,0 · 10³ C. Welke bevat de meeste energie? Hoe lang kan de AA-batterij een lampje van 0,20 A laten branden?',
-        [('AA', 'E = 1,5 · 2,5 · 10³ = 3,8 · 10³ J'), ('Plat', 'E = 4,5 · 4,0 · 10³ = 1,8 · 10⁴ J: meer energie'), ('Tijd', 'Δt = Q / I = 2,5 · 10³ / 0,20 = 1,3 · 10⁴ s ≈ 3,5 h')],
+        [('AA', 'E = U · Q = 1,5 V · 2,5 · 10³ C = 3,8 · 10³ J'), ('Plat', 'E = 4,5 V · 4,0 · 10³ C = 1,8 · 10⁴ J: meer energie'), ('Tijd', 'Δt = Q / I = 2,5 · 10³ C / 0,20 A = 1,25 · 10⁴ s ≈ 3,5 h'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,25 · 10⁴ s ≈ 1,2 · 10⁴ s')],
         'De platte batterij bevat meer energie; de AA-batterij brandt 3,5 h.', 'Gebruik de formules van de spanning en de stroomsterkte.'),
        ('Uitdaging · Bliksem', 'Bij een bliksem stroomt 20 C lading in 0,0010 s, bij een spanning van 1,0 · 10⁸ V. Bereken de stroomsterkte en de energie. Waarom is een bliksem gevaarlijk?',
-        [('I', 'I = 20 / 0,0010 = 2,0 · 10⁴ A'), ('E', 'E = 1,0 · 10⁸ · 20 = 2,0 · 10⁹ J'), ('Gevaar', 'een enorme stroom en energie in heel korte tijd')], 'I = 2,0 · 10⁴ A; E = 2,0 · 10⁹ J.', None)],
+        [('I', 'I = Q / Δt = 20 C / 0,0010 s = 2,0 · 10⁴ A'), ('E', 'E = U · Q = 1,0 · 10⁸ V · 20 C = 2 · 10⁹ J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,0 · 10⁹ J'), ('Gevaar', 'een enorme stroom en energie in heel korte tijd')], 'I = 2,0 · 10⁴ A; E = 2,0 · 10⁹ J.', None)],
  begrip=[('lading Q', 'in coulomb (C); elektron −1,6 · 10⁻¹⁹ C'), ('negatief geladen', 'teveel aan elektronen'), ('positief geladen', 'tekort aan elektronen'),
          ('geleider', 'stof met vrije elektronen'), ('isolator', 'stof waarin de elektronen vastzitten'), ('spanning U', 'energie per coulomb lading, in volt'),
          ('gelijkspanningsbron', 'bron met een vaste plus- en minpool'), ('elektrische stroom', 'lading in beweging'), ('stroomsterkte I', 'lading per seconde, in ampère'),
@@ -744,8 +765,8 @@ k_oef = [
  oef_fig('opl_x', 0, 'Grafiek: welke weerstand is groter?', 'Let op: deze grafiek toont I(U), met de stroomsterkte verticaal. Welke rechte hoort bij de grootste weerstand, A of B? Leg uit. Teken een rechte voor een nog kleinere weerstand.', f_grafiek('IU'),
    [('Lezen', 'kies één spanning: bij B loopt er minder stroom dan bij A'), ('Groter', 'B: minder stroom bij dezelfde spanning, dus een grotere weerstand'), ('Kleiner', 'een rechte die steiler is dan A')], 'In een I(U)-grafiek: minder steil = grotere weerstand. Kijk altijd welke grootheid op welke as staat.', f_grafiek('IU')),
  oef('opl_x', 0, 'Rekenen: wet van Ohm', '<ol class="deelvragen" type="a"><li>Over een weerstand staat 12 V. Er loopt 0,40 A. Bereken de weerstand.</li><li>Door een weerstand van 220 Ω loopt 25 mA. Bereken de spanning.</li><li>Een weerstand van 1,5 kΩ staat op 9,0 V. Bereken de stroomsterkte.</li></ol>', [
-   ('a', 'R = 12 / 0,40 = 30 Ω'), ('b', 'U = 220 · 0,025 = 5,5 V'), ('c', 'I = 9,0 / 1500 = 6,0 · 10⁻³ A = 6,0 mA')], 'Zet mA en kΩ eerst om naar A en Ω.'),
- oef('opl_x', 0, 'Geleidbaarheid', 'Bereken de geleidbaarheid van een weerstand van 50 Ω. Welke geleidt beter: 50 Ω of 200 Ω?', [('G', 'G = 1 / 50 = 0,020 S'), ('Vergelijken', '200 Ω: G = 0,0050 S, kleiner')], '50 Ω geleidt beter.'),
+   ('a', 'R = U / I = 12 V / 0,40 A = 30 Ω'), ('b', 'U = R · I = 220 Ω · 0,025 A = 5,5 V'), ('c', 'I = U / R = 9,0 V / 1500 Ω = 6 · 10⁻³ A = 6,0 mA'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 6,0 · 10⁻³ A')], 'Zet mA en kΩ eerst om naar A en Ω.'),
+ oef('opl_x', 0, 'Geleidbaarheid', 'Bereken de geleidbaarheid van een weerstand van 50 Ω. Welke geleidt beter: 50 Ω of 200 Ω?', [('G', 'G = 1 / R = 1 / 50 Ω = 0,020 S'), ('Vergelijken', '200 Ω: G = 0,0050 S, kleiner')], '50 Ω geleidt beter.'),
  oef('opl_x', 0, 'Veiligheid', 'Welk gevaar en welke beveiliging?<ol class="deelvragen" type="a"><li>Op één stekkerdoos: waterkoker, microgolf en strijkijzer tegelijk.</li><li>Een kabel met een kapotte isolatie: twee draden raken elkaar.</li><li>De metalen kast van een wasmachine komt onder spanning.</li></ol>', [
    ('a', 'overbelasting → automatische zekering'), ('b', 'kortsluiting → automatische zekering'), ('c', 'elektrocutie → aarding en verliesstroomschakelaar')], 'Grote stroom → zekering; stroom door een mens → verliesstroomschakelaar.'),
  oef('opl_x', 0, 'Redeneren: joule-effect', 'Waarom wordt een verlengkabel die nog opgerold is warm als er een grote stroom door gaat? Is dat gewenst?', [
@@ -762,22 +783,22 @@ C_k = dict(delen=[
    ([('Eenheid van weerstand?', 'ohm (Ω)')], [('Ampèremeter: serie of parallel?', 'serie', 'parallel'), ('Voltmeter?', 'parallel')], [('Wat meet een voltmeter?', 'de spanning over een component')])),
  D4('Hoe groter de spanning, hoe groter de stroom: ze zijn recht evenredig. De verhouding is de weerstand.',
    ('Een lampje', 'Over een lampje staat 6,0 V. Er loopt 0,30 A. Hoe groot is de weerstand? En de stroom bij 3,0 V?',
-    [('Wet van Ohm', 'R = U / I = 6,0 / 0,30 = 20 Ω.'), ('Halve spanning', 'R blijft gelijk (constante temperatuur): I = U / R = 3,0 / 20 = 0,15 A.'), ('Controle', 'halve spanning, halve stroom: recht evenredig.')]),
+    [('Wet van Ohm', 'R = U / I = 6,0 V / 0,30 A = 20 Ω.'), ('Halve spanning', 'R blijft gelijk (constante temperatuur): I = U / R = 3,0 V / 20 Ω = 0,15 A.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,15 A'), ('Controle', 'halve spanning, halve stroom: recht evenredig.')]),
    [('Wat betekent een weerstand van 100 Ω?', 'Er is 100 V nodig voor een stroom van 1 A.'), ('Over een weerstand staat 12 V en er loopt 0,40 A. Bereken de weerstand en de geleidbaarheid.', 'R = U / I = 12 / 0,40 = 30 Ω. G = 1 / R = 0,033 S.')],
    ([('Wat is recht evenredig?', 'dubbel zo groot → dubbel zo groot')], [('R = …', 'U / I', 'U · I'), ('G = …', '1 / R')], [('Grotere R bij gelijke U: stroom?', 'kleiner')]),
    'Reken in <b>A</b> en <b>Ω</b>: 25 mA = 0,025 A, 1,5 kΩ = 1500 Ω.'),
  D4('Een te grote stroom maakt draden heet. Zekeringen, aarding en een verliesstroomschakelaar beschermen je.',
    ('De zekering springt', 'Je zet de waterkoker (2000 W) en de microgolf (1200 W) tegelijk aan op een kring van 230 V met een zekering van 16 A. Wat gebeurt er? (I = P / U)',
-    [('Stroom', 'I = 2000 / 230 + 1200 / 230 = 8,7 A + 5,2 A = 13,9 A.'), ('Vergelijken', '13,9 A < 16 A, dus de zekering springt niet.'), ('Nog een strijkijzer (1800 W)', '+ 7,8 A = 21,7 A > 16 A: overbelasting, de zekering springt.')]),
+    [('Stroom', 'I = 2000 W / 230 V + 1200 W / 230 V = 8,7 A + 5,2 A = 13,9 A.'), ('Vergelijken', '13,9 A < 16 A, dus de zekering springt niet.'), ('Nog een strijkijzer (1800 W)', '+ 7,8 A = 21,7 A > 16 A: overbelasting, de zekering springt.')]),
    [('Waarom is een kortsluiting gevaarlijk?', 'Er is bijna geen weerstand, dus een heel grote stroom: de draden worden heet (joule-effect).'), ('Wat doet een verliesstroomschakelaar?', 'Hij schakelt uit als er stroom weglekt, bv. door je lichaam.')],
    ([('Wat is het joule-effect?', 'stroom maakt een geleider warm')], [('Te veel toestellen: welk gevaar?', 'overbelasting'), ('Joule-effect gewenst bij …?', 'waterkoker', 'computer')],
     [('Beschermt een zekering tegen elektrocutie?', 'niet goed: daarvoor dient de verliesstroomschakelaar')]),
    'Een zekering beschermt vooral de <b>leidingen</b> tegen te grote stromen, niet jou. Tegen elektrocutie dient de <b>verliesstroomschakelaar</b>.')],
  uitd=[('Uitdaging · Een weerstand meten', 'Bij een proef meet je: U = 2,0 V → I = 0,10 A; U = 4,0 V → I = 0,20 A; U = 6,0 V → I = 0,30 A. Geldt de wet van Ohm? Bereken R en G. Hoe ziet de U(I)-grafiek eruit?',
-        [('Verhouding', 'U / I = 20 Ω bij elke meting: constant'), ('Ohm', 'ja: U en I recht evenredig'), ('G', 'G = 1 / 20 = 0,050 S; grafiek: rechte door de oorsprong')],
+        [('Verhouding', 'U / I = 20 Ω bij elke meting: constant'), ('Ohm', 'ja: U en I recht evenredig'), ('G', 'G = 1 / 20 Ω = 0,050 S; grafiek: rechte door de oorsprong')],
         'De wet van Ohm geldt; R = 20 Ω.', 'Bereken bij elke meting U / I. Is de verhouding constant? Verbind dan met een recht evenredig verband.'),
        ('Uitdaging · Een lamp wordt warm', 'Een gloeilamp heeft koud een weerstand van 40 Ω. Brandend op 230 V loopt er 0,26 A. Bereken de weerstand als ze brandt. Geldt de wet van Ohm voor een gloeilamp?',
-        [('Brandend', 'R = 230 / 0,26 = 8,8 · 10² Ω'), ('Vergelijken', 'veel groter dan koud'), ('Ohm', 'nee: de temperatuur is niet constant')], 'R ≈ 880 Ω; de wet van Ohm geldt niet.', 'Wat zegt de voorwaarde van de wet van Ohm?'),
+        [('Brandend', 'R = U / I = 230 V / 0,26 A = 884,6 Ω'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 884,6 Ω ≈ 8,8 · 10² Ω'), ('Vergelijken', 'veel groter dan koud'), ('Ohm', 'nee: de temperatuur is niet constant')], 'R ≈ 880 Ω; de wet van Ohm geldt niet.', 'Wat zegt de voorwaarde van de wet van Ohm?'),
        ('Uitdaging · Een veilige badkamer', 'Een haardroger valt in een vol bad. Leg uit welk gevaar er is en welke beveiliging je redt. Waarom springt de gewone zekering misschien niet?',
         [('Gevaar', 'elektrocutie: stroom via het water door je lichaam'), ('Beveiliging', 'de verliesstroomschakelaar (in een badkamer 30 mA) schakelt uit'), ('Zekering', 'de stroom door je lichaam is te klein om 16 A te halen, maar groot genoeg om dodelijk te zijn')],
         'De verliesstroomschakelaar redt je.', None)],
@@ -793,9 +814,16 @@ s_vk = VKh('De <b>wet van Ohm</b>: R = U / I (hoofdstuk 3).', 'Een <b>ampèremet
 s1 = f'''{ttabel(['', 'Serieschakeling', 'Parallelschakeling'], [['bouw', 'alles na elkaar, <b>één</b> weg voor de stroom', 'naast elkaar, <b>meerdere</b> wegen (takken)'],
   ['stroom', 'overal <b>gelijk</b>: I = I<sub>1</sub> = I<sub>2</sub>', 'verdeelt zich: I = I<sub>1</sub> + I<sub>2</sub>'], ['spanning', 'verdeelt zich: U = U<sub>1</sub> + U<sub>2</sub>', 'overal <b>gelijk</b>: U = U<sub>1</sub> = U<sub>2</sub>'],
   ['één lamp stuk', 'alle lampen gaan uit', 'de andere lampen blijven branden']])}
-<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><div style="flex:1;min-width:260px;max-width:420px">{kring_serie()}</div><div style="flex:1;min-width:260px;max-width:420px">{kring_parallel()}</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><div style="flex:1;min-width:260px;max-width:420px">{kring_serie().replace('<svg ', '<svg style="width:100%;height:auto" ', 1)}</div><div style="flex:1;min-width:260px;max-width:420px">{kring_parallel().replace('<svg ', '<svg style="width:100%;height:auto" ', 1)}</div></div>
 <p>Thuis staan alle toestellen <b>parallel</b>: elk krijgt 230 V en je kan ze apart aan- en uitzetten.</p>
-{tool('elektriciteit.html#e8', 'Bouw een serie- en een parallelschakeling in de tool')}'''
+{tool('elektriciteit.html#e8', 'Bouw een serie- en een parallelschakeling in de tool')}
+{phet_onderzoek('serie en parallel', CCK, 'Open de PhET-simulatie Circuit Construction Kit: DC',
+  'Hoe verdelen de stroom en de spanning zich in een serieschakeling en in een parallelschakeling?',
+  'Twee gelijke lampjes staan eerst in serie, daarna parallel. Waar branden ze feller? Schrijf je voorspelling op.',
+  [('Verander', 'de schakeling: serie of parallel'), ('Meet', 'de stroomsterkte en de spanning bij elk lampje'), ('Hou gelijk', 'de batterij (zelfde spanning) en de lampjes')],
+  ['Kies het scherm <i>Lab</i>. Bouw een batterij met twee lampjes in serie.', 'Meet met de ampèremeter de stroom op drie plaatsen: voor, tussen en na de lampjes.', 'Meet met de voltmeter de spanning over elk lampje en over de batterij.', 'Bouw dezelfde twee lampjes nu parallel. Meet de stroom in elke tak en in de hoofdleiding, en de spanning over elk lampje.'],
+  'twee tabellen (serie en parallel) met I en U. Welke stroom is overal gelijk? Welke spanning is overal gelijk? Klopte je voorspelling?',
+  '<p><b>Serie</b>: de stroom is overal gelijk; de spanning verdeelt zich (U = U₁ + U₂). <b>Parallel</b>: de spanning over elk lampje is gelijk aan die van de batterij; de stroom verdeelt zich (I = I₁ + I₂). Parallel branden de lampjes feller. Typische fout: de voltmeter in serie zetten (de lampjes gaan dan uit).</p>')}'''
 s2 = f'''{kader('Substitutieweerstand R<sub>s</sub>', '<p>De ene weerstand die hetzelfde effect heeft als alle weerstanden samen.</p><ul><li><b>Serie</b>: R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>. R<sub>s</sub> is groter dan de grootste weerstand.</li><li><b>Parallel</b>: 1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub> + 1 / R<sub>3</sub>. R<sub>s</sub> is <b>kleiner</b> dan de kleinste weerstand.</li></ul>')}
 <p>Een weerstand <b>parallel bijzetten</b> geeft de stroom een extra weg: de totale weerstand <b>daalt</b> en de totale stroom stijgt. Daarom kan een stekkerdoos overbelast raken.</p>
 {figuur(kring_gemengd(), 'Een gemengde schakeling: R₂ en R₃ staan parallel. Dat stuk staat in serie met R₁.')}
@@ -807,16 +835,16 @@ s_oef = [
  oef_opl('Tekenen: een parallelschakeling', 'Teken het schema van een batterij met drie weerstanden in parallel. Zet een ampèremeter die de totale stroom meet en een voltmeter over R₃.',
    [('Bouw', 'drie takken naast elkaar tussen dezelfde twee punten'), ('Ampèremeter', 'in de hoofdleiding, vóór de stroom zich verdeelt'), ('Voltmeter', 'parallel over R₃')], 'Elke tak krijgt dezelfde spanning.', kring_vrij('parallel')),
  oef('opl_x', 0, 'Rekenen: serie', 'R₁ = 20 Ω en R₂ = 40 Ω staan in serie op 12 V. Bereken de substitutieweerstand, de stroomsterkte en de spanning over elke weerstand.', [
-   ('R<sub>s</sub>', '20 + 40 = 60 Ω'), ('I', 'I = 12 / 60 = 0,20 A, overal gelijk'), ('Spanningen', 'U₁ = 20 · 0,20 = 4,0 V; U₂ = 40 · 0,20 = 8,0 V; samen 12 V')], 'De grootste weerstand krijgt de grootste spanning.'),
+   ('R<sub>s</sub>', '20 + 40 = 60 Ω'), ('I', 'I = U / R<sub>s</sub> = 12 V / 60 Ω = 0,20 A, overal gelijk'), ('Spanningen', 'U₁ = R₁ · I = 20 Ω · 0,20 A = 4,0 V; U₂ = 40 Ω · 0,20 A = 8,0 V; samen 12 V')], 'De grootste weerstand krijgt de grootste spanning.'),
  oef('opl_x', 0, 'Rekenen: parallel', 'R₁ = 30 Ω en R₂ = 60 Ω staan parallel op 12 V. Bereken de substitutieweerstand, de stroomsterkte in elke tak en de totale stroomsterkte.', [
-   ('R<sub>s</sub>', '1 / R<sub>s</sub> = 1/30 + 1/60 = 3/60 → R<sub>s</sub> = 20 Ω'), ('Takken', 'I₁ = 12 / 30 = 0,40 A; I₂ = 12 / 60 = 0,20 A'), ('Totaal', 'I = 0,60 A = 12 / 20')], 'R<sub>s</sub> = 20 Ω, kleiner dan 30 Ω.'),
+   ('R<sub>s</sub>', '1 / R<sub>s</sub> = 1 / 30 Ω + 1 / 60 Ω = 3 / 60 Ω → R<sub>s</sub> = 20 Ω'), ('Takken', 'I₁ = 12 V / 30 Ω = 0,40 A; I₂ = 12 V / 60 Ω = 0,20 A'), ('Totaal', 'I = 0,40 A + 0,20 A = 0,60 A = 12 V / 20 Ω')], 'R<sub>s</sub> = 20 Ω, kleiner dan 30 Ω.'),
  oef('opl_x', 0, 'Redeneren: een lamp erbij', 'Je zet een derde lamp parallel bij twee lampen. Wat gebeurt er met de totale weerstand en de totale stroom? En als je ze in serie bijzet?', [
    ('Parallel', 'een extra weg: R<sub>s</sub> daalt, de totale stroom stijgt'), ('Serie', 'R<sub>s</sub> stijgt, de stroom daalt: de lampen branden zwakker')], 'Parallel bijzetten verkleint de totale weerstand.'),
  oef('opl_x', 0, 'Rekenen: gemengde schakeling', 'R₂ = 20 Ω en R₃ = 20 Ω staan parallel. Daarmee staat R₁ = 10 Ω in serie. De bron geeft 12 V. Bereken de totale stroom en de stroom door R₂.', [
-   ('Parallel', 'R<sub>23</sub>: 1/20 + 1/20 = 2/20 → 10 Ω'), ('Totaal', 'R<sub>s</sub> = 10 + 10 = 20 Ω → I = 12 / 20 = 0,60 A'), ('Terug', 'U<sub>23</sub> = 10 · 0,60 = 6,0 V → I₂ = 6,0 / 20 = 0,30 A')], 'I = 0,60 A; I₂ = 0,30 A.'),
+   ('Parallel', 'R<sub>23</sub>: 1 / 20 Ω + 1 / 20 Ω = 2 / 20 Ω → 10 Ω'), ('Totaal', 'R<sub>s</sub> = 10 Ω + 10 Ω = 20 Ω → I = 12 V / 20 Ω = 0,60 A'), ('Terug', 'U<sub>23</sub> = 10 Ω · 0,60 A = 6,0 V → I₂ = 6,0 V / 20 Ω = 0,30 A')], 'I = 0,60 A; I₂ = 0,30 A.'),
  oef_fig('opl_x', 0, 'Rekenen: een gemengde schakeling met schema', 'De bron geeft 12 V. R₁ = 9,0 Ω, R₂ = 4,0 Ω en R₃ = 12 Ω.<ol class="deelvragen" type="a"><li>Bereken de substitutieweerstand van het parallelle stuk.</li><li>Bereken de substitutieweerstand van de hele schakeling en de totale stroomsterkte.</li><li>Bereken de spanning over R₁ en over het parallelle stuk.</li><li>Bereken de stroomsterkte door R₂ en door R₃. Controleer: samen even groot als de totale stroomsterkte?</li></ol>', kring_gemengd2(),
-   [('a', '1 / R<sub>23</sub> = 1/4,0 + 1/12 = 4/12 → R<sub>23</sub> = 3,0 Ω'), ('b', 'R<sub>s</sub> = 9,0 + 3,0 = 12 Ω → I = 12 / 12 = 1,0 A'),
-    ('c', 'U₁ = 9,0 · 1,0 = 9,0 V; U<sub>23</sub> = 3,0 · 1,0 = 3,0 V; samen 12 V'), ('d', 'I₂ = 3,0 / 4,0 = 0,75 A; I₃ = 3,0 / 12 = 0,25 A; samen 1,0 A')],
+   [('a', '1 / R<sub>23</sub> = 1 / 4,0 Ω + 1 / 12 Ω = 4 / 12 Ω → R<sub>23</sub> = 3,0 Ω'), ('b', 'R<sub>s</sub> = 9,0 Ω + 3,0 Ω = 12 Ω → I = 12 V / 12 Ω = 1,0 A'),
+    ('c', 'U₁ = 9,0 Ω · 1,0 A = 9,0 V; U<sub>23</sub> = 3,0 Ω · 1,0 A = 3,0 V; samen 12 V'), ('d', 'I₂ = 3,0 V / 4,0 Ω = 0,75 A; I₃ = 3,0 V / 12 Ω = 0,25 A; samen 1,0 A')],
    'I = 1,0 A; I₂ = 0,75 A; I₃ = 0,25 A.', kring_gemengd2()),
  oef_fig('opl_x', 0, 'Lampjes: wat gebeurt er als je de schakelaar opent?', 'Drie gelijke lampjes A, B en C. De schakelaar S staat in de tak van C. Hoe feller een lampje brandt, hoe groter de stroom erdoor. Werk met redeneringen, niet met getallen.<ol class="deelvragen" type="a"><li>S is dicht. Rangschik de lampjes van fel naar zwak. Leg uit.</li><li>Je opent S. Wat gebeurt er met de totale weerstand en de totale stroom?</li><li>Brandt A dan feller, zwakker of even fel? En B?</li><li>S is weer dicht. Je verbindt de twee uiteinden van lampje A met een draad. Wat gebeurt er met A, B en C?</li></ol>', kring_gemengd(('A', 'B', 'C'), True, 'dicht'),
    [('a', 'alle stroom gaat door A; die verdeelt zich gelijk over B en C. A brandt het felst, B en C even fel en zwakker.'),
@@ -836,15 +864,15 @@ C_s = dict(delen=[
    ([('Wat meet een ampèremeter?', 'stroomsterkte')], [('Parallel: wat is overal gelijk?', 'de spanning', 'de stroom'), ('Serie: één lamp stuk?', 'alles uit')], [('Serie: U = …', 'U<sub>1</sub> + U<sub>2</sub>')])),
  D4('De substitutieweerstand vervangt alle weerstanden door één. Parallel bijzetten maakt de totale weerstand kleiner.',
    ('Twee gelijke weerstanden parallel', 'Twee weerstanden van 100 Ω staan parallel. Bereken R<sub>s</sub>.',
-    [('Formule', '1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub>.'), ('Invullen', '1/100 + 1/100 = 2/100.'), ('Omkeren', 'R<sub>s</sub> = 100 / 2 = 50 Ω: de helft, want de stroom heeft twee wegen.')]),
+    [('Formule', '1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub>.'), ('Invullen', '1 / 100 Ω + 1 / 100 Ω = 2 / 100 Ω.'), ('Omkeren', 'R<sub>s</sub> = 100 Ω / 2 = 50 Ω: de helft, want de stroom heeft twee wegen.')]),
    [('Waarom is R<sub>s</sub> bij parallel kleiner dan de kleinste weerstand?', 'Elke tak is een extra weg voor de stroom: de totale stroom wordt groter.'), ('Bereken de vervangingsweerstand van 6,0 Ω en 3,0 Ω in parallel, en van dezelfde weerstanden in serie.', 'Parallel: 1/R = 1/6,0 + 1/3,0 = 1/2,0, dus R = 2,0 Ω. Serie: R = 6,0 + 3,0 = 9,0 Ω.')],
    ([('Wet van Ohm?', 'R = U / I')], [('Serie 10 Ω + 30 Ω?', '40 Ω'), ('Parallel 10 Ω en 10 Ω?', '5 Ω', '20 Ω')], [('Vergeet je bij parallel het laatste stapje?', 'ja: 1 / R<sub>s</sub> omkeren')]),
    'Bij parallel bereken je eerst <b>1 / R<sub>s</sub></b>. Vergeet niet om te keren om R<sub>s</sub> te vinden.', steun='Gemengde schakeling: parallel vervangen → serie optellen → I totaal → terugrekenen.')],
  uitd=[('Uitdaging · De stekkerdoos', 'Op een stekkerdoos (230 V) staan een lamp van 529 Ω en een waterkoker van 26,5 Ω parallel. Bereken de stroom door elk toestel, de totale stroom en R<sub>s</sub>. Wat gebeurt er met de totale stroom als je ook een strijkijzer bijzet?',
-        [('Lamp', 'I = 230 / 529 = 0,43 A'), ('Waterkoker', 'I = 230 / 26,5 = 8,7 A'), ('Totaal', 'I = 9,1 A; R<sub>s</sub> = 230 / 9,1 = 25 Ω'), ('Strijkijzer erbij', 'een extra tak: de totale stroom stijgt, gevaar voor overbelasting')],
+        [('Lamp', 'I = U / R = 230 V / 529 Ω = 0,43 A'), ('Waterkoker', 'I = 230 V / 26,5 Ω = 8,7 A'), ('Totaal', 'I = 9,1 A; R<sub>s</sub> = 230 V / 9,1 A = 25,27 Ω'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 25,27 Ω ≈ 25 Ω'), ('Strijkijzer erbij', 'een extra tak: de totale stroom stijgt, gevaar voor overbelasting')],
         'I = 9,1 A; R<sub>s</sub> ≈ 25 Ω.', 'Teken eerst het schema. In parallel krijgt elk toestel 230 V: bereken de stroom per tak met de wet van Ohm. Tel daarna op.'),
        ('Uitdaging · Spanningsdeler', 'Je hebt een batterij van 9,0 V en wil een lampje dat 3,0 V nodig heeft en 0,10 A trekt. Welke weerstand zet je in serie? Leg uit.',
-        [('Spanning', 'over de weerstand moet 9,0 − 3,0 = 6,0 V staan'), ('Stroom', 'in serie: ook 0,10 A'), ('R', 'R = 6,0 / 0,10 = 60 Ω')], 'Een weerstand van 60 Ω in serie.', 'Gebruik de regels van een serieschakeling.'),
+        [('Spanning', 'over de weerstand moet 9,0 − 3,0 = 6,0 V staan'), ('Stroom', 'in serie: ook 0,10 A'), ('R', 'R = U / I = 6,0 V / 0,10 A = 60 Ω')], 'Een weerstand van 60 Ω in serie.', 'Gebruik de regels van een serieschakeling.'),
        ('Uitdaging · Drie lampen', 'Lamp A staat in serie met twee lampen B en C die parallel staan. Alle lampen zijn gelijk. Welke lamp brandt het felst? Wat gebeurt er met A als C stukgaat?',
         [('Stroom', 'de volledige stroom gaat door A; die verdeelt zich over B en C'), ('Felst', 'A: er gaat dubbel zoveel stroom door'), ('C stuk', 'B en A staan nu in serie: R<sub>s</sub> stijgt, de stroom daalt, A brandt zwakker')], 'A brandt het felst; zonder C wordt A zwakker.', None)],
  begrip=[('serieschakeling', 'componenten na elkaar, één weg'), ('parallelschakeling', 'componenten naast elkaar, meerdere takken'), ('tak', 'één weg in een parallelschakeling'),

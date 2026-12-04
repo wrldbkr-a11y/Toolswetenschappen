@@ -212,7 +212,7 @@ C['lenzen'] = dict(delen=[
  D('De vergrotingsfactor zegt hoeveel keer het beeld groter is dan het voorwerp. Je vindt hem met de groottes (B/V) of met de afstanden (b/v).',
    None,
    [('Waarom is B/V gelijk aan b/v?', 'De straal door O maakt twee gelijkvormige driehoeken: de verhoudingen van de zijden zijn gelijk.'),
-    ('Een voorwerp van 3,0 cm geeft een beeld van 9,0 cm. Het beeld staat 30 cm achter de lens. Hoe ver staat het voorwerp van de lens?', 'Vergrotingsfactor = 9,0 / 3,0 = 3,0 = beeldafstand / voorwerpsafstand, dus voorwerpsafstand = 30 / 3,0 = 10 cm.')],
+    ('Een voorwerp van 3,0 cm geeft een beeld van 9,0 cm. Het beeld staat 30 cm achter de lens. Hoe ver staat het voorwerp van de lens?', 'Vergrotingsfactor = 9,0 cm / 3,0 cm = 3,0 = beeldafstand / voorwerpsafstand, dus voorwerpsafstand = 30 cm / 3,0 = 10 cm.')],
    ([('Wat betekent "vergroot"?', 'groter dan het voorwerp')],
     [('B = 6 cm, V = 2 cm: N?', '3'), ('N < 1: beeld?', 'verkleind', 'vergroot')],
     [('Heeft N een eenheid?', 'nee')]),

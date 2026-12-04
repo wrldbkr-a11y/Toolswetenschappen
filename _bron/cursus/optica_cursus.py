@@ -949,7 +949,7 @@ h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen"
 {oef_fig('opl_5', 5, 'Constructie: voorwerp in 2F', 'Construeer het beeld en meet de grootte van het beeld en de beeldafstand. Bereken N.', op_l4, [
   ('Beeld', "in 2F': b = 6 cm"), ('Grootte', 'B = 1,5 cm, even groot als V'), ('N', 'N = b/v = 6/6 = 1')], 'Omgekeerd, even groot, reëel; N = 1.', opl_l4)}
 {oef_fig('opl_5', 5, 'Constructie: groot voorwerp ver van de lens', 'Construeer het beeld vanuit de top van de pijl. Noteer de kenmerken. Meet B en b en bereken N.', op_ex[0], [
-  ('Beeld', "tussen F' en 2F': b = 4,5 cm"), ('Kenmerken', 'omgekeerd, verkleind, reëel'), ('N', 'B = 1,5 cm, V = 3 cm: N = 0,5 (controle: b/v = 4,5/9 = 0,5)')], 'Omgekeerd, verkleind, reëel; N = 0,5.', opl_ex[0])}
+  ('Beeld', "tussen F' en 2F': b = 4,5 cm"), ('Kenmerken', 'omgekeerd, verkleind, reëel'), ('N', 'B = 1,5 cm, V = 3 cm: N = B / V = 1,5 cm / 3 cm = 0,5 (controle: b / v = 4,5 cm / 9 cm = 0,5)')], 'Omgekeerd, verkleind, reëel; N = 0,5.', opl_ex[0])}
 {oef_fig('opl_5', 5, 'Constructie: klein voorwerp tussen F en 2F', 'Construeer het beeld vanuit de top van de pijl en noteer de kenmerken.', op_ex[1], [
   ('Beeld', "voorbij 2F': b = 7,5 cm"), ('Kenmerken', 'omgekeerd, vergroot, reëel'), ('N', 'N = 7,5 / 5 = 1,5: B = 2,25 cm')], 'Omgekeerd, vergroot, reëel.', opl_ex[1])}
 {oef_fig('opl_5', 5, 'Constructie: voorwerp in F', 'Teken de hoofdstralen vanuit de top van de pijl. Wat stel je vast?', op_ex[2], [
@@ -965,12 +965,12 @@ h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen"
 {oef_fig('opl_5', 5, 'Constructie: een straal bij een virtueel beeld', 'Ook hier is de groene straal geen hoofdstraal. Teken hoe ze verder loopt na de lens. Verleng ze naar achteren.', op_x2, [
   ('Beeld', 'met twee hoofdstralen en hun verlengden: een virtueel beeld aan dezelfde kant als het voorwerp'), ('Regel', 'de verlengden van alle gebroken stralen komen samen in de top van het virtuele beeld'), ('Groene straal', 'teken de rechte van de top van B (virtueel) door het punt op de lens; na de lens is ze de echte straal, ervoor een stippellijn')], 'Bij een virtueel beeld komt elke gebroken straal uit het beeldpunt, als je ze verlengt.', opl_x2)}
 {oef('opl_6', 6, 'Vergrotingsfactor berekenen', 'Bereken telkens N. Is het beeld vergroot of verkleind?<ol class="deelvragen" type="a"><li>B = 6,0 cm en V = 2,0 cm</li><li>b = 12 cm en v = 36 cm</li><li>b = 50 cm en v = 20 cm</li></ol>', [
-  ('a', 'N = 6,0 / 2,0 = 3,0: vergroot'), ('b', 'N = 12 / 36 = 0,33: verkleind'), ('c', 'N = 50 / 20 = 2,5: vergroot')], 'N > 1: vergroot. N < 1: verkleind.')}
+  ('a', 'N = B / V = 6,0 cm / 2,0 cm = 3,0: vergroot'), ('b', 'N = b / v = 12 cm / 36 cm = 0,33: verkleind'), ('c', 'N = b / v = 50 cm / 20 cm = 2,5: vergroot')], 'N > 1: vergroot. N < 1: verkleind.')}
 {oef('opl_7', 7, 'Omvormen', 'Bereken.<ol class="deelvragen" type="a"><li>N = 2,5 en V = 4,0 cm. Bereken B.</li><li>N = 0,50 en v = 24 cm. Bereken b.</li><li>B = 9,0 cm en N = 3,0. Bereken V.</li><li>b = 45 cm en N = 1,5. Bereken v.</li></ol>', [
-  ('a', 'B = N · V = 2,5 · 4,0 cm = 10 cm'), ('b', 'b = N · v = 0,50 · 24 cm = 12 cm'), ('c', 'V = B / N = 9,0 / 3,0 = 3,0 cm'), ('d', 'v = b / N = 45 / 1,5 = 30 cm')], 'B = N · V en b = N · v.')}
+  ('a', 'B = N · V = 2,5 · 4,0 cm = 10 cm'), ('b', 'b = N · v = 0,50 · 24 cm = 12 cm'), ('c', 'V = B / N = 9,0 cm / 3,0 = 3,0 cm'), ('d', 'v = b / N = 45 cm / 1,5 = 30 cm')], 'B = N · V en b = N · v.')}
 {oef('opl_8', 8, 'Beamer in de klas', 'Een beamer maakt van een beeldje van 2,0 cm hoog een beeld van 1,2 m hoog op het scherm. Het scherm staat 3,0 m van de lens.<ol class="deelvragen" type="a"><li>Bereken N.</li><li>Hoe ver staat het beeldje van de lens?</li></ol>', [
   ('Gegeven', 'V = 2,0 cm · B = 1,2 m = 120 cm · b = 3,0 m = 300 cm'),
-  ('a', 'N = B / V = 120 / 2,0 = 60'), ('b', 'v = b / N = 300 cm / 60 = 5,0 cm')], 'N = 60; het beeldje staat 5,0 cm van de lens (tussen F en 2F).')}
+  ('a', 'N = B / V = 120 cm / 2,0 cm = 60'), ('b', 'v = b / N = 300 cm / 60 = 5,0 cm')], 'N = 60; het beeldje staat 5,0 cm van de lens (tussen F en 2F).')}
 {oef('opl_9', 9, 'Redeneren: het voorwerp verschuift', 'Een voorwerp staat ver voor een bolle lens en komt langzaam dichter, tot tegen de lens. Beschrijf wat er met het beeld gebeurt. Gebruik de vijf posities.', [
   ('Voorbij 2F', 'klein, omgekeerd, reëel beeld tussen F\' en 2F\''), ('In 2F', 'even groot, omgekeerd, in 2F\''), ('Tussen F en 2F', 'groter, omgekeerd, verder dan 2F\''), ('In F', 'geen beeld'), ('Binnen F', 'rechtop, vergroot, virtueel, aan dezelfde kant')],
   'Hoe dichter bij F, hoe groter en verder het beeld; binnen F wordt het virtueel en rechtop.')}

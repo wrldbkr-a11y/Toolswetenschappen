@@ -6,7 +6,7 @@ Wordt aangeroepen door bouw.py.
 import re, html as H
 
 SEP = '&emsp;&emsp;'
-PUNT = re.compile(r'(?:&nbsp;|\s)*·(?:&nbsp;|\s)*')
+PUNT = re.compile(r'(?:&nbsp;|\s)+·(?:&nbsp;|\s)*|·(?:&nbsp;|\s)+')   # '·' zonder spaties (J·s, kg·°C) hoort bij een eenheid
 BEGIN = re.compile(r'^\s*(?:[A-Za-zΔρμηθλαωσπ][A-Za-z₀-₉0-9,]*|[A-Za-zΔ]\s?[₀-₉]?)\s*=')
 
 def _plat(s):
@@ -21,7 +21,9 @@ def _blok(inner):
         p = _plat(deel)
         sinds = _plat(uit).rsplit('=', 1)[-1]
         # in een rekenketen (… = ρ · g · h · A = …) is · een maalteken; een scheiding herken je aan &nbsp;, aan een breuk erna of aan een getal ervoor
-        echt = '&nbsp;' in sep or '/' in p or re.search(r'\d', sinds)
+        # … · ΔT = 4186 J/(kg·°C) · …: na '=' volgt een getal, dus de keten loopt door (invullen) en is '·' een maalteken
+        invullen = re.match(r'^\s*\S+\s*=\s*[−-]?[\d(√½]', p) and not re.search(r'\d', sinds)
+        echt = '&nbsp;' in sep or ('/' in p and not invullen) or re.search(r'\d', sinds)
         if heeft_is and BEGIN.match(p) and echt and not re.search(r'[−+-]', sinds):
             uit += SEP + deel           # nieuwe formule of nieuw gegeven
         else:

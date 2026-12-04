@@ -44,11 +44,11 @@ TEST = {
  'h4a': [('Waarom vallen mensen in Australië niet van de aarde?', 'De zwaartekracht wijst overal naar het middelpunt van de aarde, ook daar.'),
          ('Waarom begint de pijl van F<sub>z</sub> in het midden van het voorwerp?', 'De zwaartekracht trekt aan het hele voorwerp; je tekent ze in het zwaartepunt.')],
  'h4b': [('Je massa op de maan is 55 kg. Waarom is F<sub>z</sub> daar toch kleiner?', 'g is op de maan kleiner (1,62 N/kg), dus F<sub>z</sub> = m · g is kleiner.'),
-         ('Bereken de zwaartekracht op een rugzak van 6,5 kg op aarde.', 'F<sub>z</sub> = m · g = 6,5 · 9,81 = 64 N.')],
+         ('Bereken de zwaartekracht op een rugzak van 6,5 kg op aarde.', 'F<sub>z</sub> = m · g = 6,5 kg · 9,81 N/kg = 64 N.')],
  'h4c': [('F<sub>z</sub> en F<sub>G</sub> zijn bij een boek op tafel even groot. Waarom zijn het toch verschillende krachten?', 'F<sub>z</sub> werkt op het boek (door de aarde), F<sub>G</sub> werkt op de tafel (door het boek).'),
          ('Waarom begint F<sub>N</sub> niet in het midden van het boek?', 'F<sub>N</sub> is een contactkracht van de tafel: ze werkt waar het boek de tafel raakt.')],
  'h5': [('Waarom duwt een samengedrukte veer naar buiten en trekt een uitgerekte veer naar binnen?', 'De veerkracht wil de veer altijd terug naar haar oorspronkelijke lengte brengen.'),
-        ('Een veer met een veerconstante van 40 N/m rekt 5,0 cm uit. Bereken de veerkracht.', 'Δl = 5,0 cm = 0,050 m. F<sub>v</sub> = k · Δl = 40 · 0,050 = 2,0 N.')],
+        ('Een veer met een veerconstante van 40 N/m rekt 5,0 cm uit. Bereken de veerkracht.', 'Δl = 5,0 cm = 0,050 m. F<sub>v</sub> = k · Δl = 40 N/m · 0,050 m = 2,0 N.')],
 }
 
 D_KRACHT = denkstappen('Een kracht tekenen', [
