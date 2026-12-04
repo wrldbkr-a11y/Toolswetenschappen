@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oefenen voor het toelatingsexamen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F5; --panel:#FFFFFF; --panel-2:#F5F8FB; --line:#D3DCE5;
+  --text:#1D2A36; --text-dim:#51606E;
+  --accent:#2F6FB0; --accent-dark:#245A91; --accent-soft:#E4EEF8;
+  --ok:#1F7A4A; --ok-bg:#E3F3E9; --warn:#9A5B00; --warn-bg:#FFF4D6;
+  --font:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
+body{-webkit-font-smoothing:antialiased;line-height:1.6;font-size:16px;}
+.top{max-width:900px;margin:0 auto;padding:36px 24px 0;}
+.top .eyebrow{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;}
+.top h1{font-size:2rem;font-weight:700;letter-spacing:-0.015em;margin:0 0 8px;line-height:1.2;}
+.top .intro{color:var(--text-dim);font-size:15px;margin:0;}
+.inhoud{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.inhoud a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-dim);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;}
+.inhoud a:hover{border-color:var(--accent);color:var(--text);}
+.inhoud a .nr{min-width:22px;height:22px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:12px;font-weight:700;padding:0 6px;}
+.inhoud a.slot{opacity:.55;}
+main{max-width:900px;margin:0 auto;padding:22px 24px 80px;}
+section.blok{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:22px;scroll-margin-top:16px;}
+section.blok > h2{font-size:1.45rem;margin:0 0 12px;display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;}
+section.blok > h2 .nr{min-width:30px;height:30px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:14px;font-weight:700;padding:0 8px;}
+h3{font-size:1.1rem;margin:22px 0 8px;}
+p{margin:0 0 12px;}
+ul.doelen{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+ul.doelen li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px 9px 40px;position:relative;}
+ul.doelen li::before{content:'✓';position:absolute;left:14px;top:9px;color:var(--accent);font-weight:700;}
+.figuur{margin:12px 0 16px;text-align:center;}
+.figuur svg{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;}
+.figuur figcaption{font-size:13px;color:var(--text-dim);margin-top:4px;}
+.kader{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+.kader .kop{font-weight:700;color:var(--accent-dark);margin-bottom:4px;}
+.kader p:last-child{margin-bottom:0;}
+.formule{display:inline-block;font-size:19px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 14px;margin:4px 0 8px;}
+.toolknop{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--accent-dark);background:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;margin:6px 8px 10px 0;}
+.toolknop:hover{background:var(--accent-soft);}
+.denk{border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden;}
+.denk .vraag{background:var(--warn-bg);padding:12px 16px;}
+.denk .vraag .kop{font-size:12px;font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px;}
+.denk .vraag p:last-child{margin:0;}
+.denk .onder{padding:10px 16px;background:#fff;}
+.denk button,.knop{font-family:var(--font);font-size:14px;font-weight:600;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:8px;padding:8px 14px;cursor:pointer;}
+.denk button:hover,.knop:hover{background:var(--accent-dark);}
+.knop.licht{background:#fff;color:var(--text);border-color:var(--line);}
+.knop.licht:hover{border-color:var(--accent);background:#fff;}
+.slotje{color:var(--text-dim);font-size:14px;}
+.redenering{margin-top:10px;}
+.redenering ol{margin:0;padding-left:0;list-style:none;counter-reset:st;}
+.redenering ol li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px dashed var(--line);}
+.redenering ol li:first-child{border-top:none;}
+.redenering ol li::before{content:counter(st);position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.redenering .stap{font-weight:700;}
+.redenering .besluit{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;color:var(--ok);font-weight:600;}
+.oef{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.oef .titel{font-weight:700;margin-bottom:4px;}
+.oef .titel .nr{display:inline-flex;min-width:26px;height:26px;border-radius:13px;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-dark);font-size:13px;margin-right:8px;}
+.oef ol.deelvragen{margin:6px 0 4px;padding-left:22px;}
+.gesloten-deel{color:var(--text-dim);font-size:15px;display:flex;align-items:center;gap:10px;}
+.stappenplan{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px;}
+.stappenplan span{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;}
+table.vb{border-collapse:collapse;margin:6px 0 12px;font-size:15px;}
+table.vb td{padding:3px 12px 3px 0;vertical-align:top;}
+table.vb td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+.leerkracht-banner{background:#7c3aed;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:6px;}
+footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);font-size:12px;}
+/* ---------- afdrukken ---------- */
+.printblad{display:none;}
+@media print{
+  @page{size:A4;margin:16mm 15mm;}
+  body{background:#fff;font-size:12pt;}
+  body.print-oef > *:not(#print-oef), body.print-cornell > *:not(#print-cornell){display:none !important;}
+  body.print-oef #print-oef, body.print-cornell #print-cornell{display:block;}
+  .printblad h1{font-size:16pt;margin:0 0 2mm;}
+  .printblad .naam{display:flex;gap:10mm;font-size:11pt;margin:0 0 5mm;}
+  .printblad .oef{border:none;border-top:1px solid #999;border-radius:0;padding:3mm 0;margin:0;break-inside:avoid;}
+  .printblad table.cornell{width:100%;border-collapse:collapse;}
+  .printblad table.cornell td{border:1px solid #555;vertical-align:top;padding:2mm 3mm;font-size:11pt;}
+  .printblad table.cornell td.v{width:32%;font-weight:600;}
+  .printblad .samenv{border:1px solid #555;height:38mm;margin-top:4mm;padding:2mm 3mm;font-weight:600;}
+  /* volledige cursus afdrukken */
+  body:not(.print-oef):not(.print-cornell) #banner, body:not(.print-oef):not(.print-cornell) nav.inhoud,
+  body:not(.print-oef):not(.print-cornell) .toolknop, body:not(.print-oef):not(.print-cornell) button,
+  body:not(.print-oef):not(.print-cornell) .onder, body:not(.print-oef):not(.print-cornell) footer{display:none !important;}
+  body:not(.print-oef):not(.print-cornell) .blok{box-shadow:none;border:none;padding:0;margin:0 0 6mm;}
+  body:not(.print-oef):not(.print-cornell) figure, body:not(.print-oef):not(.print-cornell) .kader, body:not(.print-oef):not(.print-cornell) .denk, body:not(.print-oef):not(.print-cornell) .oef{break-inside:avoid;}
+  body:not(.print-oef):not(.print-cornell) .schrijflijnen{display:block;}
+}
+.schrijflijnen{display:none;}
+.schrijflijnen div{border-bottom:1px solid #999;height:9mm;}
+</style>
+<style>.vb th{text-align:left;font-weight:700;padding:4px 12px 4px 0;border-bottom:2px solid var(--line,#cbd5e1);color:var(--text,#1D2A36)}</style><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}.fr>span{padding:0 .25em;white-space:nowrap}.fr>span:first-child{border-bottom:1.3px solid currentColor}.fm{white-space:nowrap;display:inline-block;margin:3px 0}</style></head>
+<body>
+<div id="banner"></div>
+<header class="top">
+  <div class="eyebrow">Fysica 3de tot 5de jaar · Extra</div>
+  <h1>Oefenen voor het toelatingsexamen</h1>
+  <p class="intro">Wil je arts, tandarts of dierenarts worden? Dan leg je een toelatingsexamen af. Het deel fysica bestaat uit meerkeuzevragen die vooral <b>inzicht</b> toetsen. Deze bijlage is extra: dertig eigen vragen in die stijl, per jaar. Bij elk antwoord staat welk hoofdstuk en welk deel van het rekenboekje je kan herhalen.</p>
+  <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
+  <nav class="inhoud" id="inhoud"></nav>
+</header>
+<main id="cursus">
+<section class="blok" id="voorkennis">
+<h2>Voorkennis</h2>
+<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>De leerstof fysica van het jaar (of de jaren) dat je oefent.</li><li>Het boekje <a href="cursus-rekenen-redeneren.html">Rekenen en redeneren in de fysica</a>.</li></ul>
+</section>
+<section class="blok" id="lesdoelen">
+<h2>Lesdoelen</h2>
+<p>Na dit hoofdstuk kan je:</p><ul class="doelen"><li>meerkeuzevragen over fysica oplossen zonder rekenmachine;</li><li>schatten en evenredigheid gebruiken om snel het juiste antwoord te kiezen;</li><li>afleiders herkennen: antwoorden die uit een typische fout komen.</li></ul>
+</section>
+<section class="blok" id="deel1" data-vrij="deel1">
+<h2><span class="nr">1</span>Vragen uit het 3de jaar</h2>
+<style>.edi{display:none;border:2px solid #7c3aed;border-radius:12px;padding:12px 16px;margin:12px 0 18px;background:#faf5ff}.edi .kop{font-weight:800;color:#6d28d9;margin-bottom:6px}.edi h4{margin:12px 0 4px;color:#5b21b6;font-size:1rem}.edi .wb{font-weight:700}.edi .antw{color:#047857}.edi .fout{color:#b45309}</style><script>if(new URLSearchParams(location.search).has("leerkracht"))document.write("<style>.edi{display:block}</style>")</script><p>Tien vragen over leerstof van het 3de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>1.</b> Hoeveel m/s is 3,6 km/h?</p><ol type="a" class="mc"><li>1,0 m/s</li><li>3,6 m/s</li><li>13 m/s</li><li>0,36 m/s</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> Van km/h naar m/s deel je door 3,6. Typische fout: vermenigvuldigen met 3,6 (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-snelheid.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> Van km/h naar m/s deel je door 3,6. Typische fout: vermenigvuldigen met 3,6 (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-snelheid.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>2.</b> Hoeveel is (2 · 10³) · (3 · 10⁻⁵)?</p><ol type="a" class="mc"><li>5 · 10⁻²</li><li>6 · 10⁻²</li><li>6 · 10⁻¹⁵</li><li>6 · 10⁸</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord b.</b> Getallen vermenigvuldigen (2 · 3 = 6), exponenten optellen (3 − 5 = −2). Typische fout: exponenten vermenigvuldigen (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel2">rekenboekje deel 2 (machten van 10)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord b.</b> Getallen vermenigvuldigen (2 · 3 = 6), exponenten optellen (3 − 5 = −2). Typische fout: exponenten vermenigvuldigen (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel2">rekenboekje deel 2 (machten van 10)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>3.</b> Een lichtstraal maakt een hoek van 40° met een vlakke spiegel. Hoe groot is de hoek tussen de invallende en de teruggekaatste straal?</p><ol type="a" class="mc"><li>100°</li><li>40°</li><li>50°</li><li>80°</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> De invalshoek meet je vanaf de normaal: 90° − 40° = 50°. De teruggekaatste straal maakt ook 50°: samen 100°. Typische fout: vanaf de spiegel meten (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-weerkaatsing.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> De invalshoek meet je vanaf de normaal: 90° − 40° = 50°. De teruggekaatste straal maakt ook 50°: samen 100°. Typische fout: vanaf de spiegel meten (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-weerkaatsing.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>4.</b> Een lichtstraal gaat schuin van lucht naar water. Wat gebeurt er?</p><ol type="a" class="mc"><li>De straal breekt niet.</li><li>Er is totale weerkaatsing.</li><li>De straal breekt naar de normaal toe.</li><li>De straal breekt van de normaal weg.</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> Van ijl naar dicht breekt licht naar de normaal toe. Totale weerkaatsing kan alleen van dicht naar ijl.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lichtbreking.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> Van ijl naar dicht breekt licht naar de normaal toe. Totale weerkaatsing kan alleen van dicht naar ijl.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lichtbreking.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>5.</b> Een voorwerp staat in 2F voor een bolle lens. Welk beeld ontstaat?</p><ol type="a" class="mc"><li>reëel, omgekeerd, even groot</li><li>er ontstaat geen beeld</li><li>reëel, omgekeerd, verkleind</li><li>virtueel, rechtop, vergroot</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> In 2F ontstaat het beeld in 2F aan de andere kant: reëel, omgekeerd en even groot.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lenzen.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> In 2F ontstaat het beeld in 2F aan de andere kant: reëel, omgekeerd en even groot.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lenzen.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>6.</b> Op één punt werken een kracht van 6 N en een kracht van 8 N, in een willekeurige richting. Welke resulterende kracht is NIET mogelijk?</p><ol type="a" class="mc"><li>2 N</li><li>1 N</li><li>10 N</li><li>14 N</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord b.</b> De resulterende kracht ligt tussen 8 − 6 = 2 N (tegengesteld) en 8 + 6 = 14 N (zelfde zin). 10 N hoort bij loodrechte krachten. 1 N kan niet.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-krachten-beweging.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord b.</b> De resulterende kracht ligt tussen 8 − 6 = 2 N (tegengesteld) en 8 + 6 = 14 N (zelfde zin). 10 N hoort bij loodrechte krachten. 1 N kan niet.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-krachten-beweging.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>7.</b> Een puck glijdt zonder wrijving over ijs met 5 m/s. Welke kracht is nodig om die snelheid te behouden?</p><ol type="a" class="mc"><li>geen kracht</li><li>een kracht in de bewegingszin</li><li>een kracht van 5 N</li><li>een kracht die evenredig is met de snelheid</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> Traagheid: zonder resulterende kracht blijft de snelheid gelijk. Typische fout: denken dat beweging een kracht nodig heeft (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-krachten-beweging.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> Traagheid: zonder resulterende kracht blijft de snelheid gelijk. Typische fout: denken dat beweging een kracht nodig heeft (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-krachten-beweging.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>8.</b> Een astronaut van 60 kg staat op de maan (zwaarteveldsterkte 1,6 N/kg). Wat is zijn massa, en hoe groot is de zwaartekracht op hem?</p><ol type="a" class="mc"><li>60 kg en 600 N</li><li>96 kg en 60 N</li><li>60 kg en 96 N</li><li>10 kg en 96 N</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> De massa blijft 60 kg. F<sub>z</sub> = m · g = 60 · 1,6 = 96 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> De massa blijft 60 kg. F<sub>z</sub> = m · g = 60 · 1,6 = 96 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>9.</b> Een veer rekt 4,0 cm uit bij een kracht van 2,0 N. Welke kracht rekt ze 10 cm uit?</p><ol type="a" class="mc"><li>20 N</li><li>8,0 N</li><li>0,80 N</li><li>5,0 N</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord d.</b> Recht evenredig: 10 cm is 2,5 keer 4,0 cm, dus de kracht is 2,5 · 2,0 = 5,0 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord d.</b> Recht evenredig: 10 cm is 2,5 keer 4,0 cm, dus de kracht is 2,5 · 2,0 = 5,0 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-zwaartekracht-wrijving-veer.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>10.</b> Een fietser legt 600 m af in 2,0 min. Hoe groot is zijn gemiddelde snelheid?</p><ol type="a" class="mc"><li>18 m/s</li><li>300 m/s</li><li>1,2 km/h</li><li>5,0 m/s</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord d.</b> Eerst 2,0 min = 120 s. v = 600 / 120 = 5,0 m/s. Typische fout: delen door 2 (minuten) (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-snelheid.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord d.</b> Eerst 2,0 min = 120 s. v = 600 / 120 = 5,0 m/s. Typische fout: delen door 2 (minuten) (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-snelheid.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></div></div>
+</section>
+<section class="blok" id="deel2" data-vrij="deel2">
+<h2><span class="nr">2</span>Vragen uit het 4de jaar</h2>
+<p>Tien vragen over leerstof van het 4de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>1.</b> Een kracht van 50 N werkt loodrecht op een oppervlak van 25 cm². Hoe groot is de druk?</p><ol type="a" class="mc"><li>2,0 · 10² Pa</li><li>2,0 Pa</li><li>2,0 · 10⁴ Pa</li><li>1,25 · 10³ Pa</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> 25 cm² = 25 · 10⁻⁴ m². p = 50 / (25 · 10⁻⁴) = 2,0 · 10⁴ Pa. Typische fout: niet omzetten (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vaste-stoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> 25 cm² = 25 · 10⁻⁴ m². p = 50 / (25 · 10⁻⁴) = 2,0 · 10⁴ Pa. Typische fout: niet omzetten (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vaste-stoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>2.</b> Op 5 m diepte in water is de hydrostatische druk p. Op welke diepte is de hydrostatische druk 2p?</p><ol type="a" class="mc"><li>20 m</li><li>7,1 m</li><li>10 m</li><li>25 m</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> p = ρ · g · h is recht evenredig met h: dubbele druk, dubbele diepte.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vloeistoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> p = ρ · g · h is recht evenredig met h: dubbele druk, dubbele diepte.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vloeistoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>3.</b> Bij een hydraulische pers is de kleine zuiger 2 cm² en de grote zuiger 200 cm². Je duwt met 10 N op de kleine zuiger. Hoe groot is de kracht op de grote zuiger?</p><ol type="a" class="mc"><li>1000 N</li><li>0,1 N</li><li>10 N</li><li>100 N</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> De druk is overal even groot. De oppervlakte is 100 keer groter, dus ook de kracht: 1000 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vloeistoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> De druk is overal even groot. De oppervlakte is 100 keer groter, dus ook de kracht: 1000 N.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-druk-vloeistoffen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>4.</b> Een blok van 2,0 dm³ zit helemaal onder water (g = 10 N/kg). Hoe groot is de archimedeskracht?</p><ol type="a" class="mc"><li>200 N</li><li>2,0 · 10⁴ N</li><li>2,0 N</li><li>20 N</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord d.</b> V = 2,0 · 10⁻³ m³. F<sub>A</sub> = 1000 · 10 · 2,0 · 10⁻³ = 20 N. Typische fout: 2,0 dm³ = 2,0 m³ (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-archimedes.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord d.</b> V = 2,0 · 10⁻³ m³. F<sub>A</sub> = 1000 · 10 · 2,0 · 10⁻³ = 20 N. Typische fout: 2,0 dm³ = 2,0 m³ (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-archimedes.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>5.</b> Een bal van 0,50 kg valt van 5,0 m hoog, zonder luchtweerstand (g = 10 N/kg). Hoeveel kinetische energie heeft hij vlak boven de grond?</p><ol type="a" class="mc"><li>50 J</li><li>2,5 J</li><li>250 J</li><li>25 J</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord d.</b> Alle gravitationele energie wordt kinetische energie: m · g · h = 0,50 · 10 · 5,0 = 25 J.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-behoud.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel7">rekenboekje deel 7 (schatten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord d.</b> Alle gravitationele energie wordt kinetische energie: m · g · h = 0,50 · 10 · 5,0 = 25 J.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-behoud.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel7">rekenboekje deel 7 (schatten)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>6.</b> Een auto versnelt van 30 km/h naar 60 km/h. Hoe verandert zijn kinetische energie?</p><ol type="a" class="mc"><li>4 keer zo groot</li><li>√2 keer zo groot</li><li>2 keer zo groot</li><li>8 keer zo groot</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> E<sub>kin</sub> = ½ · m · v²: dubbele snelheid, vier keer de energie. Typische fout: recht evenredig denken (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-systemen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> E<sub>kin</sub> = ½ · m · v²: dubbele snelheid, vier keer de energie. Typische fout: recht evenredig denken (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-systemen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>7.</b> Een motor krijgt 800 J en levert 200 J nuttige energie. Hoe groot is het rendement?</p><ol type="a" class="mc"><li>20 %</li><li>400 %</li><li>75 %</li><li>25 %</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord d.</b> η = 200 / 800 = 0,25. Typische fout: het verlies als rendement nemen (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-behoud.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord d.</b> η = 200 / 800 = 0,25. Typische fout: het verlies als rendement nemen (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-energie-behoud.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>8.</b> Je geeft dezelfde hoeveelheid warmte aan 2 kg water en aan 1 kg water. Hoe groot is de temperatuurstijging van de 2 kg, vergeleken met die van de 1 kg?</p><ol type="a" class="mc"><li>even groot</li><li>half zo groot</li><li>twee keer zo groot</li><li>vier keer kleiner</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord b.</b> Q = c · m · ΔT: bij dezelfde Q en c is ΔT omgekeerd evenredig met m.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-warmte.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord b.</b> Q = c · m · ΔT: bij dezelfde Q en c is ΔT omgekeerd evenredig met m.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-warmte.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>9.</b> Een gas in een gesloten vat met constant volume wordt opgewarmd van 27 °C tot 327 °C. Wat gebeurt er met de druk?</p><ol type="a" class="mc"><li>Ze wordt 1,1 keer zo groot.</li><li>Ze wordt 12 keer zo groot.</li><li>Ze wordt 2 keer zo groot.</li><li>Ze blijft gelijk.</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> Reken in kelvin: van 300 K naar 600 K, dus de druk verdubbelt. Typische fout: rekenen met °C (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-gaswetten.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> Reken in kelvin: van 300 K naar 600 K, dus de druk verdubbelt. Typische fout: rekenen met °C (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-gaswetten.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel6">rekenboekje deel 6 (vergelijken)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>10.</b> Twee weerstanden van 6 Ω staan parallel op een spanning van 6 V. Hoe groot is de totale stroomsterkte?</p><ol type="a" class="mc"><li>2 A</li><li>12 A</li><li>1 A</li><li>0,5 A</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> Parallel: R = 3 Ω, dus I = 6 / 3 = 2 A. Of: elke tak 1 A, samen 2 A. Typische fout: in serie rekenen (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-schakelingen-4nw.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel5">rekenboekje deel 5 (kwadraten en breuken)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> Parallel: R = 3 Ω, dus I = 6 / 3 = 2 A. Of: elke tak 1 A, samen 2 A. Typische fout: in serie rekenen (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-schakelingen-4nw.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel5">rekenboekje deel 5 (kwadraten en breuken)</a></p></div></div>
+</section>
+<section class="blok" id="deel3" data-vrij="deel3">
+<h2><span class="nr">3</span>Vragen uit het 5de jaar</h2>
+<p>Tien vragen over leerstof van het 5de jaar. Werk <b>zonder rekenmachine</b>. Neem ongeveer 2 minuten per vraag. Schat eerst, kies dan.</p><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>1.</b> De afstand tussen twee ladingen halveert en één lading verdubbelt. Hoe verandert de coulombkracht?</p><ol type="a" class="mc"><li>8 keer zo groot</li><li>4 keer zo groot</li><li>gelijk</li><li>2 keer zo groot</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> F = k · Q₁ · Q₂ / r²: × 2 door de lading en × 4 door de halve afstand: × 8.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-coulomb.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> F = k · Q₁ · Q₂ / r²: × 2 door de lading en × 4 door de halve afstand: × 8.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-coulomb.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>2.</b> Een lading +4q ligt in x = 0 cm en een lading +q in x = 3 cm. Waar tussen de ladingen is het elektrisch veld nul?</p><ol type="a" class="mc"><li>x = 6 cm</li><li>x = 1 cm</li><li>x = 2 cm</li><li>x = 1,5 cm</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> Wortel trekken: 2 / x = 1 / (3 − x), dus x = 2 cm, dichter bij de kleinste lading. Typische fout: het midden kiezen (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-elektrisch-veld.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel11">rekenboekje deel 11 (veld nul)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> Wortel trekken: 2 / x = 1 / (3 − x), dus x = 2 cm, dichter bij de kleinste lading. Typische fout: het midden kiezen (d).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-elektrisch-veld.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel11">rekenboekje deel 11 (veld nul)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>3.</b> Twee evenwijdige platen staan 2,0 cm uit elkaar met een spanning van 100 V. Hoe groot is het elektrisch veld?</p><ol type="a" class="mc"><li>50 N/C</li><li>2,0 N/C</li><li>5,0 · 10³ N/C</li><li>2,0 · 10² N/C</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> E = U / d = 100 / 0,020 = 5,0 · 10³ N/C. Typische fout: d in cm laten (a).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-potentiaal.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> E = U / d = 100 / 0,020 = 5,0 · 10³ N/C. Typische fout: d in cm laten (a).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-potentiaal.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel1">rekenboekje deel 1 (eenheden omzetten)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>4.</b> Een elektron wordt vanuit rust versneld door een spanning van 1000 V. Hoeveel kinetische energie krijgt het?</p><ol type="a" class="mc"><li>1000 eV</li><li>1,6 · 10⁻¹⁹ J</li><li>1000 J</li><li>6,25 · 10²¹ eV</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> E = Q · U = 1 e · 1000 V = 1000 eV (= 1,6 · 10⁻¹⁶ J).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-potentiaal.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel9">rekenboekje deel 9 (rekenen met letters)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> E = Q · U = 1 e · 1000 V = 1000 eV (= 1,6 · 10⁻¹⁶ J).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-potentiaal.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel9">rekenboekje deel 9 (rekenen met letters)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>5.</b> Een weerstand van 4 Ω staat in serie met twee parallelle weerstanden van 6 Ω en 3 Ω. De bronspanning is 12 V. Hoe groot is de totale stroom?</p><ol type="a" class="mc"><li>2 A</li><li>0,92 A</li><li>3 A</li><li>1 A</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> Parallel: 6 · 3 / (6 + 3) = 2 Ω; totaal 6 Ω; I = 12 / 6 = 2 A. Typische fout: alles in serie, 13 Ω (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-schakelingen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel5">rekenboekje deel 5 (kwadraten en breuken)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> Parallel: 6 · 3 / (6 + 3) = 2 Ω; totaal 6 Ω; I = 12 / 6 = 2 A. Typische fout: alles in serie, 13 Ω (b).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-schakelingen.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel5">rekenboekje deel 5 (kwadraten en breuken)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>6.</b> Een lange rechte draad voert een stroom. Je gaat twee keer zo ver van de draad. Wat gebeurt er met de magnetische inductie?</p><ol type="a" class="mc"><li>Ze wordt 2 keer zo klein.</li><li>Ze wordt 2 keer zo groot.</li><li>Ze wordt 4 keer zo klein.</li><li>Ze blijft gelijk.</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> B is omgekeerd evenredig met de afstand (niet met het kwadraat). Typische fout: denken zoals bij Coulomb (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-magnetisme.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> B is omgekeerd evenredig met de afstand (niet met het kwadraat). Typische fout: denken zoals bij Coulomb (c).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-magnetisme.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel10">rekenboekje deel 10 (evenredigheid)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>7.</b> Een proton en een elektron vliegen met dezelfde snelheid loodrecht in hetzelfde magnetisch veld. Wat klopt?</p><ol type="a" class="mc"><li>Ze draaien in dezelfde zin met dezelfde straal.</li><li>Ze draaien in tegengestelde zin; het elektron beschrijft een kleinere cirkel.</li><li>Ze draaien in tegengestelde zin met dezelfde straal.</li><li>Het elektron gaat rechtdoor.</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord b.</b> Tegengestelde lading: tegengestelde kracht. De straal r = m · v / (Q · B) is evenredig met de massa: het elektron is veel lichter.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lorentzkracht.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel9">rekenboekje deel 9 (rekenen met letters)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord b.</b> Tegengestelde lading: tegengestelde kracht. De straal r = m · v / (Q · B) is evenredig met de massa: het elektron is veel lichter.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-lorentzkracht.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel9">rekenboekje deel 9 (rekenen met letters)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>8.</b> Je duwt de noordpool van een magneet naar een spoel. Welke pool krijgt de kant van de spoel naar de magneet toe?</p><ol type="a" class="mc"><li>geen pool</li><li>een noordpool</li><li>een zuidpool</li><li>dat hangt af van de snelheid</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord b.</b> Wet van Lenz: de inductiestroom werkt de nadering tegen, dus de spoel stoot af met een noordpool.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-inductie.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord b.</b> Wet van Lenz: de inductiestroom werkt de nadering tegen, dus de spoel stoot af met een noordpool.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-inductie.html">cursus</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>9.</b> Een radioactieve stof heeft een halveringstijd van 8 dagen. Welk deel is er na 24 dagen nog over?</p><ol type="a" class="mc"><li>1/3</li><li>1/24</li><li>1/8</li><li>1/6</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord c.</b> 24 dagen = 3 halveringstijden: ½ · ½ · ½ = 1/8. Typische fout: lineair denken (a).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-kernverval.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel2">rekenboekje deel 2 (machten van 10)</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord c.</b> 24 dagen = 3 halveringstijden: ½ · ½ · ½ = 1/8. Typische fout: lineair denken (a).</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-kernverval.html">cursus</a> · <a href="cursus-rekenen-redeneren.html#deel2">rekenboekje deel 2 (machten van 10)</a></p></div></div><div class="tvraag" style="margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e2e8f0"><p><b>10.</b> Radium-226 (atoomnummer 88) zendt een α-deeltje uit. Welke kern ontstaat?</p><ol type="a" class="mc"><li>radon-222 (atoomnummer 86)</li><li>francium-226 (atoomnummer 87)</li><li>radon-224 (atoomnummer 86)</li><li>radium-222 (atoomnummer 88)</li></ol><details class="kijk-antw"><summary>Toon het antwoord</summary><p><b>Antwoord a.</b> Een α-deeltje is een heliumkern: het massagetal daalt met 4, het atoomnummer met 2.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-kernverval.html">cursus</a></p></details><div class="edi" style="display:none"><div class="kop">Antwoord (leerkracht)</div><p><b>Antwoord a.</b> Een α-deeltje is een heliumkern: het massagetal daalt met 4, het atoomnummer met 2.</p><p style="font-size:.92em;color:#475569">Herhaal: <a href="cursus-kernverval.html">cursus</a></p></div></div>
+</section>
+<section class="blok" id="oefeningen" data-vrij="oefeningen">
+<h2>Oefeningen op papier</h2>
+<p>Oefen daarna met <b>echte examenvragen</b> van vroegere jaren. Die staan gratis online in het <a href="https://www.vlaanderen.be/onderwijs-en-vorming/toelatingsexamens/voorbereiden/proefexamen">archief van de toelatingsexamens</a> (Vlaamse overheid). Doe het in examenomstandigheden: alle vragen fysica in één keer, zonder rekenmachine.</p></section>
+<section class="blok" id="begrippen">
+<h2>Begrippenlijst</h2>
+<p>Weet je niet meer wat een woord betekent? Zoek het hier op.</p><table class="vb grid"><tr><th style="text-align:left;white-space:nowrap">KIW</th><td>Kennis en Inzicht in de Wetenschappen: het wetenschapsdeel van het toelatingsexamen</td></tr><tr><th style="text-align:left;white-space:nowrap">afleider</th><td>een fout antwoord dat lijkt op een juist antwoord, vaak door een typische fout</td></tr><tr><th style="text-align:left;white-space:nowrap">schatten</th><td>rekenen met afgeronde getallen om de grootteorde te zien</td></tr></table>
+</section>
+<section class="blok" id="samenvatting" data-vrij="samenvatting">
+<h2>Samenvatting</h2>
+<div class="kader"><div class="kop">Samenvatting</div><p>Werk zonder rekenmachine · schat eerst · zoek de afleider: welke typische fout geeft dit antwoord? · herhaal het hoofdstuk en het deel van het rekenboekje bij elke fout.</p></div>
+</section>
+
+</main>
+<footer>Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.<br>Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
+
+<div class="printblad" id="print-oef"></div>
+<div class="printblad" id="print-cornell"></div>
+
+<script>
+/* =====================================================================
+   VRIJGAVE — hier zet de leerkracht onderdelen open of dicht.
+   true  = zichtbaar voor de leerlingen
+   false = nog gesloten (de leerling ziet een slotje)
+   Tip: met ?leerkracht achter de link zie je als leerkracht alles,
+        bv. .../cursus-toelatingsexamen.html?leerkracht
+   ===================================================================== */
+const VRIJGAVE = {
+  deel1: true,               // Vragen uit het 3de jaar
+  deel2: true,              // Vragen uit het 4de jaar
+  deel3: true,              // Vragen uit het 5de jaar
+  oefeningen: true,         // oefeningen
+  samenvatting: true,       // samenvatting
+};
+
+/* ===================================================================== */
+const LK = new URLSearchParams(location.search).has('leerkracht');
+const open = id => LK || VRIJGAVE[id] === true;
+if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
+
+// delen open of dicht
+document.querySelectorAll('section.blok[data-vrij]').forEach(el=>{
+  if(open(el.dataset.vrij)) return;
+  const kop=el.querySelector(':scope > h2');
+  [...el.children].forEach(c=>{ if(c!==kop) c.style.display='none'; });
+  const m=document.createElement('p'); m.className='gesloten-deel'; m.innerHTML='🔒 Dit deel wordt opengesteld wanneer we het in de les behandelen.';
+  el.appendChild(m);
+});
+
+// denkvragen: redenering pas tonen na vrijgave
+document.querySelectorAll('.denk').forEach(d=>{
+  const id=d.dataset.vrij, red=d.querySelector('.redenering'), onder=d.querySelector('.onder');
+  red.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.textContent='Toon de redenering';
+    b.onclick=()=>{ red.hidden=!red.hidden; b.textContent=red.hidden?'Toon de redenering':'Verberg de redenering'; };
+    onder.prepend(b);
+  } else {
+    onder.innerHTML='<span class="slotje">💬 Denk eerst zelf na. We bespreken dit samen in de les; daarna verschijnt hier de redenering.</span>';
+  }
+});
+
+// oplossingen van oefeningen
+document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
+  const id=o.dataset.vrij, opl=o.querySelector('.redenering'), onder=o.querySelector('.onder');
+  opl.hidden=true;
+  if(open(id)){
+    const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
+    b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
+    onder.appendChild(b);
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+});
+
+// inhoudstafel
+const inh=document.getElementById('inhoud');
+document.querySelectorAll('section.blok').forEach(s=>{
+  const a=document.createElement('a'); a.href='#'+s.id;
+  const nr=s.querySelector('h2 .nr'); const tekst=s.querySelector('h2').textContent.replace(nr?nr.textContent:'','').trim();
+  a.innerHTML=(nr?'<span class="nr">'+nr.textContent+'</span>':'')+tekst;
+  if(s.dataset.vrij && !open(s.dataset.vrij)) a.classList.add('slot');
+  inh.appendChild(a);
+});
+
+// afdrukbare bladen
+function vulPrint(){
+  const oefs=[...document.querySelectorAll('#oefeningen .oef')].map(o=>{ const k=o.cloneNode(true); k.querySelectorAll('.redenering,.onder').forEach(x=>x.remove()); k.removeAttribute('data-vrij'); return k.outerHTML; }).join('');
+  document.getElementById('print-oef').innerHTML=`<h1>Oefenen voor het toelatingsexamen · oefeningen</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span><span>Datum: __________</span></div><p>Maak elke oefening in je schrift. Gebruik telkens: gegeven · gevraagd · formule · oplossing · antwoord met eenheid.</p>`+oefs;
+  const vragen=CORNELL.map(v=>`<tr><td class="v">${v[0]}</td><td style="height:${Math.round((v[1]||32)*1.35)}mm"></td></tr>`).join('');
+  document.getElementById('print-cornell').innerHTML=`<h1>Oefenen voor het toelatingsexamen · Cornellblad</h1><div class="naam"><span>Naam: ______________________</span><span>Klas: ______</span></div><table class="cornell"><tr><td class="v">Vragen</td><td><b>Notities</b> (samen opgebouwd in de les)</td></tr>${vragen}</table><div class="samenv">Samenvatting in mijn eigen woorden:</div>`;
+}
+const CORNELL = [];
+function druk(soort){ vulPrint(); document.body.classList.add('print-'+soort); setTimeout(()=>{ window.print(); document.body.classList.remove('print-'+soort); },50); }
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.dataset.print));
+</script>
+<!--vinkjes-->
+<style>
+.doel ul:has(.vk-li),ul.doelen:has(.vk-li){list-style:none;padding-left:0}
+.vk-li{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0;list-style:none}
+.vk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #64748b;border-radius:5px;background:#fff;display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.vk:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.vk.aan{background:#16a34a;border-color:#16a34a}
+.vk.aan::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-1px) rotate(45deg)}
+.vk-li.aan .vk-t{color:#15803d}
+@media print{.vk{background:#fff!important;border-color:#000!important}.vk.aan::after{border-color:#000}}
+.doel-knop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;width:100%;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.doel-knop .eyebrow{margin:0}
+.doel-pijl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2F6FB0;color:#fff;font-size:12px;transition:transform .2s}
+.doel.open .doel-pijl{transform:rotate(90deg)}
+.doel-hint{font-size:13px;opacity:.75}
+.doel.open .doel-hint{display:none}
+.doel-tel{font-size:13px;font-weight:700;color:#15803d}
+.doel.open > ul{margin-top:8px}
+@media print{.doel > ul[hidden]{display:block!important}.doel-hint{display:none}}
+</style>
+<script>
+(function(){
+  var K='vinkjes:'+location.pathname.split('/').pop();
+  var st={}; try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  function bewaar(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var lis=document.querySelectorAll('.doel ul > li, ul.doelen > li');
+  [].forEach.call(lis,function(li,i){
+    if(li.querySelector('.vk')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='vk'; b.setAttribute('role','checkbox');
+    b.setAttribute('aria-label','Ik kan dit');
+    var t=document.createElement('span'); t.className='vk-t';
+    while(li.firstChild) t.appendChild(li.firstChild);
+    li.appendChild(b); li.appendChild(t); li.classList.add('vk-li');
+    function zet(a){ st[i]=a; b.classList.toggle('aan',a); li.classList.toggle('aan',a); b.setAttribute('aria-checked',a?'true':'false'); }
+    zet(!!st[i]);
+    li.addEventListener('click',function(e){ if(e.target.closest('a')) return; zet(!st[i]); bewaar(); tel(); });
+  });
+  /* lessites: lesdoelen standaard dicht, met een duidelijke knop om te openen */
+  var dozen=[];
+  [].forEach.call(document.querySelectorAll('div.doel'),function(d){
+    var kop=d.querySelector(':scope > .eyebrow'), ul=d.querySelector(':scope > ul');
+    if(!kop||!ul||d.querySelector('.doel-knop')) return;
+    var knop=document.createElement('button'); knop.type='button'; knop.className='doel-knop'; knop.setAttribute('aria-expanded','false');
+    var pijl=document.createElement('span'); pijl.className='doel-pijl'; pijl.textContent='\u25B6';
+    var hint=document.createElement('span'); hint.className='doel-hint'; hint.textContent='klik om te openen en af te vinken';
+    var t=document.createElement('span'); t.className='doel-tel';
+    d.insertBefore(knop,kop); knop.appendChild(pijl); knop.appendChild(kop); knop.appendChild(t); knop.appendChild(hint);
+    ul.hidden=true;
+    knop.addEventListener('click',function(){ var open=ul.hidden; ul.hidden=!open; d.classList.toggle('open',open); knop.setAttribute('aria-expanded',open?'true':'false'); });
+    dozen.push([ul,t]);
+  });
+  function tel(){ dozen.forEach(function(x){ var n=x[0].querySelectorAll('li').length, a=x[0].querySelectorAll('li.aan').length; x[1].textContent=a? a+' van '+n+' kan ik':''; }); }
+  tel();
+})();
+</script>
+<!--/vinkjes-->
+</body>
+</html>

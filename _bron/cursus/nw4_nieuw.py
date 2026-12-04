@@ -225,3 +225,5 @@ for (bestand, eyebrow, titel, intro, delen, oefeningen, samenv, n_oef, toolref),
 exec(open(B_ + 'nw4_t34.py', encoding='utf-8').read())
 # ---- boekje Rekenen en redeneren (3de tot 5de jaar)
 exec(open(B_ + 'rekenboek.py', encoding='utf-8').read())
+# ---- bijlage Oefenen voor het toelatingsexamen
+exec(open(B_ + 'toelating.py', encoding='utf-8').read())

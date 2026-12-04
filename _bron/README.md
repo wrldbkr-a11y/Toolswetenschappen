@@ -158,3 +158,7 @@ Bron: `_bron/cursus/rekenboek.py` (wordt uitgevoerd aan het einde van `nw4_nieuw
 Na de bouw: zet in die pagina alle delen, denkvragen, oefeningen en de samenvatting open (de oplossingen blijven dicht).
 Verwijzingen 🧮 in de cursus: `_bron/kijk/rekenverwijzingen.py` (draai na de cursusbouw, samen met `kijkvragen.py`).
 Word: twee `mk`-regels onderaan `bouw_word.sh`.
+
+## Bijlage "Oefenen voor het toelatingsexamen" (fysica)
+Bron: `_bron/cursus/toelating.py` (aan het einde van `nw4_nieuw.py`) → `cursus-toelatingsexamen.html`. Eigen vragen; de volgorde van de opties wordt vast gemengd.
+Na de bouw: alles openzetten en de lege kop "Uitdagingen" verwijderen (zoals bij het rekenboekje). Word: twee `mk`-regels onderaan `bouw_word.sh` (leerling zonder antwoorden, leerkracht met).
