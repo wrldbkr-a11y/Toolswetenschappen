@@ -479,7 +479,15 @@ r_oef = (oef_fig('opl_1', 1, 'Tekenen: atomen tellen', 'Teken het deeltjesmodel 
          + oef('opl_5', 5, 'Uitbalanceren', 'Balanceer.<ol class="deelvragen" type="a"><li>Mg + O₂ → MgO</li><li>Na + Cl₂ → NaCl</li><li>H₂O → H₂ + O₂</li><li>CH₄ + O₂ → CO₂ + H₂O</li></ol>', [
              ('a', '2 Mg + O₂ → 2 MgO'), ('b', '2 Na + Cl₂ → 2 NaCl'), ('c', '2 H₂O → 2 H₂ + O₂'), ('d', 'CH₄ + 2 O₂ → CO₂ + 2 H₂O')], 'Tel, zet een coëfficiënt, tel opnieuw. Verander nooit een index.')
          + oef('opl_6', 6, 'Redeneren: een fout', 'Amira balanceert H₂ + O₂ → H₂O als H₂ + O₂ → H₂O₂. Wat is er fout?', [
-             ('Index', 'Ze veranderde de index van O in H₂O.'), ('Gevolg', 'H₂O₂ is waterstofperoxide, een andere stof dan water.')], 'Juist: 2 H₂ + O₂ → 2 H₂O. Balanceer alleen met coëfficiënten.'))
+             ('Index', 'Ze veranderde de index van O in H₂O.'), ('Gevolg', 'H₂O₂ is waterstofperoxide, een andere stof dan water.')], 'Juist: 2 H₂ + O₂ → 2 H₂O. Balanceer alleen met coëfficiënten.')
+         + oef('opl_7', 7, 'Uitbalanceren: oefen verder', 'Balanceer. Zet alleen coëfficiënten. Is een vergelijking al in orde, schrijf dat erbij.<ol class="deelvragen" type="a"><li>H₂ + Cl₂ → HCl</li><li>K + Br₂ → KBr</li><li>Fe + S → FeS</li><li>Ca + O₂ → CaO</li><li>N₂ + H₂ → NH₃</li><li>Al + Cl₂ → AlCl₃</li><li>Al + O₂ → Al₂O₃</li></ol>', [
+             ('a', 'H₂ + Cl₂ → 2 HCl'), ('b', '2 K + Br₂ → 2 KBr'), ('c', 'Fe + S → FeS: al in orde (1 Fe en 1 S links en rechts)'), ('d', '2 Ca + O₂ → 2 CaO'),
+             ('e', 'N₂ + 3 H₂ → 2 NH₃'), ('f', '2 Al + 3 Cl₂ → 2 AlCl₃ (Cl: 3 · 2 = 6 links, 2 · 3 = 6 rechts)'), ('g', '4 Al + 3 O₂ → 2 Al₂O₃ (O: 3 · 2 = 6 links, 2 · 3 = 6 rechts)')],
+             'Tel na elke coëfficiënt opnieuw. Bij f en g: zoek een getal dat in 2 én in 3 past (6).')
+         + oef('opl_8', 8, 'Uitbalanceren: metaal in zoutzuur', 'Een metaal reageert met waterstofchloride (HCl). Er ontstaat een zout en waterstofgas. Balanceer.<ol class="deelvragen" type="a"><li>Zn + HCl → ZnCl₂ + H₂</li><li>Mg + HCl → MgCl₂ + H₂</li><li>H₂O₂ → H₂O + O₂ (waterstofperoxide valt uiteen)</li></ol>', [
+             ('a', 'Zn + 2 HCl → ZnCl₂ + H₂: rechts 2 Cl en 2 H, dus links 2 HCl'), ('b', 'Mg + 2 HCl → MgCl₂ + H₂'),
+             ('c', '2 H₂O₂ → 2 H₂O + O₂: O staat rechts twee keer. Tel ze samen: 2 · 1 + 2 = 4, links 2 · 2 = 4')],
+             'Staat een atoom rechts in twee stoffen, tel dan beide samen.'))
 r_sam = '''<p>Een <b>reactievergelijking</b>: <b>reagentia</b> → <b>reactieproducten</b>. Lees: ‘reageert tot’. Een <b>aflopende reactie</b> loopt in één richting, tot een reagens op is.</p>
 <p><b>Wet van behoud van massa</b> (Lavoisier): massa reagentia = massa reactieproducten.</p>
 <p><b>Wet van behoud van atomen</b>: geen atomen verloren, geen atomen bij; ze worden anders gegroepeerd.</p>
