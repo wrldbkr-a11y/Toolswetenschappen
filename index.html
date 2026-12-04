@@ -86,6 +86,13 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
   .jaarblok>summary .aantal{color:#64748b;font-size:14px}
   .jaarblok>summary:hover{background:#f8fafc;border-radius:12px}
   .jaarblok>.grid{padding:0 14px 14px}
+
+  /* vakken naast elkaar (breed scherm), onder elkaar op een gsm */
+  main{max-width:90rem}
+  #lijst{display:flex; flex-wrap:wrap; gap:0 1.5rem; align-items:flex-start}
+  #lijst>section{flex:1 1 19rem; margin-top:1.5rem; min-width:0}
+  #lijst>section:first-child{flex-basis:100%}
+  #lijst>section:not(:first-child) .grid{grid-template-columns:1fr}
 </style>
 </head>
 <body>
