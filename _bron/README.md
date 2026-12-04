@@ -157,6 +157,7 @@ De opmaak staat in `maak_docx.js` (jaarmodus via `META.jaar`): titelpagina, inho
 Bron: `_bron/cursus/rekenboek.py` (wordt uitgevoerd aan het einde van `nw4_nieuw.py`) → `cursus-rekenen-redeneren.html`.
 Na de bouw: zet in die pagina alle delen, denkvragen, oefeningen en de samenvatting open (de oplossingen blijven dicht).
 Verwijzingen 🧮 in de cursus: `_bron/kijk/rekenverwijzingen.py` (draai na de cursusbouw, samen met `kijkvragen.py`).
+Planningsvoorstel (klas of thuis) per hoofdstuk, alleen in de leerkrachtversie: `_bron/kijk/planning.py` (draai als laatste, na `rekenverwijzingen.py`; ook na elke herbouw van een cursuspagina).
 Word: twee `mk`-regels onderaan `bouw_word.sh`.
 
 ## Bijlage "Oefenen voor het toelatingsexamen" (fysica)
