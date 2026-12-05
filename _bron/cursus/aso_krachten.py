@@ -80,7 +80,7 @@ figuur(fig_v, 'Dezelfde auto op drie tijdstippen. Op t₂ rijdt hij sneller (lan
 tool('krachten-beweging-3aso.html#sv', 'Teken zelf de snelheidsvector in de tool')
 
 h3b = aso(_ns['k_traag'])
-h3c = '''<p>De <b>resulterende kracht F<sub>r</sub></b> is de ene kracht die hetzelfde effect heeft als alle krachten samen. Trekken twee kinderen met even grote krachten in tegengestelde zin aan een slee, dan is F<sub>r</sub> = 0.</p>''' + aso(_ns['k_beweg']) + \
+h3c = '''<p>De <b>resulterende kracht F<sub>r</sub></b> is de ene kracht die hetzelfde effect heeft als alle krachten samen. Trekken twee kinderen met even grote krachten in tegengestelde zin aan een slee, dan is F<sub>r</sub> = 0.</p>''' + aso(_ns['k_beweg'].replace(_ns['k_rbew_nw'], _ns['k_rbew_aso'])) + \
 LET + '<b>Wrijving</b> werkt de beweging tegen. Toch heb je ze nodig: zonder wrijving glij je uit, en schuift een fiets in een bocht rechtdoor.</div>'
 
 # ---------- hoofdstuk 4: zwaartekracht ----------
@@ -225,7 +225,7 @@ _O = [
      [('a', 'statisch: de vorm verandert'), ('b', 'dynamisch: de bal stopt'), ('c', 'dynamisch: de richting verandert'), ('d', 'statisch')], 'Vorm → statisch, beweging → dynamisch.'),
  oef('opl_5', 5, 'Kracht op schaal', 'a) Teken een kracht van 60 N horizontaal naar rechts met de schaal 1 cm ≙ 20 N. b) Een pijl is 3,5 cm lang bij de schaal 1 cm ≙ 50 N. Hoe groot is de kracht?',
      [('a', '60 N : 20 N = 3 → een pijl van 3,0 cm naar rechts'), ('b', '3,5 · 50 N = 175 N')], 'a) 3,0 cm · b) 175 N'),
- t_lees, t_doos, t_slee,
+ t_lees, t_doos, '',
  oef('opl_6', 6, 'Traagheid uitleggen', 'Leg uit met het woord traagheid.<ol class="deelvragen" type="a"><li>Waarom draag je een gordel?</li><li>Waarom is een volle winkelkar moeilijker te stoppen dan een lege?</li></ol>',
      [('a', 'Remt de auto, dan wil je lichaam even snel verder. De gordel houdt je tegen.'), ('b', 'Grotere massa → grotere traagheid.')], 'Traagheid: een voorwerp wil blijven doen wat het deed.'),
  oef('opl_7', 7, 'Snelheidsvector', 'Een fietser rijdt naar rechts en remt voor een rood licht. Teken de snelheidsvector op drie tijdstippen: net voor het remmen, tijdens het remmen en als hij stilstaat.',
@@ -257,7 +257,7 @@ _ZIN = (kader('Ken dit · Van pijlen naar zinnen', VERBIND)
 # oefeningen na elk hoofdstuk (sectie oefeningen_dN staat na deel N); gemengd en uitdagingen achteraan
 OEF_H = [(1, 1, 'Rekenen in de fysica', STAP + ''.join([_O[0], _O[1], n1a, _O[2], n1b])),
          (2, 3, 'Krachten', ''.join([_O[3], m2e, _O[5], m2c, _O[4], m2d, n2, m2a, m2b])),
-         (3, 6, 'Kracht en beweging', ''.join([_O[8], m3g, _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], n3b, m3b, m3c, m3d])),
+         (3, 6, 'Kracht en beweging', ''.join([_O[8], m3g, _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], m3h, m3i, m3c, m3d])),
          (4, 9, 'Zwaartekracht, massa en gewicht', ''.join([_O[11], _O[12], m4c, _O[13], _O[6], _O[14], _O[15], m4a, _O[16], m4b])),
          (5, 10, 'Veerkracht', ''.join([_O[17], m5b, _O[18], _O[19], _O[20], m5a]))]
 OEF_SLOT = _groep('Gemengd', [g1, g2, g3, _ZIN]) + _groep('Uitdaging', [AANPAK, u1, u2, u3, u4, u5]) + tool('krachten-3aso.html#oef', 'Extra oefenen in de tool')

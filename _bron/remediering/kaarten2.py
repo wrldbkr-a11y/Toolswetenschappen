@@ -55,10 +55,10 @@ K += [
  # ---------------- Fysica 3ASO
  ('krachten-3aso', 'Fysica 3ASO', 'Krachten', 'cursus-krachten-3aso.html', 'schema',
   'Teken op ruitjes een doos met een duwkracht van 60 N naar rechts (1 hokje ≙ 15 N). Teken daarna een boek op een tafel met F_z, F_N en F_G. Schrijf bij elke kracht wie ze uitoefent en op wat.',
-  ('krachten-beweging-3aso.html#s0b', 'Krachten · tekenen op schaal'), [12, 23, 28, 35], ('krachten-3aso.html#oef', 'Oefenen in de tool')),
+  ('krachten-beweging-3aso.html#s0b', 'Krachten · tekenen op schaal'), [12, 13, 31, 34], ('krachten-3aso.html#oef', 'Oefenen in de tool')),
  ('traagheid-3aso', 'Fysica 3ASO', 'Kracht en beweging', 'cursus-krachten-3aso.html', 'redenering',
   'Leg in vier stappen (vóór, wat verandert er, traagheid, gevolg) uit waarom je in een bus naar voren valt als hij remt, en naar achteren als hij vertrekt. Leg daarna uit wat er gebeurt met een kar als de resulterende kracht mee, tegen of 0 N is.',
-  ('krachten-beweging-3aso.html#s3', 'Kracht en beweging · de slee'), [16, 18, 21, 24], ('krachten-beweging-3aso.html#s6', 'Bekijk de voorbeelden in de tool')),
+  ('krachten-beweging-3aso.html#s3', 'Kracht en beweging · de slee'), [16, 18, 23, 24], ('krachten-beweging-3aso.html#s6', 'Bekijk de voorbeelden in de tool')),
  ('snelheid-3aso', 'Fysica 3ASO', 'Snelheid', 'cursus-snelheid-3aso.html', 'schema',
   'Teken een x(t)-grafiek: 10 s stilstaan op 100 m, dan 20 s aan 5 m/s. Teken eronder de v(t)-grafiek. Schrijf bij elk stuk: stilstand of ERB.',
   ('snelheid-3aso.html#s3', 'Snelheid · grafieken'), [3, 5, 6, 9], ('snelheid-3aso.html', 'Oefenen in de tool')),

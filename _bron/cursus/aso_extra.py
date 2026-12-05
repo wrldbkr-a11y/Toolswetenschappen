@@ -39,11 +39,7 @@ h1 = voor_tool(h1,
        [('Rekenen', 'A = 1,20 m · 0,35 m = 0,42 m²'), ('BC van de gegevens', '1,20 → 3 BC, 0,35 → 2 BC'),
         ('Afronden', 'de uitkomst krijgt het kleinste aantal: 2 BC → A = 0,42 m²')]))
 
-h3c = voor_tool(h3c,
-    vb('De resulterende kracht tekenen', 'Amir duwt een winkelkar met F<sub>1</sub> = 60 N naar rechts. De wrijving is F<sub>2</sub> = 20 N naar links (schaal: 1 hokje ≙ 5 N).',
-       [('Zelfde richting, tegengestelde zin', 'F<sub>r</sub> = 60 N − 20 N = 40 N'), ('Zin', 'die van de grootste kracht: naar rechts'),
-        ('Tekening', '40 N : 5 N = 8 hokjes naar rechts'), ('Besluit', 'F<sub>r</sub> wijst mee met de beweging: de kar gaat sneller')],
-       figuur(sc_twee(12, 4, True), 'F<sub>1</sub> en F<sub>2</sub> werken op de kar. F<sub>r</sub> is apart erboven getekend.')))
+# 3ASO: leerlingen tekenen F_r niet zelf (leerplan); het voorbeeld staat in k_rbew_aso
 
 h4b = voor_tool(h4b,
     vb('Omvormen', 'Op de maan werkt op een astronaut met zijn pak een zwaartekracht van 194 N. Bereken zijn massa (g<sub>maan</sub> = 1,62 N/kg).',

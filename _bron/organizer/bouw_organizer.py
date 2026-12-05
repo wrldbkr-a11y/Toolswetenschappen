@@ -28,6 +28,7 @@ h1{font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;margin:.2rem 0 1rem}
 .thema + .pijl::before{content:"";width:2px;background:var(--c);opacity:.5}
 .ico{grid-row:1/3;color:var(--c)}
 .ico svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico svg text,.tegel svg text{stroke:none;fill:currentColor}
 .ico .nr{display:block;text-align:center;font-weight:700;font-size:.8rem;color:var(--c);margin-top:2px}
 .thema h2{margin:0;font-size:1.35rem;line-height:1.2}
 .vraag{margin:2px 0 0;color:#334155;font-weight:700;font-style:italic}
