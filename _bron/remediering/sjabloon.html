@@ -22,6 +22,7 @@ h1{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;margin:.2rem 0 .5rem}
 .knoppen{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.6rem}
 .knoppen a{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.75rem .9rem;text-decoration:none;color:var(--ink);font-weight:700;min-height:44px}
 .knoppen a:hover{border-color:var(--c)}
+.knoppen .plaats{display:block;font-size:.72rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em;margin-bottom:.15rem}
 /* kaart */
 .stap{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1rem 0}
 .stap h2{font-size:1.15rem;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:baseline}
@@ -103,7 +104,7 @@ function overzicht(){
   <p class="sub">Kies het hoofdstuk. Daarna kies je:</p>
   <div class="keuze"><div><b>📅 Voor de toets</b><br>Je bereidt je voor in 2 korte stukken en levert je voorbereiding in.</div><div><b>🔁 Na de toets</b><br>Je had een lage score. Je leert uit je fouten en levert je werk in.</div></div>
   ${groepen.map(g => `<div class="groep" style="--c:${KLEUR(g)}"><h2>${g}</h2><div class="knoppen">${
-    KAARTEN.filter(k => k.groep === g).map(k => `<a href="#${k.id}/voor">${e(k.titel)}</a>`).join('')}</div></div>`).join('')}`;
+    KAARTEN.filter(k => k.groep === g).map(k => `<a href="#${k.id}/voor">${k.plaats ? `<small class="plaats">${e(k.plaats)}</small>` : ''}${e(k.titel)}</a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
 
@@ -113,7 +114,7 @@ function kaart(k, modus){
   const bw = BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
   const z = ZIN[k.strat] || [];
   app.innerHTML = `<a class="terug" href="#">← Alle hoofdstukken</a>
-  <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}</div>
+  <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
   <div class="modus"><a href="#${k.id}/voor" class="${na ? '' : 'aan'}">📅 Voor de toets</a><a href="#${k.id}/na" class="${na ? 'aan' : ''}">🔁 Na de toets</a></div>
   <p class="sub" style="margin-top:.8rem">${na

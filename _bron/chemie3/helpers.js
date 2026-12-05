@@ -171,3 +171,31 @@ function aanduiden(el, cfg){
   sorteer(el.querySelector('.aanduid-vr'), {id: cfg.id, titel: cfg.titel, opdracht: cfg.opdracht || 'Welke naam hoort bij elk nummer op de tekening?', vast: true,
     opties: cfg.namen.map((x, i) => ({k: 'k' + i, label: x})), items});
 }
+
+/* oefeningen inklapbaar: elke .oefening in een <details> met de titel (en de score) als kop */
+function klapOefeningen(){
+  document.querySelectorAll('.oefening').forEach(el => {
+    if (el.closest('details.oefklap')) return;
+    const d = document.createElement('details'); d.className = 'oefklap';
+    const s = document.createElement('summary');
+    s.innerHTML = '<span class="kt"></span><span class="ks"></span>';
+    el.parentNode.insertBefore(d, el); d.appendChild(s); d.appendChild(el);
+    const zet = () => { const h = el.querySelector('.oef-kop h3, h3'); const sc = el.querySelector('[data-score]');
+      s.querySelector('.kt').textContent = h ? h.textContent : 'Oefening'; s.querySelector('.ks').textContent = sc ? sc.textContent : ''; };
+    zet(); new MutationObserver(zet).observe(el, {subtree: true, childList: true, characterData: true});
+  });
+  if (!document.getElementById('oefklap-css')) {
+    const st = document.createElement('style'); st.id = 'oefklap-css';
+    st.textContent = `details.oefklap{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 10px}
+details.oefklap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;min-height:44px}
+details.oefklap>summary::-webkit-details-marker{display:none}
+details.oefklap>summary::before{content:'▸';color:var(--accent);transition:transform .15s}
+details.oefklap[open]>summary::before{transform:rotate(90deg)}
+details.oefklap>summary .kt{flex:1}
+details.oefklap>summary .ks{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+details.oefklap>.oefening{border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+details.oefklap>.oefening .oef-kop{display:none}
+.aanduid-fig svg{max-width:560px;margin:0 auto;display:block}`;
+    document.head.appendChild(st);
+  }
+}

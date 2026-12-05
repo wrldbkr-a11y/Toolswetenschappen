@@ -293,14 +293,14 @@ let neuronPad = [];
   const S = $('#syn-svg'), R = rng(9); let stap = 0, t = 0, t0 = 0;
   const pre = glad([[220,-10],[226,60],[200,120],[150,170],[150,214],[230,236],[320,240],[410,236],[490,214],[490,170],[440,120],[414,60],[420,-10]]);
   const post = glad([[60,390],[80,300],[120,272],[220,262],[320,260],[420,262],[520,272],[560,300],[580,390]]);
-  const blaasjes = []; for (let i = 0; i < 9; i++) blaasjes.push([200 + (i%4)*68 + (R()-.5)*20, 90 + Math.floor(i/4)*50 + (R()-.5)*16]);
+  const blaasjes = [[262,148],[322,152],[382,146],[232,190],[292,196],[352,192],[412,188],[270,98],[370,102]].map(([x,y]) => [x + (R()-.5)*10, y + (R()-.5)*8]);
   const rec = [190,250,320,390,450];
   let st = `<defs><radialGradient id="s-pre" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#ead3e6"/><stop offset="1" stop-color="#c79abd"/></radialGradient><radialGradient id="s-post" cx="50%" cy="10%" r="90%"><stop offset="0" stop-color="#cfe3ef"/><stop offset="1" stop-color="#8db6cf"/></radialGradient>
     <radialGradient id="s-bl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f7eef5"/><stop offset="1" stop-color="#d8bfd2"/></radialGradient><radialGradient id="n-gloed2"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#ffd23f" stop-opacity=".95"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>`;
   st += `<rect width="640" height="380" rx="16" fill="#f7f3ee"/><path d="${post}" fill="url(#s-post)" stroke="#5f8eab" stroke-width="3"/>`;
   rec.forEach(x => st += `<path d="M${x-9} 262 C${x-10} 252 ${x-6} 246 ${x-4} 244 L${x-2} 252 L${x+2} 252 L${x+4} 244 C${x+6} 246 ${x+10} 252 ${x+9} 262 Z" fill="#2e7d8c" stroke="#1f5a66" stroke-width="1.2"/>`);
   st += `<path d="${pre}" fill="url(#s-pre)" stroke="#9a6a8f" stroke-width="3"/>`;
-  for (let i = 0; i < 20; i++){ const x = 170 + R()*300, y = 20 + R()*190; st += `<path d="${blob(x,y,10,4,R,7,.15,R()*3)}" fill="#e7cfe0" opacity=".7"/>`; }
+  for (let i = 0; i < 20; i++){ const y = 20 + R()*190, x = y < 120 ? 240 + R()*160 : 190 + R()*250; st += `<path d="${blob(x,y,10,4,R,7,.15,R()*3)}" fill="#e7cfe0" opacity=".7"/>`; }
   const lab = (x, y, tx, ty, t, a='start') => `<path d="M${x} ${y} L${tx} ${ty-5}" stroke="#1d2a36" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="2.6" fill="#1d2a36"/><text x="${tx + (a==='start'?4:-4)}" y="${ty}" text-anchor="${a}" font-size="15" font-weight="700" paint-order="stroke" stroke="#f7f3ee" stroke-width="4">${t}</text>`;
   const labels = lab(170, 150, 40, 120, 'eindknopje', 'start') + lab(172, 249, 20, 300, 'synaptische spleet', 'start') + lab(450, 252, 560, 290, 'receptor', 'start') + lab(560, 330, 470, 360, 'volgend neuron', 'end');
   S.innerHTML = st + '<g id="syn-dyn"></g>' + labels;

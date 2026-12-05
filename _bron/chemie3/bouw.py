@@ -38,6 +38,7 @@ def pagina(bestand, titel, eyebrow, intro, lpd, voorkennis, doelen, tabs, body, 
 (function(){{
 {HELP}
 {js}
+klapOefeningen();
 tabs();
 }})();
 </script>

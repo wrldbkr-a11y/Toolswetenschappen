@@ -108,6 +108,22 @@ K = [
   ('biologie-prikkels.html#e4', 'Water, prikkels en reacties · samentrekken'), [1, 3, 4, 5], ('biologie-prikkels.html#e3', 'Oefen de soorten spierweefsel')),
 ]
 
+
+def plaatsen():
+    """cursusbestand -> 'Thema N · Hk' uit de jaaroverzichten"""
+    import glob
+    M = {}
+    for f in sorted(glob.glob(ROOT + 'overzicht-*.html')):
+        t = open(f, encoding='utf-8').read()
+        for th in re.split(r'(?=<section class="thema")', t):
+            nr = re.search(r'<span class="nr">(Thema \d+)</span>', th)
+            if not nr: continue
+            for li in re.findall(r'<li>(.*?)</li>', th, re.S):
+                h = re.search(r'class="hnr">([^<]*)<', li); a = re.search(r'href="(cursus-[^"#]+)', li)
+                if h and a: M.setdefault(a.group(1), f'{nr.group(1)} · {h.group(1)}')
+    return M
+PLAATS = plaatsen()
+
 def doelen_van(cursus):
     h = open(ROOT + cursus, encoding='utf-8').read()
     ul = re.search(r'<ul class="doelen">(.*?)</ul>', h, re.S).group(1)
@@ -152,7 +168,7 @@ kaarten = []
 for (id_, groep, titel, cursus, strat, opdr, tool, oef, extra) in K:
     ds, oefs = doelen_van(cursus)
     assert all(n in oefs for n in oef), (id_, oef)
-    kaarten.append(dict(id=id_, groep=groep, titel=titel, cursus=cursus, strat=strat, opdr=opdr, tool=tool,
+    kaarten.append(dict(id=id_, groep=groep, titel=titel, plaats=PLAATS.get(cursus, ''), cursus=cursus, strat=strat, opdr=opdr, tool=tool,
                         oef=[[n, oefs[n]] for n in oef], rest=[[n, t] for n, t in oefs.items() if n not in oef], extra=extra, doelen=ds, woorden=woorden(id_), vragen=[vraag(x) for x in V[id_]]))
     if not kaarten[-1]['woorden']:
         if id_ in EXTRA_WOORDEN: kaarten[-1]['woorden'] = EXTRA_WOORDEN[id_]
