@@ -15,7 +15,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - In een vraag staat de volledige naam van een grootheid, geen symbool ("Bereken de veerconstante", niet "Bereken k"). In uitleg, formules en oplossingen mogen symbolen.
 - Correct Nederlands is cruciaal ("Hoeveel elektronen zijn dat", niet "is dat"). Let op verwarrende woorden voor taalzwakke leerlingen.
 - Vaste woorden: grenshoek (niet kritische hoek), middenstof (niet medium), lesonderwerp ≠ lesdoel ("Ik kan …") ≠ leerplandoel (LPD-code).
-- Een begrippenlijst achteraan elk hoofdstuk (in Word met een kolom "In mijn eigen woorden" om in te vullen; online verborgen). ★ = precies kennen (definitie of formule uit een Ken dit-kader); zonder ster = begrijpen en gebruiken in eigen woorden, niet van buiten leren.
+- Een begrippenlijst achteraan elk hoofdstuk (Begrip | Betekenis), zonder sterren of niveaus: soms moet je de functie kennen en niet de definitie. Begrippen begrijpen en gebruiken, niet van buiten leren. In Word staan onder de lijst enkele schrijflijnen: de leerling legt een moeilijk begrip uit in eigen woorden, met een voorbeeld (online verborgen).
 - Voorbeelden uit Brussel zijn welkom als ze herkenbaar zijn (Jubelpark, Flageyplein, tram, metro), maar geen geforceerde voorbeelden zonder meerwaarde.
 - Nooit auteursrechtelijk beschermde afbeeldingen. Zelf tekenen; een vrije licentie (bv. Wikimedia) mag, met bronvermelding.
 
