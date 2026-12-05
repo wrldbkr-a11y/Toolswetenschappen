@@ -66,7 +66,7 @@ oef_fig = svg(rij(0, **DICHT, letter='A', fx=150, sx=360, pijlen=False) + '<line
 OPT = lambda a, b: f'☐ {a} &nbsp;&nbsp; ☐ {b}'
 OEF = ('<div class="oef" data-vrij="opl_10" id="oef-scherpstellen">\n  <div class="titel"><span class="nr">10</span>Scherpstellen</div>\n'
        '  <div class="tekst">Bekijk de lens van persoon A en persoon B. Denk eerst zelf: is de lens plat of bol? Kruis dan aan.'
-       '<figure class="figuur">' + oef_fig + '</figure>'
+       '<figure class="figuur">' + oef_fig + '<figcaption>Lens, lensbandjes en kringspier van persoon A en persoon B.</figcaption></figure>'
        '<table class="vb grid"><tr><th></th><th>A</th><th>B</th></tr>'
        f'<tr><td>De kringspier in het straalvormig lichaam is …</td><td>{OPT("samengetrokken", "ontspannen")}</td><td>{OPT("samengetrokken", "ontspannen")}</td></tr>'
        f'<tr><td>De lensbandjes zijn …</td><td>{OPT("gespannen", "slap")}</td><td>{OPT("gespannen", "slap")}</td></tr>'
