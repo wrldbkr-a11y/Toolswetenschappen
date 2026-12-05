@@ -79,10 +79,14 @@ OEF = ('<div class="oef" data-vrij="opl_10" id="oef-scherpstellen">\n  <div clas
        '<li><span class="stap">Waarom</span> Licht van dichtbij komt schuiner (uit elkaar) in het oog. Een bollere lens breekt het licht sterker, zodat de stralen toch samenkomen op het netvlies.</li></ol>'
        '<div class="besluit">Dichtbij: kringspier trekt samen → lensbandjes slap → lens boller → breekt sterker.</div></div>\n</div>')
 
+LETOP = ('<div id="letop-lens" style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0">'
+         '<b style="color:#B45309">Let op.</b> De kringspier knijpt de lens <b>niet</b> bol. De kringspier trekt samen, zodat de lensbandjes de lens loslaten. '
+         'Dan wordt de lens <b>vanzelf</b> boller, omdat ze elastisch is.</div>')
 f = R / 'cursus-oog.html'; s = f.read_text(encoding='utf-8')
+s = re.sub(r'<div id="letop-lens".*?</div>', '', s, flags=re.S)
 s = re.sub(r'<figure class="figuur" id="fig-oog-voor">.*?</figure>', '', s, flags=re.S)
 i = s.index('Ken dit · Scherpstellen (accommoderen)'); j = s.index('</figure>', i) + len('</figure>')
-s = s[:j] + FIG + s[j:]
+s = s[:j] + FIG + LETOP + s[j:]
 s = re.sub(r'<div class="oef" data-vrij="opl_10" id="oef-scherpstellen">.*?\n</div>', '', s, flags=re.S)
 k = s.index('<h3 style="margin-top:28px">Uitdagingen</h3>')
 s = s[:k] + OEF + s[k:]
