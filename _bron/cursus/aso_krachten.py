@@ -20,7 +20,8 @@ TAB = '<table style="border-collapse:collapse;margin:8px 0 12px;font-size:15px" 
 def aso(s):
     s = (s.replace('<div class="kop">Traagheid en resulterende kracht in het dagelijks leven', '<div class="kop">Voorbeelden uit het dagelijks leven')
           .replace('<div class="kader"><div class="kop">', '<div class="kader"><div class="kop">Ken dit · ')
-          .replace('Ken dit · Voorbeelden uit het dagelijks leven', 'Voorbeelden uit het dagelijks leven'))
+          .replace('Ken dit · Voorbeelden uit het dagelijks leven', 'Voorbeelden uit het dagelijks leven')
+          .replace('Ken dit · Ken dit · ', 'Ken dit · ').replace('Ken dit · Voorbeeld · ', 'Voorbeeld · ').replace('Ken dit · Let op', 'Let op'))
     return (s.replace('krachten-beweging.html', 'krachten-beweging-3aso.html')
              .replace('krachten.html', 'krachten-3aso.html'))
 
@@ -48,8 +49,12 @@ h1 = kader('Ken dit · SI-eenheden', '''<p>Elke <b>grootheid</b> heeft een symbo
 <table style="border-collapse:collapse;margin:8px 0 12px;font-size:15px" cellpadding="5" border="1" bordercolor="#cbd5e1"><tr><th>grootheid</th><th>symbool</th><th>SI-eenheid</th></tr>
 <tr><td>lengte</td><td>l</td><td>meter (m)</td></tr><tr><td>massa</td><td>m</td><td>kilogram (kg)</td></tr>
 <tr><td>tijd</td><td>t</td><td>seconde (s)</td></tr><tr><td>kracht</td><td>F</td><td>newton (N)</td></tr></table>
-<p>Met een <b>voorvoegsel</b> maak je een <b>afgeleide eenheid</b>: k (kilo) = 1000, c (centi) = 0,01, m (milli) = 0,001.<br>
-2,5 km = 2500 m · 350 g = 0,350 kg · 45 min = 45 · 60 s = 2700 s</p>''') + \
+<p>Een <b>voorvoegsel</b> staat voor een <b>macht van 10</b>: k (kilo) = 10<sup>3</sup> · c (centi) = 10<sup>−2</sup> · m (milli) = 10<sup>−3</sup>.</p>
+<p><b>Omzetten:</b> vervang het voorvoegsel door zijn macht van 10. 2,4 km = 2,4 · 10<sup>3</sup> m · 45 cm = 45 · 10<sup>−2</sup> m.<br>Tijd: 45 min = 45 · 60 s = 2700 s.</p>''') + \
+kader('Ken dit · Massa: altijd naar kilogram', '''<p>De SI-eenheid van massa is de <b>kilogram</b>, niet de gram. Zo is het afgesproken: de kilogram heeft al een voorvoegsel in zijn naam. Daarom zet je een massa om in <b>twee stappen</b>:</p>
+<ol><li><b>Naar gram:</b> vervang het voorvoegsel door zijn macht van 10. 750 mg = 750 · 10<sup>−3</sup> g.</li>
+<li><b>Van gram naar kilogram:</b> 1 g = 10<sup>−3</sup> kg. Vervang dus g door 10<sup>−3</sup> kg: 750 · 10<sup>−3</sup> g = 750 · 10<sup>−3</sup> · 10<sup>−3</sup> kg = 750 · 10<sup>−6</sup> kg.</li></ol>
+<p>Staat de massa al in gram? Dan doe je alleen stap 2: 350 g = 350 · 10<sup>−3</sup> kg. Je mag de uitkomst zo laten staan.</p>''') + \
 '''<p>Is een getal heel groot of heel klein, dan schrijf je het in <b>wetenschappelijke notatie</b>: een getal tussen 1 en 10, maal een macht van 10.</p>''' + \
 kader('Ken dit · Wetenschappelijke notatie', '''<p>a · 10<sup>n</sup> met 1 ≤ a &lt; 10.<br>
 384 000 km = 3,84 · 10<sup>5</sup> km (komma 5 plaatsen naar links → +5)<br>
@@ -219,7 +224,7 @@ t_veer = oef_fig('opl_x', 0, 'Veerkracht tekenen', 'Aan een veer hangt een massa
     [('F<sub>z</sub>', '0,200 kg · 10 N/kg = 2,0 N → 4 hokjes, vanuit het midden naar beneden'), ('F<sub>v</sub>', 'de massa hangt stil: F<sub>v</sub> = F<sub>z</sub> = 2,0 N → 4 hokjes, vanuit het ophangpunt naar boven')], 'Twee even lange pijlen in tegengestelde zin.', sc_veer(True))
 _O = [
  oef('opl_1', 1, 'Eenheden omzetten', 'Zet om naar de SI-eenheid.<ol class="deelvragen" type="a"><li>3,2 km</li><li>750 g</li><li>2 min 30 s</li><li>45 cm</li></ol>',
-     [('a', '3,2 · 1000 m = 3200 m'), ('b', '750 : 1000 kg = 0,750 kg'), ('c', '2 · 60 s + 30 s = 150 s'), ('d', '45 · 0,01 m = 0,45 m')], 'SI-eenheden: m, kg, s.'),
+     [('a', 'k = 10<sup>3</sup>: 3,2 km = 3,2 · 10<sup>3</sup> m'), ('b', 'al in gram, dus alleen stap 2: 750 g = 750 · 10<sup>−3</sup> kg'), ('c', '2 · 60 s + 30 s = 150 s'), ('d', 'c = 10<sup>−2</sup>: 45 cm = 45 · 10<sup>−2</sup> m')], 'Vervang het voorvoegsel door zijn macht van 10. Een massa gaat altijd naar kilogram.'),
  oef('opl_2', 2, 'Wetenschappelijke notatie', 'Schrijf in wetenschappelijke notatie.<ol class="deelvragen" type="a"><li>150 000 000 km (afstand aarde–zon)</li><li>0,0035 m</li><li>7 800 000 inwoners</li></ol>',
      [('a', '1,5 · 10<sup>8</sup> km'), ('b', '3,5 · 10<sup>−3</sup> m'), ('c', '7,8 · 10<sup>6</sup>')], 'Eén cijfer (niet 0) voor de komma.'),
  oef('opl_3', 3, 'Beduidende cijfers', 'Hoeveel BC hebben 0,0072 en 3,50? Bereken daarna de oppervlakte van een blad van 21,0 cm op 29,7 cm met het juiste aantal BC.',

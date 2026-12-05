@@ -88,7 +88,7 @@ r4 = oef('opl_x', 0, 'Rekenen met machten van 10', 'Bereken. Schrijf de uitkomst
     [('a', '10<sup>5+3</sup> = 10<sup>8</sup>'), ('b', '10<sup>8−2</sup> = 10<sup>6</sup>'), ('c', '2,0 · 3,0 = 6,0 en 10<sup>3+4</sup> → 6,0 · 10<sup>7</sup>'), ('d', '8,4 : 2,0 = 4,2 en 10<sup>6−2</sup> → 4,2 · 10<sup>4</sup>'), ('e', '5,0 · 4,0 = 20 en 10<sup>5</sup> → 20 · 10<sup>5</sup> = 2,0 · 10<sup>6</sup>')],
     'Getallen vooraan apart rekenen, exponenten optellen of aftrekken, en het getal vooraan tussen 1 en 10 brengen.')
 r5 = oef('opl_x', 0, 'Omzetten zonder BC te verliezen', 'Zet om naar de SI-eenheid. Het aantal BC blijft gelijk. Gebruik wetenschappelijke notatie waar nodig.<ol class="deelvragen" type="a"><li>350 g</li><li>2,50 km</li><li>45,0 mm</li><li>12 µs</li></ol>',
-    [('a', '0,350 kg (3 BC)'), ('b', '2,50 · 10<sup>3</sup> m (3 BC; 2500 m zou onduidelijk zijn)'), ('c', '0,0450 m of 4,50 · 10<sup>−2</sup> m (3 BC)'), ('d', '12 · 10<sup>−6</sup> s = 1,2 · 10<sup>−5</sup> s (2 BC)')],
+    [('a', '350 · 10<sup>−3</sup> kg = 0,350 kg (3 BC)'), ('b', '2,50 · 10<sup>3</sup> m (3 BC; 2500 m zou onduidelijk zijn)'), ('c', '0,0450 m of 4,50 · 10<sup>−2</sup> m (3 BC)'), ('d', '12 · 10<sup>−6</sup> s = 1,2 · 10<sup>−5</sup> s (2 BC)')],
     'Bij omzetten verandert de eenheid, niet de nauwkeurigheid.')
 R_OEF = [r1, r2, r3, r4, r5]
 

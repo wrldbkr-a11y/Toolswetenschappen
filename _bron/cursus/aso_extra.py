@@ -33,8 +33,9 @@ def sc_duw(opl):
 # ---------- uitgewerkte voorbeelden in de theorie ----------
 h1 = voor_tool(h1,
     vb('Omzetten', 'Zet 2,4 km en 750 mg om naar de SI-eenheid.',
-       [('Welke SI-eenheid?', 'lengte → m, massa → kg'), ('2,4 km', 'k = 1000 → 2,4 · 1000 m = 2400 m'),
-        ('750 mg', 'm = 0,001 → 750 · 0,001 g = 0,750 g → 0,750 : 1000 kg = 0,000750 kg = 7,50 · 10<sup>−4</sup> kg')])
+       [('Welke SI-eenheid?', 'lengte → m, massa → kg'), ('2,4 km', 'vervang k door 10<sup>3</sup>: 2,4 km = 2,4 · 10<sup>3</sup> m'),
+        ('750 mg, stap 1', 'naar gram: vervang m door 10<sup>−3</sup>: 750 mg = 750 · 10<sup>−3</sup> g'),
+        ('750 mg, stap 2', 'van gram naar kilogram: 1 g = 10<sup>−3</sup> kg, dus 750 · 10<sup>−3</sup> g = 750 · 10<sup>−3</sup> · 10<sup>−3</sup> kg = 750 · 10<sup>−6</sup> kg')])
   + vb('Beduidende cijfers in een berekening', 'Een plank is 1,20 m lang en 0,35 m breed. Bereken de oppervlakte.',
        [('Rekenen', 'A = 1,20 m · 0,35 m = 0,42 m²'), ('BC van de gegevens', '1,20 → 3 BC, 0,35 → 2 BC'),
         ('Afronden', 'de uitkomst krijgt het kleinste aantal: 2 BC → A = 0,42 m²')]))
