@@ -19,8 +19,8 @@ Z = {
  'cursus-homeostase.html': [
   ('bloedsuiker stijgt → alvleesklier maakt insuline → bloedsuiker daalt → negatieve feedback',
    'Als de bloedsuiker stijgt, maakt de alvleesklier insuline. Daardoor daalt de bloedsuiker weer. Omdat de reactie de verandering tegenwerkt, is dit negatieve feedback.'),
-  ('weeën → meer hormoon → sterkere weeën → positieve feedback',
-   'De weeën zorgen voor meer hormoon, en dat hormoon maakt de weeën sterker. Omdat de reactie de verandering versterkt, is dit positieve feedback.')],
+  ('weeën → meer oxytocine (hormoon) → sterkere weeën → positieve feedback',
+   'De weeën zorgen voor meer oxytocine (een hormoon), en dat hormoon maakt de weeën sterker. Omdat de reactie de verandering versterkt, is dit positieve feedback.')],
  'cursus-receptoren.html': [
   ('prikkel duurt lang → prikkeldrempel stijgt → minder impulsen → je merkt de prikkel niet meer',
    'Omdat de prikkel lang duurt, stijgt de prikkeldrempel. Daardoor stuurt de receptor minder impulsen, zodat je de prikkel niet meer merkt.'),

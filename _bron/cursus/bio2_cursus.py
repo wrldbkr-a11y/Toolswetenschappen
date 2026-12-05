@@ -43,7 +43,7 @@ def fig_pos():
     o += lijn(xe, y0 + 6, xe, y0 + h, ROOD, 2, '6 5') + t(xe - 8, y0 + 20, 'baby geboren:', ROOD, 'end', 13) + t(xe - 8, y0 + 38, 'het stopt', ROOD, 'end', 13)
     o += lijn(xe, y0 + 22, xe + 8, y0 + h - 8, INK, 3) + lijn(xe + 8, y0 + h - 8, x0 + w, y0 + h - 8, INK, 3)
     o += grafiek_kader(x0, y0, w, h, 'sterkte van de weeën')
-    o += t(x0 + w * .35, y0 + h - 40, 'weeën → meer hormoon → sterkere weeën → …', GRIJS, 'middle', 13)
+    o += t(x0 + w * .35, y0 + h - 40, 'weeën → meer oxytocine (hormoon) → sterkere weeën → …', GRIJS, 'middle', 13)
     return svg(o, 680, 255)
 def fig_drempel(gewenning=False):
     x0, y0, w, h = 70, 30, 520, 160; dy = y0 + 60
@@ -251,7 +251,7 @@ b1_3 = f'''<h3>Negatief feedbacksysteem</h3>
   ['lichaamstemperatuur', 'negatief', 'te warm → zweten · te koud → rillen'],
   ['bloedsuikerspiegel', 'negatief', 'na het eten stijgt de suiker; de alvleesklier maakt insuline en de suiker daalt'],
   ['huidmondjes bij watertekort (plant)', 'negatief', 'de huidmondjes sluiten, de plant verdampt minder water'],
-  ['bevalling', 'positief', 'weeën → meer hormoon → sterkere weeën'],
+  ['bevalling', 'positief', 'weeën → meer oxytocine (hormoon) → sterkere weeën'],
   ['bloedstolling', 'positief', 'stollingsstoffen lokken nog meer stollingsstoffen uit, tot de wonde dicht is'],
   ['rijpen van fruit (plant)', 'positief', 'rijpe appels maken etheen; dat laat ander fruit sneller rijpen']])}
 {tool(TOOL + '#f2', 'Bekijk negatieve en positieve feedback in de tool')}
