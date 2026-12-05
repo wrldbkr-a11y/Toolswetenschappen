@@ -113,7 +113,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
 ## 12. De tools
-- Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar. Het leerplandoel staat klein, voor de leerkracht.
+- Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar, met één knop per paragraaf (geen lange lijst). Het leerplandoel staat klein, voor de leerkracht.
 - Voorkennis en "Weet je nog?" (3 vragen uit vorige lessen).
 - Oefeningen zijn openklapbaar, met titel en score.
 - Feedback bij typische fouten is specifiek (bv. "nitraat is NO₃, niet NO₄"; "de totale lading moet 0 zijn").
@@ -122,7 +122,12 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Per lesdoel "Zonder hulp": een opdracht op papier, daarna het model en zelfbeoordeling (juist, bijna, nog niet). Het vinkje komt pas als de oefeningen goed gaan én de opdracht zonder hulp lukt.
 - Figuren niet te groot. Interne links openen in hetzelfde tabblad; externe links in een nieuw tabblad.
 
-## 13. Wat een collega aanlevert voor een nieuw vak of jaar
+## 13. Remediëring
+- Per hoofdstuk: voor de toets (oefenen) en na de toets (analyseren: wat ging mis, waarom, herstellen, plan).
+- Voor de toets: de lesdoelen als openklikbare items, met daaronder de oefeningen en vragen bij dat doel. De leerling begint bij ✗, dan ~.
+- Na de toets: per doel één testoefening die de leerling vóór de toets niet zag (geen herkenning).
+
+## 14. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).
 - Per hoofdstuk de lesdoelen in leerlingentaal, met het leerplandoel erbij.
 - Per hoofdstuk: de typische fouten, 1 à 2 voorbeelden uit de leefwereld, wat leerlingen zelf moeten kunnen tekenen of berekenen.
