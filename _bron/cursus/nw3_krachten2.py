@@ -321,7 +321,7 @@ o_nat = oef('opl_x', 0, 'Redeneren: doorrijden of remmen op een natte strook', '
    ('a', 'nee: even snel rechtdoor rijden vraagt bijna geen wrijving, alleen de kleine rolweerstand. Het contactpunt van de band schuift niet.'),
    ('b', 'om te remmen moet de wrijving een grote kracht leveren. Op een natte, gladde streep is de maximale statische wrijvingskracht klein. Het wiel blokkeert en schuift: nu werkt de dynamische wrijving, die nog kleiner is. Ze glijdt en kan vallen.'),
    ('c', 'aquaplaning: het water kan niet weg onder de band. De band drijft op een laagje water, er is bijna geen wrijving meer.')], 'Grip heb je nodig om te remmen en te sturen, niet om even snel door te rijden.')
-groepen = [('Hoofdstuk 1 · Rekenen in de fysica', [zoek('Eenheden omzetten'), zoek('Wetenschappelijke notatie'), NW(a['r4']), NW(a['r1']), NW(a['r2']), zoek('Beduidende cijfers'), NW(a['r3']), NW(a['r5'])]),
+groepen = [('Hoofdstuk 1 · Rekenen in de fysica', [zoek('Eenheden omzetten'), zoek('Wetenschappelijke notatie'), NW(a['r4']), NW(a['r1']), NW(a['r2']), zoek('Beduidende cijfers'), NW(a['r3']), NW(a['r5']), NW(a['r6']), NW(a['r7'])]),
            ('Hoofdstuk 3 · Zwaartekracht, massa en gewicht', [zoek('Zwaartekracht berekenen'), zoek('Omvormen'), o_graf, zoek('Massa, zwaartekracht of gewicht?'), zoek('Drie krachten'),
                                                          zoek('Zwaartekracht tekenen'), zoek('Boek op tafel: drie krachten'), zoek('Een lamp aan het plafond'), o_maan]),
            ('Hoofdstuk 5 · Wrijving', [o_w1, o_w2, o_w3, o_w4, o_bew1, o_bew2, o_nat]),
