@@ -216,7 +216,7 @@ function kaart(k, modus){
   <section class="stap"><h2><span class="nr">1</span>Zet bij elk doel ✓, ~ of ✗</h2>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
     <p>Schrijf op je blad de nummers 1 tot ${k.doelen.length}. Zet bij elk doel: <span class="schaal">✓</span> ik kan dit · <span class="schaal">~</span> een beetje · <span class="schaal">✗</span> nog niet.</p>
-    <p><b>Woorden:</b> klik hieronder open. Kies de woorden die je nog niet goed kent (hoogstens 5). Schrijf ze op je blad met hun betekenis in je eigen woorden, en maak met elk woord één zin.</p>
+    <p><b>Woorden:</b> klik hieronder open. Kies de woorden die je nog niet goed kent (hoogstens 5). Schrijf ze op je blad met hun betekenis in je eigen woorden, en maak met elk woord één zin. Je hoeft ze <b>niet van buiten</b> te leren: het gaat erom dat je begrijpt wat ze betekenen. Alleen een definitie uit een <i>Ken dit</i>-kader in je cursus ken je precies.</p>
     <details class="extra"><summary>Woorden die je nodig hebt (${k.woorden.length})</summary>
       <dl class="woorden">${k.woorden.map(([w, u, zz]) => `<dt>${e(w)}</dt><dd>${e(u)}${zz ? `<br><i>${e(zz)}</i>` : ''}</dd>`).join('')}</dl>
     </details>
