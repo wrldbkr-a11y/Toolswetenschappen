@@ -153,12 +153,12 @@ function kaartNa(k){
   <section class="stap"><h2><span class="nr">3</span>Herstellen <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 25 minuten</span></h2>
     <p>Doe <b>alleen</b> wat past bij de letters uit je tabel.</p>
     <div class="blok"><p><b>A · Leerstof niet gekend.</b> Leer dat doel opnieuw. ${sNaam(k.strat)} ${e(k.opdr)}</p>
-      <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div></div>
+      <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div></div>
     <div class="blok"><p><b>B · Vraag niet begrepen.</b> Schrijf de vraag over. Onderstreep de woorden die je niet kende en zoek ze op in de begrippenlijst achteraan in de cursus. Schrijf de vraag daarna in je eigen woorden: <i>"Ze vragen eigenlijk …"</i>. Beantwoord ze dan opnieuw.</p></div>
     <div class="blok"><p><b>C · Fout in de redenering, berekening of tekening.</b> Maak de vraag opnieuw, stap voor stap, met het stappenplan of de denkstappen uit de cursus. Schrijf bij elke stap <i>waarom</i>. Zet een kruisje bij de stap waar het de eerste keer misliep.</p></div>
     <div class="blok"><p><b>D · Slordig of te weinig tijd.</b> Maak de vraag opnieuw. Schrijf één controleregel op die je de volgende keer gebruikt, bv. <i>"Ik kijk de eenheid na."</i> of <i>"Ik lees alle deelvragen."</i></p></div>
     <p>Test daarna of het nu lukt: maak <b>met je cursus dicht</b> oefening ${k.oef.slice(0, 2).map(([n]) => n).join(' en ')} uit de cursus. Kijk na met de oplossingen en verbeter in het groen.</p>
-    <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
+    <div class="links"><a href="${k.cursus}#oefeningen">📘 Oefeningen in de cursus</a></div>
   </section>
 
   <section class="stap"><h2><span class="nr">4</span>Mijn plan voor de volgende toets en het proefwerk <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 10 minuten</span></h2>
@@ -175,7 +175,7 @@ function kaartNa(k){
     <p>Neem duidelijke foto's van:</p>
     <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en de 2 oefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
     ${bwStappen(k, 'na de toets')}
-    <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
+    <div class="links">${bw ? `<a href="${bw}">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
   <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (na de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
@@ -224,7 +224,7 @@ function kaart(k, modus){
       ${z.length ? `<div class="zin"><b>Zinsbouwers</b>${z.map(e).join(' · ')}</div>` : ''}
       ${k.strat === 'redenering' ? '<p>Leg het daarna <b>hardop</b> uit aan iemand: een klasgenoot of iemand thuis. Die persoon vraagt telkens: <i>"Waarom?"</i></p>' : ''}
       <p>Twijfel je? Herhaal eerst in je cursus of in de tool.</p>
-      <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div>
+      <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div>
     </div>
   </section>
 
@@ -234,7 +234,7 @@ function kaart(k, modus){
     <ul>${k.oef.map(([n, t]) => `<li>Oefening ${n} · ${e(t)}</li>`).join('')}</ul>
     <p>Kijk daarna na met de oplossingen in de cursus. Verbeter <b>in het groen</b>.</p>
     ${na ? '' : `<p>${sNaam('fouten')} Had je een oefening fout? Schrijf er in het groen bij <b>waarom</b> het fout was. Bv. <i>Ik had fout omdat …</i> of <i>Ik vergat dat …</i></p>`}
-    <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
+    <div class="links"><a href="${k.cursus}#oefeningen">📘 Oefeningen in de cursus</a></div>
     <div class="blok"><p>Lees de doelen van stap 1 opnieuw. Zet er nog eens <span class="schaal">✓ ~ ✗</span> naast, in het groen.</p></div>
   </section>
 
@@ -248,7 +248,7 @@ function kaart(k, modus){
       <li>je oefeningen van deel 2, met de verbetering${na ? '' : ' en de reden van je fouten'} in het groen</li>
     </ul>
     ${bwStappen(k, 'voor de toets')}<p>Lever in ten laatste de dag voor de toets.</p>
-    <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
+    <div class="links">${bw ? `<a href="${bw}">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
   <details class="extra"><summary>Extra oefenen: vragen op niveau DOK 2 en DOK 3</summary>
@@ -264,7 +264,7 @@ function kaart(k, modus){
     ${k.vragen.filter(v => v.t === 'mc').map(mc_).join('')}
     <h3 class="niv">Nog meer oefenen</h3>
     ${k.rest.length ? `<p>Oefeningen uit de cursus die je nog niet maakte:</p><ul>${k.rest.map(([n, t]) => `<li>Oefening ${n} · ${e(t)}</li>`).join('')}</ul>` : ''}
-    <div class="links"><a class="licht" href="${k.extra[0]}" target="_blank" rel="noopener">🧪 ${e(k.extra[1])}</a></div>
+    <div class="links"><a class="licht" href="${k.extra[0]}">🧪 ${e(k.extra[1])}</a></div>
   </details>
 
   <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (${na ? 'na' : 'voor'} de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;

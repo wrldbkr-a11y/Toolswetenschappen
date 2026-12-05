@@ -563,7 +563,7 @@ const jaarSleutel = j => !j.length ? 0 : Math.min(...j) * 10 - (j.length > 1 ? 5
 const tegelKlein = t => `
       <div class="mini${t.stil ? " stil" : ""}${t.cursus ? " cursus" : ""}" title="${esc(t.tekst)}">
         <div class="sym" aria-hidden="true"><svg viewBox="0 0 48 48">${(DEFS + (ICONEN[t.icoon] || "")).replaceAll("PIJL", "pijl-" + t.icoon)}</svg></div>
-        <div class="tekst">${t.hfd ? `<span class="hfd">${esc(t.hfd)}</span>` : ""}<a class="titel" href="${esc(t.open)}" target="_blank" rel="noopener">${esc(t.titel)}</a><p class="uitleg">${esc(t.kort || t.tekst)}</p></div>
+        <div class="tekst">${t.hfd ? `<span class="hfd">${esc(t.hfd)}</span>` : ""}<a class="titel" href="${esc(t.open)}"${/^https?:/.test(t.open) ? ' target="_blank" rel="noopener"' : ''}>${esc(t.titel)}</a><p class="uitleg">${esc(t.kort || t.tekst)}</p></div>
         <a class="dl" href="${esc(t.open)}" download="${esc(t.bestand)}" title="Downloaden" aria-label="${esc(t.titel)} downloaden">⤓</a>
       </div>`;
 const tegel = t => `
@@ -572,7 +572,7 @@ const tegel = t => `
         <h3>${t.hfd ? `<span class="hfd">${esc(t.hfd)}</span>` : ""}${esc(t.titel)}</h3>
         <p>${esc(t.tekst)}</p>
         <div class="acties">
-          <a class="open" href="${esc(t.open)}" target="_blank" rel="noopener">Openen</a>
+          <a class="open" href="${esc(t.open)}">Openen</a>
           <a class="down" href="${esc(t.open)}" download="${esc(t.bestand)}">Downloaden</a>
         </div>
       </article>`;
