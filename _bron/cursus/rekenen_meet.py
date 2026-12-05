@@ -71,12 +71,7 @@ kader('Ken dit · Omvormen met het kruisproduct', """<ol><li>Schrijf de formule 
 '<li><b>Twee breuken:</b> F<sub>v</sub> / 1 = k · Δl / 1. <i>Waarom / 1?</i> Zo heeft elke kant een teller en een noemer.</li>' \
 '<li><b>Kruisproduct:</b> F<sub>v</sub> · 1 = k · Δl · 1, dus F<sub>v</sub> = k · Δl.</li>' \
 '<li><b>Delen:</b> Δl staat samen met k → deel door k: Δl = F<sub>v</sub> / k. <i>Waarom?</i> Zo staat Δl alleen.</li>' \
-'<li><b>Invullen:</b> Δl = 4,0 N / 50 N/m = 0,080 m. <b>Controle:</b> N : N/m = m ✓</li></ol>' + \
-kader('Ken dit · Een plus of een min in de formule', """<p>Het kruisproduct werkt pas als er <b>geen plus of min</b> meer naast de gezochte grootheid staat.</p>
-<ol><li>Breng eerst de term met de plus of min naar de <b>andere kant</b>: een plus wordt daar een <b>min</b>, een min wordt een <b>plus</b>.</li>
-<li>Zet <b>haakjes</b> rond wat nu samen staat.</li><li>Gebruik daarna het kruisproduct.</li></ol>
-<p>Lengte van een veer: l = l<sub>0</sub> + F<sub>v</sub> / k, gezocht F<sub>v</sub>: l − l<sub>0</sub> = F<sub>v</sub> / k → (l − l<sub>0</sub>) / 1 = F<sub>v</sub> / k → <b>F<sub>v</sub> = k · (l − l<sub>0</sub>)</b></p>""") + \
-LET + 'Vergeet de haakjes niet: k · (l − l<sub>0</sub>) is iets anders dan k · l − l<sub>0</sub>.</div>'
+'<li><b>Invullen:</b> Δl = 4,0 N / 50 N/m = 0,080 m. <b>Controle:</b> N : N/m = m ✓</li></ol>'
 h1 = h1.replace(_MACHT, _MACHT + _OMV, 1)
 
 
