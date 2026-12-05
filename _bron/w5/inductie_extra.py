@@ -97,25 +97,26 @@ FIG_REM = ('<figure class="figuur" id="fig-wervelrem">' + rem() +
            '<p id="wervelrem-tekst">Zo werkt de <b>elektromagnetische rem</b> van een trein, een vrachtwagen of een achtbaan: hoe sneller het metaal beweegt, hoe sterker de wervelstromen en hoe sterker de rem. '
            'Er slijt niets, maar de rem werkt niet meer als het voertuig stilstaat: dan verandert B niet meer.</p>')
 
-# ---------- nieuwe oefening: B groter of kleiner
-def oefring(cx, cy, uit, groter, letter):
-    s = f'<circle cx="{cx}" cy="{cy}" r="44" fill="none" stroke="{KOPER}" stroke-width="4"/>'
-    for dx, dy in ((-16, -14), (16, -14), (-16, 14), (16, 14), (0, 0)):
-        x, y = cx + dx, cy + dy
-        s += f'<circle cx="{x}" cy="{y}" r="6" fill="none" stroke="#475569" stroke-width="1.2"/>'
-        s += (f'<circle cx="{x}" cy="{y}" r="1.8" fill="#475569"/>' if uit else f'<path d="M{x-4},{y-4} L{x+4},{y+4} M{x+4},{y-4} L{x-4},{y+4}" stroke="#475569" stroke-width="1.2"/>')
-    s += tekst(cx - 58, cy - 40, letter, D, 15)
-    s += tekst(cx, cy + 66, ('B naar je toe' if uit else 'B het blad in') + ', ' + ('wordt groter' if groter else 'wordt kleiner'), D, 12, w=400)
+# ---------- oefening: een ring beweegt naar of weg van een stroomvoerende draad
+def draadpaneel(ox, naar, letter):
+    s = f'<line x1="{ox + 20}" y1="40" x2="{ox + 280}" y2="40" stroke="#475569" stroke-width="5" stroke-linecap="round"/>'
+    s += pijl(ox + 120, 26, ox + 180, 26, ROOD, 2.2) + tekst(ox + 150, 18, 'I', ROOD, 14)
+    s += f'<circle cx="{ox + 150}" cy="130" r="38" fill="none" stroke="{KOPER}" stroke-width="4"/>'
+    s += (pijl(ox + 220, 150, ox + 220, 100, D, 2.2) if naar else pijl(ox + 220, 100, ox + 220, 150, D, 2.2)) + tekst(ox + 234, 130, 'v', D, 15, 'start')
+    s += tekst(ox + 20, 75, letter, D, 16, 'start')
+    s += tekst(ox + 150, 196, 'de ring beweegt ' + ('naar de draad' if naar else 'weg van de draad'), D, 12.5, w=400)
     return s
-OEF_SVG = (f'<svg viewBox="0 0 640 170" width="640" xmlns="http://www.w3.org/2000/svg" {FONT}><rect width="640" height="170" fill="#fff"/>'
-           + oefring(85, 70, False, True, 'a') + oefring(245, 70, False, False, 'b') + oefring(405, 70, True, True, 'c') + oefring(565, 70, True, False, 'd') + '</svg>')
-OEF = ('<div class="oef" data-vrij="opl_12" id="oef-ring-b">\n  <div class="titel"><span class="nr">12</span>Tekenen: groter of kleiner veld</div>\n'
-       '  <div class="tekst">Een koperen ring ligt in een magnetisch veld. Je kijkt van boven. Het veld verandert. Teken bij elke ring met een pijl de zin van de inductiestroom: met of tegen de wijzers van de klok in.'
-       '<figure class="figuur">' + OEF_SVG + '<figcaption>⊗ = veld het blad in, ⊙ = veld naar je toe.</figcaption></figure></div>\n'
+OEF_SVG = (f'<svg viewBox="0 0 640 210" width="640" xmlns="http://www.w3.org/2000/svg" {FONT}><rect width="640" height="210" fill="#fff"/>'
+           + draadpaneel(10, True, 'a') + draadpaneel(330, False, 'b') + '<line x1="320" y1="10" x2="320" y2="200" stroke="#e2e8f0"/></svg>')
+OEF = ('<div class="oef" data-vrij="opl_12" id="oef-ring-b">\n  <div class="titel"><span class="nr">12</span>Tekenen: een ring bij een stroomdraad</div>\n'
+       '  <div class="tekst">Een lange draad voert een stroom. Een koperen ring ligt ernaast, in hetzelfde vlak. Je kijkt van boven.'
+       '<ol class="deelvragen" type="a"><li>Bepaal met de rechterhandregel de zin van het veld van de draad in de ring.</li>'
+       '<li>Teken bij elke ring met een pijl de zin van de inductiestroom: met of tegen de wijzers van de klok in.</li></ol>'
+       '<figure class="figuur">' + OEF_SVG + '<figcaption>Dichter bij de draad is het veld sterker.</figcaption></figure></div>\n'
        '  <div class="onder" style="margin-top:8px"></div>\n'
-       '  <div class="redenering"><ol><li><span class="stap">Aanpak</span> Lenz: de ring maakt een eigen veld dat de verandering tegenwerkt. Groter → eigen veld tegengesteld. Kleiner → eigen veld in dezelfde zin. Dan de rechterhandregel voor een winding.</li>'
-       '<li><span class="stap">a</span> eigen veld naar je toe: tegen de wijzers in</li><li><span class="stap">b</span> eigen veld het blad in: met de wijzers mee</li>'
-       '<li><span class="stap">c</span> eigen veld het blad in: met de wijzers mee</li><li><span class="stap">d</span> eigen veld naar je toe: tegen de wijzers in</li></ol>'
+       '  <div class="redenering"><ol><li><span class="stap">Veld</span> Onder een draad met de stroom naar rechts wijst het veld het blad in (⊗).</li>'
+       '<li><span class="stap">a</span> Naar de draad: het veld in de ring wordt groter. De ring maakt een eigen veld naar je toe: de stroom loopt tegen de wijzers in.</li>'
+       '<li><span class="stap">b</span> Weg van de draad: het veld wordt kleiner. De ring maakt een eigen veld het blad in: de stroom loopt met de wijzers mee.</li></ol>'
        '<div class="besluit">Groter veld → de ring werkt het tegen; kleiner veld → de ring vult het aan.</div></div>\n</div>')
 
 # ---------- toepassen
