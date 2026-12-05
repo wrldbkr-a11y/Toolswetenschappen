@@ -183,7 +183,7 @@ C['archimedes'] = dict(delen=[
      ('Besluit', 'er blijft een kracht naar boven over: de archimedeskracht.')]),
    [('Waar ligt het aangrijpingspunt van de archimedeskracht?', 'In het midden van het ondergedompelde deel van het voorwerp.'),
     ('Waarom voelt iemand die je in het zwembad optilt lichter aan?', 'Het water oefent een archimedeskracht naar boven uit. Jij moet dus minder kracht leveren.')],
-   ([('Waarom lijkt een steen onder water lichter?', 'het water duwt hem omhoog')],
+   ([('Waarom lijkt een steen onder water lichter?', 'het water oefent een kracht uit op de steen: de archimedeskracht, naar boven')],
     [('Richting en zin van de archimedeskracht?', 'verticaal, naar boven'), ('Waar is de druk het grootst: boven- of ondervlak?', 'ondervlak', 'bovenvlak')],
     [('Aangrijpingspunt?', 'midden van het ondergedompelde deel')]),
    steun='Een kracht tekenen: aangrijpingspunt (stip) → richting en zin → grootte : schaal = aantal hokjes → symbool met pijltje.'),

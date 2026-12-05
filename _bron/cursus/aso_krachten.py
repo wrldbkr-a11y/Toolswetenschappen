@@ -114,14 +114,12 @@ h4b = kader('Ken dit · Zwaartekracht berekenen', '''<p class="formule">F<sub>z<
 '''<p><b>Voorbeeld.</b> Een leerling heeft een massa van 55 kg. F<sub>z</sub> = m · g = 55 kg · 9,81 N/kg = <b>540 N</b>. Op de maan: 55 kg · 1,62 N/kg = 89 N.</p>''' + \
 tool('krachten-3aso.html#zw2', 'Vergelijk de zwaartekracht op andere hemellichamen')
 
-KRACHT_WOORDEN = kader('Ken dit · Een kracht in woorden', '''<p>Zeg altijd: <b>wie</b> oefent een kracht uit op <b>wat</b>, en in welke <b>richting</b>.</p>
-<ul><li><b>trekken</b>: de aarde <b>trekt</b> de laptop <b>naar beneden</b> (zwaartekracht). Een uitgerekte veer trekt aan het blok.</li>
-<li><b>duwen</b>: je knieën <b>duwen</b> de laptop <b>omhoog</b> (normaalkracht). De laptop duwt je knieën naar beneden (gewicht).</li>
-<li>Gaat het niet om trekken of duwen? Zeg dan: de luchtdeeltjes <b>oefenen een kracht uit op</b> de ballon.</li></ul>
+KRACHT_WOORDEN = kader('Ken dit · Een kracht in woorden', '''<p>Zeg altijd: <b>wie</b> oefent een kracht uit op <b>wat</b>. Bijvoorbeeld: de aarde oefent een kracht uit op de laptop. Je knieën oefenen een kracht uit op de laptop. De laptop oefent een kracht uit op je knieën.</p>
+<p>De <b>richting en de zin</b> zoek je daarna <b>zelf</b>: waar grijpt de kracht aan, en naar waar wijst ze? Gebruik de regels van elke kracht (zwaartekracht, normaalkracht, gewicht).</p>
 <p>Zeg niet "drukt op": <b>druk</b> is iets anders dan kracht.</p>''')
 h4c = kader('Ken dit · Massa en gewicht', '''<p><b>Massa m</b> (kg): hoeveel stof een voorwerp bevat. Ze is overal even groot, ook op de maan.</p>
-<p><b>Gewicht F<sub>G</sub></b> (N): de kracht waarmee een voorwerp op zijn steun duwt of aan zijn ophangpunt trekt. Een voorwerp zonder steun (een duiker in de lucht, een astronaut in het ISS) is <b>gewichtloos</b>.</p>''') + \
-'''<p>Een <b>normaalkracht F<sub>N</sub></b> is de kracht die een steun loodrecht uitoefent op een voorwerp. Een boek op een tafel: de tafel duwt het boek omhoog.</p>''' + \
+<p><b>Gewicht F<sub>G</sub></b> (N): de kracht die een voorwerp uitoefent op zijn steun of zijn ophangpunt. Een voorwerp zonder steun (een duiker in de lucht, een astronaut in het ISS) is <b>gewichtloos</b>.</p>''') + \
+'''<p>Een <b>normaalkracht F<sub>N</sub></b> is de kracht die een steun loodrecht uitoefent op een voorwerp. Een boek op een tafel: de tafel oefent een kracht uit op het boek. Die kracht staat loodrecht op het contactvlak, weg van de tafel: naar boven.</p>''' + \
 figuur(fig_boek, 'Een boek op een tafel: drie even grote, maar verschillende krachten.') + \
 '''<table style="border-collapse:collapse;margin:8px 0 12px;font-size:15px" cellpadding="5" border="1" bordercolor="#cbd5e1"><tr><th>kracht</th><th>uitgeoefend door</th><th>werkt op</th><th>aangrijpingspunt</th></tr>
 <tr><td>F<sub>z</sub></td><td>de aarde</td><td>het boek</td><td>zwaartepunt van het boek</td></tr>

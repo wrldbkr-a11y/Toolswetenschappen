@@ -70,11 +70,11 @@ h3c = h3c.replace('<li><b>Zelfde richting, tegengestelde zin:</b> F<sub>r</sub> 
                   '<li><b>Zelfde richting, tegengestelde zin:</b> F<sub>r</sub> = 60 N − 20 N = 40 N, want de krachten werken elkaar tegen.</li>')
 h3c = h3c.replace('<li><b>Zin:</b> die van de grootste kracht: naar rechts</li>', '<li><b>Zin:</b> naar rechts, want de duwkracht is de grootste.</li>')
 h4c = h4c.replace('<li><b>F<sub>z</sub>:</b> op het boek, vanuit het zwaartepunt, naar beneden</li>',
-                  '<li><b>F<sub>z</sub>:</b> de aarde trekt aan het boek → pijl op het boek, vanuit het zwaartepunt, naar beneden.</li>')
+                  '<li><b>F<sub>z</sub>:</b> de aarde oefent een kracht uit op het boek → pijl op het boek, vanuit het zwaartepunt. Zin: naar het midden van de aarde, dus naar beneden.</li>')
 h4c = h4c.replace('<li><b>F<sub>N</sub>:</b> op het boek, vanuit het contactvlak, naar boven</li>',
-                  '<li><b>F<sub>N</sub>:</b> de tafel duwt het boek omhoog → pijl op het boek, vanuit het contactvlak (daar raken ze elkaar), naar boven.</li>')
+                  '<li><b>F<sub>N</sub>:</b> de tafel oefent een kracht uit op het boek → pijl op het boek, vanuit het contactvlak (daar raken ze elkaar). Zin: loodrecht op het contactvlak, weg van de tafel, dus naar boven.</li>')
 h4c = h4c.replace('<li><b>F<sub>G</sub>:</b> op de tafel, vanuit het contactvlak, naar beneden</li>',
-                  '<li><b>F<sub>G</sub>:</b> het boek duwt de tafel naar beneden → pijl op de tafel, vanuit het contactvlak, naar beneden.</li>')
+                  '<li><b>F<sub>G</sub>:</b> het boek oefent een kracht uit op de tafel → pijl op de tafel, vanuit het contactvlak. Zin: loodrecht op het contactvlak, naar de tafel toe, dus naar beneden.</li>')
 
 h1 = idee(IDEE['h1']) + h1 + test(1, TEST['h1'])
 h2a = idee(IDEE['h2a']) + h2a + test(2, TEST['h2a'])
