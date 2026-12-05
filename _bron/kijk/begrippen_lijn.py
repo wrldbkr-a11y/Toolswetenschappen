@@ -5,9 +5,9 @@ import pathlib, re
 REPO = pathlib.Path(__file__).resolve().parents[2]
 CSS = '<style id="papier-css">.papier{display:none}</style>'
 KOP = '<tr class="bkop"><th style="text-align:left">Begrip</th><th style="text-align:left">Betekenis</th></tr>'
-LIJN = '<p class="papier">' + '.' * 110 + '</p>'
+LIJN = '<p class="papier">' + '.' * 145 + '</p>'   # 145 punten = volle regelbreedte in Word (Arial 11 pt)
 ONDER = ('<p class="papier"><b>Mijn uitleg.</b> Kies een begrip dat je moeilijk vindt. Leg in je eigen woorden uit '
-         'waarvoor het dient of hoe het werkt, met een voorbeeld.</p>' + LIJN * 4)
+         'waarvoor het dient of hoe het werkt, met een voorbeeld.</p>' + LIJN * 8)
 n = 0
 for f in sorted(REPO.glob('cursus-*.html')):
     s = f.read_text(encoding='utf-8')

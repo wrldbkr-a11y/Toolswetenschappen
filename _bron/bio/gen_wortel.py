@@ -92,9 +92,9 @@ for i,c in vcells(pts,cen.difference(flo_u)):
 fp=''
 for f in flo:
     for i,c in vcells(poisson(f,6.5,800),f): fp+=pd(c.buffer(-0.8,join_style=1))
-svg.append(f'<path fill="#bfe08f" d="{ep}"/><path fill="#eef3df" d="{cp}"/><path fill="#d8c48a" d="{en}"/><path fill="#e7efcf" d="{band}"/><path fill="#efe7cf" d="{pp}"/><path fill="#f4eda9" d="{fp}"/>')
+svg.append(f'<path fill="#bfe08f" d="{ep}"/><path fill="#eef3df" d="{cp}"/><path fill="#d8c48a" d="{en}"/><path fill="#e7efcf" d="{band}"/><path fill="#efe7cf" d="{pp}"/><path fill="#a9c8f2" d="{fp}"/>')
 # bandje van Caspary
 svg.append(f'<circle cx="{C}" cy="{C}" r="86" fill="none" stroke="#8a5a2b" stroke-width="2.2" stroke-dasharray="3 6.1"/>')
-for x,y,rv in vat: svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rv+1.8}" fill="#a0522d"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{rv-0.8}" fill="#fdfaf5"/>')
+for x,y,rv in vat: svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rv+1.8}" fill="#c62828"/><circle cx="{x:.1f}" cy="{y:.1f}" r="{rv-0.8}" fill="#fdfaf5"/>')
 svg.append('</svg>')
 open('wortel.svg','w').write(''.join(svg)); print(len(''.join(svg))//1024,'KB')

@@ -92,6 +92,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 ## 10. Biologie
 - "Synaptische spleet" (niet "synapsspleet"). De blaasjes met neurotransmitter zitten in het eindknopje.
 - Bladweefsels: dekweefsel (niet epidermis), vulweefsel (niet parenchym), waslaagje (niet cuticula), intercellulaire ruimte (niet "luchtholtes").
+- Kleurafspraak: houtvaten rood, zeefvaten blauw, deelweefsel groen (in elke tekening, ook als leerlingen zelf tekenen). "Zeefvat", niet "bastvat".
 - Organen en weefsels realistisch getekend (zie Tekeningen). Leerlingen moeten een orgaan meestal niet zelf kunnen tekenen: "een schets is genoeg".
 
 ## 11. De cursus
