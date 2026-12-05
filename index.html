@@ -38,6 +38,7 @@ section h2 + h3.jaar{margin-top:0}
 /* Algemeen: compacte rij, geen beschrijving */
 .grid.klein{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr)); gap:.5rem}
 .mini{display:flex; align-items:flex-start; gap:.6rem; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:.4rem .5rem .4rem .45rem}
+.mini.cursus{border:2px solid var(--c);background:color-mix(in srgb, var(--c) 7%, var(--paper))}
 .mini.stil{opacity:.5}
 .mini.stil:hover{opacity:1}
 .mini .sym{width:2.3rem; height:2.3rem; padding:.2rem; flex:none}
@@ -163,23 +164,23 @@ const TOOLS = [
     tekst:"Wat moet je kennen voor het examen? Per klas: december en juni.",
     open:"leerstofoverzichten.html", bestand:"leerstofoverzichten.html" },
 
-  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[3], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[3], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-fysica-3nw.html", bestand:"overzicht-fysica-3nw.html" },
-  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[4], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[4], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-fysica-4nw.html", bestand:"overzicht-fysica-4nw.html" },
-  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[5], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Fysica", richting:"wet", icoon:"boek", jaren:[5], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-fysica-5wet.html", bestand:"overzicht-fysica-5wet.html" },
-  { vak:"Fysica", richting:"andere", icoon:"boek", jaren:[3], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Fysica", richting:"andere", icoon:"boek", jaren:[3], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-fysica-3aso.html", bestand:"overzicht-fysica-3aso.html" },
-  { vak:"Biologie", richting:"andere", icoon:"boek", jaren:[3], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Biologie", richting:"andere", icoon:"boek", jaren:[3], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-biologie-3aso.html", bestand:"overzicht-biologie-3aso.html" },
-  { vak:"Chemie", richting:"andere", icoon:"boek", jaren:[3], titel:"Overzicht van het jaar",
-    tekst:"Alle thema's en hoofdstukken van de cursus op één pagina, met de leerstof voor december en juni.",
+  { vak:"Chemie", richting:"andere", icoon:"boek", jaren:[3], titel:"Cursus", cursus:true, kort:"Theorie en oefeningen per hoofdstuk. Start hier.",
+    tekst:"De cursus van het jaar: per thema de hoofdstukken, met theorie, voorbeelden en oefeningen. Vanuit de cursus kom je bij de tools.",
     open:"overzicht-chemie-3aso.html", bestand:"overzicht-chemie-3aso.html" },
 
   { vak:"Fysica", richting:"wet", icoon:"optica", jaren:[3], hfd:"Thema 1 · Hfd 1–4", titel:"Licht aan een scheidings\u00ADoppervlak",
@@ -560,7 +561,7 @@ const jaarLabel = j => !j.length ? "Alle jaren"
 const jaarSleutel = j => !j.length ? 0 : Math.min(...j) * 10 - (j.length > 1 ? 5 : 0);
 
 const tegelKlein = t => `
-      <div class="mini${t.stil ? " stil" : ""}" title="${esc(t.tekst)}">
+      <div class="mini${t.stil ? " stil" : ""}${t.cursus ? " cursus" : ""}" title="${esc(t.tekst)}">
         <div class="sym" aria-hidden="true"><svg viewBox="0 0 48 48">${(DEFS + (ICONEN[t.icoon] || "")).replaceAll("PIJL", "pijl-" + t.icoon)}</svg></div>
         <div class="tekst">${t.hfd ? `<span class="hfd">${esc(t.hfd)}</span>` : ""}<a class="titel" href="${esc(t.open)}" target="_blank" rel="noopener">${esc(t.titel)}</a><p class="uitleg">${esc(t.kort || t.tekst)}</p></div>
         <a class="dl" href="${esc(t.open)}" download="${esc(t.bestand)}" title="Downloaden" aria-label="${esc(t.titel)} downloaden">⤓</a>
@@ -605,7 +606,7 @@ function lijstHTML(rid){ return VAKKEN.map(v => {
     ${[...groepen].map(([label, lijst]) => `
     <details class="jaarblok" data-sleutel="${esc(rid + '|' + v.naam + '|' + label)}"${isOpen(rid + '|' + v.naam + '|' + label) ? " open" : ""}>
       <summary><h3 class="jaar">${label}</h3><span class="aantal">${lijst.length} ${lijst.length === 1 ? "tool" : "tools"}</span></summary>
-      <div class="grid klein">${lijst.map(tegelKlein).join("")}</div>
+      <div class="grid klein">${lijst.slice().sort((a, b) => (b.cursus ? 1 : 0) - (a.cursus ? 1 : 0)).map(tegelKlein).join("")}</div>
     </details>`).join("")}
   </section>`;
 }).join(""); }
