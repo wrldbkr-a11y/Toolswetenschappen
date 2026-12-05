@@ -37,9 +37,10 @@ VLAG_TEGEN = vlag(['#ffffff', '#0225db', '#10ccbf'])
 WIT = '<svg viewBox="0 0 300 200" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#fff" stroke="#cbd5e1"/><circle cx="150" cy="100" r="3.5" fill="#000"/></svg>'
 
 BLOK = f'''<!--nabeeld--><div id="nabeeld-blok"><h3>Nabeeld</h3>
-<p>In elk kegeltje zit een <b>lichtgevoelige stof</b>. Kijk je lang naar één kleur, dan raakt die stof op in de kegeltjes voor die kleur. Die kegeltjes geven dan <b>minder impulsen</b>, tot ze nieuwe stof hebben. Kijk je daarna naar wit, dan geven vooral de andere kegeltjes impulsen. Je ziet even de <b>tegengestelde kleur</b>: het <b>nabeeld</b>.</p>
+<p>Probeer eerst de proef. Lees de uitleg pas daarna.</p>
 <figure class="figuur">{VLAG_TEGEN}<figcaption>Proef: kijk 20 tellen naar het zwarte puntje, zonder je ogen te bewegen. Kijk dan naar een wit blad. Welke vlag zie je?</figcaption></figure>
 <p class="online-proef"><button class="knop" type="button" onclick="nabeeldProef('vlag')">▶ Probeer het nabeeld</button> <button class="knop licht" type="button" onclick="nabeeldProef('foto')">▶ Een zwart-wittekening in kleur?</button></p>
+<p><b>Wat gebeurt er?</b> In elk kegeltje zit een <b>lichtgevoelige stof</b>. Kijk je lang naar één kleur, dan raakt die stof op in de kegeltjes voor die kleur. Die kegeltjes geven dan <b>minder impulsen</b>, tot ze nieuwe stof hebben. Kijk je daarna naar wit, dan geven vooral de andere kegeltjes impulsen. Je ziet even de <b>tegengestelde kleur</b>: het <b>nabeeld</b>.</p>
 </div><!--/nabeeld-->'''
 
 OVERLAY = '''<!--nabeeld-js--><style>#nb-laag{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:inherit}
