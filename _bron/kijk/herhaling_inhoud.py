@@ -197,7 +197,7 @@ GEM = {
    [('a', 'A = 4,0 cm² = 4,0 · 10⁻⁴ m² → p = F / A = 80 N / 4,0 · 10⁻⁴ m² = 2,0 · 10⁵ Pa'), ('b', 'overdruk: groter dan de luchtdruk (1,0 · 10⁵ Pa)')], 'p = 2,0 · 10⁵ Pa, overdruk.')],
  # thema energie (4NW) → energie-behoud
  'energie-behoud': [
-  ('Een lift', 'Een lift van 800 kg stijgt 20 m in 16 s. a) Bereken de toename van de gravitationele energie. b) Bereken het nuttig vermogen. c) De motor verbruikt 15 kW. Bereken het rendement.',
+  ('Een lift', 'Een lift van 800 kg stijgt 20 m in 16 s. a) Bereken de toename van de gravitationele potentiële energie. b) Bereken het nuttig vermogen. c) De motor verbruikt 15 kW. Bereken het rendement.',
    [('a', 'E<sub>pot,g</sub> = m · g · h = 800 kg · 9,81 N/kg · 20 m = 156 960 J'), ('b', 'P = E / Δt = 156 960 J / 16 s = 9810 W'), ('c', 'η = 9810 W / 15 000 W = 0,654'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,654 ≈ 0,65 = 65 %')], 'η = 65 %.'),
   ('Arbeid en energie', 'Je trekt een slee 30 m ver met een kracht van 50 N, evenwijdig met de grond. a) Bereken de arbeid. b) Waar gaat die energie naartoe als de slee even snel blijft?',
    [('a', 'W = F · Δx = 50 N · 30 m = 1500 J'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1500 J ≈ 1,5 · 10³ J'), ('b', 'naar warmte door wrijving: de kinetische energie verandert niet')], 'W = 1,5 · 10³ J.')],

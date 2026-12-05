@@ -13,7 +13,7 @@ K += [
   ('snelheid-afgelegde-weg.html#s2', 'Snelheid · x(t)-grafiek'), [2, 3, 4, 7], ('snelheid-afgelegde-weg.html', 'Oefenen in de tool')),
  # ---------------- Fysica 4de jaar
  ('energie-behoud', 'Fysica 4de jaar', 'Behoud van energie', 'cursus-energie-behoud.html', 'redenering',
-  'Een bal valt van 2 m hoog. Leg uit welke energie verandert in welke, bovenaan, halfweg en net voor de grond. Gebruik de woorden zwaarte-energie, bewegingsenergie, behoud en wrijving.',
+  'Een bal valt van 2 m hoog. Leg uit welke energie verandert in welke, bovenaan, halfweg en net voor de grond. Gebruik de woorden gravitationele potentiële energie, kinetische energie, behoud en wrijving.',
   ('energie-vermogen.html#s9', 'Energie · energiebehoud'), [3, 4, 6, 9], ('energie-vermogen.html#s10', 'Oefenen in de tool')),
  ('warmte', 'Fysica 4de jaar', 'Warmte', 'cursus-warmte.html', 'toets',
   'Schrijf met je cursus dicht: het verschil tussen warmte en temperatuur, de formule Q = c · m · ΔT met de eenheden, en de drie manieren van warmtetransport met een voorbeeld. Kijk na en verbeter in het groen.',
