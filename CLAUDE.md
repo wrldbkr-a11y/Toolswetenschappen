@@ -126,7 +126,10 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Eén remediëring per toets (een cursuspagina met meerdere toetsen wordt gesplitst: `_bron/remediering/splits.py`).
 - Kort en laagdrempelig: bovenaan "Wat moet ik doen?" in 3 à 4 regels; weinig tekst; extra's openklikbaar. Geen tijdsaanduiding na de toets.
 - Voor de toets (3 stappen): ✓ ~ ✗ per doel · de doelen als openklikbare items met de oefeningen en vragen eronder, eerst ✗ dan ~ · inleveren. De strategie-opdracht is een extra.
-- Na de toets (4 stappen): fouten zoeken (tabel: vraag, doel, waarom A–D) · herstellen in het groen + per doel één testoefening die de leerling vóór de toets niet zag · een plan van twee zinnen · inleveren.
+- Voor de toets: de woordenlijst is dicht, maar met een opdracht: de leerling schrijft hoogstens 5 woorden die hij nog niet kent op, met betekenis en een zin.
+- Na de toets (4 stappen), aangesloten op het voorblad van de toets: fouten zoeken (tabel: vraag, doel, verbetercode uit de kantlijn) · herstellen in het groen volgens de groep van de code (A kennen en begrijpen, B vraag en informatie, C oplossen en tekenen, D communiceren; zelfde tekst als "Wat kan ik doen?" op het voorblad) + per doel één testoefening die de leerling vóór de toets niet zag · plan: "Mijn actie" van het voorblad concreet maken · inleveren.
+- Verbetercodes: fysica (3NW, 4NW, 5Wet) 1–13, natuurwetenschappen 3ASO 1–14 (extra code "benamingen en symbolen kennen"). Groepen A–D zijn overal gelijk.
+- Foutenlogboek (foutenlogboek.html): per toets de streepjes per groep A–D, de code die het vaakst terugkomt en de actie; vóór het examen een korte reflectie.
 - Alles wat de leerling op papier maakt, gaat als foto mee via BookWidgets (één widget per vak en richting; leerling typt naam en klas).
 
 ## 14. Wat een collega aanlevert voor een nieuw vak of jaar

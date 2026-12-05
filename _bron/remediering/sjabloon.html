@@ -135,6 +135,19 @@ function overzicht(){
   window.scrollTo(0, 0);
 }
 
+/* verbetercodes van het voorblad: fysica (3NW, 4NW, 5Wet) en natuurwetenschappen 3ASO */
+const CODES = {
+  fys: [['A','Fysica kennen en begrijpen','1 – 4','Definities opschrijven of hardop zeggen zonder te kijken. Een uitleg oefenen als keten: als …, dan …, dus …',['1 Theorie en definities kennen','2 Concept begrijpen','3 Fysische verbanden en processen begrijpen','4 Fysisch verklaren en redeneren']],
+        ['B','Vraag en informatie begrijpen','5 – 6','De vraag twee keer lezen en kernwoorden onderlijnen. Gegevens en gevraagde eerst apart noteren.',['5 Vraag nauwkeurig lezen en begrijpen','6 Gegevens en grootheden herkennen']],
+        ['C','Wiskundig en fysisch oplossen','7 – 11','Extra oefeningen maken met de oefentools. Bij elke stap de eenheid noteren en nagaan of de uitkomst logisch is. Tekenen met lat en potlood, op schaal waar nodig, en benoemen wat gevraagd is.',['7 Formule/wet kiezen en toepassen','8 Formule omvormen','9 Gegevens (9a), eenheden (9b) en afronding (9c)','10 Berekenen en controleren','11 Correct tekenen en schetsen']],
+        ['D','Communiceren','12 – 13','Vaktermen oefenen met je begrippenlijst. Je antwoord nalezen: is het een volledige zin met onderwerp en werkwoord? Zeg je duidelijk wat je bedoelt?',['12 Vakterminologie correct gebruiken','13 Correct Nederlands schrijven: zinsbouw (13a), spelling (13b)']]],
+  nat: [['A','Kennen en begrijpen','1 – 5','Definities, namen en symbolen oefenen zonder te kijken (bv. met flashcards). Een uitleg oefenen als keten: als …, dan …, dus …',['1 Theorie en definities kennen','2 Benamingen en symbolen kennen','3 Concept begrijpen','4 Verbanden en processen begrijpen','5 Wetenschappelijk verklaren en redeneren']],
+        ['B','Vraag en informatie begrijpen','6 – 7','De vraag twee keer lezen en kernwoorden onderlijnen. Gegevens en gevraagde eerst apart noteren.',['6 Vraag nauwkeurig lezen en begrijpen','7 Gegevens en grootheden herkennen']],
+        ['C','Wiskundig oplossen en tekenen','8 – 12','Extra oefeningen maken met de oefentools. Bij elke stap de eenheid noteren en nagaan of de uitkomst logisch is. Tekenen met lat en potlood, op schaal waar nodig, en benoemen wat gevraagd is.',['8 Formule/wet kiezen en toepassen','9 Formule omvormen','10 Gegevens (10a), eenheden (10b) en afronding (10c)','11 Berekenen en controleren','12 Correct tekenen en schetsen']],
+        ['D','Communiceren','13 – 14','Vaktermen oefenen met je begrippenlijst. Je antwoord nalezen: is het een volledige zin met onderwerp en werkwoord? Zeg je duidelijk wat je bedoelt?',['13 Vakterminologie correct gebruiken','14 Correct Nederlands schrijven: zinsbouw (14a), spelling (14b)']]]
+};
+const codesVan = k => /^(Chemie 3de|Biologie 3de|Fysica 3ASO)/.test(k.groep) ? CODES.nat : CODES.fys;
+
 function kaartNa(k){
   document.title = 'Remediëring – ' + k.titel + ' – na de toets';
   const bw = BOOKWIDGETS[k.id] || BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
@@ -142,43 +155,38 @@ function kaartNa(k){
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
   <div class="modus"><a href="#${k.id}/voor">📅 Voor de toets</a><a href="#${k.id}/na" class="aan">🔁 Na de toets</a></div>
-  <div class="watdoen"><b>Wat moet ik doen?</b> Neem je verbeterde toets, je cursus en een blad.
+  <div class="watdoen"><b>Wat moet ik doen?</b> Neem je verbeterde toets met het voorblad, je cursus en een blad.
     <ol><li>Zoek je fouten.</li><li>Herstel ze.</li><li>Maak een plan.</li><li>Neem foto's van alles en lever in.</li></ol></div>
 
   <section class="stap"><h2><span class="nr">1</span>Zoek je fouten</h2>
+    <p>Kijk op het <b>voorblad</b> van je toets. In je afvinklijst staan de streepjes al: de nummers (codes) die je leerkracht in de kantlijn zette.</p>
     <p>Dit zijn de doelen van dit hoofdstuk:</p>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
     <p>Maak deze tabel op je blad: <b>één rij per vraag waarop je punten verloor</b>.</p>
-    <table class="foutentabel"><tr><th>vraag</th><th>doel (nummer)</th><th>waarom? (A, B, C of D)</th></tr><tr><td>bv. 3</td><td>2</td><td>C</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
-    <ul class="soorten">
-      <li><b>A</b> · Ik kende de leerstof niet.</li>
-      <li><b>B</b> · Ik begreep de vraag niet.</li>
-      <li><b>C</b> · Ik maakte een fout in de redenering, de berekening of de tekening.</li>
-      <li><b>D</b> · Slordig of te weinig tijd.</li></ul>
+    <table class="foutentabel"><tr><th>vraag</th><th>doel (nummer)</th><th>code (uit de kantlijn)</th></tr><tr><td>bv. 3</td><td>2</td><td>${codesVan(k) === CODES.nat ? '10b' : '9b'}</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
   </section>
 
   <section class="stap"><h2><span class="nr">2</span>Herstel je fouten</h2>
-    <p>Verbeter elke foute vraag <b>in het groen</b>. Wat helpt, hangt af van je letter:</p>
-    <ul class="soorten">
-      <li><b>A</b> · Leer dat doel opnieuw in de cursus. Maak daarna de vraag.</li>
-      <li><b>B</b> · Zoek de moeilijke woorden op in de begrippenlijst. Schrijf de vraag in je eigen woorden: <i>"Ze vragen eigenlijk …"</i></li>
-      <li><b>C</b> · Maak de vraag opnieuw, stap voor stap. Schrijf bij elke stap <i>waarom</i>.</li>
-      <li><b>D</b> · Maak de vraag opnieuw. Schrijf één controleregel op, bv. <i>"Ik kijk de eenheid na."</i></li></ul>
+    <p>Verbeter elke foute vraag <b>in het groen</b>, met je cursus. Kijk bij welke groep je codes horen en doe wat erbij staat. Dat staat ook op je voorblad.</p>
+    <ul class="soorten">${codesVan(k).map(([l, t, c, w]) => `<li><b>${l} · ${t}</b> <span class="wat">(codes ${c})</span><br>${w}</li>`).join('')}</ul>
+    <details class="extra"><summary>Alle codes</summary><ul>${codesVan(k).map(([l, t, c, w, lijst]) => lijst.map(x => `<li><b>${l}</b> · ${x}</li>`).join('')).join('')}</ul></details>
     <p>Maak daarna <b>per doel uit je tabel</b> de testoefening, met je cursus dicht. Kijk na en verbeter in het groen.</p>
     ${perDoelNa(k)}
     <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div>
   </section>
 
   <section class="stap"><h2><span class="nr">3</span>Maak een plan</h2>
-    <p>"Meer studeren" is geen plan. Werk deze twee zinnen af op je blad:</p>
+    <p>Op je voorblad staat <b>Mijn actie</b>. Maak die concreet. Werk deze zinnen af op je blad:</p>
     <ol class="plan">
-      <li>Voor de volgende toets oefen ik doel … door … op … en op … <span class="wat">(kies: mezelf testen · een schema of tekening · de redenering uitleggen · oefeningen door elkaar; minstens twee dagen)</span></li>
+      <li>De groep met de meeste streepjes is … De code die het vaakst terugkomt, is …</li>
+      <li>Daarom doe ik voor de volgende toets: … op … en op … <span class="wat">(minstens twee dagen, niet de avond ervoor)</span></li>
       <li>Tijdens de toets doe ik dit anders: …</li></ol>
-    <div class="vb-plan"><b>Voorbeeld</b><br>Voor de volgende toets oefen ik doel 2 door de oefeningen te maken met mijn cursus dicht, op maandag en op donderdag. Tijdens de toets schrijf ik eerst de formule en daarna de eenheid.</div>
+    <div class="vb-plan"><b>Voorbeeld</b><br>De groep met de meeste streepjes is C. De code die het vaakst terugkomt, is ${codesVan(k) === CODES.nat ? '10b' : '9b'}: eenheden. Daarom maak ik voor de volgende toets drie oefeningen waarbij ik bij elke stap de eenheid noteer, op maandag en op donderdag. Tijdens de toets kijk ik bij elk antwoord de eenheid na.</div>
+    <p>Vul daarna je <a href="foutenlogboek.html"><b>foutenlogboek</b></a> aan: één rij voor deze toets.</p>
   </section>
 
   <section class="stap"><h2><span class="nr">4</span>Lever in</h2>
-    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je tabel, je verbeterde vragen, je testoefeningen en je plan.</p>
+    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: het voorblad van je toets, je tabel, je verbeterde vragen, je testoefeningen en je plan.</p>
     ${bwStappen(k, 'na de toets')}
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
@@ -208,6 +216,7 @@ function kaart(k, modus){
   <section class="stap"><h2><span class="nr">1</span>Zet bij elk doel ✓, ~ of ✗</h2>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
     <p>Schrijf op je blad de nummers 1 tot ${k.doelen.length}. Zet bij elk doel: <span class="schaal">✓</span> ik kan dit · <span class="schaal">~</span> een beetje · <span class="schaal">✗</span> nog niet.</p>
+    <p><b>Woorden:</b> klik hieronder open. Kies de woorden die je nog niet goed kent (hoogstens 5). Schrijf ze op je blad met hun betekenis in je eigen woorden, en maak met elk woord één zin.</p>
     <details class="extra"><summary>Woorden die je nodig hebt (${k.woorden.length})</summary>
       <dl class="woorden">${k.woorden.map(([w, u, zz]) => `<dt>${e(w)}</dt><dd>${e(u)}${zz ? `<br><i>${e(zz)}</i>` : ''}</dd>`).join('')}</dl>
     </details>
@@ -220,7 +229,7 @@ function kaart(k, modus){
   </section>
 
   <section class="stap"><h2><span class="nr">3</span>Lever in</h2>
-    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je doelen met <span class="schaal">✓ ~ ✗</span> en al je oefeningen, verbeterd in het groen.</p>
+    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je doelen met <span class="schaal">✓ ~ ✗</span>, je woorden en al je oefeningen, verbeterd in het groen.</p>
     ${bwStappen(k, 'voor de toets')}<p>Lever in ten laatste de dag voor de toets.</p>
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>

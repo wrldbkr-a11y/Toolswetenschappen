@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn foutenlogboek – Leerplek wetenschappen</title>
+<style>
+:root{--ink:#1d2a36;--muted:#5b6b7a;--line:#cbd5e1;--accent:#2F6FB0;--paper:#fff;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1000px;margin:0 auto;padding:20px 18px 40px}
+a.terug{color:var(--accent);font-weight:700;text-decoration:none}
+h1{margin:.4rem 0 .2rem;font-size:1.7rem}
+.sub{color:var(--muted);margin:0 0 1rem}
+.kaart{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.kaart h2{font-size:1.1rem;margin:0 0 .4rem}
+.groepen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:.4rem 0 0;padding:0;list-style:none}
+.groepen li{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.groepen b{display:block}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+th,td{border:1px solid #8a99a8;padding:6px;text-align:left;vertical-align:top}
+th{background:#eef2f6;font-size:.9rem}
+td{height:2.6rem}
+td.n,th.n{width:2.6rem;text-align:center}
+.knop{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:.55rem 1rem;cursor:pointer;min-height:44px}
+.examen td{height:3.2rem}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff;font-size:12px}
+  main{max-width:none;padding:0}
+  .geen-print{display:none}
+  .kaart{border:0;padding:0;margin:6px 0}
+  td{height:1.05cm}
+}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
+<body>
+<main>
+  <a class="terug geen-print" href="remediering.html">← Remediëring</a>
+  <h1>Mijn foutenlogboek</h1>
+  <p class="sub">Naam: ……………………………………… Klas: ……… · Vul na elke toets één rij in. Zo zie je wat er bij jou telkens misloopt.</p>
+  <p class="geen-print"><button class="knop" onclick="window.print()">🖨 Afdrukken</button></p>
+
+  <div class="kaart">
+    <h2>Zo vul je het in</h2>
+    <p style="margin:.2rem 0">Neem het voorblad van je toets. Tel je streepjes per groep (A, B, C, D) en schrijf de totalen in je logboek. Schrijf ook de code die het vaakst terugkomt, en je actie.</p>
+    <ul class="groepen">
+      <li><b>A · Kennen en begrijpen</b>de leerstof, definities, begrippen, verklaren</li>
+      <li><b>B · Vraag en informatie begrijpen</b>de vraag lezen, gegevens herkennen</li>
+      <li><b>C · Oplossen en tekenen</b>formules, omvormen, eenheden, berekenen, tekenen</li>
+      <li><b>D · Communiceren</b>vaktaal, zinsbouw, spelling</li>
+    </ul>
+  </div>
+
+  <table>
+    <tr><th style="width:5.5rem">Datum</th><th>Vak en hoofdstuk</th><th class="n">A</th><th class="n">B</th><th class="n">C</th><th class="n">D</th><th style="width:7rem">Code die het vaakst terugkomt</th><th>Mijn actie voor de volgende toets</th></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td></td><td></td></tr>
+  </table>
+
+  <div class="kaart">
+    <h2>Vóór het examen</h2>
+    <table class="examen">
+      <tr><th style="width:40%">Welke groep komt het meest terug?</th><td></td></tr>
+      <tr><th>Welke code komt het meest terug?</th><td></td></tr>
+      <tr><th>Wat doe ik daarom anders bij het studeren en tijdens het examen?</th><td></td></tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>
