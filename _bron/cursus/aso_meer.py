@@ -145,3 +145,8 @@ m5a = oef_fig('opl_x', 0, 'Een blok op een veer', 'Een blok ligt stil op een vee
 m5b = oef('opl_x', 0, 'Hoeveel rekt de veer uit?', 'Een veer heeft een veerconstante van 80 N/m. a) Je hangt er een gewichtje aan dat met 2,4 N trekt. Bereken de uitrekking in cm. b) Je hangt er twee zulke gewichtjes aan. Hoeveel wordt de uitrekking nu? Leg uit zonder te rekenen.',
     [('a', 'Δl = F<sub>v</sub> / k = 2,4 N / 80 N/m = 0,030 m = 3,0 cm'), ('b', '6,0 cm: de veerkracht en de uitrekking zijn recht evenredig')],
     'a) 3,0 cm · b) 6,0 cm')
+
+m3g = oef('opl_x', 0, 'Traagheid in vier stappen', 'Leg uit in vier stappen: vóór, wat verandert er, traagheid, gevolg.<ol class="deelvragen" type="a"><li>Je staat in een tram die stilstaat. De tram vertrekt plots. Waarom val je naar achteren?</li><li>Een fietser rijdt 20 km/h en botst tegen een paaltje. Waarom vliegt hij over zijn stuur?</li></ol>',
+    [('a · vóór', 'de tram staat stil en jij ook: jouw snelheid is 0 km/h'), ('a · verandert', 'de tram vertrekt: hij gaat sneller rijden'), ('a · traagheid', 'jij wil blijven stilstaan, met dezelfde snelheid van 0 km/h'), ('a · gevolg', 'de tram trekt onder je voeten weg: je valt naar achteren, ten opzichte van de tram'),
+     ('b · vóór', 'de fiets en de fietser rijden samen 20 km/h'), ('b · verandert', 'de fiets stopt plots tegen het paaltje'), ('b · traagheid', 'de fietser wil met 20 km/h verder bewegen'), ('b · gevolg', 'hij beweegt verder naar voren en vliegt over zijn stuur')],
+    'Traagheid is geen kracht: je wil gewoon je snelheid behouden.')

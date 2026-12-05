@@ -257,7 +257,7 @@ _ZIN = (kader('Ken dit · Van pijlen naar zinnen', VERBIND)
 # oefeningen na elk hoofdstuk (sectie oefeningen_dN staat na deel N); gemengd en uitdagingen achteraan
 OEF_H = [(1, 1, 'Rekenen in de fysica', STAP + ''.join([_O[0], _O[1], n1a, _O[2], n1b])),
          (2, 3, 'Krachten', ''.join([_O[3], m2e, _O[5], m2c, _O[4], m2d, n2, m2a, m2b])),
-         (3, 6, 'Kracht en beweging', ''.join([_O[8], _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], n3b, m3b, m3c, m3d])),
+         (3, 6, 'Kracht en beweging', ''.join([_O[8], m3g, _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], n3b, m3b, m3c, m3d])),
          (4, 9, 'Zwaartekracht, massa en gewicht', ''.join([_O[11], _O[12], m4c, _O[13], _O[6], _O[14], _O[15], m4a, _O[16], m4b])),
          (5, 10, 'Veerkracht', ''.join([_O[17], m5b, _O[18], _O[19], _O[20], m5a]))]
 OEF_SLOT = _groep('Gemengd', [g1, g2, g3, _ZIN]) + _groep('Uitdaging', [AANPAK, u1, u2, u3, u4, u5]) + tool('krachten-3aso.html#oef', 'Extra oefenen in de tool')
