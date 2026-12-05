@@ -37,14 +37,10 @@ VLAG_TEGEN = vlag(['#ffffff', '#0225db', '#10ccbf'])
 WIT = '<svg viewBox="0 0 300 200" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#fff" stroke="#cbd5e1"/><circle cx="150" cy="100" r="3.5" fill="#000"/></svg>'
 
 BLOK = f'''<!--nabeeld--><div id="nabeeld-blok"><h3>Nabeeld</h3>
-<p>Kijk je lang naar dezelfde kleur, dan raken de kegeltjes voor die kleur <b>moe</b>. Hun lichtgevoelige pigment wordt sneller afgebroken dan het weer aangemaakt wordt. Kijk je daarna naar wit, dan geven die vermoeide kegeltjes minder impulsen. De andere kegeltjes werken nog normaal. Je hersenen zien dan de <b>tegengestelde kleur</b>: het <b>nabeeld</b>. Na enkele seconden zijn de kegeltjes hersteld en verdwijnt het nabeeld.</p>
+<p>Kijk je lang naar één kleur, dan raken de kegeltjes voor die kleur <b>moe</b>. Kijk je daarna naar wit, dan werken vooral de andere kegeltjes. Je ziet even de <b>tegengestelde kleur</b>: het <b>nabeeld</b>.</p>
 <figure class="figuur">{VLAG_TEGEN}<figcaption>Proef: kijk 20 tellen naar het zwarte puntje, zonder je ogen te bewegen. Kijk dan naar een wit blad. Welke vlag zie je?</figcaption></figure>
 <p class="online-proef"><button class="knop" type="button" onclick="nabeeldProef('vlag')">▶ Probeer het nabeeld</button> <button class="knop licht" type="button" onclick="nabeeldProef('foto')">▶ Een zwart-wittekening in kleur?</button></p>
-<p><b>Uitgewerkt voorbeeld · De vlag.</b> Je kijkt naar een witte, blauwe en blauwgroene vlag. Waarom zie je daarna de Belgische vlag?</p><ol><li><b>Blauw deel:</b> de blauwe kegeltjes raken moe. Op het witte blad werken vooral de rode en groene kegeltjes: de hersenen maken daar <b>geel</b> van.</li><li><b>Blauwgroen deel:</b> de groene en blauwe kegeltjes raken moe. Op het witte blad werken vooral de rode: je ziet <b>rood</b>.</li><li><b>Wit deel:</b> alle kegeltjes raken moe. Daar zie je het donkerst: <b>zwart</b>.</li></ol>
-<div class="denk" data-vrij="denk_nabeeld">
-  <div class="vraag"><div class="kop">Denkvraag</div><p>Je kijkt 30 tellen naar een rood hart en daarna naar een witte muur. Welke kleur heeft het nabeeld? Leg uit met de kegeltjes.</p></div>
-  <div class="onder"><div class="redenering"><ol><li><span class="stap">Moe</span> De rode kegeltjes raken moe.</li><li><span class="stap">Wit</span> Op de witte muur werken vooral de groene en de blauwe kegeltjes.</li></ol><div class="besluit">Je ziet een blauwgroen hart.</div></div></div>
-</div></div><!--/nabeeld-->'''
+</div><!--/nabeeld-->'''
 
 OVERLAY = '''<!--nabeeld-js--><style>#nb-laag{position:fixed;inset:0;background:#fff;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:inherit}
 #nb-laag svg{width:min(80vw,560px);height:auto}#nb-laag .nb-tekst{font-size:1.15em;color:#1D2A36;text-align:center;max-width:560px}
@@ -62,8 +58,7 @@ import json
 OVERLAY = (OVERLAY.replace('%VLAG%', json.dumps(VLAG_TEGEN)).replace('%WIT%', json.dumps(WIT))
            .replace('%NEG%', json.dumps(land('neg'))).replace('%GRIJS%', json.dumps(land('grijs'))))
 
-ZIN4 = ('<p id="nabeeld-hersenen">Ook het nabeeld toont dat je <b>hersenen</b> het beeld maken: na het negatieve beeld kleuren ze '
-        'een zwart-wittekening zelf in. Wat je ziet, is wat je hersenen van de impulsen maken.</p>')
+ZIN4 = '<p id="nabeeld-hersenen">Ook bij het nabeeld maken je <b>hersenen</b> het beeld: ze kleuren zelf een zwart-wittekening in.</p>'
 
 f = R / 'cursus-oog.html'; s = f.read_text(encoding='utf-8')
 s = re.sub(r'<!--nabeeld-->.*?<!--/nabeeld-->', '', s, flags=re.S)
