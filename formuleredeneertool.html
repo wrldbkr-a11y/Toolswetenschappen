@@ -1262,133 +1262,43 @@ function controleerAntwoord(){
 
 
 /* ============ UITLEG BIJ OMVORMEN ============ */
-// Productformules Y = a · b · c: stappen worden automatisch opgebouwd.
-const PRODUCT_FORMULES = {
-  zwaartekracht:{Y:'F<sub>z</sub>', f:['m','g']},
-  veerkracht:{Y:'F<sub>v</sub>', f:['k','ΔL']},
-  archimedes:{Y:'F<sub>A</sub>', f:['ρ','V','g']},
-  gravPE:{Y:'E<sub>p</sub>', f:['m','g','h']},
-  warmte:{Y:'Q', f:['c','m','ΔT']},
-  ohm:{Y:'U', f:['R','I']},
-  lorentz:{Y:'F', f:['B','I','L']},
-  spoel:{Y:'B', f:['μ<sub>0</sub>','μ<sub>r</sub>','n','I']}
+// Omvormen met het kruisproduct. Elke formule als twee breuken: LN / LD = RN / RD.
+const KRUIS = {
+  zwaartekracht:{LN:['F<sub>z</sub>'], LD:[], RN:['m','g'], RD:[]},
+  veerkracht:{LN:['F<sub>v</sub>'], LD:[], RN:['k','ΔL'], RD:[]},
+  druk:{LN:['p'], LD:[], RN:['F'], RD:['A']},
+  archimedes:{LN:['F<sub>A</sub>'], LD:[], RN:['ρ','V','g'], RD:[]},
+  hydraulisch:{LN:['F₁'], LD:['A₁'], RN:['F₂'], RD:['A₂']},
+  kinetisch:{LN:['E<sub>k</sub>'], LD:[], RN:['m','v²'], RD:['2']},
+  gravPE:{LN:['E<sub>p</sub>'], LD:[], RN:['m','g','h'], RD:[]},
+  elastPE:{LN:['E<sub>el</sub>'], LD:[], RN:['k','ΔL²'], RD:['2']},
+  warmte:{LN:['Q'], LD:[], RN:['c','m','ΔT'], RD:[]},
+  coulomb:{LN:['F'], LD:[], RN:['k','q₁','q₂'], RD:['r²']},
+  elektrischveld:{LN:['E'], LD:[], RN:['k','Q'], RD:['r²']},
+  ohm:{LN:['U'], LD:[], RN:['R','I'], RD:[]},
+  lorentz:{LN:['F'], LD:[], RN:['B','I','L'], RD:[]},
+  rechtegeleider:{LN:['B'], LD:[], RN:['μ<sub>0</sub>','I'], RD:['2π','r']},
+  spoel:{LN:['B'], LD:[], RN:['μ<sub>0</sub>','μ<sub>r</sub>','n','I'], RD:[]}
 };
-function stappenProduct(pf, doel){
-  const rest = pf.f.filter(x=>x!==doel);
-  const restTxt = rest.join(' · ');
-  const noemer = rest.length>1 ? `(${restTxt})` : restTxt;
-  const weg = rest.length>1 ? `<span class="weg">(${restTxt})</span>` : `<span class="weg">${restTxt}</span>`;
-  const rechtsMetWeg = pf.f.map(x=> x===doel ? x : `<span class="weg">${x}</span>`).join(' · ');
-  return [
-    {t:`Je zoekt <strong>${doel}</strong>. In de formule wordt ${doel} vermenigvuldigd met ${restTxt}.`, f:`${pf.Y} = ${pf.f.join(' · ')}`},
-    {t:`Het omgekeerde van vermenigvuldigen is delen. Deel <strong>beide kanten</strong> door ${noemer}.`, f:`${pf.Y} / ${noemer} = ${pf.f.join(' · ')} / ${noemer}`},
-    {t:`Rechts staat ${restTxt} zowel boven als onder de breukstreep. Dat valt weg, want ${restTxt} gedeeld door zichzelf is 1.`, f:`${pf.Y} / ${noemer} = ${rechtsMetWeg} / ${weg}`},
-    {t:`Wissel de twee kanten om, zodat ${doel} links staat.`, f:`${doel} = ${pf.Y} / ${noemer}`}
-  ];
-}
-// Overige formules: handgeschreven stappen per doelgrootheid.
-const OMVORM_STAPPEN = {
-  druk:{
-    'F':[
-      {t:'Je zoekt <strong>F</strong>. In de formule wordt F gedeeld door A.', f:'p = F / A'},
-      {t:'Het omgekeerde van delen is vermenigvuldigen. Vermenigvuldig <strong>beide kanten</strong> met A.', f:'p · A = F / <span class="weg">A</span> · <span class="weg">A</span>'},
-      {t:'Rechts valt A weg (A gedeeld door A is 1). Wissel de kanten om.', f:'F = p · A'}
-    ],
-    'A':[
-      {t:'Je zoekt <strong>A</strong>. A staat onder de breukstreep (in de noemer). Haal A daar eerst weg.', f:'p = F / A'},
-      {t:'Vermenigvuldig <strong>beide kanten</strong> met A.', f:'p · A = F'},
-      {t:'Nu wordt A vermenigvuldigd met p. Deel beide kanten door p.', f:'<span class="weg">p</span> · A / <span class="weg">p</span> = F / p'},
-      {t:'Zet A links.', f:'A = F / p'}
-    ]
-  },
-  hydraulisch:{
-    'F2':[
-      {t:'Je zoekt <strong>F₂</strong>. In de formule wordt F₂ gedeeld door A₂.', f:'F₁ / A₁ = F₂ / A₂'},
-      {t:'Vermenigvuldig <strong>beide kanten</strong> met A₂. Rechts valt A₂ dan weg.', f:'F₁ · A₂ / A₁ = F₂'},
-      {t:'Wissel de kanten om, zodat F₂ links staat.', f:'F₂ = F₁ · A₂ / A₁'}
-    ],
-    'F1':[
-      {t:'Je zoekt <strong>F₁</strong>. In de formule wordt F₁ gedeeld door A₁.', f:'F₁ / A₁ = F₂ / A₂'},
-      {t:'Vermenigvuldig <strong>beide kanten</strong> met A₁. Links valt A₁ dan weg.', f:'F₁ = F₂ · A₁ / A₂'}
-    ],
-    'A2':[
-      {t:'Je zoekt <strong>A₂</strong>. A₂ staat in de noemer. Haal A₂ daar eerst weg: vermenigvuldig beide kanten met A₂.', f:'F₁ · A₂ / A₁ = F₂'},
-      {t:'Haal ook A₁ uit de noemer: vermenigvuldig beide kanten met A₁.', f:'F₁ · A₂ = F₂ · A₁'},
-      {t:'Nu wordt A₂ vermenigvuldigd met F₁. Deel beide kanten door F₁.', f:'A₂ = F₂ · A₁ / F₁'}
-    ],
-    'A1':[
-      {t:'Je zoekt <strong>A₁</strong>. A₁ staat in de noemer. Haal A₁ daar eerst weg: vermenigvuldig beide kanten met A₁.', f:'F₁ = F₂ · A₁ / A₂'},
-      {t:'Haal ook A₂ uit de noemer: vermenigvuldig beide kanten met A₂.', f:'F₁ · A₂ = F₂ · A₁'},
-      {t:'Nu wordt A₁ vermenigvuldigd met F₂. Deel beide kanten door F₂ en zet A₁ links.', f:'A₁ = F₁ · A₂ / F₂'}
-    ]
-  },
-  kinetisch:{
-    'm':[
-      {t:'Je zoekt <strong>m</strong>. Werk eerst de ½ weg: vermenigvuldig <strong>beide kanten</strong> met 2.', f:'2 · E<sub>k</sub> = m · v²'},
-      {t:'Nu wordt m vermenigvuldigd met v². Deel beide kanten door v².', f:'2 · E<sub>k</sub> / v² = m'},
-      {t:'Zet m links.', f:'m = 2 · E<sub>k</sub> / v²'}
-    ],
-    'v':[
-      {t:'Je zoekt <strong>v</strong>. Werk eerst de ½ weg: vermenigvuldig <strong>beide kanten</strong> met 2.', f:'2 · E<sub>k</sub> = m · v²'},
-      {t:'Deel beide kanten door m, zodat v² alleen staat.', f:'2 · E<sub>k</sub> / m = v²'},
-      {t:'Je hebt nu v², maar je zoekt v. Het omgekeerde van een kwadraat is de vierkantswortel. Neem de wortel van beide kanten.', f:'√(2 · E<sub>k</sub> / m) = v'},
-      {t:'Zet v links.', f:'v = √(2 · E<sub>k</sub> / m)'}
-    ]
-  },
-  elastPE:{
-    'k':[
-      {t:'Je zoekt <strong>k</strong>. Werk eerst de ½ weg: vermenigvuldig <strong>beide kanten</strong> met 2.', f:'2 · E<sub>el</sub> = k · ΔL²'},
-      {t:'Nu wordt k vermenigvuldigd met ΔL². Deel beide kanten door ΔL².', f:'2 · E<sub>el</sub> / ΔL² = k'},
-      {t:'Zet k links.', f:'k = 2 · E<sub>el</sub> / ΔL²'}
-    ],
-    'ΔL':[
-      {t:'Je zoekt <strong>ΔL</strong>. Werk eerst de ½ weg: vermenigvuldig <strong>beide kanten</strong> met 2.', f:'2 · E<sub>el</sub> = k · ΔL²'},
-      {t:'Deel beide kanten door k, zodat ΔL² alleen staat.', f:'2 · E<sub>el</sub> / k = ΔL²'},
-      {t:'Je zoekt ΔL, niet ΔL². Neem de vierkantswortel van beide kanten.', f:'√(2 · E<sub>el</sub> / k) = ΔL'},
-      {t:'Zet ΔL links.', f:'ΔL = √(2 · E<sub>el</sub> / k)'}
-    ]
-  },
-  coulomb:{
-    'q1':[
-      {t:'Je zoekt <strong>q₁</strong>. We rekenen met de grootte van de ladingen, dus zonder de absolutewaardestrepen. Haal eerst r² uit de noemer: vermenigvuldig <strong>beide kanten</strong> met r².', f:'F · r² = k · q₁ · q₂'},
-      {t:'Nu wordt q₁ vermenigvuldigd met k en q₂. Deel beide kanten door (k · q₂).', f:'F · r² / (k · q₂) = q₁'},
-      {t:'Zet q₁ links.', f:'q₁ = F · r² / (k · q₂)'}
-    ],
-    'r':[
-      {t:'Je zoekt <strong>r</strong>. r² staat in de noemer. Haal het eruit: vermenigvuldig <strong>beide kanten</strong> met r².', f:'F · r² = k · q₁ · q₂'},
-      {t:'Deel beide kanten door F, zodat r² alleen staat.', f:'r² = k · q₁ · q₂ / F'},
-      {t:'Je zoekt r, niet r². Neem de vierkantswortel van beide kanten.', f:'r = √(k · q₁ · q₂ / F)'}
-    ]
-  },
-  elektrischveld:{
-    'Q':[
-      {t:'Je zoekt <strong>Q</strong>. Haal eerst r² uit de noemer: vermenigvuldig <strong>beide kanten</strong> met r².', f:'E · r² = k · Q'},
-      {t:'Nu wordt Q vermenigvuldigd met k. Deel beide kanten door k.', f:'E · r² / k = Q'},
-      {t:'Zet Q links.', f:'Q = E · r² / k'}
-    ],
-    'r':[
-      {t:'Je zoekt <strong>r</strong>. r² staat in de noemer. Haal het eruit: vermenigvuldig <strong>beide kanten</strong> met r².', f:'E · r² = k · Q'},
-      {t:'Deel beide kanten door E, zodat r² alleen staat.', f:'r² = k · Q / E'},
-      {t:'Je zoekt r, niet r². Neem de vierkantswortel van beide kanten.', f:'r = √(k · Q / E)'}
-    ]
-  },
-  rechtegeleider:{
-    'I':[
-      {t:'Je zoekt <strong>I</strong>. Haal eerst (2π · r) uit de noemer: vermenigvuldig <strong>beide kanten</strong> met 2π · r.', f:'B · 2π · r = μ<sub>0</sub> · I'},
-      {t:'Nu wordt I vermenigvuldigd met μ<sub>0</sub>. Deel beide kanten door μ<sub>0</sub>.', f:'B · 2π · r / μ<sub>0</sub> = I'},
-      {t:'Zet I links.', f:'I = B · 2π · r / μ<sub>0</sub>'}
-    ],
-    'r':[
-      {t:'Je zoekt <strong>r</strong>. r staat in de noemer. Haal (2π · r) eruit: vermenigvuldig <strong>beide kanten</strong> met 2π · r.', f:'B · 2π · r = μ<sub>0</sub> · I'},
-      {t:'Nu wordt r vermenigvuldigd met B en 2π. Deel beide kanten door (2π · B).', f:'<span class="weg">B · 2π</span> · r / <span class="weg">(2π · B)</span> = μ<sub>0</sub> · I / (2π · B)'},
-      {t:'Zet r links.', f:'r = μ<sub>0</sub> · I / (2π · B)'}
-    ]
-  }
-};
+const DOELNAAM = {q1:'q₁', q2:'q₂', F1:'F₁', F2:'F₂', A1:'A₁', A2:'A₂'};
 function omvormStappen(formuleId, doel){
-  if(PRODUCT_FORMULES[formuleId]) return stappenProduct(PRODUCT_FORMULES[formuleId], doel);
-  const lijst = OMVORM_STAPPEN[formuleId];
-  return (lijst && lijst[doel]) ? lijst[doel] : null;
+  const K = KRUIS[formuleId]; if(!K) return null;
+  const X = DOELNAAM[doel] || doel;
+  const prod = a => a.length ? a.join(' · ') : '1';
+  const haak = a => a.length > 1 ? `(${a.join(' · ')})` : prod(a);
+  const sorteer = a => [...a].sort((x, y) => (/^[\d½]/.test(y) ? 1 : 0) - (/^[\d½]/.test(x) ? 1 : 0));
+  const links = sorteer([...K.LN, ...K.RD]), rechts = sorteer([...K.RN, ...K.LD]);
+  const isX = f => f === X || f === X + '²';
+  let kant = links.some(isX) ? links : rechts, ander = kant === links ? rechts : links;
+  const xf = kant.find(isX), rest = kant.filter(f => f !== xf);
+  const st = [];
+  st.push({t:`Je zoekt <strong>${X}</strong>. Schrijf de formule als <strong>twee breuken</strong>. Staat er geen breuk? Zet dan <strong>/ 1</strong> eronder.`, f:`${prod(K.LN)} / ${haak(K.LD)} = ${prod(K.RN)} / ${haak(K.RD)}`});
+  st.push({t:`Maak het <strong>kruisproduct</strong>: teller links × noemer rechts = teller rechts × noemer links.`, f:`${prod(links)} = ${prod(rechts)}`});
+  const res = rest.length ? `${prod(ander)} / ${haak(rest)}` : prod(ander);
+  if (rest.length) st.push({t:`${xf} staat samen met ${rest.join(' en ')}. Deel <strong>beide kanten</strong> door ${haak(rest)}. Zo staat ${xf} alleen.`, f:`${xf} = ${res}`});
+  else st.push({t:`${xf} staat al alleen. Zet ${xf} links.`, f:`${xf} = ${res}`});
+  if (xf !== X) st.push({t:`Je zoekt ${X}, niet ${xf}. Neem de <strong>vierkantswortel</strong> van beide kanten.`, f:`${X} = √(${res})`});
+  return st;
 }
 function koppelUitleg(stappen){
   const zone = document.getElementById('uitlegZone');
@@ -1396,7 +1306,7 @@ function koppelUitleg(stappen){
   let getoond = 0;
   zone.innerHTML = `
     <div class="uitleg-paneel" id="uitlegPaneel" hidden>
-      <p class="uitleg-regel">Een formule is een evenwicht: wat je aan de ene kant doet, doe je ook aan de andere kant. Gebruik telkens de <strong>omgekeerde bewerking</strong>: vermenigvuldigen ↔ delen, kwadraat ↔ vierkantswortel.</p>
+      <p class="uitleg-regel">Omvormen met het <strong>kruisproduct</strong>: schrijf de formule als twee breuken, maak het kruisproduct en deel door alles wat naast de gezochte grootheid staat. Staat er een <strong>plus of min</strong> in de formule? Breng die term dan eerst naar de andere kant (een plus wordt een min, een min wordt een plus). Controleer daarna de eenheid.</p>
       <div id="stappenLijst"></div>
     </div>
     <div class="uitleg-knop-rij"><button class="secundair" id="uitlegBtn">Hoe vorm je dit om?</button></div>`;
