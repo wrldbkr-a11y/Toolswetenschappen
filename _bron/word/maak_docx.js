@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  AlignmentType, LevelFormat, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation } = require('docx');
+  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation } = require('docx');
 
 /* naam van elke tool zoals op de tegel van Leerplek wetenschappen (uit index.html) */
 const TOOLNAAM = (() => { const m = {}; try {
@@ -26,16 +26,37 @@ const kopNiv = n => J ? HL[n + 1] : [null, HeadingLevel.HEADING_1, HeadingLevel.
 const NAVY = '1F3A5F', DIM = '51606E', W = 9026;
 
 let lijstInstantie = 0;
+// Unicode-subscripts en -superscripts (Q₁, r²) worden echte Word-subscripts: sommige Word-versies tonen die tekens in een formule als vreemde tekens.
+const SUBS = '₀₁₂₃₄₅₆₇₈₉₊₋', SUPS = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', GEWOON = '0123456789+-';
+const mathTekst = (t, out) => { let buf = '';
+  const flush = () => { if (buf) { out.push(new MathRun(buf.replace(/·/g, '⋅'))); buf = ''; } };
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i], si = SUBS.indexOf(c), pi = SUPS.indexOf(c);
+    if (si < 0 && pi < 0) { buf += c; continue; }
+    const rij = si >= 0 ? SUBS : SUPS; let x = '';
+    while (i < t.length && rij.indexOf(t[i]) >= 0) { x += GEWOON[rij.indexOf(t[i])]; i++; } i--;
+    const base = buf.slice(-1) || ' '; buf = buf.slice(0, -1); flush();
+    out.push(si >= 0 ? new MathSubScript({ children: [new MathRun(base)], subScript: [new MathRun(x)] }) : new MathSuperScript({ children: [new MathRun(base)], superScript: [new MathRun(x)] }));
+  }
+  flush(); };
 const mathKids = rs => { const out = []; let buf = '';
-  const flush = () => { if (buf) { out.push(new MathRun(buf)); buf = ''; } };
+  const flush = () => { if (buf) { mathTekst(buf, out); buf = ''; } };
   (rs || []).forEach(r => { if (!r.t) return;
     if (r.sub || r.sup) { const base = buf.slice(-1) || ' '; buf = buf.slice(0, -1); flush();
       out.push(r.sub ? new MathSubScript({ children: [new MathRun(base)], subScript: [new MathRun(r.t)] }) : new MathSuperScript({ children: [new MathRun(base)], superScript: [new MathRun(r.t)] })); }
     else buf += r.t; });
   flush(); return out; };
-const runs = (rs, extra = {}) => (rs || []).map(r => r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
+// √( breuk ) wordt een echte vierkantswortel in Word
+const wortels = rs => { const out = [];
+  for (let i = 0; i < (rs || []).length; i++) { const r = rs[i], nx = rs[i + 1], na = rs[i + 2];
+    if (r && r.t && /√\(\s*$/.test(r.t) && nx && nx.frac && na && na.t && /^\s*\)/.test(na.t)) {
+      const voor = r.t.replace(/√\(\s*$/, ''); if (voor) out.push(Object.assign({}, r, { t: voor }));
+      out.push({ wortel: nx.frac }); out.push(Object.assign({}, na, { t: na.t.replace(/^\s*\)/, '') })); i += 2;
+    } else out.push(r); }
+  return out; };
+const runs = (rs, extra = {}) => wortels(rs || []).map(r => r.wortel ? new OMath({ children: [new MathRadical({ children: [new MathFraction({ numerator: mathKids(r.wortel.t), denominator: mathKids(r.wortel.n) })] })] }) : r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
   new TextRun({ text: r.t, bold: r.b || extra.bold, italics: r.i || extra.italics, subScript: r.sub, superScript: r.sup, font: extra.font || SERIF, size: extra.size, color: extra.color }));
-const metBreuk = rs => Array.isArray(rs) && rs.some(r => r && r.frac);
+const metBreuk = rs => Array.isArray(rs) && rs.some(r => r && (r.frac || r.wortel));
 const par = (rs, o = {}) => new Paragraph({ spacing: metBreuk(rs) ? { before: 60, after: 140 } : { after: 100, line: 312 }, ...o, children: Array.isArray(rs) && (rs[0] instanceof TextRun || rs[0] instanceof OMath) ? rs : runs(rs, o.run || {}) });
 
 function doos(kinderen, { fill = 'FFFFFF', rand = NAVY, links = 24, stijl = BorderStyle.SINGLE, alle = 'D9D6CC' } = {}) {

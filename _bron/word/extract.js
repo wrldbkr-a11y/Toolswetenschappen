@@ -49,6 +49,9 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           const tag = n.tagName;
           if (tag === 'BR') { out.push({ br: true }); return; }
           if (['BUTTON', 'SCRIPT', 'OL', 'UL', 'TABLE', 'FIGURE', 'svg'].includes(tag)) return;
+          if (tag === 'DETAILS') {   // antwoord bij Weet je nog? / Kijk en denk: alleen in de leerkrachtversie
+            if (window.MET_EDI) { const a = n.querySelector('p'); if (a) out.push({ t: ' Antwoord: ', b: true, ...fl }, ...runsVan(a, fl)); }
+            return; }
           if (n.classList && n.classList.contains('fr')) { const k = n.children; out.push({ frac: { t: trim(runsVan(k[0])), n: trim(runsVan(k[1])) }, ...fl }); return; }
           const f2 = { ...fl };
           if (tag === 'B' || tag === 'STRONG') f2.b = true;

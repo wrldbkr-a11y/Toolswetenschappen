@@ -14,7 +14,7 @@ CSS = ('<style id="herh-css">.wjn{border:1.5px solid #cbd5e1;border-radius:10px;
 def wjn_blok(vragen):
     li = ''.join(f'<li>{v}<details class="kijk-antw"><summary>Antwoord</summary><p>{a}</p></details></li>' for v, a in vragen)
     return (f'<!--wjn--><div class="wjn"><div class="kop">🔁 Weet je nog?</div>'
-            f'<p style="margin:0;font-size:.92em;color:#475569">Drie vragen over vorige hoofdstukken. Antwoord eerst zelf, zonder te kijken.</p><ol>{li}</ol></div><!--/wjn-->')
+            f'<p style="margin:0;font-size:.92em;color:#475569">Drie vragen over vorige hoofdstukken. Antwoord eerst zelf, zonder te kijken. Kijk daarna online na.</p><ol>{li}</ol></div><!--/wjn-->')
 
 def gem_blok(reeks):
     o = ('<!--gem--><h3 style="margin-top:28px">Gemengde reeks</h3>'
