@@ -38,14 +38,19 @@ OEF = ('<div class="oef" data-vrij="opl_8" id="oef-binding-u">\n  <div class="ti
 f = R / 'cursus-kernverval.html'; s = f.read_text(encoding='utf-8')
 s = re.sub(r'<li id="li-atoommassa">.*?</li>', '', s, flags=re.S)
 s = re.sub(r'<!--vb-fe56-->.*?<!--/vb-fe56-->', '', s, flags=re.S)
-s = re.sub(r'<div class="oef" data-vrij="opl_8" id="oef-binding-u">.*?\n</div>', '', s, flags=re.S)
 # Ken dit: na het massadefect
 k = s.index('<li><b>Massadefect</b>: Δm = Z · m<sub>p</sub> + N · m<sub>n</sub> − m<sub>kern</sub></li>') + len('<li><b>Massadefect</b>: Δm = Z · m<sub>p</sub> + N · m<sub>n</sub> − m<sub>kern</sub></li>')
 s = s[:k] + ATOOM + s[k:]
 # uitgewerkt voorbeeld na het deuteriumvoorbeeld (vóór de toolknop)
 a = s.index('Bindingsenergie van een deuteriumkern'); k = s.index('</ol>', a) + 5
 s = s[:k] + VB + s[k:]
-# oefening 8 na oefening 7
-a7 = s.index('<div class="oef" data-vrij="opl_7">'); e7 = s.index('\n</div>', a7) + len('\n</div>')
-s = s[:e7] + OEF + s[e7:]
+# oefening: staat ze er al, dan op dezelfde plaats vervangen (met haar huidige nummer); anders toevoegen
+m = re.search(r'<div class="oef" data-vrij="([^"]+)" id="oef-binding-u">\s*<div class="titel"><span class="nr">([^<]*)</span>', s)
+if m:
+    a = m.start(); e = s.index('\n</div>', a) + len('\n</div>')
+    s = s[:a] + OEF.replace('data-vrij="opl_8"', 'data-vrij="' + m.group(1) + '"', 1).replace('<span class="nr">8</span>', '<span class="nr">' + m.group(2) + '</span>', 1) + s[e:]
+else:
+    # oefening 8 na oefening 7
+    a7 = s.index('<div class="oef" data-vrij="opl_7">'); e7 = s.index('\n</div>', a7) + len('\n</div>')
+    s = s[:e7] + OEF + s[e7:]
 f.write_text(s, encoding='utf-8'); print('binding_extra klaar')

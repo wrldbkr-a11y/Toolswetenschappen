@@ -60,8 +60,8 @@ MAP = {
 'schakelingen': ['o1 o7 o8', 'o2 o3 o5 o6 v2', 'o4 o5 o6 o9 o10 v1 v3 v4 v5'],
 'magnetisme': ['o1', 'o7 v1', 'o1 v1', 'o8', 'o8', 'o4 o5', 'o2 o3 o4 o5 o6 v2 v3', 'o3'],
 'lorentzkracht': ['o1 o2 o5 v1 v3', '', 'o7', 'o3 o4 v2', 'o7', 'o6'],
-'inductie': ['o6 o7 v1 v3', 'o1 o4 o5 v2', 'o2 o3', 'o8', '', 'o10', 'o9'],
+'inductie': ['o3 v1 v3', 'o2 o6 v2', 'o1', 'o4', '', 'o5', ''],
 'atoommodel': ['o1 v3', 'o3 v1', 'o4', 'o7', 'o5', 'o6 v2', 'o7', '', 'o2 o8', 'o9', ''],
-'kernverval': ['o6', '', 'o3 v1', 'o4', '', 'o1', 'o5 v2', 'o2 v3', ''],
+'kernverval': ['', '', 'o3 v1', 'o6', '', 'o1', 'o4 v2', 'o2 v3', ''],
 'radioactiviteit': ['o3', 'o3 v1', 'o4 v3', '', 'o5', 'o1 o2 v2', 'o6', ''],
 }

@@ -121,12 +121,12 @@ OEF = ('<div class="oef" data-vrij="opl_12" id="oef-ring-b">\n  <div class="tite
 # ---------- toepassen
 f = R / 'cursus-inductie.html'; s = f.read_text(encoding='utf-8')
 for pat in (r'<figure class="figuur" id="fig-lenz-vier">.*?</figure>', r'<figure class="figuur" id="fig-wervelrem">.*?</figure><p id="wervelrem-tekst">.*?</p>',
-            r'<p id="ring-voorachter">.*?</p>', r'<div class="oef" data-vrij="opl_12" id="oef-ring-b">.*?\n</div>'):
+            r'<p id="ring-voorachter">.*?</p>'):
     s = re.sub(pat, '', s, flags=re.S)
 k = s.index('<!--/kijk--></div>', s.index('Ken dit · Wet van Lenz')) + len('<!--/kijk--></div>')
 s = s[:k] + FIG_LENZ + s[k:]
 # ring: ellipsen vervangen in oefening 5 (opgave: zonder pijl; oplossing: met pijl)
-a = s.index('<div class="oef" data-vrij="opl_5">'); b = s.index('<div class="oef" data-vrij="opl_6">')
+a = s.rindex('<div class="oef"', 0, s.index('Voorspellen: een magneet valt door een ring')); b = s.index('\n</div>', a) + len('\n</div>')
 blok = s[a:b]
 tel = [0]
 def vervang(m):
@@ -143,10 +143,16 @@ s = s[:a] + blok + s[b:]
 # wervelstroomrem na de uitleg over de inductiekookplaat
 k = s.index('De <b>elektromagnetische rem</b> staat in het voorbeeld hieronder.</p>') + len('De <b>elektromagnetische rem</b> staat in het voorbeeld hieronder.</p>')
 s = s[:k] + FIG_REM + s[k:]
-# nieuwe oefening na oefening 11 (vóór de gemengde reeks)
-k = s.index('<div class="oef" data-vrij="opl_gem">')
-k = s.rfind('</div>', 0, k)
-# zoek het einde van oefening 11
-a11 = s.index('<div class="oef" data-vrij="opl_11">'); e11 = s.index('\n</div>', a11) + len('\n</div>')
-s = s[:e11] + OEF + s[e11:]
+# oefening: staat ze er al, dan op dezelfde plaats vervangen (met haar huidige nummer); anders toevoegen
+m = re.search(r'<div class="oef" data-vrij="([^"]+)" id="oef-ring-b">\s*<div class="titel"><span class="nr">([^<]*)</span>', s)
+if m:
+    a = m.start(); e = s.index('\n</div>', a) + len('\n</div>')
+    s = s[:a] + OEF.replace('data-vrij="opl_12"', 'data-vrij="' + m.group(1) + '"', 1).replace('<span class="nr">12</span>', '<span class="nr">' + m.group(2) + '</span>', 1) + s[e:]
+else:
+    # nieuwe oefening na oefening 11 (vóór de gemengde reeks)
+    k = s.index('<div class="oef" data-vrij="opl_gem">')
+    k = s.rfind('</div>', 0, k)
+    # zoek het einde van oefening 11
+    a11 = s.index('<div class="oef" data-vrij="opl_11">'); e11 = s.index('\n</div>', a11) + len('\n</div>')
+    s = s[:e11] + OEF + s[e11:]
 f.write_text(s, encoding='utf-8'); print('inductie_extra klaar')
