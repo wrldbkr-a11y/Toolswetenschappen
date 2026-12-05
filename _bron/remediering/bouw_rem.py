@@ -185,6 +185,25 @@ for (id_, groep, titel, cursus, strat, opdr, tool, oef, extra) in K:
 
 # per lesdoel: oefeningen en vragen (perdoel.py). Per doel één oefening apart voor "na de toets" (de leerling zag ze nog niet).
 exec(open(ROOT + '_bron/remediering/perdoel.py', encoding='utf-8').read())
+exec(open(ROOT + '_bron/remediering/splits.py', encoding='utf-8').read())
+for basis, delen in SPLIT.items():     # één remediëring per toets
+    i = next(j for j, k in enumerate(kaarten) if k['id'] == basis); B = kaarten.pop(i)
+    alle = dict((n, t) for n, t in B['oef'] + B['rest']); nieuw = []
+    for d in delen:
+        assert all(n in alle for n in d['oef']), (d['id'], d['oef'])
+        k = dict(B, id=d['id'], titel=d['titel'], plaats=d['plaats'], strat=d['strat'], opdr=d['opdr'], tool=d['tool'], extra=d['extra'])
+        k['doelen'] = [B['doelen'][x] for x in d['doelen']]
+        k['oef'] = [[n, alle[n]] for n in d['oef'][:2]]; k['rest'] = [[n, alle[n]] for n in d['oef'][2:]]
+        k['vragen'] = [B['vragen'][x] for x in d['vragen']]
+        nv = {x + 1: j + 1 for j, x in enumerate(d['vragen'])}
+        MAP[d['id']] = [' '.join([t for t in MAP[basis][x].split() if t[0] == 'o' and int(t[1:]) in d['oef']] +
+                                 [f'v{nv[int(t[1:])]}' for t in MAP[basis][x].split() if t[0] == 'v' and int(t[1:]) in nv]) for x in d['doelen']]
+        nieuw.append(k)
+    kaarten[i:i] = nieuw
+groepvolg = list(dict.fromkeys(k['groep'] for k in kaarten))
+def _volg(k):
+    m = re.match(r'Thema (\d+) · H(\d+)', k['plaats'] or ''); return (groepvolg.index(k['groep']), int(m.group(1)) if m else 99, int(m.group(2)) if m else 99)
+kaarten.sort(key=_volg)
 for k in kaarten:
     m = MAP[k['id']]; assert len(m) == len(k['doelen']), (k['id'], len(m), len(k['doelen']))
     alle = dict((n, t) for n, t in k['oef'] + k['rest'])
