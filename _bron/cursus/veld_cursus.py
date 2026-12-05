@@ -185,7 +185,7 @@ d31 = f'''<p>Een lading verandert de ruimte rond zich: elke andere lading in die
 
 d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 <p>Een veld teken je met <b>veldlijnen</b>. Die geven in één tekening de richting en de sterkte van het veld weer.</p>
-{defi('Kenmerken van veldlijnen', '<ol><li>Veldlijnen vertrekken op <b>positieve</b> ladingen en eindigen op <b>negatieve</b> ladingen (of in het oneindige).</li><li>De <b>raaklijn</b> aan een veldlijn geeft de richting van <b>E</b>; de pijl geeft de zin.</li><li>Waar de veldlijnen <b>dichter</b> bij elkaar liggen, is het veld <b>sterker</b>.</li><li>Veldlijnen <b>snijden</b> elkaar nooit.</li><li>Veldlijnen staan <b>loodrecht</b> op het oppervlak van een geleider.</li></ol>')}
+{defi('Kenmerken van veldlijnen', '<ol><li>Veldlijnen vertrekken op <b>positieve</b> ladingen en eindigen op <b>negatieve</b> ladingen (of in het oneindige).</li><li>De <b>raaklijn</b> aan een veldlijn geeft de richting van <b>E</b>; de pijl geeft de zin.</li><li>Waar de veldlijnen <b>dichter</b> bij elkaar liggen, is het veld <b>sterker</b>.</li><li>Het <b>aantal veldlijnen</b> dat vertrekt of aankomt, is evenredig met de grootte van de lading: bij +2Q vertrekken twee keer zoveel lijnen als er bij −Q aankomen.</li><li>Veldlijnen <b>snijden</b> elkaar nooit.</li><li>Veldlijnen staan <b>loodrecht</b> op het oppervlak van een geleider.</li></ol>')}
 <p>Is een veldlijn gegeven, dan teken je het veld in een punt als een pijl die in dat punt <b>raakt</b> aan de veldlijn, in de zin van de veldlijn.</p>
 <h3>3.2.2 Soorten elektrische velden</h3>
 {figuur(fig_soorten(), 'Veldlijnen rond één en twee puntladingen, berekend met de wet van Coulomb.')}
@@ -196,7 +196,10 @@ d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 {figuur(fig_grafieken(), 'De grootte van het veld: bij een puntlading daalt ze met 1/r², tussen twee platen is ze constant.')}
 {tool(TOOL + '#meer', 'Tool: 2a Meerdere ladingen')} {tool(TOOL + '#bol', 'Tool: 2b Geleidende bol')} {tool(TOOL + '#homogeen', 'Tool: 2c Homogeen veld')}
 
-<h3>3.2.3 Geleiders en isolatoren in een elektrisch veld</h3>
+<h3>3.2.3 Het veld van meerdere ladingen</h3>
+<p>Maken meerdere ladingen samen een veld, dan bepaal je in het punt het veld van <b>elke lading apart</b>. Het resulterende veld is de vectoriële som. Begin altijd met een <b>vectoranalyse</b>: noteer de gegevens in de figuur, teken in het punt elk veld apart (weg van een positieve lading, naar een negatieve lading toe), teken de lengtes in verhouding en teken het resulterende veld.</p>
+{kader('Ken dit · Waar kan het veld nul zijn?', '<p>Het veld kan alleen nul zijn waar de twee velden <b>tegengesteld</b> zijn én even groot. Verdeel de as in drie gebieden en kijk in elk gebied naar de zin van <i>E</i>₁ en <i>E</i>₂.</p><table class="vb grid"><tr><th></th><th>I (links)</th><th>II (tussen)</th><th>III (rechts)</th></tr><tr><th><i>E</i>₁ van +<i>Q</i></th><td style="font-size:1.4em;font-weight:700">←</td><td style="font-size:1.4em;font-weight:700">→</td><td style="font-size:1.4em;font-weight:700">→</td></tr><tr><th><i>E</i>₂ van +4<i>Q</i></th><td style="font-size:1.4em;font-weight:700">←</td><td style="font-size:1.4em;font-weight:700">←</td><td style="font-size:1.4em;font-weight:700">→</td></tr></table><p>Bij twee ladingen met <b>hetzelfde teken</b> kan het dus alleen <b>tussen</b> de ladingen, dichter bij de kleinste lading. Bij ladingen met een <b>tegengesteld teken</b> maak je zelf de tabel: dan ligt het punt <b>buiten</b> de ladingen.</p>')}
+<h3>3.2.4 Geleiders en isolatoren in een elektrisch veld</h3>
 <p>Breng je een <b>geleider</b> in een elektrisch veld, dan verschuiven de vrije elektronen (influentie). Ze verschuiven tot het veld dat ze zelf maken, het uitwendige veld binnenin precies opheft (figuur 3.7).</p>
 {figuur(fig_faraday(), 'Een metalen doos in een homogeen veld. Binnenin is het veld nul: een kooi van Faraday.')}
 {defi('Kooi van Faraday', '<p>Een <b>kooi van Faraday</b> is een gesloten geleidende omhulling. Binnenin is het elektrisch veld <b>nul</b>, wat er buiten ook gebeurt. Ook een metalen gaas werkt als kooi, als de mazen klein genoeg zijn.</p>')}

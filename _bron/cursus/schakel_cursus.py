@@ -93,7 +93,8 @@ d2 = f'''{figuur(f_serie, 'Serieschakeling: de weerstanden staan na elkaar.')}
 {denk('denk_2', 'Waarom is de substitutieweerstand van twee parallelle weerstanden kleiner dan de kleinste weerstand?', [
   ('Meer wegen', 'Elke extra tak is een extra weg voor de stroom.'), ('Gevolg', 'Bij dezelfde spanning loopt er in totaal meer stroom: dat betekent een kleinere weerstand (R = U / I).')], 'Meer takken → meer stroom → kleinere substitutieweerstand.')}'''
 
-d3 = f'''<p>In een <b>gemengde schakeling</b> staan sommige weerstanden in serie en andere parallel. Je lost ze op in <b>twee richtingen</b>.</p>
+d3 = f'''<p>In een <b>gemengde schakeling</b> staan sommige weerstanden in serie en andere parallel. Waarom? Zo combineer je de voordelen van beide: toestellen in <b>parallel</b> werken los van elkaar op dezelfde spanning, en een onderdeel in <b>serie</b> regelt of beveiligt de stroom voor een hele groep. Een voorbeeld: in een huis staan alle stopcontacten van een kring parallel, maar de zekering staat in serie met die kring. Springt de zekering, dan valt de hele kring uit.</p>
+<p>Een gemengde schakeling los je op in <b>twee richtingen</b>.</p>
 {kader('Stappenplan', '<ol><li><b>Van binnen naar buiten</b>: zoek een deel dat zuiver serie of zuiver parallel is. Vervang het door één substitutieweerstand. Herhaal tot je één R<sub>s</sub> hebt.</li><li>Bereken de <b>totale stroom</b>: I = U / R<sub>s</sub>.</li><li><b>Van buiten naar binnen</b>: verdeel spanning en stroom terug over de delen, met de regels van serie en parallel en de wet van Ohm.</li><li><b>Controleer</b>: tellen de deelspanningen en de deelstromen juist op?</li></ol>')}
 {figuur(f_gem, 'Een gemengde schakeling: R₁ in serie met (R₂ parallel R₃).')}
 {ttabel(['Stap', 'Berekening'], [

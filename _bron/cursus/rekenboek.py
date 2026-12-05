@@ -73,7 +73,7 @@ r12 = NIV('3de tot 5de jaar') + f'''<p>Elke soort vraag heeft een eigen ladder: 
  ['Rekenvraagstuk', 'gegeven (SI) → gevraagd → formule → omvormen in letters → invullen met eenheden → controle'],
  ['Verklaren met deeltjes', 'waarneming → deeltjes binnen en buiten → druk → krachten op de wand → gevolg en nieuw evenwicht'],
  ['Energie', 'baken het systeem af → energie bij het begin → energie op het einde → wat ging naar buiten? → energiebalans of rendement'],
- ['Elektrische schakeling', 'serie of parallel? → wat is gelijk (stroom of spanning)? → vervangingsweerstand → totale stroom → terug verdelen → controle met de bronspanning'],
+ ['Elektrische schakeling', 'serie of parallel? → wat is gelijk (stroom of spanning)? → substitutieweerstand → totale stroom → terug verdelen → controle met de bronspanning'],
  ['Optica', 'welke middenstoffen of waar staat het voorwerp? → normaal of hoofdstralen tekenen → regel toepassen → snijpunt → kenmerken van het beeld'],
  ['Rechterhandregel', 'wat beweegt (stroom of lading, + of −)? → zin van het magnetisch veld → hand plaatsen → zin van de kracht → controle: loodrecht'],
  ['Inductie (Lenz)', 'wat verandert er aan de flux? → de inductiestroom werkt die verandering tegen → pool van de spoel → zin van de stroom → gevolg (remmen)'],

@@ -374,7 +374,7 @@ WJN = {
  'elektromagnetisme': [
   ('Waar is een veld het sterkst?', ['waar de veldlijnen dicht bij elkaar liggen', 'waar de veldlijnen ver uit elkaar liggen', 'overal even sterk'], 0, 'Dichte veldlijnen = sterk veld. Dat geldt ook voor magnetische velden.'),
   ('Elektronen bewegen in een draad naar rechts. In welke zin loopt de stroom?', ['naar links', 'naar rechts', 'er loopt geen stroom'], 0, 'De afgesproken stroomzin is die van positieve lading: tegengesteld aan de elektronen. Gebruik die bij de rechterhandregel.'),
-  (A + 'twee weerstanden van 6 Ω staan parallel. Hoe groot is de vervangingsweerstand?', ['3 Ω', '12 Ω', '6 Ω'], 0, '1/R = 1/6 + 1/6 = 2/6, dus R = 3 Ω. Parallel wordt de weerstand kleiner.')],
+  (A + 'twee weerstanden van 6 Ω staan parallel. Hoe groot is de substitutieweerstand?', ['3 Ω', '12 Ω', '6 Ω'], 0, '1/R = 1/6 + 1/6 = 2/6, dus R = 3 Ω. Parallel wordt de weerstand kleiner.')],
  'kernfysica': [
   ('C-12 en C-14 zijn isotopen. Wat is het verschil?', ['C-14 heeft 2 neutronen meer.', 'C-14 heeft 2 protonen meer.', 'C-14 heeft 2 elektronen meer.'], 0, 'Isotopen: zelfde aantal protonen, ander aantal neutronen.'),
   ('Een elektron doorloopt een spanning van 100 V. Hoeveel energie krijgt het?', ['1,6 · 10⁻¹⁷ J', '100 J', '1,6 · 10⁻²¹ J'], 0, 'E = Q · U = 1,60 · 10⁻¹⁹ · 100 = 1,6 · 10⁻¹⁷ J = 100 eV.'),

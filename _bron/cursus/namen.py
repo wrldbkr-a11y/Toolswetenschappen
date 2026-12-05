@@ -22,7 +22,7 @@ PER = {  # extra symbolen per soort pagina (alleen waar ze eenduidig zijn)
     'chemie': {'Z': ('het', 'atoomnummer'), 'A': ('het', 'massagetal')},
     'lenzen': {'f': ('de', 'brandpuntsafstand'), 'v': ('de', 'voorwerpsafstand'), 'b': ('de', 'beeldafstand'), 'N': ('de', 'vergrotingsfactor'),
                'B': ('de', 'beeldgrootte'), 'V': ('de', 'voorwerpsgrootte')},
-    'schakel': {'R': ('de', 'weerstand'), 'U': ('de', 'spanning'), 'I': ('de', 'stroomsterkte'), 'R<sub>s</sub>': ('de', 'vervangingsweerstand')},
+    'schakel': {'R': ('de', 'weerstand'), 'U': ('de', 'spanning'), 'I': ('de', 'stroomsterkte'), 'R<sub>s</sub>': ('de', 'substitutieweerstand')},
     'snelheid': {'v': ('de', 'snelheid'), 'x₁': ('de', 'beginpositie'), 'x₂': ('de', 'eindpositie')}, 'beweging': {'v': ('de', 'snelheid')},
     'archimedes': {'F<sub>A</sub>': ('de', 'archimedeskracht'), 'V': ('het', 'volume'), 'ρ': ('de', 'massadichtheid'), 'p': ('de', 'druk')},
     'druk': {'V': ('het', 'volume'), 'ρ': ('de', 'massadichtheid'), 'p': ('de', 'druk'), 'A': ('de', 'oppervlakte'), 'h': ('de', 'diepte')},
