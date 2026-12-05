@@ -35,6 +35,14 @@ section h2{
 h3.jaar{font-size:1rem; font-weight:700; color:var(--muted); margin:1.5rem 0 .6rem}
 section h2 + h3.jaar{margin-top:0}
 .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); gap:1rem}
+/* Algemeen: compacte rij, geen beschrijving */
+.grid.klein{grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr)); gap:.5rem}
+.mini{display:flex; align-items:center; gap:.6rem; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:.4rem .5rem .4rem .45rem}
+.mini .sym{width:2.3rem; height:2.3rem; padding:.2rem; flex:none}
+.mini a.titel{flex:1; color:inherit; font-weight:700; text-decoration:none; line-height:1.2; font-size:.97rem; min-height:44px; display:flex; align-items:center}
+.mini a.titel:hover{text-decoration:underline}
+.mini a.dl{flex:none; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:4px; color:var(--c); border:1px solid color-mix(in srgb, var(--c) 45%, var(--paper)); text-decoration:none; font-weight:700}
+.mini a.dl:hover{background:color-mix(in srgb, var(--c) 10%, var(--paper))}
 
 .tool{
   background:var(--paper); border:1px solid var(--line); border-radius:6px;
@@ -99,7 +107,7 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
 <main>
   <header>
     <h1>Oefentools wetenschappen</h1>
-    <p>Klik op <strong>Openen</strong> om een tool te gebruiken. Klik op <strong>Downloaden</strong> om de tool op je computer te bewaren. Dan werkt hij ook zonder internet.</p>
+    <p>Klik op <strong>Openen</strong> (of op de naam) om een tool te gebruiken. Klik op <strong>Downloaden</strong> (⤓) om de tool op je computer te bewaren. Dan werkt hij ook zonder internet.</p>
   </header>
   <div class="richtingen" role="tablist" aria-label="Soort richting" id="richtingen"></div>
   <p class="richting-uitleg" id="richting-uitleg"></p>
@@ -550,6 +558,12 @@ const jaarLabel = j => !j.length ? "Alle jaren"
 /* volgorde: alle jaren, dan tools voor meerdere jaren, dan per jaar */
 const jaarSleutel = j => !j.length ? 0 : Math.min(...j) * 10 - (j.length > 1 ? 5 : 0);
 
+const tegelKlein = t => `
+      <div class="mini" title="${esc(t.tekst)}">
+        <div class="sym" aria-hidden="true"><svg viewBox="0 0 48 48">${(DEFS + (ICONEN[t.icoon] || "")).replaceAll("PIJL", "pijl-" + t.icoon)}</svg></div>
+        <a class="titel" href="${esc(t.open)}" target="_blank" rel="noopener">${esc(t.titel)}</a>
+        <a class="dl" href="${esc(t.open)}" download="${esc(t.bestand)}" title="Downloaden" aria-label="${esc(t.titel)} downloaden">⤓</a>
+      </div>`;
 const tegel = t => `
       <article class="tool">
         <div class="sym" aria-hidden="true"><svg viewBox="0 0 48 48">${(DEFS + (ICONEN[t.icoon] || "")).replaceAll("PIJL", "pijl-" + t.icoon)}</svg></div>
@@ -583,7 +597,7 @@ function lijstHTML(rid){ return VAKKEN.map(v => {
     });
   if (v.perJaar === false) return `<section style="--c:var(${v.kleur})">
     <h2>${esc(v.naam)}</h2>
-    <div class="grid">${items.map(tegel).join("")}</div>
+    <div class="grid klein">${items.map(tegelKlein).join("")}</div>
   </section>`;
   return `<section style="--c:var(${v.kleur})">
     <h2>${esc(v.naam)}</h2>
