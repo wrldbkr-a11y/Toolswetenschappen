@@ -75,7 +75,7 @@ h3.niv{font-size:1.05rem;margin:1.2rem 0 .2rem}
 <main id="app"></main>
 <footer style="max-width:900px;margin:0 auto;padding:16px 24px 40px;color:#6b7280;font-size:12px">Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></footer>
 <script>
-/* ===== Vul hier de link(s) naar BookWidgets in. Eén link voor alles, of één per groep. ===== */
+/* ===== Vul hier de link(s) naar BookWidgets in: één per groep, of voor één hoofdstuk apart met zijn id (bv. 'krachten': 'https://…'). ===== */
 const BOOKWIDGETS = {
   'alles': '',                 // bv. 'https://www.bookwidgets.com/play/XXXXXX'
   'Chemie 3de jaar': '',
@@ -86,7 +86,9 @@ const BOOKWIDGETS = {
   'Biologie 3de jaar': ''
 };
 const BW_NAAM = {'Chemie 3de jaar':'Remediëring Chemie 3ASO','Fysica 3de jaar':'Remediëring Fysica 3NW','Fysica 4de jaar':'Remediëring Fysica 4NW','Fysica 5de jaar':'Remediëring Fysica 5Wet','Biologie 3de jaar':'Remediëring Biologie 3ASO','Fysica 3ASO':'Remediëring Fysica 3ASO'};
-const bwStappen = (k, moment) => `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
+const bwStappen = (k, moment) => BOOKWIDGETS[k.id]
+  ? `<ol class="bw"><li>Open de BookWidget <b>Remediëring ${e(k.titel)}</b>.</li><li>Kies <b>${moment}</b>.</li><li>Laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`
+  : `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
 /* ============================================================================================ */
 const KAARTEN = /*KAARTEN*/;
 const STRAT = /*STRAT*/;
@@ -115,7 +117,7 @@ function overzicht(){
 
 function kaartNa(k){
   document.title = 'Remediëring – ' + k.titel + ' – na de toets';
-  const bw = BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
+  const bw = BOOKWIDGETS[k.id] || BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
   app.innerHTML = `<a class="terug" href="#">← Alle hoofdstukken</a>
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
@@ -188,7 +190,7 @@ function kaart(k, modus){
   const na = modus === 'na';
   if (na) return kaartNa(k);
   document.title = 'Remediëring – ' + k.titel;
-  const bw = BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
+  const bw = BOOKWIDGETS[k.id] || BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
   const z = ZIN[k.strat] || [];
   app.innerHTML = `<a class="terug" href="#">← Alle hoofdstukken</a>
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
