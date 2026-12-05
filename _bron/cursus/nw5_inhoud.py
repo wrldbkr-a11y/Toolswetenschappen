@@ -193,7 +193,7 @@ C['schakelingen'] = dict(delen=[
    'Reken met <b>ampère</b> en <b>ohm</b>. Een stroom in mA zet je eerst om (÷ 1000).'),
  D('In serie gaat dezelfde stroom door alle weerstanden en verdeelt de spanning zich. Parallel staat dezelfde spanning over elke tak en verdeelt de stroom zich.',
    ('Parallel op 9 V', 'Twee weerstanden van 30 Ω en 60 Ω staan parallel op 9,0 V. Bereken de substitutieweerstand en de totale stroom.',
-    [('Substitutieweerstand', 'R<sub>s</sub> = R₁ · R₂ / (R₁ + R₂) = 30 Ω · 60 Ω / (30 Ω + 60 Ω) = 20 Ω. <i>Waarom kleiner dan 30 Ω?</i> Een extra tak geeft de stroom een extra weg.'),
+    [('Eerst het omgekeerde', '1/R<sub>s</sub> = 1/R₁ + 1/R₂ = 1/(30 Ω) + 1/(60 Ω) = 0,050 1/Ω. <i>Waarom?</i> Bij parallel tel je de omgekeerden op.'), ('Dan omdraaien', 'R<sub>s</sub> = 1 / (0,050 1/Ω) = 20 Ω. <i>Waarom kleiner dan 30 Ω?</i> Een extra tak geeft de stroom een extra weg.'),
      ('Totale stroom', 'I = U / R<sub>s</sub> = 9,0 V / 20 Ω = 0,45 A'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,45 A'),
      ('Controle', 'I₁ = 9,0 V / 30 Ω = 0,30 A en I₂ = 9,0 V / 60 Ω = 0,15 A: samen 0,45 A ✓')]),
    [('Waarom brandt een lamp zwakker als je er een tweede lamp in serie bij zet?', 'De substitutieweerstand wordt groter, dus de stroom kleiner. Elke lamp krijgt maar een deel van de spanning.'),

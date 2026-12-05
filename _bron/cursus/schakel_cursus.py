@@ -83,7 +83,7 @@ d2 = f'''{figuur(f_serie, 'Serieschakeling: de weerstanden staan na elkaar.')}
 {ttabel(['', 'Serie', 'Parallel'], [
   ['stroomsterkte', 'overal <b>dezelfde</b>: I = I₁ = I₂', 'verdeelt zich: <b>I = I₁ + I₂</b>'],
   ['spanning', 'verdeelt zich: <b>U = U₁ + U₂</b>', 'over elke tak <b>dezelfde</b>: U = U₁ = U₂'],
-  ['substitutieweerstand', '<b>R<sub>s</sub> = R₁ + R₂ + …</b>', '<b>1/R<sub>s</sub> = 1/R₁ + 1/R₂ + …</b><br>bij twee: R<sub>s</sub> = R₁ · R₂ / (R₁ + R₂)'],
+  ['substitutieweerstand', '<b>R<sub>s</sub> = R₁ + R₂ + …</b>', '<b>1/R<sub>s</sub> = 1/R₁ + 1/R₂ + …</b><br>Reken eerst 1/R<sub>s</sub> uit. Neem daarna het omgekeerde.'],
   ['let op', 'R<sub>s</sub> is groter dan de grootste weerstand', 'R<sub>s</sub> is kleiner dan de kleinste weerstand'],
   ['verdeling', 'grootste weerstand → grootste deelspanning', 'kleinste weerstand → grootste deelstroom']])}
 {kader('Definitie', '<p>De <b>substitutieweerstand</b> R<sub>s</sub> is de ene weerstand die je in de plaats van een groep weerstanden kan zetten, zonder dat de stroom uit de bron verandert.</p>')}
