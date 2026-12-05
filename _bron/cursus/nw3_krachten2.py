@@ -81,9 +81,9 @@ d3 = NW(a['h4b']) + '''<table style="border-collapse:collapse;margin:8px 0 12px;
 <p><b>Grafieken.</b> F<sub>z</sub> en m zijn <b>recht evenredig</b>: een rechte door de oorsprong. Hetzelfde voor F<sub>z</sub> en g. De massa hangt niet af van g: een horizontale lijn.</p>''' + \
     figuur(fig_graf, 'Links: dubbele massa, dubbele zwaartekracht. Midden: dubbele g, dubbele zwaartekracht. Rechts: de massa blijft gelijk, waar je ook bent.')
 d4 = kader('Definities', '''<p><b>Massa m</b> (kg): hoeveel stof een voorwerp bevat. Ze is overal even groot.</p>
-<p><b>Gewicht F<sub>G</sub></b> (N): de kracht waarmee een voorwerp op zijn steun drukt of aan zijn ophangpunt trekt.</p>
-<p><b>Gewichtloosheid</b>: een voorwerp drukt op geen enkele steun en trekt aan geen ophangpunt: F<sub>G</sub> = 0. De zwaartekracht werkt nog wel.</p>''') + \
-'''<p>Een astronaut in het ISS en een springer op een trampoline in de lucht zijn <b>gewichtloos</b>. Ze vallen samen met alles rond hen: niets drukt op een steun. De zwaartekracht werkt wel: zonder zwaartekracht zou het ISS rechtdoor de ruimte in vliegen.</p>''' + \
+<p><b>Gewicht F<sub>G</sub></b> (N): de kracht waarmee een voorwerp op zijn steun duwt of aan zijn ophangpunt trekt.</p>
+<p><b>Gewichtloosheid</b>: een voorwerp duwt op geen enkele steun en trekt aan geen ophangpunt: F<sub>G</sub> = 0. De zwaartekracht werkt nog wel.</p>''') + \
+'''<p>Een astronaut in het ISS en een springer op een trampoline in de lucht zijn <b>gewichtloos</b>. Ze vallen samen met alles rond hen: niets duwt op een steun. De zwaartekracht werkt wel: zonder zwaartekracht zou het ISS rechtdoor de ruimte in vliegen.</p>''' + \
 LET + 'Op een weegschaal lees je een massa in kg af, maar de weegschaal meet je <b>gewicht</b>: hoe hard je erop drukt. Spring je op de weegschaal, dan geeft ze even meer aan.</div>'
 _h4c = NW(a['h4c'])
 d5 = _h4c[_h4c.index('<p>Een <b>normaalkracht'):]
@@ -125,6 +125,7 @@ d8 = ('<p>Hang je een massa aan een veer, dan rekt de veer uit. De veer trekt te
       + figuur(a['grafiek'](lijnen=a['TWEE']), 'Twee veren: hoe steiler de rechte, hoe groter k, hoe stijver de veer.')
       + tool('krachten.html#ve1', 'Doe de proef zelf in de tool') + tool('krachten.html#ve2', 'Wet van Hooke en grafieken in de tool'))
 
+d4 = d4 + a['KRACHT_WOORDEN']
 delen = [('Rekenen in de fysica', d1), ('Zwaartekracht en zwaarteveld', d2), ('Zwaartekracht, massa en zwaarteveldsterkte', d3), ('Massa, gewicht en gewichtloosheid', d4),
          ('Normaalkracht, zwaartekracht en gewicht', d5), ('Statische en dynamische wrijvingskracht', d6), ('De maximale statische wrijvingskracht', d7), ('Veerkracht', d8)]
 NRS = ['1', '3.1', '3.2', '3.3', '3.4', '5.1', '5.2', '6']
@@ -159,14 +160,14 @@ C = dict(delen=[
    ('In de lift', 'Je staat op een weegschaal in een lift. De kabel breekt (in gedachten!) en de lift valt. Wat toont de weegschaal?',
     [('Massa', 'blijft gelijk: dezelfde hoeveelheid stof.'), ('Zwaartekracht', 'werkt nog: je valt.'),
      ('Gewicht', 'jij en de weegschaal vallen even snel: je drukt er niet meer op. De weegschaal toont 0: gewichtloos.')]),
-   [('Waarom is een astronaut in het ISS gewichtloos, terwijl de zwaartekracht daar nog bijna even groot is?', 'Hij valt samen met het ISS rond de aarde: hij drukt op geen steun. F<sub>G</sub> = 0, F<sub>z</sub> ≠ 0.'),
+   [('Waarom is een astronaut in het ISS gewichtloos, terwijl de zwaartekracht daar nog bijna even groot is?', 'Hij valt samen met het ISS rond de aarde: hij duwt op geen enkele steun. F<sub>G</sub> = 0, F<sub>z</sub> ≠ 0.'),
     ('Wat is het verschil tussen massa en gewicht?', 'Massa: hoeveelheid stof (kg), overal gelijk. Gewicht: kracht op de steun of het ophangpunt (N).')],
    ([('Wat meet een weegschaal echt?', 'je gewicht')], [('Gewicht: eenheid?', 'N', 'kg'), ('Gewichtloos: werkt F<sub>z</sub> nog?', 'ja', 'nee')], [('Waar werkt het gewicht op?', 'op de steun of het ophangpunt')]),
    '"Gewichtloos" betekent <b>niet</b> "geen zwaartekracht". De zwaartekracht werkt nog, je drukt alleen op niets.'),
  D('Ligt een voorwerp op een steun, dan werken er drie verschillende krachten: F_z op het voorwerp, F_N op het voorwerp, en F_G op de steun.',
    ('Een laptop op je knieën', 'Je laptop (2,0 kg) ligt op je knieën. Benoem de drie krachten en zeg waar ze werken.',
-    [(FZ, 'de aarde trekt aan de laptop: op de laptop, in het zwaartepunt, 20 N naar beneden.'), (FN, 'je knieën duwen op de laptop: op de laptop, vanuit het contactvlak, 20 N naar boven.'),
-     (FG, 'de laptop drukt op je knieën: op jou, vanuit het contactvlak, 20 N naar beneden.')]),
+    [(FZ, 'de aarde trekt de laptop naar beneden: op de laptop, in het zwaartepunt, 20 N naar beneden.'), (FN, 'je knieën duwen de laptop omhoog: op de laptop, vanuit het contactvlak, 20 N naar boven.'),
+     (FG, 'de laptop duwt je knieën naar beneden: op jou, vanuit het contactvlak, 20 N naar beneden.')]),
    [('Waarom zijn F<sub>z</sub> en F<sub>G</sub> niet dezelfde kracht, ook al zijn ze even groot?', 'Ze werken op een ander voorwerp en worden door iets anders uitgeoefend: F<sub>z</sub> door de aarde op het voorwerp, F<sub>G</sub> door het voorwerp op de steun.'),
     ('Teken de zwaartekracht, de normaalkracht en het gewicht bij een boek van 1,0 kg dat op tafel ligt (1 hokje ≙ 2,5 N).', 'Elke pijl is 4 hokjes (9,8 N). F<sub>z</sub> in het zwaartepunt naar beneden en F<sub>N</sub> vanuit het contactvlak naar boven, allebei op het boek; F<sub>G</sub> vanuit het contactvlak naar beneden, op de tafel.')],
    ([('Wie oefent F<sub>N</sub> uit?', 'de steun')], [('Op wat werkt F<sub>G</sub>?', 'op de steun', 'op het voorwerp'), ('Waar begint de pijl van F<sub>N</sub>?', 'in het contactvlak, op het voorwerp')], [('Drie krachten bij een boek op tafel?', 'F<sub>z</sub>, F<sub>N</sub>, F<sub>G</sub>')]),
@@ -212,7 +213,7 @@ C = dict(delen=[
  begrip=[('SI-eenheid', 'standaardeenheid: m, kg, s, N'), ('wetenschappelijke notatie', 'a · 10ⁿ met 1 ≤ a < 10'), ('beduidende cijfers', 'cijfers die tonen hoe nauwkeurig je meet'),
          ('zwaartekracht F<sub>z</sub>', 'kracht van een hemellichaam op een voorwerp; F<sub>z</sub> = m · g'), ('zwaarteveld', 'gebied waar de zwaartekracht werkt'), ('zwaarteveldsterkte g', 'zwaartekracht per kg (N/kg)'),
          ('massa m', 'hoeveelheid stof (kg); overal gelijk'), ('gewicht F<sub>G</sub>', 'kracht van het voorwerp op de steun of het ophangpunt (N)'), ('gewichtloosheid', 'F<sub>G</sub> = 0; de zwaartekracht werkt nog'),
-         ('normaalkracht F<sub>N</sub>', 'kracht van de steun op het voorwerp, loodrecht op het contactvlak'), ('statische wrijvingskracht', 'houdt een voorwerp in rust'), ('maximale statische wrijvingskracht', 'F<sub>w,s,max</sub> = μ<sub>s</sub> · F<sub>N</sub>'),
+         ('normaalkracht F<sub>N</sub>', 'kracht van de steun op het voorwerp, loodrecht op het contactvlak'), ('kracht uitoefenen op', 'een kracht geven aan een voorwerp: trekken, duwen of op een andere manier (bv. luchtdeeltjes op een ballon)'), ('statische wrijvingskracht', 'houdt een voorwerp in rust'), ('maximale statische wrijvingskracht', 'F<sub>w,s,max</sub> = μ<sub>s</sub> · F<sub>N</sub>'),
          ('dynamische wrijvingskracht', 'wrijving als het voorwerp schuift; kleiner dan het maximum'), ('statische wrijvingscoëfficiënt μ<sub>s</sub>', 'hangt af van de twee oppervlakken; geen eenheid'),
          ('ABS', 'voorkomt dat de wielen blokkeren'), ('aquaplaning', 'water tussen band en weg: bijna geen wrijving'), ('veerkracht F<sub>v</sub>', 'F<sub>v</sub> = k · Δl'),
          ('veerconstante k', 'N/m; grote k = stijve veer'), ('wet van Hooke', 'F<sub>v</sub> recht evenredig met Δl, zolang de vervorming elastisch is'), ('elasticiteitsgrens', 'daarboven is de vervorming plastisch')])

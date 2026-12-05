@@ -120,7 +120,7 @@ C['gassen'] = dict(delen=[
          ('Gevolg', 'de kracht van binnen is groter dan die van buiten. De ballon zet uit tot binnen en buiten weer in evenwicht zijn.')],
         'De ballon zet uit omdat de luchtdruk buiten kleiner is.', 'Vergelijk binnen en buiten.'),
        ('Uitdaging · Magdeburgse halve bollen', 'Twee metalen halve bollen sluiten een bol met een straal van 20 cm. Je pompt de lucht eruit. Hoe groot is de kracht die nodig is om ze uit elkaar te trekken? Hoeveel kg zou je eraan kunnen hangen?',
-        [('Oppervlakte', 'de lucht duwt op de doorsnede: A = π · r² = π · 0,20² = 0,126 m²'), ('Kracht', 'F = p · A = 101 300 Pa · 0,126 m² = 1,276 · 10⁴ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 3: 1,276 · 10⁴ N ≈ 1,28 · 10⁴ N'), ('Massa', 'm = F / g = 12 700 / 9,81 ≈ 1300 kg')],
+        [('Oppervlakte', 'de lucht oefent een kracht uit op de doorsnede: A = π · r² = π · 0,20² = 0,126 m²'), ('Kracht', 'F = p · A = 101 300 Pa · 0,126 m² = 1,276 · 10⁴ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 3: 1,276 · 10⁴ N ≈ 1,28 · 10⁴ N'), ('Massa', 'm = F / g = 12 700 / 9,81 ≈ 1300 kg')],
         'Ongeveer 1,3 · 10⁴ N: het gewicht van een auto.', None)],
  begrip=[('gasdruk', 'kracht per m² door botsende gasdeeltjes op de wand'), ('luchtdruk (atmosferische druk)', 'druk van de lucht rond de aarde'), ('normdruk p₀', 'gemiddelde luchtdruk op zeeniveau: 1013 hPa ≈ 1 bar'),
          ('barometer', 'meet de luchtdruk'), ('manometer', 'meet de druk van een gas in een vat'), ('bar', '1 bar = 100 000 Pa'),

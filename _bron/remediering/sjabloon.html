@@ -85,6 +85,8 @@ const BOOKWIDGETS = {
   'Fysica 3ASO': '',
   'Biologie 3de jaar': ''
 };
+const BW_NAAM = {'Chemie 3de jaar':'Remediëring Chemie 3ASO','Fysica 3de jaar':'Remediëring Fysica 3NW','Fysica 4de jaar':'Remediëring Fysica 4NW','Fysica 5de jaar':'Remediëring Fysica 5Wet','Biologie 3de jaar':'Remediëring Biologie 3ASO','Fysica 3ASO':'Remediëring Fysica 3ASO'};
+const bwStappen = (k, moment) => `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
 /* ============================================================================================ */
 const KAARTEN = /*KAARTEN*/;
 const STRAT = /*STRAT*/;
@@ -170,7 +172,7 @@ function kaartNa(k){
   <section class="stap"><h2><span class="nr">5</span>Inleveren</h2>
     <p>Neem duidelijke foto's van:</p>
     <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en de 2 oefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
-    <p>Kies in BookWidgets: <b>${e(k.titel)}</b> · <b>na de toets</b>. Laad je foto's op.</p>
+    ${bwStappen(k, 'na de toets')}
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
@@ -243,7 +245,7 @@ function kaart(k, modus){
       <li>je opdracht van deel 1 (${STRAT[k.strat][0].toLowerCase()})</li>
       <li>je oefeningen van deel 2, met de verbetering${na ? '' : ' en de reden van je fouten'} in het groen</li>
     </ul>
-    <p>Kies in BookWidgets: <b>${e(k.titel)}</b> · <b>${na ? 'na de toets' : 'voor de toets'}</b>. Laad je foto's op${na ? '' : ', ten laatste de dag voor de toets'}.</p>
+    ${bwStappen(k, 'voor de toets')}<p>Lever in ten laatste de dag voor de toets.</p>
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 

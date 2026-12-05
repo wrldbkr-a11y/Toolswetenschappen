@@ -79,7 +79,7 @@ section h2 + h3.jaar{margin-top:0}
 .acties a:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
 
 /* Tabs per soort richting */
-.richtingen{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1.75rem; border-bottom:2px solid var(--line)}
+.richtingen{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem; border-bottom:2px solid var(--line)}
 .richtingen button{
   font:inherit; font-weight:700; color:var(--muted); background:none; border:0;
   padding:.65rem 1rem; min-height:44px; cursor:pointer; border-bottom:4px solid transparent; margin-bottom:-2px;
@@ -110,13 +110,11 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
 <main>
   <header>
     <h1>Oefentools wetenschappen</h1>
-    <p>Klik op <strong>Openen</strong> (of op de naam) om een tool te gebruiken. Klik op <strong>Downloaden</strong> (⤓) om de tool op je computer te bewaren. Dan werkt hij ook zonder internet.</p>
   </header>
   <div class="richtingen" role="tablist" aria-label="Soort richting" id="richtingen"></div>
-  <p class="richting-uitleg" id="richting-uitleg"></p>
   <div id="lijst"></div>
   <footer>
-    Een gedownloade tool bewaart je gegevens apart van de online versie. Kies dus één versie en blijf die gebruiken.
+    Met ⤓ download je een tool: dan werkt hij ook zonder internet. Een gedownloade tool bewaart je gegevens apart van de online versie. Kies dus één versie en blijf die gebruiken.
     <p class="credit">Gemaakt door de vakgroep wetenschappen <a href="https://claude.ai/artifact/LLGi7Jy9MQCWYC5PeRbxvV" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;cursor:default">·</a> Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></p>
   </footer>
 </main>
@@ -581,7 +579,7 @@ const tegel = t => `
 function toon(rid){
   const r = RICHTINGEN.find(x => x.id === rid) || RICHTINGEN[0];
   document.querySelectorAll("#richtingen button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === r.id));
-  document.getElementById("richting-uitleg").textContent = r.uitleg;
+
   document.getElementById("lijst").innerHTML = lijstHTML(r.id);
 }
 document.getElementById("richtingen").innerHTML = RICHTINGEN.map(r =>

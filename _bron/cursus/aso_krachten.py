@@ -114,8 +114,13 @@ h4b = kader('Ken dit · Zwaartekracht berekenen', '''<p class="formule">F<sub>z<
 '''<p><b>Voorbeeld.</b> Een leerling heeft een massa van 55 kg. F<sub>z</sub> = m · g = 55 kg · 9,81 N/kg = <b>540 N</b>. Op de maan: 55 kg · 1,62 N/kg = 89 N.</p>''' + \
 tool('krachten-3aso.html#zw2', 'Vergelijk de zwaartekracht op andere hemellichamen')
 
+KRACHT_WOORDEN = kader('Ken dit · Een kracht in woorden', '''<p>Zeg altijd: <b>wie</b> oefent een kracht uit op <b>wat</b>, en in welke <b>richting</b>.</p>
+<ul><li><b>trekken</b>: de aarde <b>trekt</b> de laptop <b>naar beneden</b> (zwaartekracht). Een uitgerekte veer trekt aan het blok.</li>
+<li><b>duwen</b>: je knieën <b>duwen</b> de laptop <b>omhoog</b> (normaalkracht). De laptop duwt je knieën naar beneden (gewicht).</li>
+<li>Gaat het niet om trekken of duwen? Zeg dan: de luchtdeeltjes <b>oefenen een kracht uit op</b> de ballon.</li></ul>
+<p>Zeg niet "drukt op": <b>druk</b> is iets anders dan kracht.</p>''')
 h4c = kader('Ken dit · Massa en gewicht', '''<p><b>Massa m</b> (kg): hoeveel stof een voorwerp bevat. Ze is overal even groot, ook op de maan.</p>
-<p><b>Gewicht F<sub>G</sub></b> (N): de kracht waarmee een voorwerp op zijn steun drukt of aan zijn ophangpunt trekt. Een voorwerp zonder steun (een duiker in de lucht, een astronaut in het ISS) is <b>gewichtloos</b>.</p>''') + \
+<p><b>Gewicht F<sub>G</sub></b> (N): de kracht waarmee een voorwerp op zijn steun duwt of aan zijn ophangpunt trekt. Een voorwerp zonder steun (een duiker in de lucht, een astronaut in het ISS) is <b>gewichtloos</b>.</p>''') + \
 '''<p>Een <b>normaalkracht F<sub>N</sub></b> is de kracht die een steun loodrecht uitoefent op een voorwerp. Een boek op een tafel: de tafel duwt het boek omhoog.</p>''' + \
 figuur(fig_boek, 'Een boek op een tafel: drie even grote, maar verschillende krachten.') + \
 '''<table style="border-collapse:collapse;margin:8px 0 12px;font-size:15px" cellpadding="5" border="1" bordercolor="#cbd5e1"><tr><th>kracht</th><th>uitgeoefend door</th><th>werkt op</th><th>aangrijpingspunt</th></tr>
@@ -236,7 +241,7 @@ _O = [
  oef('opl_9', 9, 'Omvormen', 'a) Op aarde werkt een zwaartekracht van 196 N op een kind. Bereken zijn massa. b) Op Mars werkt op een massa van 10 kg een zwaartekracht van 37 N. Bereken g op Mars.',
      [('a', 'm = F<sub>z</sub> / g = 196 N / 9,81 N/kg = 20 kg'), ('b', 'g = F<sub>z</sub> / m = 37 N / 10 kg = 3,7 N/kg')], 'a) 20 kg · b) 3,7 N/kg'),
  oef('opl_10', 10, 'Massa, zwaartekracht of gewicht?', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>Op de maan is je massa kleiner.</li><li>Een astronaut in het ISS is gewichtloos.</li><li>Gewicht meet je in kg.</li><li>Het gewicht van een boek werkt op de tafel.</li></ol>',
-     [('a', 'Fout: je massa blijft gelijk, de zwaartekracht is kleiner.'), ('b', 'Juist: hij drukt op geen steun.'), ('c', 'Fout: gewicht is een kracht, in N.'), ('d', 'Juist.')], 'b en d zijn juist.'),
+     [('a', 'Fout: je massa blijft gelijk, de zwaartekracht is kleiner.'), ('b', 'Juist: hij duwt op geen enkele steun.'), ('c', 'Fout: gewicht is een kracht, in N.'), ('d', 'Juist.')], 'b en d zijn juist.'),
  oef('opl_11', 11, 'Drie krachten', 'Een fles water (1,5 kg) staat op een tafel. Geef voor F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub>: door wie, op wat, en de grootte.',
      [('F<sub>z</sub>', 'door de aarde, op de fles: 1,5 · 9,81 = 15 N'), ('F<sub>N</sub>', 'door de tafel, op de fles: 15 N omhoog'), ('F<sub>G</sub>', 'door de fles, op de tafel: 15 N omlaag')], 'Alle drie 15 N, maar drie verschillende krachten.'),
  t_boek, t_lamp,
@@ -284,7 +289,7 @@ samenv = kader('Samenvatting', '''<p><b>SI-eenheden</b>: m, kg, s, N. Wetenschap
 
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_wisbord.py', encoding='utf-8').read())
 h1 = EDI_CSS + WB['h1'] + h1; h2a = WB['h2a'] + h2a; h2b = WB['h2b'] + h2b; h3a = WB['h3a'] + h3a; h3b = WB['h3b'] + h3b; h3c = WB['h3c'] + h3c
-h4a = WB['h4a'] + h4a; h4b = WB['h4b'] + h4b; h4c = WB['h4c'] + h4c
+h4a = WB['h4a'] + h4a; h4b = WB['h4b'] + h4b; h4c = WB['h4c'] + h4c + KRACHT_WOORDEN
 delen = [('Rekenen in de fysica', h1), ('Effect van een kracht', h2a), ('Een kracht is een vector', h2b),
          ('De bewegingstoestand en de snelheidsvector', h3a), ('Traagheid', h3b), ('Resulterende kracht en beweging', h3c),
          ('Zwaartekracht en zwaarteveld', h4a), ('Zwaartekracht berekenen', h4b), ('Massa, gewicht en normaalkracht', h4c), ('Veerkracht', h5)]
