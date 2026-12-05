@@ -13,7 +13,10 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Alles in het Nederlands. Meertalige leerlingen in Brussel, vaak zwak in het Nederlands.
 - Korte zinnen, gewone woorden. Voorbeelden uit hun leefwereld (Brussel, school, sport, keuken).
 - In een vraag staat de volledige naam van een grootheid, geen symbool ("Bereken de veerconstante", niet "Bereken k"). In uitleg, formules en oplossingen mogen symbolen.
+- Correct Nederlands is cruciaal ("Hoeveel elektronen zijn dat", niet "is dat"). Let op verwarrende woorden voor taalzwakke leerlingen.
+- Vaste woorden: grenshoek (niet kritische hoek), middenstof (niet medium), lesonderwerp ≠ lesdoel ("Ik kan …") ≠ leerplandoel (LPD-code).
 - Een begrippenlijst achteraan elk hoofdstuk.
+- Voorbeelden uit Brussel zijn welkom als ze herkenbaar zijn (Jubelpark, Flageyplein, tram, metro), maar geen geforceerde voorbeelden zonder meerwaarde.
 - Nooit auteursrechtelijk beschermde afbeeldingen. Zelf tekenen; een vrije licentie (bv. Wikimedia) mag, met bronvermelding.
 
 ## 3. Richtingen en leerplannen
@@ -21,7 +24,15 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Andere richtingen (3ASO): leerplan II-Nat'-d, volgens het leerstofoverzicht en de lesdoelen van 3ASO. Respecteer de beheersingsniveaus. Geen NW-leerstof (geen optica, wrijving enkel als concept, geen veldkracht, geen oppervlakte onder v(t), geen versnellen of vertragen in x(t), geen resulterende kracht laten tekenen).
 - Toets alles af aan de lesdoelen van de juiste richting. Op de startpagina staan de tools per richting (tabs), per jaar en per thema/hoofdstuk, elk met een eigen icoon.
 
-## 4. Vakwoorden
+## 4. Vormgeving
+- Een rustig, zacht en goed leesbaar lettertype, zonder extra woordafstand.
+- Weinig kleuren, niet te veel naast elkaar of door elkaar. Markeringen mogen niet alleen op kleur steunen (afdrukken mogelijk in zwart-wit).
+- Thema- en hoofdstuknummers volgen het leerstofoverzicht (bv. Thema 2, 4.1), in de volgorde waarin het gegeven wordt.
+- Hoofdstukiconen binnen één cursus lijken niet te veel op elkaar. Geen zelfgetekende illustraties van lage kwaliteit: liever sober (kleurband + icoon).
+- Werkbladen bij een tool gebruiken exact dezelfde namen als de tool.
+- Geen verwijzingen naar het handboek. Geen verwijzingen naar het 6de jaar.
+
+## 5. Vakwoorden (algemeen)
 - Krachten: de pijl begint op het voorwerp waarop de kracht werkt, in het aangrijpingspunt. F_z in het zwaartepunt. F_G = gewicht, op de steun of het ophangpunt. F_N vanuit het contactvlak op het voorwerp.
 - Krachten neutraal beschrijven: "X oefent een kracht uit op Y". De leerling besluit zelf de richting en de zin. Nooit "drukt op", "duwt omhoog".
 - Druk is geen kracht.
@@ -29,16 +40,17 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Vectorteken boven het symbool bij een pijl in een tekening; geen pijltje als er een grootte bij staat (F₁ = 60 N).
 - Veer: grote k = stijve veer. k = 50 N/m: 50 N nodig voor 1 m uitrekking.
 - Optica: hoeken zijn hoofdletters met een hoedje: Î (inval), R̂ (weerkaatsing), B̂ (breking), Ĝ (grens). Stralen kleine letters, punten hoofdletters.
-- Elektriciteit: "substitutieweerstand".
-- Biologie: "synaptische spleet"; bladweefsels: dekweefsel en vulweefsel.
+- Elektrische lading altijd met hoofdletter Q (ook de proeflading).
 
-## 5. Rekenen
+## 6. Rekenen
 - Elke berekening met eenheden. Laatste stap: "Afronden".
 - Eenheden omzetten: vervang het voorvoegsel door de macht van 10 (2,4 km = 2,4 · 10³ m). Massa naar kg in twee stappen (mg → g → kg).
+- Omgevormde formules met een horizontale breukstreep, niet met een schuine streep. Formules naast elkaar met duidelijke ruimte.
+- In redeneeroefeningen zijn eenheden en afronden niet verplicht.
 - Omvormen: 3de jaar alleen het kruisproduct. Vanaf het 4de jaar ook formules met een plus (eerst de plus weg).
 - Het boekje "Rekenen en redeneren" is de bijlage; de cursus verwijst ernaar met 🧮.
 
-## 6. Tekeningen
+## 7. Tekeningen
 - Biologische tekeningen organisch en realistisch: delen sluiten vloeiend aan, geen staafjes en bolletjes.
 - Mensen vloeiend en divers (bv. één van twee met een donkere huidskleur). Vingers met een nagel.
 - Labo-materiaal herkenbaar (maatcilinder met gesloten bodem, pipet met een punt). Voorwerpen echt (een potlood met de punt exact in het punt).
@@ -46,12 +58,44 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Resulterende kracht: de componenten zijn getekend, de leerling tekent F_r (niet in 3ASO).
 - Tekenoefening: een kracht is minstens 3 à 4 hokjes lang. Ruitjes met een schaal (1 hokje ≙ … N).
 - x(t) in 3ASO: rechte stukken met knikken.
-- Elektronenconfiguratie: schillen en kern zijn voorgetekend; de leerling tekent de elektronen.
 - Wat leerlingen zelf moeten kunnen tekenen, oefenen ze zelf: geef enkel de basis (bv. de weg bij een fata morgana) en genoeg plaats.
+- Warmte: drie kleine horizontale golflijntjes (geen pijl, geen wifi-boogjes).
+- Positieve ladingen gelijk verspreid over het voorwerp, nooit allemaal aan één kant.
+- De eerste oefening kopieert de figuur uit de theorie niet. Af en toe een gespiegelde versie is welkom.
 - Tekenen om te leren (dual coding): "een schets is genoeg" als het niet op de toets komt.
 
-## 7. De cursus
-- Een ingevulde naslag, geen invulboek. Grafieken worden gegeven om af te lezen. Krachten tekenen doen leerlingen wel.
+## 8. Fysica
+- Krachten samenstellen en ontbinden: alle krachten vanuit hetzelfde aangrijpingspunt. Bij ontbinden staan de gegeven richtingen als stippellijnen (tool én werkblad).
+- 3NW krachten: samenstellen van 3 krachten is uitbreiding; ontbinden met sinus/cosinus alleen als uitdaging. F_z = m · g is in hoofdstuk 2 (krachten) nog niet gekend.
+- 3ASO: de resulterende kracht is gegeven; de leerling tekent de snelheid even later (langer, korter, even lang) en zegt sneller, trager of even snel. 3NW: eerst F_r tekenen, dan de snelheid even later.
+- Traagheid uitleggen in 4 stappen: vóór, verandering, traagheid, gevolg.
+- Hefbomen: "uitgeoefende kracht", niet "macht".
+- Arbeid: W = F · Δx.
+- Behoud van energie (4NW): de energiebalans als wipplank. Rekenen vanuit E_begin = E_eind, dan invullen (geen tabel).
+- Lenzen: symbolische lens (lijn met twee pijlpunten). Alle stralen uit één punt van het voorwerp komen samen in hetzelfde beeldpunt. Constructies vertrekken van de top van de voorwerppijl; in de theorie een lege opstelling op ruitjes, samen te construeren. Onder elke constructie: grootte, aard, stand en toepassing.
+- Grenshoek: de leerling tekent Ĝ en vergelijkt Î met Ĝ.
+- Optica en spiegels: echte voorwerpen (een potlood met de punt exact in het punt).
+- 4NW: thema's in lesvolgorde: 1 Druk, 2 Energie en vermogen, 3 Warmte en gassen, 4 Elektriciteit.
+- Verklaren met de ladder: waarneming → deeltjes → druk → krachten → besluit. "Van pijlen naar zinnen" als leerlijn van het 3de tot het 5de jaar.
+
+## 6c. Chemie
+- Schillenmodel (Bohr): de kern en de schillen zijn voorgetekend als leerlingen een configuratie tekenen; zij tekenen alleen de elektronen.
+- Verdeling van de elektronen op een schil: op de K-schil staan de 2 elektronen samen bovenaan. Op de andere schillen één per één: boven, rechts, onder, links, en dan opnieuw in dezelfde volgorde (paren). Zo zijn ze over de hele schil gespreid en is er maar één juiste tekening.
+- 3de jaar: schillen alleen voor de eerste 18 elementen (K max 2, L max 8, M max 8). Notatie 2/8/1. Valentie-elektronen gekleurd.
+- Atoommodellen historisch juist: Rutherford zonder banen (kleine positieve kern, lege ruimte); ellipsbanen horen bij Sommerfeld.
+- PSE: het volledige PSE (alle elementen, liggend op één blad), groepsnummers in Romeinse cijfers bovenaan, periodenummers ernaast. Massagetallen als gehele getallen (neutronen = A − Z). Categorieën: metalen, niet-metalen, edelgassen (geen halfmetalen). Waterstof is een niet-metaal.
+- Eén PSE in kleur voor de leerlingen. Voor de leerkracht ook een blind PSE voor toetsen (Z, symbool, EN-waarde, massagetal, Romeinse groepsnummers; geen namen en geen kleuren).
+- Gevarensymbolen: de officiële GHS-pictogrammen, geen zelfgetekende.
+- Stofklassen: "ternaire zuren" en "ternaire zouten" (niet oxozuren). Vaste mengsels: "grof mengsel". Uitdampen in een "bekerglas" (geen verdampschaal).
+- Ionbinding in een tabel: de ionverhouding als twee aparte getallen, onder elk element. Leerlingen typen het aantal protonen zelf.
+
+## 6d. Biologie
+- "Synaptische spleet" (niet "synapsspleet"). De blaasjes met neurotransmitter zitten in het eindknopje.
+- Bladweefsels: dekweefsel (niet epidermis), vulweefsel (niet parenchym), waslaagje (niet cuticula), intercellulaire ruimte (niet "luchtholtes").
+- Organen en weefsels realistisch getekend (zie Tekeningen). Leerlingen moeten een orgaan meestal niet zelf kunnen tekenen: "een schets is genoeg".
+
+## 9. De cursus
+- Een ingevulde naslag, geen invulboek. Eerst voorkennis, dan de lesdoelen. Grafieken worden gegeven om af te lezen. Krachten tekenen doen leerlingen wel.
 - Per deel, altijd in deze volgorde:
   1. Het idee: 1 à 2 zinnen, vóór de figuur.
   2. Ken dit (groen): definities, formules.
@@ -62,19 +106,23 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Denkstappen als leerlijn: volledig waar nieuw, daarna een korte geheugensteun, later niets meer.
 - Oefenreeks per hoofdstuk: 4 à 6 oefeningen, minstens 2 tekenoefeningen. Daarna een gemengde reeks en uitdagingen (DOK 3) met één kader "Zo pak je een uitdaging aan". Tips bouwen af; bij de laatste geen tip.
 - Oplossingen staan alleen online; de leerkracht geeft ze vrij. De Word-versie voor leerlingen heeft geen oplossingen.
+- "Weet je nog?": niet te makkelijk, belangrijk voor wat volgt, af en toe over een ander onderwerp. Geen vals gevoel van beheersen.
+- Test jezelf toetst echt naar het lesdoel en het leerplandoel.
+- Het Cornell-schema bouwt de leerkracht op het bord; het staat niet in de leerlingencursus.
 - Leerkrachtversie: per deel alleen wisbordvragen (start, tijdens, einde) met antwoord en typische fout. Geen lesverloop.
-- Word-versie: vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
+- Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
-## 8. De tools
+## 10. De tools
 - Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar. Het leerplandoel staat klein, voor de leerkracht.
 - Voorkennis en "Weet je nog?" (3 vragen uit vorige lessen).
 - Oefeningen zijn openklapbaar, met titel en score.
+- Feedback bij typische fouten is specifiek (bv. "nitraat is NO₃, niet NO₄"; "de totale lading moet 0 zijn").
 - Meerkeuze: eerst zelf denken, de keuzes verschijnen pas na een klik. Geen hints in de opties.
 - "Duid aan" op figuren uit de les.
 - Per lesdoel "Zonder hulp": een opdracht op papier, daarna het model en zelfbeoordeling (juist, bijna, nog niet). Het vinkje komt pas als de oefeningen goed gaan én de opdracht zonder hulp lukt.
 - Figuren niet te groot. Interne links openen in hetzelfde tabblad; externe links in een nieuw tabblad.
 
-## 9. Wat een collega aanlevert voor een nieuw vak of jaar
+## 11. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).
 - Per hoofdstuk de lesdoelen in leerlingentaal, met het leerplandoel erbij.
 - Per hoofdstuk: de typische fouten, 1 à 2 voorbeelden uit de leefwereld, wat leerlingen zelf moeten kunnen tekenen of berekenen.
