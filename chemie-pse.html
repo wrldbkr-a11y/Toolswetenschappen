@@ -457,7 +457,7 @@ function regel(label, s, zk){
   const st = !s ? 'nog niet' : s.klaar ? `${s.juist}/${s.totaal}` : (s.juist ? `${s.juist}/${s.totaal} …` : 'nog niet');
   const zhtxt = !z ? '' : zs === 'ja' ? ' · zonder hulp ✓' : zs ? ' · zonder hulp: nog oefenen' : ' · zonder hulp: nog doen';
   const box = !z ? '' : `<details class="zh"><summary>✎ Zonder hulp: kan ik het zelf?</summary>
-    <p class="zh-op"><b>Op papier, cursus dicht.</b> ${z.opdracht}</p>
+    <p class="zh-op"><b>Op papier, cursus dicht.</b> ${z.opdracht}${/[Tt]eken/.test(z.opdracht) ? ' <i>Een schets is genoeg: een tekening met woorden onthoud je beter dan alleen woorden.</i>' : ''}</p>
     <button type="button" class="knop zh-toon">Toon het model</button>
     <div class="zh-model" hidden>${z.model}<p class="zh-vr"><b>Vergelijk met je eigen antwoord.</b> Hoe ging het?</p>
     <div class="opties"><button type="button" data-zhk="${zk}" data-v="ja">✓ Juist</button><button type="button" data-zhk="${zk}" data-v="bijna">Bijna</button><button type="button" data-zhk="${zk}" data-v="nee">Nog niet</button></div></div></details>`;

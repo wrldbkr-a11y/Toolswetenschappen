@@ -8,7 +8,7 @@ STRAT = {
  'spreiden':('Spreiden', 'Leer in korte stukken, op meerdere dagen.'),
  'toets':   ('Toets jezelf', 'Cursus dicht. Schrijf op wat je nog weet. Kijk dan na.'),
  'redenering': ('Leg de redenering uit', 'Zeg in eigen woorden waarom en hoe.'),
- 'schema':  ('Schema of tekening', 'Zet de leerstof om in een tekening of schema met woorden erbij.'),
+ 'schema':  ('Schema of tekening', 'Zet de leerstof om in een tekening of schema met woorden erbij. Een schets is genoeg: je moet niet mooi tekenen. Maar een tekening met woorden onthoud je beter dan alleen woorden.'),
  'elkaar':  ('Oefen door elkaar', 'Maak oefeningen van verschillende soorten door elkaar.'),
 }
 ZIN = {
