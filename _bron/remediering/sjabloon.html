@@ -23,6 +23,9 @@ h1{font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.15;margin:.2rem 0 .5rem}
 .knoppen a{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:.75rem .9rem;text-decoration:none;color:var(--ink);font-weight:700;min-height:44px}
 .knoppen a:hover{border-color:var(--c)}
 .knoppen .plaats{display:block;font-size:.72rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em;margin-bottom:.15rem}
+.foutentabel{border-collapse:collapse;margin:.4rem 0 .6rem;min-width:60%}.foutentabel th,.foutentabel td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left}.foutentabel td{color:var(--muted)}
+.soorten{list-style:none;padding-left:0}.soorten li{margin:.25rem 0}
+.vb-plan{background:#f3f4f6;border-radius:8px;padding:.7rem .9rem;margin-top:.6rem}
 /* kaart */
 .stap{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;margin:1rem 0}
 .stap h2{font-size:1.15rem;margin:0 0 .5rem;display:flex;gap:.6rem;align-items:baseline}
@@ -102,14 +105,86 @@ function overzicht(){
   const groepen = [...new Set(KAARTEN.map(k => k.groep))];
   app.innerHTML = `<h1>Remediëring</h1>
   <p class="sub">Kies het hoofdstuk. Daarna kies je:</p>
-  <div class="keuze"><div><b>📅 Voor de toets</b><br>Je bereidt je voor in 2 korte stukken en levert je voorbereiding in.</div><div><b>🔁 Na de toets</b><br>Je had een lage score. Je leert uit je fouten en levert je werk in.</div></div>
+  <div class="keuze"><div><b>📅 Voor de toets</b><br>Je bereidt je voor in 2 korte stukken en levert je voorbereiding in.</div><div><b>🔁 Na de toets</b><br>Je had een lage score. Je zoekt uit waar het misging en waarom, je herstelt dat, en je maakt een plan voor de volgende toets.</div></div>
   ${groepen.map(g => `<div class="groep" style="--c:${KLEUR(g)}"><h2>${g}</h2><div class="knoppen">${
     KAARTEN.filter(k => k.groep === g).map(k => `<a href="#${k.id}/voor">${k.plaats ? `<small class="plaats">${e(k.plaats)}</small>` : ''}${e(k.titel)}</a>`).join('')}</div></div>`).join('')}`;
   window.scrollTo(0, 0);
 }
 
+function kaartNa(k){
+  document.title = 'Remediëring – ' + k.titel + ' – na de toets';
+  const bw = BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
+  app.innerHTML = `<a class="terug" href="#">← Alle hoofdstukken</a>
+  <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
+  <h1>${e(k.titel)}</h1>
+  <div class="modus"><a href="#${k.id}/voor">📅 Voor de toets</a><a href="#${k.id}/na" class="aan">🔁 Na de toets</a></div>
+  <p class="sub" style="margin-top:.8rem">Je had een lage score. Nu leer je <b>uit je toets</b>: waar ging het mis, waarom, en wat doe je de volgende keer anders? Je werkt op papier, in 4 stappen, samen ongeveer een uur. Neem je verbeterde toets en je cursus erbij.</p>
+
+  <section class="stap"><h2><span class="nr">1</span>Foutenanalyse <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 15 minuten</span></h2>
+    <p>Dit zijn de doelen van dit hoofdstuk:</p>
+    <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
+    <p>Maak deze tabel op je blad. Schrijf <b>één rij per vraag waarop je punten verloor</b>.</p>
+    <table class="foutentabel"><tr><th>vraag</th><th>welk doel? (nummer)</th><th>soort fout (A, B, C of D)</th></tr><tr><td>bv. 3</td><td>2</td><td>C</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+    <ul class="soorten">
+      <li><b>A</b> · Ik kende de leerstof niet.</li>
+      <li><b>B</b> · Ik begreep de vraag niet: een woord, of wat er gevraagd werd.</li>
+      <li><b>C</b> · Ik kende het, maar maakte een fout in de redenering, de berekening of de tekening.</li>
+      <li><b>D</b> · Slordig of te weinig tijd.</li></ul>
+    <p>Tel daarna: <b>welke letter komt het meest voor?</b> Daar ligt je grootste werkpunt.</p>
+  </section>
+
+  <section class="stap"><h2><span class="nr">2</span>Waar ligt het aan? <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 5 minuten</span></h2>
+    <p>Denk terug aan hoe je voor deze toets geleerd hebt. Schrijf op je blad welke zinnen bij jou passen:</p>
+    <ul class="check">
+      <li>Ik heb alleen gelezen. Ik heb niet zelf opgeschreven wat ik nog wist.</li>
+      <li>Ik heb de oefeningen gemaakt met de cursus open.</li>
+      <li>Ik ben pas de avond voor de toets begonnen.</li>
+      <li>Ik kende de woorden niet goed.</li>
+      <li>Ik heb de denkstappen of het stappenplan niet gevolgd.</li>
+      <li>Ik heb de vraag niet goed gelezen.</li>
+      <li>Iets anders: …</li></ul>
+    <div class="zin"><b>Zinsbouwer</b>Mijn grootste probleem was … · Dat komt doordat …</div>
+  </section>
+
+  <section class="stap"><h2><span class="nr">3</span>Herstellen <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 25 minuten</span></h2>
+    <p>Doe <b>alleen</b> wat past bij de letters uit je tabel.</p>
+    <div class="blok"><p><b>A · Leerstof niet gekend.</b> Leer dat doel opnieuw. ${sNaam(k.strat)} ${e(k.opdr)}</p>
+      <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div></div>
+    <div class="blok"><p><b>B · Vraag niet begrepen.</b> Schrijf de vraag over. Onderstreep de woorden die je niet kende en zoek ze op in de begrippenlijst achteraan in de cursus. Schrijf de vraag daarna in je eigen woorden: <i>"Ze vragen eigenlijk …"</i>. Beantwoord ze dan opnieuw.</p></div>
+    <div class="blok"><p><b>C · Fout in de redenering, berekening of tekening.</b> Maak de vraag opnieuw, stap voor stap, met het stappenplan of de denkstappen uit de cursus. Schrijf bij elke stap <i>waarom</i>. Zet een kruisje bij de stap waar het de eerste keer misliep.</p></div>
+    <div class="blok"><p><b>D · Slordig of te weinig tijd.</b> Maak de vraag opnieuw. Schrijf één controleregel op die je de volgende keer gebruikt, bv. <i>"Ik kijk de eenheid na."</i> of <i>"Ik lees alle deelvragen."</i></p></div>
+    <p>Test daarna of het nu lukt: maak <b>met je cursus dicht</b> oefening ${k.oef.slice(0, 2).map(([n]) => n).join(' en ')} uit de cursus. Kijk na met de oplossingen en verbeter in het groen.</p>
+    <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
+  </section>
+
+  <section class="stap"><h2><span class="nr">4</span>Mijn plan voor de volgende toets en het proefwerk <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 10 minuten</span></h2>
+    <p>"Ik ga meer studeren" is geen plan. Schrijf precies op <b>wat</b>, <b>wanneer</b> en <b>hoe je weet dat je het kan</b>. Werk deze zinnen af:</p>
+    <ol class="plan">
+      <li>Voor het proefwerk oefen ik doel … door … <span class="wat">(kies: toets jezelf · schema of tekening · leg de redenering uit · oefen door elkaar)</span></li>
+      <li>Ik doe dat op … en op … <span class="wat">(minstens twee dagen, niet de avond ervoor)</span></li>
+      <li>Ik weet dat ik het kan als ik … zonder cursus kan.</li>
+      <li>Tijdens de toets doe ik dit anders: …</li></ol>
+    <div class="vb-plan"><b>Voorbeeld</b><br>Voor het proefwerk oefen ik doel 2 door de oefeningen opnieuw te maken met mijn cursus dicht. Ik doe dat op maandag en op donderdag. Ik weet dat ik het kan als ik oefening 5 zonder cursus juist heb. Tijdens de toets schrijf ik bij elke berekening eerst de formule en daarna de eenheid.</div>
+  </section>
+
+  <section class="stap"><h2><span class="nr">5</span>Inleveren</h2>
+    <p>Neem duidelijke foto's van:</p>
+    <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en de 2 oefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
+    <p>Kies in BookWidgets: <b>${e(k.titel)}</b> · <b>na de toets</b>. Laad je foto's op.</p>
+    <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
+  </section>
+
+  <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (na de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
+  document.getElementById('kopieer').onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#' + k.id + '/na'); document.getElementById('ok').hidden = false; }
+    catch (x) { prompt('Kopieer deze link:', location.href); }
+  };
+  window.scrollTo(0, 0);
+}
+
 function kaart(k, modus){
   const na = modus === 'na';
+  if (na) return kaartNa(k);
   document.title = 'Remediëring – ' + k.titel;
   const bw = BOOKWIDGETS[k.groep] || BOOKWIDGETS['alles'];
   const z = ZIN[k.strat] || [];
