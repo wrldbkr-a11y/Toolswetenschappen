@@ -120,8 +120,12 @@ def plaatsen():
             if not nr: continue
             for li in re.findall(r'<li>(.*?)</li>', th, re.S):
                 h = re.search(r'class="hnr">([^<]*)<', li); a = re.search(r'href="(cursus-[^"#]+)', li)
-                if h and a: M.setdefault(a.group(1), f'{nr.group(1)} · {h.group(1)}')
-    return M
+                if h and a: M.setdefault(a.group(1), [nr.group(1), []])[1].append(h.group(1)) if M.get(a.group(1), [nr.group(1)])[0] == nr.group(1) else None
+    def lbl(t, hs):   # H2 + H3 -> H2–3 (één cursuspagina kan meerdere hoofdstukken dekken)
+        hs = list(dict.fromkeys(hs)); n = [x[1:] for x in hs]
+        opeen = all(x.isdigit() for x in n) and [int(x) for x in n] == list(range(int(n[0]), int(n[0]) + len(n)))
+        return f'{t} · {hs[0]}' if len(hs) == 1 else f'{t} · H{n[0]}–{n[-1]}' if opeen else f'{t} · ' + ', '.join(hs)
+    return {k: lbl(t, hs) for k, (t, hs) in M.items()}
 PLAATS = plaatsen()
 
 def doelen_van(cursus):
