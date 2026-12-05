@@ -2,6 +2,17 @@ const fs = require('fs');
 const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
   AlignmentType, LevelFormat, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation } = require('docx');
 
+/* naam van elke tool zoals op de tegel van Leerplek wetenschappen (uit index.html) */
+const TOOLNAAM = (() => { const m = {}; try {
+  const idx = fs.readFileSync('/home/claude/toolswetenschappen/index.html', 'utf8');
+  for (const blok of idx.split('{ vak:')) { const t = blok.match(/titel:"([^"]+)"/), o = blok.match(/open:"([^"]+)"/); if (!t || !o) continue;
+    const naam = t[1].replace(/\\u00AD/g, ''), f = o[1].split('#')[0];
+    if (!m[o[1]]) m[o[1]] = naam; if (!m[f]) m[f] = naam; }
+} catch (e) {} return m; })();
+const toolNaam = href => { const h = (href || '').split('/').pop(); if (TOOLNAAM[h]) return TOOLNAAM[h];
+  const [f, a] = h.split('#'); if (a) { const k = Object.keys(TOOLNAAM).find(x => x.startsWith(f + '#' + a[0])); if (k) return TOOLNAAM[k]; }
+  return TOOLNAAM[f] || ''; };
+
 const D = JSON.parse(fs.readFileSync('/home/claude/word/data/cursus.json'));
 const UIT = process.argv[2] || '/home/claude/word/Cursus_Elektrostatica_5Wet.docx';
 const META = Object.assign({ boven: 'FYSICA 5DE JAAR · THEMA 1', titel: 'Elektrostatica', sub: 'Ladingen · Krachten tussen ladingen · Elektrisch veld · Potentiaal', maker: 'Fysica 5de jaar',
@@ -83,7 +94,7 @@ function blokken(items, ctx) {
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
         out.push(new Paragraph({ keepNext: kijkNa, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
         break; }
-      case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] })] })); break;
+      case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] }), ...(toolNaam(it.href) ? [new TextRun({ text: ` · op Leerplek wetenschappen: tool «${toolNaam(it.href)}»`, font: SANS, size: 19, color: DIM })] : [])] })); break;
       case 'vgl': out.push(new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], spacing: { before: 120, after: 160 },
         children: [new TextRun({ text: '\t', font: SERIF }), ...runs(it.runs, { size: 26 }), new TextRun({ text: '\t' + it.n, font: SERIF, color: DIM })] })); break;
       case 'def': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: it.wet ? '8A2B2B' : NAVY, size: 20 })] }), ...blokken(it.body, ctx)],
@@ -143,6 +154,11 @@ if (J) {
     ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, kijkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
     ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
   kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
+  { const qr = require('path').join(__dirname, 'qr_leerplek.png');
+    if (fs.existsSync(qr)) {
+      kids.push(new Paragraph({ spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(qr), transformation: { width: 110, height: 110 }, altText: { title: 'QR-code', description: 'QR-code naar Leerplek wetenschappen', name: 'qr' } })] }));
+      kids.push(tekst('Scan de code of ga naar wrldbkr-a11y.github.io/Toolswetenschappen. Zie je in de cursus \u25B6 Oefen in de tool …? Kies op Leerplek wetenschappen je richting en je jaar. Klik dan op de tool met die naam. De online cursus heeft dezelfde leerstof als deze papieren cursus: niets meer, niets minder.', { size: 20 }));
+    } }
   kids.push(kopZW('Zo is elk deel opgebouwd'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
     ['Het idee', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'],
