@@ -51,7 +51,7 @@ t.write_text(s, encoding='utf-8')
 print('blad2d ingebouwd')
 # samenvattende tekening: vatenstelsel van wortel tot blad (in de samenvatting van het hoofdstuk)
 f = R / 'cursus-waterhuishouding-planten.html'; s = f.read_text(encoding='utf-8')
-FIG = ('<figure class="figuur" id="fig-vatenstelsel"><img src="img/bio-vatenstelsel.svg" alt="Het vatenstelsel van een plant" width="620">'
+FIG = ('<figure class="figuur" id="fig-vatenstelsel"><svg viewBox="0 0 1000 1000" width="620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Het vatenstelsel van een plant"><image href="img/bio-vatenstelsel.svg" x="0" y="0" width="1000" height="1000"/></svg>'
        '<figcaption>Het vatenstelsel van een plant: de houtvaten (rood) en de zeefvaten (blauw) lopen van de wortel, door de stengel, tot in het blad.</figcaption></figure>')
 s = re.sub(r'<figure class="figuur" id="fig-vatenstelsel">.*?</figure>', '', s, flags=re.S)
 i = s.find('id="samenvatting"'); j = s.find('</h2>', i) + 5

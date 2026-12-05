@@ -65,7 +65,7 @@ def blad(y, k, L, hoek):
     return vorm, (bx, by, ex, ey, nx, ny, a)
 geo = []
 for y, k, L, hoek in bladeren:
-    vorm, g = blad(y, k, L, hoek); geo.append((y, k, L, g))
+    vorm, g = blad(y, k, L, hoek); geo.append((y, k, L, g, vorm))
     o.append(f'<path d="{vorm}" fill="#5fb04a" stroke="{LIJN}" stroke-width="2.5"/>')
 
 # vaten: rood en blauw naast elkaar (rood naar binnen, blauw naar buiten), doorlopend van wortel tot blad
@@ -73,7 +73,8 @@ def paar(d_rood, d_blauw, w=4.2):
     o.append(f'<path d="{d_rood}" fill="none" stroke="{ROOD}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
     o.append(f'<path d="{d_blauw}" fill="none" stroke="{BLAUW}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
 import math
-for i, (y, k, L, (bx, by, ex, ey, nx, ny, a)) in enumerate(geo):
+for i, (y, k, L, (bx, by, ex, ey, nx, ny, a), vorm) in enumerate(geo):
+    o.append(f'<clipPath id="bl{i}"><path d="{vorm}"/></clipPath>')
     off = 3.5
     tip = (bx + (ex-bx)*0.9, by + (ey-by)*0.9)
     for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
@@ -86,9 +87,9 @@ for i, (y, k, L, (bx, by, ex, ey, nx, ny, a)) in enumerate(geo):
     for t in (0.3, 0.5, 0.7):
         cx, cy = bx + (ex-bx)*t, by + (ey-by)*t
         for zij in (-1, 1):
-            vx = cx + (ex-bx)*0.12 + nx*zij*L*0.17; vy = cy + (ey-by)*0.12 + ny*zij*L*0.17
+            vx = cx + (ex-bx)*0.12 + nx*zij*L*0.13; vy = cy + (ey-by)*0.12 + ny*zij*L*0.13
             for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
-                o.append(f'<path d="M{cx + nx*1.6*sgn:.1f},{cy + ny*1.6*sgn:.1f} L{vx + nx*1.6*sgn:.1f},{vy + ny*1.6*sgn:.1f}" stroke="{kleur}" stroke-width="1.7" stroke-linecap="round"/>')
+                o.append(f'<path clip-path="url(#bl{i})" d="M{cx + nx*1.6*sgn:.1f},{cy + ny*1.6*sgn:.1f} L{vx + nx*1.6*sgn:.1f},{vy + ny*1.6*sgn:.1f}" stroke="{kleur}" stroke-width="1.7" stroke-linecap="round"/>')
 # vaten in de wortels
 for pts, w0 in wortel_pts:
     sp = max(1.2, min(4.5, w0/7))
@@ -115,7 +116,7 @@ vb, inh = binnen('img/bio-blad-doorsnede.svg')
 o.append('<clipPath id="kblad"><rect x="560" y="70" width="330" height="190" rx="14"/></clipPath>')
 o.append(f'<g clip-path="url(#kblad)"><svg x="560" y="70" width="330" height="190" viewBox="215 150 330 190" preserveAspectRatio="xMidYMid slice">{inh}</svg></g>')
 o.append(f'<rect x="560" y="70" width="330" height="190" rx="14" fill="none" stroke="{LIJN}" stroke-width="3"/>')
-(_, _, _, (bx, by, ex, ey, nx, ny, _a)) = geo[2]
+(_, _, _, (bx, by, ex, ey, nx, ny, _a), _v) = geo[2]
 cx, cy = bx + (ex-bx)*0.55, by + (ey-by)*0.55
 o.append(f'<path d="M{cx - nx*34:.1f},{cy - ny*34:.1f} L{cx + nx*34:.1f},{cy + ny*34:.1f}" stroke="{DONKER}" stroke-width="2.5" stroke-dasharray="6 4"/>')
 pijl(round(cx + 10), round(cy - 30), 548, 110)
