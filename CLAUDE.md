@@ -123,9 +123,11 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Figuren niet te groot. Interne links openen in hetzelfde tabblad; externe links in een nieuw tabblad.
 
 ## 13. Remediëring
-- Per hoofdstuk: voor de toets (oefenen) en na de toets (analyseren: wat ging mis, waarom, herstellen, plan).
-- Voor de toets: de lesdoelen als openklikbare items, met daaronder de oefeningen en vragen bij dat doel. De leerling begint bij ✗, dan ~.
-- Na de toets: per doel één testoefening die de leerling vóór de toets niet zag (geen herkenning).
+- Eén remediëring per toets (een cursuspagina met meerdere toetsen wordt gesplitst: `_bron/remediering/splits.py`).
+- Kort en laagdrempelig: bovenaan "Wat moet ik doen?" in 3 à 4 regels; weinig tekst; extra's openklikbaar. Geen tijdsaanduiding na de toets.
+- Voor de toets (3 stappen): ✓ ~ ✗ per doel · de doelen als openklikbare items met de oefeningen en vragen eronder, eerst ✗ dan ~ · inleveren. De strategie-opdracht is een extra.
+- Na de toets (4 stappen): fouten zoeken (tabel: vraag, doel, waarom A–D) · herstellen in het groen + per doel één testoefening die de leerling vóór de toets niet zag · een plan van twee zinnen · inleveren.
+- Alles wat de leerling op papier maakt, gaat als foto mee via BookWidgets (één widget per vak en richting; leerling typt naam en klas).
 
 ## 14. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).

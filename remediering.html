@@ -46,6 +46,7 @@ ol.oef li{margin:.15rem 0}
 .schaal{font-weight:700;letter-spacing:.05em}
 details.extra{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}
 details.extra summary{font-weight:700;cursor:pointer}
+.watdoen{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin:1rem 0}.watdoen ol{margin:.4rem 0 .2rem;padding-left:1.4rem}.watdoen li{margin:.15rem 0}
 .pd{display:flex;flex-direction:column;gap:6px;margin:.6rem 0}
 details.pd-doel{border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 details.pd-doel>summary{cursor:pointer;list-style:none;display:flex;gap:.6rem;align-items:baseline;padding:.6rem .9rem;min-height:44px}
@@ -141,59 +142,43 @@ function kaartNa(k){
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
   <div class="modus"><a href="#${k.id}/voor">📅 Voor de toets</a><a href="#${k.id}/na" class="aan">🔁 Na de toets</a></div>
-  <p class="sub" style="margin-top:.8rem">Je had een lage score. Nu leer je <b>uit je toets</b>: waar ging het mis, waarom, en wat doe je de volgende keer anders? Je werkt op papier, in 4 stappen. Doorloop ze allemaal, in deze volgorde. Neem je verbeterde toets en je cursus erbij.</p>
+  <div class="watdoen"><b>Wat moet ik doen?</b> Neem je verbeterde toets, je cursus en een blad.
+    <ol><li>Zoek je fouten.</li><li>Herstel ze.</li><li>Maak een plan.</li><li>Neem foto's van alles en lever in.</li></ol></div>
 
-  <section class="stap"><h2><span class="nr">1</span>Foutenanalyse</h2>
+  <section class="stap"><h2><span class="nr">1</span>Zoek je fouten</h2>
     <p>Dit zijn de doelen van dit hoofdstuk:</p>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
-    <p>Maak deze tabel op je blad. Schrijf <b>één rij per vraag waarop je punten verloor</b>.</p>
-    <table class="foutentabel"><tr><th>vraag</th><th>welk doel? (nummer)</th><th>soort fout (A, B, C of D)</th></tr><tr><td>bv. 3</td><td>2</td><td>C</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+    <p>Maak deze tabel op je blad: <b>één rij per vraag waarop je punten verloor</b>.</p>
+    <table class="foutentabel"><tr><th>vraag</th><th>doel (nummer)</th><th>waarom? (A, B, C of D)</th></tr><tr><td>bv. 3</td><td>2</td><td>C</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
     <ul class="soorten">
       <li><b>A</b> · Ik kende de leerstof niet.</li>
-      <li><b>B</b> · Ik begreep de vraag niet: een woord, of wat er gevraagd werd.</li>
-      <li><b>C</b> · Ik kende het, maar maakte een fout in de redenering, de berekening of de tekening.</li>
+      <li><b>B</b> · Ik begreep de vraag niet.</li>
+      <li><b>C</b> · Ik maakte een fout in de redenering, de berekening of de tekening.</li>
       <li><b>D</b> · Slordig of te weinig tijd.</li></ul>
-    <p>Tel daarna: <b>welke letter komt het meest voor?</b> Daar ligt je grootste werkpunt.</p>
   </section>
 
-  <section class="stap"><h2><span class="nr">2</span>Waar ligt het aan?</h2>
-    <p>Denk terug aan hoe je voor deze toets geleerd hebt. Schrijf op je blad welke zinnen bij jou passen:</p>
-    <ul class="check">
-      <li>Ik heb alleen gelezen. Ik heb niet zelf opgeschreven wat ik nog wist.</li>
-      <li>Ik heb de oefeningen gemaakt met de cursus open.</li>
-      <li>Ik ben pas de avond voor de toets begonnen.</li>
-      <li>Ik kende de woorden niet goed.</li>
-      <li>Ik heb de denkstappen of het stappenplan niet gevolgd.</li>
-      <li>Ik heb de vraag niet goed gelezen.</li>
-      <li>Iets anders: …</li></ul>
-    <div class="zin"><b>Zinsbouwer</b>Mijn grootste probleem was … · Dat komt doordat …</div>
-  </section>
-
-  <section class="stap"><h2><span class="nr">3</span>Herstellen</h2>
-    <p>Doe <b>alleen</b> wat past bij de letters uit je tabel.</p>
-    <div class="blok"><p><b>A · Leerstof niet gekend.</b> Leer dat doel opnieuw. ${sNaam(k.strat)} ${e(k.opdr)}</p>
-      <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div></div>
-    <div class="blok"><p><b>B · Vraag niet begrepen.</b> Schrijf de vraag over. Onderstreep de woorden die je niet kende en zoek ze op in de begrippenlijst achteraan in de cursus. Schrijf de vraag daarna in je eigen woorden: <i>"Ze vragen eigenlijk …"</i>. Beantwoord ze dan opnieuw.</p></div>
-    <div class="blok"><p><b>C · Fout in de redenering, berekening of tekening.</b> Maak de vraag opnieuw, stap voor stap, met het stappenplan of de denkstappen uit de cursus. Schrijf bij elke stap <i>waarom</i>. Zet een kruisje bij de stap waar het de eerste keer misliep.</p></div>
-    <div class="blok"><p><b>D · Slordig of te weinig tijd.</b> Maak de vraag opnieuw. Schrijf één controleregel op die je de volgende keer gebruikt, bv. <i>"Ik kijk de eenheid na."</i> of <i>"Ik lees alle deelvragen."</i></p></div>
-    <p>Test daarna of het nu lukt. Kies de doelen waar het misging in je tabel en maak per doel de testoefening, <b>met je cursus dicht</b>. Het is een oefening die je nog niet maakte. Kijk na met de oplossingen en verbeter in het groen.</p>
+  <section class="stap"><h2><span class="nr">2</span>Herstel je fouten</h2>
+    <p>Verbeter elke foute vraag <b>in het groen</b>. Wat helpt, hangt af van je letter:</p>
+    <ul class="soorten">
+      <li><b>A</b> · Leer dat doel opnieuw in de cursus. Maak daarna de vraag.</li>
+      <li><b>B</b> · Zoek de moeilijke woorden op in de begrippenlijst. Schrijf de vraag in je eigen woorden: <i>"Ze vragen eigenlijk …"</i></li>
+      <li><b>C</b> · Maak de vraag opnieuw, stap voor stap. Schrijf bij elke stap <i>waarom</i>.</li>
+      <li><b>D</b> · Maak de vraag opnieuw. Schrijf één controleregel op, bv. <i>"Ik kijk de eenheid na."</i></li></ul>
+    <p>Maak daarna <b>per doel uit je tabel</b> de testoefening, met je cursus dicht. Kijk na en verbeter in het groen.</p>
     ${perDoelNa(k)}
-    <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
+    <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div>
   </section>
 
-  <section class="stap"><h2><span class="nr">4</span>Mijn plan voor de volgende toets en het proefwerk</h2>
-    <p>"Ik ga meer studeren" is geen plan. Schrijf precies op <b>wat</b>, <b>wanneer</b> en <b>hoe je weet dat je het kan</b>. Werk deze zinnen af:</p>
+  <section class="stap"><h2><span class="nr">3</span>Maak een plan</h2>
+    <p>"Meer studeren" is geen plan. Werk deze twee zinnen af op je blad:</p>
     <ol class="plan">
-      <li>Voor het proefwerk oefen ik doel … door … <span class="wat">(kies: toets jezelf · schema of tekening · leg de redenering uit · oefen door elkaar)</span></li>
-      <li>Ik doe dat op … en op … <span class="wat">(minstens twee dagen, niet de avond ervoor)</span></li>
-      <li>Ik weet dat ik het kan als ik … zonder cursus kan.</li>
+      <li>Voor de volgende toets oefen ik doel … door … op … en op … <span class="wat">(kies: mezelf testen · een schema of tekening · de redenering uitleggen · oefeningen door elkaar; minstens twee dagen)</span></li>
       <li>Tijdens de toets doe ik dit anders: …</li></ol>
-    <div class="vb-plan"><b>Voorbeeld</b><br>Voor het proefwerk oefen ik doel 2 door de oefeningen opnieuw te maken met mijn cursus dicht. Ik doe dat op maandag en op donderdag. Ik weet dat ik het kan als ik oefening 5 zonder cursus juist heb. Tijdens de toets schrijf ik bij elke berekening eerst de formule en daarna de eenheid.</div>
+    <div class="vb-plan"><b>Voorbeeld</b><br>Voor de volgende toets oefen ik doel 2 door de oefeningen te maken met mijn cursus dicht, op maandag en op donderdag. Tijdens de toets schrijf ik eerst de formule en daarna de eenheid.</div>
   </section>
 
-  <section class="stap"><h2><span class="nr">5</span>Inleveren</h2>
-    <p>Neem duidelijke foto's van:</p>
-    <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en je testoefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
+  <section class="stap"><h2><span class="nr">4</span>Lever in</h2>
+    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je tabel, je verbeterde vragen, je testoefeningen en je plan.</p>
     ${bwStappen(k, 'na de toets')}
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
@@ -215,68 +200,39 @@ function kaart(k, modus){
   app.innerHTML = `<a class="terug" href="#">← Alle hoofdstukken</a>
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
-  <div class="modus"><a href="#${k.id}/voor" class="${na ? '' : 'aan'}">📅 Voor de toets</a><a href="#${k.id}/na" class="${na ? 'aan' : ''}">🔁 Na de toets</a></div>
-  <p class="sub" style="margin-top:.8rem">${na
-    ? `Je werkt op papier, in <b>2 korte stukken van ongeveer een half uur</b>. Doe ze op twee verschillende dagen: dan onthoud je meer (${sNaam('spreiden')}). Neem je verbeterde toets en je cursus erbij.`
-    : `Je werkt op papier, in <b>2 korte stukken van ongeveer een half uur</b>. Doe ze op twee verschillende dagen: dan onthoud je meer (${sNaam('spreiden')}). Begin een paar dagen voor de toets. Neem je cursus erbij.`}</p>
+  <div class="modus"><a href="#${k.id}/voor" class="aan">📅 Voor de toets</a><a href="#${k.id}/na">🔁 Na de toets</a></div>
+  <div class="watdoen"><b>Wat moet ik doen?</b> Neem je cursus en een blad. Begin een paar dagen voor de toets.
+    <ol><li>Zet bij elk doel ✓, ~ of ✗.</li><li>Oefen de doelen met ✗ en ~.</li><li>Neem foto's van alles en lever in.</li></ol>
+    <span class="wat">Tip: verdeel het over twee dagen. Dan onthoud je meer.</span></div>
 
-  <section class="stap"><h2><span class="nr">1</span>Lees de doelen</h2>
-    <p>${sNaam('doelen')} <span class="wat">${STRAT.doelen[1]}</span></p>
-    <ul>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ul>
-    <p>Schrijf bovenaan je blad de nummers 1 tot ${k.doelen.length}. Zet bij elk doel: <span class="schaal">✓</span> ik kan dit · <span class="schaal">~</span> een beetje · <span class="schaal">✗</span> nog niet.</p>
+  <section class="stap"><h2><span class="nr">1</span>Zet bij elk doel ✓, ~ of ✗</h2>
+    <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
+    <p>Schrijf op je blad de nummers 1 tot ${k.doelen.length}. Zet bij elk doel: <span class="schaal">✓</span> ik kan dit · <span class="schaal">~</span> een beetje · <span class="schaal">✗</span> nog niet.</p>
+    <details class="extra"><summary>Woorden die je nodig hebt (${k.woorden.length})</summary>
+      <dl class="woorden">${k.woorden.map(([w, u, zz]) => `<dt>${e(w)}</dt><dd>${e(u)}${zz ? `<br><i>${e(zz)}</i>` : ''}</dd>`).join('')}</dl>
+    </details>
   </section>
 
-  <details class="extra" open><summary>Woorden die je nodig hebt (${k.woorden.length})</summary>
-    <p>Gebruik deze woorden in al je antwoorden. Lees ook de voorbeeldzin.</p>
-    <dl class="woorden">${k.woorden.map(([w, u, z]) => `<dt>${e(w)}</dt><dd>${e(u)}${z ? `<br><i>${e(z)}</i>` : ''}</dd>`).join('')}</dl>
-  </details>
-
-  <section class="stap"><h2><span class="nr">2</span>Deel 1 <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 30 minuten</span></h2>
-    ${na ? `<p>${sNaam('fouten')} <span class="wat">${STRAT.fouten[1]}</span></p>
-    <p>Neem je toets. Schrijf bij elke fout over dit hoofdstuk:</p>
-    <div class="zin"><b>Zinsbouwers</b>Dit is fout omdat … · Het juiste antwoord is … want …</div>`
-    : k.strat === 'toets' ? '' : `<p>${sNaam('toets')} <span class="wat">${STRAT.toets[1]}</span></p>
-    <p>Neem een leeg blad. Schrijf bij elk doel van stap 1 op wat je erover weet, met je cursus dicht. Kijk daarna na in je cursus en vul aan in het groen.</p>
-    <div class="zin"><b>Zinsbouwers</b>Ik weet nog: … · Ik was vergeten dat …</div>`}
-    <div class="blok">
-      <p>${sNaam(k.strat)} <span class="wat">${STRAT[k.strat][1]}</span></p>
-      <p>${e(k.opdr)}</p>
-      ${z.length ? `<div class="zin"><b>Zinsbouwers</b>${z.map(e).join(' · ')}</div>` : ''}
-      ${k.strat === 'redenering' ? '<p>Leg het daarna <b>hardop</b> uit aan iemand: een klasgenoot of iemand thuis. Die persoon vraagt telkens: <i>"Waarom?"</i></p>' : ''}
-      <p>Twijfel je? Herhaal eerst in je cursus of in de tool.</p>
-      <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div>
-    </div>
-  </section>
-
-  <section class="stap"><h2><span class="nr">3</span>Deel 2 <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 30 minuten, op een andere dag</span></h2>
-    <p>${sNaam('elkaar')} <span class="wat">${STRAT.elkaar[1]}</span></p>
-    <p>Kijk naar je <span class="schaal">✓ ~ ✗</span> van stap 1. Klik de doelen open met een <span class="schaal">✗</span>, daarna die met een <span class="schaal">~</span>. Maak de oefeningen en vragen die erbij staan. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening, om te bewijzen dat je het kan.</p>
+  <section class="stap"><h2><span class="nr">2</span>Oefen de doelen met ✗ en ~</h2>
+    <p>Klik een doel open. Maak de oefeningen <b>met je cursus dicht</b>. Kijk daarna na met de oplossingen en verbeter <b>in het groen</b>. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening.</p>
     ${perDoelVoor(k)}
-    <p>Kijk daarna na met de oplossingen in de cursus. Verbeter <b>in het groen</b>.</p>
-    ${na ? '' : `<p>${sNaam('fouten')} Had je een oefening fout? Schrijf er in het groen bij <b>waarom</b> het fout was. Bv. <i>Ik had fout omdat …</i> of <i>Ik vergat dat …</i></p>`}
-    <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
-    <div class="blok"><p>Lees de doelen van stap 1 opnieuw. Zet er nog eens <span class="schaal">✓ ~ ✗</span> naast, in het groen.</p></div>
+    <div class="links"><a href="${k.cursus}#oefeningen">📘 Oefeningen in de cursus</a></div>
   </section>
 
-  <section class="stap"><h2><span class="nr">4</span>Inleveren</h2>
-    ${na ? '' : `<p>Kijk naar je doelen van deel 2. Nog een <span class="schaal">~</span> of <span class="schaal">✗</span>? Oefen dat doel nog met de vragen bij dat doel in stap 3. De dag voor de toets herhaal je nog eens kort: ${sNaam('toets')}.</p>`}
-    <p>Neem duidelijke foto's van:</p>
-    <ul class="check">
-      <li>je doelen met <span class="schaal">✓ ~ ✗</span> van deel 1 en deel 2</li>
-      ${na ? '<li>je verbeterde toetsvragen</li>' : k.strat === 'toets' ? '' : '<li>je blad van <i>Toets jezelf</i>, met je aanvullingen in het groen</li>'}
-      <li>je opdracht van deel 1 (${STRAT[k.strat][0].toLowerCase()})</li>
-      <li>je oefeningen van deel 2, met de verbetering${na ? '' : ' en de reden van je fouten'} in het groen</li>
-    </ul>
+  <section class="stap"><h2><span class="nr">3</span>Lever in</h2>
+    <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je doelen met <span class="schaal">✓ ~ ✗</span> en al je oefeningen, verbeterd in het groen.</p>
     ${bwStappen(k, 'voor de toets')}<p>Lever in ten laatste de dag voor de toets.</p>
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
-  <details class="extra"><summary>Extra oefenen in de tool</summary>
-    <p>Dit hoef je niet in te leveren.</p>
-    <div class="links"><a class="licht" href="${k.extra[0]}" target="_blank" rel="noopener">🧪 ${e(k.extra[1])}</a></div>
+  <details class="extra"><summary>Wil je nog meer oefenen?</summary>
+    <p>${sNaam(k.strat)} ${e(k.opdr)}</p>
+    ${z.length ? `<div class="zin"><b>Zinsbouwers</b>${z.map(e).join(' · ')}</div>` : ''}
+    <p>Maak je dit op papier? Neem er dan ook een foto van en lever het mee in.</p>
+    <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div>
   </details>
 
-  <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (${na ? 'na' : 'voor'} de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
+  <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (voor de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
   app.querySelectorAll('[data-toon]').forEach(b => b.onclick = () => { const a = document.getElementById(b.dataset.toon); a.hidden = !a.hidden; b.textContent = a.hidden ? 'Toon het antwoord' : 'Verberg het antwoord'; });
   app.querySelectorAll('.vraag[data-j]').forEach(q => q.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
     const j = +q.dataset.j, i = +b.dataset.i;
