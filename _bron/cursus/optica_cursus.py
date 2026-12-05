@@ -56,7 +56,7 @@ def vk(*punten):
 def oplfig(svgcode, onderschrift=''):
     return f'<figure class="oplfig">{svgcode}<figcaption>{onderschrift}</figcaption></figure>'
 KENM = ('<table class="vb kenm" style="width:100%;margin-top:6px">' + ''.join(
-    f'<tr><td style="width:8.5em;font-weight:600;height:2.2em">{k}</td><td>&nbsp;</td></tr>' for k in ('Grootte', 'Aard', 'Stand', 'Toepassing')) + '</table>')
+    f'<tr><td style="width:8.5em;font-weight:600;height:2.2em">{k}</td><td>&nbsp;<br>&nbsp;</td></tr>' for k in ('Grootte', 'Aard', 'Stand', 'Toepassing')) + '</table>')
 def oef_fig(id, nr, titel, tekst, opgavefig, stappen, besluit, oplossingsfig, kenm=False):
     """oefening met een opgavefiguur (in de tekst) en een oplossingsfiguur (in de redenering)"""
     html = oef(id, nr, titel, tekst + figuur(opgavefig, '') + (KENM if kenm else ''), stappen, besluit)
