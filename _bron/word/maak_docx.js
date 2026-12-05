@@ -74,17 +74,18 @@ function blokken(items, ctx) {
   items.forEach((it, ix) => {
     const nx = items[ix + 1] || {};
     const kijkNa = nx.type === 'p' && /kijk/.test(nx.cls || '');
+    const samen = ctx.houdSamen && ix < items.length - 1;   // oefening: niet over twee pagina's
     switch (it.type) {
-      case 'p': out.push(par(it.runs, (BIJ.includes(nx.type) || kijkNa || /kijk-v/.test(it.cls || '') || ctx.eersteNaKop) ? { keepNext: true, keepLines: true } : { keepLines: true })); ctx.eersteNaKop = false; break;
+      case 'p': out.push(par(it.runs, (samen || BIJ.includes(nx.type) || kijkNa || /kijk-v/.test(it.cls || '') || ctx.eersteNaKop) ? { keepNext: true, keepLines: true } : { keepLines: true })); ctx.eersteNaKop = false; break;
       case 'h3': out.push(new Paragraph({ heading: kopNiv(3), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'h4': out.push(new Paragraph({ heading: kopNiv(4), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'ul': {
         const ref = ctx.doelen ? 'vink' : 'bol';
-        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 300 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: (it.items.length <= 8 && k < it.items.length - 1) || samen, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 300 }, children: runs(li) })));
         break; }
       case 'ol': {
         const inst = ++lijstInstantie;
-        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: it.items.length <= 8 && k < it.items.length - 1, numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 300 }, children: runs(li) })));
+        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: (it.items.length <= 8 && k < it.items.length - 1) || samen || (ctx.houdSamen && k < it.items.length - 1), numbering: { reference: it.letters ? 'letter' : 'cijfer', level: 0, instance: inst }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: 60, line: 300 }, children: runs(li) })));
         break; }
       case 'table': {
         const nk = Math.max(...it.rows.map(r => r.length));
@@ -94,14 +95,14 @@ function blokken(items, ctx) {
           out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
             rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, tableHeader: ri === 0, children: ws.map((w, k) => new TableCell({ width: { size: w, type: WidthType.DXA },
               borders: { top: rand, bottom: rand, left: rand, right: rand }, shading: ri === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF4', color: 'auto' } : undefined,
-              margins: { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ children: runs(r[k] || [], Object.assign({ size: 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
+              margins: { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ keepNext: ri < it.rows.length - 1 && it.rows.length <= 25, children: runs(r[k] || [], Object.assign({ size: 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
           out.push(ruimte()); break;
         }
         const ws = [1900, W - 1900];
         out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
-          rows: it.rows.map(r => new TableRow({ cantSplit: true, children: r.slice(0, 2).map((c, k) => new TableCell({ width: { size: ws[k], type: WidthType.DXA },
+          rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.slice(0, 2).map((c, k) => new TableCell({ width: { size: ws[k], type: WidthType.DXA },
             borders: { top: geen, bottom: geen, left: geen, right: geen },
-            margins: { top: 20, bottom: 20, left: 60, right: 60 }, children: [new Paragraph({ children: runs(c, k === 0 ? { bold: true, color: NAVY } : {}) })] })) })) }));
+            margins: { top: 20, bottom: 20, left: 60, right: 60 }, children: [new Paragraph({ keepNext: ri < it.rows.length - 1 && it.rows.length <= 25, children: runs(c, k === 0 ? { bold: true, color: NAVY } : {}) })] })) })) }));
         out.push(ruimte()); break; }
       case 'fig': {
         const f = ctx.figs[it.i];
@@ -113,7 +114,7 @@ function blokken(items, ctx) {
         const maxw = 590; const sch = Math.min(1, maxw / f.w);
         out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 40 },
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
-        out.push(new Paragraph({ keepNext: kijkNa, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
+        out.push(new Paragraph({ keepNext: kijkNa || samen, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
         break; }
       case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] }), ...(toolNaam(it.href) ? [new TextRun({ text: ` · op Leerplek wetenschappen: tool «${toolNaam(it.href)}»`, font: SANS, size: 19, color: DIM })] : [])] })); break;
       case 'vgl': out.push(new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], spacing: { before: 120, after: 160 },
@@ -131,7 +132,7 @@ function blokken(items, ctx) {
       case 'oef': {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 22 })] }));
-        out.push(...blokken(it.body, ctx)); break; }
+        const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(it.body, ctx)); ctx.houdSamen = oud; break; }
       default: break;
     }
   });
@@ -343,7 +344,7 @@ const doc = new Document({
   creator: META.maker, title: META.titel,
   features: { updateFields: true },
   styles: {
-    default: { document: { run: { font: SERIF, size: 22, color: '1D2A36' } } },
+    default: { document: { run: { font: SERIF, size: 22, color: '1D2A36' }, paragraph: { widowControl: true } } },
     paragraphStyles: [
       ...(J ? [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 56, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 120 }, outlineLevel: 0 } },
