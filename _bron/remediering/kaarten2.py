@@ -2,7 +2,7 @@
 # Zelfde vorm als K: (id, groep, titel, cursus, strategie dag 1, opdracht dag 1, tool, oefeningen dag 2, extra tool)
 K += [
  # ---------------- Fysica 3de jaar (3NW)
- ('zw-wrijving-veer', 'Fysica 3de jaar', 'Zwaartekracht, wrijving en veerkracht', 'cursus-zwaartekracht-wrijving-veer.html', 'schema',
+ ('zw-wrijving-veer', 'Fysica 3de jaar', 'Rekenen, zwaartekracht, wrijving en veerkracht', 'cursus-zwaartekracht-wrijving-veer.html', 'schema',
   'Teken een boek op een tafel en duid F_z, F_N en F_G aan: in welk punt, op welk voorwerp. Teken daarna een kist die over de vloer schuift, met de wrijvingskracht. Schrijf bij elke kracht wie ze uitoefent.',
   ('krachten.html#zw4', 'Krachten · drie krachten'), [11, 17, 23, 27], ('krachten.html#oef', 'Oefenen in de tool')),
  ('krachtmoment', 'Fysica 3de jaar', 'Krachtmoment en evenwicht', 'cursus-krachtmoment.html', 'redenering',
