@@ -60,14 +60,14 @@ const EENH = '(?:N|m|s|kg|g|mg|J|kJ|W|kW|V|mV|kV|A|mA|Ω|°C|K|Pa|hPa|kPa|bar|C|
 const RE_EENH = new RegExp('([\\d⁰¹²³⁴⁵⁶⁷⁸⁹]) (?=' + EENH + '[²³]?(?![\\wÀ-ÿ]))', 'g');
 const zonderWees = rs => {
   if (!Array.isArray(rs) || !rs.length) return rs;
-  const uit = rs.map(r => (r && typeof r.t === 'string') ? Object.assign({}, r, { t: r.t.replace(RE_EENH, '$1' + NB).replace(/(\d) · (?=10)/g, '$1' + NB + '·' + NB).replace(/ ([)\]:;?!%])/g, NB + '$1').replace(/(\S) = (\S{1,8})(?=[\s.,;)]|$)/g, '$1' + NB + '=' + NB + '$2').replace(/^ = /, NB + '=' + NB).replace(/ (-|–)(?=\S+$)/, NB + '$1') }) : r);
+  const uit = rs.map(r => (r && typeof r.t === 'string') ? Object.assign({}, r, { t: r.t.replace(RE_EENH, '$1' + NB).replace(/(\d) · (?=10)/g, '$1' + NB + '·' + NB).replace(/ ([)\]:;?!%])/g, NB + '$1').replace(/(\S) = (\S{1,8})(?=[\s.,;)]|$)/g, '$1' + NB + '=' + NB + '$2').replace(/^ = /, NB + '=' + NB).replace(/ (\S{1,8})(?=\n)/g, NB + '$1').replace(/ (-|–)(?=\S+$)/, NB + '$1') }) : r);
   // laatste spatie van de alinea hard maken als het laatste stuk kort is
   // de laatste spaties hard maken tot het slot minstens 12 tekens telt (hoogstens 2 spaties)
   let rest = 0, keer = 0;
-  for (let i = uit.length - 1; i >= 0 && keer < 2; i--) {
+  for (let i = uit.length - 1; i >= 0 && keer < 3; i--) {
     const r = uit[i]; if (!r || typeof r.t !== 'string') return uit;
     let t = r.t;
-    while (keer < 2) {
+    while (keer < 3) {
       const k = t.lastIndexOf(' ');
       if (k < 0) break;
       if (rest + (t.length - k - 1) >= 12 && keer > 0) { uit[i] = Object.assign({}, r, { t }); return uit; }
