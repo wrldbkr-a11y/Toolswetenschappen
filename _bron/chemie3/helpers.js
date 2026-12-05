@@ -24,14 +24,15 @@ function sorteer(el, cfg){
   function render(){
     const items = cfg.vast ? cfg.items : shuffle(cfg.items);
     el.innerHTML = `<div class="oef-kop"><h3>${cfg.titel}</h3><span class="score" data-score>0 / ${items.length}</span></div>
-      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ Opnieuw</button>`;
+      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}${cfg.direct?'':'<p class="denk-eerst">Denk eerst zelf na: zeg of schrijf je antwoord. Klik pas daarna op de keuzes.</p>'}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ Opnieuw</button>`;
     const ul = el.querySelector('.items'); let juist=0, klaar=0;
     scores[cfg.id] = {juist:0,totaal:items.length,klaar:false};
     items.forEach(it => {
       const opties = it.opties || cfg.opties;
       const goed = [].concat(it.antwoord);
       const li = document.createElement('li'); li.className='item';
-      li.innerHTML = `<span class="zin">${it.tekst}</span><div class="opties">${(it.opties?shuffle(opties):opties).map(o=>`<button type="button" data-k="${o.k}">${o.label}</button>`).join('')}</div><div class="uitleg" hidden></div>`;
+      li.innerHTML = `<span class="zin">${it.tekst}</span>${cfg.direct ? '' : '<button type="button" class="knop toon-keuze">Ik heb nagedacht: toon de keuzes</button>'}<div class="opties"${cfg.direct ? '' : ' hidden'}>${(it.opties?shuffle(opties):opties).map(o=>`<button type="button" data-k="${o.k}">${o.label}</button>`).join('')}</div><div class="uitleg" hidden></div>`;
+      const tk = li.querySelector('.toon-keuze'); if (tk) tk.addEventListener('click', () => { tk.remove(); li.querySelector('.opties').hidden = false; });
       li.querySelectorAll('.opties button').forEach(b => b.addEventListener('click', () => {
         const ok = goed.includes(b.dataset.k);
         li.classList.add(ok?'juist':'fout'); b.classList.add('gekozen');
@@ -56,7 +57,7 @@ function invul(el, cfg){
     const pool = typeof cfg.items==='function' ? cfg.items() : cfg.items;
     const items = cfg.vast ? pool : shuffle(pool);
     el.innerHTML = `<div class="oef-kop"><h3>${cfg.titel}</h3><span class="score" data-score>0 / ${items.length}</span></div>
-      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ ${cfg.opnieuwTekst||'Opnieuw'}</button>`;
+      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}${cfg.direct?'':'<p class="denk-eerst">Denk eerst zelf na: zeg of schrijf je antwoord. Klik pas daarna op de keuzes.</p>'}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ ${cfg.opnieuwTekst||'Opnieuw'}</button>`;
     const ul = el.querySelector('.items'); let juist=0, klaar=0;
     scores[cfg.id] = {juist:0,totaal:items.length,klaar:false};
     items.forEach((it,i) => {
@@ -90,12 +91,33 @@ function symboolCheck(v, it){
 }
 
 /* "ik kan"-regel */
-function regel(label, s){
-  if(!s) return `<li><span class="st">nog niet</span><span>${label}</span></li>`;
-  const ok = s.klaar && s.juist/s.totaal>=.8;
-  const st = s.klaar ? `${s.juist}/${s.totaal}` : (s.juist?`${s.juist}/${s.totaal} …`:'nog niet');
-  return `<li><span class="st ${ok?'ok':''}">${ok?'✓ ':''}${st}</span><span>${label}</span></li>`;
+/* ZH: per lesdoel een opdracht "zonder hulp" op papier, met model en zelfbeoordeling. ZH[key] = {opdracht, model} */
+const ZH = {};
+function regel(label, s, zk){
+  const z = zk && ZH[zk], zs = zk ? scores['zh:' + zk] : null;
+  const toolOk = s && s.klaar && s.juist/s.totaal >= .8;
+  const ok = toolOk && (!z || zs === 'ja');
+  const st = !s ? 'nog niet' : s.klaar ? `${s.juist}/${s.totaal}` : (s.juist ? `${s.juist}/${s.totaal} …` : 'nog niet');
+  const zhtxt = !z ? '' : zs === 'ja' ? ' · zonder hulp ✓' : zs ? ' · zonder hulp: nog oefenen' : ' · zonder hulp: nog doen';
+  const box = !z ? '' : `<details class="zh"><summary>✎ Zonder hulp: kan ik het zelf?</summary>
+    <p class="zh-op"><b>Op papier, cursus dicht.</b> ${z.opdracht}</p>
+    <button type="button" class="knop zh-toon">Toon het model</button>
+    <div class="zh-model" hidden>${z.model}<p class="zh-vr"><b>Vergelijk met je eigen antwoord.</b> Hoe ging het?</p>
+    <div class="opties"><button type="button" data-zhk="${zk}" data-v="ja">✓ Juist</button><button type="button" data-zhk="${zk}" data-v="bijna">Bijna</button><button type="button" data-zhk="${zk}" data-v="nee">Nog niet</button></div></div></details>`;
+  return `<li><span class="st ${ok?'ok':''}">${ok?'✓ ':''}${st}</span><span>${label}<small class="zh-st">${zhtxt}</small>${box}</span></li>`;
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest('.zh-toon'); if (t) { const m = t.parentNode.querySelector('.zh-model'); m.hidden = !m.hidden; t.textContent = m.hidden ? 'Toon het model' : 'Verberg het model'; return; }
+  const b = e.target.closest('[data-zhk]'); if (b) { scores['zh:' + b.dataset.zhk] = b.dataset.v; updateIkKan(); }
+});
+(function(){ const st = document.createElement('style'); st.textContent = `details.zh{margin:.35rem 0 .2rem;font-size:.95rem}
+details.zh>summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px}
+.zh-op{margin:.4rem 0}.zh-model{border-left:4px solid var(--accent);padding:.4rem .8rem;margin:.5rem 0;background:var(--surface)}
+.zh-model svg{max-width:460px;width:100%;height:auto;display:block}.zh-st{display:block;color:var(--muted);font-size:.85rem}
+.denk-eerst{font-size:.9rem;color:var(--muted);margin:.2rem 0 .4rem}.item .toon-keuze{margin-top:.4rem;align-self:flex-start;width:auto;font-size:.88rem;padding:6px 12px}
+.zh-model .opties{display:flex;gap:6px;flex-wrap:wrap}.zh-model .opties button{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--surface);font:inherit;font-weight:700;cursor:pointer;min-height:36px}.zh-model .opties button:hover{border-color:var(--accent)}`; document.head.appendChild(st); })();
+/* het model kan een figuur uit de les tonen */
+const figModel = sel => { const b = document.querySelector(sel); if (!b) return ''; const k = b.cloneNode(true); k.removeAttribute('id'); return k.outerHTML; };
 
 /* notatie met massagetal en atoomnummer */
 const notatie = (sym, A, Z, lading='') => `<span class="notatie"><span class="ge"><span>${A}</span><span>${Z}</span></span><span class="sy">${sym}</span>${lading?`<sup style="font-size:.6em">${lading}</sup>`:''}</span>`;

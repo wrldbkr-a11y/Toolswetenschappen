@@ -283,14 +283,15 @@ function sorteer(el, cfg){
   function render(){
     const items = cfg.vast ? cfg.items : shuffle(cfg.items);
     el.innerHTML = `<div class="oef-kop"><h3>${cfg.titel}</h3><span class="score" data-score>0 / ${items.length}</span></div>
-      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ Opnieuw</button>`;
+      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}${cfg.direct?'':'<p class="denk-eerst">Denk eerst zelf na: zeg of schrijf je antwoord. Klik pas daarna op de keuzes.</p>'}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ Opnieuw</button>`;
     const ul = el.querySelector('.items'); let juist=0, klaar=0;
     scores[cfg.id] = {juist:0,totaal:items.length,klaar:false};
     items.forEach(it => {
       const opties = it.opties || cfg.opties;
       const goed = [].concat(it.antwoord);
       const li = document.createElement('li'); li.className='item';
-      li.innerHTML = `<span class="zin">${it.tekst}</span><div class="opties">${(it.opties?shuffle(opties):opties).map(o=>`<button type="button" data-k="${o.k}">${o.label}</button>`).join('')}</div><div class="uitleg" hidden></div>`;
+      li.innerHTML = `<span class="zin">${it.tekst}</span>${cfg.direct ? '' : '<button type="button" class="knop toon-keuze">Ik heb nagedacht: toon de keuzes</button>'}<div class="opties"${cfg.direct ? '' : ' hidden'}>${(it.opties?shuffle(opties):opties).map(o=>`<button type="button" data-k="${o.k}">${o.label}</button>`).join('')}</div><div class="uitleg" hidden></div>`;
+      const tk = li.querySelector('.toon-keuze'); if (tk) tk.addEventListener('click', () => { tk.remove(); li.querySelector('.opties').hidden = false; });
       li.querySelectorAll('.opties button').forEach(b => b.addEventListener('click', () => {
         const ok = goed.includes(b.dataset.k);
         li.classList.add(ok?'juist':'fout'); b.classList.add('gekozen');
@@ -315,7 +316,7 @@ function invul(el, cfg){
     const pool = typeof cfg.items==='function' ? cfg.items() : cfg.items;
     const items = cfg.vast ? pool : shuffle(pool);
     el.innerHTML = `<div class="oef-kop"><h3>${cfg.titel}</h3><span class="score" data-score>0 / ${items.length}</span></div>
-      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ ${cfg.opnieuwTekst||'Opnieuw'}</button>`;
+      ${cfg.opdracht?`<p>${cfg.opdracht}</p>`:''}${cfg.direct?'':'<p class="denk-eerst">Denk eerst zelf na: zeg of schrijf je antwoord. Klik pas daarna op de keuzes.</p>'}<ul class="items"></ul><button class="knop opnieuw" type="button">↺ ${cfg.opnieuwTekst||'Opnieuw'}</button>`;
     const ul = el.querySelector('.items'); let juist=0, klaar=0;
     scores[cfg.id] = {juist:0,totaal:items.length,klaar:false};
     items.forEach((it,i) => {
@@ -349,12 +350,33 @@ function symboolCheck(v, it){
 }
 
 /* "ik kan"-regel */
-function regel(label, s){
-  if(!s) return `<li><span class="st">nog niet</span><span>${label}</span></li>`;
-  const ok = s.klaar && s.juist/s.totaal>=.8;
-  const st = s.klaar ? `${s.juist}/${s.totaal}` : (s.juist?`${s.juist}/${s.totaal} …`:'nog niet');
-  return `<li><span class="st ${ok?'ok':''}">${ok?'✓ ':''}${st}</span><span>${label}</span></li>`;
+/* ZH: per lesdoel een opdracht "zonder hulp" op papier, met model en zelfbeoordeling. ZH[key] = {opdracht, model} */
+const ZH = {};
+function regel(label, s, zk){
+  const z = zk && ZH[zk], zs = zk ? scores['zh:' + zk] : null;
+  const toolOk = s && s.klaar && s.juist/s.totaal >= .8;
+  const ok = toolOk && (!z || zs === 'ja');
+  const st = !s ? 'nog niet' : s.klaar ? `${s.juist}/${s.totaal}` : (s.juist ? `${s.juist}/${s.totaal} …` : 'nog niet');
+  const zhtxt = !z ? '' : zs === 'ja' ? ' · zonder hulp ✓' : zs ? ' · zonder hulp: nog oefenen' : ' · zonder hulp: nog doen';
+  const box = !z ? '' : `<details class="zh"><summary>✎ Zonder hulp: kan ik het zelf?</summary>
+    <p class="zh-op"><b>Op papier, cursus dicht.</b> ${z.opdracht}</p>
+    <button type="button" class="knop zh-toon">Toon het model</button>
+    <div class="zh-model" hidden>${z.model}<p class="zh-vr"><b>Vergelijk met je eigen antwoord.</b> Hoe ging het?</p>
+    <div class="opties"><button type="button" data-zhk="${zk}" data-v="ja">✓ Juist</button><button type="button" data-zhk="${zk}" data-v="bijna">Bijna</button><button type="button" data-zhk="${zk}" data-v="nee">Nog niet</button></div></div></details>`;
+  return `<li><span class="st ${ok?'ok':''}">${ok?'✓ ':''}${st}</span><span>${label}<small class="zh-st">${zhtxt}</small>${box}</span></li>`;
 }
+document.addEventListener('click', e => {
+  const t = e.target.closest('.zh-toon'); if (t) { const m = t.parentNode.querySelector('.zh-model'); m.hidden = !m.hidden; t.textContent = m.hidden ? 'Toon het model' : 'Verberg het model'; return; }
+  const b = e.target.closest('[data-zhk]'); if (b) { scores['zh:' + b.dataset.zhk] = b.dataset.v; updateIkKan(); }
+});
+(function(){ const st = document.createElement('style'); st.textContent = `details.zh{margin:.35rem 0 .2rem;font-size:.95rem}
+details.zh>summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px}
+.zh-op{margin:.4rem 0}.zh-model{border-left:4px solid var(--accent);padding:.4rem .8rem;margin:.5rem 0;background:var(--surface)}
+.zh-model svg{max-width:460px;width:100%;height:auto;display:block}.zh-st{display:block;color:var(--muted);font-size:.85rem}
+.denk-eerst{font-size:.9rem;color:var(--muted);margin:.2rem 0 .4rem}.item .toon-keuze{margin-top:.4rem;align-self:flex-start;width:auto;font-size:.88rem;padding:6px 12px}
+.zh-model .opties{display:flex;gap:6px;flex-wrap:wrap}.zh-model .opties button{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--surface);font:inherit;font-weight:700;cursor:pointer;min-height:36px}.zh-model .opties button:hover{border-color:var(--accent)}`; document.head.appendChild(st); })();
+/* het model kan een figuur uit de les tonen */
+const figModel = sel => { const b = document.querySelector(sel); if (!b) return ''; const k = b.cloneNode(true); k.removeAttribute('id'); return k.outerHTML; };
 
 /* notatie met massagetal en atoomnummer */
 const notatie = (sym, A, Z, lading='') => `<span class="notatie"><span class="ge"><span>${A}</span><span>${Z}</span></span><span class="sy">${sym}</span>${lading?`<sup style="font-size:.6em">${lading}</sup>`:''}</span>`;
@@ -590,13 +612,21 @@ sorteer($('#oef-ee'), {id:'ee', titel:'Oefening 5 · Exo- of endo-energetisch?',
 sorteer($('#oef-ed'), {id:'ed', titel:'Oefening 6 · Lees het energiediagram', opties:[{k:'exo',label:'exo-energetisch'},{k:'endo',label:'endo-energetisch'}],
   items: ['exo','endo','endo','exo'].map((s,i) => ({tekst:`Is deze reactie exo- of endo-energetisch?<svg viewBox="0 0 420 300">${diagram(s)}</svg>`, antwoord:s, uitleg: s==='exo'?'De reactieproducten liggen lager: energie afgegeven.':'De reactieproducten liggen hoger: energie opgenomen.'}))});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
+Object.assign(ZH, {
+ beg:{opdracht:'Schrijf de reactie van waterstofgas met zuurstofgas tot water als reactievergelijking. Duid de reagentia, de reactiepijl en de reactieproducten aan. Wat is een aflopende reactie?', model:'<p>2 H₂ + O₂ → 2 H₂O. Reagentia: H₂ en O₂ (links). Reactieproduct: H₂O (rechts). Aflopend: de reactie gaat door tot een van de reagentia op is.</p>'},
+ massa:{opdracht:'Schrijf de wet van behoud van massa. 12 g koolstof reageert met 32 g zuurstofgas. Hoeveel gram koolstofdioxide ontstaat er?', model:'<p>De totale massa van de reagentia is gelijk aan de totale massa van de reactieproducten. 12 g + 32 g = 44 g koolstofdioxide.</p>'},
+ atoom:{opdracht:'Schrijf de wet van behoud van atomen. Tel de atomen links en rechts in 2 H₂ + O₂ → 2 H₂O.', model:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij: ze hergroeperen. Links: 4 H en 2 O. Rechts: 4 H en 2 O.</p>'},
+ bal:{opdracht:'Balanceer: … N₂ + … H₂ → … NH₃ en … Mg + … O₂ → … MgO.', model:'<p>N₂ + 3 H₂ → 2 NH₃ · 2 Mg + O₂ → 2 MgO. Pas alleen de coëfficiënten aan, nooit de indices.</p>'},
+ ee:{opdracht:'Leg uit wat een exo-energetische en een endo-energetische reactie is. Geef van elk een voorbeeld.', model:'<p><b>Exo-energetisch</b>: de reactie geeft energie af aan de omgeving (verbranding van gas). <b>Endo-energetisch</b>: de reactie neemt energie op uit de omgeving (fotosynthese, een koudekompres).</p>'},
+ ed:{opdracht:'Teken een energiediagram van een exo-energetische reactie. Duid reagentia en reactieproducten aan.', model:'<p>De reactieproducten liggen <b>lager</b> dan de reagentia: het verschil is de energie die de reactie afgeeft. Bij een endo-energetische reactie liggen de reactieproducten hoger.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 4</h3><ul>
-  ${regel('Ik hanteer de begrippen reactievergelijking, aflopende reactie, reagentia en reactieproducten.', scores.beg)}
-  ${regel('Ik geef de wet van behoud van massa weer en hanteer ze correct.', scores.massa)}
-  ${regel('Ik geef de wet van behoud van atomen weer en hanteer ze correct.', scores.atoom)}
-  ${regel('Ik kan een reactievergelijking uitbalanceren.', scores.bal)}
-  ${regel('Ik onderscheid exo- en endo-energetische reacties vanuit de energie-uitwisseling.', scores.ee)}
-  ${regel('Ik leid uit een energiediagram af of een reactie endo- of exo-energetisch is.', scores.ed)}</ul>`; };
+  ${regel('Ik hanteer de begrippen reactievergelijking, aflopende reactie, reagentia en reactieproducten.', scores.beg, 'beg')}
+  ${regel('Ik geef de wet van behoud van massa weer en hanteer ze correct.', scores.massa, 'massa')}
+  ${regel('Ik geef de wet van behoud van atomen weer en hanteer ze correct.', scores.atoom, 'atoom')}
+  ${regel('Ik kan een reactievergelijking uitbalanceren.', scores.bal, 'bal')}
+  ${regel('Ik onderscheid exo- en endo-energetische reacties vanuit de energie-uitwisseling.', scores.ee, 'ee')}
+  ${regel('Ik leid uit een energiediagram af of een reactie endo- of exo-energetisch is.', scores.ed, 'ed')}</ul>`; };
 updateIkKan();
 
 klapOefeningen();

@@ -183,13 +183,21 @@ sorteer($('#oef-ee'), {id:'ee', titel:'Oefening 5 · Exo- of endo-energetisch?',
 sorteer($('#oef-ed'), {id:'ed', titel:'Oefening 6 · Lees het energiediagram', opties:[{k:'exo',label:'exo-energetisch'},{k:'endo',label:'endo-energetisch'}],
   items: ['exo','endo','endo','exo'].map((s,i) => ({tekst:`Is deze reactie exo- of endo-energetisch?<svg viewBox="0 0 420 300">${diagram(s)}</svg>`, antwoord:s, uitleg: s==='exo'?'De reactieproducten liggen lager: energie afgegeven.':'De reactieproducten liggen hoger: energie opgenomen.'}))});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
+Object.assign(ZH, {
+ beg:{opdracht:'Schrijf de reactie van waterstofgas met zuurstofgas tot water als reactievergelijking. Duid de reagentia, de reactiepijl en de reactieproducten aan. Wat is een aflopende reactie?', model:'<p>2 H₂ + O₂ → 2 H₂O. Reagentia: H₂ en O₂ (links). Reactieproduct: H₂O (rechts). Aflopend: de reactie gaat door tot een van de reagentia op is.</p>'},
+ massa:{opdracht:'Schrijf de wet van behoud van massa. 12 g koolstof reageert met 32 g zuurstofgas. Hoeveel gram koolstofdioxide ontstaat er?', model:'<p>De totale massa van de reagentia is gelijk aan de totale massa van de reactieproducten. 12 g + 32 g = 44 g koolstofdioxide.</p>'},
+ atoom:{opdracht:'Schrijf de wet van behoud van atomen. Tel de atomen links en rechts in 2 H₂ + O₂ → 2 H₂O.', model:'<p>Bij een reactie verdwijnen er geen atomen en komen er geen bij: ze hergroeperen. Links: 4 H en 2 O. Rechts: 4 H en 2 O.</p>'},
+ bal:{opdracht:'Balanceer: … N₂ + … H₂ → … NH₃ en … Mg + … O₂ → … MgO.', model:'<p>N₂ + 3 H₂ → 2 NH₃ · 2 Mg + O₂ → 2 MgO. Pas alleen de coëfficiënten aan, nooit de indices.</p>'},
+ ee:{opdracht:'Leg uit wat een exo-energetische en een endo-energetische reactie is. Geef van elk een voorbeeld.', model:'<p><b>Exo-energetisch</b>: de reactie geeft energie af aan de omgeving (verbranding van gas). <b>Endo-energetisch</b>: de reactie neemt energie op uit de omgeving (fotosynthese, een koudekompres).</p>'},
+ ed:{opdracht:'Teken een energiediagram van een exo-energetische reactie. Duid reagentia en reactieproducten aan.', model:'<p>De reactieproducten liggen <b>lager</b> dan de reagentia: het verschil is de energie die de reactie afgeeft. Bij een endo-energetische reactie liggen de reactieproducten hoger.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 4</h3><ul>
-  ${regel('Ik hanteer de begrippen reactievergelijking, aflopende reactie, reagentia en reactieproducten.', scores.beg)}
-  ${regel('Ik geef de wet van behoud van massa weer en hanteer ze correct.', scores.massa)}
-  ${regel('Ik geef de wet van behoud van atomen weer en hanteer ze correct.', scores.atoom)}
-  ${regel('Ik kan een reactievergelijking uitbalanceren.', scores.bal)}
-  ${regel('Ik onderscheid exo- en endo-energetische reacties vanuit de energie-uitwisseling.', scores.ee)}
-  ${regel('Ik leid uit een energiediagram af of een reactie endo- of exo-energetisch is.', scores.ed)}</ul>`; };
+  ${regel('Ik hanteer de begrippen reactievergelijking, aflopende reactie, reagentia en reactieproducten.', scores.beg, 'beg')}
+  ${regel('Ik geef de wet van behoud van massa weer en hanteer ze correct.', scores.massa, 'massa')}
+  ${regel('Ik geef de wet van behoud van atomen weer en hanteer ze correct.', scores.atoom, 'atoom')}
+  ${regel('Ik kan een reactievergelijking uitbalanceren.', scores.bal, 'bal')}
+  ${regel('Ik onderscheid exo- en endo-energetische reacties vanuit de energie-uitwisseling.', scores.ee, 'ee')}
+  ${regel('Ik leid uit een energiediagram af of een reactie endo- of exo-energetisch is.', scores.ed, 'ed')}</ul>`; };
 updateIkKan();
 '''
 pagina('chemie-reactie.html', 'De chemische reactie', 'Chemie · 3de jaar · thema 4 · hoofdstuk 1 en 2',

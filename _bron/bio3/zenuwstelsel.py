@@ -529,16 +529,27 @@ sorteer($('#oef-zh'), {id:'zh', titel:'Oefening 8 · Bloedsuikerspiegel', items:
 sorteer($('#oef-bs'), {id:'bs', titel:'Oefening 9 · Welke vorm van diabetes?', opties:[{k:'1',label:'type 1'},{k:'2',label:'type 2'},{k:'z',label:'zwangerschapsdiabetes'}], items:[
   {tekst:'De alvleesklier maakt geen insuline meer.', antwoord:'1'},{tekst:'De cellen reageren minder goed op insuline.', antwoord:'2'},{tekst:'Het ontstaat tijdens de zwangerschap.', antwoord:'z'},{tekst:'De persoon moet insuline inspuiten.', antwoord:'1'},{tekst:'Meer bewegen en gezond eten helpen veel.', antwoord:'2'}]});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
+Object.assign(ZH, {
+ sys:{opdracht:'Schrijf het schema van prikkel tot reactie. Schrijf bij het zenuwstelsel en bij het hormoonstelsel hoe de boodschap gaat, en welk van de twee het snelst is.', model:'<p>prikkel → receptor → verwerking → effector → reactie</p><p><b>Zenuwstelsel</b>: elektrische impulsen via neuronen: <b>snel</b>.<br><b>Hormoonstelsel</b>: hormonen via het bloed: <b>trager</b>, maar het werkt langer.</p>'},
+ czs:{opdracht:'Welke delen horen bij het centrale zenuwstelsel (CZS)? Wat is het perifere zenuwstelsel (PZS)? Schrijf 4 manieren waarop het CZS beschermd is.', model:'<p><b>CZS</b>: hersenen en ruggenmerg. <b>PZS</b>: alle zenuwen die het CZS verbinden met de zintuigen, spieren en klieren.</p><p>Bescherming: schedel, wervelkolom, hersenvliezen, hersenvocht.</p>'},
+ br:{opdracht:'Teken de hersenen van opzij. Benoem 5 delen en schrijf bij 3 delen wat ze doen.', model:figModel('#br-svg') + '<p>grote hersenen: denken, bewust bewegen, waarnemen · kleine hersenen: evenwicht en vloeiende bewegingen · hersenstam: ademhaling en hartslag</p>'},
+ neu:{opdracht:'Teken een neuron. Benoem 6 delen en teken met een pijl de richting van de impuls. Noem de drie soorten neuronen.', model:figModel('#neu-svg') + '<p>Soorten: sensorisch neuron, schakelneuron, motorisch neuron. De impuls gaat van de dendrieten via het cellichaam en het axon naar de eindknopjes.</p>'},
+ imp:{opdracht:'Leg in 4 stappen uit hoe een impuls van het ene neuron naar het volgende gaat. Gebruik: eindknopje, blaasjes, neurotransmitter, synaptische spleet, receptor.', model:'<ol><li>Een elektrische impuls komt aan in het eindknopje.</li><li>De blaasjes laten neurotransmitter vrij in de synaptische spleet.</li><li>De neurotransmitter bindt op de receptoren van het volgende neuron.</li><li>Daar ontstaat een nieuwe elektrische impuls.</li></ol>'},
+ aa:{opdracht:'Leg het verschil uit tussen het animale en het autonome zenuwstelsel. Geef van elk 2 voorbeelden.', model:'<p><b>Animaal</b>: bewust, met de skeletspieren, je kan het sturen (je gsm pakken, stappen).<br><b>Autonoom</b>: vanzelf, voor de organen, je kan het niet sturen (hartslag, ademhaling, vertering, zweten).</p>'},
+ rf:{opdracht:'Teken de reflexboog bij een hete pan: van receptor tot effector. Leg uit waarom een reflex sneller is dan een bewuste beweging.', model:figModel('#rb-svg') + '<p>receptor → sensorisch neuron → schakelneuron in het ruggenmerg → motorisch neuron → spier. Een reflex is sneller: de impuls gaat niet eerst naar de grote hersenen.</p>'},
+ zh:{opdracht:'Maak een schema: wat doet de alvleesklier als er te veel suiker in je bloed is? En als er te weinig is?', model:'<p><b>Te veel suiker</b> (na het eten) → alvleesklier maakt <b>insuline</b> → lever en spieren nemen glucose op → bloedsuikerspiegel daalt.</p><p><b>Te weinig suiker</b> (na het sporten) → alvleesklier maakt <b>glucagon</b> → lever geeft glucose af → bloedsuikerspiegel stijgt.</p>'},
+ bs:{opdracht:'Noem de drie vormen van diabetes. Schrijf bij elke vorm wat er misloopt.', model:'<p><b>Type 1</b>: de alvleesklier maakt geen insuline meer. <b>Type 2</b>: de cellen reageren minder goed op insuline. <b>Zwangerschapsdiabetes</b>: ontstaat tijdens de zwangerschap, verdwijnt meestal na de bevalling.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 4</h3><ul>
-  ${regel('Ik leg uit hoe prikkels en reacties gecoördineerd worden door het zenuwstelsel en het hormoonstelsel.', scores.sys)}
-  ${regel('Ik leg het verschil uit tussen het centrale en het perifere zenuwstelsel, en hoe hersenen en ruggenmerg beschermd worden.', scores.czs)}
-  ${regel('Ik benoem en herken de grote delen van de hersenen.', som('br','brA'))}
-  ${regel('Ik herken en benoem de delen van het neuron en de soorten neuronen.', som('neu','neuA','tnA'))}
-  ${regel('Ik leg uit hoe de elektrische impulsgeleiding en de chemische impulsoverdracht verlopen.', som('imp','synA'))}
-  ${regel('Ik leg het verschil uit tussen het animale en het autonome zenuwstelsel.', scores.aa)}
-  ${regel('Ik leg uit hoe de informatieoverdracht verloopt bij reflexen en bij bewuste bewegingen.', som('rf','rbA'))}
-  ${regel('Ik leg uit hoe de alvleesklier zorgt voor homeostase van de bloedsuikerspiegel.', scores.zh)}
-  ${regel('Ik benoem de drie vormen van diabetes.', scores.bs)}</ul>`; };
+  ${regel('Ik leg uit hoe prikkels en reacties gecoördineerd worden door het zenuwstelsel en het hormoonstelsel.', scores.sys, 'sys')}
+  ${regel('Ik leg het verschil uit tussen het centrale en het perifere zenuwstelsel, en hoe hersenen en ruggenmerg beschermd worden.', scores.czs, 'czs')}
+  ${regel('Ik benoem en herken de grote delen van de hersenen.', som('br','brA'), 'br')}
+  ${regel('Ik herken en benoem de delen van het neuron en de soorten neuronen.', som('neu','neuA','tnA'), 'neu')}
+  ${regel('Ik leg uit hoe de elektrische impulsgeleiding en de chemische impulsoverdracht verlopen.', som('imp','synA'), 'imp')}
+  ${regel('Ik leg het verschil uit tussen het animale en het autonome zenuwstelsel.', scores.aa, 'aa')}
+  ${regel('Ik leg uit hoe de informatieoverdracht verloopt bij reflexen en bij bewuste bewegingen.', som('rf','rbA'), 'rf')}
+  ${regel('Ik leg uit hoe de alvleesklier zorgt voor homeostase van de bloedsuikerspiegel.', scores.zh, 'zh')}
+  ${regel('Ik benoem de drie vormen van diabetes.', scores.bs, 'bs')}</ul>`; };
 updateIkKan();
 '''
 body = body.replace('__ZS__', img('zenuwstelsel.jpg')).replace('__BRAIN__', img('hersenen.jpg'))

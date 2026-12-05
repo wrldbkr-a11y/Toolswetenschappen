@@ -253,13 +253,21 @@ sorteer($('#oef-cls'), {id:'cls', titel:'Oefening 7 · Ionverbinding of covalent
   {tekst:'NaCl', antwoord:'i', uitleg:'Na is een metaal, Cl een niet-metaal.'},{tekst:'CO<sub>2</sub>', antwoord:'c', uitleg:'C en O zijn niet-metalen.'},{tekst:'CaCl<sub>2</sub>', antwoord:'i', uitleg:'Ca is een metaal.'},
   {tekst:'NH<sub>3</sub>', antwoord:'c', uitleg:'N en H zijn niet-metalen.'},{tekst:'KBr', antwoord:'i'},{tekst:'CH<sub>4</sub>', antwoord:'c'},{tekst:'Al<sub>2</sub>O<sub>3</sub>', antwoord:'i', uitleg:'Al is een metaal.'},{tekst:'SO<sub>2</sub>', antwoord:'c'}]});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
+Object.assign(ZH, {
+ dm:{opdracht:'Teken met bolletjes een enkelvoudige stof (zuurstofgas, O₂) en een samengestelde stof (water, H₂O). Leg het verschil uit.', model:'<p>Enkelvoudige stof: moleculen met <b>één soort</b> atomen (O₂: twee gelijke bolletjes). Samengestelde stof: moleculen met <b>meerdere soorten</b> atomen (H₂O: één groot O-bolletje met twee kleine H-bolletjes).</p>'},
+ as:{opdracht:'Leg het verschil uit tussen een analyse en een synthese. Geef van elk een voorbeeld.', model:'<p><b>Analyse</b>: een samengestelde stof wordt ontleed in eenvoudiger stoffen (water → waterstofgas + zuurstofgas). <b>Synthese</b>: stoffen worden samengevoegd tot een samengestelde stof (waterstofgas + zuurstofgas → water).</p>'},
+ ic:{opdracht:'Wat betekent de 2 in 3 H₂O? Wat betekent de 3? Hoeveel H-atomen en O-atomen zijn er in totaal?', model:'<p>De 2 is een <b>index</b>: 2 H-atomen in één molecule. De 3 is een <b>coëfficiënt</b>: 3 moleculen. Totaal: 6 H-atomen en 3 O-atomen.</p>'},
+ form:{opdracht:'Enkelvoudig of samengesteld? N₂, NaCl, Fe, CO₂, O₃. Leg uit hoe je het ziet aan de formule.', model:'<p>Enkelvoudig: N₂, Fe, O₃ (één soort symbool). Samengesteld: NaCl, CO₂ (meerdere symbolen).</p>'},
+ bind:{opdracht:'Leg in je eigen woorden uit hoe een ionbinding, een atoombinding en een metaalbinding ontstaan.', model:'<p><b>Ionbinding</b>: een metaal geeft elektronen aan een niet-metaal; positieve en negatieve ionen trekken elkaar aan. <b>Atoombinding</b>: niet-metalen delen elektronenparen. <b>Metaalbinding</b>: metaalatomen delen hun valentie-elektronen als een elektronenzee.</p>'},
+ cls:{opdracht:'Ionverbinding of covalente verbinding: NaCl, H₂O, MgO, CO₂? Leg uit hoe je het met het PSE ziet.', model:'<p>Metaal + niet-metaal → ionverbinding: NaCl, MgO. Alleen niet-metalen → covalente verbinding: H₂O, CO₂.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 3</h3><ul>
-  ${regel('Ik verklaar met het deeltjesmodel het verschil tussen een enkelvoudige en een samengestelde stof.', scores.dm)}
-  ${regel('Ik leg het verschil uit tussen een analyse en een synthese.', scores.as)}
-  ${regel('Ik beschrijf de betekenis van een index en het verschil met een coëfficiënt.', som('tel','ic'))}
-  ${regel('Ik classificeer stoffen met hun formule of naam als enkelvoudig of samengesteld.', scores.form)}
-  ${regel('Ik leg uit hoe een ionbinding, een atoombinding en een metaalbinding tot stand komen.', scores.bind)}
-  ${regel('Ik classificeer met het PSE stoffen als ionverbinding of covalente verbinding.', scores.cls)}</ul>`; };
+  ${regel('Ik verklaar met het deeltjesmodel het verschil tussen een enkelvoudige en een samengestelde stof.', scores.dm, 'dm')}
+  ${regel('Ik leg het verschil uit tussen een analyse en een synthese.', scores.as, 'as')}
+  ${regel('Ik beschrijf de betekenis van een index en het verschil met een coëfficiënt.', som('tel','ic'), 'ic')}
+  ${regel('Ik classificeer stoffen met hun formule of naam als enkelvoudig of samengesteld.', scores.form, 'form')}
+  ${regel('Ik leg uit hoe een ionbinding, een atoombinding en een metaalbinding tot stand komen.', scores.bind, 'bind')}
+  ${regel('Ik classificeer met het PSE stoffen als ionverbinding of covalente verbinding.', scores.cls, 'cls')}</ul>`; };
 updateIkKan();
 '''
 pagina('chemie-samenstelling.html', 'Chemische samenstelling van stoffen', 'Chemie · 3de jaar · thema 3 · hoofdstuk 1 en 2',

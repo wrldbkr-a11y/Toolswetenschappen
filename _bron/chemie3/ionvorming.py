@@ -119,10 +119,15 @@ sorteer($('#oef-deel'), {id:'deel', titel:'Oefening 5 · Protonen en elektronen 
   {tekst:'Cl<sup>−</sup> (Z = 17)', opties:[{k:'a',label:'17 p en 16 e⁻'},{k:'b',label:'17 p en 18 e⁻'},{k:'c',label:'18 p en 17 e⁻'}], antwoord:'b', uitleg:'1 elektron opgenomen: 17 + 1 = 18.'},
   {tekst:'Al<sup>3+</sup> (Z = 13)', opties:[{k:'a',label:'13 p en 10 e⁻'},{k:'b',label:'13 p en 16 e⁻'},{k:'c',label:'10 p en 13 e⁻'}], antwoord:'a', uitleg:'3 elektronen afgegeven: 13 − 3 = 10.'},
   {tekst:'O<sup>2−</sup> (Z = 8)', opties:[{k:'a',label:'8 p en 6 e⁻'},{k:'b',label:'8 p en 10 e⁻'},{k:'c',label:'10 p en 8 e⁻'}], antwoord:'b', uitleg:'2 elektronen opgenomen: 8 + 2 = 10.'}]});
+Object.assign(ZH, {
+ wanneer:{opdracht:'Teken de elektronen van natrium en van chloor in hun schillen. Leg uit waarom natrium een positief ion wordt en chloor een negatief ion.', model:'<p>Na: 2, 8, 1 → geeft 1 elektron af → <b>Na⁺</b>. Cl: 2, 8, 7 → neemt 1 elektron op → <b>Cl⁻</b>.</p><p>Een atoom wordt een ion om een <b>edelgasconfiguratie</b> te krijgen: een volle buitenste schil. Metalen geven elektronen af (positief), niet-metalen nemen elektronen op (negatief).</p>'},
+ notatie:{opdracht:'Schrijf de notatie en de naam van het ion van magnesium, zuurstof, kalium en chloor.', model:'<p>Mg²⁺ magnesiumion · O²⁻ oxide-ion · K⁺ kaliumion · Cl⁻ chloride-ion</p>'},
+ deeltjes:{opdracht:'Hoeveel protonen en elektronen heeft een Al³⁺-ion? En een S²⁻-ion? Schrijf hoe je het berekent.', model:'<p>Al³⁺: 13 protonen, 13 − 3 = 10 elektronen. S²⁻: 16 protonen, 16 + 2 = 18 elektronen. Het aantal protonen verandert nooit.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle hoofdstuk 4</h3><ul>
-  ${regel('Ik leg uit wanneer een ion gevormd wordt.', scores.teken && scores.wat ? {juist:scores.teken.juist+scores.wat.juist, totaal:scores.teken.totaal+scores.wat.totaal, klaar:scores.teken.klaar&&scores.wat.klaar} : (scores.teken||scores.wat))}
-  ${regel('Ik benoem een ion en geef de notatie weer.', scores.not && scores.naam ? {juist:scores.not.juist+scores.naam.juist, totaal:scores.not.totaal+scores.naam.totaal, klaar:scores.not.klaar&&scores.naam.klaar} : (scores.not||scores.naam))}
-  ${regel('Ik bereken het aantal protonen en elektronen in een ion.', scores.deel)}</ul>`; };
+  ${regel('Ik leg uit wanneer een ion gevormd wordt.', scores.teken && scores.wat ? {juist:scores.teken.juist+scores.wat.juist, totaal:scores.teken.totaal+scores.wat.totaal, klaar:scores.teken.klaar&&scores.wat.klaar} : (scores.teken||scores.wat), 'wanneer')}
+  ${regel('Ik benoem een ion en geef de notatie weer.', scores.not && scores.naam ? {juist:scores.not.juist+scores.naam.juist, totaal:scores.not.totaal+scores.naam.totaal, klaar:scores.not.klaar&&scores.naam.klaar} : (scores.not||scores.naam), 'notatie')}
+  ${regel('Ik bereken het aantal protonen en elektronen in een ion.', scores.deel, 'deeltjes')}</ul>`; };
 updateIkKan();
 '''
 pagina('chemie-ionvorming.html', 'Ionvorming', 'Chemie · 3de jaar · thema 2 · hoofdstuk 4',

@@ -329,12 +329,19 @@ sorteer($('#oef-ander'), {id:'ander', titel:'Oefening 5 · Dieren en planten', i
   {tekst:'Welk plantenhormoon laat vruchten rijpen?', opties:[{k:'a',label:'ethyleen'},{k:'b',label:'insuline'},{k:'c',label:'thyroxine'}], antwoord:'a'},
   {tekst:'Je legt groene bananen bij een rijpe banaan in een zak. Wat gebeurt er?', opties:[{k:'a',label:'ze rijpen sneller'},{k:'b',label:'ze rijpen trager'},{k:'c',label:'er verandert niets'}], antwoord:'a', uitleg:'De rijpe banaan geeft ethyleen af.'}]});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
+Object.assign(ZH, {
+ es:{opdracht:'Leg het verschil uit tussen excretie en secretie. Geef van elk 2 voorbeelden.', model:'<p><b>Excretie</b>: het lichaam verwijdert afvalstoffen (urine, koolstofdioxide). <b>Secretie</b>: kliercellen maken stoffen met een functie (speeksel, traanvocht, hormonen).</p>'},
+ type:{opdracht:'Teken een exocriene en een endocriene klier. Leg uit waar de klierafscheiding naartoe gaat.', model:figModel('#kt-svg') + '<p>Exocrien: met afvoerbuis, naar buiten of naar een holte. Endocrien: geen afvoerbuis, hormonen naar het bloed.</p>'},
+ exo:{opdracht:'Noem 2 exocriene klieren. Schrijf bij elke klier de klierafscheiding en de functie.', model:'<p>speekselklier → speeksel → maakt voedsel nat en begint de vertering van zetmeel · zweetklier → zweet → koelt af als het verdampt (ook: traanklier, talgklier, melkklier)</p>'},
+ endo:{opdracht:'Noem 2 hormoonklieren. Schrijf bij elke klier het hormoon en wat het doet.', model:'<p>schildklier → thyroxine → regelt de stofwisseling en helpt bij de groei · bijnier → adrenaline → maakt je klaar voor actie · alvleesklier → insuline en glucagon → regelt de bloedsuikerspiegel</p>'},
+ ander:{opdracht:'Leg met een voorbeeld uit hoe een dier met hormonen reageert. Leg met een voorbeeld uit hoe een plant met hormonen reageert.', model:'<p>Kikkervisje: de schildklier geeft thyroxine af → metamorfose (poten, longen, geen staart). Banaan: een rijpe banaan geeft ethyleen af → vruchten in de buurt rijpen sneller.</p>'}
+});
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle hoofdstuk 3 en 4</h3><ul>
-  ${regel('Ik leg het verschil uit tussen excretie- en secretieproducten.', scores.es)}
-  ${regel('Ik leg uit welke kliertypes bij de mens voorkomen.', som('type','ktA'))}
-  ${regel('Ik geef twee voorbeelden van exocriene klieren, hun klierafscheidingen en hun functie.', som('exo','huidA'))}
-  ${regel('Ik geef twee voorbeelden van endocriene klieren, hun klierafscheidingen en hun functie.', som('endo','hkA'))}
-  ${regel('Ik beschrijf hoe ook dieren en planten met hormonen reageren.', scores.ander)}</ul>`; };
+  ${regel('Ik leg het verschil uit tussen excretie- en secretieproducten.', scores.es, 'es')}
+  ${regel('Ik leg uit welke kliertypes bij de mens voorkomen.', som('type','ktA'), 'type')}
+  ${regel('Ik geef twee voorbeelden van exocriene klieren, hun klierafscheidingen en hun functie.', som('exo','huidA'), 'exo')}
+  ${regel('Ik geef twee voorbeelden van endocriene klieren, hun klierafscheidingen en hun functie.', som('endo','hkA'), 'endo')}
+  ${regel('Ik beschrijf hoe ook dieren en planten met hormonen reageren.', scores.ander, 'ander')}</ul>`; };
 updateIkKan();
 '''
 body = body.replace('__SPEEKSEL__', img('speekselklieren.jpg')).replace('__HORMOON__', img('hormoonklieren.jpg'))
