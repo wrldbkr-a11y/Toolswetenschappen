@@ -159,7 +159,7 @@ C['breking'] = dict(delen=[
    ('Breking of totale weerkaatsing?', 'Een straal in water (g = 49°) valt op het wateroppervlak met i = 55°. Wat gebeurt er?',
     [('Voorwaarde 1', 'van water naar lucht: dicht naar ijl. Klopt.'),
      ('Voorwaarde 2', 'i = 55° > g = 49°. Klopt.'),
-     ('Besluit', 'totale weerkaatsing: de straal kaatst terug in het water met r = 55°.')]),
+     ('Besluit', 'totale weerkaatsing: de straal kaatst terug in het water met R̂ = 55°.')]),
    [('Waarom kan er geen totale weerkaatsing zijn van lucht naar water?', 'Van ijl naar dicht breekt de straal naar de normaal toe. Er is altijd een gebroken straal.'),
     ('Hoe blijft licht in een glasvezel?', 'Het valt telkens met een invalshoek groter dan de grenshoek op de wand: totale weerkaatsing.')],
    ([('Wat is de grenshoek van water?', 'ongeveer 49°')],

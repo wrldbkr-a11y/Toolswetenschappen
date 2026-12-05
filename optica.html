@@ -483,7 +483,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 
   <section class="scene" id="s6" data-nr="3" data-title="Totale weerkaatsing" data-cat="breking">
     <div class="scene-head"><span class="num">3</span><h3>Totale (interne) weerkaatsing — van dicht naar ijl</h3></div>
-    <p class="scene-sub">Ga bij een overgang van een dichte naar een ijle middenstof met de hoek van inval steeds verder omhoog. Zolang er nog breking is, buigt de gebroken straal <strong>weg van de normaal</strong> (R̂ > Î). Vanaf de <em>grenshoek</em> Ĝ verdwijnt de gebroken straal volledig (ze scheert nog net over het grensvlak, R̂ = 90°) en treedt er <strong>totale weerkaatsing</strong> op — precies in het invalspunt, op het grensvlak zelf.</p>
+    <p class="scene-sub">Ga bij een overgang van een dichte naar een ijle middenstof met de hoek van inval steeds verder omhoog. Zolang er nog breking is, buigt de gebroken straal <strong>weg van de normaal</strong> (B̂ > Î). Vanaf de <em>grenshoek</em> Ĝ verdwijnt de gebroken straal volledig (ze scheert nog net over het grensvlak, B̂ = 90°) en treedt er <strong>totale weerkaatsing</strong> op — precies in het invalspunt, op het grensvlak zelf.</p>
     <div class="grid">
       <div class="canvas-wrap"><canvas id="c6" width="800" height="480"></canvas></div>
       <div class="controls">
@@ -1004,11 +1004,11 @@ function snellRefractDeg(n1,n2,i){
     ctx.restore();
     if(B){
       glowLine(ctx,cx,cy,B.x,B.y,'#00d9b0',2.6,0.8,8);
-      angleArc(ctx,cx,cy,r,1,-1,44,'#00d9b0','R̂');
+      angleArc(ctx,cx,cy,r,1,-1,44,'#00d9b0','B̂');
     }
     angleArc(ctx,cx,cy,i,-1,1,44,'#ff8a1e','Î');
     dot(ctx,cx,cy,3,'#1a2430',8);
-    read.innerHTML = `<span class="k">Î (dicht)</span> <span class="v">${i}°</span><br><span class="k">R̂ (ijl)</span> <span class="v">${r? r.toFixed(1)+'°':'—'}</span><br><span class="k">n1 sin Î = n2 sin R̂</span><br><span class="v">${(n1*Math.sin(i*D2R)).toFixed(3)} = ${(n2*Math.sin((r||0)*D2R)).toFixed(3)}</span><br><span class="ok">breking: weg van de normaal (R̂ > Î)</span>`;
+    read.innerHTML = `<span class="k">Î (dicht)</span> <span class="v">${i}°</span><br><span class="k">B̂ (ijl)</span> <span class="v">${r? r.toFixed(1)+'°':'—'}</span><br><span class="k">n1 sin Î = n2 sin B̂</span><br><span class="v">${(n1*Math.sin(i*D2R)).toFixed(3)} = ${(n2*Math.sin((r||0)*D2R)).toFixed(3)}</span><br><span class="ok">breking: weg van de normaal (B̂ > Î)</span>`;
   }
   const travIn = makeTraveler(()=>{const g=geo(); return [g.A,{x:cx,y:cy}];},230,'#ff8a1e',5.2);
   const travOut = makeTraveler(()=>{const g=geo(); return g.B?[{x:cx,y:cy},g.B]:[{x:cx,y:cy},{x:cx,y:cy}];},230,'#00d9b0',5.2);
@@ -1052,11 +1052,11 @@ function snellRefractDeg(n1,n2,i){
     ctx.restore();
     if(B){
       glowLine(ctx,cx,cy,B.x,B.y,'#00d9b0',2.6,0.8,8);
-      angleArc(ctx,cx,cy,r,1,1,44,'#00d9b0','R̂');
+      angleArc(ctx,cx,cy,r,1,1,44,'#00d9b0','B̂');
     }
     angleArc(ctx,cx,cy,i,-1,-1,44,'#ff8a1e','Î');
     dot(ctx,cx,cy,3,'#1a2430',8);
-    read.innerHTML = `<span class="k">Î (ijl)</span> <span class="v">${i}°</span><br><span class="k">R̂ (dicht)</span> <span class="v">${r? r.toFixed(1)+'°':'—'}</span><br><span class="k">n1 sin Î = n2 sin R̂</span><br><span class="v">${(n1*Math.sin(i*D2R)).toFixed(3)} = ${(n2*Math.sin((r||0)*D2R)).toFixed(3)}</span><br><span class="ok">breking: naar de normaal toe (R̂ < Î)</span>`;
+    read.innerHTML = `<span class="k">Î (ijl)</span> <span class="v">${i}°</span><br><span class="k">B̂ (dicht)</span> <span class="v">${r? r.toFixed(1)+'°':'—'}</span><br><span class="k">n1 sin Î = n2 sin B̂</span><br><span class="v">${(n1*Math.sin(i*D2R)).toFixed(3)} = ${(n2*Math.sin((r||0)*D2R)).toFixed(3)}</span><br><span class="ok">breking: naar de normaal toe (B̂ < Î)</span>`;
   }
   const travIn = makeTraveler(()=>{const g=geo(); return [g.A,{x:cx,y:cy}];},230,'#ff8a1e',5.2);
   const travOut = makeTraveler(()=>{const g=geo(); return g.B?[{x:cx,y:cy},g.B]:[{x:cx,y:cy},{x:cx,y:cy}];},230,'#00d9b0',5.2);
@@ -1103,7 +1103,7 @@ function snellRefractDeg(n1,n2,i){
     if(!tir && B){
       const fade = Math.max(0.15, 1 - i/(thetaC||90));
       glowLine(ctx,cx,cy,B.x,B.y,'#00d9b0',2.6,fade,8);
-      angleArc(ctx,cx,cy,r,1,-1,44,'#00d9b0','R̂');
+      angleArc(ctx,cx,cy,r,1,-1,44,'#00d9b0','B̂');
     }
     angleArc(ctx,cx,cy,i,-1,1,44,'#ff8a1e','Î');
     dot(ctx,cx,cy,3,'#1a2430',8);
@@ -1117,7 +1117,7 @@ function snellRefractDeg(n1,n2,i){
     }
     read.innerHTML = `<span class="k">grenshoek Ĝ</span> <span class="v">${thetaC? thetaC.toFixed(1)+'°':'n.v.t.'}</span><br>`+
       `<span class="k">Î</span> <span class="v">${i}°</span><br>`+
-      (tir? `<span class="flag">Î ≥ Ĝ → totale weerkaatsing in het invalspunt op het grensvlak</span>` : `<span class="k">R̂</span> <span class="v">${r.toFixed(1)}°</span> <span class="ok">— breking weg van de normaal (R̂ > Î)</span>`);
+      (tir? `<span class="flag">Î ≥ Ĝ → totale weerkaatsing in het invalspunt op het grensvlak</span>` : `<span class="k">B̂</span> <span class="v">${r.toFixed(1)}°</span> <span class="ok">— breking weg van de normaal (B̂ > Î)</span>`);
   }
   const travIn = makeTraveler(()=>{const g=geo(); return [g.A,{x:cx,y:cy}];},230,'#ff8a1e',5.2);
   const travRefl = makeTraveler(()=>{const g=geo(); return [{x:cx,y:cy},g.refl];},230,'#ff2d55',5.2);
