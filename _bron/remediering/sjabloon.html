@@ -116,7 +116,7 @@ const mc_ = v => `<div class="vraag" data-j="${v.j}"><span class="dok d3">DOK 3<
 const vraag_ = v => v.t === 'mc' ? mc_(v) : open_(v);
 const perDoelVoor = k => `<div class="pd">${k.doelen.map((d, i) => { const x = k.pd[i]; const n = x.oef.length + x.vr.length;
   return `<details class="pd-doel"><summary><span class="pd-nr">${i + 1}</span><span class="pd-t">${d}</span><span class="pd-n">${n ? n + (n === 1 ? ' opdracht' : ' opdrachten') : ''}</span></summary><div class="pd-in">
-    ${x.oef.length ? `<p><b>Oefeningen uit de cursus</b> · met je cursus dicht</p><ul>${x.oef.map(([nr, t]) => `<li>Oefening ${nr} · ${e(t)}</li>`).join('')}</ul>` : ''}
+    ${x.oef.length ? `<p><b>Oefeningen uit de cursus</b> · zonder in de theorie te kijken</p><ul>${x.oef.map(([nr, t]) => `<li>Oefening ${nr} · ${e(t)}</li>`).join('')}</ul>` : ''}
     ${x.vr.length ? `<p><b>Vragen</b> · schrijf eerst je antwoord, kijk daarna pas</p>${x.vr.map(j => vraag_(k.vragen[j])).join('')}` : ''}
     ${n ? '' : '<p>Voor dit doel herhaal je de uitleg in de cursus en maak je de Test jezelf-vragen.</p>'}</div></details>`; }).join('')}
   ${k.pdrest.length || k.pdvr.length ? `<details class="pd-doel"><summary><span class="pd-nr">+</span><span class="pd-t">Voor alle doelen samen</span></summary><div class="pd-in">
@@ -170,7 +170,7 @@ function kaartNa(k){
     <p>Verbeter elke foute vraag <b>in het groen</b>, met je cursus. Kijk bij welke groep (A, B, C of D) je fouten horen en doe wat erbij staat.</p>
     <ul class="soorten">${codesVan(k).map(([l, t, c, w]) => `<li><b>${l} · ${t}</b> <span class="wat">(codes ${c})</span><br>${w}</li>`).join('')}</ul>
     <details class="extra"><summary>Alle codes</summary><ul>${codesVan(k).map(([l, t, c, w, lijst]) => lijst.map(x => `<li><b>${l}</b> · ${x}</li>`).join('')).join('')}</ul></details>
-    <p>Maak daarna <b>per doel uit je tabel</b> de testoefening, met je cursus dicht. Kijk na en verbeter in het groen.</p>
+    <p>Maak daarna <b>per doel uit je tabel</b> de testoefening, zonder in de theorie te kijken. Kijk na en verbeter in het groen.</p>
     ${perDoelNa(k)}
     <div class="links"><a href="${k.cursus}">📘 Cursus</a><a class="licht" href="${k.tool[0]}">🧪 ${e(k.tool[1])}</a></div>
   </section>
@@ -223,7 +223,7 @@ function kaart(k, modus){
   </section>
 
   <section class="stap"><h2><span class="nr">2</span>Oefen de doelen met ✗ en ~</h2>
-    <p>Klik een doel open. Maak de oefeningen <b>met je cursus dicht</b>. Kijk daarna na met de oplossingen en verbeter <b>in het groen</b>. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening.</p>
+    <p>Klik een doel open. Maak de oefeningen <b>zonder in de theorie te kijken</b>. Kijk daarna na met de oplossingen en verbeter <b>in het groen</b>. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening.</p>
     ${perDoelVoor(k)}
     <div class="links"><a href="${k.cursus}#oefeningen">📘 Oefeningen in de cursus</a></div>
   </section>
