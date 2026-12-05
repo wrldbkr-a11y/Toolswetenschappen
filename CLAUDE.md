@@ -78,7 +78,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - 4NW: thema's in lesvolgorde: 1 Druk, 2 Energie en vermogen, 3 Warmte en gassen, 4 Elektriciteit.
 - Verklaren met de ladder: waarneming → deeltjes → druk → krachten → besluit. "Van pijlen naar zinnen" als leerlijn van het 3de tot het 5de jaar.
 
-## 6c. Chemie
+## 9. Chemie
 - Schillenmodel (Bohr): de kern en de schillen zijn voorgetekend als leerlingen een configuratie tekenen; zij tekenen alleen de elektronen.
 - Verdeling van de elektronen op een schil: op de K-schil staan de 2 elektronen samen bovenaan. Op de andere schillen één per één: boven, rechts, onder, links, en dan opnieuw in dezelfde volgorde (paren). Zo zijn ze over de hele schil gespreid en is er maar één juiste tekening.
 - 3de jaar: schillen alleen voor de eerste 18 elementen (K max 2, L max 8, M max 8). Notatie 2/8/1. Valentie-elektronen gekleurd.
@@ -89,12 +89,12 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Stofklassen: "ternaire zuren" en "ternaire zouten" (niet oxozuren). Vaste mengsels: "grof mengsel". Uitdampen in een "bekerglas" (geen verdampschaal).
 - Ionbinding in een tabel: de ionverhouding als twee aparte getallen, onder elk element. Leerlingen typen het aantal protonen zelf.
 
-## 6d. Biologie
+## 10. Biologie
 - "Synaptische spleet" (niet "synapsspleet"). De blaasjes met neurotransmitter zitten in het eindknopje.
 - Bladweefsels: dekweefsel (niet epidermis), vulweefsel (niet parenchym), waslaagje (niet cuticula), intercellulaire ruimte (niet "luchtholtes").
 - Organen en weefsels realistisch getekend (zie Tekeningen). Leerlingen moeten een orgaan meestal niet zelf kunnen tekenen: "een schets is genoeg".
 
-## 9. De cursus
+## 11. De cursus
 - Een ingevulde naslag, geen invulboek. Eerst voorkennis, dan de lesdoelen. Grafieken worden gegeven om af te lezen. Krachten tekenen doen leerlingen wel.
 - Per deel, altijd in deze volgorde:
   1. Het idee: 1 à 2 zinnen, vóór de figuur.
@@ -112,7 +112,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Leerkrachtversie: per deel alleen wisbordvragen (start, tijdens, einde) met antwoord en typische fout. Geen lesverloop.
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
-## 10. De tools
+## 12. De tools
 - Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar. Het leerplandoel staat klein, voor de leerkracht.
 - Voorkennis en "Weet je nog?" (3 vragen uit vorige lessen).
 - Oefeningen zijn openklapbaar, met titel en score.
@@ -122,7 +122,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Per lesdoel "Zonder hulp": een opdracht op papier, daarna het model en zelfbeoordeling (juist, bijna, nog niet). Het vinkje komt pas als de oefeningen goed gaan én de opdracht zonder hulp lukt.
 - Figuren niet te groot. Interne links openen in hetzelfde tabblad; externe links in een nieuw tabblad.
 
-## 11. Wat een collega aanlevert voor een nieuw vak of jaar
+## 13. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).
 - Per hoofdstuk de lesdoelen in leerlingentaal, met het leerplandoel erbij.
 - Per hoofdstuk: de typische fouten, 1 à 2 voorbeelden uit de leefwereld, wat leerlingen zelf moeten kunnen tekenen of berekenen.
