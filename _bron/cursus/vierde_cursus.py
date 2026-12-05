@@ -190,6 +190,20 @@ fig_pers = svg(
     pijl(420, 105, 420, 35, POS) + punt(420, 105, POS) + t(433, 50, 'F₂', 16, POS, 'start', 700) + t(490, 150, 'A₂', 14, INK, 'start', 700) +
     t(300, 230, 'kleine zuiger: kleine kracht · grote zuiger: grote kracht · overal dezelfde druk', 13, GRIJS), 600, 250)
 # F1: kracht op de kleine zuiger (naar beneden); F2: kracht van de olie op de grote zuiger (naar boven)
+fig_ubuis = svg(
+    '<rect x="0" y="0" width="600" height="270" fill="#fff"/>'
+    '<rect x="40" y="70" width="150" height="130" rx="26" fill="#e0f2fe" stroke="#475569" stroke-width="3"/>'
+    '<path d="M190,120 H256 V236 Q256,252 272,252 H318 Q334,252 334,236 V40" fill="none" stroke="#475569" stroke-width="3"/>'
+    '<path d="M214,40 V96 H190" fill="none" stroke="none"/>'
+    '<path d="M190,140 H236 V236 Q236,272 272,272 H318 Q354,272 354,236 V40" fill="none" stroke="#475569" stroke-width="3"/>'
+    '<path d="M236,170 V236 Q236,272 272,272 H318 Q354,272 354,236 V110 H334 V236 Q334,252 318,252 H272 Q256,252 256,236 V170 Z" fill="#93c5fd"/>'
+    + t(115, 140, 'gas', 16, '#0c4a6e') + t(115, 160, 'p<tspan baseline-shift="sub" font-size="11">gas</tspan>', 15, '#0c4a6e') +
+    t(344, 30, 'open: luchtdruk p₀', 13, GRIJS) +
+    '<line x1="226" y1="170" x2="380" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    '<line x1="360" y1="110" x2="392" y2="110" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>'
+    + pijl(384, 140, 384, 112, INK, 1.8) + pijl(384, 140, 384, 168, INK, 1.8) + t(398, 145, 'h', 16, INK, 'start', 700) +
+    t(480, 190, 'zelfde hoogte in dezelfde', 13, GRIJS) + t(480, 207, 'vloeistof → zelfde druk', 13, GRIJS), 600, 280)
+
 
 v_doelen = lesdoelen(
     'uitleggen hoe <b>hydrostatische druk</b> ontstaat;',
@@ -198,7 +212,7 @@ v_doelen = lesdoelen(
     'beredeneren wat het effect is op de hydrostatische druk als één factor verandert;',
     'de formule <b>p<sub>h</sub> = ρ · g · h</b> gebruiken en omvormen om ρ, g en h te berekenen;',
     'het <b>beginsel van Pascal</b> noteren;',
-    'uitleggen waarvan de <b>totale druk</b> in een vloeistof afhangt en die druk berekenen;',
+    'uitleggen waarvan de <b>totale druk</b> in een vloeistof afhangt en die druk berekenen, ook de gasdruk met een open U-buis;',
     'uitleggen wat de functie is van een <b>hydraulisch systeem</b> en er krachten en oppervlakten mee berekenen.')
 
 v1 = f'''<p>Duik je naar de bodem van een zwembad, dan voel je de druk op je oren toenemen. Boven je ligt een steeds dikkere laag water. Het gewicht van die laag water oefent een kracht uit op alles eronder. De druk die zo ontstaat, noem je de <b>hydrostatische druk</b>.</p>
@@ -225,6 +239,10 @@ v2 = f'''{kader('Beginsel van Pascal', '<p>Een druk die je uitoefent op een inge
 <p>Op het oppervlak van een open vloeistof botsen luchtdeeltjes: daar heerst de luchtdruk p₀. Volgens Pascal plant die druk zich door de hele vloeistof voort. Daarbij komt nog de hydrostatische druk. De <b>totale druk</b> op diepte h is dus:</p>
 <div class="formule">p<sub>tot</sub> = p₀ + ρ · g · h</div>
 <p>De totale druk hangt af van de <b>luchtdruk</b> boven de vloeistof en van de <b>hydrostatische druk</b> (dus van ρ, g en h). Omvormen: p<sub>h</sub> = p<sub>tot</sub> − p₀ en p₀ = p<sub>tot</sub> − p<sub>h</sub>.</p>
+<h3>Gasdruk meten met een open U-buis</h3>
+<p>Je verbindt een gasfles met een U-buis waarin water zit. Het andere been van de U-buis is open: daar drukt de lucht met de luchtdruk p₀. Is de gasdruk groter dan de luchtdruk (<b>overdruk</b>), dan duwt het gas het water aan zijn kant naar beneden. In het open been komt het water hoger te staan.</p>
+{figuur(fig_ubuis, 'Overdruk: het gas duwt het water weg. Het hoogteverschil h vertelt hoeveel groter de gasdruk is dan de luchtdruk.')}
+{kader('Gasdruk met een open U-buis', '<p>Op <b>dezelfde hoogte</b> in <b>dezelfde vloeistof</b> is de druk in beide benen even groot. Kies daarom de hoogte van het laagste vloeistofoppervlak.</p><p>Bij overdruk is de gasdruk de luchtdruk plus de hydrostatische druk van de kolom met hoogte h:</p><div class="formule">p<sub>gas</sub> = p₀ + ρ · g · h</div>')}
 <h3>Hydraulische systemen</h3>
 {figuur(fig_pers, 'Hydraulische pers: een kleine kracht op de kleine zuiger zorgt voor een grote kracht van de grote zuiger.')}
 <p>In een hydraulisch systeem zit een vloeistof (meestal olie) tussen twee zuigers. Duw je op de kleine zuiger, dan ontstaat er een druk in de olie. Volgens Pascal is die druk overal even groot, ook onder de grote zuiger. Omdat de grote zuiger een grotere oppervlakte heeft, is de kracht daar groter.</p>
@@ -257,6 +275,12 @@ v_oef = f'''{oef('opl_1', 1, 'Zwembad', 'Bereken de hydrostatische druk op de bo
   ('b', 'F₁ / A₁ = F₂ / A₂ → F₁ = F₂ · A₁ / A₂ = 11 772 · 4,0 / 200 = 235 N')], 'F₂ = 1,18 · 10⁴ N en F₁ = 2,4 · 10² N: 50 keer kleiner.')}
 {oef('opl_9', 9, 'Reservoir', 'Het wateroppervlak in een drinkwaterreservoir ligt 40 m hoger dan een kraan op het gelijkvloers. Hoe groot is de hydrostatische druk aan die kraan als de kraan dicht is?', [
   ('Gegeven', 'ρ = 1000 kg/m³ · g = 9,81 N/kg · h = 40 m'), ('Formule', 'p<sub>h</sub> = ρ · g · h'), ('Oplossing', 'p<sub>h</sub> = 1000 kg/m³ · 9,81 N/kg · 40 m = 3,924 · 10⁵ Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 3,924 · 10⁵ Pa ≈ 3,9 · 10⁵ Pa')], 'p<sub>h</sub> = 3,9 · 10⁵ Pa, bijna 4 keer de luchtdruk.')}'''
+
+v_oef += f"""{oef('opl_x', 0, 'Gasdruk met een U-buis', 'Een gasfles is verbonden met een open U-buis met water. In het open been staat het water 32,0 cm hoger dan aan de kant van de gasfles. De luchtdruk is 101 300 Pa.<ol class="deelvragen" type="a"><li>Is er in de fles een overdruk of een onderdruk? Hoe zie je dat?</li><li>Bereken de gasdruk in de fles.</li><li>Je vervangt het water door een olie met een kleinere massadichtheid. De gasdruk blijft gelijk. Wordt het hoogteverschil groter, kleiner of blijft het gelijk? Leg uit.</li></ol>', [
+  ('a', 'overdruk: het gas duwt het water aan zijn kant naar beneden, in het open been staat het hoger'),
+  ('b', 'p<sub>gas</sub> = p₀ + ρ · g · h = 101 300 Pa + 1000 kg/m³ · 9,81 N/kg · 0,320 m = 101 300 Pa + 3139 Pa = 104 439 Pa'),
+  ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 3: 104 439 Pa ≈ 1,04 · 10⁵ Pa'),
+  ('c', 'groter: ρ · g · h moet even groot blijven; is ρ kleiner, dan moet h groter zijn')], 'p<sub>gas</sub> = 1,04 · 10⁵ Pa; met olie wordt het hoogteverschil groter.')}"""
 
 v_samenv = '''<p><b>Hydrostatische druk</b> ontstaat door het gewicht van de vloeistof erboven: <b>p<sub>h</sub> = ρ · g · h</b>.</p>
 <p>Hangt af van diepte, massadichtheid en zwaarteveldsterkte; <b>niet</b> van vorm, hoeveelheid of richting.</p>
