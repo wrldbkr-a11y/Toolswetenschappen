@@ -3,7 +3,7 @@ ns = {}
 src = open('/home/claude/cursus/bouw.py', encoding='utf-8').read()
 exec(src.split('STAP = ')[0], ns)
 ns['SJABLOON'] = open('/home/claude/cursus/sjabloon_ac.html', encoding='utf-8').read().replace('{{HFST}}', '1')
-ns['FOOTER'] = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+ns['FOOTER'] = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 denk, oef, blok, tool, kader, figuur, bouw = (ns[k] for k in ['denk', 'oef', 'blok', 'tool', 'kader', 'figuur', 'bouw'])
 TOOL = 'ladingen.html'
 F = 'font-family="Inter,sans-serif"'

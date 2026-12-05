@@ -5,7 +5,7 @@ import re, sys, json
 B = '/home/claude/toolswetenschappen/_bron/cursus/'
 sys.path.insert(0, '/home/claude/cursus')
 import bouw as BM
-BM.FOOTER = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 g = {'__name__': 'bio4'}
 exec(open(B + 'chemie_cursus.py', encoding='utf-8').read().split("maak('cursus-chemie-wetenschap.html'")[0], g)   # helpers (figuur, oef, vk ...)
 exec(open(B + 'aso_veer.py', encoding='utf-8').read().split('GX, GY')[0], g)       # EDI_CSS, wisbord, edi

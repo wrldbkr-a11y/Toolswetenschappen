@@ -1,4 +1,4 @@
-# Bronbestanden van Oefentools wetenschappen
+# Bronbestanden van Leerplek wetenschappen
 
 Deze map bevat de scripts waarmee de cursussen, de remediëring en de Word-versies gemaakt worden. De website zelf (de HTML-bestanden één map hoger) werkt zonder deze map. De map begint met `_`, daardoor toont GitHub Pages ze niet op de site.
 

@@ -5,7 +5,7 @@ import re, sys
 B_ = '/home/claude/toolswetenschappen/_bron/cursus/'
 sys.path.insert(0, '/home/claude/cursus')
 import bouw as BM
-BM.FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 
 a = {'__name__': 'aso'}
 src = open(B_ + 'aso_krachten.py', encoding='utf-8').read()

@@ -6,7 +6,7 @@ import re, sys
 B = '/home/claude/toolswetenschappen/_bron/cursus/'
 sys.path.insert(0, '/home/claude/cursus')
 import bouw as BM
-BM.FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 
 # ---- optica: alle delen inlezen, de oude maak()-aanroepen opvangen in plaats van bouwen
 g = {'__name__': 'optica'}

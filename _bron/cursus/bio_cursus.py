@@ -2,7 +2,7 @@ import json, math
 ns = {}
 src = open('/home/claude/cursus/bouw.py', encoding='utf-8').read()
 exec(src.split('STAP = ')[0], ns)
-ns['FOOTER'] = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+ns['FOOTER'] = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 denk, oef, blok, tool, kader, figuur, bouw = (ns[k] for k in ['denk', 'oef', 'blok', 'tool', 'kader', 'figuur', 'bouw'])
 lees = lambda f: open('/home/claude/cursus/' + f, encoding='utf-8').read()
 TOOL = 'biologie-prikkels.html'

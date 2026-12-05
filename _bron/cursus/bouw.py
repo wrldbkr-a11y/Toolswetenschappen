@@ -65,6 +65,6 @@ def overzicht_link(s, bestand):
             return s.replace('<p class="intro">', f'<p class="intro" style="margin-bottom:4px">🧭 {link}: waar past dit hoofdstuk in de cursus?</p><p class="intro">', 1)
     return s
 
-FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+FOOTER = 'Cursus fysica — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 STAP = '<div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div>'
 

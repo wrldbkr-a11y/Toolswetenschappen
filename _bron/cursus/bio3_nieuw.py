@@ -9,7 +9,7 @@ import re, sys
 B = '/home/claude/toolswetenschappen/_bron/cursus/'
 sys.path.insert(0, '/home/claude/cursus')
 import bouw as BM
-BM.FOOTER = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus biologie — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 
 # ---- bestaande inhoud laden (zonder de oude bouwstappen)
 g = {'__name__': 'bio2'}

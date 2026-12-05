@@ -5,7 +5,7 @@ const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Docu
 const D = JSON.parse(fs.readFileSync('/home/claude/word/data/cursus.json'));
 const UIT = process.argv[2] || '/home/claude/word/Cursus_Elektrostatica_5Wet.docx';
 const META = Object.assign({ boven: 'FYSICA 5DE JAAR · THEMA 1', titel: 'Elektrostatica', sub: 'Ladingen · Krachten tussen ladingen · Elektrisch veld · Potentiaal', maker: 'Fysica 5de jaar',
-  intro: 'Deze cursus hoort bij de tools op Oefentools wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
+  intro: 'Deze cursus hoort bij de tools op Leerplek wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
   process.argv[3] ? JSON.parse(process.argv[3]) : {});
 // Leesbaar voor alle leerlingen: een duidelijke schreefloze letter die op elke computer staat.
 const SERIF = 'Arial', SANS = 'Arial';
@@ -142,7 +142,7 @@ if (J) {
     ['Deze cursus (papier)', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
     ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, kijkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
     ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
-  kids.push(tekst('Je vindt de online cursus en de tools op Oefentools wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
+  kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
   kids.push(kopZW('Zo is elk deel opgebouwd'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
     ['Het idee', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'],

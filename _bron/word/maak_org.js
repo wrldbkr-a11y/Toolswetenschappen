@@ -76,7 +76,7 @@ function document(o) {
     .forEach(t => kids.push(new Paragraph({ numbering: { reference: 'bol', level: 0 }, spacing: { after: 40 }, children: [tekst(t, { size: 19 })] })));
   kids.push(alinea([tekst('Een onderstreepte titel is een link naar het hoofdstuk in de online cursus.', { italics: true, size: 16, color: DIM })], { before: 120 }));
   return new Document({
-    creator: 'Oefentools wetenschappen', title: `${o.vak} ${o.jaar} · overzicht van het jaar`,
+    creator: 'Leerplek wetenschappen', title: `${o.vak} ${o.jaar} · overzicht van het jaar`,
     styles: { default: { document: { run: { font: FONT, size: 20 } } } },
     numbering: { config: [{ reference: 'bol', levels: [{ level: 0, format: LevelFormat.BULLET, text: '•', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 360, hanging: 260 } } } }] }] },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1000, bottom: 1000, left: 1134, right: 1134 } } }, children: kids }] });

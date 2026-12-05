@@ -2,7 +2,7 @@
 # Wordt uitgevoerd aan het einde van nw5_nieuw.py (zelfde naamruimte: pagina, svg, t, pijl, punt, label, rooster, HK, oef_fig, oef_opl, hernummer ...).
 import math, re
 BM.SJABLOON = SJ_STD
-BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 D5 = lambda idee, vb, test, wb, letop=None, **kw: dict(idee=idee, vb=vb, test=test, wb=wb, letop=letop, **kw)
 def ttabel(kop, rijen):
     return ('<table class="vb grid"><tr>' + ''.join(f'<td><b>{k}</b></td>' for k in kop) + '</tr>'

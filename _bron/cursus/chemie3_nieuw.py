@@ -5,7 +5,7 @@ import re, sys
 B = '/home/claude/toolswetenschappen/_bron/cursus/'
 sys.path.insert(0, '/home/claude/cursus')
 import bouw as BM
-BM.FOOTER = 'Cursus chemie — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus chemie — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 
 g = {'__name__': 'chemie'}
 exec(open(B + 'chemie_cursus.py', encoding='utf-8').read().split("maak('cursus-chemie-wetenschap.html'")[0], g)

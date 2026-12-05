@@ -30,7 +30,7 @@ function infoTabel(w) {
 
 const kids = [];
 kids.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: 'Activerende werkvormen wetenschappen', font: FONT })] }));
-kids.push(p([r('Bundel bij de tools en cursussen op Oefentools wetenschappen · biologie, chemie en fysica', { bold: true, color: GRIJS, size: 24 })]));
+kids.push(p([r('Bundel bij de tools en cursussen op Leerplek wetenschappen · biologie, chemie en fysica', { bold: true, color: GRIJS, size: 24 })]));
 kids.push(p('Deze bundel geeft per onderdeel van elke tool één tot drie activerende werkvormen. Kies wat bij je klas past en schrap de rest. De werkvormen houden rekening met een taalzwakke klas: vaste zinsmodellen, veel visuele steun en eerst zelf denken voor je spreekt.'));
 kids.push(p([r('Groepering: ', { bold: true }), r('I = individueel · D = in duo · G = in groepjes van 3 à 4 · K = klassikaal. Een pijl (I → D → K) toont de volgorde.')]));
 kids.push(p([r('Veiligheid: ', { bold: true }), r('controleer bij proeven met vuur, lasers, hoogspanning of chemicaliën altijd de schoolregels en voorzie een veiligheidsbril.')]));

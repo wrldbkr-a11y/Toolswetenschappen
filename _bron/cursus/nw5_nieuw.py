@@ -245,7 +245,7 @@ PAG = [('ladingen_cursus.py', 'ladingen', 1, 'cursus-ladingen.html', 'Fysica 5de
         'Deze cursus hoort bij de tool <a href="elektrisch-veld.html">Elektrisch veld</a>. Oefeningen maak je op papier.'),
        ('potentiaal_cursus.py', 'potentiaal', 4, 'cursus-potentiaal.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 4', 'Potentiaal',
         'Deze cursus hoort bij de tool <a href="potentiaal.html">Potentiaal</a>. Oefeningen maak je op papier.')]
-BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Oefentools wetenschappen.'
+BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 for i, (bron, k, hfst, bestand, eyebrow, titel, intro) in enumerate(PAG):
     ns = laad(bron)
     oefs = ns['oefs'].split('</button></p>', 1)[1]
