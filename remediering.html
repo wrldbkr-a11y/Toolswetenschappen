@@ -141,9 +141,9 @@ function kaartNa(k){
   <div style="color:${KLEUR(k.groep)};font-weight:700">${k.groep}${k.plaats ? ' · ' + e(k.plaats) : ''}</div>
   <h1>${e(k.titel)}</h1>
   <div class="modus"><a href="#${k.id}/voor">📅 Voor de toets</a><a href="#${k.id}/na" class="aan">🔁 Na de toets</a></div>
-  <p class="sub" style="margin-top:.8rem">Je had een lage score. Nu leer je <b>uit je toets</b>: waar ging het mis, waarom, en wat doe je de volgende keer anders? Je werkt op papier, in 4 stappen, samen ongeveer een uur. Neem je verbeterde toets en je cursus erbij.</p>
+  <p class="sub" style="margin-top:.8rem">Je had een lage score. Nu leer je <b>uit je toets</b>: waar ging het mis, waarom, en wat doe je de volgende keer anders? Je werkt op papier, in 4 stappen. Doorloop ze allemaal, in deze volgorde. Neem je verbeterde toets en je cursus erbij.</p>
 
-  <section class="stap"><h2><span class="nr">1</span>Foutenanalyse <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 15 minuten</span></h2>
+  <section class="stap"><h2><span class="nr">1</span>Foutenanalyse</h2>
     <p>Dit zijn de doelen van dit hoofdstuk:</p>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
     <p>Maak deze tabel op je blad. Schrijf <b>één rij per vraag waarop je punten verloor</b>.</p>
@@ -156,7 +156,7 @@ function kaartNa(k){
     <p>Tel daarna: <b>welke letter komt het meest voor?</b> Daar ligt je grootste werkpunt.</p>
   </section>
 
-  <section class="stap"><h2><span class="nr">2</span>Waar ligt het aan? <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 5 minuten</span></h2>
+  <section class="stap"><h2><span class="nr">2</span>Waar ligt het aan?</h2>
     <p>Denk terug aan hoe je voor deze toets geleerd hebt. Schrijf op je blad welke zinnen bij jou passen:</p>
     <ul class="check">
       <li>Ik heb alleen gelezen. Ik heb niet zelf opgeschreven wat ik nog wist.</li>
@@ -169,7 +169,7 @@ function kaartNa(k){
     <div class="zin"><b>Zinsbouwer</b>Mijn grootste probleem was … · Dat komt doordat …</div>
   </section>
 
-  <section class="stap"><h2><span class="nr">3</span>Herstellen <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 25 minuten</span></h2>
+  <section class="stap"><h2><span class="nr">3</span>Herstellen</h2>
     <p>Doe <b>alleen</b> wat past bij de letters uit je tabel.</p>
     <div class="blok"><p><b>A · Leerstof niet gekend.</b> Leer dat doel opnieuw. ${sNaam(k.strat)} ${e(k.opdr)}</p>
       <div class="links"><a href="${k.cursus}" target="_blank" rel="noopener">📘 Cursus</a><a class="licht" href="${k.tool[0]}" target="_blank" rel="noopener">🧪 ${e(k.tool[1])}</a></div></div>
@@ -181,7 +181,7 @@ function kaartNa(k){
     <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
   </section>
 
-  <section class="stap"><h2><span class="nr">4</span>Mijn plan voor de volgende toets en het proefwerk <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 10 minuten</span></h2>
+  <section class="stap"><h2><span class="nr">4</span>Mijn plan voor de volgende toets en het proefwerk</h2>
     <p>"Ik ga meer studeren" is geen plan. Schrijf precies op <b>wat</b>, <b>wanneer</b> en <b>hoe je weet dat je het kan</b>. Werk deze zinnen af:</p>
     <ol class="plan">
       <li>Voor het proefwerk oefen ik doel … door … <span class="wat">(kies: toets jezelf · schema of tekening · leg de redenering uit · oefen door elkaar)</span></li>
