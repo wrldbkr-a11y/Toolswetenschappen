@@ -143,10 +143,15 @@ body = r'''
       <div class="oefening" id="oef-sys"></div>
       <div class="oefening" id="oef-czs"></div>
       <div class="oefening" id="oef-br"></div>
+      <div class="oefening" id="oef-brA"></div>
       <div class="oefening" id="oef-neu"></div>
+      <div class="oefening" id="oef-neuA"></div>
+      <div class="oefening" id="oef-tnA"></div>
       <div class="oefening" id="oef-imp"></div>
+      <div class="oefening" id="oef-synA"></div>
       <div class="oefening" id="oef-aa"></div>
       <div class="oefening" id="oef-rf"></div>
+      <div class="oefening" id="oef-rbA"></div>
       <div class="oefening" id="oef-zh"></div>
       <div class="oefening" id="oef-bs"></div>
     </section>
@@ -511,6 +516,11 @@ sorteer($('#oef-rf'), {id:'rf', titel:'Oefening 7 · Reflex of bewuste beweging?
   {tekst:'Je steekt je hand op in de klas.', opties:[{k:'r',label:'reflex via het ruggenmerg'},{k:'h',label:'reflex via de hersenstam'},{k:'b',label:'bewuste beweging'}], antwoord:'b'},
   {tekst:'De dokter tikt onder je knie en je been schiet vooruit.', opties:[{k:'r',label:'reflex via het ruggenmerg'},{k:'h',label:'reflex via de hersenstam'},{k:'b',label:'bewuste beweging'}], antwoord:'r'},
   {tekst:'Waarom is een reflex sneller dan een bewuste beweging?', opties:[{k:'a',label:'de impuls gaat niet naar de grote hersenen'},{k:'b',label:'de impuls gaat via het bloed'},{k:'c',label:'er zijn geen neuronen nodig'}], antwoord:'a'}]});
+aanduiden($('#oef-brA'), {id:'brA', titel:'Oefening 3b · Duid aan: de delen van de hersenen', bron:'#br-svg', namen:['grote hersenen','hersenbalk','kleine hersenen','hersenstam','ruggenmerg']});
+aanduiden($('#oef-neuA'), {id:'neuA', titel:'Oefening 4b · Duid aan: de delen van een neuron', bron:'#neu-svg', namen:['dendrieten','cellichaam','celkern','axon','myelineschede','eindknopjes'], weg:['#neu-dyn']});
+aanduiden($('#oef-tnA'), {id:'tnA', titel:'Oefening 4c · Duid aan: welk neuron is het?', bron:'#tn-svg', namen:['sensorisch neuron','schakelneuron','motorisch neuron']});
+aanduiden($('#oef-synA'), {id:'synA', titel:'Oefening 5b · Duid aan: de synaps', bron:'#syn-svg', namen:['eindknopje','synaptische spleet','receptor','volgend neuron']});
+aanduiden($('#oef-rbA'), {id:'rbA', titel:'Oefening 7b · Duid aan: de reflexboog', bron:'#rb-svg', namen:['receptoren in de huid','sensorisch neuron','schakelneuron','motorisch neuron','effector: spier'], weg:['#rb-dyn','#rb-delen']});
 sorteer($('#oef-zh'), {id:'zh', titel:'Oefening 8 · Bloedsuikerspiegel', items:[
   {tekst:'Na het eten stijgt je bloedsuikerspiegel. Welk hormoon geeft de alvleesklier af?', opties:[{k:'a',label:'insuline'},{k:'b',label:'glucagon'},{k:'c',label:'adrenaline'}], antwoord:'a'},
   {tekst:'Na het sporten is je bloedsuikerspiegel laag. Welk hormoon geeft de alvleesklier af?', opties:[{k:'a',label:'insuline'},{k:'b',label:'glucagon'},{k:'c',label:'thyroxine'}], antwoord:'b'},
@@ -522,11 +532,11 @@ const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.len
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 4</h3><ul>
   ${regel('Ik leg uit hoe prikkels en reacties gecoördineerd worden door het zenuwstelsel en het hormoonstelsel.', scores.sys)}
   ${regel('Ik leg het verschil uit tussen het centrale en het perifere zenuwstelsel, en hoe hersenen en ruggenmerg beschermd worden.', scores.czs)}
-  ${regel('Ik benoem en herken de grote delen van de hersenen.', scores.br)}
-  ${regel('Ik herken en benoem de delen van het neuron en de soorten neuronen.', scores.neu)}
-  ${regel('Ik leg uit hoe de elektrische impulsgeleiding en de chemische impulsoverdracht verlopen.', scores.imp)}
+  ${regel('Ik benoem en herken de grote delen van de hersenen.', som('br','brA'))}
+  ${regel('Ik herken en benoem de delen van het neuron en de soorten neuronen.', som('neu','neuA','tnA'))}
+  ${regel('Ik leg uit hoe de elektrische impulsgeleiding en de chemische impulsoverdracht verlopen.', som('imp','synA'))}
   ${regel('Ik leg het verschil uit tussen het animale en het autonome zenuwstelsel.', scores.aa)}
-  ${regel('Ik leg uit hoe de informatieoverdracht verloopt bij reflexen en bij bewuste bewegingen.', scores.rf)}
+  ${regel('Ik leg uit hoe de informatieoverdracht verloopt bij reflexen en bij bewuste bewegingen.', som('rf','rbA'))}
   ${regel('Ik leg uit hoe de alvleesklier zorgt voor homeostase van de bloedsuikerspiegel.', scores.zh)}
   ${regel('Ik benoem de drie vormen van diabetes.', scores.bs)}</ul>`; };
 updateIkKan();

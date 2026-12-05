@@ -84,8 +84,11 @@ body = r'''
     <section class="blok">
       <div class="oefening" id="oef-es"></div>
       <div class="oefening" id="oef-type"></div>
+      <div class="oefening" id="oef-ktA"></div>
       <div class="oefening" id="oef-exo"></div>
+      <div class="oefening" id="oef-huidA"></div>
       <div class="oefening" id="oef-endo"></div>
+      <div class="oefening" id="oef-hkA"></div>
       <div class="oefening" id="oef-ander"></div>
     </section>
     <section class="ikkan" id="ikkan"></section>
@@ -318,15 +321,19 @@ sorteer($('#oef-endo'), {id:'endo', titel:'Oefening 4 · Hormoonklieren', items:
   {tekst:'Wat doet insuline?', opties:[{k:'a',label:'het regelt de hoeveelheid suiker in het bloed'},{k:'b',label:'het koelt het lichaam af'},{k:'c',label:'het maakt je slaperig'}], antwoord:'a'},
   {tekst:'Hoe komt een hormoon bij zijn doelorgaan?', opties:[{k:'a',label:'via het bloed'},{k:'b',label:'via een afvoerbuis'},{k:'c',label:'via de zenuwen'}], antwoord:'a'},
   {tekst:'Wat doet adrenaline?', opties:[{k:'a',label:'het maakt het lichaam klaar voor actie'},{k:'b',label:'het regelt de groei van de botten'},{k:'c',label:'het maakt speeksel'}], antwoord:'a'}]});
+aanduiden($('#oef-ktA'), {id:'ktA', titel:'Oefening 2b · Duid aan: exocriene en endocriene klier', bron:'#kt-svg', namen:['exocriene klier','endocriene klier','afvoerbuis','bloedvat'], verberg:['hormonen naar het bloed','opening naar buiten']});
+aanduiden($('#oef-huidA'), {id:'huidA', titel:'Oefening 3b · Duid aan: klieren in de huid', bron:'#huid-svg', namen:['zweetklier','talgklier','afvoerbuis','zweetporie']});
+aanduiden($('#oef-hkA'), {id:'hkA', titel:'Oefening 4b · Duid aan: de hormoonklieren', bron:'#hk-svg', namen:['hypofyse','schildklier','bijnier','alvleesklier','eierstok','teelbal']});
 sorteer($('#oef-ander'), {id:'ander', titel:'Oefening 5 · Dieren en planten', items:[
   {tekst:'Welk hormoon zorgt voor de metamorfose van een kikkervisje?', opties:[{k:'a',label:'thyroxine uit de schildklier'},{k:'b',label:'ethyleen'},{k:'c',label:'adrenaline'}], antwoord:'a'},
   {tekst:'Welk plantenhormoon laat vruchten rijpen?', opties:[{k:'a',label:'ethyleen'},{k:'b',label:'insuline'},{k:'c',label:'thyroxine'}], antwoord:'a'},
   {tekst:'Je legt groene bananen bij een rijpe banaan in een zak. Wat gebeurt er?', opties:[{k:'a',label:'ze rijpen sneller'},{k:'b',label:'ze rijpen trager'},{k:'c',label:'er verandert niets'}], antwoord:'a', uitleg:'De rijpe banaan geeft ethyleen af.'}]});
+const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle hoofdstuk 3 en 4</h3><ul>
   ${regel('Ik leg het verschil uit tussen excretie- en secretieproducten.', scores.es)}
-  ${regel('Ik leg uit welke kliertypes bij de mens voorkomen.', scores.type)}
-  ${regel('Ik geef twee voorbeelden van exocriene klieren, hun klierafscheidingen en hun functie.', scores.exo)}
-  ${regel('Ik geef twee voorbeelden van endocriene klieren, hun klierafscheidingen en hun functie.', scores.endo)}
+  ${regel('Ik leg uit welke kliertypes bij de mens voorkomen.', som('type','ktA'))}
+  ${regel('Ik geef twee voorbeelden van exocriene klieren, hun klierafscheidingen en hun functie.', som('exo','huidA'))}
+  ${regel('Ik geef twee voorbeelden van endocriene klieren, hun klierafscheidingen en hun functie.', som('endo','hkA'))}
   ${regel('Ik beschrijf hoe ook dieren en planten met hormonen reageren.', scores.ander)}</ul>`; };
 updateIkKan();
 '''

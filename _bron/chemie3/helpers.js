@@ -148,3 +148,26 @@ const valentie = e => e.Z===2 ? 2 : VALENTIE(e.g);
 const BG = {4:['Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn',21], 5:['Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd',39], 6:['La','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg',0], 7:['Ac','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn',0]};
 const BGZ = {6:[57,72,73,74,75,76,77,78,79,80], 7:[89,104,105,106,107,108,109,110,111,112]};
 const P7 = [['Nh',113,13],['Fl',114,14],['Mc',115,15],['Lv',116,16],['Ts',117,17],['Og',118,18]];
+
+/* aanduiden op een tekening: kloont een figuur uit de les, vervangt de gevraagde namen door nummers.
+   cfg: {id, titel, opdracht, bron:'#svg-id', namen:['dendrieten', ...], weg:['#neu-dyn']} */
+function aanduiden(el, cfg){
+  const bron = document.querySelector(cfg.bron); if (!bron) return;
+  const kloon = bron.cloneNode(true); kloon.removeAttribute('id');
+  (cfg.weg || []).forEach(s => kloon.querySelectorAll(s).forEach(x => x.remove()));
+  kloon.querySelectorAll('text').forEach(tx => { if ((cfg.verberg || []).includes(tx.textContent.trim())) tx.remove(); });
+  kloon.querySelectorAll('[id]').forEach(x => { if (x.tagName.toLowerCase() !== 'lineargradient' && x.tagName.toLowerCase() !== 'radialgradient' && x.tagName.toLowerCase() !== 'marker' && x.tagName.toLowerCase() !== 'clippath' && x.tagName.toLowerCase() !== 'pattern') x.removeAttribute('id'); });
+  kloon.querySelectorAll('rect').forEach(r => { if (!r.getAttribute('fill') && !(r.getAttribute('style') || '').includes('fill')) { r.setAttribute('fill', '#fff'); r.setAttribute('stroke', '#cbd5e1'); r.setAttribute('stroke-width', '2'); } });
+  const items = []; let n = 0;
+  kloon.querySelectorAll('text').forEach(tx => {
+    const naam = tx.textContent.trim();
+    if (!cfg.namen.includes(naam)) return;
+    n++; tx.textContent = n; tx.setAttribute('font-size', Math.max(18, +(tx.getAttribute('font-size') || 16) + 4)); tx.setAttribute('font-weight', '800'); tx.setAttribute('fill', '#b45309');
+    items.push({tekst: `Nummer ${n}`, antwoord: 'k' + cfg.namen.indexOf(naam)});
+  });
+  kloon.querySelectorAll('[role="button"],[tabindex],[aria-pressed]').forEach(x => { x.removeAttribute('role'); x.removeAttribute('tabindex'); x.removeAttribute('aria-pressed'); });
+  el.innerHTML = `<div class="fig aanduid-fig"></div><div class="aanduid-vr"></div>`;
+  el.querySelector('.aanduid-fig').appendChild(kloon);
+  sorteer(el.querySelector('.aanduid-vr'), {id: cfg.id, titel: cfg.titel, opdracht: cfg.opdracht || 'Welke naam hoort bij elk nummer op de tekening?', vast: true,
+    opties: cfg.namen.map((x, i) => ({k: 'k' + i, label: x})), items});
+}
