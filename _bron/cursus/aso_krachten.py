@@ -247,6 +247,7 @@ _O = [
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_extra.py', encoding='utf-8').read())
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_begrip.py', encoding='utf-8').read())
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_meer.py', encoding='utf-8').read())
+exec(open('/home/claude/toolswetenschappen/_bron/cursus/rekenen_meet.py', encoding='utf-8').read())
 def _groep(kop, items):
     return f'<h3>{kop}</h3>' + ''.join(items)
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/zinnen_inhoud.py', encoding='utf-8').read())
@@ -255,7 +256,7 @@ _ZIN = (kader('Ken dit · Van pijlen naar zinnen', VERBIND)
               + ''.join(f'<li>{k}</li>' for k, _ in Z['cursus-krachten-3aso.html']) + '</ol>',
               [(chr(97 + i), m) for i, (_, m) in enumerate(Z['cursus-krachten-3aso.html'])], 'Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.'))
 # oefeningen na elk hoofdstuk (sectie oefeningen_dN staat na deel N); gemengd en uitdagingen achteraan
-OEF_H = [(1, 1, 'Rekenen in de fysica', STAP + ''.join([_O[0], _O[1], n1a, _O[2], n1b])),
+OEF_H = [(1, 1, 'Rekenen in de fysica', STAP + ''.join([_O[0], _O[1], n1a, r4, r1, r2, _O[2], r3, n1b, r5])),
          (2, 3, 'Krachten', ''.join([_O[3], m2e, _O[5], m2c, _O[4], m2d, n2, m2a, m2b])),
          (3, 6, 'Kracht en beweging', ''.join([_O[8], m3g, _O[9], m3e, m3f, _O[10], m3a, n3, _O[7], m3h, m3i, m3c, m3d])),
          (4, 9, 'Zwaartekracht, massa en gewicht', ''.join([_O[11], _O[12], m4c, _O[13], _O[6], _O[14], _O[15], m4a, _O[16], m4b])),

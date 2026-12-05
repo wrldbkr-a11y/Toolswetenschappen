@@ -55,10 +55,14 @@ def vk(*punten):
     return '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul>' + ''.join(f'<li>{x}</li>' for x in punten) + '</ul>'
 def oplfig(svgcode, onderschrift=''):
     return f'<figure class="oplfig">{svgcode}<figcaption>{onderschrift}</figcaption></figure>'
-def oef_fig(id, nr, titel, tekst, opgavefig, stappen, besluit, oplossingsfig):
+KENM = ('<table class="vb kenm" style="width:100%;margin-top:6px">' + ''.join(
+    f'<tr><td style="width:8.5em;font-weight:600;height:2.2em">{k}</td><td>&nbsp;</td></tr>' for k in ('Grootte', 'Aard', 'Stand', 'Toepassing')) + '</table>')
+def oef_fig(id, nr, titel, tekst, opgavefig, stappen, besluit, oplossingsfig, kenm=False):
     """oefening met een opgavefiguur (in de tekst) en een oplossingsfiguur (in de redenering)"""
-    html = oef(id, nr, titel, tekst + figuur(opgavefig, ''), stappen, besluit)
+    html = oef(id, nr, titel, tekst + figuur(opgavefig, '') + (KENM if kenm else ''), stappen, besluit)
     return html.replace('<div class="besluit">', oplfig(oplossingsfig) + '<div class="besluit">', 1)
+def oef_fig_k(*a):
+    return oef_fig(*a, kenm=True)
 
 # ---- "Kan dit?": stralengangen door een glazen blok beoordelen
 def kan_dit(opl):
@@ -628,7 +632,7 @@ def twee_breking():
     return svg(a + b + t(155, 258, 'naar de normaal toe: r &lt; i', INK, 'middle', 13) + t(485, 258, 'van de normaal weg: r &gt; i', INK, 'middle', 13), 640, 268)
 fig_breking = twee_breking()
 
-def verhoging_fig(depth=120, xe=200, stap=4, ruitjes=False, W=640, H=385, pupil=44, oog=3.2):
+def verhoging_fig(depth=120, xe=200, stap=4, ruitjes=False, W=640, H=385, pupil=44, oog=3.2, oogpunt=False):
     """tekening zoals in de tool: voorwerp met punt V, twee stralen, normalen, gebroken stralen, verlengden, V'"""
     n, waterY, ox, eyeH, BW, BH = 1.33, 192, 140, 150, 110, 22   # pupil klein: beide stralen gaan echt het oog in
     C1, C2 = '#2233dd', '#dd1a1a'
@@ -656,7 +660,6 @@ def verhoging_fig(depth=120, xe=200, stap=4, ruitjes=False, W=640, H=385, pupil=
         if label: r += t(x + BW / 2, y + BH + (18 if geest else 40), label, '#1d4f61' if geest else INK, 'middle', 11, 600)
         return r
     o += blokje(Vx, Vy, False, 'echt voorwerp' if stap >= 4 else '')
-    o += lijn(Vx, waterY, Vx, Vy, '#1a2430', 1, '3 4')
     X1, X2 = (ox + x1, waterY), (ox + x2, waterY)
     o += straal(Vx, Vy, *X1, C1, 2.3) + straal(Vx, Vy, *X2, C2, 2.3)
     if stap >= 1:
@@ -669,7 +672,8 @@ def verhoging_fig(depth=120, xe=200, stap=4, ruitjes=False, W=640, H=385, pupil=
     elif stap == 3: o += punt(ax, ay, '#1a2430', 3.6) + t(ax - 7, ay + 5, "V'", '#1a2430', 'end', 15)
     Ex, Ey = ox + xe, waterY - eyeH
     hoekoog = math.degrees(math.atan2(Ey - (o1[1] + o2[1]) / 2, Ex - (o1[0] + o2[0]) / 2)) + 180
-    o += f'<g transform="translate({Ex:.1f},{Ey:.1f}) scale({oog}) rotate({hoekoog:.1f})"><path d="M-14,0 Q0,-10 14,0 Q0,10 -14,0Z" fill="#0c1119" stroke="#e9eef5" stroke-width="1.5"/><circle cx="4" cy="0" r="4" fill="#00d9b0"/></g>' + t(Ex + 46, Ey + 8, 'oog', GRIJS, 'middle', 11)
+    if stap >= 2 and not oogpunt: o += t((o1[0] + o2[0]) / 2, Ey - 8, 'naar het oog', GRIJS, 'middle', 12, 600)
+    if oogpunt: o += punt(Ex, Ey, '#1a2430', 3.6) + t(Ex + 10, Ey - 8, 'O', '#1a2430', 'start', 15)
     return svg(o, W, H)
 fig_munt = verhoging_fig()
 
@@ -703,13 +707,10 @@ def glasvezel_fig():
 fig_glasvezel = glasvezel_fig()
 
 def fata_fig():
-    o = '<rect x="0" y="0" width="640" height="200" fill="#eff6ff"/><rect x="0" y="200" width="640" height="40" fill="#9ca3af"/>'
-    o += '<rect x="0" y="180" width="640" height="20" fill="#fde68a" opacity="0.6"/>' + t(630, 194, 'hete, ijle lucht boven de weg', '#92400e', 'end', 11, 600)
-    o += f'<path d="M60,60 Q380,250 560,120" fill="none" stroke="{LICHT}" stroke-width="3"/>' + kop(300, 158, 0.15, LICHT)
-    o += oog(570, 116, 205) + lijn(560, 120, 330, 215, LICHT, 1.6, '5 4')
-    o += '<ellipse cx="320" cy="214" rx="40" ry="5" fill="#93c5fd" opacity="0.8"/>' + t(320, 232, '"plas water" = beeld van de lucht', INK, 'middle', 12)
-    o += t(60, 45, 'licht van de lucht', '#b45309', 'start', 12)
-    return svg(o, 640, 240)
+    """alleen de weg: de leerling tekent zelf de lichtstraal, de totale weerkaatsing, het oog en het verlengde"""
+    o = '<rect x="0" y="0" width="640" height="320" fill="#fff" stroke="#cbd5e1"/><rect x="0" y="320" width="640" height="40" fill="#9ca3af"/>'
+    o += t(630, 345, 'weg (heet asfalt)', '#fff', 'end', 13, 600)
+    return svg(o, 640, 360)
 fig_fata = fata_fig()
 
 h3_doelen = ['uitleggen wat <b>lichtbreking</b> is en wanneer ze optreedt;',
@@ -755,8 +756,8 @@ h3_3 = f'''<p>Gaat licht van een <b>dichte</b> naar een <b>ijle</b> middenstof, 
 {figuur(fig_glasvezel, 'In een glasvezel wordt het licht telkens totaal weerkaatst.')}
 <p>Een <b>glasvezelkabel</b> (fiber) is een heel dunne draad van glas. Het licht valt telkens onder een grote hoek (groter dan de grenshoek) op de wand en wordt <b>totaal weerkaatst</b>. Zo blijft het licht in de vezel, ook in een bocht. Via glasvezel gaan internet en tv als lichtsignalen naar je huis; artsen gebruiken glasvezel om in het lichaam te kijken (endoscoop).</p>
 <h3>Fata morgana</h3>
-{figuur(fig_fata, 'Luchtspiegeling boven een hete weg: je ziet een beeld van de lucht op de weg, dat lijkt op een plas water.')}
-<p>Op een warme dag is de lucht vlak boven het asfalt heel warm en dus optisch <b>ijler</b> dan de lucht erboven. Licht van de lucht dat schuin naar de weg gaat, gaat steeds van dichter naar ijler en breekt steeds verder van de normaal weg. Vlak boven de weg wordt het <b>totaal weerkaatst</b> en buigt het weer omhoog naar je oog. Je oog verlengt de straal: je ziet de blauwe lucht op de weg, als een "plas water". Dat is een <b>fata morgana</b> of luchtspiegeling.</p>
+<p>Op een warme dag is de lucht vlak boven het asfalt heel warm en dus optisch <b>ijler</b> dan de koelere lucht erboven. Licht van de lucht valt heel schuin in op die hete laag: van <b>dicht naar ijl</b>, met een invalshoek <b>groter dan de grenshoek</b>. Het licht wordt <b>totaal weerkaatst</b> naar je oog. Je oog verlengt de straal naar achter: je ziet de blauwe lucht op de weg, als een "plas water". Dat is een <b>fata morgana</b> of luchtspiegeling.</p>
+{figuur(fig_fata, 'Teken zelf: een lichtstraal van de lucht schuin naar de weg, de totale weerkaatsing vlak boven de weg, het oog, en het verlengde van de straal tot op de weg (de "plas water").')}
 {tool('optica.html#s6', 'Totale weerkaatsing in de tool')} {tool('optica.html#s7', 'Glasvezel in de tool')} {tool('optica.html#s8', 'Luchtspiegeling in de tool')}
 {denk('denk_3', 'Kan er totale weerkaatsing optreden als licht van lucht naar water gaat?', [
   ('Voorwaarde 1', 'Het licht moet van dicht naar ijl gaan.'), ('Hier', 'Van lucht naar water is van ijl naar dicht: de straal breekt naar de normaal toe en kan altijd het water in.')], 'Nee: totale weerkaatsing kan alleen van dicht naar ijl.')}'''
@@ -765,8 +766,8 @@ op_b1, opl_b1 = breking_fig(45, 'lucht', 'glas', 1.0, N_GLAS, opl=False), brekin
 op_b2, opl_b2 = breking_fig(30, 'water', 'lucht', N_WATER, 1.0, opl=False), breking_fig(30, 'water', 'lucht', N_WATER, 1.0)
 op_b3, opl_b3 = breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0, opl=False), breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0)
 VH = [(120, 200), (80, 260), (150, 150)]
-op_vh = [verhoging_fig(d, x, stap=0, ruitjes=True, pupil=150, oog=1.6) for d, x in VH]
-opl_vh = [verhoging_fig(d, x, stap=4, ruitjes=True, pupil=150, oog=1.6) for d, x in VH]
+op_vh = [verhoging_fig(d, x, stap=0, ruitjes=True, pupil=150, oog=1.6, oogpunt=True) for d, x in VH]
+opl_vh = [verhoging_fig(d, x, stap=4, ruitjes=True, pupil=150, oog=1.6, oogpunt=True) for d, x in VH]
 
 h3_oef = f'''{oef('opl_1', 1, 'Ijl of dicht?', 'Welke middenstof is optisch het dichtst? Breekt de straal naar de normaal toe of van de normaal weg?<ol class="deelvragen" type="a"><li>van lucht naar water</li><li>van glas naar lucht</li><li>van water naar glas</li><li>van water naar lucht</li></ol>', [
   ('a', 'water is dichter: naar de normaal toe'), ('b', 'glas is dichter: van de normaal weg'), ('c', 'glas is dichter: naar de normaal toe'), ('d', 'water is dichter: van de normaal weg')], 'Naar dichter: naar de normaal toe. Naar ijler: van de normaal weg.')}
@@ -776,9 +777,7 @@ h3_oef = f'''{oef('opl_1', 1, 'Ijl of dicht?', 'Welke middenstof is optisch het 
   ('Overgang', 'dicht naar ijl'), ('Gebroken straal', 'van de normaal weg'), ('Hoeken', 'r &gt; i (hier ongeveer 42° tegenover 30°)')], 'De straal breekt van de normaal weg.', opl_b2)}
 {oef_fig('opl_4', 4, 'Breking of totale weerkaatsing?', 'De straal gaat van glas naar lucht met i = 60°. De grenshoek van glas is 42°. Teken wat er met de straal gebeurt.', op_b3, [
   ('Voorwaarde 1', 'van dicht naar ijl: ja'), ('Voorwaarde 2', 'i = 60° &gt; g = 42°: ja'), ('Gevolg', 'totale weerkaatsing: de straal weerkaatst met r = 60°')], 'Totale weerkaatsing: geen gebroken straal in de lucht.', opl_b3)}
-{oef_fig('opl_5', 5, 'Schijnbare verhoging tekenen', "Twee lichtstralen vertrekken uit punt V. Teken de normalen, de gebroken stralen naar het oog, de verlengden en het schijnbare punt V'. Teken het schijnbaar voorwerp.", op_vh[0], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Het voorwerp lijkt hoger te liggen dan het echte voorwerp.", opl_vh[0])}
-{oef_fig('opl_5', 5, 'Schijnbare verhoging: ondiep water', "Het voorwerp ligt minder diep en het oog staat verder opzij. Teken de schijnbare verhoging volgens het stappenplan.", op_vh[1], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Ook hier lijkt het voorwerp hoger te liggen.", opl_vh[1])}
-{oef_fig('opl_5', 5, 'Schijnbare verhoging: diep water', "Het voorwerp ligt dieper en het oog kijkt bijna recht naar beneden. Teken de schijnbare verhoging en vergelijk met de vorige oefeningen.", op_vh[2], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Hoe dieper het voorwerp, hoe groter de verhoging in cm.", opl_vh[2])}
+{oef_fig('opl_5', 5, 'Schijnbare verhoging tekenen', "Twee lichtstralen vertrekken uit punt V. Je oog is in punt O. Teken het oog in O, de normalen, de gebroken stralen naar het oog, de verlengden en het schijnbare punt V'. Teken het schijnbaar voorwerp.", op_vh[0], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Het voorwerp lijkt hoger te liggen dan het echte voorwerp.", opl_vh[0])}
 {oef('opl_6', 6, 'Totale weerkaatsing: ja of nee?', 'Is er totale weerkaatsing? Leg uit met de twee voorwaarden.<ol class="deelvragen" type="a"><li>van water naar lucht, i = 30°</li><li>van water naar lucht, i = 60°</li><li>van lucht naar glas, i = 80°</li><li>van glas naar lucht, i = 50°</li></ol>', [
   ('a', 'nee: i = 30° &lt; g = 49°'), ('b', 'ja: dicht naar ijl en 60° &gt; 49°'), ('c', 'nee: van ijl naar dicht'), ('d', 'ja: dicht naar ijl en 50° &gt; 42°')], 'Beide voorwaarden moeten kloppen.')}
 {oef_fig('opl_7', 7, 'Kan dit?', 'Je ziet vier lichtstralen door een glazen blok. De normalen zijn gestippeld. Kan dit? Noteer telkens ja of nee en leg uit met de regel van breking.<ol class="deelvragen" type="a"><li>tekening a</li><li>tekening b</li><li>tekening c</li><li>tekening d</li><li>Het licht van tekening a loopt nu in de omgekeerde zin, van onder naar boven. Welke weg volgt het? Welke eigenschap van licht gebruik je?</li></ol>', kan_dit(False), [
@@ -977,26 +976,26 @@ opl_ex = [lens_fig(v, h=h) for v, h in EXTRA]
 
 h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen" type="a"><li>Een straal evenwijdig met de hoofdas gaat na de lens door …</li><li>Een straal door het optisch middelpunt …</li><li>Een straal door F gaat na de lens …</li></ol>', [
   ('a', "het brandpunt F'"), ('b', 'gaat rechtdoor'), ('c', 'evenwijdig met de hoofdas')], 'De drie hoofdstralen.')}
-{oef_fig('opl_2', 2, 'Constructie: voorwerp voorbij 2F', 'Construeer het beeld met minstens twee hoofdstralen. Noteer stand, grootte, aard en een toepassing. (1 hokje = 1 cm, f = 3 cm)', op_l1, [
-  ('Hoofdstralen', "evenwijdige straal door F'; straal door O rechtdoor; straal door F evenwijdig"), ('Beeld', "tussen F' en 2F'"), ('Kenmerken', 'omgekeerd, verkleind, reëel'), ('Toepassing', 'fototoestel, oog')], 'Omgekeerd, verkleind, reëel.', opl_l1)}
-{oef_fig('opl_3', 3, 'Constructie: voorwerp tussen F en 2F', 'Construeer het beeld en noteer de kenmerken en een toepassing.', op_l2, [
-  ('Beeld', "voorbij 2F'"), ('Kenmerken', 'omgekeerd, vergroot, reëel'), ('Toepassing', 'projector, beamer')], 'Omgekeerd, vergroot, reëel.', opl_l2)}
-{oef_fig('opl_4', 4, 'Constructie: voorwerp tussen F en de lens', 'Construeer het beeld. De gebroken stralen komen niet samen: verleng ze. Noteer de kenmerken en een toepassing.', op_l3, [
-  ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links (stippellijn)'), ('Beeld', 'aan dezelfde kant als het voorwerp, waar de verlengden snijden'), ('Kenmerken', 'rechtop, vergroot, virtueel'), ('Toepassing', 'vergrootglas')], 'Rechtop, vergroot, virtueel.', opl_l3)}
-{oef_fig('opl_5', 5, 'Constructie: voorwerp in 2F', 'Construeer het beeld en meet de grootte van het beeld en de beeldafstand. Bereken N.', op_l4, [
-  ('Beeld', "in 2F': b = 6 cm"), ('Grootte', 'B = 1,5 cm, even groot als V'), ('N', 'N = b/v = 6/6 = 1')], 'Omgekeerd, even groot, reëel; N = 1.', opl_l4)}
-{oef_fig('opl_5', 5, 'Constructie: groot voorwerp ver van de lens', 'Construeer het beeld vanuit de top van de pijl. Noteer de kenmerken. Meet B en b en bereken N.', op_ex[0], [
-  ('Beeld', "tussen F' en 2F': b = 4,5 cm"), ('Kenmerken', 'omgekeerd, verkleind, reëel'), ('N', 'B = 1,5 cm, V = 3 cm: N = B / V = 1,5 cm / 3 cm = 0,5 (controle: b / v = 4,5 cm / 9 cm = 0,5)')], 'Omgekeerd, verkleind, reëel; N = 0,5.', opl_ex[0])}
-{oef_fig('opl_5', 5, 'Constructie: klein voorwerp tussen F en 2F', 'Construeer het beeld vanuit de top van de pijl en noteer de kenmerken.', op_ex[1], [
-  ('Beeld', "voorbij 2F': b = 7,5 cm"), ('Kenmerken', 'omgekeerd, vergroot, reëel'), ('N', 'N = 7,5 / 5 = 1,5: B = 2,25 cm')], 'Omgekeerd, vergroot, reëel.', opl_ex[1])}
+{oef_fig_k('opl_2', 2, 'Constructie: voorwerp voorbij 2F', 'Construeer het beeld met minstens twee hoofdstralen. Noteer grootte, aard, stand en een toepassing. (1 hokje = 1 cm, f = 3 cm)', op_l1, [
+  ('Hoofdstralen', "evenwijdige straal door F'; straal door O rechtdoor; straal door F evenwijdig"), ('Beeld', "tussen F' en 2F'"), ('Grootte', 'verkleind'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'fototoestel, oog')], 'Omgekeerd, verkleind, reëel.', opl_l1)}
+{oef_fig_k('opl_3', 3, 'Constructie: voorwerp tussen F en 2F', 'Construeer het beeld en noteer grootte, aard, stand en een toepassing.', op_l2, [
+  ('Beeld', "voorbij 2F'"), ('Grootte', 'vergroot'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'projector, beamer')], 'Omgekeerd, vergroot, reëel.', opl_l2)}
+{oef_fig_k('opl_4', 4, 'Constructie: voorwerp tussen F en de lens', 'Construeer het beeld. De gebroken stralen komen niet samen: verleng ze. Noteer grootte, aard, stand en een toepassing.', op_l3, [
+  ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links (stippellijn)'), ('Beeld', 'aan dezelfde kant als het voorwerp, waar de verlengden snijden'), ('Grootte', 'vergroot'), ('Aard', 'virtueel'), ('Stand', 'rechtop'), ('Toepassing', 'vergrootglas')], 'Rechtop, vergroot, virtueel.', opl_l3)}
+{oef_fig_k('opl_5', 5, 'Constructie: voorwerp in 2F', 'Construeer het beeld. Noteer grootte, aard, stand en een toepassing. Meet de grootte van het beeld en de beeldafstand en bereken N.', op_l4, [
+  ('Beeld', "in 2F': b = 6 cm"), ('Grootte', 'B = 1,5 cm: even groot als V'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'kopieerapparaat'), ('N', 'N = b/v = 6/6 = 1')], 'Omgekeerd, even groot, reëel; N = 1.', opl_l4)}
+{oef_fig_k('opl_5', 5, 'Constructie: groot voorwerp ver van de lens', 'Construeer het beeld vanuit de top van de pijl. Noteer grootte, aard, stand en een toepassing. Meet B en b en bereken N.', op_ex[0], [
+  ('Beeld', "tussen F' en 2F': b = 4,5 cm"), ('Grootte', 'verkleind'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'fototoestel, oog'), ('N', 'B = 1,5 cm, V = 3 cm: N = B / V = 1,5 cm / 3 cm = 0,5 (controle: b / v = 4,5 cm / 9 cm = 0,5)')], 'Omgekeerd, verkleind, reëel; N = 0,5.', opl_ex[0])}
+{oef_fig_k('opl_5', 5, 'Constructie: klein voorwerp tussen F en 2F', 'Construeer het beeld vanuit de top van de pijl en noteer grootte, aard, stand en een toepassing.', op_ex[1], [
+  ('Beeld', "voorbij 2F': b = 7,5 cm"), ('Grootte', 'vergroot'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'projector, beamer'), ('N', 'N = 7,5 / 5 = 1,5: B = 2,25 cm')], 'Omgekeerd, vergroot, reëel.', opl_ex[1])}
 {oef_fig('opl_5', 5, 'Constructie: voorwerp in F', 'Teken de hoofdstralen vanuit de top van de pijl. Wat stel je vast?', op_ex[2], [
   ('Stralen', 'na de lens lopen de gebroken stralen evenwijdig'), ('Beeld', 'ze snijden niet en ook hun verlengden niet: geen beeld')], 'Voorwerp in F: geen beeld (zaklamp, schijnwerper).', opl_ex[2])}
-{oef_fig('opl_5', 5, 'Constructie: vergrootglas', 'Construeer het beeld vanuit de top van de pijl. Verleng de gebroken stralen. Noteer de kenmerken.', op_ex[3], [
-  ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links'), ('Beeld', 'snijpunt van de verlengden: b = 6 cm aan dezelfde kant'), ('Kenmerken', 'rechtop, vergroot (N = 3), virtueel')], 'Rechtop, vergroot, virtueel: een vergrootglas.', opl_ex[3])}
-{oef_fig('opl_5', 5, 'Constructie: het licht komt van rechts', 'Nu staat het voorwerp rechts van de lens. Construeer het beeld vanuit de top van de pijl en noteer de kenmerken. Let op: welk brandpunt gebruik je nu na de lens?', op_sp, [
-  ('Brandpunten', "het licht komt van rechts: F ligt nu rechts, F' links, na de lens"), ('Hoofdstralen', "evenwijdige straal door F' (links); straal door O rechtdoor; straal door F (rechts) en daarna evenwijdig"), ('Beeld', "links van de lens, voorbij 2F': b = 7,5 cm"), ('Kenmerken', 'omgekeerd, vergroot, reëel')], "Dezelfde regels, alleen in spiegelbeeld: F' ligt altijd na de lens.", opl_sp)}
-{oef_fig('opl_5', 5, 'Constructie: voorwerp onder de hoofdas', 'Het voorwerp hangt onder de hoofdas. Construeer het beeld vanuit de punt van de pijl en noteer de kenmerken.', op_on, [
-  ('Hoofdstralen', "dezelfde drie hoofdstralen, maar ze vertrekken onder de hoofdas"), ('Beeld', "tussen F' en 2F', nu boven de hoofdas: b = 4,5 cm"), ('Kenmerken', 'omgekeerd (de pijl wijst nu naar boven), verkleind, reëel')], 'Omgekeerd betekent: aan de andere kant van de hoofdas, ook als het voorwerp onderaan staat.', opl_on)}
+{oef_fig_k('opl_5', 5, 'Constructie: vergrootglas', 'Construeer het beeld vanuit de top van de pijl. Verleng de gebroken stralen. Noteer grootte, aard, stand en een toepassing.', op_ex[3], [
+  ('Gebroken stralen', 'lopen uit elkaar; verleng ze naar links'), ('Beeld', 'snijpunt van de verlengden: b = 6 cm aan dezelfde kant'), ('Grootte', 'vergroot (N = 3)'), ('Aard', 'virtueel'), ('Stand', 'rechtop'), ('Toepassing', 'vergrootglas')], 'Rechtop, vergroot, virtueel: een vergrootglas.', opl_ex[3])}
+{oef_fig_k('opl_5', 5, 'Constructie: het licht komt van rechts', 'Nu staat het voorwerp rechts van de lens. Construeer het beeld vanuit de top van de pijl en noteer grootte, aard, stand en een toepassing. Let op: welk brandpunt gebruik je nu na de lens?', op_sp, [
+  ('Brandpunten', "het licht komt van rechts: F ligt nu rechts, F' links, na de lens"), ('Hoofdstralen', "evenwijdige straal door F' (links); straal door O rechtdoor; straal door F (rechts) en daarna evenwijdig"), ('Beeld', "links van de lens, voorbij 2F': b = 7,5 cm"), ('Grootte', 'vergroot'), ('Aard', 'reëel'), ('Stand', 'omgekeerd'), ('Toepassing', 'projector, beamer')], "Dezelfde regels, alleen in spiegelbeeld: F' ligt altijd na de lens.", opl_sp)}
+{oef_fig_k('opl_5', 5, 'Constructie: voorwerp onder de hoofdas', 'Het voorwerp hangt onder de hoofdas. Construeer het beeld vanuit de punt van de pijl en noteer grootte, aard, stand en een toepassing.', op_on, [
+  ('Hoofdstralen', "dezelfde drie hoofdstralen, maar ze vertrekken onder de hoofdas"), ('Beeld', "tussen F' en 2F', nu boven de hoofdas: b = 4,5 cm"), ('Grootte', 'verkleind'), ('Aard', 'reëel'), ('Stand', 'omgekeerd (de pijl wijst nu naar boven)'), ('Toepassing', 'fototoestel, oog')], 'Omgekeerd betekent: aan de andere kant van de hoofdas, ook als het voorwerp onderaan staat.', opl_on)}
 {oef_fig('opl_5', 5, 'Constructie: een straal die geen hoofdstraal is', 'De groene straal vertrekt uit de top van het voorwerp. Ze is geen hoofdstraal. Teken hoe ze verder loopt na de lens. Tip: zoek eerst het beeld met twee hoofdstralen.', op_x1, [
   ('Beeld', "met twee hoofdstralen: het beeld staat in 2F', omgekeerd"), ('Regel', 'alle stralen uit de top van V komen samen in de top van B'), ('Groene straal', 'teken ze na de lens van het punt op de lens door de top van B, en verder')], 'Elke straal uit hetzelfde voorwerpspunt gaat door hetzelfde beeldpunt.', opl_x1)}
 {oef_fig('opl_5', 5, 'Constructie: een straal bij een virtueel beeld', 'Ook hier is de groene straal geen hoofdstraal. Teken hoe ze verder loopt na de lens. Verleng ze naar achteren.', op_x2, [

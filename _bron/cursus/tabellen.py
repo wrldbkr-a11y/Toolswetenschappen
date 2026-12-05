@@ -24,7 +24,7 @@ KOPPEN = {  # eerste cel van de eerste rij → titels van de kolommen
     'gewicht aan een veer': ['Situatie', 'Effect', 'Uitleg'],
     'Fr = 0': ['Resulterende kracht', 'Gevolg voor de snelheid'],
     'Een grasmaaier duwen': ['Situatie', 'Ontbinden'],
-    'Hoofdas': ['Begrip', 'Betekenis'],
+    'Hoofdas': ['Begrip', 'Betekenis'], 'Grootte': ['Kenmerk van het beeld', 'Jouw antwoord'],
     'Van ijl naar dicht': ['Overgang', 'Breking', 'Hoeken'],
     'zwaarteveld': ['Zwaarteveld', 'Homogeen elektrisch veld'],
     'celwand': ['Deel van de cel', 'Functie'], 'wortel': ['Orgaan', 'Functie'], 'dekweefsel': ['Weefsel', 'Kenmerk en functie'],

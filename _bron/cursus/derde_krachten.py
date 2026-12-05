@@ -176,15 +176,19 @@ def f_rbew():
     o += t(300, 322, 'blauw: motorkracht · rood: wrijving · paars: snelheid v', GRIJS, size=12, w=500)
     return svg(o, 600, 330)
 def f_rbew_oef(opl):
-    """drie blokken met gegeven snelheid en twee krachten (1 hokje = 10 N)"""
-    gev = [('a', 1, 6, 2), ('b', 1, 3, 5), ('c', -1, 4, 4)]
-    w, h = 600, 360
-    o = rooster(w, h) + schaalbalk(440, 20, '≙ 10 N')
-    for i, (l, vz, f1, f2) in enumerate(gev):
-        y = 80 + i * 110; x = 300
-        o += t(30, y + 5, l + ')', INK, 'start', 15, 700)
+    """3NW: twee krachten en een (eventuele) beginsnelheid; leerling tekent F_r en v even later (1 hokje = 10 N)"""
+    gev = [('a', 1, 6, 2, 6), ('b', 1, 3, 5, 2), ('c', -1, 4, 4, -4), ('d', 0, 5, 2, 3)]   # v nu (zin), F1, F2, v later (hokjes)
+    w, h = 640, 470
+    o = rooster(w, h) + schaalbalk(40, 24, '≙ 10 N') + t(200, 28, 'nu', GRIJS, 'middle', 13, 700) + t(500, 28, 'even later', GRIJS, 'middle', 13, 700)
+    for i, (l, vz, f1, f2, v2) in enumerate(gev):
+        y = 95 + i * 108; x = 200; xl = 500
+        o += t(20, y + 5, l + ')', INK, 'start', 15, 700)
         o += f'<rect x="{x-30}" y="{y-20}" width="60" height="40" fill="#e7c9a9" stroke="#7c2d12" stroke-width="1.5"/>'
-        o += pijl(x - 30 * vz, y - 35, x + 30 * vz, y - 35, V_KL) + vlab(x - 38 * vz, y - 30, 'end' if vz > 0 else 'start')
+        o += f'<rect x="{xl-30}" y="{y-20}" width="60" height="40" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-dasharray="5 4"/>'
+        if vz:
+            o += pijl(x, y - 35, x + 80 * vz, y - 35, V_KL) + vlab(x - 8 * vz, y - 30, 'end' if vz > 0 else 'start')
+        else:
+            o += t(x, y - 30, 'v = 0 (stilstand)', V_KL, 'middle', 12, 700)
         o += punt(x, y, INK, 3.5) + pijl(x, y, x + f1 * HK, y, B) + pijl(x, y, x - f2 * HK, y, R)
         o += t(x + f1 * HK + 6, y + 18, 'F' + sub('1'), B, 'start', 14, 700) + t(x - f2 * HK - 6, y + 18, 'F' + sub('2'), R, 'end', 14, 700)
         if opl:
@@ -193,6 +197,8 @@ def f_rbew_oef(opl):
                 o += punt(x, y + 32, INK, 3.5) + pijl(x, y + 32, x + fr * HK, y + 32, '#111827') + t(x + fr * HK + (6 if fr > 0 else -6), y + 46, 'F' + sub('r'), '#111827', 'start' if fr > 0 else 'end', 14, 700)
             else:
                 o += t(x, y + 45, 'F' + sub('r') + ' = 0 N', '#111827', 'middle', 13, 700)
+            sz = 1 if v2 > 0 else -1
+            o += pijl(xl, y - 35, xl + v2 * 20, y - 35, V_KL) + vlab(xl - 8 * sz, y - 30, 'end' if sz > 0 else 'start')
     return svg(o, w, h)
 k_rbew_nw = kader('Ken dit · Wat doet F<sub>r</sub> met een voorwerp dat al beweegt?', '<ol><li>Kijk naar de zin van de <b>snelheid v</b>.</li><li>Bepaal de <b>resulterende kracht</b> F<sub>r</sub>: grootte en zin.</li><li>Vergelijk: F<sub>r</sub> in <b>dezelfde zin</b> als v → het voorwerp gaat <b>sneller</b>. F<sub>r</sub> in <b>tegengestelde zin</b> → <b>trager</b>. F<sub>r</sub> = 0 → <b>even snel</b> verder.</li></ol>') + '<p><b>Uitgewerkt voorbeeld · Een auto die al rijdt.</b> Een auto rijdt naar rechts. Op de auto werken de motorkracht en de wrijving. Wat gebeurt er met de snelheid?</p>' + figuur(f_rbew(), 'Drie keer dezelfde auto die naar rechts rijdt, met andere krachten.') + '<ol><li><b>Snelheid:</b> v wijst naar rechts. <i>Waarom?</i> Je vergelijkt straks F<sub>r</sub> met v.</li><li><b>F<sub>r</sub> bovenaan:</b> 3000 N − 1000 N = 2000 N naar rechts. <i>Waarom aftrekken?</i> De krachten hebben een tegengestelde zin.</li><li><b>Vergelijken:</b> F<sub>r</sub> en v hebben dezelfde zin → de auto gaat sneller. In het midden is F<sub>r</sub> = 0 → even snel. Onderaan wijst F<sub>r</sub> naar links, tegen v in → trager.</li></ol>' + '<div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> F<sub>r</sub> naar links betekent <b>niet</b> dat het voorwerp naar links beweegt. De auto onderaan rijdt nog altijd naar rechts, maar <b>trager</b>.</div>'
 k_beweg += k_rbew_nw
@@ -485,9 +491,9 @@ oefs = f'''<p>Maak deze oefeningen <b>op papier</b>. Bij constructies gebruik je
   ('a', 'Remt de auto plots, dan wil je lichaam even snel verder bewegen. De gordel houdt je tegen.'), ('b', 'De borden willen blijven stilstaan. Trek je snel, dan hebben ze geen tijd om mee te bewegen.'), ('c', 'De volle kar heeft een grotere massa, dus een grotere traagheid.')], 'Traagheid: een voorwerp wil blijven doen wat het deed.')}
 {oef('opl_16', 16, 'Wat gebeurt er met de snelheid?', 'Bepaal telkens F<sub>r</sub> (grootte en zin). Zeg dan of de snelheid toeneemt, afneemt of gelijk blijft.<ol class="deelvragen" type="a"><li>Een auto rijdt rechtdoor. De motorkracht is 2000 N naar voor, de wrijving 2000 N naar achter.</li><li>Een fietser stopt met trappen. Alleen de wrijving van 30 N naar achter werkt nog.</li><li>Een slee staat stil. Een kind trekt met 40 N naar voor, de wrijving is 15 N.</li><li>Een ruimtesonde vliegt ver in de ruimte met uitgeschakelde motor.</li></ol>', [
   ('a', 'F<sub>r</sub> = 0 → snelheid blijft gelijk (ERB).'), ('b', 'F<sub>r</sub> = 30 N naar achter, tegen de beweging → snelheid neemt af.'), ('c', 'F<sub>r</sub> = 40 N − 15 N = 25 N naar voor → de slee begint te bewegen, de snelheid neemt toe.'), ('d', 'F<sub>r</sub> ≈ 0 → de sonde vliegt even snel rechtdoor.')], 'Vergelijk altijd de zin van F<sub>r</sub> met de zin van de beweging.')}
-{oef_fig('opl_16', 16, 'Tekenen: krachten op een blok dat al beweegt', 'Elk blok beweegt al. De snelheid v is paars getekend. Op elk blok werken twee krachten (1 hokje ≙ 10 N). Teken F<sub>r</sub> onder het blok en noteer de grootte. Wordt het blok sneller, trager of blijft het even snel?', f_rbew_oef(False),
-  [('a', 'F<sub>r</sub> = 60 N − 20 N = 40 N naar rechts (4 hokjes). v wijst ook naar rechts: dezelfde zin → sneller.'), ('b', 'F<sub>r</sub> = 50 N − 30 N = 20 N naar links (2 hokjes). v wijst naar rechts: tegengestelde zin → trager. Het blok beweegt nog naar rechts.'), ('c', 'F<sub>r</sub> = 40 N − 40 N = 0 N: geen pijl → het blok schuift even snel verder naar links.')],
-  'Vergelijk altijd de zin van F<sub>r</sub> met de zin van v.', f_rbew_oef(True))}
+{oef_fig('opl_16', 16, 'Tekenen: wat doen twee krachten met de snelheid?', 'Op elk blok werken twee krachten (1 hokje ≙ 10 N). De snelheid nu is paars getekend. Teken F<sub>r</sub> onder het blok. Teken daarna de snelheid even later in het stippelblok: langer, korter of even lang? Schrijf erbij: sneller, trager of even snel.', f_rbew_oef(False),
+  [('a', 'F<sub>r</sub> = 60 N − 20 N = 40 N naar rechts (4 hokjes). Dezelfde zin als v → v langer → sneller.'), ('b', 'F<sub>r</sub> = 50 N − 30 N = 20 N naar links (2 hokjes). Tegengesteld aan v → v korter, nog naar rechts → trager.'), ('c', 'F<sub>r</sub> = 40 N − 40 N = 0 N: geen pijl → v even lang, naar links → even snel.'), ('d', 'F<sub>r</sub> = 50 N − 20 N = 30 N naar rechts (3 hokjes). Het blok stond stil → het begint naar rechts te bewegen: even later een v-pijl naar rechts.')],
+  'Eerst F<sub>r</sub>, dan de zin van F<sub>r</sub> vergelijken met de zin van v.', f_rbew_oef(True))}
 {oef('opl_16', 16, 'Het beweegt al: wat nu?', 'Bereken telkens de resulterende kracht (grootte en zin). Wordt het voorwerp sneller, trager of blijft het even snel?<ol class="deelvragen" type="a"><li>Een bus rijdt 50 km/h. De motorkracht is 3000 N vooruit, de wrijving 3000 N achteruit.</li><li>Een schaatser glijdt naar rechts en duwt niet meer. De wrijving is 8 N naar links.</li><li>Een kar rolt naar links. Een kind duwt met 40 N naar links. De wrijving is 15 N naar rechts.</li><li>Een bal rolt naar rechts. De wind duwt met 2 N naar links, de wrijving is 1 N naar links.</li><li>Amir zegt over d): "F<sub>r</sub> wijst naar links, dus de bal rolt nu naar links." Klopt dat? Leg uit.</li></ol>',
   [('a', 'F<sub>r</sub> = 3000 N − 3000 N = 0 N → even snel: de bus blijft 50 km/h rijden'), ('b', 'F<sub>r</sub> = 8 N naar links, tegen v in → trager'), ('c', 'F<sub>r</sub> = 40 N − 15 N = 25 N naar links, mee met v → sneller'), ('d', 'F<sub>r</sub> = 2 N + 1 N = 3 N naar links, tegen v in → trager'), ('e', 'Nee. De bal rolt nog naar rechts, maar trager. Pas als hij stilligt, kan F<sub>r</sub> hem naar links doen bewegen.')],
   'Dezelfde zin: sneller · tegengestelde zin: trager · F<sub>r</sub> = 0: even snel.')}
