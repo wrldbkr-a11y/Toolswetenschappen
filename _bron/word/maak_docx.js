@@ -62,6 +62,8 @@ const zonderWees = rs => {
   if (!Array.isArray(rs) || !rs.length) return rs;
   const uit = rs.map(r => (r && typeof r.t === 'string') ? Object.assign({}, r, { t: r.t.replace(RE_EENH, '$1' + NB).replace(/(\d) · (?=10)/g, '$1' + NB + '·' + NB).replace(/ ([)\]:;?!%])/g, NB + '$1').replace(/(\S) = (\S{1,8})(?=[\s.,;)]|$)/g, '$1' + NB + '=' + NB + '$2').replace(/^ = /, NB + '=' + NB).replace(/ (\S{1,8})(?=\n)/g, NB + '$1').replace(/ (-|–)(?=\S+$)/, NB + '$1') }) : r);
   // laatste spatie van de alinea hard maken als het laatste stuk kort is
+  // vóór een <br>: geen los kort woord op de regel
+  for (let i = 0; i < uit.length - 1; i++) if (uit[i + 1] && uit[i + 1].br && uit[i] && typeof uit[i].t === 'string') uit[i] = Object.assign({}, uit[i], { t: uit[i].t.replace(/ (\S{1,8})$/, NB + '$1') });
   // de laatste spaties hard maken tot het slot minstens 12 tekens telt (hoogstens 2 spaties)
   let rest = 0, keer = 0;
   for (let i = uit.length - 1; i >= 0 && keer < 3; i--) {
@@ -142,7 +144,7 @@ function blokken(items, ctx) {
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
         out.push(new Paragraph({ keepNext: kijkNa || samen, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
         break; }
-      case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] }), ...(toolNaam(it.href) ? [new TextRun({ text: ` · op Leerplek wetenschappen: tool «${toolNaam(it.href).replace(/ (?=\S+$)/, NB)}»`, font: SANS, size: 19, color: DIM })] : [])] })); break;
+      case 'tool': out.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: 19 })] }), ...(toolNaam(it.href) ? [new TextRun({ text: ` · op Leerplek wetenschappen: tool${NB}«${toolNaam(it.href).replace(/ (?=\S+$)/, NB)}»`, font: SANS, size: 19, color: DIM })] : [])] })); break;
       case 'vgl': out.push(new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], spacing: { before: 120, after: 160 },
         children: [new TextRun({ text: '\t', font: SERIF }), ...runs(it.runs, { size: 26 }), new TextRun({ text: '\t' + it.n, font: SERIF, color: DIM })] })); break;
       case 'def': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: it.wet ? '8A2B2B' : NAVY, size: 20 })] }), ...blokken(it.body, ctx)],
