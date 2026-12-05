@@ -37,7 +37,7 @@ VLAG_TEGEN = vlag(['#ffffff', '#0225db', '#10ccbf'])
 WIT = '<svg viewBox="0 0 300 200" width="300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#fff" stroke="#cbd5e1"/><circle cx="150" cy="100" r="3.5" fill="#000"/></svg>'
 
 BLOK = f'''<!--nabeeld--><div id="nabeeld-blok"><h3>Nabeeld</h3>
-<p>In elk kegeltje zit een <b>lichtgevoelige stof</b>. Kijk je lang naar één kleur, dan raakt die stof op in de kegeltjes voor die kleur: ze worden <b>moe</b>. Het duurt even voor ze nieuwe stof hebben. Kijk je daarna naar wit, dan werken vooral de andere kegeltjes. Je ziet even de <b>tegengestelde kleur</b>: het <b>nabeeld</b>.</p>
+<p>In elk kegeltje zit een <b>lichtgevoelige stof</b>. Kijk je lang naar één kleur, dan raakt die stof op in de kegeltjes voor die kleur. Die kegeltjes geven dan <b>minder impulsen</b>, tot ze nieuwe stof hebben. Kijk je daarna naar wit, dan geven vooral de andere kegeltjes impulsen. Je ziet even de <b>tegengestelde kleur</b>: het <b>nabeeld</b>.</p>
 <figure class="figuur">{VLAG_TEGEN}<figcaption>Proef: kijk 20 tellen naar het zwarte puntje, zonder je ogen te bewegen. Kijk dan naar een wit blad. Welke vlag zie je?</figcaption></figure>
 <p class="online-proef"><button class="knop" type="button" onclick="nabeeldProef('vlag')">▶ Probeer het nabeeld</button> <button class="knop licht" type="button" onclick="nabeeldProef('foto')">▶ Een zwart-wittekening in kleur?</button></p>
 </div><!--/nabeeld-->'''
@@ -78,5 +78,5 @@ s = s.replace('</body>', OVERLAY + '</body>', 1)
 # begrippenlijst
 if '>nabeeld</th>' not in s:
     s = re.sub(r'(<section[^>]*id="begrippen".*?<table[^>]*>(?:<tr class="bkop">.*?</tr>)?)',
-               lambda m: m.group(1) + '<tr><th style="text-align:left;white-space:nowrap">nabeeld</th><td>beeld in de tegengestelde kleur dat je ziet nadat je lang naar een kleur keek: de kegeltjes voor die kleur zijn moe</td></tr>', s, count=1, flags=re.S)
+               lambda m: m.group(1) + '<tr><th style="text-align:left;white-space:nowrap">nabeeld</th><td>beeld in de tegengestelde kleur dat je ziet nadat je lang naar een kleur keek: de kegeltjes voor die kleur geven even minder impulsen</td></tr>', s, count=1, flags=re.S)
 f.write_text(s, encoding='utf-8'); print('nabeeld ingevoegd')
