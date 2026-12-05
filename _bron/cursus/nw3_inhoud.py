@@ -53,7 +53,7 @@ C['zien'] = dict(delen=[
          ('Volledig', 'dat land ligt in de kernschaduw van de maan: geen zonlicht.'),
          ('Half', 'Brussel ligt in de bijschaduw: een deel van de zon is nog zichtbaar.')],
         'Waar je staat in de schaduw van de maan, bepaalt wat je ziet.', None)],
- begrip=[('lichtbron', 'straalt zelf licht uit'), ('donker lichaam', 'straalt zelf geen licht uit'), ('optische middenstof', 'stof waar licht door kan'),
+ begrip=[('elektromagnetische straling', 'straling zoals radiogolven, IR, licht, UV en röntgenstraling'), ('lichtbron', 'straalt zelf licht uit'), ('natuurlijke lichtbron', 'lichtbron uit de natuur, bv. de zon'), ('kunstmatige lichtbron', 'lichtbron gemaakt door mensen, bv. een lamp'), ('donker lichaam', 'straalt zelf geen licht uit'), ('optische middenstof', 'stof waar licht door kan'), ('ondoorschijnend', 'laat geen licht door: geen optische middenstof'),
          ('lichtstraal', 'rechte lijn met pijl: de weg van het licht'), ('divergerende bundel', 'stralen gaan uit elkaar'), ('convergerende bundel', 'stralen komen samen'),
          ('evenwijdige bundel', 'stralen blijven even ver uit elkaar'), ('kernschaduw', 'krijgt van geen enkele bron licht'), ('bijschaduw', 'krijgt van een deel van de bron(nen) licht')])
 

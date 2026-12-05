@@ -214,8 +214,30 @@ def verduistering(soort):
 fig_zons = verduistering('zon')
 fig_maans = verduistering('maan')
 
-h1_doelen = ['<b>lichtbronnen</b> en <b>donkere lichamen</b> van elkaar onderscheiden;',
-             'uitleggen wat een <b>optische middenstof</b> is en er 4 voorbeelden van noteren;',
+def em_spectrum():
+    """de soorten elektromagnetische straling, van weinig naar veel energie"""
+    W_, H_ = 720, 230
+    soorten = [('radiogolven', 'radio, gsm, wifi', '#cbd5e1'), ('microgolven', 'microgolfoven', '#cbd5e1'), ('infrarood (IR)', 'warmte, afstands-|bediening', '#cbd5e1'),
+               ('zichtbaar licht', 'wat je oog ziet', None), ('ultraviolet (UV)', 'zonnebrand,|zonnebank', '#cbd5e1'), ('röntgenstraling', 'foto van je botten', '#cbd5e1'), ('gammastraling', 'radioactiviteit', '#cbd5e1')]
+    bw = 96; x0 = 24; o = ''
+    for i, (naam, vb, kl) in enumerate(soorten):
+        x = x0 + i * bw
+        if kl:
+            o += f'<rect x="{x}" y="60" width="{bw - 4}" height="44" rx="6" fill="{kl}" stroke="#64748b" stroke-width="1"/>'
+        else:
+            o += '<defs><linearGradient id="regenboog" x1="0" x2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".2" stop-color="#f97316"/><stop offset=".38" stop-color="#facc15"/><stop offset=".55" stop-color="#22c55e"/><stop offset=".75" stop-color="#3b82f6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>'
+            o += f'<rect x="{x}" y="60" width="{bw - 4}" height="44" rx="6" fill="url(#regenboog)" stroke="#1D2A36" stroke-width="2"/>'
+        o += t(x + (bw - 4) / 2, 50, naam, '#1D2A36', 'middle', 12, 700)
+        for j, regel in enumerate(vb.split('|')):
+            o += t(x + (bw - 4) / 2, 126 + j * 16, regel, '#475569', 'middle', 11, 400)
+    o += f'<line x1="{x0}" y1="186" x2="{x0 + 7 * bw - 14}" y2="186" stroke="#1D2A36" stroke-width="2"/><path d="M{x0 + 7 * bw - 4},186 l-12,-6 v12 z" fill="#1D2A36"/>'
+    o += t(x0 + 3.5 * bw, 208, 'hoe verder naar rechts, hoe meer energie de straling heeft', '#1D2A36', 'middle', 12, 400)
+    o += t(x0 + 3.5 * bw, 20, 'Ons oog ziet alleen het zichtbare licht. De andere soorten zijn onzichtbaar.', '#1D2A36', 'middle', 13, 700)
+    return svg(o, W_, H_)
+
+h1_doelen = ['de soorten <b>elektromagnetische straling</b> noemen en zeggen welke je kan zien;',
+             '<b>lichtbronnen</b> (natuurlijk en kunstmatig) en <b>donkere lichamen</b> van elkaar onderscheiden;',
+             'uitleggen wat een <b>optische middenstof</b> is en er 4 voorbeelden van noteren, en voorbeelden geven van stoffen die geen optische middenstof zijn;',
              'weergeven hoe licht zich <b>voortplant</b> in een optische middenstof, en aangeven dat de stralengang <b>omkeerbaar</b> is;',
              'de drie soorten <b>lichtbundels</b> (divergerend, convergerend en evenwijdig) herkennen en tekenen;',
              'noteren van welke eigenschap van licht <b>schaduwvorming</b> het gevolg is;',
@@ -223,9 +245,17 @@ h1_doelen = ['<b>lichtbronnen</b> en <b>donkere lichamen</b> van elkaar ondersch
              'uitleggen waarom er een (gedeeltelijke) zonsverduistering plaatsvindt.']
 h1_vk = vk('Je ziet iets als er <b>licht</b> in je <b>oog</b> komt.', 'De <b>zon</b> geeft licht; de <b>maan</b> draait rond de aarde en de aarde rond de zon.', 'Met een <b>lat</b> rechte lijnen tekenen.')
 
-h1_1 = f'''<p>Je ziet iets als er licht van dat voorwerp in je oog komt. Sommige voorwerpen maken zelf licht, andere niet.</p>
+h1_1 = f'''<h3>Licht is een vorm van straling</h3>
+<p>Je gsm ontvangt berichten, de microgolfoven warmt je eten op en de zon geeft licht. Telkens gaat het om <b>elektromagnetische straling</b>. Licht is daar maar één soort van.</p>
+{figuur(em_spectrum(), 'De soorten elektromagnetische straling. Alleen het zichtbare licht kan je zien.')}
+{kader('Ken dit · Soorten straling', '<p><b>Licht</b> is een vorm van <b>elektromagnetische straling</b>. Ons oog ziet alleen het <b>zichtbare licht</b>: de kleuren van rood tot violet.</p><p><b>Infrarood (IR)</b> en <b>ultraviolet (UV)</b> zijn <b>onzichtbaar</b>: ze hebben geen kleur. IR voel je als warmte. UV kan je huid verbranden.</p>')}
+<h3>Lichtbronnen en donkere lichamen</h3>
+<p>Je ziet iets als er licht van dat voorwerp in je oog komt. Sommige voorwerpen maken zelf licht, andere niet.</p>
 <table class="vb"><tr><td>Lichtbron</td><td>een voorwerp dat <b>zelf licht uitstraalt</b></td><td>de zon, een lamp, een kaars, een scherm van een gsm, de sterren</td></tr>
 <tr><td>Donker lichaam</td><td>een voorwerp dat <b>zelf geen licht uitstraalt</b></td><td>een boek, een tafel, de maan, je hand, een spiegel</td></tr></table>
+<p>Er zijn twee soorten lichtbronnen:</p>
+<table class="vb"><tr><td>Natuurlijke lichtbron</td><td>bestaat in de natuur</td><td>de zon, de sterren, de bliksem, een vuurvliegje</td></tr>
+<tr><td>Kunstmatige lichtbron</td><td>gemaakt door mensen</td><td>een lamp, een kaars, een gsm-scherm, een led, een koplamp</td></tr></table>
 <p>Let op: de <b>maan</b> lijkt te schijnen, maar is een donker lichaam. Ze weerkaatst het licht van de zon. Ook een spiegel is een donker lichaam.</p>
 {tool('optica.html#z1', 'Sorteer lichtbronnen en donkere lichamen in de tool')}
 {denk('denk_1', 'Is het verkeerslicht aan het Rogierplein een lichtbron? En een fietsreflector?', [
@@ -234,6 +264,10 @@ h1_1 = f'''<p>Je ziet iets als er licht van dat voorwerp in je oog komt. Sommige
 ], 'Het verkeerslicht is een lichtbron, de reflector is een donker lichaam.')}'''
 
 h1_2 = f'''{kader('Definitie', '<p>Een <b>optische middenstof</b> is een stof waar licht door kan gaan. Voorbeelden: lucht, water, glas, vacuüm (lege ruimte), plexiglas.</p>')}
+<p>Niet alle stoffen laten licht door:</p>
+<table class="vb"><tr><td>Doorzichtig</td><td>laat licht door, je kan er <b>scherp</b> door kijken</td><td>lucht, helder water, glas</td><td>optische middenstof</td></tr>
+<tr><td>Doorschijnend</td><td>laat licht door, maar je ziet er <b>niet scherp</b> door</td><td>matglas, mist, bakpapier</td><td>optische middenstof</td></tr>
+<tr><td>Ondoorschijnend</td><td>laat <b>geen</b> licht door</td><td>hout, metaal, karton, beton, je hand</td><td><b>geen</b> optische middenstof</td></tr></table>
 <p>In een optische middenstof plant licht zich voort in <b>rechte lijnen</b>. Je stelt dat voor met een <b>lichtstraal</b>: een rechte lijn met een pijl die de zin van het licht aangeeft.</p>
 <p>De <b>stralengang is omkeerbaar</b>: licht kan dezelfde weg ook in de andere zin afleggen. Zie jij iemand via een spiegel, dan ziet die persoon jou ook.</p>
 <h3>Soorten lichtbundels</h3>
@@ -285,8 +319,10 @@ opl_schaduw2 = schaduw_fig([(70, 90), (70, 170)], ox=280, oy=130, r=28, oplossin
 
 h1_oef = f'''{oef('opl_1', 1, 'Lichtbron of donker lichaam?', 'Lichtbron of donker lichaam?<ol class="deelvragen" type="a"><li>een brandende kaars</li><li>de maan</li><li>een fietsreflector</li><li>het scherm van je gsm (aan)</li><li>een spiegel</li><li>een bliksemflits</li></ol>', [
   ('a', 'lichtbron'), ('b', 'donker lichaam: weerkaatst zonlicht'), ('c', 'donker lichaam: weerkaatst licht'), ('d', 'lichtbron'), ('e', 'donker lichaam'), ('f', 'lichtbron')], 'Een lichtbron straalt zelf licht uit.')}
-{oef('opl_2', 2, 'Optische middenstoffen', 'Noteer vier optische middenstoffen. Is hout een optische middenstof? Leg uit.', [
-  ('Voorbeelden', 'lucht, water, glas, vacuüm (ook plexiglas, olie …)'), ('Hout', 'Nee: licht kan niet door hout.')], 'Een optische middenstof laat licht door.')}
+{oef('opl_2', 2, 'Optische middenstoffen', 'Noteer vier optische middenstoffen en drie stoffen die geen optische middenstof zijn. Is matglas een optische middenstof? Leg uit.', [
+  ('Optische middenstoffen', 'lucht, water, glas, vacuüm (ook plexiglas, olie …)'), ('Geen optische middenstof', 'hout, metaal, karton (ondoorschijnend: ze laten geen licht door)'), ('Matglas', 'Ja: het laat licht door, ook al zie je er niet scherp door. Het is doorschijnend.')], 'Een optische middenstof laat licht door.')}
+{oef('opl_3', 3, 'Soorten straling', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>UV-licht heeft een paarse kleur.</li><li>Een afstandsbediening werkt met infrarood.</li><li>Licht is een vorm van elektromagnetische straling.</li><li>Je kan röntgenstraling zien.</li><li>De zon is een kunstmatige lichtbron.</li></ol>', [
+  ('a', 'Fout: UV is onzichtbaar, het heeft geen kleur.'), ('b', 'Juist.'), ('c', 'Juist.'), ('d', 'Fout: alleen zichtbaar licht kan je zien.'), ('e', 'Fout: de zon is een natuurlijke lichtbron.')], 'Alleen het zichtbare licht kan je zien.')}
 {oef('opl_3', 3, 'Lichtbundels herkennen', 'Welke soort lichtbundel is het?<ol class="deelvragen" type="a"><li>het licht van een straatlamp</li><li>zonlicht dat op de speelplaats valt</li><li>licht dat door een vergrootglas in één punt samenkomt</li><li>de straal van een laserpointer</li></ol>', [
   ('a', 'divergerend'), ('b', 'evenwijdig'), ('c', 'convergerend'), ('d', 'evenwijdig')], 'Uit elkaar: divergerend · samen: convergerend · even ver: evenwijdig.')}
 {oef_fig('opl_4', 4, 'Schaduw tekenen', 'Teken met twee randstralen de schaduw van de bal op het scherm. Kleur de schaduw.', op_schaduw, [
@@ -310,8 +346,9 @@ h1_oef = f'''{oef('opl_1', 1, 'Lichtbron of donker lichaam?', 'Lichtbron of donk
 {oef('opl_9', 9, 'Juist of fout?', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>De maan is een lichtbron.</li><li>Licht plant zich in een optische middenstof rechtlijnig voort.</li><li>Een grote lichtbron geeft een scherpere schaduw dan een kleine.</li><li>Als jij iemand ziet in een spiegel, kan die jou ook zien.</li></ol>', [
   ('a', 'Fout: de maan is een donker lichaam.'), ('b', 'Juist.'), ('c', 'Fout: een kleine lichtbron geeft een scherpere schaduw (geen bijschaduw).'), ('d', 'Juist: de stralengang is omkeerbaar.')], 'b en d zijn juist.')}'''
 
-h1_samenv = '''<p><b>Lichtbron</b>: straalt zelf licht uit. <b>Donker lichaam</b>: straalt zelf geen licht uit (de maan!).</p>
-<p><b>Optische middenstof</b>: laat licht door (lucht, water, glas, vacuüm). Licht plant zich er <b>rechtlijnig</b> voort; de stralengang is <b>omkeerbaar</b>.</p>
+h1_samenv = '''<p><b>Licht</b> is een vorm van elektromagnetische straling. Alleen <b>zichtbaar licht</b> kan je zien; IR en UV zijn onzichtbaar.</p>
+<p><b>Lichtbron</b>: straalt zelf licht uit. <b>Donker lichaam</b>: straalt zelf geen licht uit (de maan!).</p>
+<p><b>Optische middenstof</b>: laat licht door (lucht, water, glas, vacuüm). Hout, metaal en karton zijn geen optische middenstoffen. Licht plant zich er <b>rechtlijnig</b> voort; de stralengang is <b>omkeerbaar</b>.</p>
 <p>Lichtbundels: <b>divergerend</b>, <b>convergerend</b>, <b>evenwijdig</b>.</p>
 <p>Een lichtstraal zie je pas als <b>deeltjes</b> (mist, rook, stof, waterdruppels) licht naar je oog weerkaatsen.</p>
 <p><b>Schaduw</b> is het gevolg van de rechtlijnige voortplanting. <b>Kernschaduw</b>: geen licht. <b>Bijschaduw</b>: licht van een deel van de bron(nen).</p>
@@ -319,7 +356,7 @@ h1_samenv = '''<p><b>Lichtbron</b>: straalt zelf licht uit. <b>Donker lichaam</b
 
 maak('cursus-zien-door-licht.html', 'Fysica 3de jaar · Thema 1 Optische fenomenen · Hoofdstuk 1', 'Zien door licht',
      'Werk dit hoofdstuk samen met de tool <a href="optica.html">Optica</a>. Oefeningen maak je op papier.',
-     h1_doelen, h1_vk, [('Lichtbronnen en donkere lichamen', h1_1), ('Voortplanting van licht en lichtbundels', h1_2), ('Schaduwvorming', h1_3)],
+     h1_doelen, h1_vk, [('Straling, lichtbronnen en donkere lichamen', h1_1), ('Voortplanting van licht en lichtbundels', h1_2), ('Schaduwvorming', h1_3)],
      h1_oef, h1_samenv, ('optica.html#z1', 'Oefen verder in de tool Optica'))
 
 # ================================================================ H2 ZIEN DOOR WEERKAATSING

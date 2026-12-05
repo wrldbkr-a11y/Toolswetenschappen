@@ -39,7 +39,7 @@ K = [
   ('chemie-pse.html#lesC', 'Periodiek systeem · groep en periode'), [3, 4, 6, 7], ('chemie-pse.html', 'Oefenen in de tool')),
  ('optica-zien', 'Fysica 3de jaar', 'Zien door licht', 'cursus-zien-door-licht.html', 'schema',
   'Teken de schaduw van een bal met één lamp, en daarna met twee lampen. Duid kernschaduw en bijschaduw aan. Teken ook zon, maan en aarde bij een zonsverduistering.',
-  ('optica.html#z3', 'Optica · schaduw'), [3, 4, 6, 7], ('optica.html#z4', 'Bekijk zons- en maansverduistering in de tool')),
+  ('optica.html#z3', 'Optica · schaduw'), [4, 5, 7, 8], ('optica.html#z4', 'Bekijk zons- en maansverduistering in de tool')),
  ('optica-weerkaatsing', 'Fysica 3de jaar', 'Zien door weerkaatsing', 'cursus-weerkaatsing.html', 'schema',
   'Teken op ruitjespapier een spiegel, een invallende straal en de weerkaatste straal. Duid de normaal, de invalshoek en de weerkaatsingshoek aan. Teken daarna het beeld van een potlood in een vlakke spiegel.',
   ('optica.html#s12', 'Optica · beeld bij een vlakke spiegel'), [2, 3, 6, 9], ('optica.html#s13', 'Oefen het gezichtsveld in de tool')),
