@@ -448,5 +448,22 @@ document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>druk(b.datase
 })();
 </script>
 <!--/vinkjes-->
+<style id="klap-css">
+section.klap>h2{cursor:pointer;display:flex;align-items:center;gap:.5rem}
+section.klap>h2::after{content:'▸ openklikken';margin-left:auto;font-size:.8rem;font-weight:600;color:#64748b}
+section.klap.open>h2::after{content:'▾ dichtklikken'}
+section.klap:not(.open)>:not(h2){display:none!important}
+@media print{section.klap>:not(h2){display:revert!important}section.klap>h2::after{content:none}}
+</style>
+<script id="klap-js">
+(function(){
+  const delen = [...document.querySelectorAll('section.blok')].filter(s => /^(deel\d+|oefeningen|begrippen|samenvatting)$/.test(s.id));
+  delen.forEach(s => { s.classList.add('klap'); const h = s.querySelector(':scope>h2'); h.setAttribute('role','button'); h.tabIndex = 0;
+    const wissel = () => { s.classList.toggle('open'); h.setAttribute('aria-expanded', s.classList.contains('open')); };
+    h.addEventListener('click', wissel); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wissel(); } }); h.setAttribute('aria-expanded','false'); });
+  const opHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (!id) return; const el = document.getElementById(id); if (!el) return; const s = el.closest('section.klap'); if (s && !s.classList.contains('open')) { s.classList.add('open'); s.querySelector(':scope>h2').setAttribute('aria-expanded','true'); el.scrollIntoView(); } };
+  window.addEventListener('hashchange', opHash); opHash();
+})();
+</script>
 </body>
 </html>
