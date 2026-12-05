@@ -85,17 +85,17 @@ h3.niv{font-size:1.05rem;margin:1.2rem 0 .2rem}
 /* ===== Vul hier de link(s) naar BookWidgets in: één per groep, of voor één hoofdstuk apart met zijn id (bv. 'krachten': 'https://…'). ===== */
 const BOOKWIDGETS = {
   'alles': '',                 // bv. 'https://www.bookwidgets.com/play/XXXXXX'
-  'Chemie 3de jaar': '',
-  'Fysica 3de jaar': '',
-  'Fysica 4de jaar': '',
-  'Fysica 5de jaar': '',
-  'Fysica 3ASO': '',
-  'Biologie 3de jaar': ''
+  'Chemie 3de jaar': 'https://www.bookwidgets.com/play/8jjja5Vo-iQAEHMddGQAAA/NJQEHNG/remediering-3-a?teacher_id=5350926381481984',
+  'Fysica 3de jaar': 'https://www.bookwidgets.com/play/5PtdHx73-iQAFYsddGQAAA/VJPRYV9/remediering-fys?teacher_id=5350926381481984',
+  'Fysica 4de jaar': 'https://www.bookwidgets.com/play/LzqtzPPm-iQAFZDuz6QAAA/5JQ8257/remediering-fys?teacher_id=5350926381481984',
+  'Fysica 5de jaar': 'https://www.bookwidgets.com/play/nU1A92o4-iQAFNZZwGQAAA/XJPU5XV/remediering-fys?teacher_id=5350926381481984',
+  'Fysica 3ASO': 'https://www.bookwidgets.com/play/VRZVu832-iQAF7lDQGQAAA/LJQTTLV/remediering-3-a?teacher_id=5350926381481984',
+  'Biologie 3de jaar': 'https://www.bookwidgets.com/play/G5P1BHu2-iQAFmHwsGQAAA/SJP57SU/remediering-3-a?teacher_id=5350926381481984'
 };
 const BW_NAAM = {'Chemie 3de jaar':'Remediëring Chemie 3ASO','Fysica 3de jaar':'Remediëring Fysica 3NW','Fysica 4de jaar':'Remediëring Fysica 4NW','Fysica 5de jaar':'Remediëring Fysica 5Wet','Biologie 3de jaar':'Remediëring Biologie 3ASO','Fysica 3ASO':'Remediëring Fysica 3ASO'};
 const bwStappen = (k, moment) => BOOKWIDGETS[k.id]
-  ? `<ol class="bw"><li>Open de BookWidget <b>Remediëring ${e(k.titel)}</b>.</li><li>Kies <b>${moment}</b>.</li><li>Laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`
-  : `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
+  ? `<ol class="bw"><li>Open de BookWidget <b>Remediëring ${e(k.titel)}</b>.</li><li>Kies <b>${moment}</b>.</li><li>Laad je foto's op.</li><li>Typ je voornaam, je naam en je klas.</li><li>Klik op <b>Indienen</b>.</li></ol>`
+  : `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Typ je voornaam, je naam en je klas.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
 /* ============================================================================================ */
 const KAARTEN = /*KAARTEN*/;
 const STRAT = /*STRAT*/;
