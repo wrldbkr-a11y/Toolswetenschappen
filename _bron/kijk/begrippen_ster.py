@@ -31,6 +31,9 @@ for f in sorted(REPO.glob('cursus-*.html')):
         if ster: n_ster += 1; th = '<span class="ster">★ </span>' + th
         return m.group(1) + th + '</th><td>' + td + '</td></tr>'
     sec2 = re.sub(r'(<tr><th[^>]*>)(.*?)</th><td>(.*?)</td></tr>', rij, sec, flags=re.S)
+    KOP = '<tr class="bkop"><th style="text-align:left">Begrip</th><th style="text-align:left">Betekenis</th></tr>'
+    sec2 = sec2.replace(KOP, '')
+    sec2 = re.sub(r'(<table[^>]*>)', r'\1' + KOP, sec2, count=1)
     sec2 = re.sub(r'(<h2>Begrippenlijst</h2>\s*(?:<p>[^<]*</p>)?)', r'\1' + UITLEG, sec2, count=1)
     s = s[:i] + sec2 + s[j:]
     f.write_text(s, encoding='utf-8'); n_pag += 1
