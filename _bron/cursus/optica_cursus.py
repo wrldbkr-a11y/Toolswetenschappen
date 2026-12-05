@@ -46,10 +46,18 @@ def spiegel_h(x1, x2, y):  # horizontale spiegel, achterkant onder
     s = lijn(x1, y, x2, y, '#334155', 4)
     return s + ''.join(lijn(x, y + 2, x - 8, y + 10, '#94a3b8', 1.2) for x in range(int(x1) + 10, int(x2) + 1, 10))
 def potlood(ax, ay, bx, by, kleur='#a16207', dash=''):
-    # B = achterkant, A = punt
-    s = lijn(bx, by, ax, ay, kleur, 7, dash)
-    a = math.atan2(ay - by, ax - bx)
-    s += kop(ax + 6*math.cos(a), ay + 6*math.sin(a), a, '#1D2A36' if not dash else '#94a3b8', 12)
+    """echt potlood: A = de punt (precies in A), B = de achterkant. De punt is even breed als het potlood."""
+    L = math.hypot(ax - bx, ay - by); ux, uy = (ax - bx) / L, (ay - by) / L; nx, ny = -uy, ux
+    w = 4.5; kegel = 18; mijn = 6
+    P = lambda d, z: (bx + ux * d + nx * z, by + uy * d + ny * z)
+    pol = lambda pts: ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)
+    rand = f' stroke-dasharray="{dash}"' if dash else ''
+    lijf = '#facc15' if not dash else '#fef3c7'; hout = '#f5deb3' if not dash else '#fdf6e3'; grafiet = '#1D2A36' if not dash else '#94a3b8'
+    lr = '#78350f' if not dash else '#b08850'
+    s = f'<polygon points="{pol([P(0, -w), P(L - kegel, -w), P(L - kegel, w), P(0, w)])}" fill="{lijf}" stroke="{lr}" stroke-width="1"{rand}/>'
+    s += f'<polygon points="{pol([P(0, -w), P(5, -w), P(5, w), P(0, w)])}" fill="{"#f9a8d4" if not dash else "#fce7f3"}" stroke="{lr}" stroke-width="1"{rand}/>'
+    s += f'<polygon points="{pol([P(L - kegel, -w), P(L, 0), P(L - kegel, w)])}" fill="{hout}" stroke="{lr}" stroke-width="1"{rand}/>'
+    s += f'<polygon points="{pol([P(L - mijn, -w * mijn / kegel), P(L, 0), P(L - mijn, w * mijn / kegel)])}" fill="{grafiet}"/>'
     return s
 def vk(*punten):
     return '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul>' + ''.join(f'<li>{x}</li>' for x in punten) + '</ul>'
