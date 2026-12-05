@@ -46,6 +46,13 @@ ol.oef li{margin:.15rem 0}
 .schaal{font-weight:700;letter-spacing:.05em}
 details.extra{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0}
 details.extra summary{font-weight:700;cursor:pointer}
+.pd{display:flex;flex-direction:column;gap:6px;margin:.6rem 0}
+details.pd-doel{border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+details.pd-doel>summary{cursor:pointer;list-style:none;display:flex;gap:.6rem;align-items:baseline;padding:.6rem .9rem;min-height:44px}
+details.pd-doel>summary::-webkit-details-marker{display:none}
+details.pd-doel>summary::before{content:'▸';transition:transform .15s}details.pd-doel[open]>summary::before{transform:rotate(90deg)}
+.pd-nr{font-weight:800;min-width:1.4em}.pd-t{flex:1}.pd-n{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.pd-in{padding:0 .9rem .7rem 2.6rem}.pd-in>p{margin:.5rem 0 .2rem}.pd-na li{margin:.3rem 0}
 dl.woorden{margin:.4rem 0;display:grid;gap:.45rem}
 dl.woorden dt{font-weight:700}
 dl.woorden dd{margin:0 0 0 .9rem}
@@ -104,6 +111,18 @@ const open_ = v => { const id = 'a' + (++vnr); return `<div class="vraag"><span 
   <div><button class="knop licht" data-toon="${id}">Toon het antwoord</button></div><div class="antw" id="${id}" hidden>${f(v.a)}</div></div>`; };
 const mc_ = v => `<div class="vraag" data-j="${v.j}"><span class="dok d3">DOK 3</span>${f(v.v)}
   <div class="opts">${v.o.map((o, i) => `<button data-i="${i}">${'ABCD'[i]}. ${f(o)}</button>`).join('')}</div><div class="fb" data-u="${f(v.u).replace(/"/g, '&quot;')}" hidden></div></div>`;
+/* per lesdoel: oefeningen en vragen (voor de toets) */
+const vraag_ = v => v.t === 'mc' ? mc_(v) : open_(v);
+const perDoelVoor = k => `<div class="pd">${k.doelen.map((d, i) => { const x = k.pd[i]; const n = x.oef.length + x.vr.length;
+  return `<details class="pd-doel"><summary><span class="pd-nr">${i + 1}</span><span class="pd-t">${d}</span><span class="pd-n">${n ? n + (n === 1 ? ' opdracht' : ' opdrachten') : ''}</span></summary><div class="pd-in">
+    ${x.oef.length ? `<p><b>Oefeningen uit de cursus</b> · met je cursus dicht</p><ul>${x.oef.map(([nr, t]) => `<li>Oefening ${nr} · ${e(t)}</li>`).join('')}</ul>` : ''}
+    ${x.vr.length ? `<p><b>Vragen</b> · schrijf eerst je antwoord, kijk daarna pas</p>${x.vr.map(j => vraag_(k.vragen[j])).join('')}` : ''}
+    ${n ? '' : '<p>Voor dit doel herhaal je de uitleg in de cursus en maak je de Test jezelf-vragen.</p>'}</div></details>`; }).join('')}
+  ${k.pdrest.length || k.pdvr.length ? `<details class="pd-doel"><summary><span class="pd-nr">+</span><span class="pd-t">Voor alle doelen samen</span></summary><div class="pd-in">
+    ${k.pdrest.length ? `<ul>${k.pdrest.map(([nr, t]) => `<li>Oefening ${nr} · ${e(t)}</li>`).join('')}</ul>` : ''}${k.pdvr.map(j => vraag_(k.vragen[j])).join('')}</div></details>` : ''}</div>`;
+/* na de toets: per doel één oefening die de leerling vóór de toets nog niet zag */
+const perDoelNa = k => `<details class="pd-doel"><summary><span class="pd-nr">✎</span><span class="pd-t">Toon de testoefening per doel</span></summary><div class="pd-in"><ul class="pd-na">${k.doelen.map((d, i) => { const x = k.pd[i].na;
+  return `<li><b>Doel ${i + 1}</b> · ${x ? `oefening ${x[0]} · ${e(x[1])}` : 'verander je toetsvraag: andere getallen of een andere situatie. Los ze op en leg uit waarom je zo werkt.'}</li>`; }).join('')}</ul></div></details>`;
 function overzicht(){
   document.title = 'Remediëring – wetenschappen';
   const groepen = [...new Set(KAARTEN.map(k => k.groep))];
@@ -157,7 +176,8 @@ function kaartNa(k){
     <div class="blok"><p><b>B · Vraag niet begrepen.</b> Schrijf de vraag over. Onderstreep de woorden die je niet kende en zoek ze op in de begrippenlijst achteraan in de cursus. Schrijf de vraag daarna in je eigen woorden: <i>"Ze vragen eigenlijk …"</i>. Beantwoord ze dan opnieuw.</p></div>
     <div class="blok"><p><b>C · Fout in de redenering, berekening of tekening.</b> Maak de vraag opnieuw, stap voor stap, met het stappenplan of de denkstappen uit de cursus. Schrijf bij elke stap <i>waarom</i>. Zet een kruisje bij de stap waar het de eerste keer misliep.</p></div>
     <div class="blok"><p><b>D · Slordig of te weinig tijd.</b> Maak de vraag opnieuw. Schrijf één controleregel op die je de volgende keer gebruikt, bv. <i>"Ik kijk de eenheid na."</i> of <i>"Ik lees alle deelvragen."</i></p></div>
-    <p>Test daarna of het nu lukt: maak <b>met je cursus dicht</b> oefening ${k.oef.slice(0, 2).map(([n]) => n).join(' en ')} uit de cursus. Kijk na met de oplossingen en verbeter in het groen.</p>
+    <p>Test daarna of het nu lukt. Kies de doelen waar het misging in je tabel en maak per doel de testoefening, <b>met je cursus dicht</b>. Het is een oefening die je nog niet maakte. Kijk na met de oplossingen en verbeter in het groen.</p>
+    ${perDoelNa(k)}
     <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
   </section>
 
@@ -173,7 +193,7 @@ function kaartNa(k){
 
   <section class="stap"><h2><span class="nr">5</span>Inleveren</h2>
     <p>Neem duidelijke foto's van:</p>
-    <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en de 2 oefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
+    <ul class="check"><li>je foutentabel (stap 1)</li><li>wat bij jou past (stap 2)</li><li>je herstelde vragen en je testoefeningen, verbeterd in het groen (stap 3)</li><li>je plan (stap 4)</li></ul>
     ${bwStappen(k, 'na de toets')}
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
@@ -230,8 +250,8 @@ function kaart(k, modus){
 
   <section class="stap"><h2><span class="nr">3</span>Deel 2 <span style="font-weight:400;color:var(--muted);font-size:1rem">· ± 30 minuten, op een andere dag</span></h2>
     <p>${sNaam('elkaar')} <span class="wat">${STRAT.elkaar[1]}</span></p>
-    <p>Maak deze oefeningen uit de cursus, <b>met je cursus dicht</b>:</p>
-    <ul>${k.oef.map(([n, t]) => `<li>Oefening ${n} · ${e(t)}</li>`).join('')}</ul>
+    <p>Kijk naar je <span class="schaal">✓ ~ ✗</span> van stap 1. Klik de doelen open met een <span class="schaal">✗</span>, daarna die met een <span class="schaal">~</span>. Maak de oefeningen en vragen die erbij staan. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening, om te bewijzen dat je het kan.</p>
+    ${perDoelVoor(k)}
     <p>Kijk daarna na met de oplossingen in de cursus. Verbeter <b>in het groen</b>.</p>
     ${na ? '' : `<p>${sNaam('fouten')} Had je een oefening fout? Schrijf er in het groen bij <b>waarom</b> het fout was. Bv. <i>Ik had fout omdat …</i> of <i>Ik vergat dat …</i></p>`}
     <div class="links"><a href="${k.cursus}#oefeningen" target="_blank" rel="noopener">📘 Oefeningen in de cursus</a></div>
@@ -239,7 +259,7 @@ function kaart(k, modus){
   </section>
 
   <section class="stap"><h2><span class="nr">4</span>Inleveren</h2>
-    ${na ? '' : `<p>Kijk naar je doelen van deel 2. Nog een <span class="schaal">~</span> of <span class="schaal">✗</span>? Oefen dat doel nog met de extra vragen hieronder. De dag voor de toets herhaal je nog eens kort: ${sNaam('toets')}.</p>`}
+    ${na ? '' : `<p>Kijk naar je doelen van deel 2. Nog een <span class="schaal">~</span> of <span class="schaal">✗</span>? Oefen dat doel nog met de vragen bij dat doel in stap 3. De dag voor de toets herhaal je nog eens kort: ${sNaam('toets')}.</p>`}
     <p>Neem duidelijke foto's van:</p>
     <ul class="check">
       <li>je doelen met <span class="schaal">✓ ~ ✗</span> van deel 1 en deel 2</li>
@@ -251,19 +271,8 @@ function kaart(k, modus){
     <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
-  <details class="extra"><summary>Extra oefenen: vragen op niveau DOK 2 en DOK 3</summary>
-    <p>Dit hoef je niet in te leveren. Schrijf je antwoord eerst zelf op papier. Kijk daarna pas naar het antwoord.</p>
-    <h3 class="niv">DOK 2 · Toepassen</h3>
-    <div class="zin"><b>Zinsbouwers</b>Ik gebruik de formule … · Het verschil tussen … en … is dat … · … is een voorbeeld van … omdat …</div>
-    ${k.vragen.filter(v => v.t === 'open' && v.dok === 2).map(open_).join('')}
-    <h3 class="niv">DOK 3 · Redeneren</h3>
-    <div class="zin"><b>Zinsbouwers</b>Ik ben (niet) akkoord, want … · Dat komt doordat … · Als …, dan … Daardoor …</div>
-    ${k.vragen.filter(v => v.t === 'open' && v.dok === 3).map(open_).join('')}
-    <h3 class="niv">DOK 3 · Meerkeuze</h3>
-    <p>Kies een antwoord. Schrijf daarna bij elk fout antwoord waarom het fout is: <i>"… is fout omdat …"</i></p>
-    ${k.vragen.filter(v => v.t === 'mc').map(mc_).join('')}
-    <h3 class="niv">Nog meer oefenen</h3>
-    ${k.rest.length ? `<p>Oefeningen uit de cursus die je nog niet maakte:</p><ul>${k.rest.map(([n, t]) => `<li>Oefening ${n} · ${e(t)}</li>`).join('')}</ul>` : ''}
+  <details class="extra"><summary>Extra oefenen in de tool</summary>
+    <p>Dit hoef je niet in te leveren.</p>
     <div class="links"><a class="licht" href="${k.extra[0]}" target="_blank" rel="noopener">🧪 ${e(k.extra[1])}</a></div>
   </details>
 

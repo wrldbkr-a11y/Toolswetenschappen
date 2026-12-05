@@ -10,7 +10,7 @@ TAG = re.compile(r'<a\b[^>]*>')
 def tag(m):
     t = m.group(0)
     h = re.search(r'href="([^"]*)"', t)
-    if not h or re.match(r'(https?:|mailto:)', h.group(1)) or '${' in h.group(1) and 'http' in h.group(1):
+    if not h or re.match(r'(https?:|mailto:)', h.group(1)) or '${' in h.group(1):
         return t
     return re.sub(r'\s+target="_blank"(\s+rel="noopener( noreferrer)?")?', '', t)
 

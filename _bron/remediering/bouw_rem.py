@@ -126,7 +126,8 @@ PLAATS = plaatsen()
 
 def doelen_van(cursus):
     h = open(ROOT + cursus, encoding='utf-8').read()
-    ul = re.search(r'<ul class="doelen">(.*?)</ul>', h, re.S).group(1)
+    lijsten = [(m.start(), m.group(1)) for m in re.finditer(r'<ul class="doelen">(.*?)</ul>', h, re.S)]
+    ul = next((u for i, u in lijsten if 'Lesdoelen' in h[max(0, i - 400):i]), lijsten[0][1])   # niet de voorkennis
     ds = [re.sub(r'\s+', ' ', re.sub(r'<(?!/?(sub|sup)>)[^>]+>', '', li)).strip().rstrip(';.') for li in re.findall(r'<li>(.*?)</li>', ul, re.S)]
     ds = ['Ik kan ' + d for d in ds]
     oefs = dict((int(n), re.sub('<[^>]+>', '', t).strip()) for n, t in re.findall(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">(\d+)</span>(.*?)</div>', h))
@@ -177,6 +178,30 @@ for (id_, groep, titel, cursus, strat, opdr, tool, oef, extra) in K:
             sec = re.search(r'<section class="blok" id="begrippen".*?</section>', h, re.S).group(0)
             rij = re.findall(r'<tr><th[^>]*>(.*?)</th><td>(.*?)</td></tr>', sec)
             kaarten[-1]['woorden'] = [[re.sub('<[^>]+>', '', a), re.sub('<[^>]+>', '', b), ''] for a, b in rij][:10]
+
+# per lesdoel: oefeningen en vragen (perdoel.py). Per doel één oefening apart voor "na de toets" (de leerling zag ze nog niet).
+exec(open(ROOT + '_bron/remediering/perdoel.py', encoding='utf-8').read())
+for k in kaarten:
+    m = MAP[k['id']]; assert len(m) == len(k['doelen']), (k['id'], len(m), len(k['doelen']))
+    alle = dict((n, t) for n, t in k['oef'] + k['rest'])
+    D = [[int(x[1:]) for x in r.split() if x[0] == 'o'] for r in m]
+    Vq = [[int(x[1:]) - 1 for x in r.split() if x[0] == 'v'] for r in m]
+    for r in D: assert all(n in alle for n in r), (k['id'], r)
+    for r in Vq: assert all(0 <= j < len(k['vragen']) for j in r), (k['id'], r)
+    apart, na = set(), [None] * len(D)
+    restnr = {n for n, _ in k['rest']}
+    for i, r in enumerate(D):
+        if len(r) < 2: continue
+        for c in sorted(r, key=lambda n: (n not in restnr, -n)):      # liefst een oefening die niet in de vaste lijst stond
+            if c in apart: continue
+            if all(len([x for x in D[j] if x not in apart and x != c]) >= 1 for j in range(len(D)) if c in D[j]):
+                apart.add(c); na[i] = c; break
+    for i, r in enumerate(D):
+        if na[i] is None: na[i] = next((c for c in r if c in apart), None)
+    gebruikt = {n for r in D for n in r}
+    k['pd'] = [{'oef': [[n, alle[n]] for n in r if n not in apart], 'vr': Vq[i], 'na': [na[i], alle[na[i]]] if na[i] else None} for i, r in enumerate(D)]
+    k['pdrest'] = [[n, t] for n, t in k['oef'] + k['rest'] if n not in gebruikt]
+    k['pdvr'] = [j for j in range(len(k['vragen'])) if not any(j in r for r in Vq)]
 
 tpl = open('/home/claude/remediering/sjabloon.html', encoding='utf-8').read()
 out = tpl.replace('/*KAARTEN*/', json.dumps(kaarten, ensure_ascii=False)).replace('/*STRAT*/', json.dumps(STRAT, ensure_ascii=False)).replace('/*ZIN*/', json.dumps(ZIN, ensure_ascii=False))
