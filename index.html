@@ -43,7 +43,8 @@ section h2 + h3.jaar{margin-top:0}
 .mini .sym{width:2.3rem; height:2.3rem; padding:.2rem; flex:none}
 .mini .tekst{flex:1; min-width:0}
 .mini a.titel{color:inherit; font-weight:700; text-decoration:none; line-height:1.2; font-size:.97rem; display:block; padding-top:.1rem}
-.mini .uitleg{margin:.15rem 0 0; font-size:.8rem; line-height:1.3; color:var(--muted)}
+.mini .uitleg{margin:.15rem 0 0; font-size:.8rem; line-height:1.3; color:var(--muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.mini .hfd{display:block; font-size:.68rem; font-weight:700; color:var(--c); letter-spacing:.03em; text-transform:uppercase}
 .mini a.titel:hover{text-decoration:underline}
 .mini a.dl{flex:none; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:4px; color:var(--c); border:1px solid color-mix(in srgb, var(--c) 40%, var(--paper)); text-decoration:none; font-size:.8rem; font-weight:700; align-self:center}
 .mini a.dl:hover{background:color-mix(in srgb, var(--c) 10%, var(--paper))}
@@ -102,9 +103,7 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
   /* vakken naast elkaar (breed scherm), onder elkaar op een gsm */
   main{max-width:90rem}
   #lijst{display:flex; flex-wrap:wrap; gap:0 1.5rem; align-items:flex-start}
-  #lijst>section{flex:1 1 19rem; margin-top:1.5rem; min-width:0}
-  #lijst>section:first-child{flex-basis:100%}
-  #lijst>section:not(:first-child) .grid{grid-template-columns:1fr}
+  #lijst>section{flex:1 1 100%; margin-top:1.5rem; min-width:0}
 </style>
 <style id="leesbaar">body{line-height:1.6}</style></head>
 <body>
@@ -563,9 +562,9 @@ const jaarLabel = j => !j.length ? "Alle jaren"
 const jaarSleutel = j => !j.length ? 0 : Math.min(...j) * 10 - (j.length > 1 ? 5 : 0);
 
 const tegelKlein = t => `
-      <div class="mini${t.stil ? " stil" : ""}">
+      <div class="mini${t.stil ? " stil" : ""}" title="${esc(t.tekst)}">
         <div class="sym" aria-hidden="true"><svg viewBox="0 0 48 48">${(DEFS + (ICONEN[t.icoon] || "")).replaceAll("PIJL", "pijl-" + t.icoon)}</svg></div>
-        <div class="tekst"><a class="titel" href="${esc(t.open)}" target="_blank" rel="noopener">${esc(t.titel)}</a><p class="uitleg">${esc(t.kort || t.tekst.split(/[.:]/)[0])}</p></div>
+        <div class="tekst">${t.hfd ? `<span class="hfd">${esc(t.hfd)}</span>` : ""}<a class="titel" href="${esc(t.open)}" target="_blank" rel="noopener">${esc(t.titel)}</a><p class="uitleg">${esc(t.kort || t.tekst)}</p></div>
         <a class="dl" href="${esc(t.open)}" download="${esc(t.bestand)}" title="Downloaden" aria-label="${esc(t.titel)} downloaden">⤓</a>
       </div>`;
 const tegel = t => `
@@ -608,7 +607,7 @@ function lijstHTML(rid){ return VAKKEN.map(v => {
     ${[...groepen].map(([label, lijst]) => `
     <details class="jaarblok" data-sleutel="${esc(rid + '|' + v.naam + '|' + label)}"${isOpen(rid + '|' + v.naam + '|' + label) ? " open" : ""}>
       <summary><h3 class="jaar">${label}</h3><span class="aantal">${lijst.length} ${lijst.length === 1 ? "tool" : "tools"}</span></summary>
-      <div class="grid">${lijst.map(tegel).join("")}</div>
+      <div class="grid klein">${lijst.map(tegelKlein).join("")}</div>
     </details>`).join("")}
   </section>`;
 }).join(""); }
