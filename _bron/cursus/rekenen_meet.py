@@ -60,6 +60,25 @@ LET + 'Op je rekenmachine tik je 3,0 · 10<sup>4</sup> met de toets <b>EXP</b> o
 # oude BC-uitleg vervangen door meetnauwkeurigheid + uitgebreide BC; machten van 10 na de wetenschappelijke notatie
 _oud_bc = h1[h1.index('<p>Een meting is nooit perfect.'):h1.index('</div>', h1.index('Je rekenmachine weet niet hoe nauwkeurig')) + 6]
 h1 = h1.replace(_oud_bc, _MACHT + _MEET + _BC, 1)
+_OMV = """<h3>Een formule omvormen</h3>
+<p><b>Het idee.</b> Je wil de gezochte grootheid alleen. Bij een formule met alleen maal en gedeeld gebruik je het <b>kruisproduct</b>.</p>""" + \
+kader('Ken dit · Omvormen met het kruisproduct', """<ol><li>Schrijf de formule als <b>twee breuken</b>. Geen breuk? Zet <b>/ 1</b> eronder.</li>
+<li>Maak het <b>kruisproduct</b>: teller links × noemer rechts = teller rechts × noemer links.</li>
+<li><b>Deel</b> beide kanten door alles wat naast de gezochte grootheid staat.</li>
+<li><b>Controleer de eenheid.</b></li></ol>
+<p>v = Δx / Δt, gezocht Δt: v / 1 = Δx / Δt → v · Δt = Δx → <b>Δt = Δx / v</b> (eenheid: m : m/s = s ✓)</p>""") + \
+'<p><b>Uitgewerkt voorbeeld · Een veer.</b> Een veer met veerconstante 50 N/m geeft een veerkracht van 4,0 N. Bereken de uitrekking.</p><ol>' \
+'<li><b>Twee breuken:</b> F<sub>v</sub> / 1 = k · Δl / 1. <i>Waarom / 1?</i> Zo heeft elke kant een teller en een noemer.</li>' \
+'<li><b>Kruisproduct:</b> F<sub>v</sub> · 1 = k · Δl · 1, dus F<sub>v</sub> = k · Δl.</li>' \
+'<li><b>Delen:</b> Δl staat samen met k → deel door k: Δl = F<sub>v</sub> / k. <i>Waarom?</i> Zo staat Δl alleen.</li>' \
+'<li><b>Invullen:</b> Δl = 4,0 N / 50 N/m = 0,080 m. <b>Controle:</b> N : N/m = m ✓</li></ol>' + \
+kader('Ken dit · Een plus of een min in de formule', """<p>Het kruisproduct werkt pas als er <b>geen plus of min</b> meer naast de gezochte grootheid staat.</p>
+<ol><li>Breng eerst de term met de plus of min naar de <b>andere kant</b>: een plus wordt daar een <b>min</b>, een min wordt een <b>plus</b>.</li>
+<li>Zet <b>haakjes</b> rond wat nu samen staat.</li><li>Gebruik daarna het kruisproduct.</li></ol>
+<p>Lengte van een veer: l = l<sub>0</sub> + F<sub>v</sub> / k, gezocht F<sub>v</sub>: l − l<sub>0</sub> = F<sub>v</sub> / k → (l − l<sub>0</sub>) / 1 = F<sub>v</sub> / k → <b>F<sub>v</sub> = k · (l − l<sub>0</sub>)</b></p>""") + \
+LET + 'Vergeet de haakjes niet: k · (l − l<sub>0</sub>) is iets anders dan k · l − l<sub>0</sub>.</div>'
+h1 = h1.replace(_MACHT, _MACHT + _OMV, 1)
+
 
 r1 = oef('opl_x', 0, 'Welke weegschaal?', 'Op welke weegschaal (kleinste stap 1 g, 0,1 g of 0,01 g) werd telkens gemeten? Hoeveel BC heeft de meting?<ol class="deelvragen" type="a"><li>m = 23,40 g</li><li>m = 250 g</li><li>m = 7,5 g</li></ol>',
     [('a', 'twee cijfers na de komma: 0,01 g · 4 BC'), ('b', 'geen cijfers na de komma: 1 g · 3 BC'), ('c', 'één cijfer na de komma: 0,1 g · 2 BC')],

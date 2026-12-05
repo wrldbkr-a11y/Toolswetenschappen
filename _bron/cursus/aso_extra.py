@@ -44,7 +44,7 @@ h1 = voor_tool(h1,
 h4b = voor_tool(h4b,
     vb('Omvormen', 'Op de maan werkt op een astronaut met zijn pak een zwaartekracht van 194 N. Bereken zijn massa (g<sub>maan</sub> = 1,62 N/kg).',
        [('Gegeven en gevraagd', 'F<sub>z</sub> = 194 N · g = 1,62 N/kg · m = ?'), ('Formule', 'F<sub>z</sub> = m · g'),
-        ('Omvormen', 'm staat vermenigvuldigd met g → deel beide kanten door g: m = F<sub>z</sub> / g'),
+        ('Omvormen', 'kruisproduct: F<sub>z</sub> / 1 = m · g / 1 → F<sub>z</sub> = m · g → deel door g: m = F<sub>z</sub> / g'),
         ('Invullen', 'm = 194 N / 1,62 N/kg = 120 kg'), ('Controle', 'een volwassene met een zwaar pak: 120 kg is aannemelijk')]))
 
 h4c = voor_tool(h4c,
