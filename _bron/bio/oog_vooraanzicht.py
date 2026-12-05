@@ -7,7 +7,7 @@ R = pathlib.Path(__file__).resolve().parents[2]
 D = '#1D2A36'; ROZE = '#f2a7a7'; ROZEL = '#c76b6b'; LENS = '#dbe7fb'; BAND = '#6b5a45'
 RU = 96   # buitenstraal van de ring
 
-def rij(y0, ring_in, lens_r, slap, dikte, titel=None, regels=None, letter=None, fx=130, sx=330):
+def rij(y0, ring_in, lens_r, slap, dikte, titel=None, regels=None, letter=None, fx=130, sx=330, pijlen=True):
     cy = y0 + 125; s = ''
     if titel: s += f'<text x="20" y="{y0 + 14}" fill="{D}" font-size="16" font-weight="700">{titel}</text>'
     if letter: s += f'<text x="20" y="{y0 + 18}" fill="{D}" font-size="22" font-weight="700">{letter}</text>'
@@ -40,7 +40,7 @@ def rij(y0, ring_in, lens_r, slap, dikte, titel=None, regels=None, letter=None, 
             else:
                 s += f'<path d="M{sx + dx*0.3:.1f},{y1} L{sx + dx:.1f},{y2}" stroke="{BAND}" stroke-width="1.5"/>'
     s += f'<ellipse cx="{sx}" cy="{cy}" rx="{dikte}" ry="{lens_r}" fill="{LENS}" stroke="{D}" stroke-width="2"/>'
-    if slap:  # de ring trekt samen
+    if slap and pijlen:  # de ring trekt samen
         for k in range(4):
             a = math.pi/4 + k*math.pi/2; ux, uy = math.cos(a), math.sin(a); px, py = -uy, ux
             x0, y0_, x1, y1 = fx + (RU+22)*ux, cy + (RU+22)*uy, fx + (RU+4)*ux, cy + (RU+4)*uy
@@ -62,7 +62,7 @@ theorie = svg(rij(10, **VERAF, titel='Veraf kijken', regels=[('kringspier ontspa
 FIG = ('<figure class="figuur" id="fig-oog-voor">' + theorie +
        '<figcaption>Lens, lensbandjes en de kringspier in het straalvormig lichaam. Links zie je ze van voren (zonder hoornvlies en iris), rechts van opzij. '
        'De stippellijnen tonen welke delen bij elkaar horen.</figcaption></figure>')
-oef_fig = svg(rij(0, **DICHT, letter='A', fx=150, sx=360) + '<line x1="20" y1="290" x2="700" y2="290" stroke="#cbd5e1" stroke-width="1.5"/>' + rij(300, **VERAF, letter='B', fx=150, sx=360), 590)
+oef_fig = svg(rij(0, **DICHT, letter='A', fx=150, sx=360, pijlen=False) + '<line x1="20" y1="290" x2="700" y2="290" stroke="#cbd5e1" stroke-width="1.5"/>' + rij(300, **VERAF, letter='B', fx=150, sx=360), 590)
 OPT = lambda a, b: f'☐ {a} &nbsp;&nbsp; ☐ {b}'
 OEF = ('<div class="oef" data-vrij="opl_10" id="oef-scherpstellen">\n  <div class="titel"><span class="nr">10</span>Scherpstellen</div>\n'
        '  <div class="tekst">Bekijk de lens van persoon A en persoon B. Denk eerst zelf: is de lens plat of bol? Kruis dan aan.'
