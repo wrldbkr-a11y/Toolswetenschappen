@@ -248,6 +248,7 @@ exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_extra.py', encoding=
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_begrip.py', encoding='utf-8').read())
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/aso_meer.py', encoding='utf-8').read())
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/rekenen_meet.py', encoding='utf-8').read())
+h1 = h1.replace(MEN_FIG, '', 1)   # 3ASO: meniscus enkel in de Ken dit, zonder ingezoomde figuur
 def _groep(kop, items):
     return f'<h3>{kop}</h3>' + ''.join(items)
 exec(open('/home/claude/toolswetenschappen/_bron/cursus/zinnen_inhoud.py', encoding='utf-8').read())

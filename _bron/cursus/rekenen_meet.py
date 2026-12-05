@@ -96,30 +96,62 @@ def _schaal(x, ytop, h, lo, hi, stap, groot, niveau, breed=60, fmt=None, opl=Fal
         o += f'<line x1="{x1 + 4}" y1="{yl:.1f}" x2="{x1 + 22}" y2="{yl:.1f}" stroke="#dc2626" stroke-width="1.5"/>' + t(x1 + 26, yl + 4, fmt(niveau) + ' mL', '#dc2626', 'start', 12, 700)
     return o
 
-def _maatbeker(x, y):
-    o = f'<path d="M{x-45},{y} L{x-45},{y+110} Q{x-45},{y+118} {x-37},{y+118} L{x+37},{y+118} Q{x+45},{y+118} {x+45},{y+110} L{x+45},{y} L{x+52},{y-6}" fill="none" stroke="#475569" stroke-width="2"/>'
-    o = f'<rect x="{x-44}" y="{y+45}" width="88" height="72" fill="#bfdbfe"/>' + o
-    for k, v in enumerate((50, 100, 150, 200)):
-        yy = y + 105 - k * 22; o += f'<line x1="{x-44}" y1="{yy}" x2="{x-26}" y2="{yy}" stroke="#1f2937" stroke-width="1.2"/>' + t(x - 22, yy + 4, str(v), INK, 'start', 9, 600)
+VL = '#bfdbfe'; GLAS = '#475569'
+def _ticks(xl, py, lo, hi, stap, groot, label, lengte, fs=10):
+    o = ''; n = round((hi - lo) / stap)
+    for k in range(n + 1):
+        v = lo + k * stap; y = py(v); lang = abs(round(v / groot) * groot - v) < stap / 10
+        o += f'<line x1="{xl}" y1="{y:.1f}" x2="{xl + (lengte if lang else lengte * 0.55):.1f}" y2="{y:.1f}" stroke="#1f2937" stroke-width="{1.2 if lang else 0.8}"/>'
+        if abs(round(v / label) * label - v) < stap / 10:
+            o += t(xl - 5, y + 3.5, f'{v:g}'.replace('.', ','), INK, 'end', fs, 600)
     return o
-def _maatcilinder(x, y):
-    o = f'<rect x="{x-16}" y="{y+100}" width="32" height="44" fill="#bfdbfe"/><path d="M{x-16},{y} L{x-16},{y+144} M{x+16},{y} L{x+16},{y+144}" stroke="#475569" stroke-width="2"/><path d="M{x-34},{y+150} L{x+34},{y+150} L{x+28},{y+144} L{x-28},{y+144} Z" fill="#94a3b8"/>'
-    for k in range(29):
-        yy = y + 140 - k * 4.6; lang = k % 5 == 0
-        o += f'<line x1="{x-16}" y1="{yy:.1f}" x2="{x - (2 if lang else 9)}" y2="{yy:.1f}" stroke="#1f2937" stroke-width="{1.1 if lang else 0.6}"/>'
-    return o
-def _pipet(x, y):
-    o = f'<rect x="{x-4}" y="{y+70}" width="8" height="76" fill="#bfdbfe"/><path d="M{x-4},{y-10} L{x-4},{y+146} L{x-1},{y+162} M{x+4},{y-10} L{x+4},{y+146} L{x+1},{y+162}" fill="none" stroke="#475569" stroke-width="1.6"/>'
-    for k in range(31):
-        yy = y + 140 - k * 4.5; lang = k % 10 == 0
-        o += f'<line x1="{x+4}" y1="{yy:.1f}" x2="{x + (13 if lang else 8)}" y2="{yy:.1f}" stroke="#1f2937" stroke-width="{1.1 if lang else 0.6}"/>'
+def _meniscus_vloeistof(x0, x1, yl, onder, diep=5):
+    xm = (x0 + x1) / 2
+    return f'<path d="M{x0},{onder} L{x0},{yl - diep} Q{xm},{yl + diep} {x1},{yl - diep} L{x1},{onder} Z" fill="{VL}"/>'
+def _rood(x, y, tekst):
+    return f'<line x1="{x}" y1="{y:.1f}" x2="{x + 16}" y2="{y:.1f}" stroke="#dc2626" stroke-width="1.5"/>' + t(x + 20, y + 4, tekst, '#dc2626', 'start', 12, 700)
+
+def maatbeker(x, yb, niveau, opl=False):
+    """brede maatbeker (250 mL, streepjes per 25 mL) met tuitje, dicht onderaan"""
+    W, H = 130, 150; x0, x1, yt = x - W / 2, x + W / 2, yb - H
+    py = lambda v: yb - 10 - v / 250 * (H - 30)
+    o = f'<path d="M{x0 + 1},{yb - 9} Q{x0 + 1},{yb - 1} {x0 + 9},{yb - 1} L{x1 - 9},{yb - 1} Q{x1 - 1},{yb - 1} {x1 - 1},{yb - 9} L{x1 - 1},{py(niveau) - 4} Q{x},{py(niveau) + 5} {x0 + 1},{py(niveau) - 4} Z" fill="{VL}"/>'
+    o += f'<path d="M{x0 - 9},{yt - 6} Q{x0 - 2},{yt - 2} {x0},{yt + 6} L{x0},{yb - 9} Q{x0},{yb} {x0 + 9},{yb} L{x1 - 9},{yb} Q{x1},{yb} {x1},{yb - 9} L{x1},{yt}" fill="none" stroke="{GLAS}" stroke-width="2.2"/>'
+    o += _ticks(x0, py, 0, 250, 25, 50, 50, 20)
+    o += t(x0 - 5, py(250) - 14, 'mL', GRIJS, 'end', 10, 700)
+    if opl: o += _rood(x1 + 4, py(niveau), f'{niveau:g} mL'.replace('.', ','))
     return o
 
-fig_volume = svg('<rect width="600" height="240" fill="#fff"/>'
-    + _maatbeker(110, 50) + _maatcilinder(300, 22) + _pipet(490, 22)
-    + t(110, 200, 'maatbeker', INK, 'middle', 13, 700) + t(110, 218, 'kleinste stap: 50 mL', INK, 'middle', 12, 600) + t(110, 234, 'ruw: ongeveer afmeten', GRIJS, 'middle', 11, 600)
-    + t(300, 200, 'maatcilinder', INK, 'middle', 13, 700) + t(300, 218, 'kleinste stap: 1 mL', INK, 'middle', 12, 600) + t(300, 234, 'nauwkeuriger', GRIJS, 'middle', 11, 600)
-    + t(490, 200, 'pipet', INK, 'middle', 13, 700) + t(490, 218, 'kleinste stap: 0,1 mL', INK, 'middle', 12, 600) + t(490, 234, 'het nauwkeurigst', GRIJS, 'middle', 11, 600), 600, 240)
+def maatcilinder(x, yb, niveau, opl=False):
+    """maatcilinder (25 mL, streepjes per 1 mL) op een voetje, dicht onderaan, met tuitje"""
+    W, H = 44, 230; x0, x1, yt = x - W / 2, x + W / 2, yb - H
+    py = lambda v: yb - 22 - v / 25 * (H - 45)
+    o = _meniscus_vloeistof(x0 + 1, x1 - 1, py(niveau), yb - 13, 4)
+    o += f'<path d="M{x0 - 6},{yt - 4} Q{x0},{yt} {x0},{yt + 6} L{x0},{yb - 12} M{x1},{yt} L{x1},{yb - 12} M{x0},{yb - 12} L{x1},{yb - 12}" fill="none" stroke="{GLAS}" stroke-width="2"/>'
+    o += f'<path d="M{x - 42},{yb} L{x + 42},{yb} L{x + 34},{yb - 12} L{x - 34},{yb - 12} Z" fill="#94a3b8" stroke="{GLAS}" stroke-width="1.2"/>'
+    o += _ticks(x0, py, 0, 25, 1, 5, 5, 16)
+    o += t(x0 - 5, py(25) - 14, 'mL', GRIJS, 'end', 10, 700)
+    if opl: o += _rood(x1 + 4, py(niveau), f'{niveau:g} mL'.replace('.', ','))
+    return o
+
+def pipet(x, yb, niveau, opl=False):
+    """smalle pipet (2 mL, streepjes per 0,1 mL) met spitse punt onderaan"""
+    W, H = 14, 240; x0, x1, yt = x - W / 2, x + W / 2, yb - H
+    pt = yb - 40   # begin van de punt
+    py = lambda v: pt - 14 - v / 2 * (H - 75)
+    yl = py(niveau)
+    o = f'<path d="M{x0 + 1},{yl - 2} Q{x},{yl + 3} {x1 - 1},{yl - 2} L{x1 - 1},{pt} L{x + 1},{yb - 2} L{x - 1},{yb - 2} L{x0 + 1},{pt} Z" fill="{VL}"/>'
+    o += f'<path d="M{x0},{yt} L{x0},{pt} L{x - 1.5},{yb} M{x1},{yt} L{x1},{pt} L{x + 1.5},{yb}" fill="none" stroke="{GLAS}" stroke-width="1.8"/>'
+    o += _ticks(x0, py, 0, 2, 0.1, 0.5, 0.5, 10)
+    o += t(x0 - 5, py(2) - 14, 'mL', GRIJS, 'end', 10, 700)
+    if opl: o += _rood(x1 + 4, yl, f'{niveau:g} mL'.replace('.', ','))
+    return o
+
+fig_volume = svg('<rect width="600" height="330" fill="#fff"/>'
+    + maatbeker(120, 260, 150) + maatcilinder(320, 260, 9) + pipet(500, 260, 0.7)
+    + t(120, 284, 'maatbeker', INK, 'middle', 13, 700) + t(120, 302, 'kleinste stap: 25 mL', INK, 'middle', 12, 600) + t(120, 320, 'ruw: ongeveer afmeten', GRIJS, 'middle', 11, 600)
+    + t(320, 284, 'maatcilinder', INK, 'middle', 13, 700) + t(320, 302, 'kleinste stap: 1 mL', INK, 'middle', 12, 600) + t(320, 320, 'nauwkeuriger', GRIJS, 'middle', 11, 600)
+    + t(500, 284, 'pipet', INK, 'middle', 13, 700) + t(500, 302, 'kleinste stap: 0,1 mL', INK, 'middle', 12, 600) + t(500, 320, 'het nauwkeurigst', GRIJS, 'middle', 11, 600), 600, 330)
 
 def _oog_lijn(x, y):
     return f'<line x1="{x}" y1="{y}" x2="{x + 150}" y2="{y}" stroke="#059669" stroke-width="1.4" stroke-dasharray="5 4"/>'
@@ -129,26 +161,27 @@ fig_meniscus = svg('<rect width="600" height="230" fill="#fff"/>'
     + f'<line x1="300" y1="{30 + 170 - 0.4 * 170:.1f}" x2="330" y2="{30 + 170 - 0.4 * 170:.1f}" stroke="#dc2626" stroke-width="1.5"/>'
     + t(336, 30 + 170 - 0.4 * 170 + 4, 'onderkant van de meniscus: 64 mL', '#dc2626', 'start', 13, 700), 600, 230)
 
+MEN_FIG = figuur(fig_meniscus, 'Ingezoomd op een maatcilinder. Kleinste stap: 1 mL. Je leest af op ooghoogte, aan de onderkant van de meniscus.')
 _VOL = '''<h3>Een volume meten</h3>
 <p><b>Het idee.</b> Een volume meet je met een meetglas. Hoe smaller het glas en hoe fijner de streepjes, hoe nauwkeuriger.</p>''' + \
 figuur(fig_volume, 'Drie meetglazen voor een volume. Het smalste glas heeft de fijnste streepjes.') + \
 kader('Ken dit · Een volume aflezen', '''<ul><li>Zoek de <b>kleinste stap</b>: hoeveel mL is er tussen twee streepjes?</li>
 <li>Kijk op <b>ooghoogte</b>, niet van boven of van onder.</li>
 <li>Het wateroppervlak is wat gebogen: de <b>meniscus</b>. Lees af aan de <b>onderkant</b> van de meniscus.</li>
-<li>Noteer tot op de kleinste stap: maatcilinder 64 mL, pipet 7,4 mL.</li></ul>''') + \
-figuur(fig_meniscus, 'Ingezoomd op een maatcilinder. Kleinste stap: 1 mL. Je leest af op ooghoogte, aan de onderkant van de meniscus.') + \
+<li>Noteer tot op de kleinste stap: maatcilinder 64 mL, pipet 1,6 mL.</li></ul>''') + \
+MEN_FIG + \
 LET + 'Een maatbeker of een erlenmeyer heeft maar een paar streepjes. Die gebruik je om <b>ongeveer</b> af te meten, niet om nauwkeurig te meten.</div>'
 
 h1 = h1.replace('<h3>Beduidende cijfers</h3>', _VOL + '<h3>Beduidende cijfers</h3>', 1)
 
 def f_vol_oef(opl):
-    o = '<rect width="600" height="275" fill="#fff"/>'
-    o += t(100, 22, 'a) maatcilinder', INK, 'middle', 13, 700) + _schaal(100, 60, 170, 30, 40, 1, 5, 37, 60, opl=opl)
-    o += t(300, 22, 'b) pipet', INK, 'middle', 13, 700) + _schaal(300, 60, 170, 4, 5, 0.1, 0.5, 4.6, 40, opl=opl)
-    o += t(470, 22, 'c) maatbeker', INK, 'middle', 13, 700) + _schaal(470, 60, 170, 0, 250, 50, 50, 200, 90, opl=opl)
-    return svg(o, 600, 275)
+    o = '<rect width="600" height="300" fill="#fff"/>'
+    o += t(110, 22, 'a) maatcilinder', INK, 'middle', 13, 700) + maatcilinder(110, 285, 17, opl)
+    o += t(300, 22, 'b) pipet', INK, 'middle', 13, 700) + pipet(300, 285, 1.6, opl)
+    o += t(450, 22, 'c) maatbeker', INK, 'middle', 13, 700) + maatbeker(450, 285, 200, opl)
+    return svg(o, 600, 300)
 r6 = oef_fig('opl_x', 0, 'Een volume aflezen', 'Hoe groot is de kleinste stap? Lees het volume af en noteer het met de juiste nauwkeurigheid. Hoeveel BC heeft je meting?', f_vol_oef(False),
-    [('a', 'kleinste stap 1 mL · V = 37 mL · 2 BC'), ('b', 'kleinste stap 0,1 mL · V = 4,6 mL · 2 BC'), ('c', 'kleinste stap 50 mL · V = 200 mL, maar alleen ongeveer: een maatbeker is niet nauwkeurig')],
+    [('a', 'kleinste stap 1 mL · V = 17 mL · 2 BC'), ('b', 'kleinste stap 0,1 mL · V = 1,6 mL · 2 BC'), ('c', 'kleinste stap 25 mL · V = 200 mL, maar alleen ongeveer: een maatbeker is niet nauwkeurig')],
     'Lees af aan de onderkant van de meniscus, tot op de kleinste stap.', f_vol_oef(True))
 r7 = oef('opl_x', 0, 'Welk meetglas kies je?', 'Welk meetglas (maatbeker, maatcilinder of pipet) kies je? Leg uit.<ol class="deelvragen" type="a"><li>Je hebt ongeveer 200 mL water nodig om een plant water te geven in het labo.</li><li>Je moet precies 2,5 mL van een oplossing afmeten.</li><li>Je meet het volume van een steen: hoeveel stijgt het water? (ongeveer 20 mL)</li></ol>',
     [('a', 'maatbeker: ongeveer is genoeg'), ('b', 'pipet: kleine hoeveelheid, tot op 0,1 mL'), ('c', 'maatcilinder: nauwkeurig tot op 1 mL, en de steen past erin')],
