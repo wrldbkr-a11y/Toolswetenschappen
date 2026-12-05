@@ -153,6 +153,9 @@ def oef_fig(id, nr, titel, tekst, opgave, stappen, besluit, oplossing):
     h = oef(id, nr, titel, tekst + figuur(opgave, ''), stappen, besluit)
     return h.replace('<div class="besluit">', oplfig(oplossing) + '<div class="besluit">', 1)
 V_KL = '#7c3aed'
+def vlab(x, y, anker):
+    cx = x - 4.5 if anker == 'end' else (x + 4.5 if anker == 'start' else x)
+    return t(x, y, 'v', V_KL, anker, 15, 700) + f'<line x1="{cx-5}" y1="{y-14}" x2="{cx+4}" y2="{y-14}" stroke="{V_KL}" stroke-width="1.3"/><path d="M{cx+6},{y-14} l-4,-2.5 v5z" fill="{V_KL}"/>'
 def _auto(x, y):
     return (f'<rect x="{x-45}" y="{y-22}" width="90" height="34" rx="8" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="1.5"/>'
             f'<rect x="{x-20}" y="{y-36}" width="45" height="16" rx="5" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>'
@@ -161,15 +164,15 @@ def f_rbew():
     """drie auto's die al naar rechts rijden: sneller, even snel, trager"""
     rij = [('3000 N', 3, '1000 N', 1, 'F_r = 2000 N, mee met v', 'sneller'),
            ('2000 N', 2, '2000 N', 2, 'F_r = 0 N', 'even snel (ERB)'),
-           ('500 N', 0.5, '2000 N', 2, 'F_r = 1500 N, tegen v in', 'trager')]
+           ('1000 N', 1, '2500 N', 2.5, 'F_r = 1500 N, tegen v in', 'trager')]
     o = '<rect width="600" height="330" fill="#fff"/>'
     for i, (fm, m, fw, w, fr, eff) in enumerate(rij):
         y = 70 + i * 105; x = 180
         o += f'<line x1="20" y1="{y+22}" x2="360" y2="{y+22}" stroke="#cbd5e1" stroke-width="2"/>' + _auto(x, y)
-        o += pijl(x - 20, y - 50, x + 40, y - 50, V_KL) + t(x - 30, y - 45, 'v', V_KL, 'end', 15, 700)
-        o += punt(x, y - 5, INK, 3.5) + pijl(x, y - 5, x + m * 40, y - 5, B) + pijl(x, y - 5, x - w * 40, y - 5, R)
-        o += t(x + m * 40 + 6, y - 1, fm, B, 'start', 12, 600) + t(x - w * 40 - 6, y - 1, fw, R, 'end', 12, 600)
-        o += t(400, y - 12, fr.replace('F_r', 'F' + sub('r')), INK, 'start', 13, 600) + t(400, y + 10, '→ ' + eff, V_KL, 'start', 14, 700)
+        o += pijl(x - 20, y - 50, x + 40, y - 50, V_KL) + vlab(x - 30, y - 45, 'end')
+        o += punt(x, y - 5, INK, 3.5) + pijl(x, y - 5, x + m * 50, y - 5, B) + pijl(x, y - 5, x - w * 50, y - 5, R)
+        o += t(x + m * 50 + 6, y - 1, fm, B, 'start', 12, 600) + t(x - w * 50 - 6, y - 1, fw, R, 'end', 12, 600)
+        o += t(410, y - 12, fr.replace('F_r', 'F' + sub('r')), INK, 'start', 13, 600) + t(410, y + 10, '→ ' + eff, V_KL, 'start', 14, 700)
     o += t(300, 322, 'blauw: motorkracht · rood: wrijving · paars: snelheid v', GRIJS, size=12, w=500)
     return svg(o, 600, 330)
 def f_rbew_oef(opl):
@@ -181,7 +184,7 @@ def f_rbew_oef(opl):
         y = 80 + i * 110; x = 300
         o += t(30, y + 5, l + ')', INK, 'start', 15, 700)
         o += f'<rect x="{x-30}" y="{y-20}" width="60" height="40" fill="#e7c9a9" stroke="#7c2d12" stroke-width="1.5"/>'
-        o += pijl(x - 30 * vz, y - 35, x + 30 * vz, y - 35, V_KL) + t(x - 38 * vz, y - 30, 'v', V_KL, 'end' if vz > 0 else 'start', 15, 700)
+        o += pijl(x - 30 * vz, y - 35, x + 30 * vz, y - 35, V_KL) + vlab(x - 38 * vz, y - 30, 'end' if vz > 0 else 'start')
         o += punt(x, y, INK, 3.5) + pijl(x, y, x + f1 * HK, y, B) + pijl(x, y, x - f2 * HK, y, R)
         o += t(x + f1 * HK + 6, y + 18, 'F' + sub('1'), B, 'start', 14, 700) + t(x - f2 * HK - 6, y + 18, 'F' + sub('2'), R, 'end', 14, 700)
         if opl:
@@ -195,18 +198,20 @@ k_rbew_nw = kader('Ken dit · Wat doet F<sub>r</sub> met een voorwerp dat al bew
 k_beweg += k_rbew_nw
 def f_rbew_aso():
     """3ASO: F_r en v gegeven; v op een later moment langer, even lang of korter"""
-    rij = [(1, 2, 3, 'F_r mee met v', 'v-pijl langer → sneller'), (0, 2, 2, 'F_r = 0 N', 'v-pijl even lang → even snel'), (-1, 2, 1, 'F_r tegen v in', 'v-pijl korter → trager')]
-    o = '<rect width="600" height="330" fill="#fff"/>' + t(130, 22, 'nu', GRIJS, 'middle', 13, 600) + t(330, 22, 'even later', GRIJS, 'middle', 13, 600)
+    rij = [(1, 2, 3, 'F_r mee met v', 'langer → sneller'), (0, 2, 2, 'F_r = 0 N', 'even lang → even snel'), (-1, 2, 1, 'F_r tegen v in', 'korter → trager')]
+    o = '<rect width="600" height="345" fill="#fff"/>' + t(130, 22, 'nu', GRIJS, 'middle', 13, 600) + t(330, 22, 'even later', GRIJS, 'middle', 13, 600)
     for i, (fr, v1, v2, a, b) in enumerate(rij):
-        y = 85 + i * 100
+        y = 100 + i * 100
         o += f'<line x1="20" y1="{y+22}" x2="440" y2="{y+22}" stroke="#cbd5e1" stroke-width="2"/>'
         for x, v in ((130, v1), (330, v2)):
-            o += _auto(x, y) + pijl(x, y - 50, x + v * 30, y - 50, V_KL) + t(x - 8, y - 45, 'v', V_KL, 'end', 15, 700)
+            o += _auto(x, y) + pijl(x, y - 50, x + v * 30, y - 50, V_KL) + vlab(x - 8, y - 45, 'end')
         if fr:
             o += punt(130, y - 5, INK, 3.5) + pijl(130, y - 5, 130 + fr * 70, y - 5, '#111827') + t(130 + fr * 76, y - 10, 'F' + sub('r'), '#111827', 'start' if fr > 0 else 'end', 14, 700)
-        o += t(460, y - 14, a.replace('F_r', 'F' + sub('r')), INK, 'start', 13, 600) + t(460, y + 8, b, V_KL, 'start', 12, 700)
-    o += t(300, 322, 'paars: snelheid v · zwart: resulterende kracht', GRIJS, size=12, w=500)
-    return svg(o, 600, 330)
+        else:
+            o += t(78, y + 2, 'F' + sub('r') + ' = 0 N', '#111827', 'end', 12, 700)
+        o += t(455, y - 14, a.replace('F_r', 'F' + sub('r')), INK, 'start', 13, 600) + t(455, y + 8, b, V_KL, 'start', 13, 700)
+    o += t(300, 338, 'paars: snelheid v · zwart: resulterende kracht', GRIJS, size=12, w=500)
+    return svg(o, 600, 345)
 def f_vbew_oef(opl):
     """3ASO-oefening: v en F_r gegeven, leerling tekent v even later"""
     gev = [('a', 4, 1, 6), ('b', 4, -1, 2), ('c', -3, 0, -3)]
@@ -217,13 +222,13 @@ def f_vbew_oef(opl):
         o += t(24, y + 5, l + ')', INK, 'start', 15, 700)
         for x, dash in ((170, ''), (430, ' stroke-dasharray="5 4"')):
             o += f'<rect x="{x-30}" y="{y-20}" width="60" height="40" fill="{"#e7c9a9" if not dash else "none"}" stroke="#7c2d12" stroke-width="1.5"{dash}/>'
-        o += pijl(170, y - 35, 170 + v1 * HK, y - 35, V_KL) + t(170 - (8 if v1 > 0 else -8), y - 30, 'v', V_KL, 'end' if v1 > 0 else 'start', 15, 700)
+        o += pijl(170, y - 35, 170 + v1 * HK, y - 35, V_KL) + vlab(170 - (8 if v1 > 0 else -8), y - 30, 'end' if v1 > 0 else 'start')
         if fr:
             o += punt(170, y, INK, 3.5) + pijl(170, y, 170 + fr * 60, y, '#111827') + t(170 + fr * 66, y + 18, 'F' + sub('r'), '#111827', 'start' if fr > 0 else 'end', 14, 700)
         else:
             o += t(170, y + 40, 'F' + sub('r') + ' = 0 N', '#111827', 'middle', 13, 700)
         if opl:
-            o += pijl(430, y - 35, 430 + v2 * HK, y - 35, V_KL) + t(430 - (8 if v2 > 0 else -8), y - 30, 'v', V_KL, 'end' if v2 > 0 else 'start', 15, 700)
+            o += pijl(430, y - 35, 430 + v2 * HK, y - 35, V_KL) + vlab(430 - (8 if v2 > 0 else -8), y - 30, 'end' if v2 > 0 else 'start')
     return svg(o, w, h)
 k_rbew_aso = kader('Ken dit · Wat doet F<sub>r</sub> met de snelheid?', '<ul><li>F<sub>r</sub> in <b>dezelfde zin</b> als v → de snelheidsvector wordt <b>langer</b>: het voorwerp gaat <b>sneller</b>.</li><li>F<sub>r</sub> in <b>tegengestelde zin</b> → de snelheidsvector wordt <b>korter</b>: het voorwerp gaat <b>trager</b>.</li><li>F<sub>r</sub> = 0 → de snelheidsvector blijft <b>even lang</b>: het voorwerp gaat <b>even snel</b> verder.</li></ul>') + '<p><b>Uitgewerkt voorbeeld · Een auto die al rijdt.</b> Een auto rijdt naar rechts. De resulterende kracht is gegeven. Hoe teken je de snelheid even later?</p>' + figuur(f_rbew_aso(), 'Drie keer dezelfde auto die naar rechts rijdt, met een andere resulterende kracht.') + '<ol><li><b>Kijk naar v:</b> v wijst naar rechts. <i>Waarom?</i> Je vergelijkt F<sub>r</sub> met v.</li><li><b>Vergelijk de zin:</b> bovenaan wijst F<sub>r</sub> mee met v, onderaan tegen v in, in het midden is er geen F<sub>r</sub>.</li><li><b>Besluit:</b> bovenaan teken je v even later langer (sneller), in het midden even lang (even snel), onderaan korter (trager).</li></ol><div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> F<sub>r</sub> naar links betekent <b>niet</b> dat de auto naar links rijdt. De auto onderaan rijdt nog naar rechts, maar <b>trager</b>.</div>'
 def V(ox, oy, dx, dy):  # hokjes -> pixels (dy positief = omhoog)
