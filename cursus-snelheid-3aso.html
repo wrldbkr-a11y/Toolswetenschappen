@@ -240,7 +240,19 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
   <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Gebruik verbindingswoorden uit de lijst. Kijk eerst naar het voorbeeld.<p style="margin:6px 0"><i>Voorbeeld:</i> steilere x(t)-grafiek → meer meter per seconde → grotere snelheid<br>→ "Hoe steiler de x(t)-grafiek, hoe meer meter het voorwerp per seconde aflegt. Daarom betekent een steilere grafiek een grotere snelheid."</p><ol class="deelvragen" type="a"><li>tram staat stil → positie verandert niet → horizontaal stuk in de x(t)-grafiek</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> Als de tram stilstaat, verandert zijn positie niet. Daardoor is de x(t)-grafiek daar een horizontaal stuk.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
-</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+</div><!--gemx--><!--gem--><h3 style="margin-top:28px">Gemengde reeks</h3><p style="font-size:.93em;color:#475569">Deze oefeningen mengen de hoofdstukken van het thema. Zoek eerst zelf: welk hoofdstuk, welke formule of welke regel heb je nodig?</p><div class="oef" data-vrij="opl_gem">
+  <div class="titel"><span class="nr">G1</span>Met de tram naar school</div>
+  <div class="tekst">De tram rijdt 1,2 km in 3,0 min. Zijn snelheid blijft even groot.<ol class="deelvragen" type="a"><li>Bereken de snelheid van de tram in m/s.</li><li>Schets de x(t)-grafiek van deze rit.</li><li>De resulterende kracht op de tram is nul. Kan dat, terwijl de tram rijdt? Leg uit.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> Δx = 1,2 km = 1,2 · 10³ m; Δt = 3,0 min = 180 s. v = Δx / Δt = 1,2 · 10³ m / 180 s = 6,7 m/s.</li><li><span class="stap">b</span> Een rechte, stijgende lijn: de tram legt elke seconde even veel weg af.</li><li><span class="stap">c</span> Ja. Is de resulterende kracht nul, dan blijft de snelheid gelijk door de traagheid. Dat is een eenparig rechtlijnige beweging.</li></ol><div class="besluit">v = 6,7 m/s; resulterende kracht nul → de snelheid blijft gelijk.</div></div>
+</div>
+<div class="oef" data-vrij="opl_gem">
+  <div class="titel"><span class="nr">G2</span>Fietsen naar het Flageyplein</div>
+  <div class="tekst">Amina fietst 10 min aan 4,0 m/s. Dan staat ze 2,0 min stil voor een rood licht. Daarna fietst ze nog 5,0 min aan 5,0 m/s.<ol class="deelvragen" type="a"><li>Bereken de afgelegde weg in elk stuk.</li><li>Schets de x(t)-grafiek: drie rechte stukken.</li><li>Op welke momenten is de resulterende kracht op Amina niet nul? Leg uit.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> Stuk 1: 4,0 m/s · 600 s = 2,4 · 10³ m. Stuk 2: 0 m. Stuk 3: 5,0 m/s · 300 s = 1,5 · 10³ m.</li><li><span class="stap">b</span> Stijgend, dan horizontaal, dan steiler stijgend. Tussen de stukken zit een knik.</li><li><span class="stap">c</span> Bij het remmen voor het licht en bij het vertrekken: dan verandert haar snelheid. Tijdens elk stuk zelf is de snelheid constant: resulterende kracht nul.</li></ol><div class="besluit">Afgelegde weg samen: 3,9 · 10³ m.</div></div>
+</div>
+<!--/gemx--><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Te laat voor de bus?</div>
   <div class="tekst">Yassin staat 300 m van de bushalte. De bus vertrekt over 4 minuten. Yassin wandelt 1,2 m/s. Haalt hij de bus als hij wandelt? Hoe snel moet hij minstens gaan?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Zet eerst alles in m en s. Bereken dan de tijd die hij nodig heeft en vergelijk met de tijd die hij heeft.</p></details></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -307,6 +319,7 @@ const VRIJGAVE = {
   opl_10: false,             // oplossing oefening 10
   opl_11: false,             // oplossing oefening 11
   oefeningen: false,         // oefeningen
+  opl_gem: false,           // oplossingen gemengde reeks
   opl_12: false,             // oplossing oefening 12
   opl_u1: false,             // oplossing uitdaging 1
   opl_u2: false,             // oplossing uitdaging 2
