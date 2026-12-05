@@ -45,7 +45,7 @@ K = [
   ('optica.html#s12', 'Optica · beeld bij een vlakke spiegel'), [2, 3, 6, 9], ('optica.html#s13', 'Oefen het gezichtsveld in de tool')),
  ('optica-breking', 'Fysica 3de jaar', 'Lichtbreking', 'cursus-lichtbreking.html', 'redenering',
   'Leg uit, met een tekening erbij: wat gebeurt er met een lichtstraal van lucht naar water? En van water naar lucht? Wanneer krijg je totale weerkaatsing? Gebruik de woorden normaal, ijl, dicht en grenshoek.',
-  ('optica.html#s5', 'Optica · breking'), [2, 4, 5, 6], ('optica.html#s6', 'Bekijk totale weerkaatsing in de tool')),
+  ('optica.html#s5', 'Optica · breking'), [2, 4, 5, 7], ('optica.html#s6', 'Bekijk totale weerkaatsing in de tool')),
  ('optica-lenzen', 'Fysica 3de jaar', 'Lenzen', 'cursus-lenzen.html', 'schema',
   'Teken op ruitjespapier een bolle lens met F en F\'. Teken de 3 hoofdstralen vanuit de top van een pijl die voorbij 2F staat. Schrijf bij elke straal de regel. Noteer de kenmerken van het beeld.',
   ('optica.html#s10', 'Optica · bolle lens'), [2, 5, 10, 13], ('optica.html#s16', 'Oefen de vergrotingsfactor in de tool')),

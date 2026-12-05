@@ -605,7 +605,8 @@ maak('cursus-weerkaatsing.html', 'Fysica 3de jaar · Thema 1 Optische fenomenen 
 
 # ================================================================ H3 LICHTBREKING
 N_WATER, N_GLAS = 1.33, 1.5
-def breking_fig(i_graden, van='lucht', naar='water', n1=1.0, n2=N_WATER, opl=True, labels=True, w=640, h=240, x0=None):
+GRENS = '#7c3aed'
+def breking_fig(i_graden, van='lucht', naar='water', n1=1.0, n2=N_WATER, opl=True, labels=True, w=640, h=240, x0=None, grens=False):
     x0 = x0 or w / 2; y0 = h / 2
     boven_dicht = n1 > n2  # licht komt van boven
     kleur_b = WATER if n1 > 1 else '#ffffff'; kleur_o = WATER if n2 > 1 else '#ffffff'
@@ -628,6 +629,12 @@ def breking_fig(i_graden, van='lucht', naar='water', n1=1.0, n2=N_WATER, opl=Tru
         else:
             ex, ey = x0 + L*math.sin(a), y0 - L*math.cos(a)
             o += straal(x0, y0, ex, ey, LICHT, 3)
+            if labels:
+                o += boog(x0, y0, 40, 90, 90 + i_graden) + t(x0 - 22, y0 - 48, 'i', INK, 'middle', 15)
+        if grens and n1 > n2:
+            g = math.asin(n2 / n1); Lg = 118
+            o += lijn(x0, y0, x0 - Lg*math.sin(g), y0 - Lg*math.cos(g), GRENS, 2, '7 5')
+            o += boog(x0, y0, 70, 90, 90 + math.degrees(g), GRENS) + t(x0 - 70*math.sin(g/2) - 10, y0 - 70*math.cos(g/2) - 8, 'g', GRENS, 'end', 15)
     elif labels:
         o += boog(x0, y0, 40, 90, 90 + i_graden) + t(x0 - 22, y0 - 48, 'i', INK, 'middle', 15)
     o += punt(x0, y0, INK, 3.5)
@@ -639,6 +646,30 @@ def twee_breking():
     b = b.replace('<svg viewBox="0 0 310 240" width="310" xmlns="http://www.w3.org/2000/svg">', '<g transform="translate(330,0)">').replace('</svg>', '</g>')
     return svg(a + b + t(155, 258, 'naar de normaal toe: r &lt; i', INK, 'middle', 13) + t(485, 258, 'van de normaal weg: r &gt; i', INK, 'middle', 13), 640, 268)
 fig_breking = twee_breking()
+
+def grens_fig():
+    """de grenshoek als grens: binnen g breking, voorbij g totale weerkaatsing (glas boven, lucht onder; licht komt van boven)"""
+    w, h = 640, 280; x0, y0 = 300, 175
+    g = math.asin(1 / N_GLAS); R_ = 125
+    o = f'<rect x="0" y="0" width="{w}" height="{y0}" fill="{GLAS}"/><rect x="0" y="{y0}" width="{w}" height="{h-y0}" fill="#ffffff"/>'
+    gx, gy = x0 - R_*math.sin(g), y0 - R_*math.cos(g)
+    o += f'<path d="M{x0},{y0} L{x0},{y0 - R_} A{R_},{R_} 0 0,0 {gx:.1f},{gy:.1f} Z" fill="#fde68a" opacity="0.75"/>'
+    o += f'<path d="M{x0},{y0} L{gx:.1f},{gy:.1f} A{R_},{R_} 0 0,0 {x0 - R_},{y0} Z" fill="#fecaca" opacity="0.75"/>'
+    o += lijn(0, y0, w, y0, '#334155', 2) + lijn(x0, 6, x0, h - 6, GRIJS, 1.5, '6 5')
+    o += lijn(x0, y0, gx, gy, GRENS, 2.2, '7 5') + boog(x0, y0, 55, 90, 90 + math.degrees(g), GRENS) + t(x0 - 30, y0 - 62, 'g', GRENS, 'middle', 15)
+    o += t(x0 + 8, y0 - R_ + 4, 'i &lt; g: breking', '#92400e', 'start', 12, 700)
+    o += t(x0 - R_ - 6, y0 - 26, 'i &gt; g:', '#b91c1c', 'end', 12, 700) + t(x0 - R_ - 6, y0 - 10, 'totale weerkaatsing', '#b91c1c', 'end', 11, 600)
+    o += t(w - 12, 22, 'glas (dicht)', GRIJS, 'end', 13) + t(w - 12, h - 10, 'lucht (ijl)', GRIJS, 'end', 13)
+    o += t(500, 210, 'De grenshoek is geen straal:', GRENS, 'middle', 12, 700) + t(500, 228, 'het is de grens tussen breking', GRENS, 'middle', 12, 600) + t(500, 246, 'en totale weerkaatsing.', GRENS, 'middle', 12, 600)
+    o += punt(x0, y0, INK, 3.5)
+    return svg(o, w, h)
+fig_grens = grens_fig()
+def grens_duo(i1, i2, opl):
+    a = breking_fig(i1, 'glas', 'lucht', N_GLAS, 1.0, opl=opl, w=310, h=240, grens=True)
+    b = breking_fig(i2, 'glas', 'lucht', N_GLAS, 1.0, opl=opl, w=310, h=240, grens=True)
+    a = a.replace('<svg viewBox="0 0 310 240" width="310" xmlns="http://www.w3.org/2000/svg">', '<g>').replace('</svg>', '</g>')
+    b = b.replace('<svg viewBox="0 0 310 240" width="310" xmlns="http://www.w3.org/2000/svg">', '<g transform="translate(330,0)">').replace('</svg>', '</g>')
+    return svg(a + b + t(155, 258, 'a', INK, 'middle', 14) + t(485, 258, 'b', INK, 'middle', 14), 640, 268)
 
 def verhoging_fig(depth=120, xe=200, stap=4, ruitjes=False, W=640, H=385, pupil=44, oog=3.2, oogpunt=False):
     """tekening zoals in de tool: voorwerp met punt V, twee stralen, normalen, gebroken stralen, verlengden, V'"""
@@ -690,7 +721,7 @@ def totaal_fig():
     o = f'<rect x="0" y="{yo}" width="{w}" height="{h-yo}" fill="{WATER}"/>' + lijn(0, yo, w, yo, '#334155', 2)
     o += t(12, 24, 'lucht (ijl)', GRIJS, 'start', 13) + t(12, h - 10, 'water (dicht)', GRIJS, 'start', 13)
     g = math.degrees(math.asin(1 / N_WATER))
-    for x0, i, kleur, label in [(150, 30, '#f59e0b', 'i < g: breking'), (340, g, '#a855f7', f'i = g ≈ {g:.0f}°'), (520, 62, ROOD, 'i > g: totale weerkaatsing')]:
+    for x0, i, kleur, label in [(150, 30, '#f59e0b', 'i &lt; g: breking'), (340, g, '#a855f7', f'i = g ≈ {g:.0f}°'), (520, 62, ROOD, 'i &gt; g: totale weerkaatsing')]:
         a = math.radians(i); L = 110
         sx, sy = x0 - L*math.sin(a), yo + L*math.cos(a)
         o += lijn(x0, yo - 70, x0, yo + 120, GRIJS, 1.2, '5 4') + straal(sx, sy, x0, yo, kleur, 2.5)
@@ -710,7 +741,7 @@ def glasvezel_fig():
     o = '<rect x="20" y="90" width="600" height="70" rx="35" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>'
     pts = [(30, 125)] + [(80 + 90 * k, 92 if k % 2 == 0 else 158) for k in range(6)] + [(610, 125)]
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]): o += straal(x1, y1, x2, y2, ROOD, 2.5)
-    o += t(320, 190, 'het licht weerkaatst telkens volledig op de wand (i > grenshoek)', GRIJS, 'middle', 12, 600) + t(320, 70, 'glasvezel', INK)
+    o += t(320, 190, 'het licht weerkaatst telkens volledig op de wand (i &gt; grenshoek)', GRIJS, 'middle', 12, 600) + t(320, 70, 'glasvezel', INK)
     return svg(o, 640, 205)
 fig_glasvezel = glasvezel_fig()
 
@@ -757,9 +788,13 @@ h3_2 = f'''<p>Een munt op de bodem van een glas water of een steen in een vijver
   ('Welke overgang?', 'Licht van de bodem gaat van water naar lucht: van dicht naar ijl.'), ('Breking', 'Het breekt van de normaal weg.'), ('Wat ziet je oog?', 'Je oog verlengt de gebroken stralen: de bodem lijkt hoger te liggen.')], 'Het bord heeft gelijk: door schijnbare verhoging lijkt het zwembad minder diep.')}'''
 
 h3_3 = f'''<p>Gaat licht van een <b>dichte</b> naar een <b>ijle</b> middenstof, dan breekt het van de normaal weg. Maak je de invalshoek groter, dan wordt de brekingshoek nog sneller groter. Bij een bepaalde invalshoek, de <b>grenshoek g</b>, scheert de gebroken straal langs het grensvlak (r = 90°). Is de invalshoek nog groter, dan kan het licht niet meer naar buiten: het wordt <b>volledig weerkaatst</b>.</p>
-{figuur(fig_totaal, 'Drie stralen in water met een steeds grotere invalshoek. Bij i > g is er totale weerkaatsing.')}
+{figuur(fig_totaal, 'Drie stralen in water met een steeds grotere invalshoek. Bij i &gt; g is er totale weerkaatsing.')}
 {kader('Voorwaarden voor totale weerkaatsing', '<p>1. Het licht gaat van een optisch <b>dichte</b> naar een optisch <b>ijle</b> middenstof.<br>2. De invalshoek is <b>groter dan de grenshoek</b>: i &gt; g.</p><p>Grenshoek water–lucht: ongeveer 49°. Grenshoek glas–lucht: ongeveer 42°.</p>')}
 <p>Bij totale weerkaatsing gelden de wetten van de weerkaatsing: i = r.</p>
+<h3>De grenshoek tekenen</h3>
+<p><b>Het idee.</b> De grenshoek zie je niet: het is geen lichtstraal. Het is een <b>grens</b>. Teken je die grens, dan zie je meteen wat er met een straal gebeurt.</p>
+{figuur(fig_grens, 'Glas naar lucht. De paarse stippellijn maakt de grenshoek g met de normaal. Valt de straal in het gele gebied, dan breekt ze. Valt ze in het rode gebied, dan is er totale weerkaatsing.')}
+{kader('Ken dit · Breking of totale weerkaatsing?', '<ol><li>Gaat het licht van <b>dicht naar ijl</b>? Nee: altijd breking. Ja: ga verder.</li><li>Teken de <b>normaal</b> in het invalspunt.</li><li>Teken met je geodriehoek de <b>grenshoek g</b> vanaf de normaal, aan de kant van de invallende straal (stippellijn).</li><li>Vergelijk: ligt de straal tussen de normaal en de grenslijn (i &lt; g), dan <b>breekt</b> ze. Ligt ze voorbij de grenslijn (i &gt; g), dan is er <b>totale weerkaatsing</b>.</li></ol>')}
 <h3>Glasvezel</h3>
 {figuur(fig_glasvezel, 'In een glasvezel wordt het licht telkens totaal weerkaatst.')}
 <p>Een <b>glasvezelkabel</b> (fiber) is een heel dunne draad van glas. Het licht valt telkens onder een grote hoek (groter dan de grenshoek) op de wand en wordt <b>totaal weerkaatst</b>. Zo blijft het licht in de vezel, ook in een bocht. Via glasvezel gaan internet en tv als lichtsignalen naar je huis; artsen gebruiken glasvezel om in het lichaam te kijken (endoscoop).</p>
@@ -771,8 +806,8 @@ h3_3 = f'''<p>Gaat licht van een <b>dichte</b> naar een <b>ijle</b> middenstof, 
   ('Voorwaarde 1', 'Het licht moet van dicht naar ijl gaan.'), ('Hier', 'Van lucht naar water is van ijl naar dicht: de straal breekt naar de normaal toe en kan altijd het water in.')], 'Nee: totale weerkaatsing kan alleen van dicht naar ijl.')}'''
 
 op_b1, opl_b1 = breking_fig(45, 'lucht', 'glas', 1.0, N_GLAS, opl=False), breking_fig(45, 'lucht', 'glas', 1.0, N_GLAS)
-op_b2, opl_b2 = breking_fig(30, 'water', 'lucht', N_WATER, 1.0, opl=False), breking_fig(30, 'water', 'lucht', N_WATER, 1.0)
-op_b3, opl_b3 = breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0, opl=False), breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0)
+op_b2, opl_b2 = breking_fig(30, 'water', 'lucht', N_WATER, 1.0, opl=False), breking_fig(30, 'water', 'lucht', N_WATER, 1.0, grens=True)
+op_b3, opl_b3 = breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0, opl=False), breking_fig(60, 'glas', 'lucht', N_GLAS, 1.0, grens=True)
 VH = [(120, 200), (80, 260), (150, 150)]
 op_vh = [verhoging_fig(d, x, stap=0, ruitjes=True, pupil=150, oog=1.6, oogpunt=True) for d, x in VH]
 opl_vh = [verhoging_fig(d, x, stap=4, ruitjes=True, pupil=150, oog=1.6, oogpunt=True) for d, x in VH]
@@ -781,10 +816,13 @@ h3_oef = f'''{oef('opl_1', 1, 'Ijl of dicht?', 'Welke middenstof is optisch het 
   ('a', 'water is dichter: naar de normaal toe'), ('b', 'glas is dichter: van de normaal weg'), ('c', 'glas is dichter: naar de normaal toe'), ('d', 'water is dichter: van de normaal weg')], 'Naar dichter: naar de normaal toe. Naar ijler: van de normaal weg.')}
 {oef_fig('opl_2', 2, 'Breking tekenen: lucht naar glas', 'Teken de gebroken straal. Duid de invalshoek i en de brekingshoek r aan. Is r groter of kleiner dan i?', op_b1, [
   ('Overgang', 'ijl naar dicht'), ('Gebroken straal', 'naar de normaal toe'), ('Hoeken', 'r &lt; i (hier ongeveer 28° tegenover 45°)')], 'De straal breekt naar de normaal toe.', opl_b1)}
-{oef_fig('opl_3', 3, 'Breking tekenen: water naar lucht', 'Teken de gebroken straal en duid i en r aan.', op_b2, [
-  ('Overgang', 'dicht naar ijl'), ('Gebroken straal', 'van de normaal weg'), ('Hoeken', 'r &gt; i (hier ongeveer 42° tegenover 30°)')], 'De straal breekt van de normaal weg.', opl_b2)}
-{oef_fig('opl_4', 4, 'Breking of totale weerkaatsing?', 'De straal gaat van glas naar lucht met i = 60°. De grenshoek van glas is 42°. Teken wat er met de straal gebeurt.', op_b3, [
-  ('Voorwaarde 1', 'van dicht naar ijl: ja'), ('Voorwaarde 2', 'i = 60° &gt; g = 42°: ja'), ('Gevolg', 'totale weerkaatsing: de straal weerkaatst met r = 60°')], 'Totale weerkaatsing: geen gebroken straal in de lucht.', opl_b3)}
+{oef_fig('opl_3', 3, 'Breking tekenen: water naar lucht', 'De grenshoek van water is 49°. Teken eerst de grenshoek met een stippellijn. Breekt de straal of is er totale weerkaatsing? Teken de straal verder en duid i en r aan.', op_b2, [
+  ('Overgang', 'dicht naar ijl'), ('Grenshoek', 'teken g = 49° vanaf de normaal, aan de kant van de invallende straal: i = 30° ligt binnen de grenslijn → breking'), ('Gebroken straal', 'van de normaal weg'), ('Hoeken', 'r &gt; i (hier ongeveer 42° tegenover 30°)')], 'De straal breekt van de normaal weg.', opl_b2)}
+{oef_fig('opl_4', 4, 'Breking of totale weerkaatsing?', 'De straal gaat van glas naar lucht met i = 60°. De grenshoek van glas is 42°. Teken eerst de grenshoek met een stippellijn. Teken dan wat er met de straal gebeurt.', op_b3, [
+  ('Voorwaarde 1', 'van dicht naar ijl: ja'), ('Grenshoek', 'teken g = 42° vanaf de normaal: de straal ligt voorbij de grenslijn'), ('Voorwaarde 2', 'i = 60° &gt; g = 42°: ja'), ('Gevolg', 'totale weerkaatsing: de straal weerkaatst met r = 60°')], 'Totale weerkaatsing: geen gebroken straal in de lucht.', opl_b3)}
+{oef_fig('opl_4', 4, 'Teken de grenshoek en beslis', 'Twee stralen gaan van glas naar lucht. De grenshoek van glas is 42°. Teken in elke figuur de grenshoek met een stippellijn. Breekt de straal of is er totale weerkaatsing? Teken de straal verder.', grens_duo(35, 55, False), [
+  ('a', 'i = 35° &lt; g = 42°: de straal ligt tussen de normaal en de grenslijn → breking, van de normaal weg'), ('b', 'i = 55° &gt; g = 42°: de straal ligt voorbij de grenslijn → totale weerkaatsing, met r = i = 55°')],
+  'Eerst de grens tekenen, dan vergelijken: binnen de grens breking, voorbij de grens totale weerkaatsing.', grens_duo(35, 55, True))}
 {oef_fig('opl_5', 5, 'Schijnbare verhoging tekenen', "Twee lichtstralen vertrekken uit punt V. Je oog is in punt O. Teken het oog in O, de normalen, de gebroken stralen naar het oog, de verlengden en het schijnbare punt V'. Teken het schijnbaar voorwerp.", op_vh[0], [('Normalen', 'teken de normaal in elk invalspunt'), ('Breking', 'water naar lucht = dicht naar ijl: beide stralen breken van de normaal weg, naar het oog'), ('Verlengden', "verleng de gebroken stralen naar achter tot ze snijden in V'"), ('Schijnbaar voorwerp', "teken het voorwerp opnieuw vanuit V': het ligt hoger")], "Het voorwerp lijkt hoger te liggen dan het echte voorwerp.", opl_vh[0])}
 {oef('opl_6', 6, 'Totale weerkaatsing: ja of nee?', 'Is er totale weerkaatsing? Leg uit met de twee voorwaarden.<ol class="deelvragen" type="a"><li>van water naar lucht, i = 30°</li><li>van water naar lucht, i = 60°</li><li>van lucht naar glas, i = 80°</li><li>van glas naar lucht, i = 50°</li></ol>', [
   ('a', 'nee: i = 30° &lt; g = 49°'), ('b', 'ja: dicht naar ijl en 60° &gt; 49°'), ('c', 'nee: van ijl naar dicht'), ('d', 'ja: dicht naar ijl en 50° &gt; 42°')], 'Beide voorwaarden moeten kloppen.')}
@@ -888,9 +926,9 @@ def lens_fig(v, h=2.0, opl=True, ruitjes=True, labels=True, w=640, H=260, nummer
 POS = [
     ('Voorwerp voorbij 2F (v > 2f)', 7.5, 'tussen F\' en 2F\'', 'omgekeerd', 'verkleind', 'reëel', 'fototoestel, oog'),
     ('Voorwerp in 2F (v = 2f)', 6.0, 'in 2F\'', 'omgekeerd', 'even groot', 'reëel', 'kopieerapparaat'),
-    ('Voorwerp tussen F en 2F (f < v < 2f)', 4.5, 'voorbij 2F\'', 'omgekeerd', 'vergroot', 'reëel', 'projector, beamer'),
+    ('Voorwerp tussen F en 2F (f &lt; v &lt; 2f)', 4.5, 'voorbij 2F\'', 'omgekeerd', 'vergroot', 'reëel', 'projector, beamer'),
     ('Voorwerp in F (v = f)', 3.0, '–', '–', '–', 'geen beeld', 'zaklamp, schijnwerper'),
-    ('Voorwerp tussen F en de lens (v < f)', 1.5, 'aan dezelfde kant als het voorwerp', 'rechtop', 'vergroot', 'virtueel', 'vergrootglas (loep)'),
+    ('Voorwerp tussen F en de lens (v &lt; f)', 1.5, 'aan dezelfde kant als het voorwerp', 'rechtop', 'vergroot', 'virtueel', 'vergrootglas (loep)'),
 ]
 fig_hoofd = lens_fig(7.5, nummers=True, ruitjes=True)
 pos_figs = ''.join(figuur(lens_fig(v, ruitjes=True, opl=False), f'{naam}. Construeer het beeld samen in de les: vertrek met de hoofdstralen vanuit de top van de pijl.')
@@ -1019,7 +1057,7 @@ h4_oef = f'''{oef('opl_1', 1, 'De hoofdstralen', 'Vul aan.<ol class="deelvragen"
   ('Voorbij 2F', 'klein, omgekeerd, reëel beeld tussen F\' en 2F\''), ('In 2F', 'even groot, omgekeerd, in 2F\''), ('Tussen F en 2F', 'groter, omgekeerd, verder dan 2F\''), ('In F', 'geen beeld'), ('Binnen F', 'rechtop, vergroot, virtueel, aan dezelfde kant')],
   'Hoe dichter bij F, hoe groter en verder het beeld; binnen F wordt het virtueel en rechtop.')}
 {oef('opl_10', 10, 'Welke toepassing?', 'Welke positie van het voorwerp hoort bij de toepassing? Noteer de kenmerken van het beeld.<ol class="deelvragen" type="a"><li>een vergrootglas</li><li>een fototoestel</li><li>een kopieerapparaat dat op ware grootte kopieert</li><li>een zaklamp met een lens</li></ol>', [
-  ('a', 'v < f: rechtop, vergroot, virtueel'), ('b', 'v > 2f: omgekeerd, verkleind, reëel'), ('c', 'v = 2f: omgekeerd, even groot, reëel'), ('d', 'lampje in F: geen beeld, evenwijdige bundel')], 'Elke toepassing hoort bij een positie.')}'''
+  ('a', 'v &lt; f: rechtop, vergroot, virtueel'), ('b', 'v &gt; 2f: omgekeerd, verkleind, reëel'), ('c', 'v = 2f: omgekeerd, even groot, reëel'), ('d', 'lampje in F: geen beeld, evenwijdige bundel')], 'Elke toepassing hoort bij een positie.')}'''
 
 h4_samenv = '''<p><b>Hoofdstralen</b>: evenwijdig → door F' · door O → rechtdoor · door F → evenwijdig.</p>
 <p><b>Constructie</b>: minstens twee hoofdstralen vanuit de top van het voorwerp; snijpunt = top van het beeld. Komen ze niet samen: verlengden (virtueel beeld).</p>
