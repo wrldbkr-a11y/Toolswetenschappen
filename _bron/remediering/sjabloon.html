@@ -159,15 +159,15 @@ function kaartNa(k){
     <ol><li>Zoek je fouten.</li><li>Herstel ze.</li><li>Maak een plan.</li><li>Neem foto's van alles en lever in.</li></ol></div>
 
   <section class="stap"><h2><span class="nr">1</span>Zoek je fouten</h2>
-    <p>Kijk op het <b>voorblad</b> van je toets. In je afvinklijst staan de streepjes al: de nummers (codes) die je leerkracht in de kantlijn zette.</p>
+    <p>Kijk in de <b>kantlijn</b> van je toets: je leerkracht zette bij elke fout een code (bv. 9b) of een groep (A, B, C of D). Staat er een afvinklijst op het voorblad? Dan zijn de streepjes daar al geteld.</p>
     <p>Dit zijn de doelen van dit hoofdstuk:</p>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
     <p>Maak deze tabel op je blad: <b>één rij per vraag waarop je punten verloor</b>.</p>
-    <table class="foutentabel"><tr><th>vraag</th><th>doel (nummer)</th><th>code (uit de kantlijn)</th></tr><tr><td>bv. 3</td><td>2</td><td>${codesVan(k) === CODES.nat ? '10b' : '9b'}</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
+    <table class="foutentabel"><tr><th>vraag</th><th>doel (nummer)</th><th>code of groep (uit de kantlijn)</th></tr><tr><td>bv. 3</td><td>2</td><td>${codesVan(k) === CODES.nat ? '10b' : '9b'}</td></tr><tr><td>&nbsp;</td><td></td><td></td></tr></table>
   </section>
 
   <section class="stap"><h2><span class="nr">2</span>Herstel je fouten</h2>
-    <p>Verbeter elke foute vraag <b>in het groen</b>, met je cursus. Kijk bij welke groep je codes horen en doe wat erbij staat. Dat staat ook op je voorblad.</p>
+    <p>Verbeter elke foute vraag <b>in het groen</b>, met je cursus. Kijk bij welke groep (A, B, C of D) je fouten horen en doe wat erbij staat.</p>
     <ul class="soorten">${codesVan(k).map(([l, t, c, w]) => `<li><b>${l} · ${t}</b> <span class="wat">(codes ${c})</span><br>${w}</li>`).join('')}</ul>
     <details class="extra"><summary>Alle codes</summary><ul>${codesVan(k).map(([l, t, c, w, lijst]) => lijst.map(x => `<li><b>${l}</b> · ${x}</li>`).join('')).join('')}</ul></details>
     <p>Maak daarna <b>per doel uit je tabel</b> de testoefening, met je cursus dicht. Kijk na en verbeter in het groen.</p>
@@ -176,9 +176,9 @@ function kaartNa(k){
   </section>
 
   <section class="stap"><h2><span class="nr">3</span>Maak een plan</h2>
-    <p>Op je voorblad staat <b>Mijn actie</b>. Maak die concreet. Werk deze zinnen af op je blad:</p>
+    <p>Kies wat je de volgende keer anders doet. Staat er <b>Mijn actie</b> op je voorblad? Maak die concreet. Werk deze zinnen af op je blad:</p>
     <ol class="plan">
-      <li>De groep met de meeste streepjes is … De code die het vaakst terugkomt, is …</li>
+      <li>De groep die het vaakst terugkomt, is … <span class="wat">(en de code, als je leerkracht codes gebruikt: …)</span></li>
       <li>Daarom doe ik voor de volgende toets: … op … en op … <span class="wat">(minstens twee dagen, niet de avond ervoor)</span></li>
       <li>Tijdens de toets doe ik dit anders: …</li></ol>
     <div class="vb-plan"><b>Voorbeeld</b><br>De groep met de meeste streepjes is C. De code die het vaakst terugkomt, is ${codesVan(k) === CODES.nat ? '10b' : '9b'}: eenheden. Daarom maak ik voor de volgende toets drie oefeningen waarbij ik bij elke stap de eenheid noteer, op maandag en op donderdag. Tijdens de toets kijk ik bij elk antwoord de eenheid na.</div>
