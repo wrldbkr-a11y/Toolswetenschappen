@@ -35,12 +35,21 @@ def verdeel(lijst, kaart=None):
         kand += extra[:THUIS_MAX - len(kand)]
     thuis = [nr for nr, _ in rest if nr in kand[:THUIS_MAX]]
     klas = [nr for nr, _ in rest if nr not in thuis]
+    # kern: wat je zeker in de klas doet als er weinig tijd is: de eerste oefening van elke soort (bij tekenen de eerste twee)
+    kern, gezien = set(), {}
+    for nr, t in rest:
+        if nr in thuis or t.startswith('Van pijlen'): continue
+        so = soort(t); n = gezien.get(so, 0); gezien[so] = n + 1
+        if n < (2 if so.startswith(('Tekenen', 'Constructie')) else 1): kern.add(nr)
+    for nr in klas:                                   # minstens 3 kernoefeningen per hoofdstuk
+        if len(kern) >= 3: break
+        if nr not in kern and not any(nr == x and t.startswith('Van pijlen') for x, t in rest): kern.add(nr)
     if kaart is not None:
-        for nr in klas: kaart[nr] = 'klas'
+        for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
         for nr in thuis: kaart[nr] = 'thuis'
         for nr in toets: kaart[nr] = 'toets'
     f = lambda l: ', '.join(l)
-    return f(klas), f(thuis), f(toets)
+    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f(toets)
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
  'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand',
  'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',

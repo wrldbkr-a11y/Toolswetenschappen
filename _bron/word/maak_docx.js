@@ -162,7 +162,7 @@ function blokken(items, ctx) {
       case 'oef': {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 22 }),
-          ...(it.plan ? [new TextRun({ text: `   [${{ klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+          ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
         const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(it.body, ctx)); ctx.houdSamen = oud; break; }
       default: break;
     }
