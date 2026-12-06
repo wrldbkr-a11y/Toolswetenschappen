@@ -46,7 +46,7 @@ def bouw(o):
     jf = f'{WD}data/jaar_{o["id"]}.json'
     json.dump(dict(kleur=o['kleur'], kopTekst=f'{vak} {kort}', themas=th), open(jf, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     sub = ' · '.join(f'{t["nr"]} {t["titel"]}' for t in th)
-    for edi in (False, True):
+    for edi in ((True,) if os.environ.get('ALLEEN_EDI') else (False, True)):
         naam = f'Cursus_{vak}_{kort}_volledig_jaar{"_leerkracht" if edi else ""}.docx'
         meta = dict(boven=f'{vak.upper()} {kort}' + (' · LEERKRACHT' if edi else ''), titel=vak, sub=sub, maker=maker, jaar=jf, geenBijlage=True,
                     **({'pse': [BD + 'pse_kleur.png', BD + 'pse_leeg.png']} if o['id'] == 'chemie-3aso' else {}),

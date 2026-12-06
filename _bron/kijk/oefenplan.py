@@ -18,15 +18,27 @@ def oefeningen(pagina, sectie=None):
 def soort(t):
     t = re.sub(r'^(Gemengd|Uitdaging)\s*·\s*', '', t)
     return t.split(':')[0].strip() if ':' in t else 'overig'
-def verdeel(lijst):
-    klas, thuis, toets, gezien = [], [], [], {}
-    for nr, t in lijst:
-        if t.startswith('Van pijlen'): thuis.append(nr); continue
-        if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) or t.startswith(('Gemengd', 'Uitdaging')): toets.append(nr); continue
-        s = soort(t); n = gezien.get(s, 0); gezien[s] = n + 1
-        if t.startswith('Van pijlen'): thuis.append(nr)
-        elif n < (2 if s.startswith('Tekenen') or s.startswith('Constructie') else 1): klas.append(nr)
-        else: thuis.append(nr)
+THUIS_MAX = 3   # hoogstens 3 oefeningen thuis per hoofdstuk: leerlingen moeten ook nog studeren
+
+def verdeel(lijst, kaart=None):
+    """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
+    thuis: hoogstens THUIS_MAX, telkens de laatste oefening van een soort (nooit de eerste van een soort).
+    in de klas: al de rest, ook 'Van pijlen naar zinnen' (samen redeneren)."""
+    toets = [nr for nr, t in lijst if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) and not t.startswith('Van pijlen') or t.startswith(('Gemengd', 'Uitdaging'))]
+    rest = [(nr, t) for nr, t in lijst if nr not in toets]
+    per = {}
+    for nr, t in rest:
+        if not t.startswith('Van pijlen'): per.setdefault(soort(t), []).append(nr)
+    kand = [v[-1] for v in per.values() if len(v) > 1]               # laatste van elke soort met meer dan 1 oefening
+    if len(kand) < THUIS_MAX:                                          # aanvullen met andere niet-eerste oefeningen, de laatste eerst
+        extra = [nr for v in per.values() for nr in reversed(v[1:-1])]
+        kand += extra[:THUIS_MAX - len(kand)]
+    thuis = [nr for nr, _ in rest if nr in kand[:THUIS_MAX]]
+    klas = [nr for nr, _ in rest if nr not in thuis]
+    if kaart is not None:
+        for nr in klas: kaart[nr] = 'klas'
+        for nr in thuis: kaart[nr] = 'thuis'
+        for nr in toets: kaart[nr] = 'toets'
     f = lambda l: ', '.join(l)
     return f(klas), f(thuis), f(toets)
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
@@ -66,6 +78,7 @@ BRON = {
 }
 BRON['5LaWi'] = {k: v for k, v in BRON['5Wet'].items() if k != 'T4 H1'}
 BRON['5LaWi']['T4 H2'] = [('atoommodel',), ('kernverval',)]
+KAART = {}
 def plan():
     uit = {}
     for klas, d in BRON.items():
@@ -73,11 +86,11 @@ def plan():
             delen = []
             for b in bronnen:
                 p, sec, flt = (list(b) + [None, None])[:3]
-                k, t, s = verdeel(kies(oefeningen(p, sec), flt))
+                k, t, s = verdeel(kies(oefeningen(p, sec), flt), KAART.setdefault('cursus-' + p, {}))
                 pre = '' if len(bronnen) == 1 or sec else p.replace('chemie-', '').replace('-', ' ') + ': '
                 delen.append((pre, k, t, s))
             uit[f'{klas}|{sleutel}'] = ['; '.join(pre + x for pre, *xs in delen for x in [xs[i]] if x) for i in range(3)]
     return uit
 if __name__ == '__main__':
-    p = plan(); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
+    p = plan(); (R / '_bron/kijk/oefenplan_pagina.json').write_text(json.dumps(KAART, ensure_ascii=False, indent=0), encoding='utf-8'); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in p.items(): print(k, '|', v)

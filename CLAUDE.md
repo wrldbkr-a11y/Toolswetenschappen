@@ -113,6 +113,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Test jezelf toetst echt naar het lesdoel en het leerplandoel.
 - Het Cornell-schema bouwt de leerkracht op het bord; het staat niet in de leerlingencursus.
 - Leerkrachtversie: per deel alleen wisbordvragen (start, tijdens, einde) met antwoord en typische fout. Geen lesverloop.
+- Oefenplan (`_bron/kijk/oefenplan.py`): per hoofdstuk in de klas, thuis (hoogstens 3: leerlingen moeten ook studeren) en toets/examen (meerkeuze, gemengd, uitdagingen). Staat in de jaarplanning en als label bij elke oefening in de leerkrachtversie.
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
 ## 12. De tools

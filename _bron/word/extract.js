@@ -126,6 +126,12 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
       return { titel: document.querySelector('h1').textContent, eyebrow: document.querySelector('.eyebrow').textContent, intro: document.querySelector('.intro').innerText, secties, cornell: CORNELL };
     });
     data.figs = figInfo; data.opl = oplInfo; data.naam = naam;
+    if (process.env.EDI) {                         // leerkrachtversie: klas / thuis / toets bij elke oefening (uit _bron/kijk/oefenplan.py)
+      let PLAN = {}; try { PLAN = JSON.parse(fs.readFileSync('/home/claude/toolswetenschappen/_bron/kijk/oefenplan_pagina.json', 'utf8')); } catch (e) {}
+      const kaart = PLAN[naam.replace(/\.html$/, '')] || {};
+      const loop = l => (l || []).forEach(it => { if (it && it.type === 'oef' && kaart[it.nr]) it.plan = kaart[it.nr]; });
+      data.secties.forEach(s => loop(s.body));
+    }
     alles.push(data);
   }
   fs.writeFileSync(UIT + '/cursus.json', JSON.stringify(alles, null, 1));
