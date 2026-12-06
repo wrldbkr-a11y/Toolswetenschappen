@@ -1,6 +1,10 @@
 # Cursus fysica 4NW · Thema 2 H3 (behoud van energie en rendement), Thema 3 Warmte en gassen (H1-H3), Thema 4 Elektriciteit (H1-H4).
 # Wordt uitgevoerd aan het einde van nw4_nieuw.py (zelfde naamruimte: pagina, svg, t, pijl, punt, label, rooster, HK, oef_fig, oef_opl, hernummer, keten, OEF_INTRO ...).
-import math, re
+import math, re, sys as _sys
+_sys.path.insert(0, '/home/claude/toolswetenschappen/_bron/kijk')
+from draden import fix as _draden
+_svg_oud = svg
+svg = lambda *a, **k: _draden(_svg_oud(*a, **k))   # draden sluiten aan op de onderdelen
 def ttabel(kop, rijen):
     h = '<table class="vb grid"><tr>' + ''.join(f'<td><b>{k}</b></td>' for k in kop) + '</tr>'
     return h + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rijen) + '</table>'
@@ -154,13 +158,13 @@ def f_keten(opl=False, w=640, h=200):
                 o += t(x + 140, 38, '…………', GRIJS, 'middle', 12) + t(x + 140, 150, '…………', GRIJS, 'middle', 12)
     return svg(o, w, h)
 def f_zuiger(opl=False, w=600, h=260):
-    o = rooster(w, h) + '<rect x="80" y="60" width="300" height="140" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>'
-    o += '<rect x="380" y="56" width="18" height="148" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="398" y="122" width="120" height="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'
+    # de zuiger zit IN de buis (de buis loopt verder dan de zuiger), anders kan hij niet inschuiven
+    o = rooster(w, h) + '<rect x="80" y="60" width="280" height="140" fill="#e0f2fe"/><path d="M470,60 H80 V200 H470" fill="none" stroke="#334155" stroke-width="3"/><rect x="360" y="62" width="18" height="136" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="378" y="122" width="150" height="16" fill="#94a3b8" stroke="#334155" stroke-width="2"/>'
     import random
     r = random.Random(3)
-    for _ in range(18): o += f'<circle cx="{r.uniform(95, 365):.0f}" cy="{r.uniform(75, 185):.0f}" r="5" fill="{BL}"/>'
-    o += punt(380, 80, INK, 4) + t(230, 230, 'gas', INK, size=13)
-    if opl: o += pijl(380, 80, 380 + 6 * HK, 80, RD) + label(380 + 6 * HK + 6, 72, 'F', 'gas', RD)
+    for _ in range(18): o += f'<circle cx="{r.uniform(95, 350):.0f}" cy="{r.uniform(75, 185):.0f}" r="5" fill="{BL}"/>'
+    o += punt(360, 80, INK, 4) + t(230, 230, 'gas', INK, size=13)
+    if opl: o += pijl(360, 80, 360 + 6 * HK, 80, RD) + label(360 + 6 * HK + 6, 72, 'F', 'gas', RD)
     return svg(o, w, h)
 def f_grafiek(soort, w=320, h=230):
     x0, y0 = 50, 190

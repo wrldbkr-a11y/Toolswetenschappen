@@ -192,7 +192,7 @@ fig_pers = svg(
 # F1: kracht op de kleine zuiger (naar beneden); F2: kracht van de olie op de grote zuiger (naar boven)
 fig_ubuis = svg(
     '<rect x="0" y="0" width="600" height="270" fill="#fff"/>'
-    '<rect x="40" y="70" width="150" height="130" rx="26" fill="#e0f2fe" stroke="#475569" stroke-width="3"/>'
+    '<rect x="40" y="70" width="150" height="130" rx="26" fill="#f4f9fd" stroke="#475569" stroke-width="3"/><circle cx="130" cy="161" r="4.5" fill="#2563eb"/><circle cx="150" cy="182" r="4.5" fill="#2563eb"/><circle cx="58" cy="133" r="4.5" fill="#2563eb"/><circle cx="168" cy="152" r="4.5" fill="#2563eb"/><circle cx="163" cy="97" r="4.5" fill="#2563eb"/><circle cx="111" cy="110" r="4.5" fill="#2563eb"/><circle cx="120" cy="144" r="4.5" fill="#2563eb"/><circle cx="57" cy="107" r="4.5" fill="#2563eb"/><circle cx="89" cy="179" r="4.5" fill="#2563eb"/><circle cx="129" cy="98" r="4.5" fill="#2563eb"/><circle cx="55" cy="175" r="4.5" fill="#2563eb"/><circle cx="80" cy="107" r="4.5" fill="#2563eb"/><circle cx="173" cy="175" r="4.5" fill="#2563eb"/><circle cx="162" cy="116" r="4.5" fill="#2563eb"/><circle cx="72" cy="92" r="4.5" fill="#2563eb"/><circle cx="91" cy="147" r="4.5" fill="#2563eb"/>'
     '<path d="M190,120 H256 V236 Q256,252 272,252 H318 Q334,252 334,236 V40" fill="none" stroke="#475569" stroke-width="3"/>'
     '<path d="M214,40 V96 H190" fill="none" stroke="none"/>'
     '<path d="M190,140 H236 V236 Q236,272 272,272 H318 Q354,272 354,236 V40" fill="none" stroke="#475569" stroke-width="3"/>'

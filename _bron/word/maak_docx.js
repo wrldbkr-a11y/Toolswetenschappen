@@ -354,7 +354,9 @@ if (META.jaar && !process.env.EDI) {
     children: [new Paragraph({ children: [new TextRun({ text: t, font: SANS, size: kop ? 17 : 19, bold: !!kop })] })] });
   const ws = [1000, 2300, 450, 450, 450, 450, 1426, 2500];
   const kopRij = ['Datum', 'Vak en hoofdstuk', 'A', 'B', 'C', 'D', 'Code die het vaakst terugkomt', 'Mijn actie voor de volgende toets'];
-  kids.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun('Mijn foutenlogboek')] }));
+  // één foutenlogboek per examen, telkens over twee bladzijden
+  ['december', 'juni'].forEach(EX => {
+  kids.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun(`Mijn foutenlogboek · examen ${EX}`)] }));
   kids.push(par([{ t: 'Vul na elke toets één rij in. Neem het voorblad van je toets. Tel je streepjes per groep en schrijf de totalen hieronder. Schrijf ook de code die het vaakst terugkomt, en je actie.' }]));
   [['A', 'Kennen en begrijpen: de leerstof, definities, begrippen, verklaren'], ['B', 'Vraag en informatie begrijpen: de vraag lezen, gegevens herkennen'],
    ['C', 'Oplossen en tekenen: formules, omvormen, eenheden, berekenen, tekenen'], ['D', 'Communiceren: vaktaal, zinsbouw, spelling']].forEach(([l, t]) =>
@@ -362,11 +364,12 @@ if (META.jaar && !process.env.EDI) {
   kids.push(ruimte());
   kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: [
     new TableRow({ tableHeader: true, children: kopRij.map((t, i) => cel(t, ws[i], true)) }),
-    ...Array.from({ length: 12 }, () => new TableRow({ height: { value: 560, rule: 'atLeast' }, cantSplit: true, children: ws.map(w => cel('', w)) }))] }));
-  kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 280 }, children: [new TextRun('Vóór het examen')] }));
+    ...Array.from({ length: 20 }, () => new TableRow({ height: { value: 560, rule: 'atLeast' }, cantSplit: true, children: ws.map(w => cel('', w)) }))] }));
+  kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 280 }, children: [new TextRun(`Vóór het examen van ${EX}`)] }));
   kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [3600, 5426], rows: [
     'Welke groep komt het meest terug?', 'Welke code komt het meest terug?', 'Wat doe ik daarom anders bij het studeren en tijdens het examen?'].map(t =>
       new TableRow({ height: { value: 800, rule: 'atLeast' }, cantSplit: true, children: [cel(t, 3600, true), cel('', 5426)] })) }));
+  });
 }
 
 const nummer = (ref, fmt, text) => ({ reference: ref, levels: [{ level: 0, format: fmt, text, alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 320 } }, run: fmt === LevelFormat.BULLET ? { font: 'Segoe UI Symbol' } : {} } }] });

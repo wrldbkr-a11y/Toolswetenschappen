@@ -14,11 +14,22 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
   for (const naam of PAGINAS) {
     await p.goto('file:///home/claude/toolswetenschappen/' + naam + '.html?leerkracht');
     await p.waitForTimeout(900);
+    // losse schema's (svg buiten een figuur) worden ook een figuur, anders lekt hun tekst ("+ − R₁ R₂") in Word
+    await p.evaluate(() => document.querySelectorAll('section svg').forEach(s => {
+      if (s.closest('figure, button, .hfd-ic, details, .titel, a, .knop') || s.parentElement.closest('svg')) return;
+      for (let e = s.parentElement; e && e.tagName !== 'SECTION'; e = e.parentElement) if (e.tagName !== 'DIV' || e.classList.contains('oef') || e.classList.contains('redenering')) return;
+      const r = s.getBoundingClientRect(); if (r.width < 120 || r.height < 60) return;
+      // een rij schema's naast elkaar (flex) wordt één figuur
+      let box = s;
+      const enkelSvg = d => [...d.childNodes].every(c => c.nodeType === 1 ? ((c.tagName === 'DIV' || c.tagName === 'svg') && !c.querySelector('p, table, ol, ul, figure')) : !c.textContent.trim());
+      while (box.parentElement && box.parentElement.tagName === 'DIV' && !box.parentElement.classList.length && enkelSvg(box.parentElement)) box = box.parentElement;
+      if (box.closest('figure')) return;
+      const f = document.createElement('figure'); f.className = 'figuur'; box.parentNode.insertBefore(f, box); f.appendChild(box); }));
     // figuren: svg zonder rand fotograferen
     const figs = await p.$$('figure.figuur');
     const figInfo = [];
     for (let i = 0; i < figs.length; i++) {
-      const el = await figs[i].$('svg');
+      const el = (await figs[i].$$('svg')).length > 1 ? (await figs[i].$('div') || figs[i]) : await figs[i].$('svg');
       await el.evaluate(e => { e.style.border = 'none'; e.style.background = '#fff'; });
       const f = `${UIT}/fig/${naam}_${i}.png`;
       await el.screenshot({ path: f });
@@ -86,7 +97,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           else if (tag === 'H3' || tag === 'H4') out.push({ type: tag.toLowerCase(), t: n.textContent.trim() });
           else if (tag === 'UL' || tag === 'OL') out.push({ type: tag === 'UL' ? 'ul' : 'ol', letters: n.getAttribute('type') === 'a', items: [...n.children].map(li => trim(runsVan(li))) });
           else if (tag === 'TABLE') out.push({ type: 'table', grid: n.classList.contains('grid'), rows: [...n.querySelectorAll('tr')].map(tr => [...tr.children].map(td => trim(runsVan(td)))) });
-          else if (tag === 'FIGURE') out.push({ type: 'fig', i: figNr++, liggend: n.classList.contains('liggend'), cap: trim(runsVan(n.querySelector('figcaption'))) });
+          else if (tag === 'FIGURE') out.push({ type: 'fig', i: figNr++, liggend: n.classList.contains('liggend'), cap: n.querySelector('figcaption') ? trim(runsVan(n.querySelector('figcaption'))) : [] });
           else if (tag === 'A' && c.contains('toolknop')) out.push({ type: 'tool', t: n.textContent.replace('▶', '').trim(), href: n.href });
           else if (c.contains('def')) out.push({ type: 'def', wet: c.contains('wet'), kop: n.querySelector('.kop').textContent, body: items(n) });
           else if (c.contains('vgl')) out.push({ type: 'vgl', runs: trim(runsVan(n.querySelector('.f'))), n: (n.querySelector('.n') || {}).textContent || '' });
