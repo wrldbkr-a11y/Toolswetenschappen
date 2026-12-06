@@ -146,10 +146,12 @@ td b{font-family:var(--f-display)}
 .pse .kop{font-family:var(--f-mono);font-size:.72rem;font-weight:700;color:var(--muted);text-align:center;align-self:end;padding-bottom:2px}
 .pse .kop.b{border-bottom:2px solid var(--line)}
 .pse .per{font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--muted);display:grid;place-items:center}
-.cel{border:1px solid var(--line);border-radius:6px;padding:2px 3px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:var(--surface);position:relative}
+.cel{border:1px solid var(--line);border-radius:6px;padding:2px 3px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:var(--surface);position:relative}
 button.cel{cursor:pointer}
 button.cel:hover{outline:2px solid var(--accent)}
-.cel .z{font-family:var(--f-mono);font-size:.6rem;color:var(--muted);align-self:flex-start}
+.cel .boven{display:flex;justify-content:space-between;width:100%}.cel .z,.cel .en{font-family:var(--f-mono);font-size:.6rem;color:var(--muted)}.cel .z{align-self:flex-start}
+.cel.trapL{box-shadow:inset 3px 0 0 #dc2626}.cel.trapO{box-shadow:inset 0 -3px 0 #dc2626}.cel.trapL.trapO{box-shadow:inset 3px 0 0 #dc2626,inset 0 -3px 0 #dc2626}
+.pse .trap-h{grid-column:2 / 14;grid-row:3;border-top:3px solid #dc2626;margin-top:-3px;pointer-events:none;z-index:3;align-self:start}
 .cel .s{font-family:var(--f-display);font-weight:800;font-size:1rem}
 .cel .x{font-family:var(--f-mono);font-size:.6rem}
 .cel.bg{background:var(--c-bgroep);color:var(--muted);border-style:dashed}
@@ -256,14 +258,12 @@ button.cel:hover{outline:2px solid var(--accent)}
         <text x="34" y="50" font-size="22" font-weight="700" style="font-family:var(--f-mono)">11</text>
         <text x="176" y="50" font-size="16" text-anchor="end" style="font-family:var(--f-mono)">0,9</text>
         <text x="105" y="132" font-size="64" font-weight="800" text-anchor="middle" style="font-family:var(--f-display)">Na</text>
-        <text x="105" y="166" font-size="16" text-anchor="middle">natrium</text>
         <text x="105" y="200" font-size="18" text-anchor="middle" style="font-family:var(--f-mono)">23</text>
-        <g stroke="var(--accent)" stroke-width="1.5" fill="none"><path d="M70 42 L240 34"/><path d="M183 44 L240 78"/><path d="M142 112 L240 122"/><path d="M140 161 L240 164"/><path d="M130 194 L240 204"/></g>
-        <g fill="var(--accent)"><circle cx="70" cy="42" r="3.5"/><circle cx="183" cy="44" r="3.5"/><circle cx="142" cy="112" r="3.5"/><circle cx="140" cy="161" r="3.5"/><circle cx="130" cy="194" r="3.5"/></g>
+        <g stroke="var(--accent)" stroke-width="1.5" fill="none"><path d="M70 42 L240 34"/><path d="M183 44 L240 78"/><path d="M142 112 L240 122"/><path d="M130 194 L240 204"/></g>
+        <g fill="var(--accent)"><circle cx="70" cy="42" r="3.5"/><circle cx="183" cy="44" r="3.5"/><circle cx="142" cy="112" r="3.5"/><circle cx="130" cy="194" r="3.5"/></g>
         <text x="246" y="39" font-size="15"><tspan font-weight="700">atoomnummer Z</tspan> → aantal protonen</text>
         <text x="246" y="83" font-size="15"><tspan font-weight="700">elektronegativiteit</tspan> (EN)</text>
         <text x="246" y="127" font-size="15"><tspan font-weight="700">symbool</tspan></text>
-        <text x="246" y="169" font-size="15"><tspan font-weight="700">naam</tspan></text>
         <text x="246" y="209" font-size="15"><tspan font-weight="700">massagetal A</tspan> → protonen + neutronen</text>
       </svg></div>
       <div class="tip" data-vak="ken" data-auto><b>Ook de plaats vertelt iets</b><p>De <b>kolom</b> (groep) geeft het aantal valentie-elektronen. De <b>rij</b> (periode) geeft het aantal schillen. Links of rechts van de trap zegt of het een metaal of een niet-metaal is. Op jouw PSE kunnen de getallen op een andere plaats in het vakje staan. Zoek ze dan op dezelfde manier.</p></div>
@@ -538,11 +538,17 @@ function bouwPse(){
     h += `<span class="kop" style="grid-column:${g+1};grid-row:1">${GROEP_ROMEINS[g]}</span>`;
   }
   for (let per=1; per<=7; per++) h += `<span class="per" style="grid-column:1;grid-row:${per+1}">${per}</span>`;
-  ELEM.forEach(e => { h += `<button type="button" class="cel" data-z="${e.Z}" style="grid-column:${e.g+1};grid-row:${e.per+1}" aria-label="${e.naam}"><span class="z">${e.Z}</span><span class="s">${e.sym}</span><span class="x"></span></button>`; });
+  ELEM.forEach(e => { h += `<button type="button" class="cel" data-z="${e.Z}" style="grid-column:${e.g+1};grid-row:${e.per+1}" aria-label="${e.naam}"><span class="boven"><span class="z">${e.Z}</span><span class="en">${e.en ? komma(e.en,1) : ""}</span></span><span class="s">${e.sym}</span><span class="x">${e.A}</span></button>`; });
   Object.entries(BG).forEach(([per,arr]) => { arr.slice(0,10).forEach((s,i) => { const z = BGZ[per] ? BGZ[per][i] : arr[10]+i;
     h += `<div class="cel bg" style="grid-column:${i+4};grid-row:${+per+1}" title="b-groep, niet in dit lesdoel"><span class="z">${z}</span><span class="s">${s}</span></div>`; }); });
   P7.forEach(([s,z,g]) => { h += `<div class="cel bg" style="grid-column:${g+1};grid-row:8" title="niet in dit lesdoel"><span class="z">${z}</span><span class="s">${s}</span></div>`; });
+  h += `<span class="trap-h" aria-hidden="true"></span>`;
   $('#pse').innerHTML = h;
+  const at = (g,p) => ELEM.find(x => x.g===g && x.per===p);
+  ELEM.forEach(e => { if (e.cat!=='nm' || e.g<13) return; const b = $(`#pse button.cel[data-z="${e.Z}"]`);
+    const l = at(e.g-1,e.per), o = at(e.g,e.per+1);
+    if (!l || l.cat==='m') b.classList.add('trapL'); if (o && o.cat==='m') b.classList.add('trapO'); });
+  $(`#pse button.cel[data-z="1"]`).classList.add('trapO');
   $$('#pse button.cel').forEach(b => b.addEventListener('click', () => { sel = BIJZ.Z[+b.dataset.z]; kleur(); if (tab!=='lesD') detail(); }));
 }
 function kleur(){
@@ -551,8 +557,8 @@ function kleur(){
     b.classList.remove('dim','lijn');
     if (mode==='cat') bg = `var(${CATKLEUR[e.cat]})`;
     if (mode==='groep'){ const gn = GROEPNAAM(e); bg = gn ? `var(${GROEPKLEUR[gn]})` : 'var(--surface)'; if(!gn) b.classList.add('dim'); }
-    if (mode==='en'){ if (e.en){ const pct = Math.round((e.en-0.7)/3.3*85+5); bg = `color-mix(in srgb, var(--accent) ${pct}%, var(--surface))`; x = komma(e.en,1); } else { x='—'; } }
-    if (mode==='plain') x = e.A;
+    if (mode==='en'){ if (e.en){ const pct = Math.round((e.en-0.7)/3.3*85+5); bg = `color-mix(in srgb, var(--accent) ${pct}%, var(--surface))`; } }
+    x = e.A;
     if (mode==='gp'){ if (e.g===sel.g || e.per===sel.per) b.classList.add('lijn'); else b.classList.add('dim'); }
     b.style.background = bg;
     b.style.color = (mode==='en' && e.en && e.en>2.6) ? 'var(--accent-ink)' : '';
@@ -565,7 +571,7 @@ function kleur(){
     groep: Object.keys(GROEPKLEUR).map(k=>`<span><i style="background:var(${GROEPKLEUR[k]})"></i>${k}</span>`).join(''),
     gp: `<span>Kolom = <b>groep</b> → aantal valentie-elektronen. Rij = <b>periode</b> → aantal schillen.</span>`,
     en: `<span>Hoe donkerder, hoe hoger de elektronegativiteit. Het getal staat onderaan in het vakje.</span>`,
-    plain: tab==='lesL' ? `<span>In elk vakje: atoomnummer, symbool en massagetal.</span>` : ''
+    plain: tab==='lesL' ? `<span>In elk vakje: atoomnummer, elektronegativiteit, symbool en massagetal. De rode trap scheidt metalen en niet-metalen.</span>` : ''
   };
   $('#legende').innerHTML = L[mode];
 }
