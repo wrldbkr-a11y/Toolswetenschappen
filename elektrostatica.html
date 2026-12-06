@@ -380,6 +380,7 @@
 
   const NADERING_RANGE = 150;
   const CONTACT_SLACK = 6;
+  const sterkte = d => d===undefined||d===null ? 1 : Math.max(0.2, Math.min(1, 1-(d-CONTACT_SLACK)/(NADERING_RANGE-CONTACT_SLACK)))**0.8;
 
   // ---------- state ----------
   const state = {
@@ -943,7 +944,8 @@
   //   ball's edge (free to roam the whole conductor)
   // - insulator under induction: negatives also all shift to one side, but stay close
   //   to the square (still bound near their own nucleus, can't roam the whole ball)
-  function renderChargesOnCircle(groupId, cx, cy, r, material, netCharge, grounded, draining, rodDir, zone, negCountOverride, fieldCharge){
+  function renderChargesOnCircle(groupId, cx, cy, r, material, netCharge, grounded, draining, rodDir, zone, negCountOverride, fieldCharge, sterk, clusterOverride){
+    if(sterk===undefined) sterk = 1;
     const g = document.getElementById(groupId);
     if(!g) return;
     if(fieldCharge===undefined) fieldCharge = state.rod.charge;
@@ -970,6 +972,7 @@
     let negCount, mode, clusterAngle = rodDir;
     if(negCountOverride!==undefined && negCountOverride!==null){
       negCount = negCountOverride; mode = 'ring';
+      if(clusterOverride!==undefined && clusterOverride!==null){ mode = 'cluster-far'; clusterAngle = clusterOverride; }
     } else if(insulatorShifted){
       negCount = 4; mode = 'cluster-near';
       clusterAngle = fieldCharge>0 ? rodDir : rodDir+Math.PI;
@@ -1000,10 +1003,19 @@
       const R = r*0.8;
       const need = 2*markerR + 2;
       const step = need/R;
-      for(let k=0;k<negCount;k++){
-        const a = clusterAngle + (k-(negCount-1)/2)*step;
-        negPositions.push({x:cx+Math.cos(a)*R, y:cy+Math.sin(a)*R});
-      }
+      // rust: tussen de + (buitenring als er meer dan 4 zijn); de elektronen schuiven langs een boog naar de verre kant
+      const rust = [];
+      for(let k=0;k<negCount;k++) rust.push({a: -Math.PI/2 + (k%4)*(Math.PI/2) + (k>=4?Math.PI/4:0), r: k<4 ? sq : sq*2.2});
+      const doelen = [];
+      for(let k=0;k<negCount;k++) doelen.push(clusterAngle + (k-(negCount-1)/2)*step);
+      // koppel elk elektron aan het doel met de kleinste hoekverandering (rust en doelen gesorteerd rond de verre kant)
+      const rel = a => Math.atan2(Math.sin(a-clusterAngle), Math.cos(a-clusterAngle));
+      const rs = rust.map(p=>({...p, d: rel(p.a)})).sort((u,v)=>u.d-v.d);
+      doelen.sort((u,v)=>rel(u)-rel(v));
+      rs.forEach((p,k)=>{
+        const a = clusterAngle + p.d + (rel(doelen[k]) - p.d)*sterk, rr = p.r + (R - p.r)*sterk;
+        negPositions.push({x:cx+Math.cos(a)*rr, y:cy+Math.sin(a)*rr});
+      });
     } else if(mode==='cluster-near'){
       // insulator: each electron stays with its OWN positive charge and just steps to
       // one side of it — the same side for all four (straight shift, not a rotation) —
@@ -1297,7 +1309,7 @@
           const fieldDir = field ? field.dir : Math.atan2(state.rod.y-o.cy, state.rod.x-o.cx);
           const fieldZone = field ? zoneFor(field.dist) : 'veraf';
           const fieldCharge = field ? field.charge : 0;
-          renderChargesOnCircle('charges-bol'+i, o.cx, o.cy, o.r, o.data.material, o.data.netCharge, o.data.grounded, o.data.groundDraining, fieldDir, fieldZone, null, fieldCharge);
+          renderChargesOnCircle('charges-bol'+i, o.cx, o.cy, o.r, o.data.material, o.data.netCharge, o.data.grounded, o.data.groundDraining, fieldDir, fieldZone, null, fieldCharge, field ? sterkte(field.dist) : 1);
         } else {
           // shared touching conductor group: electrons flow WITHIN the group toward
           // whichever outer member is being attracted (or away from the one repelled),
@@ -1323,13 +1335,16 @@
             const o = objs[i];
             let negOverride = null;
             if(gainIdx!==null){
-              negOverride = (i===gainIdx) ? 8 : (i===loseIdx ? 0 : 4);
+              const n = drainingNow ? 4 : Math.max(1, Math.round(4*sterkte(minDist)));
+              negOverride = (i===gainIdx) ? 4+n : (i===loseIdx ? 4-n : 4);
             }
             // at rest, force a plain netCharge-based display (fieldCharge=0) so a member
             // that happens to be exactly neutral doesn't independently show a directional
             // cluster while its touching neighbours show the shared/rest pattern
             const fc = gainIdx!==null ? undefined : 0;
-            renderChargesOnCircle('charges-bol'+i, o.cx, o.cy, o.r, o.data.material, o.data.netCharge, o.data.grounded, o.data.groundDraining, Math.atan2(state.rod.y-o.cy, state.rod.x-o.cx), infos[i].zone, negOverride, fc);
+            const naarStaaf = Math.atan2(state.rod.y-o.cy, state.rod.x-o.cx);
+            const kant = (gainIdx!==null && i===gainIdx) ? (state.rod.charge>0 ? naarStaaf : naarStaaf+Math.PI) : null;   // − staaf: elektronen aan de kant weg van de staaf
+            renderChargesOnCircle('charges-bol'+i, o.cx, o.cy, o.r, o.data.material, o.data.netCharge, o.data.grounded, o.data.groundDraining, naarStaaf, infos[i].zone, negOverride, fc, 1, kant);
           });
         }
         statusLines = statusLines.concat(describeGroup(group, objs, infos));
