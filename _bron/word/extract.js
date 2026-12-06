@@ -23,7 +23,8 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
       const f = `${UIT}/fig/${naam}_${i}.png`;
       await el.screenshot({ path: f });
       const bb = await el.boundingBox();
-      figInfo.push({ f, w: bb.width, h: bb.height });
+      const vb = await el.evaluate(e => { const v = (e.getAttribute('viewBox') || '').split(/\s+/).map(Number); return { op: !!e.closest('figure.opschaal'), w: v[2] || 0, h: v[3] || 0 }; });
+      figInfo.push({ f, w: bb.width, h: bb.height, opschaal: vb.op, vbw: vb.w, vbh: vb.h });
     }
     // oplossingsfiguren (in redeneringen): los renderen, want ze kunnen verborgen zijn
     const oplHtml = await p.$$eval('figure.oplfig svg', a => a.map(s => s.outerHTML));

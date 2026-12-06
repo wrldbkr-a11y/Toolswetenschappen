@@ -139,7 +139,9 @@ function blokken(items, ctx) {
           out.push({ __liggend: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }),
             new Paragraph({ alignment: AlignmentType.CENTER, children: runs(it.cap, { size: 19, color: DIM }) })] });
           break; }
-        const maxw = 590; const sch = Math.min(1, maxw / f.w);
+        // tekening op schaal: 20 eenheden = 0,5 cm op papier (1 cm = 37,8 px bij 96 dpi)
+        if (f.opschaal && f.vbw) { const k = 0.5 * 37.795 / 20; f.w = f.vbw * k; f.h = f.vbh * k; }
+        const maxw = 590; const sch = (f.opschaal && f.vbw) ? 1 : Math.min(1, maxw / f.w);
         out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 40 },
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
         out.push(new Paragraph({ keepNext: kijkNa || samen, keepLines: true, spacing: { after: kijkNa ? 80 : 200 }, children: runs(it.cap, { size: 19, color: DIM }) }));
