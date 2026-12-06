@@ -834,7 +834,7 @@ let neuronPad = [];
   st += `<rect width="640" height="380" rx="16" fill="#f7f3ee"/><path d="${post}" fill="url(#s-post)" stroke="#5f8eab" stroke-width="3"/>`;
   rec.forEach(x => st += `<path d="M${x-9} 262 C${x-10} 252 ${x-6} 246 ${x-4} 244 L${x-2} 252 L${x+2} 252 L${x+4} 244 C${x+6} 246 ${x+10} 252 ${x+9} 262 Z" fill="#2e7d8c" stroke="#1f5a66" stroke-width="1.2"/>`);
   st += `<path d="${pre}" fill="url(#s-pre)" stroke="#9a6a8f" stroke-width="3"/>`;
-  for (let i = 0; i < 20; i++){ const y = 20 + R()*190, x = y < 120 ? 240 + R()*160 : 190 + R()*250; st += `<path d="${blob(x,y,10,4,R,7,.15,R()*3)}" fill="#e7cfe0" opacity=".7"/>`; }
+  st += `<clipPath id="s-clip"><path d="${pre}"/></clipPath><g clip-path="url(#s-clip)">`; for (let i = 0; i < 20; i++){ const y = 20 + R()*190, x = y < 120 ? 240 + R()*160 : 190 + R()*250; st += `<path d="${blob(x,y,10,4,R,7,.15,R()*3)}" fill="#e7cfe0" opacity=".7"/>`; } st += '</g>';
   const lab = (x, y, tx, ty, t, a='start') => `<path d="M${x} ${y} L${tx} ${ty-5}" stroke="#1d2a36" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="2.6" fill="#1d2a36"/><text x="${tx + (a==='start'?4:-4)}" y="${ty}" text-anchor="${a}" font-size="15" font-weight="700" paint-order="stroke" stroke="#f7f3ee" stroke-width="4">${t}</text>`;
   const labels = lab(170, 150, 40, 120, 'eindknopje', 'start') + lab(172, 249, 20, 300, 'synaptische spleet', 'start') + lab(450, 252, 560, 290, 'receptor', 'start') + lab(560, 330, 470, 360, 'volgend neuron', 'end');
   S.innerHTML = st + '<g id="syn-dyn"></g>' + labels;
@@ -886,12 +886,12 @@ let neuronPad = [];
   const B = '#2563eb', P = '#9333ea', G = '#16a34a';
   let s = `<defs>${[B,P,G].map(k=>`<marker id="bsch-${k.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${k}"/></marker>`).join('')}</defs>`;
   s += `<g id="bsch-normaal">${box(330, 196, 260, 78, ['normale bloedsuikerspiegel','0,7 – 1,1 g/L'], G)}</g>`;
-  s += `<g id="bsch-boven" class="tak">${box(20, 20, 220, 78, ['te veel suiker','bv. na het eten'], B)}${box(350, 20, 220, 78, ['alvleesklier','maakt insuline'], B)}${box(680, 20, 220, 78, ['lever en spieren','nemen glucose op'], B)}${box(680, 140, 220, 56, ['bloedsuikerspiegel daalt'], B)}
+  s += `<g id="bsch-boven" class="tak">${box(20, 20, 220, 78, ['te veel suiker','bv. na het eten'], B)}${box(350, 20, 220, 78, ['alvleesklier','maakt insuline'], B)}${box(680, 20, 220, 78, ['lichaamscellen','nemen glucose op'], B)}${box(680, 140, 220, 56, ['bloedsuikerspiegel daalt'], B)}
     ${pijl('M244 59 H344', B)}${pijl('M574 59 H674', B)}${pijl('M790 102 V134', B)}${pijl('M676 168 C640 168 620 190 596 214', B)}${pijl('M400 194 C300 170 160 150 130 104', G)}
-    <text x="780" y="122" font-size="13" text-anchor="end" fill="#334155">glucose → glycogeen</text></g>`;
-  s += `<g id="bsch-onder" class="tak">${box(20, 372, 220, 78, ['te weinig suiker','bv. na het sporten'], P)}${box(350, 372, 220, 78, ['alvleesklier','maakt glucagon'], P)}${box(680, 372, 220, 78, ['lever','geeft glucose af'], P)}${box(680, 274, 220, 56, ['bloedsuikerspiegel stijgt'], P)}
+    <text x="780" y="122" font-size="13" text-anchor="end" fill="#334155"></text></g>`;
+  s += `<g id="bsch-onder" class="tak">${box(20, 372, 220, 78, ['te weinig suiker','bv. na het sporten'], P)}${box(350, 372, 220, 78, ['alvleesklier','maakt glucagon'], P)}${box(680, 372, 220, 78, ['voorraad','geeft glucose af'], P)}${box(680, 274, 220, 56, ['bloedsuikerspiegel stijgt'], P)}
     ${pijl('M244 411 H344', P)}${pijl('M574 411 H674', P)}${pijl('M790 368 V336', P)}${pijl('M676 302 C640 302 620 280 596 258', P)}${pijl('M400 276 C300 300 160 320 130 366', G)}
-    <text x="780" y="356" font-size="13" text-anchor="end" fill="#334155">glycogeen → glucose</text></g>`;
+    <text x="780" y="356" font-size="13" text-anchor="end" fill="#334155"></text></g>`;
   S.innerHTML = s;
 })();
 const bschActief = w => { const b = $('#bsch-boven'), o = $('#bsch-onder'); if (!b) return; b.style.opacity = w==='o' ? .3 : 1; o.style.opacity = w==='b' ? .3 : 1; };
@@ -1019,7 +1019,7 @@ const bschActief = w => { const b = $('#bsch-boven'), o = $('#bsch-onder'); if (
     const bar = (x, v, kl, n) => `<rect x="${x}" y="30" width="16" height="70" rx="4" fill="#eee"/><rect x="${x}" y="${100-Math.min(1,v)*70}" width="16" height="${Math.min(1,v)*70}" rx="4" fill="${kl}"/><text x="${x+8}" y="118" text-anchor="middle" font-size="12" font-weight="700">${n}</text>`;
     s += bar(640, ins*1.2, '#2563eb', 'insuline') + bar(700, glu*1.2, '#9333ea', 'glucagon');
     S.innerHTML = s;
-    bschActief(ins > .05 ? 'b' : glu > .05 ? 'o' : (d1 && g > 1.1) ? 'b' : ''); let z = msg; if (ins > .05) z += ' <b>De alvleesklier geeft insuline af</b>: de bloedsuikerspiegel daalt.'; else if (glu > .05) z += ' <b>De alvleesklier geeft glucagon af</b>: de lever geeft glucose af, de bloedsuikerspiegel stijgt.'; else if (d1 && g > 1.1) z += ' <b>Zonder insuline blijft de bloedsuikerspiegel te hoog.</b> Iemand met diabetes type 1 moet insuline inspuiten.'; else z += ' De bloedsuikerspiegel is normaal.';
+    bschActief(ins > .05 ? 'b' : glu > .05 ? 'o' : (d1 && g > 1.1) ? 'b' : ''); let z = msg; if (ins > .05) z += ' <b>De alvleesklier geeft insuline af</b>: de bloedsuikerspiegel daalt.'; else if (glu > .05) z += ' <b>De alvleesklier geeft glucagon af</b>: er komt opgeslagen glucose vrij, de bloedsuikerspiegel stijgt.'; else if (d1 && g > 1.1) z += ' <b>Zonder insuline blijft de bloedsuikerspiegel te hoog.</b> Iemand met diabetes type 1 moet insuline inspuiten.'; else z += ' De bloedsuikerspiegel is normaal.';
     $('#bs-zin').innerHTML = z; })();
 })();
 
@@ -1071,7 +1071,7 @@ Object.assign(ZH, {
  imp:{opdracht:'Leg in 4 stappen uit hoe een impuls van het ene neuron naar het volgende gaat. Gebruik: eindknopje, blaasjes, neurotransmitter, synaptische spleet, receptor.', model:'<ol><li>Een elektrische impuls komt aan in het eindknopje.</li><li>De blaasjes laten neurotransmitter vrij in de synaptische spleet.</li><li>De neurotransmitter bindt op de receptoren van het volgende neuron.</li><li>Daar ontstaat een nieuwe elektrische impuls.</li></ol>'},
  aa:{opdracht:'Leg het verschil uit tussen het animale en het autonome zenuwstelsel. Geef van elk 2 voorbeelden.', model:'<p><b>Animaal</b>: bewust, met de skeletspieren, je kan het sturen (je gsm pakken, stappen).<br><b>Autonoom</b>: vanzelf, voor de organen, je kan het niet sturen (hartslag, ademhaling, vertering, zweten).</p>'},
  rf:{opdracht:'Teken de reflexboog bij een hete pan: van receptor tot effector. Leg uit waarom een reflex sneller is dan een bewuste beweging.', model:figModel('#rb-svg') + '<p>receptor → sensorisch neuron → schakelneuron in het ruggenmerg → motorisch neuron → spier. Een reflex is sneller: de impuls gaat niet eerst naar de grote hersenen.</p>'},
- zh:{opdracht:'Maak een schema: wat doet de alvleesklier als er te veel suiker in je bloed is? En als er te weinig is?', model:'<p><b>Te veel suiker</b> (na het eten) → alvleesklier maakt <b>insuline</b> → lever en spieren nemen glucose op → bloedsuikerspiegel daalt.</p><p><b>Te weinig suiker</b> (na het sporten) → alvleesklier maakt <b>glucagon</b> → lever geeft glucose af → bloedsuikerspiegel stijgt.</p>'},
+ zh:{opdracht:'Maak een schema: wat doet de alvleesklier als er te veel suiker in je bloed is? En als er te weinig is?', model:'<p><b>Te veel suiker</b> (na het eten) → alvleesklier maakt <b>insuline</b> → de cellen nemen glucose op → bloedsuikerspiegel daalt.</p><p><b>Te weinig suiker</b> (na het sporten) → alvleesklier maakt <b>glucagon</b> → opgeslagen glucose komt vrij → bloedsuikerspiegel stijgt.</p>'},
  bs:{opdracht:'Noem de drie vormen van diabetes. Schrijf bij elke vorm wat er misloopt.', model:'<p><b>Type 1</b>: de alvleesklier maakt geen insuline meer. <b>Type 2</b>: de cellen reageren minder goed op insuline. <b>Zwangerschapsdiabetes</b>: ontstaat tijdens de zwangerschap, verdwijnt meestal na de bevalling.</p>'}
 });
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle thema 4</h3><ul>

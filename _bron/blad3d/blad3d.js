@@ -10,8 +10,8 @@
     {id:'pal', naam:'vulweefsel (dicht)', kleur:'#22c55e', info:'Bovenaan: lange cellen <b>dicht tegen elkaar</b>, vol bladgroenkorrels. Hier gebeurt de meeste <b>fotosynthese</b>.'},
     {id:'spo', naam:'vulweefsel (los)', kleur:'#86efac', info:'Onderaan: losse, onregelmatige cellen. De ruimte tussen de cellen heet de <b>intercellulaire ruimte</b>. Daarin verspreiden CO₂, O₂ en waterdamp zich.'},
     {id:'nerf', naam:'vaatbundel (nerf)', kleur:'#fde68a', info:'Een <b>nerf</b> is een vaatbundel in het blad, omringd door een laag cellen. Bovenaan liggen de houtvaten, onderaan de zeefvaten.'},
-    {id:'hout', naam:'houtvaten', kleur:'#3b82f6', info:'<b>Houtvaten</b> zijn lange, holle buizen met verstevigde ringen. Ze brengen water en mineralen aan (bovenaan in de nerf).'},
-    {id:'zeef', naam:'zeefvaten', kleur:'#f59e0b', info:'<b>Zeefvaten</b> zijn rijen cellen met zeefplaten ertussen. Ze voeren de assimilaten (suikers) af (onderaan in de nerf).'},
+    {id:'hout', naam:'houtvaten', kleur:'#dc2626', info:'<b>Houtvaten</b> zijn lange, holle buizen met verstevigde ringen. Ze brengen water en mineralen aan (bovenaan in de nerf).'},
+    {id:'zeef', naam:'zeefvaten', kleur:'#2563eb', info:'<b>Zeefvaten</b> zijn rijen cellen met zeefplaten ertussen. Ze voeren de assimilaten (suikers) af (onderaan in de nerf).'},
     {id:'sluit', naam:'sluitcellen en huidmondjes', kleur:'#15803d', info:'Onderaan in het dekweefsel: twee boonvormige <b>sluitcellen</b> rond een opening, het <b>huidmondje</b>. Langs hier komt CO₂ binnen en gaan O₂ en waterdamp naar buiten.'},
   ];
   const UITY={was:1.8,dek:1.1,pal:0.55,spo:0,nerf:0,hout:0,zeef:0,sluit:1.1};
@@ -100,15 +100,15 @@
     for(let a=0;a<14;a++){ const t=a/14*Math.PI*2; const c=new THREE.CylinderGeometry(0.2,0.2,6,14);
       const me=zet('nerf',c,nm,6.5+Math.cos(t)*1.12,1.95+Math.sin(t)*1.0,3,[Math.PI/2,0,0]); }
     // --- houtvaten: holle buizen met ringen
-    const hm=mat('hout','#93c5fd',{transparent:true,opacity:0.75,roughness:0.3,side:THREE.DoubleSide});
-    const hr=mat('hout','#1d4ed8',{roughness:0.45});
+    const hm=mat('hout','#fca5a5',{transparent:true,opacity:0.75,roughness:0.3,side:THREE.DoubleSide});
+    const hr=mat('hout','#b91c1c',{roughness:0.45});
     [[6.1,2.45,0.27],[6.62,2.6,0.3],[7.05,2.35,0.24]].forEach(([x,y,r])=>{
       zet('hout',new THREE.CylinderGeometry(r,r,6,24,1,true),hm,x,y,3,[Math.PI/2,0,0]);
       for(let z=0.2;z<6;z+=0.3) zet('hout',new THREE.TorusGeometry(r,0.035,8,24),hr,x,y,z);
     });
     // --- zeefvaten: rijen cellen met zeefplaten
-    const zm=mat('zeef','#fcd34d',{transparent:true,opacity:0.8,roughness:0.45});
-    const zp=mat('zeef','#b45309',{roughness:0.5});
+    const zm=mat('zeef','#93c5fd',{transparent:true,opacity:0.8,roughness:0.45});
+    const zp=mat('zeef','#1d4ed8',{roughness:0.5});
     [[6.2,1.35,0.2],[6.7,1.3,0.18],[7.05,1.55,0.15]].forEach(([x,y,r])=>{
       zet('zeef',new THREE.CylinderGeometry(r,r,6,20),zm,x,y,3,[Math.PI/2,0,0]);
       for(let z=0.5;z<6;z+=1.0) zet('zeef',new THREE.CylinderGeometry(r*1.02,r*1.02,0.05,20),zp,x,y,z,[Math.PI/2,0,0]);

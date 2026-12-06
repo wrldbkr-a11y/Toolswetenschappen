@@ -89,7 +89,7 @@ for i, (y, k, L, (bx, by, ex, ey, nx, ny, a), vorm) in enumerate(geo):
         for zij in (-1, 1):
             vx = cx + (ex-bx)*0.12 + nx*zij*L*0.13; vy = cy + (ey-by)*0.12 + ny*zij*L*0.13
             for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
-                o.append(f'<path clip-path="url(#bl{i})" d="M{cx + nx*1.6*sgn:.1f},{cy + ny*1.6*sgn:.1f} L{vx + nx*1.6*sgn:.1f},{vy + ny*1.6*sgn:.1f}" stroke="{kleur}" stroke-width="1.7" stroke-linecap="round"/>')
+                o.append(f'<path clip-path="url(#bl{i})" d="M{cx + nx*2.8*sgn:.1f},{cy + ny*2.8*sgn:.1f} L{vx + nx*2.8*sgn:.1f},{vy + ny*2.8*sgn:.1f}" stroke="{kleur}" stroke-width="2.4" stroke-linecap="round"/>')
 # vaten in de wortels
 for pts, w0 in wortel_pts:
     sp = max(1.2, min(4.5, w0/7))
