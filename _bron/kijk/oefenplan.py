@@ -1,0 +1,83 @@
+"""Verdeelt de oefeningen van elk hoofdstuk over: in de klas (samen), thuis, toets/examen.
+Regels (aan te passen in REGELS hieronder):
+- toets/examen: meerkeuzevragen, gemengde oefeningen (G, 'Gemengd') en uitdagingen (U, 'Uitdaging');
+- in de klas: per soort (Tekenen, Rekenen, Grafiek, Redeneren, ...) de eerste oefening, bij Tekenen de eerste twee;
+- thuis: de rest (ook 'Van pijlen naar zinnen').
+Uitvoer: _bron/kijk/oefenplan.json met per sleutel (pagina[#sectie][|filter]) de drie lijsten."""
+import re, json, pathlib, html as H
+R = pathlib.Path(__file__).resolve().parents[2]
+def oefeningen(pagina, sectie=None):
+    h = (R / f'cursus-{pagina}.html').read_text(encoding='utf-8')
+    if sectie:
+        m = re.search(r'<section[^>]*id="%s"[^>]*>' % sectie, h); h = h[m.end():h.index('</section>', m.end())]
+    out = []
+    for m in re.finditer(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">([^<]+)</span>(.*?)</div>', h, re.S):
+        nr = m.group(1).strip()
+        if re.fullmatch(r'[GU]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
+    return out
+def soort(t):
+    t = re.sub(r'^(Gemengd|Uitdaging)\s*·\s*', '', t)
+    return t.split(':')[0].strip() if ':' in t else 'overig'
+def verdeel(lijst):
+    klas, thuis, toets, gezien = [], [], [], {}
+    for nr, t in lijst:
+        if t.startswith('Van pijlen'): thuis.append(nr); continue
+        if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) or t.startswith(('Gemengd', 'Uitdaging')): toets.append(nr); continue
+        s = soort(t); n = gezien.get(s, 0); gezien[s] = n + 1
+        if t.startswith('Van pijlen'): thuis.append(nr)
+        elif n < (2 if s.startswith('Tekenen') or s.startswith('Constructie') else 1): klas.append(nr)
+        else: thuis.append(nr)
+    f = lambda l: ', '.join(l)
+    return f(klas), f(thuis), f(toets)
+KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
+ 'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand',
+ 'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',
+ 'wrijving': r'(?i)wrijving|statisch|dynamisch|ABS|aquaplan|µ',
+ 'veer': r'(?i)veer',
+}
+def kies(lijst, flt):
+    if not flt: return lijst
+    mc = flt.endswith('*'); flt = flt.rstrip('*')      # '*' = dit hoofdstuk krijgt de meerkeuzevragen van de pagina
+    neg = flt.startswith('!'); flt = flt.lstrip('!')
+    pats = [KW[x] for x in flt.split('+')]
+    hit = lambda t: any(re.search(p, t) for p in pats)
+    return [x for x in lijst if (x[1].startswith('Meerkeuze') and mc) or (not x[1].startswith('Meerkeuze') and (not hit(x[1])) == neg)]
+BRON = {
+ '3NW': {'T1 H1': [('zien-door-licht',)], 'T1 H2': [('weerkaatsing',)], 'T1 H3': [('lichtbreking',)], 'T1 H4': [('lenzen',)],
+         'T2 H2': [('krachten-beweging', None, '!h3beweging')], 'T2 H3': [('krachten-beweging', None, 'h3beweging*')],
+         'T2 H1': [('zwaartekracht-wrijving-veer', None, 'rekenen')], 'T2 H4': [('zwaartekracht-wrijving-veer', None, '!rekenen+wrijving+veer')],
+         'T2 H5': [('zwaartekracht-wrijving-veer', None, 'wrijving')], 'T2 H6': [('zwaartekracht-wrijving-veer', None, 'veer*')],
+         'T2 H7': [('krachtmoment',)], 'T4 H2': [('snelheid',)]},
+ '4NW': {'T1 H1': [('druk-vaste-stoffen',)], 'T1 H2': [('druk-gassen',)], 'T1 H3': [('druk-vloeistoffen',)], 'T1 H4': [('archimedes',)],
+         'T2 H1': [('energie-systemen',)], 'T2 H2': [('arbeid-vermogen',)], 'T2 H3': [('energie-behoud',)],
+         'T5 H1': [('warmte',)], 'T5 H2': [('faseovergangen',)], 'T5 H3': [('gaswetten',)],
+         'T3 H2': [('lading-stroom',)], 'T3 H3': [('stroomkring',)], 'T3 H4': [('schakelingen-4nw',)]},
+ '5Wet': {'T1 H1': [('ladingen',)], 'T1 H2': [('coulomb',)], 'T1 H3': [('elektrisch-veld',)], 'T1 H4': [('potentiaal',)], 'T2 H3': [('schakelingen',)],
+          'T3 H1': [('magnetisme',)], 'T3 H2': [('lorentzkracht',)], 'T3 H3': [('inductie',)], 'T4 H1': [('atoommodel',)], 'T4 H2': [('kernverval',)], 'T4 H3': [('radioactiviteit',)]},
+ '3ASO1': {'Biologie T1 H1': [('waterhuishouding-planten',)], 'Biologie T1 H2': [('homeostase',)], 'Biologie T2 H1-H2': [('receptoren',)],
+           'Biologie T2 H3-H4': [('oog',), ('receptoren-organismen',)], 'Biologie T3 H1-H2': [('reageren',), ('spieren',)], 'Biologie T3 H3-H4': [('klieren',)],
+           'Biologie T4 H3': [('zenuwstelsel',)], 'Biologie T4 H5': [('coordinatie',)],
+           'Chemie T1 H1': [('chemie-wetenschap',)], 'Chemie T1 H2': [('chemie-mengsels',)], 'Chemie T1 H3': [('chemie-scheidingstechnieken',)],
+           'Chemie T2 H1-H2': [('chemie-atomen-elementen',), ('chemie-atoombouw',)], 'Chemie T2 H2-H3': [('chemie-pse',)], 'Chemie T2 H4': [('chemie-ionvorming',)],
+           'Chemie T3 H1': [('chemie-samenstelling',)], 'Chemie T3 H2': [('chemie-bindingen',)], 'Chemie T4 H1': [('chemie-reactiewetten',)], 'Chemie T4 H2': [('chemie-energie',)],
+           'Fysica T1 H1': [('krachten-3aso', 'oefeningen_d1')], 'Fysica T1 H2': [('krachten-3aso', 'oefeningen_d3')], 'Fysica T1 H3': [('krachten-3aso', 'oefeningen_d6')],
+           'Fysica T1 H4': [('krachten-3aso', 'oefeningen_d9')], 'Fysica T1 H5': [('krachten-3aso', 'oefeningen_d10'), ('krachten-3aso', 'oefeningen')],
+           'Fysica T2 H2': [('snelheid-3aso', 'oefeningen_d2'), ('snelheid-3aso', 'oefeningen_d5'), ('snelheid-3aso', 'oefeningen')]},
+}
+BRON['5LaWi'] = {k: v for k, v in BRON['5Wet'].items() if k != 'T4 H1'}
+BRON['5LaWi']['T4 H2'] = [('atoommodel',), ('kernverval',)]
+def plan():
+    uit = {}
+    for klas, d in BRON.items():
+        for sleutel, bronnen in d.items():
+            delen = []
+            for b in bronnen:
+                p, sec, flt = (list(b) + [None, None])[:3]
+                k, t, s = verdeel(kies(oefeningen(p, sec), flt))
+                pre = '' if len(bronnen) == 1 or sec else p.replace('chemie-', '').replace('-', ' ') + ': '
+                delen.append((pre, k, t, s))
+            uit[f'{klas}|{sleutel}'] = ['; '.join(pre + x for pre, *xs in delen for x in [xs[i]] if x) for i in range(3)]
+    return uit
+if __name__ == '__main__':
+    p = plan(); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
+    for k, v in p.items(): print(k, '|', v)
