@@ -8,7 +8,7 @@ def idee(t_): return f'<div class="idee" style="{IDEE_STIJL}"><b style="color:#8
 def letop(t_): return f'<div style="{LET_STIJL}"><b style="color:#B45309">Let op.</b> {t_}</div>'
 def vb(titel, opgave, stappen):
     punt = '' if titel.endswith(('?', '!', '.')) else '.'
-    return f'<p><b>Uitgewerkt voorbeeld · {titel}{punt}</b> {opgave}</p><ol>' + ''.join(f'<li><b>{s}:</b> {u}</li>' for s, u in stappen) + '</ol>'
+    return f'<p><b>Uitgewerkt voorbeeld · {titel}{punt}</b> {opgave}</p><ol>' + ''.join(f'<li><b>{s}{"" if s.rstrip().endswith(("?", "!", ":")) else ":"}</b> {u}</li>' for s, u in stappen) + '</ol>'
 def test(nr, vragen):
     q = '<b>Test jezelf.</b> Kan je dit uitleggen zonder in je cursus te kijken?' + ''.join(f'<br>{i}. {v}' for i, (v, _) in enumerate(vragen, start=1))
     return denk(f'denk_{100 + nr}', q, [(str(i + 1), a) for i, (_, a) in enumerate(vragen)], 'Lukt het niet? Lees het idee en het uitgewerkte voorbeeld opnieuw.')

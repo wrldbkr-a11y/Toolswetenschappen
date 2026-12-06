@@ -70,7 +70,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
         const out = []; let inline = [];
         const flush = () => { const r = trim(inline); if (r.length) out.push({ type: 'p', runs: r }); inline = []; };
         el.childNodes.forEach(n => {
-          if (n.nodeType === 3) { if (n.textContent.trim()) inline.push({ t: n.textContent.replace(/[ \t\n\r\f]+/g, ' ') }); return; }
+          if (n.nodeType === 3) { if (n.textContent.trim()) inline.push({ t: n.textContent.replace(/[ \t\n\r\f]+/g, ' ') }); else if (inline.length && /[ \t]/.test(n.textContent)) inline.push({ t: ' ' }); return; }
           if (n.nodeType !== 1) return;
           const tag = n.tagName, c = n.classList;
           if (['B', 'I', 'STRONG', 'EM', 'SUB', 'SUP', 'SPAN', 'BR'].includes(tag) && !c.contains('stap')) {

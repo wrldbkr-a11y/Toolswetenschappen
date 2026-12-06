@@ -223,7 +223,7 @@ if (J) {
     ['Denkvraag', 'Denk eerst zelf na. De redenering vind je online, na de les.']]));
   kids.push(kopZW('Aan het einde van elk hoofdstuk'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
-    ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op ruitjes, met een schaal.'],
+    ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'],
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
     ['Begrippen en samenvatting', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']]));

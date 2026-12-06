@@ -7,7 +7,7 @@ def voor_tool(deel, extra):
     return deel[:i] + extra + deel[i:] if i >= 0 else deel + extra
 
 def vb(titel, opgave, stappen, fig=''):
-    lis = ''.join(f'<li><b>{s}:</b> {u}</li>' for s, u in stappen)
+    lis = ''.join(f'<li><b>{s}{"" if s.rstrip().endswith(("?", "!", ":")) else ":"}</b> {u}</li>' for s, u in stappen)
     return f'<p><b>Uitgewerkt voorbeeld · {titel}.</b> {opgave}</p>' + fig + f'<ol>{lis}</ol>'
 
 def sc_twee(f1, f2, opl, voorwerp='kar'):
