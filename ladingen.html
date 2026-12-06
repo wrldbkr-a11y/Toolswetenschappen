@@ -220,9 +220,10 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
     <div class="grid">
       <div class="canvas-wrap"><canvas id="c-l4" width="800" height="440"></canvas></div>
       <div class="controls">
-        <div class="ctrl-group"><label>Stof 1 (links)</label><select id="l4-a" class="sel"></select></div>
-        <div class="ctrl-group"><label>Stof 2 (rechts)</label><select id="l4-b" class="sel"></select></div>
-        <div class="ctrl-row"><button class="btn primary" id="l4-wrijf">Wrijven</button><button class="btn" id="l4-reset">↻ Opnieuw</button></div>
+        <div class="ctrl-group"><label>Vast voorwerp (rechts)</label><select id="l4-a" class="sel"></select></div>
+        <div class="ctrl-group"><label>Voorwerp dat je vastpakt</label><select id="l4-b" class="sel"></select></div>
+        <p class="k" style="margin:4px 0 8px">Pak het voorwerp vast met de muis (of je vinger) en <b>wrijf</b> het heen en weer over het vaste voorwerp. Laat daarna los.</p>
+        <div class="ctrl-row"><button class="btn" id="l4-reset">↻ Opnieuw</button></div>
         <div class="readout" id="l4-read"></div>
       </div>
     </div>
@@ -437,39 +438,67 @@ const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶�
 //////////////////// 4 — WRIJVING ////////////////////
 (function(){
   const c=document.getElementById('c-l4'), ctx=hiDPI(c), W=c._w, H=c._h;
-  const R=[['glas','#bae6fd'],['menselijk haar','#92400e'],['nylon','#e9d5ff'],['wol','#f5f0e1'],['zijde','#fde68a'],['papier','#ffffff'],['katoen','#f1f5f9'],['hout','#d6a56b'],['barnsteen','#f59e0b'],['rubber (ballon)','#fca5a5'],['polyester','#c7d2fe'],['PVC (plastic)','#e5e7eb']];
+  const R=[['glas','#bae6fd'],['menselijk haar','#92400e'],['nylon','#e9d5ff'],['wol (trui)','#f5f0e1'],['zijde','#fde68a'],['papier','#ffffff'],['katoen','#f1f5f9'],['hout','#d6a56b'],['barnsteen','#f59e0b'],['rubber (ballon)','#fca5a5'],['polyester','#c7d2fe'],['PVC (plastic)','#e5e7eb']];
   const A=document.getElementById('l4-a'), B=document.getElementById('l4-b'), read=document.getElementById('l4-read');
   R.forEach((r,i)=>{ A.add(new Option(r[0],i)); B.add(new Option(r[0],i)); }); A.value=3; B.value=9;
-  let t0=null; A.onchange=B.onchange=()=>{ t0=null; upd(); };
-  document.getElementById('l4-wrijf').onclick=()=>{ t0=performance.now(); upd(); };
-  document.getElementById('l4-reset').onclick=()=>{ t0=null; upd(); };
-  const n=()=>{ const d=Math.abs(+A.value-+B.value); return d===0?0:Math.min(6,2+Math.floor(d/2)); };
+  const V={x:300,y:70,w:190,h:320};                      // vast voorwerp
+  const HUIS={x:650,y:230}; let P={...HUIS}, vx=0, sleep=false, last=null, wrijf=0, k=0, plak=false;
+  const RB=58;                                            // straal van het voorwerp in je hand
+  function reset(){ P={...HUIS}; vx=0; wrijf=0; k=0; plak=false; sleep=false; upd(); }
+  A.onchange=B.onchange=reset; document.getElementById('l4-reset').onclick=reset;
+  const afst=()=>Math.abs(+A.value-+B.value);
+  const maxK=()=>afst()===0?0:Math.min(14,4+afst());
+  const raakt=()=>P.x-RB<V.x+V.w && P.x+RB>V.x && P.y>V.y-20 && P.y<V.y+V.h+20;
+  function pos(e){ const r=c.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
+  c.style.touchAction='none';
+  c.addEventListener('pointerdown',e=>{ const q=pos(e); if(Math.hypot(q.x-P.x,q.y-P.y)<RB+10){ sleep=true; plak=false; last=q; c.setPointerCapture(e.pointerId); } });
+  c.addEventListener('pointermove',e=>{ const q=pos(e); c.style.cursor=Math.hypot(q.x-P.x,q.y-P.y)<RB+10?(sleep?'grabbing':'grab'):'default'; if(!sleep) return;
+    const nx=Math.max(V.x+V.w-RB*0.9,Math.min(W-RB-6,q.x)), ny=Math.max(RB+6,Math.min(H-RB-6,q.y));
+    if(raakt()) wrijf+=Math.hypot(nx-P.x,ny-P.y);       // alleen wrijven telt als de voorwerpen elkaar raken
+    P={x:nx,y:ny}; last=q;
+    const doel=Math.min(maxK(), Math.floor(wrijf*afst()/2200)); if(doel>k){ k=doel; upd(); } });
+  const los=()=>{ sleep=false; vx=0; };
+  c.addEventListener('pointerup',los); c.addEventListener('pointercancel',los);
+  const hoogA=()=>+A.value<+B.value;                     // vast voorwerp staat hoger: het wordt positief
   function upd(){ const a=+A.value,b=+B.value;
-    if(a===b){ read.innerHTML='Twee keer dezelfde stof: er gaan <b>geen</b> elektronen over.'; return; }
+    if(a===b){ read.innerHTML='Twee keer dezelfde stof: er gaan <b>geen</b> elektronen over, hoe lang je ook wrijft.'; return; }
     const hoog=a<b?a:b, laag=a<b?b:a;
-    read.innerHTML=t0==null?'Klik op <b>Wrijven</b>.':'<b>'+R[hoog][0]+'</b> staat hoger in de reeks: het <b>verliest</b> elektronen en wordt <b>positief</b>.<br><b>'+R[laag][0]+'</b> staat lager: het <b>krijgt</b> elektronen en wordt <b>negatief</b>.<br><span class="k">Hoe verder de stoffen uit elkaar staan, hoe meer lading er overgaat. Er ontstaat geen nieuwe lading: '+n()+' elektronen verhuizen.</span>'; }
+    read.innerHTML=k===0?'Wrijf het voorwerp over het vaste voorwerp.':
+      '<b>'+R[hoog][0]+'</b> staat hoger in de reeks: het <b>verliest</b> elektronen en wordt <b>positief</b>. <b>'+R[laag][0]+'</b> wordt <b>negatief</b>.<br>'+
+      'Er zijn nu <b>'+k+'</b> elektronen overgegaan. Hoe langer je wrijft, hoe meer elektronen overgaan'+(k>=maxK()?' (nu bijna niets meer bij: het oppervlak is vol)':'')+'.'+
+      '<br><span class="k">Laat los: tegengestelde ladingen trekken elkaar aan. Er ontstaat geen nieuwe lading: de elektronen verhuizen alleen.</span>'; }
   lus('l4',now=>{
-    const a=+A.value,b=+B.value, t=t0==null?-1:(now-t0)/2600;
+    const a=+A.value,b=+B.value;
+    // aantrekking als je loslaat
+    if(!sleep && k>0 && !plak){ const doel=V.x+V.w+RB-6; const F=0.05+k*0.02; vx-=F; vx*=0.96; P.x+=vx; P.y+=(V.y+V.h/2-P.y)*0.01; if(P.x<=doel){ P.x=doel; vx=0; plak=true; } }
     bg(ctx,W,H);
-    // reeks
     text(ctx,'+  geeft gemakkelijk elektronen af',30,28,{size:12,weight:700,color:POS});
     R.forEach((r,i)=>{ const y=50+i*29, on=i===a||i===b; ctx.fillStyle=on?'#E4EEF8':'#F5F8FB'; ctx.strokeStyle=on?'#2F6FB0':'#D3DCE5'; ctx.lineWidth=on?2:1; roundRect(ctx,30,y,190,24,6); ctx.fill(); ctx.stroke(); text(ctx,r[0],42,y+17,{size:13,weight:on?700:500}); });
     text(ctx,'−  neemt gemakkelijk elektronen op',30,50+12*29+14,{size:12,weight:700,color:NEG});
-    // blokken
-    const wr=t>0&&t<0.7?Math.sin(t*60)*14:0;
-    const blok=(x,i,dy)=>{ ctx.fillStyle=R[i][1]; ctx.strokeStyle='#475569'; ctx.lineWidth=2; roundRect(ctx,x,130+dy,150,200,10); ctx.fill(); ctx.stroke(); text(ctx,R[i][0],x+75,120+dy,{align:'center',weight:700}); };
-    blok(330,a,wr); blok(482,b,0);
-    const hoog=a<b?'A':'B', k=a===b?0:n(), prog=t<0?0:Math.min(1,Math.max(0,(t-0.15)/0.7));
-    const paren=(x,dy,wie)=>{ for(let r=0;r<6;r++) for(let q=0;q<2;q++){ const id=r*2+q, px=x+40+q*70, py=160+r*30+dy;
-        ctx.fillStyle=POS; text(ctx,'+',px-10,py+5,{weight:700,color:POS,size:15});
-        const weg=wie===hoog&&id<k; if(!weg) teken(ctx,px+12,py,-1,7); } };
-    paren(330,wr,'A'); paren(482,0,'B');
-    for(let i=0;i<k;i++){ const r=Math.floor(i/2),q=i%2, fromX=(hoog==='A'?330:482)+40+q*70+12, fromY=160+r*30+(hoog==='A'?wr:0);
-      const toX=(hoog==='A'?482+16:330+134), toY=160+i*30;
-      if(prog<1){ const u=ease(prog*1.2-i*0.03); teken(ctx,fromX+(toX-fromX)*u,fromY+(toY-fromY)*u,-1,7); } else teken(ctx,toX,toY,-1,7); }
-    // samenvatting
-    if(prog>=1&&k>0){ const tA=hoog==='A'?'+':'−', tB=hoog==='A'?'−':'+';
-      text(ctx,'netto '+tA+k+' e',405,365,{align:'center',weight:700,size:16,color:tA==='+'?POS:NEG}); text(ctx,'netto '+tB+k+' e',557,365,{align:'center',weight:700,size:16,color:tB==='+'?POS:NEG}); }
+    // vast voorwerp: + en − in paren; aan de wrijfkant (rechts) verdwijnen elektronen als het hoger staat
+    ctx.fillStyle=R[a][1]; ctx.strokeStyle='#475569'; ctx.lineWidth=2; roundRect(ctx,V.x,V.y,V.w,V.h,14); ctx.fill(); ctx.stroke();
+    if(a===3){ ctx.strokeStyle='rgba(120,100,70,.18)'; ctx.lineWidth=1; for(let y=V.y+14;y<V.y+V.h;y+=14){ ctx.beginPath(); for(let x=V.x+6;x<V.x+V.w-6;x+=10){ ctx.moveTo(x,y); ctx.lineTo(x+5,y+5); ctx.lineTo(x+10,y);} ctx.stroke(); } }
+    text(ctx,R[a][0],V.x+V.w/2,V.y-10,{align:'center',weight:700});
+    const kA=hoogA()?k:0, kB=hoogA()?0:k;
+    for(let r=0;r<7;r++) for(let q=0;q<3;q++){ const px=V.x+38+q*58, py=V.y+28+r*44, id=(2-q)*7+r;   // rechterkolom eerst (wrijfkant)
+      text(ctx,'+',px-11,py+5,{weight:700,color:POS,size:15}); if(id>=kA) teken(ctx,px+11,py,-1,7); }
+    // extra elektronen op het vaste voorwerp (als het lager staat): aan de wrijfkant
+    for(let i=0;i<kB;i++) teken(ctx,V.x+V.w-12,V.y+22+i*(V.h-44)/13,-1,7);
+    // voorwerp in je hand
+    const isBal=b===9;
+    ctx.fillStyle=R[b][1]; ctx.strokeStyle='#475569'; ctx.lineWidth=2;
+    if(isBal){ ctx.beginPath(); ctx.ellipse(P.x,P.y,RB*0.9,RB,0,0,7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(P.x-6,P.y+RB); ctx.lineTo(P.x+6,P.y+RB); ctx.lineTo(P.x,P.y+RB+9); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(P.x,P.y+RB+9); ctx.quadraticCurveTo(P.x+14,P.y+RB+40,P.x+2,P.y+RB+70); ctx.strokeStyle='#64748b'; ctx.lineWidth=1.5; ctx.stroke(); }
+    else { roundRect(ctx,P.x-RB,P.y-RB,RB*2,RB*2,12); ctx.fill(); ctx.stroke(); }
+    text(ctx,R[b][0],P.x,P.y-RB-12,{align:'center',weight:700});
+    for(let r=0;r<3;r++) for(let q=0;q<2;q++){ const px=P.x-14+q*30, py=P.y-26+r*26, id=r*2+q;
+      text(ctx,'+',px-9,py+5,{weight:700,color:POS,size:14}); if(!(kB>0&&id<Math.min(6,kB))) teken(ctx,px+9,py,-1,6); }
+    // extra elektronen blijven waar gewreven is (isolator): aan de linkerkant
+    for(let i=0;i<kA;i++){ const ang=Math.PI*(0.62+0.76*(i+0.5)/Math.max(kA,8)); teken(ctx,P.x+RB*0.78*Math.cos(ang),P.y+RB*0.82*Math.sin(ang)*-1*-1,-1,6); }
+    if(k>0){ const qA=hoogA()?'+':'−', qB=hoogA()?'−':'+';
+      text(ctx,'lading: '+qA+k+' e',V.x+V.w/2,V.y+V.h+26,{align:'center',weight:700,size:15,color:qA==='+'?POS:NEG});
+      text(ctx,'lading: '+qB+k+' e',P.x,Math.min(H-8,P.y+RB+(isBal?88:26)),{align:'center',weight:700,size:15,color:qB==='+'?POS:NEG}); }
+    if(!sleep&&k===0&&a!==b){ text(ctx,'pak mij vast en wrijf',P.x,P.y+RB+(b===9?92:24),{align:'center',size:12,weight:700,color:'#475569'}); }
   });
   upd();
 })();
@@ -481,17 +510,18 @@ const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶�
   document.querySelectorAll('[data-l5]').forEach(b=>b.onclick=()=>{ soort=b.dataset.l5; document.querySelectorAll('[data-l5]').forEach(o=>o.classList.toggle('on',o===b)); draw(); });
   ds.oninput=draw;
   function draw(){
-    const d=+ds.value, f=Math.max(0,1-d/100)**1.2, tip=400-d*2.6, cy=190;
+    const d=+ds.value, f=Math.max(0,1-d/100)**1.2, tip=462-d*3, cy=190;
     bg(ctx,W,H);
     ctx.fillStyle='#e5e7eb'; ctx.strokeStyle='#475569'; ctx.lineWidth=2; roundRect(ctx,tip-300,cy-18,300,36,10); ctx.fill(); ctx.stroke();
     for(let i=0;i<7;i++) teken(ctx,tip-30-i*38,cy,-1,8); text(ctx,'negatief geladen staaf',tip-150,cy-30,{align:'center',size:13,weight:700});
     const ox=570;
     if(soort==='geleider'){
       const R=90; ctx.fillStyle='#e2e8f0'; ctx.beginPath(); ctx.arc(ox,cy,R,0,7); ctx.fill(); ctx.stroke();
-      for(let i=0;i<8;i++){ const a=i*Math.PI/4+Math.PI/8; const px=ox+0.62*R*Math.cos(a), py=cy+0.62*R*Math.sin(a);
-        text(ctx,'+',px,py+6,{align:'center',weight:700,color:POS,size:18});
-        const ta=-1.1+ (i/7)*2.2, tx=ox+0.82*R*Math.cos(ta), ty=cy+0.82*R*Math.sin(ta), sx=px+14, sy=py;
-        teken(ctx,sx+(tx-sx)*f,sy+(ty-sy)*f,-1,8); }
+      for(let i=0;i<8;i++){ const a=i*Math.PI/4+Math.PI/8;   // + ionen liggen vast, gelijk verspreid
+        text(ctx,'+',ox+0.6*R*Math.cos(a)-7,cy+0.6*R*Math.sin(a)+6,{align:'center',weight:700,color:POS,size:18}); }
+      for(let i=0;i<8;i++){ let a=i*Math.PI/4+Math.PI/8; a=Math.atan2(Math.sin(a),Math.cos(a));   // vrije elektronen schuiven langs de bol naar de verre kant
+        const b=a*(1-0.72*f), r=0.6*R+f*0.16*R;
+        teken(ctx,ox+r*Math.cos(b)+(1-f)*9,cy+r*Math.sin(b),-1,8); }
       text(ctx,'metalen bol op isolerende voet',ox,cy+R+28,{align:'center',size:13,weight:700});
     } else {
       ctx.fillStyle='#fffdf5'; ctx.strokeStyle='#94a3b8'; roundRect(ctx,ox-110,cy-80,220,160,6); ctx.fill(); ctx.stroke();
