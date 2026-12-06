@@ -126,12 +126,11 @@ def fig_vakje(s='Na'):
     e = EL[s]
     o = f'<rect x="230" y="20" width="180" height="180" rx="12" fill="{KAT[e["cat"]]}" stroke="{INK}" stroke-width="2"/>'
     o += t(248, 52, str(e['Z']), INK, 'start', 22) + t(392, 52, f"{e['en']:.1f}".replace('.', ','), INK, 'end', 18)
-    o += t(320, 125, s, INK, size=64, w=800) + t(320, 158, e['naam'], INK, size=16, w=600) + t(320, 186, f"{e['Ar']:.1f}".replace('.', ','), INK, size=18)
+    o += t(320, 135, s, INK, size=64, w=800) + t(320, 184, str(e['A']), INK, size=22)
     o += t(210, 50, 'atoomnummer Z', BLAUW, 'end', 14) + straal(214, 46, 244, 46, BLAUW, 2, pos=1)
     o += t(430, 50, 'elektronegativiteit', BLAUW, 'start', 14) + straal(426, 46, 398, 46, BLAUW, 2, pos=1)
-    o += t(430, 118, 'symbool', BLAUW, 'start', 14) + straal(426, 114, 365, 108, BLAUW, 2, pos=1)
-    o += t(430, 160, 'naam', BLAUW, 'start', 14) + straal(426, 156, 360, 154, BLAUW, 2, pos=1)
-    o += t(210, 188, 'relatieve atoommassa Ar', BLAUW, 'end', 14) + straal(214, 184, 292, 182, BLAUW, 2, pos=1)
+    o += t(430, 118, 'symbool', BLAUW, 'start', 14) + straal(426, 114, 365, 112, BLAUW, 2, pos=1)
+    o += t(210, 188, 'massagetal A', BLAUW, 'end', 14) + straal(214, 184, 300, 180, BLAUW, 2, pos=1)
     return svg(o, 640, 215)
 
 # ================================================================ T2 H1 ATOMEN EN ELEMENTEN
@@ -256,7 +255,7 @@ a3_doelen = ['noteren dat de elementen in <b>eenzelfde groep</b> dezelfde chemis
              'de <b>categorieën</b> van elementen noteren en aanduiden waar ze in het PSE staan.']
 a3_vk = vk('De bouw van een atoom: protonen, neutronen en elektronen (hoofdstuk 2).', 'Atoomnummer Z en massagetal A (hoofdstuk 2).', 'De elektronenconfiguratie van de eerste 18 elementen en de valentie-elektronen (hoofdstuk 2).')
 a3_1 = f'''<p>In het <b>periodiek systeem van de elementen (PSE)</b> staan alle elementen in volgorde van <b>toenemend atoomnummer</b>. Elk element heeft een eigen vakje.</p>
-{figuur(fig_vakje(), 'Wat vertelt één vakje? Op jouw PSE kunnen de getallen op een andere plaats staan.')}
+{figuur(fig_vakje(), 'Wat vertelt één vakje? Het atoomnummer, het symbool, het massagetal en de elektronegativiteit.')}
 <h3>Categorieën van elementen</h3>
 {ttabel(['Categorie', 'Waar in het PSE?', 'Eigenschappen', 'Voorbeelden'], [
   ['<b>metalen</b>', 'links van de trap; de grootste groep', 'glanzen, geleiden warmte en elektrische stroom', 'natrium, ijzer, koper, aluminium'],

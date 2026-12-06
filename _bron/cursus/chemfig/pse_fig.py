@@ -2,6 +2,8 @@
 import sys
 sys.path.insert(0, '/home/claude/cursus/chemfig')
 from pse_data import ALLE
+import json, math
+_A = {e['s']: e['A'] for e in json.load(open('/home/claude/cursus/chemfig/el.json')).values()}   # massagetal zoals in de cursus
 GROEP = {1: 'Ia', 2: 'IIa', 3: 'IIIb', 4: 'IVb', 5: 'Vb', 6: 'VIb', 7: 'VIIb', 8: 'VIIIb', 11: 'Ib', 12: 'IIb', 13: 'IIIa', 14: 'IVa', 15: 'Va', 16: 'VIa', 17: 'VIIa', 18: 'VIIIa'}
 KLEUR = {'m': '#bfdbfe', 'nm': '#bbf7d0', 'eg': '#fde68a'}
 INK, GRIJS, ROOD = '#1D2A36', '#64748b', '#dc2626'
@@ -9,7 +11,13 @@ FF = 'font-family="Inter,sans-serif"'
 def tx(x, y, s, size=10, kleur=INK, anker='middle', w=700, extra=''):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{w}" fill="{kleur}" text-anchor="{anker}" {FF} {extra}>{s}</text>'
 
-def pse_svg(soort='kat'):
+def massa(e, dec=False):
+    """3de jaar: massagetal als geheel getal (A - Z = neutronen); 4de jaar (dec=True): atoommassa met 1 decimaal"""
+    a = e['ar'].strip('()')
+    if dec and not e['ar'].startswith('('): return f"{float(a):.1f}".replace('.', ',')
+    return str(_A.get(e['s'], math.floor(float(a) + 0.5)))
+
+def pse_svg(soort='kat', dec=False):
     """soort: 'blind' (wit, geen namen: Z, symbool, EN, atoommassa), 'kat' (categorieën + trap), 'en' (zelfde, EN in rood + pijlen), 'leeg' (wit, enkel Z en symbool, om in te kleuren)"""
     cw, ch, x0, y0 = 62, 64, 46, 58
     fy0 = y0 + 7 * ch + 26
@@ -41,17 +49,9 @@ def pse_svg(soort='kat'):
         if soort == 'symbolen':
             o = o[:o.rfind(tx(x + 5, y + 13, str(e['Z']), 9.5, GRIJS, 'start', 700))]
             o += tx(x + cw / 2, y + 40, e['s'], 22, INK, w=800); continue
-        if soort in ('zonder', 'blind'):
-            if e['en']: o += tx(x + cw - 5, y + 13, f"{e['en']:.1f}".replace('.', ','), 9.5, GRIJS, 'end', 700)
-            o += tx(x + cw / 2, y + 39, e['s'], 21, INK, w=800)
-            ar = e['ar'] if e['ar'].startswith('(') else e['ar'].replace('.', ',')
-            o += tx(x + cw / 2, y + 57, ar, 9, GRIJS, w=600); continue
         if e['en']: o += tx(x + cw - 5, y + 13, f"{e['en']:.1f}".replace('.', ','), 9.5, ROOD if soort == 'en' else GRIJS, 'end', 700)
-        o += tx(x + cw / 2, y + 34, e['s'], 18, INK, w=800)
-        lang = len(e['naam']) > 10
-        o += tx(x + cw / 2, y + 47, e['naam'], 7.6, INK, w=600, extra=f'textLength="{cw-8}" lengthAdjust="spacingAndGlyphs"' if lang else '')
-        ar = e['ar'] if e['ar'].startswith('(') else e['ar'].replace('.', ',')
-        o += tx(x + cw / 2, y + 58, ar, 8.5, GRIJS, w=600)
+        o += tx(x + cw / 2, y + 39, e['s'], 21, INK, w=800)
+        o += tx(x + cw / 2, y + 57, massa(e, dec), 10, INK, w=600)
     # verwijzing La/Ac naar de f-rijen
     for p, z in ((6, 'lanthaniden'), (7, 'actiniden')):
         x, y = x0 + 2 * cw, y0 + (p - 1) * ch
@@ -64,9 +64,10 @@ def pse_svg(soort='kat'):
             x, y = x0 + (g - 1) * cw, y0 + (p - 1) * ch
             if cel.get((p, g - 1), 'm') == 'm': seg += f'M{x},{y} V{y+ch} '
             if cel.get((p + 1, g)) == 'm': seg += f'M{x},{y+ch} H{x+cw} '
+        seg += f'M{x0+12*cw},{y0+ch} H{x0} '          # trap loopt verder tot onder waterstof
         if soort != 'blind': o += f'<path d="{seg}" stroke="{ROOD}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
         # legende + uitlegvakje in de lege ruimte boven de b-groepen
-        lx, ly = x0 + 2 * cw + 14, y0 + 6
+        lx, ly = x0 + 2 * cw + 14, y0 + ch + 14
         if soort == 'symbolen':
             o += f'<line x1="{lx}" y1="{ly+10}" x2="{lx+22}" y2="{ly+10}" stroke="{ROOD}" stroke-width="4.5"/>' + tx(lx + 30, ly + 15, 'trap: metalen links, niet-metalen rechts', 13, INK, 'start')
             return f'<svg viewBox="0 0 {W} {H}" width="{W}" xmlns="http://www.w3.org/2000/svg">{o}</svg>'
@@ -74,13 +75,12 @@ def pse_svg(soort='kat'):
             for i, (k, n) in enumerate((('m', 'metalen'), ('nm', 'niet-metalen'), ('eg', 'edelgassen'))):
                 o += f'<rect x="{lx}" y="{ly + i*24}" width="22" height="17" rx="3" fill="{KLEUR[k]}" stroke="#64748b"/>' + tx(lx + 30, ly + 13 + i * 24, n, 13, INK, 'start')
             o += f'<line x1="{lx}" y1="{ly+80}" x2="{lx+22}" y2="{ly+80}" stroke="{ROOD}" stroke-width="4.5"/>' + tx(lx + 30, ly + 85, 'trap', 13, INK, 'start')
-        vx, vy = x0 + 7 * cw, y0 + 4
+        vx, vy = x0 + 7 * cw, y0 + ch + 12
         o += f'<rect x="{vx}" y="{vy}" width="{cw*1.6}" height="{ch*1.6}" rx="5" fill="#f8fafc" stroke="#64748b"/>'
         o += tx(vx + 6, vy + 17, 'Z', 12, GRIJS, 'start') + tx(vx + cw * 1.6 - 6, vy + 17, 'EN', 12, ROOD if soort == 'en' else GRIJS, 'end')
-        o += tx(vx + cw * .8, vy + 56, 'symbool', 14, INK) + (tx(vx + cw * .8, vy + 72, 'naam', 11, INK, w=600) if soort not in ('zonder', 'blind') else '') + tx(vx + cw * .8, vy + 92, 'Ar', 12, GRIJS)
+        o += tx(vx + cw * .8, vy + 56, 'symbool', 14, INK) + tx(vx + cw * .8, vy + 90, 'A', 13, INK)
         o += tx(vx + cw * 1.6 + 10, vy + 17, 'atoomnummer · elektronegativiteit', 11, GRIJS, 'start', 600)
-        o += tx(vx + cw * 1.6 + 10, vy + 92, 'relatieve atoommassa', 11, GRIJS, 'start', 600)
-        o += tx(vx + cw * 1.6 + 10, vy + 110, '(…) = radioactief: massagetal', 10, GRIJS, 'start', 600)
+        o += tx(vx + cw * 1.6 + 10, vy + 90, 'atoommassa (1 decimaal)' if dec else 'massagetal (afgerond)', 11, GRIJS, 'start', 600)
     if soort == 'en':
         ya = fy0 + 2 * ch + 26
         o += f'<line x1="{x0}" y1="{ya}" x2="{x0+17*cw}" y2="{ya}" stroke="{ROOD}" stroke-width="3"/><path d="M{x0+17*cw+12},{ya} l-14,-7 v14z" fill="{ROOD}"/>'

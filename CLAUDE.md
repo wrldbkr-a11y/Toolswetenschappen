@@ -84,6 +84,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - 3de jaar: schillen alleen voor de eerste 18 elementen (K max 2, L max 8, M max 8). Notatie 2/8/1. Valentie-elektronen gekleurd.
 - Atoommodellen historisch juist: Rutherford zonder banen (kleine positieve kern, lege ruimte); ellipsbanen horen bij Sommerfeld.
 - PSE: het volledige PSE (alle elementen, liggend op één blad), groepsnummers in Romeinse cijfers bovenaan, periodenummers ernaast. Massagetallen als gehele getallen (neutronen = A − Z). Categorieën: metalen, niet-metalen, edelgassen (geen halfmetalen). Waterstof is een niet-metaal.
+- Vakje in het PSE: symbool, atoomnummer, massagetal en elektronegativiteit; geen naam. 3de jaar: massagetal afgerond op een geheel getal (neutronen = A − Z). Vanaf het 4de jaar: atoommassa met 1 decimaal (molaire massa). De trap loopt door tot onder waterstof.
 - Eén PSE in kleur voor de leerlingen. Voor de leerkracht ook een blind PSE voor toetsen (Z, symbool, EN-waarde, massagetal, Romeinse groepsnummers; geen namen en geen kleuren).
 - In de Word-cursus: geen extra PSE's in de hoofdstukken. Het PSE in kleur en een leeg PSE staan samen op een los blad achteraan (recto verso, begint op een rechterpagina). Apart bestand voor de leerkracht: PSE_3de_jaar (kleur, leeg, blind).
 - Gevarensymbolen: de officiële GHS-pictogrammen, geen zelfgetekende.
