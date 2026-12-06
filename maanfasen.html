@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maanfasen ontdekken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig, helder, leerling-taal; zelfstandig werk voor snelle leerlingen
+   IDEA: een planetariumtafel: bovenaanzicht naast het zicht vanaf de aarde
+   PICTURE: twee grote, levende panelen: sleepbare maan + maan aan de hemel
+   COLOUR and TYPE: nachtpaars #16142a, zonnegeel #ffe08a, koraal #ff6f5e als accent; Lexend
+   LAYOUT: titel, dan de twee panelen naast elkaar (gestapeld op gsm), opdrachten eronder */
+:root{color-scheme:dark;--bg:#16142a;--panel:#211e3b;--line:#3a3660;--ink:#f1eefc;--mute:#b4aed6;--sun:#ffe08a;--acc:#ff6f5e;--ok:#7fdca4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+.top p{color:var(--mute);margin:.5em 0 0;max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.pan{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.pan h2{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.pan svg{width:100%;height:auto;display:block}
+#space{touch-action:none;cursor:grab}
+#space.drag{cursor:grabbing}
+.read{margin-top:10px;display:grid;gap:2px}
+.read b{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}
+.read span{color:var(--mute)}
+.warn{color:var(--acc);font-size:14px;min-height:1.3em}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.main{background:var(--sun);color:#221c05;border-color:var(--sun);font-weight:600}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;user-select:none}
+.tog input{width:20px;height:20px;accent-color:var(--acc)}
+.hint{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <h1>Maanfasen ontdekken</h1>
+  <p>Waarom verandert de vorm van de maan? Sleep de maan rond de aarde en kijk wat je vanaf de aarde ziet.</p>
+
+  <div class="stage">
+    <div class="pan">
+      <h2>Vanuit de ruimte: je kijkt van boven op de noordpool</h2>
+      <svg id="space" viewBox="0 0 400 400" role="img" aria-label="Bovenaanzicht van zon, aarde en maan. Sleep de maan rond de aarde.">
+        <defs>
+          <linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></linearGradient>
+          <radialGradient id="sunG" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd25e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="0" y="0" width="70" height="400" fill="url(#sunG)"/>
+        <g id="rays"></g>
+        <text x="10" y="22" fill="#ffe08a" font-size="13" font-family="Lexend">zonlicht</text>
+        <polygon id="shadow" points="200,166 400,174 400,226 200,234" fill="#000" opacity=".5" style="display:none"/>
+        <text id="shadowLbl" x="300" y="205" fill="#b4aed6" font-size="11" text-anchor="middle" font-family="Lexend" style="display:none">schaduw van de aarde</text>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#3a3660" stroke-width="2" stroke-dasharray="4 6"/>
+        <line id="sight" x1="200" y1="200" x2="200" y2="200" stroke="#ff6f5e" stroke-width="1.5" stroke-dasharray="3 4" style="display:none"/>
+        <circle cx="200" cy="200" r="34" fill="#1d3557"/>
+        <path d="M200 166 A34 34 0 0 0 200 234Z" fill="#3d8bd9"/>
+        <path d="M188 178c8-6 14 2 10 8s-12 4-10-8zm6 26c10-2 12 8 6 12s-12-4-6-12z" fill="#5fbf7a" opacity=".9"/>
+        <circle cx="200" cy="200" r="3" fill="#fff"/>
+        <text x="200" y="252" fill="#b4aed6" font-size="12" text-anchor="middle" font-family="Lexend">aarde</text>
+        <g id="moonTop"></g>
+        <text x="390" y="390" fill="#6f6a96" font-size="11" text-anchor="end" font-family="Lexend">niet op schaal</text>
+      </svg>
+      <div class="hint">Tip: sleep of tik ergens op de baan.</div>
+    </div>
+
+    <div class="pan">
+      <h2>Vanaf de aarde: je kijkt omhoog (België)</h2>
+      <svg id="sky" viewBox="0 0 240 240" role="img" aria-label="De maan zoals je ze vanaf de aarde ziet">
+        <defs>
+          <radialGradient id="skyG" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#2b2752"/><stop offset="1" stop-color="#0f0d20"/></radialGradient>
+          <clipPath id="litClip"><path id="litPath" d=""/></clipPath>
+        </defs>
+        <rect width="240" height="240" rx="14" fill="url(#skyG)"/>
+        <g fill="#fff" opacity=".7"><circle cx="30" cy="40" r="1"/><circle cx="200" cy="30" r="1.2"/><circle cx="210" cy="190" r=".9"/><circle cx="40" cy="200" r="1.1"/><circle cx="120" cy="20" r=".8"/><circle cx="225" cy="110" r=".8"/><circle cx="15" cy="120" r="1"/></g>
+        <circle cx="120" cy="120" r="80" fill="#2a2840"/>
+        <g opacity=".35" fill="#1c1a2e"><ellipse cx="100" cy="95" rx="20" ry="15"/><ellipse cx="140" cy="110" rx="16" ry="20"/><ellipse cx="110" cy="150" rx="14" ry="10"/></g>
+        <g clip-path="url(#litClip)">
+          <circle cx="120" cy="120" r="80" fill="#f2efe4"/>
+          <g fill="#c9c4b4"><ellipse cx="100" cy="95" rx="20" ry="15"/><ellipse cx="140" cy="110" rx="16" ry="20"/><ellipse cx="110" cy="150" rx="14" ry="10"/><circle cx="150" cy="160" r="5"/><circle cx="80" cy="130" r="4"/></g>
+        </g>
+        <circle id="redMoon" cx="120" cy="120" r="80" fill="#8a2f1c" opacity="0"/>
+      </svg>
+      <div class="read" aria-live="polite">
+        <b id="pName">Wassende sikkel</b>
+        <span id="pInfo">Verlicht: 17% · dag 3 van 29,5</span>
+        <span class="warn" id="pWarn"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ctl">
+    <button class="btn main" id="play">▶ Speel één baan</button>
+    <label class="tog"><input type="checkbox" id="tShadow"> Schaduw van de aarde</label>
+    <label class="tog"><input type="checkbox" id="tHalf"> Helft naar de aarde</label>
+  </div>
+</header>
+
+<style>
+.tasks h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 56px;position:relative}
+.step::before{content:attr(data-n);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mute)}
+.step.done{border-color:var(--ok)}
+.step.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#10301d}
+.step p{margin:0}
+.step .why{display:none;margin-top:8px;color:var(--ok)}
+.step.done .why{display:block}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opt.good{border-color:var(--ok);background:#1f3b2c}
+.opt.show{color:var(--mute);font-style:italic}
+.opt.bad{border-color:var(--acc);background:#3d1f22}
+.fb{font-size:14px;margin-top:6px;color:var(--mute);min-height:1.2em}
+#score{font-weight:600;color:var(--sun)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tasks">
+  <div class="grid2">
+    <div>
+      <h2>Opdrachten</h2>
+      <ol class="steps">
+        <li class="step" id="s1" data-n="1"><p>Sleep de maan tot je een <b>volle maan</b> ziet. Waar staat de maan dan: aan de kant van de zon of aan de andere kant?</p><p class="why">Juist! Bij volle maan staat de aarde tussen de zon en de maan. We zien de hele verlichte helft.</p></li>
+        <li class="step" id="s2" data-n="2"><p>Zet <b>Schaduw van de aarde</b> aan. Maak dan een <b>sikkel</b>. Raakt de schaduw de maan?</p><p class="why">Nee! De schaduw van de aarde maakt de maanfasen dus niet.</p></li>
+        <li class="step" id="s3" data-n="3"><p>Zet <b>Helft naar de aarde</b> aan. Speel dan één volledige baan af. Kijk naar de rode lijn en de verlichte helft.</p><p class="why">De zon verlicht altijd de helft van de maan. Wij zien elke dag een ander stuk van die verlichte helft.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Test jezelf <span id="score"></span></h2>
+      <div id="quiz"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.notes details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.notes summary{cursor:pointer;font-weight:600;min-height:32px}
+.notes ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+</style>
+<section class="band notes">
+  <details>
+    <summary>Goed om te weten</summary>
+    <ul>
+      <li>De afmetingen en afstanden zijn niet op schaal. In werkelijkheid staat de maan veel verder.</li>
+      <li>Het zicht vanaf de aarde geldt voor het noordelijk halfrond (zoals België). Op het zuidelijk halfrond is de maan gespiegeld.</li>
+      <li>De baan van de maan ligt ongeveer 5° schuin. Daarom gaat de maan bij volle maan meestal boven of onder de schaduw door. Alleen soms is er een maansverduistering.</li>
+      <li>Een volledige cyclus (van nieuwe maan tot nieuwe maan) duurt ongeveer 29,5 dagen.</li>
+    </ul>
+  </details>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TAU=Math.PI*2, CX=200, CY=200, RO=140, RM=14;
+const names=['Nieuwe maan','Wassende sikkel','Eerste kwartier','Wassende maan','Volle maan','Afnemende maan','Laatste kwartier','Afnemende sikkel'];
+let e=0.85, playing=false, playAcc=0, last=0;
+const done={s1:false,s2:false,s3:false};
+
+$('rays').innerHTML=[40,95,150,250,305,360].map(y=>`<rect x="0" y="${y-1}" width="150" height="2" fill="url(#ray)"/><path d="M148 ${y-5} l8 5 -8 5z" fill="#ffe08a" opacity=".55"/>`).join('');
+
+const norm=a=>((a%TAU)+TAU)%TAU;
+const phaseIdx=()=>Math.round(e/(TAU/8))%8;
+
+function litD(cx,cy,R){
+  const c=Math.cos(e), rx=Math.max(Math.abs(c)*R,0.01), sw=c>0?0:1;
+  return `M${cx} ${cy-R} A${R} ${R} 0 0 1 ${cx} ${cy+R} A${rx} ${R} 0 0 ${sw} ${cx} ${cy-R}Z`;
+}
+
+function inShadow(mx,my){return mx>CX && Math.abs(my-CY)<34+RM*0.6}
+
+function render(){
+  const th=Math.PI+e, mx=CX+RO*Math.cos(th), my=CY-RO*Math.sin(th);
+  const half=$('tHalf').checked, sh=$('tShadow').checked;
+  let g=`<circle cx="${mx}" cy="${my}" r="26" fill="transparent"/>`;
+  g+=`<circle cx="${mx}" cy="${my}" r="${RM}" fill="#3a3756"/>`;
+  g+=`<path d="M${mx} ${my-RM} A${RM} ${RM} 0 0 0 ${mx} ${my+RM}Z" fill="#f2efe4"/>`;
+  if(half){
+    const f=Math.atan2(CY-my,CX-mx), a1=f-Math.PI/2, a2=f+Math.PI/2;
+    const r=RM+3;
+    g+=`<path d="M${mx+r*Math.cos(a1)} ${my+r*Math.sin(a1)} A${r} ${r} 0 0 1 ${mx+r*Math.cos(a2)} ${my+r*Math.sin(a2)}" fill="none" stroke="#ff6f5e" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  g+=`<circle cx="${mx}" cy="${my}" r="${RM+7}" fill="none" stroke="#ff6f5e" stroke-opacity=".35" stroke-width="1.5"/>`;
+  $('moonTop').innerHTML=g;
+  const s=$('sight'); s.style.display=half?'':'none'; s.setAttribute('x2',mx); s.setAttribute('y2',my);
+  $('shadow').style.display=sh?'':'none'; $('shadowLbl').style.display=sh?'':'none';
+
+  const p=$('litPath'); p.setAttribute('d',litD(120,120,80));
+  p.setAttribute('transform', e>Math.PI ? 'translate(240,0) scale(-1,1)' : '');
+  const k=(1-Math.cos(e))/2, idx=phaseIdx();
+  $('pName').textContent=names[idx];
+  const day=(e/TAU*29.5).toFixed(1).replace('.',',');
+  $('pInfo').textContent=`Verlicht: ${Math.round(k*100)}% · dag ${day} van 29,5`;
+  const ecl=sh && inShadow(mx,my);
+  $('redMoon').setAttribute('opacity', ecl?0.55:0);
+  $('pWarn').textContent= ecl ? 'De maan staat in de schaduw: een maansverduistering. Dat gebeurt maar zelden (lees "Goed om te weten").' : '';
+  check(idx);
+}
+
+function finish(id){ if(done[id]) return; done[id]=true; $(id).classList.add('done'); }
+function check(idx){
+  if(idx===4) finish('s1');
+  if($('tShadow').checked && (idx===1||idx===7)) finish('s2');
+}
+
+function setFromPointer(ev){
+  const svg=$('space'), pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+  const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+  e=norm(Math.atan2(-(q.y-CY),q.x-CX)-Math.PI);
+  render();
+}
+const sp=$('space');
+sp.addEventListener('pointerdown',ev=>{ if(playing) stop(); sp.setPointerCapture(ev.pointerId); sp.classList.add('drag'); setFromPointer(ev); });
+sp.addEventListener('pointermove',ev=>{ if(sp.classList.contains('drag')) setFromPointer(ev); });
+const up=()=>sp.classList.remove('drag');
+sp.addEventListener('pointerup',up); sp.addEventListener('pointercancel',up);
+
+function stop(){ playing=false; $('play').textContent='▶ Speel één baan'; }
+function frame(t){
+  if(!playing) return;
+  const dt=Math.min((t-last)/1000,0.05); last=t;
+  const d=dt*TAU/12; e=norm(e+d); playAcc+=d;
+  if(playAcc>=TAU){ stop(); if($('tHalf').checked) finish('s3'); }
+  render();
+  if(playing) requestAnimationFrame(frame);
+}
+$('play').addEventListener('click',()=>{
+  if(playing){ stop(); return; }
+  playing=true; playAcc=0; last=performance.now(); $('play').textContent='❚❚ Pauze';
+  requestAnimationFrame(frame);
+});
+$('tShadow').addEventListener('change',render);
+$('tHalf').addEventListener('change',()=>{ playAcc=0; render(); });
+
+const Q=[
+  {q:'Waarom zien we maanfasen?',o:['De schaduw van de aarde valt op de maan.','We zien telkens een ander deel van de verlichte helft.','De maan geeft soms minder licht.','Wolken bedekken een deel van de maan.'],a:1,f:'De zon verlicht altijd de helft. Wij zien een wisselend stuk daarvan.'},
+  {q:'Hoeveel van de maan zie je verlicht bij eerste kwartier?',o:['25%','50%','75%','100%'],a:1,f:'Je ziet de helft verlicht. "Kwartier" betekent: een kwart van de baan.'},
+  {q:'In België zie je een sikkel die rechts verlicht is. Is de maan wassend of afnemend?',o:['Wassend: ze wordt groter.','Afnemend: ze wordt kleiner.'],a:0,f:'Rechts verlicht = wassend (op het noordelijk halfrond).'},
+  {q:'Hoe lang duurt het van nieuwe maan tot nieuwe maan?',o:['Ongeveer 7 dagen','Ongeveer 29,5 dagen','365 dagen','24 uur'],a:1,f:'Ongeveer 29,5 dagen: ongeveer een maand.'}
+];
+const ans=[], shown=[];
+function drawQuiz(){
+  $('quiz').innerHTML=Q.map((x,i)=>`<div class="q"><p>${i+1}. ${x.q}</p>${shown[i]||ans[i]!==undefined?`<div class="opts">${x.o.map((o,j)=>{
+    let c=''; if(ans[i]!==undefined){ if(j===x.a) c='good'; else if(j===ans[i]) c='bad'; }
+    return `<button class="opt ${c}" data-q="${i}" data-o="${j}">${o}</button>`;}).join('')}</div>`:`<button class="opt show" data-show="${i}">Denk eerst zelf na. Klik dan om de keuzes te zien.</button>`}<div class="fb">${ans[i]!==undefined?(ans[i]===x.a?'Juist! ':'Niet juist. ')+x.f:''}</div></div>`).join('');
+  const n=ans.filter((v,i)=>v===Q[i].a).length, m=ans.filter(v=>v!==undefined).length;
+  $('score').textContent=m?`${n}/${Q.length}`:'';
+}
+$('quiz').addEventListener('click',ev=>{
+  const b=ev.target.closest('.opt'); if(!b) return;
+  if(b.dataset.show!==undefined){ shown[+b.dataset.show]=true; drawQuiz(); return; }
+  const i=+b.dataset.q; if(ans[i]!==undefined) return;
+  ans[i]=+b.dataset.o; drawQuiz();
+});
+drawQuiz();
+render();
+}
+</script>
+</body>
+</html>
