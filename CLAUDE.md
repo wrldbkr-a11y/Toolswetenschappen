@@ -56,7 +56,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Labo-materiaal herkenbaar (maatcilinder met gesloten bodem, pipet met een punt). Voorwerpen echt (een potlood met de punt exact in het punt).
 - Vectoren met een dunne lijn. Meerdere krachten op één voorwerp dicht bij elkaar rond de werklijn.
 - Resulterende kracht: de componenten zijn getekend, de leerling tekent F_r (niet in 3ASO).
-- Tekenoefening met krachten: schaal in cm (1 cm ≙ … N), geen ruitjes, met een schaallijn van 1 cm in elke tekening. In Word staan die tekeningen op ware grootte (afdrukken op 100 %). Een kracht is minstens 1,5 à 2 cm lang. 3ASO vooral ronde lengtes; 3NW, 4NW en 5Wet ook lengtes als 2,7 cm. Optica-constructies houden hun ruitjes; de tools op het scherm werken met hokjes.
+- Tekenoefening met krachten: schaal in cm (1 cm ≙ … N), geen ruitjes, met een schaallijn van 1 cm in elke tekening. In Word staan die tekeningen op ware grootte (afdrukken op 100 %). Een kracht is 1,5 tot 7 cm lang (zo lang als de tekening toelaat, de tekening zelf wordt niet groter). Alleen ronde schalen: 1, 2, 2,5, 3, 4 of 5 keer een macht van 10 (10 N, 25 N, 50 N …), nooit 14 N of 15 N. 3ASO vooral ronde lengtes; 3NW, 4NW en 5Wet ook lengtes als 2,7 cm. Optica-constructies houden hun ruitjes; de tools op het scherm werken met hokjes.
 - x(t) in 3ASO: rechte stukken met knikken.
 - Wat leerlingen zelf moeten kunnen tekenen, oefenen ze zelf: geef enkel de basis (bv. de weg bij een fata morgana) en genoeg plaats.
 - Warmte: drie kleine horizontale golflijntjes (geen pijl, geen wifi-boogjes).
