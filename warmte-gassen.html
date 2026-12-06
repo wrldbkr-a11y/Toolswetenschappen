@@ -271,7 +271,7 @@ footer a{color:inherit;}
       <div class="ctrl"><label for="g1v">Volume V <span id="g1vv"></span></label><input type="range" id="g1v" min="0.5" max="3" step="0.1" value="2"></div>
       <div class="formule">p₁ · V₁ = p₂ · V₂</div>
       <div class="readout" id="r_g1"></div>
-      <div class="note" data-vak="ken">p en V zijn <strong>omgekeerd evenredig</strong>: halveer je het volume, dan verdubbelt de druk. De grafiek is een hyperbool.</div>
+      <div class="note" data-vak="ken">Zet eerst meetpunten. Welk verband zie je? p en V zijn <strong>omgekeerd evenredig</strong>: halveer je het volume, dan verdubbelt de druk. De grafiek is een hyperbool.</div>
     </div>
   </div>
 </section>
@@ -576,14 +576,30 @@ function cilinder(svgId, ps, Vrel, T, druk, vast){ // Vrel 0..1 lengte, T in K
   o += txt(x0, 30, druk, {s: 15, w: 700});
   $(svgId).innerHTML = o;
 }
+(function(){ // meetpunten: eerst de punten, pas daarna de grafiek
+  window.MEET = {};
+  window.meetpunt = (id, x, y, xmin, xmax) => {
+    const m = MEET[id] || (MEET[id] = {pts: new Map(), toon: false});
+    m.pts.set(x.toFixed(2), [x, y]);
+    const xs = [...m.pts.values()].map(p => p[0]);
+    if (m.pts.size >= 5 && Math.max(...xs) - Math.min(...xs) >= 0.4 * (xmax - xmin)) m.toon = true;
+    return m;
+  };
+  window.puntenSvg = (m, g, kleur) => [...m.pts.values()].map(([x, y]) => `<circle cx="${g.X(x)}" cy="${g.Y(y)}" r="4.5" fill="#fff" stroke="${kleur}" stroke-width="2.5"/>`).join('');
+  window.meetHint = m => m.toon ? '' : `<text x="330" y="40" font-size="14" text-anchor="middle" fill="#64748b" font-family="inherit">Verschuif de schuifknop: elke stand zet een meetpunt. (${m.pts.size} punten)</text>`;
+  window.wisKnop = (sectie, id) => { const b = document.createElement('button'); b.className = 'knop licht'; b.textContent = 'Wis de punten';
+    b.style.marginTop = '8px'; b.onclick = () => { delete MEET[id]; }; document.querySelector('#' + sectie + ' .controls').appendChild(b); };
+  ['g1', 'g2', 'g3'].forEach(k => wisKnop(k, k));
+})();
 (function(){ // Boyle
   const ps = deeltjes(30, {x: 60, y: 50, w: 300, h: 150}), p1 = 100, V1 = 2;
   function teken(){
     const V = +$('g1v').value, p = p1 * V1 / V; $('g1vv').textContent = fmt(V, 1) + ' L';
     cilinder('s_g1', ps, (V - 0.5) / 2.5, 293, 'p = ' + fmt(p, 0) + ' kPa · V = ' + fmt(V, 1) + ' L · T = 20 °C (constant)');
     const g = grafiek(null, {w: 640, h: 260, x0: 60, y0: 230, xmax: 3, ymax: 420, xlab: 'V (L)', ylab: 'p (kPa)', xt: [0, 0.5, 1, 1.5, 2, 2.5, 3], yt: [100, 200, 300, 400]});
+    const m = meetpunt('g1', V, p, 0.5, 3);
     let pts = []; for (let v = 0.48; v <= 3; v += 0.02) pts.push(g.X(v) + ',' + g.Y(p1 * V1 / v));
-    $('gr_g1').innerHTML = g.s + `<polyline points="${pts.join(' ')}" fill="none" stroke="${C.f}" stroke-width="3"/><circle cx="${g.X(V)}" cy="${g.Y(p)}" r="6" fill="${C.f}"/>`;
+    $('gr_g1').innerHTML = g.s + (m.toon ? `<polyline points="${pts.join(' ')}" fill="none" stroke="${C.f}" stroke-width="3" opacity=".85"/>` : '') + puntenSvg(m, g, C.f) + meetHint(m) + `<circle cx="${g.X(V)}" cy="${g.Y(p)}" r="6" fill="${C.f}"/>`;
     $('r_g1').innerHTML = `p · V = ${fmt(p, 0)} kPa · ${fmt(V, 1)} L = <b>${fmt(p * V, 0)} kPa·L</b><br>(blijft gelijk)`;
   }
   function lus(){ if (isOn('g1')) teken(); requestAnimationFrame(lus); } lus();
@@ -594,7 +610,8 @@ function cilinder(svgId, ps, Vrel, T, druk, vast){ // Vrel 0..1 lengte, T in K
     const t = +$('g2t').value, T = t + 273, p = p1 * T / T1; $('g2tv').textContent = t + ' °C';
     cilinder('s_g2', ps, 0.6, T, 'p = ' + fmt(p, 0) + ' kPa · V constant · T = ' + T + ' K', true);
     const g = grafiek(null, {w: 640, h: 260, x0: 60, y0: 230, xmax: 600, ymax: 200, xlab: 'T (K)', ylab: 'p (kPa)', xt: [0, 100, 200, 273, 400, 500, 600], yt: [50, 100, 150, 200]});
-    $('gr_g2').innerHTML = g.s + `<line x1="${g.X(0)}" y1="${g.Y(0)}" x2="${g.X(173)}" y2="${g.Y(p1 * 173 / T1)}" stroke="${C.f}" stroke-width="2" stroke-dasharray="5 5"/><line x1="${g.X(173)}" y1="${g.Y(p1 * 173 / T1)}" x2="${g.X(573)}" y2="${g.Y(p1 * 573 / T1)}" stroke="${C.f}" stroke-width="3"/><circle cx="${g.X(T)}" cy="${g.Y(p)}" r="6" fill="${C.f}"/>`;
+    const m = meetpunt('g2', T, p, 173, 573);
+    $('gr_g2').innerHTML = g.s + (m.toon ? `<line x1="${g.X(0)}" y1="${g.Y(0)}" x2="${g.X(173)}" y2="${g.Y(p1 * 173 / T1)}" stroke="${C.f}" stroke-width="2" stroke-dasharray="5 5"/><line x1="${g.X(173)}" y1="${g.Y(p1 * 173 / T1)}" x2="${g.X(573)}" y2="${g.Y(p1 * 573 / T1)}" stroke="${C.f}" stroke-width="3"/>` : '') + puntenSvg(m, g, C.f) + meetHint(m) + `<circle cx="${g.X(T)}" cy="${g.Y(p)}" r="6" fill="${C.f}"/>`;
     $('r_g2').innerHTML = `T = t + 273 = <b>${T} K</b><br>p / T = ${fmt(p, 0)} / ${T} = <b>${fmt(p / T, 3)} kPa/K</b> (blijft gelijk)`;
   }
   function lus(){ if (isOn('g2')) teken(); requestAnimationFrame(lus); } lus();
@@ -605,7 +622,8 @@ function cilinder(svgId, ps, Vrel, T, druk, vast){ // Vrel 0..1 lengte, T in K
     const t = +$('g3t').value, T = t + 273, V = V1 * T / T1; $('g3tv').textContent = t + ' °C';
     cilinder('s_g3', ps, (V - 0.5) / 2.5, T, 'p = 100 kPa (constant) · V = ' + fmt(V, 2) + ' L · T = ' + T + ' K');
     const g = grafiek(null, {w: 640, h: 260, x0: 60, y0: 230, xmax: 600, ymax: 4, xlab: 'T (K)', ylab: 'V (L)', xt: [0, 100, 200, 273, 400, 500, 600], yt: [1, 2, 3, 4]});
-    $('gr_g3').innerHTML = g.s + `<line x1="${g.X(0)}" y1="${g.Y(0)}" x2="${g.X(173)}" y2="${g.Y(V1 * 173 / T1)}" stroke="${C.f}" stroke-width="2" stroke-dasharray="5 5"/><line x1="${g.X(173)}" y1="${g.Y(V1 * 173 / T1)}" x2="${g.X(573)}" y2="${g.Y(V1 * 573 / T1)}" stroke="${C.f}" stroke-width="3"/><circle cx="${g.X(T)}" cy="${g.Y(V)}" r="6" fill="${C.f}"/>`;
+    const m = meetpunt('g3', T, V, 173, 573);
+    $('gr_g3').innerHTML = g.s + (m.toon ? `<line x1="${g.X(0)}" y1="${g.Y(0)}" x2="${g.X(173)}" y2="${g.Y(V1 * 173 / T1)}" stroke="${C.f}" stroke-width="2" stroke-dasharray="5 5"/><line x1="${g.X(173)}" y1="${g.Y(V1 * 173 / T1)}" x2="${g.X(573)}" y2="${g.Y(V1 * 573 / T1)}" stroke="${C.f}" stroke-width="3"/>` : '') + puntenSvg(m, g, C.f) + meetHint(m) + `<circle cx="${g.X(T)}" cy="${g.Y(V)}" r="6" fill="${C.f}"/>`;
     $('r_g3').innerHTML = `T = <b>${T} K</b><br>V / T = ${fmt(V, 2)} / ${T} = <b>${fmt(V / T * 1000, 2)} · 10⁻³ L/K</b> (blijft gelijk)`;
   }
   function lus(){ if (isOn('g3')) teken(); requestAnimationFrame(lus); } lus();
