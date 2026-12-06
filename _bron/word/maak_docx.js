@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation } = require('docx');
+  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation, SectionType } = require('docx');
 
 /* naam van elke tool zoals op de tegel van Leerplek wetenschappen (uit index.html) */
 const TOOLNAAM = (() => { const m = {}; try {
@@ -372,6 +372,13 @@ if (META.jaar && !process.env.EDI) {
   });
 }
 
+// PSE als los blad achteraan (recto: in kleur, verso: leeg), begint op een rechterpagina
+if (META.pse) {
+  const blad = (f, titel) => [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [new TextRun({ text: titel, font: SANS, bold: true, size: 28, color: '1D2A36' })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, children: [new ImageRun({ type: 'png', data: fs.readFileSync(f), transformation: { width: 980, height: 560 } })] })];
+  kids.push({ __pse: [...blad(META.pse[0], 'Periodiek systeem van de elementen'), new Paragraph({ children: [new PageBreak()] }), ...blad(META.pse[1], 'Periodiek systeem van de elementen · leeg')] });
+}
+
 const nummer = (ref, fmt, text) => ({ reference: ref, levels: [{ level: 0, format: fmt, text, alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 320 } }, run: fmt === LevelFormat.BULLET ? { font: 'Segoe UI Symbol' } : {} } }] });
 const doc = new Document({
   creator: META.maker, title: META.titel,
@@ -404,13 +411,19 @@ function secties() {
       if (huidig.length) uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig });
       kopNu = k.__sectie.kop; huidig = []; continue;
     }
+    if (k && k.__pse) {
+      uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
+      const leeg = { default: new Header({ children: [new Paragraph('')] }) }, leegV = { default: new Footer({ children: [new Paragraph('')] }) };
+      uit.push({ properties: { ...liggend, type: SectionType.ODD_PAGE }, headers: leeg, footers: leegV, children: k.__pse });
+      huidig = []; continue;
+    }
     if (k && k.__liggend) {
       uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
       uit.push({ properties: liggend, headers: kopT(), footers: voet(), children: k.__liggend });
       huidig = [];
     } else huidig.push(k);
   }
-  uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
+  if (huidig.length || !kids.length || !kids[kids.length - 1].__pse) uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig.length ? huidig : [new Paragraph('')] });
   return uit;
 }
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(UIT, b); console.log('ok', UIT); });

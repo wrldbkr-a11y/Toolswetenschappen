@@ -85,6 +85,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Atoommodellen historisch juist: Rutherford zonder banen (kleine positieve kern, lege ruimte); ellipsbanen horen bij Sommerfeld.
 - PSE: het volledige PSE (alle elementen, liggend op één blad), groepsnummers in Romeinse cijfers bovenaan, periodenummers ernaast. Massagetallen als gehele getallen (neutronen = A − Z). Categorieën: metalen, niet-metalen, edelgassen (geen halfmetalen). Waterstof is een niet-metaal.
 - Eén PSE in kleur voor de leerlingen. Voor de leerkracht ook een blind PSE voor toetsen (Z, symbool, EN-waarde, massagetal, Romeinse groepsnummers; geen namen en geen kleuren).
+- In de Word-cursus: geen extra PSE's in de hoofdstukken. Het PSE in kleur en een leeg PSE staan samen op een los blad achteraan (recto verso, begint op een rechterpagina). Apart bestand voor de leerkracht: PSE_3de_jaar (kleur, leeg, blind).
 - Gevarensymbolen: de officiële GHS-pictogrammen, geen zelfgetekende.
 - Stofklassen: "ternaire zuren" en "ternaire zouten" (niet oxozuren). Vaste mengsels: "grof mengsel". Uitdampen in een "bekerglas" (geen verdampschaal).
 - Ionbinding in een tabel: de ionverhouding als twee aparte getallen, onder elk element. Leerlingen typen het aantal protonen zelf.

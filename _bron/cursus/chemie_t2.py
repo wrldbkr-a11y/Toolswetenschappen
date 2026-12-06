@@ -274,10 +274,7 @@ a3_2 = f'''{kader('Groep en periode', '<ul><li>Een <b>groep</b> is een <b>kolom<
 {tool('chemie-pse.html#lesC', 'Bekijk de proef met de alkalimetalen in de tool')}
 {denk('denk_1', 'Chloor wordt gebruikt om zwembadwater te ontsmetten. Waarom verwacht je dat broom ook ontsmet?', [
   ('PSE', 'Chloor en broom staan allebei in groep VIIa (halogenen).'), ('Valentie-elektronen', 'Ze hebben allebei 7 valentie-elektronen.')], 'Zelfde groep → zelfde chemische eigenschappen: broom reageert zoals chloor.')}'''
-a3_4 = f'''<div class="edi"><div class="kop">Voor de leerkracht: twee PSE's om af te drukken (niet in de cursus van de leerlingen)</div>
-<ul><li><b>In kleur</b>: met namen, metalen, niet-metalen en edelgassen in kleur.</li><li><b>Blind</b>: zonder namen en zonder kleuren, met atoomnummer, symbool, EN-waarde en atoommassa. Voor toetsen en proefwerken.</li></ul>
-{figuur_liggend(pse_svg('kat'), 'PSE in kleur.')}
-{figuur_liggend(pse_svg('blind'), 'Blind PSE: zonder namen en kleuren.')}</div>'''
+a3_4 = ''   # kleur- en leeg PSE staan als los blad achteraan de Word-cursus; apart bestand: _bron/word/pse_bijlage.py
 a3_3 = f'''{kader('Definitie', '<p>De <b>elektronegativiteit (EN)</b> is een maat voor hoe sterk een atoom elektronen naar zich toe trekt.</p>')}
 {ttabel(['', 'Hoge EN', 'Lage EN'], [['Wat betekent het?', 'het atoom trekt elektronen <b>sterk</b> aan en <b>neemt</b> gemakkelijk elektronen <b>op</b>', 'het atoom trekt elektronen <b>zwak</b> aan en <b>geeft</b> gemakkelijk elektronen <b>af</b>'],
   ['Welke elementen?', 'niet-metalen, rechtsboven; fluor heeft de hoogste waarde: 4,0', 'metalen, linksonder; cesium en francium: 0,7']])}
@@ -291,7 +288,7 @@ a3_3 = f'''{kader('Definitie', '<p>De <b>elektronegativiteit (EN)</b> is een maa
   ('Natrium', 'Lage EN (0,9): het geeft 1 elektron af en houdt 2/8 over, zoals neon.'), ('Chloor', 'Hoge EN (3,0): het neemt 1 elektron op en krijgt 2/8/8, zoals argon.')],
   'Natrium geeft een elektron af, chloor neemt er een op.')}{a3_4}'''
 
-a3_oef = f'''{oef('opl_1', 1, 'Categorieën kleuren', 'Kleur in het PSE de <b>metalen</b> blauw, de <b>niet-metalen</b> groen en de <b>edelgassen</b> geel. Teken de trap.' + figuur_liggend(pse_svg('leeg'), ''), [
+a3_oef = f'''{oef('opl_1', 1, 'Categorieën kleuren', 'Kleur in het <b>lege PSE</b> (het laatste blad van je cursus) de <b>metalen</b> blauw, de <b>niet-metalen</b> groen en de <b>edelgassen</b> geel. Teken de trap.', [
   ('Metalen', 'links van de trap (behalve H), ook alle b-groepen, lanthaniden en actiniden'), ('Niet-metalen', 'rechts van de trap, en H'), ('Edelgassen', 'groep VIIIa')], 'Waterstof staat links, maar is een niet-metaal.').replace('<div class="besluit">', oplfig(pse_svg('kat')) + '<div class="besluit">', 1)}
 {oef('opl_2', 2, 'Metaal, niet-metaal of edelgas?', '<ol class="deelvragen" type="a"><li>kalium</li><li>zwavel</li><li>argon</li><li>aluminium</li><li>waterstof</li><li>broom</li></ol>', [
   ('a', 'metaal'), ('b', 'niet-metaal'), ('c', 'edelgas'), ('d', 'metaal'), ('e', 'niet-metaal'), ('f', 'niet-metaal')], 'Kijk waar het element staat ten opzichte van de trap.')}

@@ -49,6 +49,7 @@ def bouw(o):
     for edi in (False, True):
         naam = f'Cursus_{vak}_{kort}_volledig_jaar{"_leerkracht" if edi else ""}.docx'
         meta = dict(boven=f'{vak.upper()} {kort}' + (' · LEERKRACHT' if edi else ''), titel=vak, sub=sub, maker=maker, jaar=jf, geenBijlage=True,
+                    **({'pse': [BD + 'pse_kleur.png', BD + 'pse_leeg.png']} if o['id'] == 'chemie-3aso' else {}),
                     intro=INTRO if not edi else 'Leerkrachtenversie: per deel staan wisbordvragen met het antwoord en de typische fout.')
         env = dict(os.environ, **({'EDI': '1'} if edi else {}))
         subprocess.run(['node', 'extract.js', *paginas], cwd=WD, env=env, check=True, stdout=subprocess.DEVNULL)
