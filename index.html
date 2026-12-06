@@ -116,7 +116,7 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
   <div id="lijst"></div>
   <footer>
     Met ⤓ download je een tool: dan werkt hij ook zonder internet. Een gedownloade tool bewaart je gegevens apart van de online versie. Kies dus één versie en blijf die gebruiken.
-    <p class="credit">Gemaakt door de vakgroep wetenschappen <a href="https://claude.ai/artifact/SE27wAdfijNd5vtt4BtnWS" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;cursor:default">·</a> Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></p>
+    <p class="credit">Gemaakt door de vakgroep wetenschappen <a id="jaarplan" href="https://claude.ai/artifact/SE27wAdfijNd5vtt4BtnWS" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;cursor:default">·</a> Maria Assumpta Lyceum · ontwikkeld met hulp van AI · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.nl">CC BY-NC-SA 4.0</a></p>
   </footer>
 </main>
 
@@ -617,6 +617,9 @@ document.getElementById("lijst").addEventListener("toggle", e => {
   try { const o = new Set(JSON.parse(localStorage.getItem("jaren-open") || "[]")); d.open ? o.add(d.dataset.sleutel) : o.delete(d.dataset.sleutel); localStorage.setItem("jaren-open", JSON.stringify([...o])); } catch(err) {}
 }, true);
 toon(location.hash.slice(1));
+// Jaarplan: vanaf 20 juni 2027 wijst het puntje naar het jaarplan 2027-2028
+(() => { const a = document.getElementById("jaarplan");
+  if (a && new Date() >= new Date(2027, 5, 20)) a.href = "https://claude.ai/artifact/A3SZpzjke7SJ7tsTDDAcEo"; })();
 </script>
 </body>
 </html>
