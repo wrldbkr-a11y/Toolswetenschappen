@@ -33,7 +33,7 @@ def taps(c, w0, w1, n=30):
     pp = L + Rr[::-1]
     return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pp) + 'Z', pts
 WORTELS = [  # (bezier, breedte begin, breedte einde)
-    (((X, 700), (X+2, 780), (X-6, 880), (X-2, 975)), 36, 6),
+    (((X, 700), (X+2, 780), (X-6, 880), (X-2, 975)), 58, 6),
     (((X-8, 745), (X-50, 770), (X-95, 815), (X-140, 890)), 16, 4),
     (((X+8, 770), (X+55, 795), (X+100, 840), (X+132, 912)), 15, 4),
     (((X-5, 850), (X-35, 875), (X-60, 910), (X-78, 960)), 11, 3),
@@ -50,13 +50,13 @@ for pts, w0 in wortel_pts:
         (x, y), (x2, y2) = pts[i], pts[i+1]; l = math.hypot(x2-x, y2-y) or 1; nx, ny = -(y2-y)/l, (x2-x)/l
         for z in (-1, 1): o.append(f'<path d="M{x:.1f},{y:.1f} l{nx*z*9:.1f},{ny*z*9 + 3:.1f}" stroke="#8d7644" stroke-width="1"/>')
 # stengel
-o.append(f'<path d="M{X-18},702 C{X-17},500 {X-15},300 {X-9},95 Q{X},78 {X+9},95 C{X+15},300 {X+17},500 {X+18},702" fill="#a8d17a" stroke="{LIJN}" stroke-width="2.5"/>')
+o.append(f'<path d="M{X-30},702 C{X-29},500 {X-26},300 {X-20},95 Q{X},70 {X+20},95 C{X+26},300 {X+29},500 {X+30},702" fill="#a8d17a" stroke="{LIJN}" stroke-width="2.5"/>')
 
 # bladeren: (aanhechting y, kant, lengte, hoek)
 bladeren = [(300, -1, 230, -16), (450, 1, 240, -12), (170, 1, 190, -26), (120, -1, 150, -32)]
 def blad(y, k, L, hoek):
     import math
-    a = math.radians(hoek); bx, by = X + k*14, y
+    a = math.radians(hoek); bx, by = X + k*24, y
     ex, ey = bx + k*L*math.cos(a), by + L*math.sin(a)
     mx, my = (bx+ex)/2, (by+ey)/2; nx, ny = -math.sin(a)*k, math.cos(a)
     b = L*0.26
@@ -68,37 +68,34 @@ for y, k, L, hoek in bladeren:
     vorm, g = blad(y, k, L, hoek); geo.append((y, k, L, g, vorm))
     o.append(f'<path d="{vorm}" fill="#5fb04a" stroke="{LIJN}" stroke-width="2.5"/>')
 
-# vaten: rood en blauw naast elkaar (rood naar binnen, blauw naar buiten), doorlopend van wortel tot blad
-def paar(d_rood, d_blauw, w=4.2):
-    o.append(f'<path d="{d_rood}" fill="none" stroke="{ROOD}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
-    o.append(f'<path d="{d_blauw}" fill="none" stroke="{BLAUW}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
-import math
+# vaten: per kant van de stengel een zeefvat (buiten, blauw) en een houtvat (binnen, rood).
+# In het blad ligt het houtvat boven en het zeefvat onder. Dikke, aparte lijnen.
+VW = 5
 for i, (y, k, L, (bx, by, ex, ey, nx, ny, a), vorm) in enumerate(geo):
     o.append(f'<clipPath id="bl{i}"><path d="{vorm}"/></clipPath>')
-    off = 3.5
     tip = (bx + (ex-bx)*0.9, by + (ey-by)*0.9)
-    for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
-        sx = X + sgn*k*5   # plaats in de stengel
-        px, py = nx*off*sgn, ny*off*sgn
-        d = (f'M{sx:.1f},700 L{sx:.1f},{y+28} Q{sx:.1f},{y+4} {bx + px:.1f},{by + py:.1f} '
+    for kleur, xs, off in [(BLAUW, X + k*16, 5.5), (ROOD, X + k*7, -5.5)]:
+        px, py = nx*off, ny*off
+        d = (f'M{xs:.1f},700 L{xs:.1f},{y+40} C{xs:.1f},{y+14} {bx - k*6 + px:.1f},{by + py:.1f} {bx + px:.1f},{by + py:.1f} '
              f'L{tip[0] + px:.1f},{tip[1] + py:.1f}')
-        o.append(f'<path d="{d}" fill="none" stroke="{kleur}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>')
-    # zijnerven (dun, rood en blauw dicht bij elkaar)
-    for t in (0.3, 0.5, 0.7):
+        o.append(f'<path d="{d}" fill="none" stroke="{kleur}" stroke-width="{VW}" stroke-linecap="round" stroke-linejoin="round"/>')
+    # zijnerven: rood en blauw apart naast elkaar
+    for t in (0.32, 0.52, 0.72):
         cx, cy = bx + (ex-bx)*t, by + (ey-by)*t
         for zij in (-1, 1):
-            vx = cx + (ex-bx)*0.12 + nx*zij*L*0.13; vy = cy + (ey-by)*0.12 + ny*zij*L*0.13
-            for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
-                o.append(f'<path clip-path="url(#bl{i})" d="M{cx + nx*2.8*sgn:.1f},{cy + ny*2.8*sgn:.1f} L{vx + nx*2.8*sgn:.1f},{vy + ny*2.8*sgn:.1f}" stroke="{kleur}" stroke-width="2.4" stroke-linecap="round"/>')
+            vx = cx + (ex-bx)*0.12 + nx*zij*L*0.14; vy = cy + (ey-by)*0.12 + ny*zij*L*0.14
+            for kleur, off in [(ROOD, -3.2), (BLAUW, 3.2)]:
+                o.append(f'<path clip-path="url(#bl{i})" d="M{cx + nx*off:.1f},{cy + ny*off:.1f} L{vx + nx*off:.1f},{vy + ny*off:.1f}" stroke="{kleur}" stroke-width="2.6" stroke-linecap="round"/>')
 # vaten in de wortels
 for pts, w0 in wortel_pts:
-    sp = max(1.2, min(4.5, w0/7))
+    sp = max(2.4, min(6, w0/5))
     for sgn, kleur in [(-1, ROOD), (1, BLAUW)]:
         q = []
         for i, (x, y) in enumerate(pts[:-2]):
             x2, y2 = pts[i+1]; l = math.hypot(x2-x, y2-y) or 1; nx, ny = -(y2-y)/l, (x2-x)/l
             q.append(f'{x + nx*sp*sgn:.1f},{y + ny*sp*sgn:.1f}')
-        o.append(f'<path d="M{" L".join(q)}" fill="none" stroke="{kleur}" stroke-width="{max(1.6, min(3.6, w0/5)):.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+        o.append(f'<path d="M{" L".join(q)}" fill="none" stroke="{kleur}" stroke-width="{max(2, min(4.5, w0/5)):.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+PLANT = list(o)   # alleen de plant, voor de figuur 'transport' in deel 6
 # vergrotingen
 def pijl(x1, y1, x2, y2):
     o.append(f'<path d="M{x1},{y1} Q{(x1+x2)/2},{min(y1,y2)-40} {x2},{y2}" fill="none" stroke="#7bbf5a" stroke-width="9" stroke-linecap="round" opacity=".85"/>')
@@ -164,4 +161,25 @@ o.append(f'<path d="M36,446 H80" stroke="{ROOD}" stroke-width="7" stroke-linecap
 o.append(f'<path d="M36,478 H80" stroke="{BLAUW}" stroke-width="7" stroke-linecap="round"/><text x="90" y="486" font-size="22" font-weight="700" fill="{BLAUW}">zeefvaten</text>')
 o.append('</svg>')
 (R / 'img/bio-vatenstelsel.svg').write_text(''.join(o), encoding='utf-8')
+# figuur transport: alleen de plant, met pijlen in de vaten
+p = PLANT[:]
+p[0] = p[0].replace(f'viewBox="0 0 {W} {H}"', 'viewBox="0 30 600 960"')
+def chevron(x, y, op, kleur):
+    d = -1 if op else 1
+    p.append(f'<path d="M{x-9},{y-d*7} L{x},{y+d*5} L{x+9},{y-d*7}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<path d="M{x-9},{y-d*7} L{x},{y+d*5} L{x+9},{y-d*7}" fill="none" stroke="{kleur}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>')
+for yy in (640, 540, 380, 230):
+    chevron(X - 7, yy, True, ROOD); chevron(X + 7, yy - 40, True, ROOD)
+    chevron(X - 16, yy - 20, False, BLAUW); chevron(X + 16, yy - 60, False, BLAUW)
+# waterdamp uit het blad rechts
+bx, by = 440, 520
+for k in range(3):
+    p.append(f'<path d="M{bx - 40 + k*16},{by - 30} q8,10 0,20 q-8,10 0,20" fill="none" stroke="#5b8fc9" stroke-width="2.5" stroke-linecap="round"/>')
+p.append(f'<text x="452" y="{by - 8}" font-size="22" font-weight="700" fill="#2f6db3">waterdamp</text>')
+p.append(f'<text x="452" y="{by + 14}" font-size="18" fill="#2f6db3">(huidmondjes)</text>')
+p.append(f'<rect x="300" y="580" width="290" height="96" rx="10" fill="#fff" stroke="#c9d3dc"/>')
+p.append(f'<path d="M316,608 H350" stroke="{ROOD}" stroke-width="7" stroke-linecap="round"/><text x="360" y="603" font-size="19" font-weight="700" fill="{ROOD}">houtvaten</text><text x="360" y="623" font-size="16" fill="{DONKER}">water omhoog ↑</text>')
+p.append(f'<path d="M316,650 H350" stroke="{BLAUW}" stroke-width="7" stroke-linecap="round"/><text x="360" y="645" font-size="19" font-weight="700" fill="{BLAUW}">zeefvaten</text><text x="360" y="665" font-size="16" fill="{DONKER}">assimilaten vooral omlaag ↓</text>')
+p.append('</svg>')
+(R / 'img/bio-transport.svg').write_text(''.join(p), encoding='utf-8')
 print('vatenstelsel klaar')
