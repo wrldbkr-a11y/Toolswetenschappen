@@ -101,7 +101,7 @@ m2c = oef('opl_x', 0, 'Twee krachten aflezen', 'Schaal: 1 hokje ≙ 50 N. Geef v
     [('F<sub>1</sub>', 'horizontaal, naar rechts, 6 hokjes · 50 N = 300 N'), ('F<sub>2</sub>', 'verticaal, naar boven, 3 hokjes · 50 N = 150 N')],
     'F<sub>1</sub> = 300 N naar rechts · F<sub>2</sub> = 150 N naar boven')
 m2d = oef('opl_x', 0, 'Zelf een schaal kiezen', 'Je wil een kracht van 600 N tekenen. De pijl moet 3 tot 6 hokjes lang zijn. a) Kies een schaal. b) Hoeveel hokjes wordt de pijl? c) Waarom is 1 hokje ≙ 10 N geen goede keuze?',
-    [('a', 'bv. 1 hokje ≙ 100 N (ook 150 N of 200 N kan)'), ('b', '600 N : 100 N = 6 hokjes'), ('c', '600 N : 10 N = 60 hokjes: de pijl past niet op je blad')],
+    [('a', 'bv. 1 hokje ≙ 100 N (ook 200 N kan)'), ('b', '600 N : 100 N = 6 hokjes'), ('c', '600 N : 10 N = 60 hokjes: de pijl past niet op je blad')],
     'Kies de schaal zo dat de pijl goed past en niet te klein is.')
 m2e = oef('opl_x', 0, 'Statisch, dynamisch of allebei?', 'Welk effect heeft de kracht?<ol class="deelvragen" type="a"><li>Een voetbal botst tegen de paal: hij wordt even platter en kaatst terug.</li><li>Je knijpt in een stressbal.</li><li>Een bowlingbal raakt een kegel, die omvalt.</li></ol>',
     [('a', 'allebei: de vorm verandert (statisch) en de beweging verandert (dynamisch)'), ('b', 'statisch'), ('c', 'dynamisch: de kegel komt in beweging')],
