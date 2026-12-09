@@ -31,6 +31,19 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
     for (let i = 0; i < figs.length; i++) {
       const el = (await figs[i].$$('svg')).length > 1 ? (await figs[i].$('div') || figs[i]) : await figs[i].$('svg');
       await el.evaluate(e => { e.style.border = 'none'; e.style.background = '#fff'; });
+      // rustig: schaallijntje dicht bij de tekening (links onder wat er getekend staat), niet los in de hoek
+      if (process.env.RUSTIG) await el.evaluate(svg => { const g = svg.querySelector && svg.querySelector('g.schaallijn'); if (!g) return;
+        const v = (svg.getAttribute('viewBox') || '').split(/\s+/).map(Number); if (v.length < 4) return;
+        let x0 = 1e9, y1 = -1e9;
+        for (const c of svg.querySelectorAll('rect, path, circle, ellipse, line, polygon, polyline, image, text, use')) {
+          if (g.contains(c) || c.closest('defs, marker, pattern')) continue;
+          let bb; try { bb = c.getBBox(); } catch (e) { continue; }
+          if (!bb.width && !bb.height) continue; if (bb.width >= 0.8 * v[2] || bb.height >= 0.8 * v[3]) continue;   // achtergrond, grond
+          x0 = Math.min(x0, bb.x); y1 = Math.max(y1, bb.y + bb.height); }
+        if (x0 > 1e8) return;
+        const r = g.querySelector('rect'); const rx = +r.getAttribute('x'), ry = +r.getAttribute('y'), rh = +r.getAttribute('height'), rw = +r.getAttribute('width');
+        const tx = Math.max(v[0] + 4, Math.min(x0 - 4, v[0] + v[2] - rw - 4)), ty = Math.min(y1 + 14, v[1] + v[3] - rh - 2);
+        g.setAttribute('transform', `translate(${tx - rx},${ty - ry})`); });
       const f = `${UIT}/fig/${naam}_${i}.png`;
       await el.screenshot({ path: f });
       const bb = await el.boundingBox();

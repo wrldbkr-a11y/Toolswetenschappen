@@ -116,6 +116,21 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Oefenplan (`_bron/kijk/oefenplan.py`): per hoofdstuk in de klas, thuis (hoogstens 3: leerlingen moeten ook studeren) en toets/examen (meerkeuze, gemengd, uitdagingen). Staat in de jaarplanning en als label bij elke oefening in de leerkrachtversie.
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
+### Word en PDF: bladspiegel (rustig profiel, `RUSTIG=1`, in test bij fysica 3ASO)
+- A4, marges 2 cm. Rustige voettekst: links de cursusnaam, rechts het paginanummer; doorlopende paginering.
+- Broodtekst schreefloos 10 pt, regelhoogte 1,35, 6 pt na een alinea. Koppen 16 / 13 / 12 pt, met genoeg ruimte boven en onder.
+- Koppen, oefentitels en inleidende zinnen blijven gekoppeld aan wat volgt: nooit een kop of inleidende zin alleen onderaan een pagina.
+- Tabellen 9 pt (regelhoogte 1,25), celmarge 6 pt verticaal en 8 pt horizontaal, 10 pt ruimte boven en onder. Kolombreedte volgens de inhoud, nooit smaller dan het langste woord; tekst loopt terug.
+- Ken dit en kernregels/formules: het vaste anker. Lichte tint, gekleurde rand links, 9,5 pt, 8 pt binnenmarge, 10 pt ruimte rondom.
+- Denkvragen ingetogen: wit kader, dunne grijze rand, klein lampje en het label "Denkvraag n" in grijs. Ze mogen niet meer opvallen dan Ken dit.
+- Voorbeelden (uitgewerkt voorbeeld, voorbeeld uit het leven): geen kader, een potloodje bij de titel; bij een voorbeeldblok een dunne grijze lijn links.
+- Figuren gecentreerd op een eigen regel, 8–10 pt marge. Standaard 8–11 cm breed (50–70 % van de tekstbreedte), hoogstens 11 cm hoog; alleen brede detailfiguren tot de volle breedte. Verhoudingen blijven. Eén bijschrift van 8,5 pt, gecentreerd en gekoppeld aan de figuur. Tekenoefeningen blijven op ware grootte.
+- Schaallijntje (1 cm) dicht bij de tekening: links onder wat getekend staat, niet los in een hoek.
+- Formules met een echte horizontale breukstreep, ook in de lopende tekst (geen "a / b"). Bij een omvorming staat elke stap (→) op een eigen regel.
+- Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
+- Na elke export naar PDF: alle pagina's nakijken op afgesneden figuren of labels, losse koppen, weggevallen symbolen en formules. PDF maken met LibreOffice mét LibreOffice Math (anders vallen breuken weg).
+- Checklists gebruiken overal hetzelfde vakje; "Online:"-verwijzingen hebben overal dezelfde vorm.
+
 ## 12. De tools
 - Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar, met één knop per paragraaf (geen lange lijst). Het leerplandoel staat klein, voor de leerkracht.
 - Voorkennis en "Weet je nog?" (3 vragen uit vorige lessen).

@@ -85,9 +85,50 @@ const zonderWees = rs => {
   }
   return uit;
 };
-const runs = (rs, extra = {}) => wortels(zonderWees(rs || [])).map(r => r.wortel ? new OMath({ children: [new MathRadical({ children: [new MathFraction({ numerator: mathKids(r.wortel.t), denominator: mathKids(r.wortel.n) })] })] }) : r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
+
+// Rustig: "A / B" in formules wordt een echte breuk met horizontale breukstreep; bij een omvorming met
+// meerdere breuken komt elke stap (→) op een eigen regel.
+const BR_NUM = '\\d+(?:,\\d+)?(?: · 10(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|\u0003[^\u0004]*\u0004))?';
+const BR_UNIT = '(?:[A-Za-zΩµ°]+(?:/[A-Za-z]+)?[²³]?)';
+const BR_VAR = '(?:Δ?[A-Za-z](?:\u0001[^\u0002]+\u0002)?)';
+const BR_FAC = `(?:${BR_NUM}(?: ${BR_UNIT})?|${BR_VAR})`;
+const BR_TERM = `${BR_FAC}(?: · ${BR_FAC})*`;
+const BR_RE = new RegExp(`(?<![\\wΔ,\u0002])(${BR_TERM}) / (${BR_TERM})(?![\\w\u0001])`, 'g');
+const breuken = rs => {
+  if (!RUSTIG || !Array.isArray(rs) || !rs.some(r => r && typeof r.t === 'string' && r.t.includes(' / '))) return rs;
+  let s = ''; const attr = []; const obj = {};
+  rs.forEach((r, i) => {
+    if (!r || typeof r.t !== 'string' || r.frac || r.wortel || r.br) { obj[s.length] = r; s += '\u0005'; attr.push(null); return; }
+    const a = { b: r.b, i: r.i };
+    const t = r.sub ? '\u0001' + r.t + '\u0002' : r.sup ? '\u0003' + r.t + '\u0004' : r.t;
+    for (const c of t) { s += c; attr.push(a); }
+  });
+  const naarRuns = (lo, hi) => { const out = []; let cur = null, mode = null;
+    for (let k = lo; k < hi; k++) { const c = s[k];
+      if (c === '\u0005') { out.push(obj[k]); cur = null; continue; }
+      if (c === '\u0001') { mode = 'sub'; cur = null; continue; } if (c === '\u0003') { mode = 'sup'; cur = null; continue; }
+      if (c === '\u0002' || c === '\u0004') { mode = null; cur = null; continue; }
+      const a = attr[k] || {};
+      if (!cur || cur.b !== a.b || cur.i !== a.i) { cur = { t: '', b: a.b, i: a.i, ...(mode ? { [mode]: true } : {}) }; out.push(cur); }
+      cur.t += c; }
+    return out; };
+  const uit = []; let last = 0, m, n = 0; BR_RE.lastIndex = 0;
+  while ((m = BR_RE.exec(s))) {
+    uit.push(...naarRuns(last, m.index));
+    { const v = uit[uit.length - 1]; if (v && typeof v.t === 'string') v.t = v.t.replace(/ $/, '\u00a0'); }   // breuk niet los van het =-teken
+    const a0 = m.index, a1 = a0 + m[1].length, b0 = a1 + 3, b1 = b0 + m[2].length;
+    uit.push({ frac: { t: naarRuns(a0, a1), n: naarRuns(b0, b1) } }); n++; last = b1;
+  }
+  if (!n) return rs;
+  uit.push(...naarRuns(last, s.length));
+  if (n < 2) return uit;
+  const met = []; uit.forEach(r => { if (r && typeof r.t === 'string' && !r.sub && !r.sup && r.t.includes(' → ')) {
+      r.t.split(' → ').forEach((p, k) => { if (k) met.push({ br: true }, { t: '→ ', b: r.b, i: r.i }); if (p) met.push({ ...r, t: p }); }); }
+    else met.push(r); });
+  return met; };
+const runs = (rs, extra = {}) => wortels(zonderWees(breuken(rs || []))).map(r => r.wortel ? new OMath({ children: [new MathRadical({ children: [new MathFraction({ numerator: mathKids(r.wortel.t), denominator: mathKids(r.wortel.n) })] })] }) : r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
   new TextRun({ text: r.t, bold: r.b || extra.bold, italics: r.i || extra.italics, subScript: r.sub, superScript: r.sup, font: extra.font || SERIF, size: extra.size || FS || undefined, color: extra.color }));
-const metBreuk = rs => Array.isArray(rs) && rs.some(r => r && (r.frac || r.wortel));
+const metBreuk = rs => Array.isArray(rs) && breuken(rs).some(r => r && (r.frac || r.wortel));
 const par = (rs, o = {}) => new Paragraph({ spacing: metBreuk(rs) ? { before: 60, after: 140 } : RUSTIG ? { after: FS ? 80 : 120, line: FS ? 300 : 324 } : { after: 100, line: 312 }, ...o, children: Array.isArray(rs) && (rs[0] instanceof TextRun || rs[0] instanceof OMath) ? rs : runs(rs, o.run || {}) });
 
 function doos(kinderen, { fill = 'FFFFFF', rand = NAVY, links = 24, stijl = BorderStyle.SINGLE, alle = 'D9D6CC', marge } = {}) {
@@ -109,7 +150,7 @@ const kolommen = (rows, nk, tot) => { if (!RUSTIG) return Array.from({ length: n
 
 function blokken(items, ctx) {
   const out = [];
-  const BIJ = ['fig', 'def', 'vb', 'kader', 'verd', 'denk', 'table', 'ul', 'ol', 'vgl'];
+  const BIJ = ['fig', 'def', 'vb', 'kader', 'verd', 'denk', 'table', 'ul', 'ol', 'vgl', ...(RUSTIG ? ['oef', 'tool'] : [])];
   items.forEach((it, ix) => {
     const nx = items[ix + 1] || {};
     const kijkNa = nx.type === 'p' && /kijk/.test(nx.cls || '');
@@ -423,9 +464,9 @@ const doc = new Document({
       ...(J && RUSTIG ? [   // rustig: 16 / 13 / 12 pt, nooit los onderaan een pagina
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 44, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 120 }, keepNext: true, keepLines: true, outlineLevel: 0 } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 32, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 80 }, keepNext: true, keepLines: true, outlineLevel: 1 } },
-      { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 26, bold: true, color: NAVY }, paragraph: { spacing: { before: 360, after: 120 }, keepNext: true, keepLines: true, outlineLevel: 2, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'DDE3E9', space: 3 } } } },
-      { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 24, bold: true, color: '1D2A36' }, paragraph: { spacing: { before: 240, after: 80 }, keepNext: true, keepLines: true, outlineLevel: 3 } },
-      { id: 'Heading5', name: 'Heading 5', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 21, bold: true, color: DIM }, paragraph: { spacing: { before: 180, after: 60 }, keepNext: true, keepLines: true, outlineLevel: 4 } }] : (J ? [
+      { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 26, bold: true, color: NAVY }, paragraph: { spacing: { before: 440, after: 180 }, keepNext: true, keepLines: true, outlineLevel: 2, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'DDE3E9', space: 3 } } } },
+      { id: 'Heading4', name: 'Heading 4', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 24, bold: true, color: '1D2A36' }, paragraph: { spacing: { before: 320, after: 120 }, keepNext: true, keepLines: true, outlineLevel: 3 } },
+      { id: 'Heading5', name: 'Heading 5', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 21, bold: true, color: DIM }, paragraph: { spacing: { before: 240, after: 80 }, keepNext: true, keepLines: true, outlineLevel: 4 } }] : (J ? [
       { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 56, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 120 }, outlineLevel: 0 } },
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 40, bold: true, color: '1D2A36' }, paragraph: { spacing: { after: 80 }, outlineLevel: 1 } },
       { id: 'Heading3', name: 'Heading 3', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: SANS, size: 30, bold: true, color: NAVY }, paragraph: { spacing: { before: 320, after: 140 }, outlineLevel: 2, border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'D9D6CC', space: 4 } } } },

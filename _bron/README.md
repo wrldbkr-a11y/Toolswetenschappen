@@ -167,3 +167,7 @@ Word: twee `mk`-regels onderaan `bouw_word.sh`.
 ## Bijlage "Oefenen voor het toelatingsexamen" (fysica)
 Bron: `_bron/cursus/toelating.py` (aan het einde van `nw4_nieuw.py`) → `cursus-toelatingsexamen.html`. Eigen vragen; de volgorde van de opties wordt vast gemengd.
 Na de bouw: alles openzetten en de lege kop "Uitdagingen" verwijderen (zoals bij het rekenboekje). Word: twee `mk`-regels onderaan `bouw_word.sh` (leerling zonder antwoorden, leerkracht met).
+
+## PDF uit Word
+Maak de PDF met LibreOffice (soffice --headless --convert-to pdf). LibreOffice Math moet geïnstalleerd zijn (`apt-get install libreoffice-math`), anders vallen de breuken (OMath) weg in de PDF.
+Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).
