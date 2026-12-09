@@ -173,11 +173,13 @@ function blokken(items, ctx) {
       case 'denk': {
         const nr = ++ctx.denk; ctx.bijlage.push({ soort: 'denk', nr, it });
         const hint = META.geenBijlage ? 'Denk eerst zelf na. De redenering staat online in de cursus.' : 'Denk eerst zelf na. De redenering staat in de bijlage achteraan.';
-        if (RUSTIG) { const zacht = 'E8DFC9';   // bewust licht: zachte tint, dunne rand, rustig label
+        if (RUSTIG) { const zacht = 'E3E6EA';   // ingetogen: wit, dunne grijze rand, klein lampje; Ken dit blijft het anker
+          const lamp = '/home/claude/word/beeld/lamp.png';
           out.push(ruimte(4));
-          out.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: `Denkvraag ${nr}`, bold: true, font: SANS, color: '8A6D2F', size: 17 })] }),
-            klein(19, () => par(it.vraag)), new Paragraph({ children: [new TextRun({ text: hint, italics: true, font: SERIF, size: 17, color: '7A7466' })] })],
-            { fill: 'FCFAF4', rand: zacht, links: 4, alle: zacht, marge: { top: 120, bottom: 120, left: 160, right: 160 } })); out.push(ruimte(10)); break; }
+          out.push(doos([new Paragraph({ spacing: { after: 40 }, children: [...(fs.existsSync(lamp) ? [new ImageRun({ type: 'png', data: fs.readFileSync(lamp), transformation: { width: 14, height: 14 }, altText: { title: 'lampje', description: 'denkvraag', name: 'lampje' } }), new TextRun({ text: ' ', size: 17 })] : []),
+              new TextRun({ text: `Denkvraag ${nr}`, bold: true, font: SANS, color: '6B7580', size: 17 })] }),
+            klein(19, () => par(it.vraag)), new Paragraph({ children: [new TextRun({ text: hint, italics: true, font: SERIF, size: 17, color: '7A848E' })] })],
+            { fill: 'FFFFFF', rand: zacht, links: 4, alle: zacht, marge: { top: 120, bottom: 120, left: 160, right: 160 } })); out.push(ruimte(10)); break; }
         out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: `DENKVRAAG ${nr}`, bold: true, font: SANS, color: '9A5B00', size: 18 })] }),
           par(it.vraag), new Paragraph({ children: [new TextRun({ text: hint, italics: true, font: SERIF, size: 19, color: DIM })] })],
           { fill: 'FFF4D6', rand: '9A5B00', alle: 'F2D9A0' })); out.push(ruimte()); break; }
