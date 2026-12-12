@@ -140,5 +140,9 @@ VERV = [("Je oog volgt de stralen in een rechte lijn terug. <i>Het oog weet niet
         ("Je ogen volgen de stralen", "Je hersenen volgen de stralen")]
 for a, b in VERV: s = s.replace(a, b)
 
+# 6. schakelaars voor de nieuwe oplossingen in VRIJGAVE (standaard dicht)
+if 'opl_k16:' not in s:
+    s = s.replace("  samenvatting: false,", "  opl_k16: false,            // oplossing oefening 16 (ketting ordenen)\n  opl_k17: false,            // oplossing oefening 17 (ontbrekende schakel)\n  opl_kU4: false,            // oplossing uitdaging 4 (ketting zelf bouwen)\n  samenvatting: false,", 1)
+
 open(P, 'w', encoding='utf-8').write(s)
 print('ok', s.count('class="ketting"'), 'kettingen')
