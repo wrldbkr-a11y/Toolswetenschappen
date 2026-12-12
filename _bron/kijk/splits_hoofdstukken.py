@@ -179,7 +179,81 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
      ['het verschil uitleggen tussen informatie via het <b>zenuwstelsel</b> en via het <b>hormoonstelsel</b>;',
       'uitleggen hoe de <b>alvleesklier</b> zorgt voor <b>homeostase</b> van de <b>bloedsuikerspiegel</b>;',
       'de drie vormen van <b>diabetes</b> benoemen.']),
-]}
+],
+    # ---------------- 3ASO fysica ----------------
+    'cursus-krachten-3aso.html': [
+    (1,  # H1 Rekenen in de fysica (eerste fysicahoofdstuk van het jaar)
+     ['Met een <b>lat</b> een lengte meten in cm en mm.',
+      'Rekenen met <b>kommagetallen</b> en een <b>rekenmachine</b> gebruiken.',
+      'Een formule invullen: in A = l · b (oppervlakte van een rechthoek) vul je de getallen in plaats van de letters in.'],
+     [('Hoeveel cm is 1 m? Hoeveel g is 1 kg?', '1 m = 100 cm en 1 kg = 1000 g.'),
+      ('Een rechthoek is 4 m lang en 3 m breed. Bereken de oppervlakte.', 'A = l · b = 4 m · 3 m = 12 m².'),
+      ('Hoeveel nullen heeft één miljoen?', 'Zes: 1 000 000.')],
+     ['meetresultaten weergeven in de <b>SI-eenheid</b> en in een <b>afgeleide eenheid</b>;',
+      'meetresultaten weergeven met het juiste aantal <b>beduidende cijfers</b>;',
+      'de <b>wetenschappelijke notatie</b> gebruiken.']),
+    (2,  # H2 Krachten
+     ['Een meetresultaat is een getal met een eenheid (hoofdstuk 1).',
+      'Met een lat een lengte meten in cm.',
+      'Krachten uit het dagelijks leven: duwen, trekken, optillen.'],
+     [('Wat is de SI-eenheid van massa? En van tijd?', 'De kilogram (kg) en de seconde (s).'),
+      ('Schrijf 25 000 m in wetenschappelijke notatie.', '2,5 · 10<sup>4</sup> m.'),
+      ('Hoeveel beduidende cijfers heeft 0,050 m?', 'Twee: de 5 en de 0 erachter. De nullen vooraan tellen niet mee.')],
+     ['het <b>statisch</b> en <b>dynamisch effect</b> van een kracht aantonen in concrete situaties;',
+      'een kracht voorstellen als <b>vector</b> en krachten <b>tekenen op schaal</b>.']),
+    (4,  # H3 Kracht en beweging
+     ['Een kracht is een <b>vector</b>: aangrijpingspunt, richting, zin en grootte (hoofdstuk 2).',
+      'Een kracht tekenen op schaal (hoofdstuk 2).',
+      'Snelheid uit het dagelijks leven: hoe snel iets gaat, bv. in km/h.'],
+     [('Noem de vier kenmerken van een kracht.', 'Aangrijpingspunt, richting, zin en grootte.'),
+      ('Je kneedt deeg. Is dat een statisch of een dynamisch effect?', 'Statisch: de vorm verandert.'),
+      ('De schaal is 1 cm ≙ 20 N. Hoe lang teken je een kracht van 60 N?', '60 N : 20 N = 3 → 3 cm.')],
+     ['aantonen hoe de <b>bewegingstoestand</b> van een voorwerp verandert;',
+      'het <b>traagheidsbeginsel</b> uitleggen en de <b>snelheidsvector</b> tekenen.']),
+    (7,  # H4 Zwaartekracht
+     ['Een kracht tekenen als vector, op schaal (hoofdstuk 2).',
+      'De resulterende kracht en wat ze met de beweging doet (hoofdstuk 3).',
+      'Een formule omvormen (hoofdstuk 1).'],
+     [('Wat is traagheid?', 'Een voorwerp wil zijn bewegingstoestand behouden: in rust blijven, of even snel rechtdoor verder bewegen.'),
+      ('Twee krachten van 30 N trekken in tegengestelde zin aan een doos die stil ligt. Wat doet de doos?', 'Ze blijft stil liggen: de resulterende kracht is 0 N.'),
+      ('Zet 450 g om naar kg.', '450 g = 450 · 10<sup>−3</sup> kg = 0,450 kg.')],
+     ['uitleggen dat de <b>zwaartekracht</b> werkt in het <b>zwaarteveld</b> van een hemellichaam, en het verschil tussen beide geven;',
+      'de formule <b>F<sub>z</sub> = m · g</b> gebruiken en omvormen;',
+      'het verschil geven tussen <b>massa</b>, <b>zwaartekracht</b>, <b>gewicht</b> en <b>normaalkracht</b>.']),
+    (10,  # H5 Veerkracht
+     ['F<sub>z</sub> = m · g (hoofdstuk 4).',
+      'Een formule omvormen en eenheden omzetten (cm → m).',
+      'Een kracht tekenen op schaal.'],
+     [('Een blokje van 200 g hangt stil. De zwaarteveldsterkte is 9,81 N/kg. Hoe groot is de zwaartekracht op het blokje?', 'm = 200 g = 0,200 kg; F<sub>z</sub> = 0,200 kg · 9,81 N/kg = 1,96 N.'),
+      ('Wat is het verschil tussen massa en gewicht?', 'Massa (kg) is de hoeveelheid stof en is overal gelijk. Gewicht (N) is de kracht die een voorwerp uitoefent op zijn steun of ophangpunt.'),
+      ('Zet 12 cm om naar m.', '12 cm = 12 · 10<sup>−2</sup> m = 0,12 m.')],
+     ['uitleggen wat <b>veerkracht</b> is en de formule <b>F<sub>v</sub> = k · Δl</b> gebruiken en omvormen.']),
+    ],
+    'cursus-snelheid-3aso.html': [
+    (1,  # H1 Basisbegrippen van een beweging
+     ['Een getal met een <b>eenheid</b>: 300 m, 20 s. Zonder eenheid betekent een getal niets.',
+      'Omzetten: 1 km = 1000 m, 1 h = 60 min = 3600 s.',
+      'Zo los je een vraagstuk op (thema Krachten): gegeven, gevraagd, formule, oplossing met eenheden, antwoordzin.'],
+     [('Een fiets rijdt even snel rechtdoor. Hoe groot is de resulterende kracht op de fiets?', '0 N: de bewegingstoestand verandert niet.'),
+      ('Een auto versnelt. Teken je de snelheidsvector even later langer of korter?', 'Langer: hoe groter de snelheid, hoe langer de pijl.'),
+      ('Een veer heeft een veerconstante van 50 N/m. Wat betekent dat?', 'Je hebt 50 N nodig om de veer 1 m uit te rekken.')],
+     ['het verschil uitleggen tussen <b>puntmassa</b>, <b>baan</b>, <b>positie</b>, <b>tijdstip</b>, <b>verplaatsing</b> en <b>tijdsverloop</b>.']),
+    (3,  # H2 Snelheid
+     ['Positie, verplaatsing en tijdsverloop (hoofdstuk 1).',
+      'Omzetten: 1 km = 1000 m, 1 h = 3600 s.',
+      'Een formule omvormen: uit a = b ÷ c volgt b = a · c en c = b ÷ a.'],
+     [('Je beginpositie is 200 m, je eindpositie is 500 m. Hoe groot is je verplaatsing?', 'Δx = 500 m − 200 m = 300 m.'),
+      ('"De les duurt 50 minuten." Is dat een tijdstip of een tijdsverloop?', 'Een tijdsverloop.'),
+      ('Wanneer mag je een auto zien als een puntmassa?', 'Als de auto klein is tegenover de afstand die hij aflegt.')],
+     ['het begrip <b>snelheid</b> uitleggen;',
+      'het verschil uitleggen tussen <b>gemiddelde</b> en <b>ogenblikkelijke snelheid</b>;',
+      'een <b>eenparig rechtlijnige beweging</b> (ERB) beschrijven en herkennen;',
+      'de formule v = Δx / Δt gebruiken en <b>omvormen</b> om Δx of Δt te berekenen;',
+      'de <b>x(t)-grafiek</b> en de <b>v(t)-grafiek</b> van een ERB tekenen;',
+      'het verband uitleggen tussen de <b>helling</b> van de x(t)-grafiek en de snelheid;',
+      'het <b>differentiequotiënt Δx/Δt</b> uitleggen.']),
+    ],
+}
 
 for pag, lijst in H.items():
     f = R / pag; s = f.read_text(encoding='utf-8')

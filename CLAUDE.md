@@ -77,6 +77,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Arbeid: W = F · Δx.
 - Behoud van energie (4NW): de energiebalans als wipplank. Rekenen vanuit E_begin = E_eind, dan invullen (geen tabel).
 - Lenzen: symbolische lens (lijn met twee pijlpunten). Alle stralen uit één punt van het voorwerp komen samen in hetzelfde beeldpunt. Constructies vertrekken van de top van de voorwerppijl; in de theorie een lege opstelling op ruitjes, samen te construeren. Onder elke constructie: grootte, aard, stand en toepassing.
+- Stappenplan beeldconstructie (cursus en tool, `_bron/kijk/stappenplan_lens.py`): eerst de kant bepalen (het licht komt van het voorwerp; F ligt aan de kant van het voorwerp, F' aan de andere kant), dan de drie hoofdstralen als vaste regels. Ook een gespiegelde situatie (voorwerp rechts). Tool en cursus gebruiken dezelfde namen: F en F'.
 - Grenshoek: de leerling tekent Ĝ en vergelijkt Î met Ĝ.
 - Optica en spiegels: echte voorwerpen (een potlood met de punt exact in het punt).
 - 4NW: thema's in lesvolgorde: 1 Druk, 2 Energie en vermogen, 3 Warmte en gassen, 4 Elektriciteit.

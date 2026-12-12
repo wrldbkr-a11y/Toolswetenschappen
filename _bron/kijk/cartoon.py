@@ -866,6 +866,60 @@ def scene_handwarmer(cx, cy):
     return ''.join(g)
 
 
+
+def _iemand(x, yvoet, h=62, label='jij', binnen=False):
+    """Sobere persoon: blok met label (geen getekend figuurtje)."""
+    return (f'<rect x="{x-13}" y="{yvoet-h}" width="26" height="{h}" rx="9" fill="#eef3f7" stroke="{INK}" stroke-width="1.6"/>'
+            + (_lbl(x, yvoet - h / 2 + 4, label) if binnen else _lbl(x, yvoet - h - 6, label)))
+
+
+def scene_muur(cx, cy):
+    y = cy + 50
+    wx = cx + 30
+    g = [f'<line x1="{cx-150}" y1="{y}" x2="{cx+140}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{wx}" y="{cy-70}" width="62" height="{y-cy+70}" fill="#f3ede4" stroke="{INK}" stroke-width="1.8"/>']
+    for k, yy in enumerate(range(int(cy - 70) + 20, int(y), 20)):
+        g.append(f'<line x1="{wx}" y1="{yy}" x2="{wx+62}" y2="{yy}" stroke="{INK}" stroke-width=".8"/>')
+    for k, yy in enumerate(range(int(cy - 70), int(y), 20)):
+        xs = (wx + 31,) if k % 2 == 0 else (wx + 15, wx + 47)
+        for xx in xs:
+            g.append(f'<line x1="{xx}" y1="{yy}" x2="{xx}" y2="{min(yy+20, y)}" stroke="{INK}" stroke-width=".8"/>')
+    g.append(_lbl(wx + 70, y - 8, 'muur', 'start'))
+    px = cx - 40
+    g.append(_iemand(px, y, 66))
+    g.append(f'<rect x="{px+13}" y="{y-50}" width="{wx-px-13}" height="9" rx="4" fill="#eef3f7" stroke="{INK}" stroke-width="1.4"/>')
+    g.append(f'<text x="{cx-110}" y="{cy-8}" font-size="22" font-weight="700" fill="{DIM}">?</text>')
+    return ''.join(g)
+
+
+def scene_tram(cx, cy):
+    y0, y1 = cy - 56, cy + 20
+    x0, x1 = cx - 150, cx + 140
+    g = [f'<line x1="{cx-190}" y1="{y1+14}" x2="{cx+190}" y2="{y1+14}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{x0} {y1} V{y0+10} Q{x0} {y0} {x0+10} {y0} H{x1-20} Q{x1} {y0} {x1+8} {y0+26} V{y1} Z" fill="#fff" stroke="{INK}" stroke-width="1.8"/>']
+    for k in range(5):
+        g.append(f'<rect x="{x0+12+k*46}" y="{y0+10}" width="36" height="24" rx="3" fill="#eef3f7" stroke="{INK}" stroke-width="1.1"/>')
+    for xx in (x0 + 40, x0 + 90, x1 - 80, x1 - 30):
+        g.append(f'<circle cx="{xx}" cy="{y1+7}" r="7" fill="#fff" stroke="{INK}" stroke-width="1.5"/>')
+    g.append(_iemand(cx - 10, y1 - 4, 34, binnen=True))
+    for k in range(3):
+        g.append(f'<line x1="{x0-40}" y1="{y0+22+k*20}" x2="{x0-12}" y2="{y0+22+k*20}" stroke="{LINE}" stroke-width="1.6" stroke-linecap="round"/>')
+    g.append(_lbl(cx, y1 + 32, 'De tram rijdt naar rechts en remt plots.'))
+    return ''.join(g)
+
+
+def scene_maan(cx, cy):
+    y = cy + 40
+    g = [f'<path d="M{cx-190} {y+20} Q{cx} {y-20} {cx+190} {y+20} Z" fill="#eceff2" stroke="{INK}" stroke-width="1.6"/>']
+    for dx, r in ((-120, 9), (-40, 6), (70, 10), (140, 6)):
+        g.append(f'<ellipse cx="{cx+dx}" cy="{y+8 - (0 if abs(dx) > 100 else 6)}" rx="{r}" ry="{r*0.4:.1f}" fill="none" stroke="{DIM}" stroke-width="1"/>')
+    g.append(_lbl(cx, y + 14, 'maan'))
+    g.append(f'<path d="M{cx-110} {y-8} Q{cx-30} {cy-150} {cx+50} {y-12}" fill="none" stroke="{DIM}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    g.append(_iemand(cx - 30, cy - 42, 44, 'astronaut'))
+    g.append(f'<circle cx="{cx+150}" cy="{cy-50}" r="16" fill="#e3eef6" stroke="{INK}" stroke-width="1.4"/>')
+    g.append(_lbl(cx + 150, cy - 24, 'aarde'))
+    return ''.join(g)
+
 SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scene_spiegel_blad, 'rietje': scene_rietje,
           'lens_raam': scene_lens_raam, 'gsm': scene_gsm, 'kist_touwen': scene_kist_touwen, 'iss': scene_iss,
           'kast_vloer': scene_kast_vloer, 'veer_tas': scene_veer_tas, 'deur': scene_deur, 'bakker': scene_bakker,
@@ -876,7 +930,7 @@ SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scen
           'autodeur': scene_autodeur, 'twee_ballonnen': scene_twee_ballonnen, 'auto_bliksem': scene_auto_bliksem, 'vdg': scene_vdg,
           'stekkerdoos': scene_stekkerdoos, 'kompas_draad': scene_kompas_draad, 'luidspreker': scene_luidspreker, 'dynamo': scene_dynamo,
           'vuurwerk': scene_vuurwerk, 'verval_doos': scene_verval_doos, 'appel': scene_appel,
-          'plant_slap': scene_plant_slap, 'thermometer': scene_thermometer, 'bad': scene_bad, 'pupil': scene_pupil, 'nacht': scene_nacht, 'plant_raam': scene_plant_raam, 'bal_oog': scene_bal_oog, 'arm': scene_arm, 'eten': scene_eten, 'bananen': scene_bananen, 'hart': scene_hart, 'hoofd': scene_hoofd, 'teen': scene_teen, 'pan': scene_pan, 'pasta': scene_pasta, 'ijs_toast': scene_ijs_toast, 'kraanwater': scene_kraanwater, 'zout_water': scene_zout_water, 'modellen': scene_modellen, 'ringen': scene_ringen, 'neon': scene_neon, 'sportdrank': scene_sportdrank, 'water_vuur': scene_water_vuur, 'zout_kaars': scene_zout_kaars, 'houtblok': scene_houtblok, 'handwarmer': scene_handwarmer}
+          'plant_slap': scene_plant_slap, 'thermometer': scene_thermometer, 'bad': scene_bad, 'pupil': scene_pupil, 'nacht': scene_nacht, 'plant_raam': scene_plant_raam, 'bal_oog': scene_bal_oog, 'arm': scene_arm, 'eten': scene_eten, 'bananen': scene_bananen, 'hart': scene_hart, 'hoofd': scene_hoofd, 'teen': scene_teen, 'pan': scene_pan, 'pasta': scene_pasta, 'ijs_toast': scene_ijs_toast, 'kraanwater': scene_kraanwater, 'zout_water': scene_zout_water, 'modellen': scene_modellen, 'ringen': scene_ringen, 'neon': scene_neon, 'sportdrank': scene_sportdrank, 'water_vuur': scene_water_vuur, 'zout_kaars': scene_zout_kaars, 'houtblok': scene_houtblok, 'handwarmer': scene_handwarmer, 'muur': scene_muur, 'tram': scene_tram, 'maan': scene_maan}
 
 
 

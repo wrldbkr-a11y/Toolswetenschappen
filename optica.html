@@ -603,7 +603,9 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 
   <section class="scene" id="s10" data-nr="4.1–4.2" data-title="Beeldvorming — bolle lens" data-cat="lenzen">
     <div class="scene-head"><span class="num">4.1–4.2</span><h3>Beeldvorming bij een bolle lens</h3></div>
-    <p class="scene-sub">Een bolle (convergerende) lens heeft twee brandpunten, F1 en F2, symmetrisch t.o.v. het optisch middelpunt O op de hoofdas. Verschuif het voorwerp en bekijk hoe het beeld verandert: reëel of virtueel, rechtop of omgekeerd, vergroot of verkleind.</p>
+    <p class="scene-sub">Een bolle (convergerende) lens heeft twee brandpunten op de hoofdas, even ver van het optisch middelpunt O: F aan de kant van het voorwerp en F' aan de andere kant. Verschuif het voorwerp en bekijk hoe het beeld verandert: reëel of virtueel, rechtop of omgekeerd, vergroot of verkleind.</p>
+    
+    <!--stappenplan-lens--><details class="stappenplan-lens" style="margin:10px 0 4px;border:1px solid #c9d6e3;border-radius:10px;padding:8px 14px"><summary style="cursor:pointer;font-weight:700">Stappenplan · Een beeld construeren (klik om te openen)</summary><p><b>De drie hoofdstralen zijn de sleutel.</b> Elke constructie steunt op de drie regels van de cursus. Ken ze precies. Ze gelden altijd, ook als het voorwerp rechts van de lens staat.</p><ol style="line-height:1.5"><li><b>Waar komt het licht vandaan?</b> Het licht vertrekt bij het voorwerp, gaat door de lens en loopt verder naar de andere kant.</li><li><b>Benoem de brandpunten.</b> <b>F</b> ligt aan de kant van het <b>voorwerp</b>. <b>F'</b> ligt aan de <b>andere kant</b> van de lens. Staat het voorwerp rechts? Dan ligt F rechts en F' links.</li><li><b>Teken vanuit de top van de pijl de drie hoofdstralen.</b> Zeg bij elke straal de regel:<br><b>Regel 1.</b> Evenwijdig met de hoofdas → na de lens <b>door F'</b> (de andere kant).<br><b>Regel 2.</b> Door O → <b>rechtdoor</b>.<br><b>Regel 3.</b> Door F (de kant van het voorwerp) → na de lens <b>evenwijdig met de hoofdas</b>.</li><li><b>Zoek het snijpunt.</b> Waar de stralen na de lens snijden, ligt de top van het beeld. Snijden ze niet? Verleng ze dan naar achter, naar de kant van het voorwerp (stippellijn).</li><li><b>Controleer.</b> Gaan de drie stralen door hetzelfde punt? Nee? Kijk stap 2 en stap 3 opnieuw na.</li><li><b>Teken het beeld</b> als een pijl tot op de hoofdas. Noteer de kenmerken: grootte (vergroot, verkleind of even groot), aard (reëel of virtueel), stand (rechtop of omgekeerd) en toepassing.</li></ol><p style="margin:4px 0 0">Probeer het: zet <b>Voorwerp rechts van de lens</b> aan. Waar liggen F en F' nu?</p></details><!--/stappenplan-lens-->
     <div class="grid">
       <div class="canvas-wrap"><canvas id="c10" width="800" height="480"></canvas></div>
       <div class="controls">
@@ -612,6 +614,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
           <input type="range" id="s10-do" min="0" max="7" step="1" value="4">
         </div>
           <div class="ctrl-group"><label id="s10-p-label">Vertrekpunt van de stralen</label><input type="range" id="s10-p" min="1" max="4" step="1" value="4"><div class="note" style="margin-top:4px">Of klik op de pijl. Uit elk punt van de pijl vertrekken stralen; samen vormen ze het beeldpunt P'.</div></div>
+        <label class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="s10-kant"> Voorwerp rechts van de lens (het licht komt van rechts)</label>
         <div class="ctrl-row">
           <button class="playbtn" id="s10-mode-principal">3 hoofdstralen</button>
           <button class="playbtn secondary" id="s10-mode-all">alle stralen</button>
@@ -620,9 +623,9 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
         <div class="ctrl-group">
           <label>Toon stralen</label>
           <div class="legend ray-toggles">
-            <label class="row"><input type="checkbox" id="s10-r1" checked><span class="sw" style="background:var(--amber)"></span>Straal 1 — evenwijdig → door F2</label>
+            <label class="row"><input type="checkbox" id="s10-r1" checked><span class="sw" style="background:var(--amber)"></span>Straal 1 — evenwijdig → door F'</label>
             <label class="row"><input type="checkbox" id="s10-r2" checked><span class="sw" style="background:var(--cyan2)"></span>Straal 2 — door optisch middelpunt O</label>
-            <label class="row"><input type="checkbox" id="s10-r3" checked><span class="sw" style="background:#8b5cf6"></span>Straal 3 — door F1 → evenwijdig</label>
+            <label class="row"><input type="checkbox" id="s10-r3" checked><span class="sw" style="background:#8b5cf6"></span>Straal 3 — door F → evenwijdig</label>
           </div>
         </div>
         <div class="note" id="s10-uitleg"></div>
@@ -1573,14 +1576,17 @@ function snellRefractDeg(n1,n2,i){
   const RAYCOL={1:'#ff8a1e',2:'#00d9b0',3:'#8b5cf6'};
   // wat doet elke hoofdstraal? (straal 3 hangt af van de plaats van het voorwerp)
   function straalTekst(k,D){
-    if(k===1) return {kort:'1: evenwijdig → door F2', lang:'<strong>Straal 1</strong> loopt <strong>evenwijdig met de hoofdas</strong>. Na de lens gaat hij <strong>door het brandpunt F2</strong>.'};
+    if(k===1) return {kort:"1: evenwijdig → door F'", lang:"<strong>Straal 1</strong> loopt <strong>evenwijdig met de hoofdas</strong>. Na de lens gaat hij <strong>door het brandpunt F'</strong>, aan de andere kant van de lens."};
     if(k===2) return {kort:'2: door O → rechtdoor', lang:'<strong>Straal 2</strong> gaat <strong>door het optisch middelpunt O</strong>. Hij gaat <strong>rechtdoor</strong>: hij wordt niet gebroken.'};
     return D<1
-      ? {kort:'3: uit richting F1 → evenwijdig', lang:'<strong>Straal 3</strong> komt <strong>uit de richting van F1</strong>: zijn verlengde gaat door F1 (stippellijn). Na de lens loopt hij <strong>evenwijdig met de hoofdas</strong>.'}
-      : {kort:'3: door F1 → evenwijdig', lang:'<strong>Straal 3</strong> gaat <strong>door het brandpunt F1</strong>. Na de lens loopt hij <strong>evenwijdig met de hoofdas</strong>.'};
+      ? {kort:'3: uit richting F → evenwijdig', lang:'<strong>Straal 3</strong> komt <strong>uit de richting van F</strong>: zijn verlengde gaat door F (stippellijn). Na de lens loopt hij <strong>evenwijdig met de hoofdas</strong>.'}
+      : {kort:'3: door F → evenwijdig', lang:'<strong>Straal 3</strong> gaat <strong>door het brandpunt F</strong>, aan de kant van het voorwerp. Na de lens loopt hij <strong>evenwijdig met de hoofdas</strong>.'};
   }
 
-  function toC(x,y){ return {x:lensX+x, y:axisY-y}; }
+  const kantChk=document.getElementById('s10-kant');
+  function kant(){ return kantChk.checked?-1:1; }          // -1: voorwerp rechts, het licht komt van rechts
+  function LX(){ return kant()>0? lensX : W-lensX; }
+  function toC(x,y){ return {x:LX()+kant()*x, y:axisY-y}; }
 
   function geo(){
     const D=Ds[+slider.value];
@@ -1639,7 +1645,7 @@ function snellRefractDeg(n1,n2,i){
     arrowHead(ctx,x,yTip,ang, dashed?8:9, color, dashed?alpha*0.85:alpha, dashed?4:8);
   }
   function drawLens(){
-    const top={x:lensX,y:axisY-lensHalf}, bot={x:lensX,y:axisY+lensHalf};
+    const lensX=LX(); const top={x:lensX,y:axisY-lensHalf}, bot={x:lensX,y:axisY+lensHalf};
     const bulge=26;
     ctx.save();
     ctx.fillStyle='rgba(139,190,255,0.10)'; ctx.strokeStyle='rgba(139,190,255,0.55)'; ctx.lineWidth=2;
@@ -1659,7 +1665,7 @@ function snellRefractDeg(n1,n2,i){
     clear(ctx,W,H);
     ctx.save(); ctx.strokeStyle='#31404f'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(20,axisY); ctx.lineTo(W-20,axisY); ctx.stroke(); ctx.restore();
     drawLens();
-    drawPoint(lensX-f,axisY,'F1'); drawPoint(lensX+f,axisY,'F2'); drawPoint(lensX,axisY,'O');
+    drawPoint(LX()-kant()*f,axisY,'F'); drawPoint(LX()+kant()*f,axisY,"F'"); drawPoint(LX(),axisY,'O');
 
     const P={x:xo,y:hp};
     let rayDefs;
@@ -1691,7 +1697,7 @@ function snellRefractDeg(n1,n2,i){
       }
     });
 
-    // voorwerp tussen F1 en de lens: toon dat straal 3 uit de richting van F1 komt
+    // voorwerp tussen F en de lens: toon dat straal 3 uit de richting van F komt
     if(!atFocus && D<1 && toonStraal(3)){
       const F1c=toC(-f,0), Tc=toC(xo,hp);
       dashedSeg(F1c.x,F1c.y,Tc.x,Tc.y,'#8b5cf6',1.6,0.55);
@@ -1703,14 +1709,14 @@ function snellRefractDeg(n1,n2,i){
     ctx.restore();
     uitleg.innerHTML = getoond.length
       ? getoond.map(k=>`<span style="color:${RAYCOL[k]}">●</span> `+straalTekst(k,D).lang).join('<br>')
-        + (atFocus && toonStraal(3) ? '<br><span style="color:#8b5cf6">●</span> <strong>Straal 3</strong> bestaat hier niet: het voorwerp staat in F1.' : '')
+        + (atFocus && toonStraal(3) ? '<br><span style="color:#8b5cf6">●</span> <strong>Straal 3</strong> bestaat hier niet: het voorwerp staat in F.' : '')
       : 'Zet een straal aan om te zien wat hij doet.';
 
     const PcBase=toC(xo,0), PcTip=toC(xo,ho);
     drawArrowObj(PcBase.x,PcBase.y,PcTip.y,'#1a2430',false,1);
-    labelNear(PcTip.x,PcTip.y, atFocus? 'voorwerp (in F1)':'voorwerp');
+    labelNear(PcTip.x,PcTip.y, atFocus? 'voorwerp (in F)':'voorwerp');
 
-    // beeld tonen zodra minstens twee (bestaande) hoofdstralen aangeduid zijn; in F1 bestaat straal 3 niet
+    // beeld tonen zodra minstens twee (bestaande) hoofdstralen aangeduid zijn; in F bestaat straal 3 niet
     const aantalAan = [1,2,3].filter(k=> toonStraal(k) && !(k===3 && atFocus)).length;
     const allesAan = aantalAan >= 2;
     if(!allesAan){
@@ -1719,7 +1725,7 @@ function snellRefractDeg(n1,n2,i){
       // markeer dat de stralen na de lens onderling evenwijdig zijn (beeld op oneindig)
       const yTop=toC(0,ho).y, yBot=toC(0,-ho*0.2).y;
       ctx.save(); ctx.strokeStyle='#0f8a7a'; ctx.globalAlpha=0.6; ctx.setLineDash([2,5]); ctx.lineWidth=1.2;
-      ctx.beginPath(); ctx.moveTo(W-26,yTop); ctx.lineTo(W-26,axisY+lensHalf*0.3); ctx.stroke();
+      const xm=kant()>0?W-26:26; ctx.beginPath(); ctx.moveTo(xm,yTop); ctx.lineTo(xm,axisY+lensHalf*0.3); ctx.stroke();
       ctx.restore();
       ctx.save(); ctx.fillStyle='#0f8a7a'; ctx.font='600 12px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right';
       ctx.fillText('stralen evenwijdig → beeld op oneindig', W-30, 28);
@@ -1735,10 +1741,10 @@ function snellRefractDeg(n1,n2,i){
       ctx.font='700 13px Atkinson Hyperlegible, sans-serif'; ctx.textAlign='right'; ctx.fillText('P',Pp.x-8,Pp.y+4); ctx.restore(); }
 
     if(!allesAan){
-      read.innerHTML = `<span class="k">voorwerpsafstand do</span> <span class="v">${atFocus?'1,00 × f (in F1)':D.toFixed(2)+' × f'}</span><br>`+
+      read.innerHTML = `<span class="k">voorwerpsafstand do</span> <span class="v">${atFocus?'1,00 × f (in F)':D.toFixed(2)+' × f'}</span><br>`+
         `<span class="k">Zet minstens twee stralen aan om het beeld te zien.</span>`;
     } else if(atFocus){
-      read.innerHTML = `<span class="k">voorwerpsafstand v</span> <span class="v">= f (voorwerp in F1)</span><br>`+
+      read.innerHTML = `<span class="k">voorwerpsafstand v</span> <span class="v">= f (voorwerp in F)</span><br>`+
         `<span class="k">beeldafstand b</span> <span class="v">oneindig: er is geen beeld</span><br>`+
         `<span class="ok">alle stralen verlaten de lens evenwijdig aan elkaar</span><br>`+
         `<span class="k">toepassing:</span> <span class="v">schijnwerper, vuurtoren (evenwijdige bundel)</span>`;
@@ -1771,6 +1777,7 @@ function snellRefractDeg(n1,n2,i){
   function updateDoLabel(){ doLabel.textContent = `Voorwerpsafstand — do = ${Ds[+slider.value]} × f`; }
   function setMode(m){ mode=m; btnP.classList.toggle('secondary', m!=='principal'); btnA.classList.toggle('secondary', m!=='all'); }
   slider.addEventListener('input',()=>{ updateDoLabel(); draw(); });
+  kantChk.addEventListener('change',()=>draw());
   btnP.addEventListener('click',()=>{ setMode('principal'); draw(); });
   btnA.addEventListener('click',()=>{ setMode('all'); draw(); });
   function updatePLabel(){ pLabel.textContent = 'Vertrekpunt van de stralen: '+PUNT[+pSlider.value][0]; }
@@ -2893,7 +2900,7 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
     ctx.strokeStyle='#31404f'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(10,AY); ctx.lineTo(W-10,AY); ctx.stroke();
     // lens
     ctx.fillStyle='rgba(139,190,255,0.18)'; ctx.strokeStyle='rgba(61,127,191,0.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(LX,AY-190); ctx.quadraticCurveTo(LX+22,AY,LX,AY+170); ctx.quadraticCurveTo(LX-22,AY,LX,AY-190); ctx.fill(); ctx.stroke();
-    [[-f,'F1'],[f,'F2']].forEach(([x,t])=>{ ctx.fillStyle='#1D2A36'; ctx.beginPath(); ctx.arc(LX+x*K,AY,3,0,Math.PI*2); ctx.fill(); zText(ctx,t,LX+x*K,AY+20,{size:12,align:'center',color:'#51606E'}); });
+    [[-f,'F'],[f,"F'"]].forEach(([x,t])=>{ ctx.fillStyle='#1D2A36'; ctx.beginPath(); ctx.arc(LX+x*K,AY,3,0,Math.PI*2); ctx.fill(); zText(ctx,t,LX+x*K,AY+20,{size:12,align:'center',color:'#51606E'}); });
     zText(ctx,'O',LX+8,AY+16,{size:12,weight:700});
     const xo=LX-v*K, yo=AY-V*K, xb=LX+b*K, yb=AY+B*K; // B positief = omgekeerd (onder de as) bij reëel beeld
     // gelijkvormige driehoeken

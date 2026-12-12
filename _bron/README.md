@@ -181,3 +181,5 @@ Grafieken lezen in stappen (3NW Snelheid, oefening 7 en 13): `_bron/kijk/grafiek
 Extra tekenoefeningen samenstellen en ontbinden (3NW, E1 en E2 na oefening 15): `_bron/kijk/extra_krachten.py` (draai vóór `bijsnijden.py`).
 
 Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).
+
+Stappenplan beeldconstructie bij een bolle lens (cursus-lenzen deel 2 en optica.html scène 4.1–4.2): `_bron/kijk/stappenplan_lens.py` (idempotent, marker `<!--stappenplan-lens-->`). De tool heeft een schakelaar "Voorwerp rechts van de lens".
