@@ -88,7 +88,7 @@ C_rr = dict(delen=[
  D4('Je kan alleen rekenen met grootheden in dezelfde eenheden. Daarom zet je eerst om naar SI-eenheden.',
     ('De druk van een boek', 'Een boek van 1,2 kg ligt op een tafel. Het contactoppervlak is 300 cm². Bereken de druk.',
      [('Omzetten', '300 cm² = 300 : 10 000 = 0,030 m², want 1 m² = 10 000 cm².'), ('Kracht', 'F = m · g = 1,2 kg · 9,81 N/kg = 11,8 N, want het boek duwt met zijn gewicht op de tafel.'), ('Druk', 'p = F / A = 11,8 N / 0,030 m² = 393,3 Pa.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 393,3 Pa ≈ 3,9 · 10² Pa')]),
-    [('Hoeveel m² is 40 cm²?', '40 : 10 000 = 0,0040 m².'), ('Hoeveel m/s is 90 km/h?', '90 : 3,6 = 25 m/s.')],
+    [('Hoeveel m² is 40 cm²?', '40 : 10 000 = 0,0040 m².'), ('Hoeveel m/s is 90 km/h?', '90 km/h = <span class="fr"><span>90</span><span>3,6</span></span> m/s = 25 m/s.')],
     ([('Hoeveel cm in 1 m?', '100')], [('Hoeveel cm² in 1 m²?', '10 000', '100'), ('72 km/h in m/s?', '20 m/s')], [('Waarom eerst omzetten?', 'formules werken met SI-eenheden')]),
     letop='1 m² is geen 100 cm², maar 10 000 cm²: je deelt twee keer door 100.'),
  D4('Heel grote en heel kleine getallen schrijf je met een macht van 10. Zo reken je er makkelijk mee.',

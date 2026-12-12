@@ -1,4 +1,5 @@
-# Voegt onder één figuur per deel een kijkvraag toe, met een zinsbegin (taalsteun) en een antwoord om open te klappen.
+# Voegt per deel een kijkvraag over één figuur toe ("Kijk terug naar de figuur"), met een zinsbegin (taalsteun) en een antwoord om open te klappen.
+# De vraag staat aan het einde van het deel, vóór Test jezelf, zodat het antwoord niet in de tekst er direct onder staat.
 # Draai dit NA de cursusbouw en na _bron/dyn/dynamisch.py:  python3 /home/claude/toolswetenschappen/_bron/kijk/kijkvragen.py
 # Op papier en in Word staan de vraag en het zinsbegin; het antwoord niet (de Word-export slaat .kijk-antw over).
 import re, os, sys, html as H
@@ -18,10 +19,12 @@ for p, lijst in per.items():
         m = re.search(rf'<section[^>]*id="deel{d}".*?</section>', s, re.S); assert m, (p, d)
         sec = m.group(0)
         figs = [f.end() for f in re.finditer(r'</figure>', sec)]; assert len(figs) > i, (p, d, i)
-        blok = (f'<div class="kijk"><p class="kijk-v"><b>Kijk en denk.</b> {v}</p><p class="kijk-z"><i>Begin je antwoord zo:</i> “{z}”</p>'
+        blok = (f'<div class="kijk"><p class="kijk-v"><b>Kijk terug naar de figuur.</b> {v}</p><p class="kijk-z"><i>Begin je antwoord zo:</i> “{z}”</p>'
                 f'<details class="kijk-antw"><summary>Toon het antwoord</summary><p>{a}</p></details><!--/kijk--></div>')
         j = figs[i]
-        # staat er een dynamische figuur direct onder, dan komt de kijkvraag ervoor (ze hoort bij de vaste figuur)
+        # aan het einde van het deel, vóór Test jezelf: zo staat het antwoord niet in de tekst er direct onder
+        k = sec.find('<div class="denk"', j)
+        j = k if k != -1 else sec.rfind('</section>')
         sec2 = sec[:j] + blok + sec[j:]
         s = s[:m.start()] + sec2 + s[m.end():]
     s = s.replace('</head>', CSS + '</head>', 1)

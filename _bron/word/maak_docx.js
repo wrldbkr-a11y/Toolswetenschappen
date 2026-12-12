@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation, SectionType } = require('docx');
+  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation, SectionType, HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, HorizontalPositionAlign, TextWrappingType, TextWrappingSide } = require('docx');
 
 /* naam van elke tool zoals op de tegel van Leerplek wetenschappen (uit index.html) */
 const TOOLNAAM = (() => { const m = {}; try {
@@ -238,6 +238,32 @@ function blokken(items, ctx) {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 21 : 22 }),
           ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+        // rustig: een smalle tekening op schaal (≤ 8,5 cm) komt rechts naast de tekst, met tekstomloop (geen tabel)
+        const fi = it.body.findIndex(b => b.type === 'fig'), ff = fi >= 0 ? ctx.figs[it.body[fi].i] : null;
+        const nFig = it.body.filter(b => b.type === 'fig').length, cmE = 360000;
+        if (RUSTIG && ff && nFig === 1 && ff.opschaal && ff.vbw && ff.vbw * 0.5 / 20 <= 8.5) {
+          const wcm = ff.vbw * 0.5 / 20, hcm = ff.vbh * 0.5 / 20, kpx = 37.795;
+          const titel = out[out.length - 1];
+          out.pop();
+          out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [
+            new ImageRun({ type: 'png', data: fs.readFileSync(ff.f), transformation: { width: Math.round(wcm * kpx), height: Math.round(hcm * kpx) },
+              floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.MARGIN, align: HorizontalPositionAlign.RIGHT },
+                verticalPosition: { relative: VerticalPositionRelativeFrom.PARAGRAPH, offset: 0 }, allowOverlap: false, lockAnchor: true,
+                wrap: { type: TextWrappingType.SQUARE, side: TextWrappingSide.LEFT }, margins: { left: 0.3 * cmE, bottom: 0.2 * cmE } },
+              altText: { title: 'figuur', description: 'tekening op schaal', name: 'figuur' } }),
+            new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 21 }),
+            ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+          const rest = it.body.filter((b, k) => k !== fi && !(k === fi + 1 && b.type === 'p' && !(b.runs || []).length));
+          const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(rest, ctx)); ctx.houdSamen = oud;
+          // tekst die naast de tekening staat: hoogte schatten; daarna ruimte tot onder de tekening (nooit tekst van de volgende oefening ernaast)
+          const tekstBreed = 17 - wcm - 0.3, perRegel = tekstBreed * 5.0;
+          const tel = r => Math.max(1, Math.ceil((r || []).map(x => x.t || '').join('').length / perRegel));
+          let regels = 1;
+          rest.forEach(b => { if (b.type === 'p') regels += tel(b.runs); else if (b.type === 'ol' || b.type === 'ul') b.items.forEach(li => regels += tel(li)); });
+          const tekstCm = regels * 0.5 + 0.4, tekort = hcm - 0.8 * tekstCm;
+          if (tekort > 0) out.push(new Paragraph({ spacing: { before: Math.round(tekort * 567), after: 0, line: 240 }, children: [new TextRun({ text: '', size: 2 })] }));
+          break;
+        }
         const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(it.body, ctx)); ctx.houdSamen = oud; break; }
       default: break;
     }

@@ -100,7 +100,7 @@ V.update({
  (3, 'Op een wip zit een kind van 30 kg op 2,0 m van het draaipunt. Waar moet een kind van 40 kg zitten voor evenwicht? Leg uit.', 'Moment links = moment rechts: 30 · 2,0 = 40 · r, dus r = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.'),
  ('mc', 'Wanneer is een voorwerp in labiel evenwicht?', ['Het zwaartepunt ligt onder het steunpunt.', 'Het zwaartepunt ligt boven het steunpunt en gaat omlaag als het voorwerp kantelt.', 'Er werken geen krachten.', 'De resulterende kracht is groot.'], 1, 'Bij labiel evenwicht gaat het zwaartepunt omlaag bij een kleine verstoring: het voorwerp valt om.')],
 'snelheid-3nw': [
- (2, 'Een tram rijdt 600 m in 1,5 min. Bereken de gemiddelde snelheid in m/s en in km/h.', 'v = 600 m / 90 s = 6,7 m/s; 6,7 · 3,6 = 24 km/h.'),
+ (2, 'Een tram rijdt 600 m in 1,5 min. Bereken de gemiddelde snelheid in m/s en in km/h.', 'v = 600 m / 90 s = 6,7 m/s; 6,7 m/s = 6,7 · 3,6 km/h = 24 km/h.'),
  (3, 'Twee x(t)-grafieken zijn rechten. De ene is steiler dan de andere. Wat zegt dat over de snelheid? Wat betekent een horizontaal stuk?', 'Steiler = grotere snelheid (grotere helling Δx/Δt). Horizontaal = de positie verandert niet: stilstand.'),
  ('mc', 'In een v(t)-grafiek is de oppervlakte onder de lijn …', ['de snelheid', 'de verplaatsing', 'de tijd', 'de versnelling'], 1, 'Oppervlakte = v · Δt = Δx: de verplaatsing.')],
 'energie-behoud': [
@@ -164,7 +164,7 @@ V.update({
  (3, 'Op een kar werken 40 N naar rechts en 40 N naar links. De kar rijdt al naar rechts. Wat gebeurt er? Leg uit.', 'F_r = 0 N. De kar behoudt haar bewegingstoestand: ze rijdt even snel rechtdoor (traagheid).'),
  ('mc', 'Een fietser rijdt naar rechts. De resulterende kracht wijst naar links. Wat gebeurt er?', ['hij gaat sneller', 'hij gaat trager', 'hij maakt een bocht', 'er verandert niets'], 1, 'F_r tegen de bewegingszin in: trager.')],
 'snelheid-3aso': [
- (2, 'Zet 54 km/h om naar m/s.', '54 ÷ 3,6 = 15 m/s.'),
+ (2, 'Zet 54 km/h om naar m/s.', '54 km/h = <span class="fr"><span>54</span><span>3,6</span></span> m/s = 15 m/s.'),
  (3, 'Een bus rijdt 30 km in 40 min. Is 45 km/h ook zijn snelheid aan een rood licht? Leg uit.', 'Nee: 45 km/h is de gemiddelde snelheid. Aan het rood licht is de ogenblikkelijke snelheid 0 km/h.'),
  ('mc', 'Hoe zie je in een x(t)-grafiek dat een voorwerp stilstaat?', ['een schuine lijn', 'een horizontale lijn', 'een verticale lijn', 'een lijn door de oorsprong'], 1, 'De positie verandert niet: een horizontaal stuk.')],
 'chemie-ionvorming': [

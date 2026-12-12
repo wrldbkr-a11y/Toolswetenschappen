@@ -96,7 +96,7 @@ d2 = f'''<p>Op de baan kies je een <b>oorsprong</b> (de plaats 0 m). Elke plaats
 d3 = f'''{kader('Definities', '<ul><li>De <b>snelheid</b> zegt hoeveel meter een voorwerp zich verplaatst per seconde.</li><li>De <b>gemiddelde snelheid</b> = verplaatsing gedeeld door het tijdsverloop: <b>v<sub>gem</sub> = Δx / Δt</b>.</li><li>De <b>ogenblikkelijke snelheid</b> is de snelheid op één tijdstip. Je leest ze af op de snelheidsmeter.</li></ul>')}
 <p>De eenheid van snelheid is <b>m/s</b>. In het verkeer gebruik je <b>km/h</b>. Omzetten: <b>1 m/s = 3,6 km/h</b>. Van m/s naar km/h: × 3,6. Van km/h naar m/s: ÷ 3,6.</p>
 {figuur(G_TRAM, 'De x(t)-grafiek van de tram: van A naar B, een halte van 20 s, dan van B naar C.')}
-<p>De tram rijdt 700 m in 60 s: v<sub>gem</sub> = 700 m ÷ 60 s ≈ 12 m/s. Toch was de snelheid nooit 12 m/s: eerst 15 m/s, dan 0 m/s (halte), dan 20 m/s. De gemiddelde snelheid zegt niets over de snelheid op één moment.</p>
+<p>De tram rijdt 700 m in 60 s: v<sub>gem</sub> = <span class="fr"><span>Δx</span><span>Δt</span></span> = <span class="fr"><span>700 m</span><span>60 s</span></span> ≈ 12 m/s. Maar de tram reed niet de hele tijd even snel: tijdens de halte stond hij stil. De gemiddelde snelheid zegt dus niets over de snelheid op één moment. Hoe snel de tram in elk stuk reed, bereken je in 2.2.</p>
 {tool('snelheid-3aso.html#s2', 'Kies een tijdsinterval in de tool en vergelijk')}'''
 d4 = f'''{kader('Definitie', '<p>Een <b>eenparig rechtlijnige beweging (ERB)</b> is een beweging langs een <b>rechte</b> baan met een <b>constante snelheid</b>. In elke seconde legt het voorwerp dezelfde afstand af.</p>')}
 {kader('Formules', '<p><b>v = Δx / Δt</b> &nbsp;&nbsp; → &nbsp;&nbsp; <b>Δx = v · Δt</b> &nbsp;&nbsp; → &nbsp;&nbsp; <b>Δt = Δx / v</b></p><p>v in m/s, Δx in m, Δt in s. Bij een ERB is de gemiddelde snelheid gelijk aan de snelheid op elk moment.</p>')}
@@ -139,11 +139,11 @@ C = dict(delen=[
  D('Snelheid zegt hoeveel meter je per seconde aflegt. De gemiddelde snelheid kijkt naar de hele rit, de ogenblikkelijke snelheid naar één moment.',
    ('Gemiddelde snelheid van Amina', 'Amina fietst 3,6 km naar school in 12 minuten. Wat is haar gemiddelde snelheid in m/s en in km/h?' + GEHEUGEN,
     [('Eenheden', 'Δx = 3,6 km = 3600 m en Δt = 12 min = 720 s, want de formule werkt met m en s.'),
-     ('Formule', 'v<sub>gem</sub> = Δx / Δt = 3600 m ÷ 720 s = 5,0 m/s.'),
-     ('km/h', '5,0 m/s × 3,6 = 18 km/h.'),
+     ('Formule', 'v<sub>gem</sub> = <span class="fr"><span>Δx</span><span>Δt</span></span> = <span class="fr"><span>3600 m</span><span>720 s</span></span> = 5,0 m/s.'),
+     ('km/h', 'v = 5,0 m/s = 5,0 · 3,6 km/h = 18 km/h.'),
      ('Antwoord', 'Amina fietst gemiddeld 5,0 m/s, of 18 km/h.')]),
    [('Waarom is de gemiddelde snelheid van een tramrit lager dan de snelheid tussen de haltes?', 'De tram staat ook stil aan de haltes. Dat tijdsverloop telt mee, maar de tram verplaatst zich dan niet.'),
-    ('Hoeveel km/h is 15 m/s?', '15 · 3,6 = 54 km/h.')],
+    ('Hoeveel km/h is 15 m/s?', '15 m/s = 15 · 3,6 km/h = 54 km/h.')],
    ([('Hoeveel seconden zitten in een uur?', '3600')],
     [('10 m/s = ? km/h', '36 km/h', '2,8 km/h'), ('72 km/h = ? m/s', '20 m/s')],
     [('Gemiddeld of ogenblikkelijk: de flitspaal meet …', 'ogenblikkelijk')]),
@@ -208,12 +208,12 @@ OEF1 = ''.join([
      [('a', 'tijdstip'), ('b', 'tijdsverloop'), ('c', 'positie'), ('d', 'verplaatsing (Δx = 400 m)')], 'Wanneer = tijdstip, hoelang = tijdsverloop, waar = positie, hoever veranderd = verplaatsing.'),
 
  oef('opl_2', 2, 'Omzetten', 'Zet om.<br>a) 15 m/s = … km/h &nbsp; b) 90 km/h = … m/s &nbsp; c) 30 km/h = … m/s (zone 30 in Brussel)',
-     [('a', '15 × 3,6 = 54 km/h'), ('b', '90 ÷ 3,6 = 25 m/s'), ('c', '30 ÷ 3,6 ≈ 8,3 m/s')], 'm/s → km/h: × 3,6; km/h → m/s: ÷ 3,6.'),
+     [('a', '15 m/s = 15 · 3,6 km/h = 54 km/h'), ('b', '90 km/h = <span class="fr"><span>90</span><span>3,6</span></span> m/s = 25 m/s'), ('c', '30 km/h = <span class="fr"><span>30</span><span>3,6</span></span> m/s ≈ 8,3 m/s')], 'm/s → km/h: × 3,6; km/h → m/s: ÷ 3,6.'),
 
  oef('opl_1', 1, 'Positie en verplaatsing', 'Een tram vertrekt op de positie 200 m, om 8.05 u. Om 8.07 u is hij op de positie 650 m.<br>a) Bereken de verplaatsing.<br>b) Bereken het tijdsverloop in seconden.<br>c) Daarna rijdt de tram terug naar de positie 400 m. Bereken die verplaatsing. Wat betekent het minteken?',
      [('a', 'Δx = x₂ − x₁ = 650 m − 200 m = 450 m'), ('b', 'Δt = 8.07 u − 8.05 u = 2 min = 120 s'), ('c', 'Δx = 400 m − 650 m = −250 m: de tram rijdt terug, in de andere zin')], 'Δx = 450 m; Δt = 120 s; daarna Δx = −250 m.'),
  oef('opl_1', 1, 'Wie is het snelst?', 'Een fietser rijdt 36 km/h, een scooter 12 m/s en een loper 5,0 m/s. Zet alles om naar m/s en rangschik van traag naar snel.',
-     [('Fietser', '36 km/h ÷ 3,6 = 10 m/s'), ('Scooter', '12 m/s'), ('Loper', '5,0 m/s'), ('Rangschikken', 'loper (5,0 m/s), fietser (10 m/s), scooter (12 m/s)')], 'Vergelijk pas als alles in dezelfde eenheid staat.'),
+     [('Fietser', '36 km/h = <span class="fr"><span>36</span><span>3,6</span></span> m/s = 10 m/s'), ('Scooter', '12 m/s'), ('Loper', '5,0 m/s'), ('Rangschikken', 'loper (5,0 m/s), fietser (10 m/s), scooter (12 m/s)')], 'Vergelijk pas als alles in dezelfde eenheid staat.'),
 ])
 OEF2 = ''.join([
  oef('opl_3', 3, 'Rekenen met de ERB', 'Een trein rijdt met een constante snelheid van 30 m/s.<br>a) Hoeveel meter legt hij af in 2,0 minuten?<br>b) Hoelang doet hij over 9,0 km?',
@@ -229,7 +229,7 @@ OEF2 = ''.join([
      [('0–10 s', 'v = 0 m/s: een lijn op de tijdas.'), ('10–30 s', 'v = 10 m/s: een horizontale lijn op 10 m/s.'), ('30–50 s', 'v = 0 m/s.')],
      'Drie horizontale stukken: 0, 10 en 0 m/s.'),
  oef('opl_1', 1, 'Gemiddelde snelheid', 'Een bus rijdt van Brussel-Noord naar Leuven: 30 km in 40 min.<br>a) Bereken de gemiddelde snelheid in km/h.<br>b) Zet om naar m/s.<br>c) Onderweg stond de bus even stil aan een rood licht. Is de ogenblikkelijke snelheid dan ook 45 km/h? Leg uit.',
-     [('a', 'Δt = 40 min = 0,667 h; v<sub>gem</sub> = Δx / Δt = 30 km / 0,667 h = 45 km/h'), ('b', '45 km/h ÷ 3,6 = 12,5 m/s ≈ 13 m/s'), ('c', 'nee: aan het rood licht is de ogenblikkelijke snelheid 0 km/h; 45 km/h is een gemiddelde over de hele rit')],
+     [('a', 'Δt = 40 min = 0,667 h; v<sub>gem</sub> = Δx / Δt = 30 km / 0,667 h = 45 km/h'), ('b', '45 km/h = <span class="fr"><span>45</span><span>3,6</span></span> m/s = 12,5 m/s ≈ 13 m/s'), ('c', 'nee: aan het rood licht is de ogenblikkelijke snelheid 0 km/h; 45 km/h is een gemiddelde over de hele rit')],
      'v<sub>gem</sub> = 45 km/h ≈ 13 m/s'),
  oef('opl_1', 1, 'ERB of niet?', 'Is het een eenparig rechtlijnige beweging? Leg kort uit.<ol class="deelvragen" type="a"><li>Een roltrap in het station.</li><li>Een auto in de file.</li><li>Een bal die je laat vallen.</li><li>Een trein met cruise control op een recht spoor.</li></ol>',
      [('a', 'ja: rechte baan, constante snelheid'), ('b', 'nee: hij stopt en vertrekt telkens'), ('c', 'nee: de bal gaat steeds sneller'), ('d', 'ja: recht en constante snelheid')], 'ERB: een rechte baan én een constante snelheid.'),

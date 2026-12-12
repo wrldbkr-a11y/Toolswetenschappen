@@ -46,6 +46,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Elke berekening met eenheden. Laatste stap: "Afronden".
 - Eenheden omzetten: vervang het voorvoegsel door de macht van 10 (2,4 km = 2,4 · 10³ m). Massa naar kg in twee stappen (mg → g → kg).
 - Omgevormde formules met een horizontale breukstreep, niet met een schuine streep. Formules naast elkaar met duidelijke ruimte.
+- Snelheid omzetten: de eenheid blijft staan in elke stap. v = 5,0 m/s = 5,0 · 3,6 km/h = 18 km/h; v = 90 km/h = 90/3,6 m/s = 25 m/s (met horizontale breukstreep). Nooit "5,0 m/s × 3,6 = 18 km/h" of "90 ÷ 3,6 = 25 m/s". De regel "m/s → km/h: × 3,6" mag als geheugensteun.
 - In redeneeroefeningen zijn eenheden en afronden niet verplicht.
 - Omvormen: 3de jaar alleen het kruisproduct. Vanaf het 4de jaar ook formules met een plus (eerst de plus weg).
 - Het boekje "Rekenen en redeneren" is de bijlage; de cursus verwijst ernaar met 🧮.
@@ -117,6 +118,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Oefenreeks per hoofdstuk: 4 à 6 oefeningen, minstens 2 tekenoefeningen. Daarna een gemengde reeks en uitdagingen (DOK 3) met één kader "Zo pak je een uitdaging aan". Tips bouwen af; bij de laatste geen tip.
 - Transfer, "zelfde principe, andere verpakking" (`_bron/kijk/transfer.py`, LPD 1F – verbanden tussen grootheden): per jaar 2 à 3 grote lijnen die terugkomen (3NW: evenredigheid; traagheid en resulterende kracht). Per lijn één transferreeks met een vaste vraag bovenaan ("Wat verandert er? Wat blijft gelijk? Hoeveel keer?") en vier delen: direct → verwoord → verstopt → valstrik (een andere grootheid verandert), plus één sorteeropdracht (groeperen volgens het principe, niet volgens het voorwerp, zonder te rekenen). Ze komen in de plaats van een directe toepassing, niet erbovenop. In de leerkrachtversie het label LPD 1F met de typische fouten; de woorden "verstopt" en "valstrik" staan niet in de leerlingentekst.
 - Oplossingen staan alleen online; de leerkracht geeft ze vrij. De Word-versie voor leerlingen heeft geen oplossingen.
+- Kijkvraag bij een figuur (`_bron/kijk/kijkvragen.py`): "Kijk terug naar de figuur", aan het einde van het deel (vóór Test jezelf), nooit direct onder de figuur met de uitleg erna: anders lezen leerlingen het antwoord gewoon in de volgende alinea. Het antwoord beantwoordt alleen de vraag en staat online openklikbaar.
+- Geen getallen of resultaten in de uitleg die pas later berekend worden, zonder berekening of verwijzing (bv. "Hoe snel de tram in elk stuk reed, bereken je in 2.2.").
 - "Weet je nog?": niet te makkelijk, belangrijk voor wat volgt, af en toe over een ander onderwerp. Geen vals gevoel van beheersen.
 - Test jezelf toetst echt naar het lesdoel en het leerplandoel.
 - Het Cornell-schema bouwt de leerkracht op het bord; het staat niet in de leerlingencursus.
@@ -134,6 +137,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Voorbeelden (uitgewerkt voorbeeld, voorbeeld uit het leven): geen kader, een potloodje bij de titel; bij een voorbeeldblok een dunne grijze lijn links.
 - Figuren gecentreerd op een eigen regel, 8–10 pt marge. Standaard 8–11 cm breed (50–70 % van de tekstbreedte), hoogstens 11 cm hoog; alleen brede detailfiguren en de conceptcartoon (`figure.vol`) tot de volle breedte. Verhoudingen blijven. Eén bijschrift van 8,5 pt, gecentreerd en gekoppeld aan de figuur. Tekenoefeningen blijven op ware grootte.
 - Schaallijntje (1 cm) dicht bij de tekening: links onder wat getekend staat, niet los in een hoek.
+- Een smalle tekening op schaal (≤ 8,5 cm) in een oefening staat rechts naast de tekst, met tekstomloop (geen tabel); de volgende oefening begint pas onder de tekening.
 - Formules met een echte horizontale breukstreep, ook in de lopende tekst (geen "a / b"). Bij een omvorming staat elke stap (→) op een eigen regel.
 - Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
 - Na elke export naar PDF: alle pagina's nakijken op afgesneden figuren of labels, losse koppen, weggevallen symbolen en formules. PDF maken met LibreOffice mét LibreOffice Math (anders vallen breuken weg).

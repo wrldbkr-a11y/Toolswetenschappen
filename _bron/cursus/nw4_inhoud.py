@@ -276,7 +276,7 @@ C['energie'] = dict(delen=[
    'Energie "verdwijnt" nooit. Wat je verliest, is <b>nuttige</b> energie: ze wordt thermische energie.'),
  D('Met drie formules bereken je de gravitationele potentiële energie, de kinetische energie en de elastische potentiële energie. Let op de kwadraten bij v en Δl.',
    ('Een fietser', 'Lina (samen met haar fiets 70 kg) rijdt 18 km/h. Bereken haar kinetische energie.',
-    [('Omzetten', 'v = 18 km/h : 3,6 = 5,0 m/s. <i>Waarom?</i> In de formule moet v in m/s.'),
+    [('Omzetten', 'v = 18 km/h = <span class="fr"><span>18</span><span>3,6</span></span> m/s = 5,0 m/s. <i>Waarom?</i> In de formule moet v in m/s.'),
      ('Formule', 'E<sub>kin</sub> = ½ · m · v². <i>Waarom deze?</i> Het gaat om bewegingsenergie.'),
      ('Oplossing', 'E<sub>kin</sub> = ½ · 70 kg · (5,0 m/s)² = ½ · 70 kg · 25 m²/s² = 875 J. <i>Let op:</i> eerst v kwadrateren, dan vermenigvuldigen.'),
      ('Antwoord', 'E<sub>kin</sub> = 8,8 · 10² J')]),

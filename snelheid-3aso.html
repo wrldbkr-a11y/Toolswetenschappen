@@ -802,7 +802,7 @@
   $('b_t').addEventListener('input', basis); basis();
   function omzet() { var v = parseFloat(String($('o_in').value).replace(',', '.')), o = $('o_out');
     if (isNaN(v)) { o.innerHTML = 'Typ een getal.'; return; }
-    o.innerHTML = $('o_eh').value === 'kmh' ? fm(v, 2).replace(/,?0+$/, '') + ' km/h : 3,6 = <span class="groot">' + fm(v / 3.6, 2) + ' m/s</span>' : fm(v, 2).replace(/,?0+$/, '') + ' m/s · 3,6 = <span class="groot">' + fm(v * 3.6, 2) + ' km/h</span>'; }
+    o.innerHTML = $('o_eh').value === 'kmh' ? fm(v, 2).replace(/,?0+$/, '') + ' km/h = ' + fm(v, 2).replace(/,?0+$/, '') + ' : 3,6 m/s = <span class="groot">' + fm(v / 3.6, 2) + ' m/s</span>' : fm(v, 2).replace(/,?0+$/, '') + ' m/s = ' + fm(v, 2).replace(/,?0+$/, '') + ' · 3,6 km/h = <span class="groot">' + fm(v * 3.6, 2) + ' km/h</span>'; }
   $('o_in').addEventListener('input', omzet); $('o_eh').addEventListener('change', omzet); omzet();
 
   /* ---- 2.1 tramrit x(t) ---- */
@@ -855,8 +855,8 @@
   /* ---- rekenen oefenen ---- */
   var rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, kies = function (a) { return a[rnd(0, a.length - 1)]; };
   var GEN = {
-    kmh: function () { if (Math.random() < .5) { var k = kies([18, 36, 54, 72, 90, 108, 30, 50, 120]); return {q: 'De tram rijdt ' + k + ' km/h. Hoeveel is dat in m/s?', a: k / 3.6, e: 'm/s', u: k + ' km/h : 3,6 = ' + fm(k / 3.6, 1) + ' m/s', f: [[k * 3.6, 'Van km/h naar m/s deel je door 3,6.']]}; }
-      var m = kies([2, 5, 8, 12, 15, 20, 25, 1.5]); return {q: 'Een fietser rijdt ' + fm(m, 1).replace(',0', '') + ' m/s. Hoeveel is dat in km/h?', a: m * 3.6, e: 'km/h', u: fm(m, 1).replace(',0', '') + ' m/s · 3,6 = ' + fm(m * 3.6, 1) + ' km/h', f: [[m / 3.6, 'Van m/s naar km/h vermenigvuldig je met 3,6.']]}; },
+    kmh: function () { if (Math.random() < .5) { var k = kies([18, 36, 54, 72, 90, 108, 30, 50, 120]); return {q: 'De tram rijdt ' + k + ' km/h. Hoeveel is dat in m/s?', a: k / 3.6, e: 'm/s', u: 'v = ' + k + ' km/h = ' + k + ' : 3,6 m/s = ' + fm(k / 3.6, 1) + ' m/s', f: [[k * 3.6, 'Van km/h naar m/s deel je door 3,6.']]}; }
+      var m = kies([2, 5, 8, 12, 15, 20, 25, 1.5]); return {q: 'Een fietser rijdt ' + fm(m, 1).replace(',0', '') + ' m/s. Hoeveel is dat in km/h?', a: m * 3.6, e: 'km/h', u: 'v = ' + fm(m, 1).replace(',0', '') + ' m/s = ' + fm(m, 1).replace(',0', '') + ' · 3,6 km/h = ' + fm(m * 3.6, 1) + ' km/h', f: [[m / 3.6, 'Van m/s naar km/h vermenigvuldig je met 3,6.']]}; },
     v: function () { var d = kies([100, 200, 400, 1500, 3000]), tt = kies([20, 40, 50, 80, 120, 300]); return {q: 'Een leerling legt ' + d + ' m af in ' + tt + ' s met constante snelheid. Bereken de snelheid.', a: d / tt, e: 'm/s', u: 'v = Δx / Δt = ' + d + ' m / ' + tt + ' s = ' + fm(d / tt, 2) + ' m/s', f: [[tt / d, 'Je deelde in de verkeerde volgorde. v = Δx / Δt.']]}; },
     dx: function () { var v = kies([1.5, 4, 6, 12, 15, 20]), tt = kies([10, 30, 45, 60, 120]); return {q: 'De metro rijdt ' + fm(v, 1).replace(',0', '') + ' m/s gedurende ' + tt + ' s (ERB). Bereken de verplaatsing.', a: v * tt, e: 'm', u: 'Δx = v · Δt = ' + fm(v, 1).replace(',0', '') + ' m/s · ' + tt + ' s = ' + fm(v * tt, 0) + ' m', f: [[v / tt, 'Je deelde. Δx = v · Δt: vermenigvuldig.']]}; },
     dt: function () { var v = kies([2, 4, 5, 8, 10, 25]), d = kies([100, 200, 500, 1000, 2000]); return {q: 'Hoelang doet een fietser over ' + d + ' m bij een constante snelheid van ' + v + ' m/s?', a: d / v, e: 's', u: 'Δt = Δx / v = ' + d + ' m / ' + v + ' m/s = ' + fm(d / v, 1) + ' s', f: [[v / d, 'Je deelde in de verkeerde volgorde. Δt = Δx / v.'], [d * v, 'Je vermenigvuldigde. Δt = Δx / v.']]}; },

@@ -34,7 +34,7 @@ N = [
  ('radioactiviteit', 2, 'Noem drie manieren om je te beschermen', 'Je krijgt een geabsorbeerde dosis van 2,0 mGy aan α-straling (stralingsweegfactor 20). Bereken de equivalente dosis.', 'H = w<sub>R</sub> · D = 20 · 2,0 mGy = 40 mSv.'),
  ('radioactiviteit', 3, 'Waarmee dateer je gesteenten', 'Een bot bevat nog 25 % van zijn C-14 (halveringstijd 5730 jaar). Hoe oud is het?', '25 % = 2 halveringstijden: 2 · 5730 = 1,1 · 10⁴ jaar.'),
  ('schakelingen-4nw', 2, 'Waarom kan een stekkerdoos overbelast raken', 'Bereken de substitutieweerstand van 6,0 Ω en 3,0 Ω in parallel, en van dezelfde weerstanden in serie.', 'Parallel: 1/R = 1/6,0 + 1/3,0 = 1/2,0, dus R = 2,0 Ω. Serie: R = 6,0 + 3,0 = 9,0 Ω.'),
- ('snelheid', 3, 'Wat toont de snelheidsmeter van een auto', 'Hoeveel km/h is 15 m/s?', '15 · 3,6 = 54 km/h.'),
+ ('snelheid', 3, 'Wat toont de snelheidsmeter van een auto', 'Hoeveel km/h is 15 m/s?', '15 m/s = 15 · 3,6 km/h = 54 km/h.'),
  ('snelheid', 4, 'Hoe vorm je de formule van de snelheid om', 'Een tram rijdt 12 m/s. Hoe ver komt hij in 45 s?', 'Δx = v · Δt = 12 · 45 = 540 m.'),
  ('snelheid', 5, 'Wat betekent een horizontaal stuk in een x(t)-grafiek', 'Een fietser vertrekt in x = 0 m en rijdt 10 s lang 5,0 m/s. Teken de x(t)- en de v(t)-grafiek.', 'x(t): een rechte van (0 s; 0 m) tot (10 s; 50 m). v(t): een horizontale lijn op 5,0 m/s, van 0 s tot 10 s.'),
  ('snelheid', 6, 'Hoe herken je versnellen in een x(t)-grafiek', 'Een v(t)-grafiek is 4,0 s lang horizontaal op 3,0 m/s. Bereken de verplaatsing met de oppervlakte.', 'De oppervlakte is een rechthoek: Δx = 3,0 · 4,0 = 12 m.'),
