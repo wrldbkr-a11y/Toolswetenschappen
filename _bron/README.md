@@ -183,3 +183,7 @@ Extra tekenoefeningen samenstellen en ontbinden (3NW, E1 en E2 na oefening 15): 
 Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).
 
 Stappenplan beeldconstructie bij een bolle lens (cursus-lenzen deel 2 en optica.html scène 4.1–4.2): `_bron/kijk/stappenplan_lens.py` (idempotent, marker `<!--stappenplan-lens-->`). De tool heeft een schakelaar "Voorwerp rechts van de lens".
+
+Optica 3NW vanaf 2027-2028 (kleur, dode hoek, uitbreidingen, vergrotingsfactor meten): `_bron/kijk/optica_2027.py`. Idempotent. Draai na kijkvragen.py, rekenverwijzingen.py, meerkeuze_rest.py en herhaling.py (hun inhoud is mee aangepast).
+
+Rustig profiel online (alle cursuspagina's): `_bron/kijk/rustig_online.py` (idempotent, `<style id="rustig-online">`). Draai na elke cursusbouw.

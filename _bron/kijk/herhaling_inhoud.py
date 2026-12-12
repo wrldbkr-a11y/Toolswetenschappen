@@ -171,8 +171,8 @@ GEM = {
    [('a', 'de bal is ondoorschijnend: hij houdt het licht van de lamp tegen'), ('b', 'het beeld ligt even ver achter de spiegel: 1,5 m')], 'Schaduw: licht wordt tegengehouden. Spiegel: beeld even ver achter de spiegel.'),
   ('Breking of weerkaatsing?', 'Zeg telkens of het om breking, weerkaatsing of totale weerkaatsing gaat. a) Je ziet jezelf in een etalage. b) Een rietje lijkt geknikt in een glas water. c) Licht blijft in een glasvezel. d) Een vergrootglas maakt letters groter.',
    [('a', 'weerkaatsing'), ('b', 'breking'), ('c', 'totale weerkaatsing'), ('d', 'breking in een bolle lens')], 'Let op het woord: weerkaatsen = terugkaatsen, breken = van richting veranderen bij een overgang.'),
-  ('Lens en oog', 'Een voorwerp staat 12 cm voor een bolle lens met f = 4,0 cm. a) Ligt het voorwerp voorbij 2F? b) Geef de kenmerken van het beeld. c) Bereken de vergrotingsfactor als het beeld 6,0 cm achter de lens ligt.',
-   [('a', '2F ligt op 8,0 cm: 12 cm is verder, dus voorbij 2F'), ('b', 'omgekeerd, verkleind, reëel'), ('c', 'N = b / v = 6,0 cm / 12 cm = 0,50')], 'N = 0,50: het beeld is half zo groot.')],
+  ('Lens en oog', 'Een voorwerp staat 12 cm voor een bolle lens met f = 4,0 cm. a) Ligt het voorwerp voorbij 2F? b) Geef de kenmerken van het beeld. c) Waar ligt het beeld: tussen F\' en 2F\', in 2F\' of voorbij 2F\'?',
+   [('a', '2F ligt op 8,0 cm: 12 cm is verder, dus voorbij 2F'), ('b', 'omgekeerd, verkleind, reëel'), ('c', "tussen F' en 2F'")], "Voorwerp voorbij 2F: beeld tussen F' en 2F', omgekeerd, verkleind, reëel.")],
  # thema krachten (3NW) → op de pagina krachtmoment
  'krachtmoment': [
   ('Een kist op een helling', 'Een kist van 12 kg staat stil op een plank. a) Bereken de zwaartekracht. b) Welke kracht houdt de kist tegen? Is ze statisch of dynamisch? c) Waar teken je het gewicht van de kist?',

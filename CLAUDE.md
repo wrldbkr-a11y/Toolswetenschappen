@@ -78,6 +78,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Behoud van energie (4NW): de energiebalans als wipplank. Rekenen vanuit E_begin = E_eind, dan invullen (geen tabel).
 - Lenzen: symbolische lens (lijn met twee pijlpunten). Alle stralen uit één punt van het voorwerp komen samen in hetzelfde beeldpunt. Constructies vertrekken van de top van de voorwerppijl; in de theorie een lege opstelling op ruitjes, samen te construeren. Onder elke constructie: grootte, aard, stand en toepassing.
 - Stappenplan beeldconstructie (cursus en tool, `_bron/kijk/stappenplan_lens.py`): eerst de kant bepalen (het licht komt van het voorwerp; F ligt aan de kant van het voorwerp, F' aan de andere kant), dan de drie hoofdstralen als vaste regels. Ook een gespiegelde situatie (voorwerp rechts). Tool en cursus gebruiken dezelfde namen: F en F'.
+- Optica 3NW (vanaf 2027-2028, `_bron/kijk/optica_2027.py`): geen berekeningen of vraagstukken in het eerste trimester. Vergrotingsfactor: voorwerp en beeld op de tekening meten met een lat en zeggen hoeveel keer het beeld groter of kleiner is (geen N = B/V, geen omvormen); oefeningen met pijlen om te meten. Kleur hoort bij weerkaatsing: een voorwerp slorpt een deel van het licht op en weerkaatst de rest; een lichtbron telt kleuren op. Gezichtsveld tekenen, glasvezel en fata morgana zijn uitbreiding (label "Uitbreiding · niet voor de toets"); voor de toets alleen de dode hoek uitleggen. Totale weerkaatsing kwalitatief.
 - Grenshoek: de leerling tekent Ĝ en vergelijkt Î met Ĝ.
 - Optica en spiegels: echte voorwerpen (een potlood met de punt exact in het punt).
 - 4NW: thema's in lesvolgorde: 1 Druk, 2 Energie en vermogen, 3 Warmte en gassen, 4 Elektriciteit.
@@ -127,6 +128,9 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Leerkrachtversie: per deel alleen wisbordvragen (start, tijdens, einde) met antwoord en typische fout. Geen lesverloop.
 - Oefenplan (`_bron/kijk/oefenplan.py`): per hoofdstuk in de klas, thuis (hoogstens 3: leerlingen moeten ook studeren) en toets/examen (meerkeuze, gemengd, uitdagingen). Staat in de jaarplanning en als label bij elke oefening in de leerkrachtversie.
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
+
+### Online: dezelfde rust (`_bron/kijk/rustig_online.py`)
+- Het idee zonder gekleurd kader; denkvragen en kijkvragen in een wit kader met een dunne grijze rand en een grijs label; de knop "Toon de redenering" ingetogen. Ken dit (gekleurde rand links) en één Let op (oranje) blijven. Op papier staat bij een denkvraag: "Denk eerst zelf na. De redenering staat online in de cursus."
 
 ### Word en PDF: bladspiegel (rustig profiel, `RUSTIG=1`, bij fysica 3ASO, 3NW, 4NW en 5Wet, biologie en chemie 3ASO)
 - A4, marges 2 cm. Rustige voettekst: links de cursusnaam, rechts het paginanummer; doorlopende paginering.
