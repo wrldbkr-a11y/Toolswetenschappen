@@ -12,6 +12,10 @@ R = pathlib.Path(__file__).resolve().parents[2]
 VAST = ('<p class="vaste-vraag"><b>Vraag je telkens af:</b> Wat verandert er? Wat blijft gelijk? Hoeveel keer?</p>')
 
 
+def FR(a, b):
+    return f'<span class="fr"><span>{a}</span><span>{b}</span></span>'
+
+
 def lk(tekst):
     return f'<div class="edi"><div class="kop">LPD 1F – verbanden tussen grootheden (alleen voor de leerkracht)</div><p>{tekst}</p></div>'
 
@@ -85,6 +89,70 @@ T = {
                    ('groep 3', 'd en f: verandert niet. De massa hangt niet af van de plaats; de wrijvingscoëfficiënt hangt alleen af van de twee oppervlakken.')],
                   'Zoek altijd eerst: welke grootheid verandert er, en welke formule verbindt ze met de gevraagde grootheid?',
                   'Sorteeropdracht over drie hoofdstukken (zwaartekracht, wrijving, veerkracht). Valstrikken: e (half zo groot is ook evenredig) en f (de coëfficiënt verandert niet).'),
+    },
+    # ---------- Druk (4NW, Thema 1) ----------
+    'cursus-druk-vaste-stoffen.html': {
+        '6': oef('6', 'Zelfde principe, andere verpakking: druk',
+                 'Vier situaties. Ze lijken verschillend, maar achter elke situatie zit hetzelfde principe. Bereken niets: redeneer met "hoeveel keer".' + VAST,
+                 ['De kracht op een oppervlak wordt 3 keer groter. De oppervlakte blijft gelijk. Hoeveel keer groter wordt de druk?',
+                  'Je staat eerst op twee voeten, daarna op één voet. Wat gebeurt er met de druk op de vloer?',
+                  'Een mes snijdt slecht. Na het slijpen is de snijkant 5 keer smaller. Je duwt even hard. Waarom snijdt het nu beter? Hoeveel keer?',
+                  'Een baksteen ligt plat op het zand. Je legt er een tweede, dezelfde baksteen naast, ook plat. Wat gebeurt er met de druk op het zand onder de stenen?'],
+                 [('a', 'p = ' + FR('F','A') + ' en A blijft gelijk → de druk wordt ook 3 keer groter.'),
+                  ('b', 'De kracht (je gewicht) blijft gelijk, de oppervlakte wordt 2 keer kleiner → de druk wordt 2 keer groter.'),
+                  ('c', 'De kracht blijft gelijk, de oppervlakte wordt 5 keer kleiner → de druk wordt 5 keer groter. Een grotere druk snijdt makkelijker.'),
+                  ('d', 'De kracht wordt 2 keer groter, maar de oppervlakte ook. De druk blijft dus gelijk.')],
+                 'De druk is evenredig met de kracht en omgekeerd evenredig met de oppervlakte. Veranderen ze allebei, kijk dan naar allebei.',
+                 'Transferreeks: a direct · b verwoord (A halveert) · c verstopt (de leerling moet zelf "smaller → kleinere oppervlakte" zien) · '
+                 'd valstrik (F en A veranderen allebei). Typische fout bij d: "dubbel zo zwaar, dus dubbele druk".'),
+    },
+    'cursus-druk-vloeistoffen.html': {
+        '7': oef('7', 'Sorteren: welke situaties horen samen?',
+                 'Lees de zes situaties. Je hoeft niets te berekenen. Maak groepen volgens wat er met de druk gebeurt: groter, kleiner of gelijk. '
+                 'Schrijf bij elke groep in één zin waarom.',
+                 ['Je duikt in een zwembad van 2 m naar 6 m diepte.',
+                  'Een kast staat op vier smalle pootjes. Je zet er brede schijven onder.',
+                  'Je zet een tweede, even zware doos op een doos die op de vloer staat.',
+                  'Je giet water bij in een breed zwembad. Je meet altijd 1 m onder het wateroppervlak.',
+                  'Je meet op 1 m diepte in een smal vat en daarna in een breed vat met water.',
+                  'Een vrachtwagen met dezelfde lading rijdt op 12 wielen in plaats van op 6.'],
+                 [('groter', 'a en c: de diepte wordt groter (a), de kracht wordt groter (c).'),
+                  ('kleiner', 'b en f: dezelfde kracht werkt op een grotere oppervlakte.'),
+                  ('gelijk', 'd en e: de diepte onder het oppervlak blijft gelijk. De hoeveelheid water en de vorm van het vat spelen geen rol.')],
+                 'Niet het voorwerp (vaste stof of vloeistof) bepaalt de groep, maar welke grootheid verandert: kracht, oppervlakte of diepte.',
+                 'Sorteeropdracht over twee hoofdstukken (druk in vaste stoffen en in vloeistoffen). Valstrikken: d en e (meer water ≠ meer druk). Kan ook als startvraag (wisbordje, 5 min).'),
+    },
+    # ---------- Energie (4NW, Thema 2) ----------
+    'cursus-energie-systemen.html': {
+        '9': oef('9', 'Zelfde principe, andere verpakking: energie',
+                 'Vier situaties. Bereken niets: redeneer met "hoeveel keer".' + VAST,
+                 ['De snelheid van een fietser wordt 2 keer groter. Hoeveel keer groter wordt haar kinetische energie?',
+                  'Een tram rijdt eerst 20 km/h, later 60 km/h. Hoeveel keer meer energie moeten de remmen omzetten om te stoppen?',
+                  'Je tilt een doos van de vloer op een tafel van 0,80 m. Daarna til je dezelfde doos van de vloer op een kast van 2,40 m. Hoeveel keer meer energie leveren je spieren?',
+                  'Een bestelwagen rijdt 2 keer zo snel als een vrachtwagen. De vrachtwagen heeft een 4 keer zo grote massa. Welke heeft de grootste kinetische energie?'],
+                 [('a', 'E<sub>kin</sub> = ½ · m · v²: de snelheid staat in het kwadraat → 2² = 4 keer groter.'),
+                  ('b', 'De snelheid wordt 3 keer groter → de kinetische energie 3² = 9 keer. De remmen moeten 9 keer meer energie omzetten.'),
+                  ('c', 'De hoogte wordt 3 keer groter, de massa blijft gelijk → E<sub>pot,g</sub> = m · g · h wordt 3 keer groter (niet 9 keer: h staat niet in het kwadraat).'),
+                  ('d', 'Bestelwagen: v × 2 → × 4. Vrachtwagen: m × 4 → × 4. Ze hebben evenveel kinetische energie.')],
+                 'Kinetische energie: snelheid n keer groter → energie n² keer groter. Massa en hoogte: n keer groter → energie n keer groter.',
+                 'Transferreeks: a direct · b verwoord (de leerling moet zelf "× 3" uit 20 → 60 halen) · c verstopt (energie van je spieren = E<sub>pot,g</sub>; '
+                 'evenredig, niet kwadratisch) · d valstrik (m en v veranderen allebei). Typische fouten: b "3 keer", c "9 keer", d "de vrachtwagen want die is zwaarder".'),
+    },
+    'cursus-energie-behoud.html': {
+        '14': oef('14', 'Sorteren: welke situaties horen samen?',
+                  'Lees de zes situaties. Je hoeft niets te berekenen. Maak groepen volgens hoe de gevraagde grootheid verandert. '
+                  'Schrijf bij elke groep in één zin wat de situaties gemeen hebben.',
+                  ['Een fietser rijdt 3 keer zo snel. Wat gebeurt er met haar kinetische energie?',
+                   'Je tilt een doos 2 keer zo hoog. Wat gebeurt er met de gravitationele potentiële energie?',
+                   'Een zware en een lichte bal rollen zonder wrijving van dezelfde helling. Welke is onderaan het snelst?',
+                   'Je drukt een veer 2 keer zo ver in. Wat gebeurt er met de elastische potentiële energie?',
+                   'Een steen en een kiezel vallen zonder luchtweerstand van dezelfde brug. Welke komt het snelst beneden aan?',
+                   'Een lift brengt 2 keer zoveel mensen naar dezelfde verdieping. Wat gebeurt er met de gravitationele potentiële energie?'],
+                  [('groep 1', 'a en d: de grootheid staat in het kwadraat (v², Δl²) → 3 keer → 9 keer, 2 keer → 4 keer.'),
+                   ('groep 2', 'b en f: evenredig (h, m) → 2 keer → 2 keer.'),
+                   ('groep 3', 'c en e: de snelheid onderaan hangt niet af van de massa. In m · g · h = ½ · m · v² valt de massa weg.')],
+                  'Niet het voorwerp (fiets, veer, lift) bepaalt de groep, maar hoe de grootheid in de formule staat.',
+                  'Sorteeropdracht over twee hoofdstukken (energie in systemen en behoud van energie). Valstrik: c en e (zwaarder ≠ sneller). Vervangt de vroegere meerkeuzevraag 14.'),
     },
 }
 

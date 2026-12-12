@@ -63,6 +63,28 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
       ('Een blokje van 300 g hangt stil (zwaarteveldsterkte ≈ 10 N/kg). Hoe groot is de zwaartekracht op het blokje?', '300 g = 0,300 kg; F<sub>z</sub> = 0,300 kg · 10 N/kg = 3,0 N.'),
       ('Waarom moet je harder duwen om een kast in beweging te krijgen dan om ze verder te schuiven?', 'De maximale statische wrijvingskracht is groter dan de dynamische wrijvingskracht.')],
      ['veerkracht tekenen, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']),
+],
+    'cursus-lading-stroom.html': [
+    (1,  # 4NW Thema 4 H1 Elektrische lading
+     ['De bouw van een atoom: <b>protonen</b> (+) in de kern, <b>elektronen</b> (−) eromheen (chemie).',
+      'De <b>metaalbinding</b>: metalen hebben <b>vrije elektronen</b> (chemie).',
+      'Wetenschappelijke notatie: 1,6 · 10<sup>−19</sup>.'],
+     [('Waarom moet je bij de gaswetten in kelvin rekenen?', 'De druk en het volume zijn evenredig met de absolute temperatuur.'),
+      ('Je halveert het volume van een gas bij constante temperatuur. Wat gebeurt er met de druk?', 'Ze verdubbelt.'),
+      ('Wat is de formule van de warmte bij opwarmen?', 'Q = c · m · ΔT.')],
+     ['kenmerken van <b>positieve</b> en <b>negatieve ladingen</b> herkennen; de eenheid van lading is de <b>coulomb</b>;',
+      'het verschil tussen een <b>geleider</b> en een <b>isolator</b> toelichten, ook met een tekening, en koppelen aan de chemie.']),
+    (3,  # 4NW Thema 4 H2 Spanning en stroom
+     ['Positieve en negatieve <b>lading</b>, in coulomb (hoofdstuk 1).',
+      'Een <b>geleider</b> heeft <b>vrije elektronen</b> (hoofdstuk 1).',
+      '<b>Energie</b> in joule (thema 2).',
+      'Een formule omvormen.'],
+     [('Een ballon heeft na het wrijven een overschot aan elektronen. Is hij positief of negatief geladen?', 'Negatief: elektronen zijn negatief.'),
+      ('Waarom geleidt koper elektriciteit en plastic niet?', 'Koper is een metaal en heeft vrije elektronen. In plastic zitten de elektronen vast.'),
+      ('Een lamp krijgt 60 J elektrische energie en geeft 3 J licht. Bereken het rendement.', 'η = 3 J : 60 J · 100 % = 5 %.')],
+     ['<b>spanning</b> toelichten als energie per lading en de werking van een <b>gelijkspanningsbron</b> beschrijven;',
+      '<b>stroom</b> beschrijven als lading in beweging, met de <b>conventionele</b> en de <b>werkelijke stroomzin</b>;',
+      'de <b>stroomsterkte</b> toelichten, de formule gebruiken en omvormen.']),
 ]}
 
 for pag, lijst in H.items():

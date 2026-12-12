@@ -284,10 +284,169 @@ def scene_meter(cx, cy):
     return ''.join(g)
 
 
+def scene_sneeuw(cx, cy):
+    y = cy + 10
+    g = [f'<rect x="{cx-190}" y="{y}" width="380" height="50" fill="#f1f5f9" stroke="{INK}" stroke-width="1.4"/>',
+         # gewone schoen: weggezakt
+         f'<path d="M{cx-120} {y+26} h46 q10 0 10 -10 v-22 h-22 v10 h-34 z" fill="#f3ede4" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-128} {y} q8 -4 16 0 M{cx-72} {y} q8 -4 16 0" fill="none" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx - 98, y + 44, 'gewone schoen'),
+         # sneeuwschoen: brede plaat op de sneeuw
+         f'<rect x="{cx+40}" y="{y-6}" width="120" height="6" rx="3" fill="#94a3b8" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx+76} {y-6} h46 q10 0 10 -10 v-22 h-22 v10 h-34 z" fill="#f3ede4" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx + 100, y + 44, 'sneeuwschoen')]
+    return ''.join(g)
+
+
+def scene_rietje_drank(cx, cy):
+    top, bot, lv = cy - 50, cy + 56, cy - 8
+    g = [f'<path d="M{cx-40} {lv} L{cx-32} {bot} H{cx+32} L{cx+40} {lv} Z" fill="#fde68a"/>',
+         f'<rect x="{cx+2}" y="{cy-84}" width="12" height="{bot-6-(cy-84)}" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
+         f'<rect x="{cx+3.5}" y="{cy-40}" width="9" height="{bot-7-(cy-40)}" fill="#fde68a"/>',
+         f'<path d="M{cx-48} {top} L{cx-36} {bot} H{cx+36} L{cx+48} {top}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
+         _lbl(cx + 60, lv + 4, 'limonade', 'start')]
+    return ''.join(g)
+
+
+def scene_stuwdam(cx, cy):
+    b = cy + 58
+    g = [f'<path d="M{cx-190} {cy-40} H{cx-10} L{cx-10} {b} H{cx-190} Z" fill="#dcebf5"/>',
+         f'<line x1="{cx-190}" y1="{cy-40}" x2="{cx-12}" y2="{cy-40}" stroke="#7aa3c2" stroke-width="1.4"/>',
+         f'<path d="M{cx-12} {cy-58} L{cx+8} {cy-58} L{cx+60} {b} L{cx-12} {b} Z" fill="#cbd5e1" stroke="{INK}" stroke-width="1.8"/>',
+         f'<line x1="{cx-200}" y1="{b}" x2="{cx+190}" y2="{b}" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx - 100, cy + 10, 'meer'), _lbl(cx + 34, cy - 64, 'stuwdam')]
+    return ''.join(g)
+
+
+def scene_schip_spijker(cx, cy):
+    w = cy - 6
+    g = [f'<rect x="{cx-190}" y="{w}" width="380" height="64" fill="#dcebf5"/>',
+         f'<line x1="{cx-190}" y1="{w}" x2="{cx+190}" y2="{w}" stroke="#7aa3c2" stroke-width="1.4"/>',
+         f'<path d="M{cx-150} {w-24} H{cx-10} L{cx-28} {w+18} H{cx-134} Z" fill="#94a3b8" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-110}" y="{w-44}" width="50" height="20" fill="#e2e8f0" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 80, w - 52, 'schip van ijzer'),
+         f'<path d="M{cx+92} {w+52} l40 -6 M{cx+92} {w+48} v8" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>',
+         _lbl(cx + 112, w - 10, 'spijker')]
+    return ''.join(g)
+
+
+def scene_gsm_leeg(cx, cy):
+    g = [f'<rect x="{cx-40}" y="{cy-62}" width="80" height="124" rx="12" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-32}" y="{cy-50}" width="64" height="98" rx="3" fill="#1D2A36"/>',
+         f'<rect x="{cx-16}" y="{cy-12}" width="30" height="16" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/>',
+         f'<rect x="{cx+14}" y="{cy-7}" width="3" height="6" fill="#fff"/>',
+         f'<rect x="{cx-14}" y="{cy-10}" width="4" height="12" fill="#dc2626"/>',
+         _lbl(cx + 60, cy, 'batterij leeg', 'start')]
+    return ''.join(g)
+
+
+def scene_tas_omhoog(cx, cy):
+    g = [f'<path d="M{cx-34} {cy-30} h68 l6 52 h-80 z" fill="#f3ede4" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-14} {cy-30} q14 -22 28 0" fill="none" stroke="{INK}" stroke-width="2"/>',
+         f'<line x1="{cx-60}" y1="{cy+40}" x2="{cx+60}" y2="{cy+40}" stroke="{LINE}" stroke-dasharray="4 3"/>',
+         f'<circle cx="{cx+120}" cy="{cy-4}" r="22" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+120} {cy-4} v-14 M{cx+120} {cy-4} h10" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx + 120, cy + 34, '10 minuten'), _lbl(cx, cy + 56, 'de tas hangt stil')]
+    return ''.join(g)
+
+
+def scene_bal_botst(cx, cy):
+    y = cy + 50
+    g = [f'<line x1="{cx-190}" y1="{y}" x2="{cx+190}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-150} {cy-60} V{y-8} Q{cx-110} {cy-40} {cx-70} {y-8} Q{cx-38} {cy-6} {cx-6} {y-8} Q{cx+18} {cy+18} {cx+42} {y-8}" fill="none" stroke="{LINE}" stroke-width="1.4" stroke-dasharray="4 3"/>',
+         f'<circle cx="{cx-150}" cy="{cy-60}" r="9" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx+42}" cy="{y-8}" r="9" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<line x1="{cx-170}" y1="{cy-60}" x2="{cx+60}" y2="{cy-60}" stroke="{LINE}" stroke-width="1"/>',
+         _lbl(cx + 66, cy - 56, 'loslaten', 'start')]
+    return ''.join(g)
+
+
+def scene_banken(cx, cy):
+    def bank(x, kl, naam):
+        return (f'<rect x="{x-60}" y="{cy-10}" width="120" height="12" fill="{kl}" stroke="{INK}" stroke-width="1.6"/>'
+                f'<rect x="{x-52}" y="{cy+2}" width="8" height="44" fill="{kl}" stroke="{INK}" stroke-width="1.2"/>'
+                f'<rect x="{x+44}" y="{cy+2}" width="8" height="44" fill="{kl}" stroke="{INK}" stroke-width="1.2"/>' + _lbl(x, cy + 62, naam))
+    return (f'<line x1="{cx-190}" y1="{cy+46}" x2="{cx+190}" y2="{cy+46}" stroke="{INK}" stroke-width="1.6"/>' + bank(cx - 95, '#cbd5e1', 'metalen bank') + bank(cx + 95, '#d6b98c', 'houten bank')
+            + f'<path d="M{cx-8} {cy-62} a16 16 0 1 0 16 22 a12 12 0 1 1 -16 -22 z" fill="#e2e8f0" stroke="{INK}" stroke-width="1.2"/>')
+
+
+def scene_pot_vuur(cx, cy):
+    g = [f'<path d="M{cx-60} {cy-30} h120 v50 q0 10 -10 10 h-100 q-10 0 -10 -10 z" fill="#cbd5e1" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-56}" y="{cy-22}" width="112" height="10" fill="#dcebf5"/>',
+         f'<line x1="{cx-74}" y1="{cy-30}" x2="{cx+74}" y2="{cy-30}" stroke="{INK}" stroke-width="2"/>']
+    for k in range(5):
+        g.append(f'<circle cx="{cx-40+k*20}" cy="{cy-40-(k%2)*8}" r="4" fill="none" stroke="#7aa3c2" stroke-width="1.4"/>')
+    for k in range(5):
+        x = cx - 40 + k * 20
+        g.append(f'<path d="M{x} {cy+48} q-8 -12 0 -22 q8 10 0 22 z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>')
+    g.append(_lbl(cx + 90, cy + 44, 'vuur hoger', 'start'))
+    return ''.join(g)
+
+
+def scene_ballon_diepvries(cx, cy):
+    g = [f'<ellipse cx="{cx-100}" cy="{cy-8}" rx="34" ry="42" fill="#fecaca" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-104} {cy+34} l4 6 l4 -6 z M{cx-100} {cy+40} q-6 14 2 26" fill="none" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-50} {cy} h40" stroke="{LINE}" stroke-width="2"/><path d="M{cx-14} {cy-6} l6 6 l-6 6" fill="none" stroke="{LINE}" stroke-width="2"/>',
+         f'<rect x="{cx+20}" y="{cy-60}" width="130" height="118" rx="6" fill="#eef3f7" stroke="{INK}" stroke-width="1.8"/>',
+         f'<line x1="{cx+20}" y1="{cy-24}" x2="{cx+150}" y2="{cy-24}" stroke="{INK}" stroke-width="1.4"/>',
+         f'<text x="{cx+85}" y="{cy+20}" text-anchor="middle" font-size="26" font-weight="700" fill="{DIM}">?</text>',
+         _lbl(cx + 85, cy - 34, 'diepvries'), _lbl(cx - 30, cy - 10, '1 uur')]
+    return ''.join(g)
+
+
+def scene_ballon_muur(cx, cy):
+    g = [f'<rect x="{cx+40}" y="{cy-64}" width="22" height="124" fill="#e5e7eb" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx + 51, cy + 76, 'muur'),
+         f'<ellipse cx="{cx+4}" cy="{cy-10}" rx="34" ry="42" fill="#fecaca" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx} {cy+32} l4 6 l4 -6 z M{cx+4} {cy+38} q-6 12 2 24" fill="none" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-150} {cy-30} h70 l10 60 h-90 z" fill="#c7d2fe" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx - 115, cy + 48, 'trui')]
+    return ''.join(g)
+
+
+def scene_lamp_schakelaar(cx, cy):
+    g = [f'<path d="M{cx-150} {cy+20} V{cy-40} H{cx+140} V{cy-14}" fill="none" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-162}" y="{cy+20}" width="24" height="34" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-155}" y="{cy+26}" width="10" height="12" rx="2" fill="{INK}"/>', _lbl(cx - 124, cy + 40, 'schakelaar', 'start'),
+         f'<circle cx="{cx+140}" cy="{cy+4}" r="16" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+130} {cy+18} h20 v10 h-20 z" fill="#94a3b8" stroke="{INK}" stroke-width="1.2"/>', _lbl(cx + 140, cy + 46, 'lamp'),
+         f'<path d="M{cx-130} {cy-50} H{cx+120}" stroke="{LINE}" stroke-width="1"/>', _lbl(cx, cy - 56, '10 m draad')]
+    return ''.join(g)
+
+
+def scene_vogel_draad(cx, cy):
+    y = cy - 4
+    g = [f'<path d="M{cx-190} {y-10} Q{cx} {y+14} {cx+190} {y-10}" fill="none" stroke="{INK}" stroke-width="2.4"/>',
+         f'<ellipse cx="{cx-40}" cy="{y-14}" rx="16" ry="11" fill="#94a3b8" stroke="{INK}" stroke-width="1.4"/>',
+         f'<circle cx="{cx-27}" cy="{y-26}" r="7" fill="#94a3b8" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-21} {y-27} l7 2 l-7 2 z" fill="#f59e0b"/>',
+         f'<path d="M{cx-44} {y-4} v6 M{cx-36} {y-4} v6" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 40, y + 30, 'vogel op de kabel'), _lbl(cx + 120, y - 20, 'hoogspanning')]
+    return ''.join(g)
+
+
+def scene_slinger(cx, cy):
+    g = [f'<path d="M{cx-180} {cy-30} Q{cx-90} {cy-4} {cx} {cy-30} Q{cx+90} {cy-4} {cx+180} {cy-30}" fill="none" stroke="{INK}" stroke-width="1.6"/>']
+    for k in range(9):
+        x0 = cx - 180 if k <= 4 else cx
+        t = (k if k <= 4 else k - 4) / 4
+        x = x0 + 180 * t
+        y = (1 - t) ** 2 * (cy - 30) + 2 * t * (1 - t) * (cy - 4) + t * t * (cy - 30)
+        kl = '#e5e7eb' if k == 3 else '#fde68a'
+        g.append(f'<path d="M{x-5} {y} h10 l-2 12 h-6 z" fill="{kl}" stroke="{INK}" stroke-width="1.1"/>')
+        if k == 3:
+            g.append(f'<path d="M{x-7} {y+16} l14 12 M{x+7} {y+16} l-14 12" stroke="#dc2626" stroke-width="1.6"/>')
+    g.append(_lbl(cx, cy + 30, 'oude kerstslinger: één lampje stuk'))
+    return ''.join(g)
+
+
 SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scene_spiegel_blad, 'rietje': scene_rietje,
           'lens_raam': scene_lens_raam, 'gsm': scene_gsm, 'kist_touwen': scene_kist_touwen, 'iss': scene_iss,
           'kast_vloer': scene_kast_vloer, 'veer_tas': scene_veer_tas, 'deur': scene_deur, 'bakker': scene_bakker,
-          'meter': scene_meter}
+          'meter': scene_meter, 'sneeuw': scene_sneeuw, 'rietje_drank': scene_rietje_drank, 'stuwdam': scene_stuwdam,
+          'schip_spijker': scene_schip_spijker, 'gsm_leeg': scene_gsm_leeg, 'tas_omhoog': scene_tas_omhoog, 'bal_botst': scene_bal_botst,
+          'banken': scene_banken, 'pot_vuur': scene_pot_vuur, 'ballon_diepvries': scene_ballon_diepvries, 'ballon_muur': scene_ballon_muur,
+          'lamp_schakelaar': scene_lamp_schakelaar, 'vogel_draad': scene_vogel_draad, 'slinger': scene_slinger}
 
 
 
