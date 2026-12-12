@@ -170,4 +170,6 @@ Na de bouw: alles openzetten en de lege kop "Uitdagingen" verwijderen (zoals bij
 
 ## PDF uit Word
 Maak de PDF met LibreOffice (soffice --headless --convert-to pdf). LibreOffice Math moet geïnstalleerd zijn (`apt-get install libreoffice-math`), anders vallen de breuken (OMath) weg in de PDF.
+Conceptcartoon bij de start en "Terug naar de cartoon" op het einde van elk hoofdstuk: `_bron/kijk/cartoon.py` (inhoud: `_bron/kijk/cartoon_inhoud.py`, één item per cursuspagina). Draai na de cursusbouw en de andere kijk-scripts, vóór `lettertype.py`. Idempotent. Online-only blokken krijgen de klasse `online` (`extract.js` slaat ze over in Word).
+
 Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).

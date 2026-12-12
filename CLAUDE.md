@@ -98,7 +98,10 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Organen en weefsels realistisch getekend (zie Tekeningen). Leerlingen moeten een orgaan meestal niet zelf kunnen tekenen: "een schets is genoeg".
 
 ## 11. De cursus
-- Een ingevulde naslag, geen invulboek. Eerst voorkennis, dan de lesdoelen. Grafieken worden gegeven om af te lezen. Krachten tekenen doen leerlingen wel.
+- Een ingevulde naslag, geen invulboek. Eerst de conceptcartoon, dan de voorkennis, dan de lesdoelen. Grafieken worden gegeven om af te lezen. Krachten tekenen doen leerlingen wel.
+- Start van elk hoofdstuk, in deze volgorde: conceptcartoon ("Wat denk jij?") → voorkennis en "Weet je nog?" → lesdoelen.
+- Conceptcartoon (`_bron/kijk/cartoon.py`, inhoud in `cartoon_inhoud.py`): een verwonderende vraag over een fenomeen uit het dagelijks leven, die geen voorkennis vraagt. Eerst zelf denken: de leerling schrijft zijn eigen idee op; pas daarna verschijnen 4 meningen (A–D, leerlingen als rondje met beginletter, geen getekende figuurtjes). De foute meningen zijn de typische misconcepties. Alle meningen zijn even overtuigend: een reden uit het dagelijks leven, gewone taal, ongeveer even lang. De juiste mening heeft geen vakwoorden en staat niet altijd op dezelfde plaats. Leerkrachtversie: welke mening klopt, de misconceptie achter elke andere, en in welk deel het antwoord valt (daar even terugblikken).
+- Op het einde van het hoofdstuk, vóór de begrippenlijst: "Terug naar de cartoon". De leerling ziet (online) zijn idee en keuze van bij de start terug en legt in 3 à 4 zinnen uit wie gelijk heeft, met de vakwoorden van het hoofdstuk en een zinsbegin als steun; daarna "Veranderde je mening?". Het modelantwoord staat alleen online.
 - Per deel, altijd in deze volgorde:
   1. Het idee: 1 à 2 zinnen, vóór de figuur.
   2. Ken dit (groen): definities, formules.

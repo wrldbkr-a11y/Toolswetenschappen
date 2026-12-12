@@ -103,7 +103,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           flush();
           if (n.hidden && !c.contains('redenering')) return;
           if (tag === 'STYLE' || tag === 'SCRIPT') return;
-          if (c.contains('kijk-antw') || c.contains('dyn')) return;
+          if (c.contains('kijk-antw') || c.contains('dyn') || c.contains('online')) return;   // online: alleen op het scherm
           if (c.contains('tip-plakje')) { if (window.MET_EDI) { const r = trim(runsVan(n.querySelector('p'))); out.push({ type: 'p', runs: [{ t: 'Tip voor de aanpak (leerkracht): ', i: true, b: true }, ...r], cls: 'tip' }); } return; }
           if (c.contains('edi')) { if (window.MET_EDI) out.push({ type: 'kader', kop: n.querySelector('.kop').textContent, body: items(n) }); return; }
           if (tag === 'P') { if (n.querySelector('button')) return; const r = trim(runsVan(n)); if (r.length) out.push({ type: 'p', runs: r, cls: n.className }); }
