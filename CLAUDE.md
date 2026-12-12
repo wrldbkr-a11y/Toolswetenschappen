@@ -130,6 +130,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
 - Na elke export naar PDF: alle pagina's nakijken op afgesneden figuren of labels, losse koppen, weggevallen symbolen en formules. PDF maken met LibreOffice mét LibreOffice Math (anders vallen breuken weg).
 - Checklists gebruiken overal hetzelfde vakje; "Online:"-verwijzingen hebben overal dezelfde vorm.
+- Labels in figuren uniform, 8,5–9 pt.
+- Storende scanfouten en wetenschappelijke notaties verbeteren: geen weggevallen of verschoven tekens (bv. "v · Δt = Δx", niet "v   Δt = Δx"), schaal rekenen als "60 N : 20 N = 3 → 3 cm".
 
 ## 12. De tools
 - Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar, met één knop per paragraaf (geen lange lijst). Het leerplandoel staat klein, voor de leerkracht.
