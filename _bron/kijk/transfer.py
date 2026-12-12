@@ -154,6 +154,70 @@ T = {
                   'Niet het voorwerp (fiets, veer, lift) bepaalt de groep, maar hoe de grootheid in de formule staat.',
                   'Sorteeropdracht over twee hoofdstukken (energie in systemen en behoud van energie). Valstrik: c en e (zwaarder ≠ sneller). Vervangt de vroegere meerkeuzevraag 14.'),
     },
+    # ---------- 5Wet: verbanden tussen grootheden (Thema 1 en 3) ----------
+    'cursus-coulomb.html': {
+        '3': oef('3', 'Zelfde principe, andere verpakking: de coulombkracht',
+                 'Vier situaties. Bereken niets: redeneer met "hoeveel keer".' + VAST,
+                 ['De afstand tussen twee ladingen wordt 3 keer zo groot. Hoeveel keer kleiner wordt de coulombkracht?',
+                  'Twee gewreven ballonnen hangen eerst 10 cm uit elkaar, daarna 5 cm. Hoe verandert de kracht waarmee ze elkaar afstoten?',
+                  'Een stofdeeltje zweeft eerst 2 mm van een geladen scherm, daarna 6 mm. Het scherm houdt dezelfde lading. Hoeveel keer zwakker trekt het scherm het stofdeeltje nu aan?',
+                  'Eén lading wordt 4 keer zo groot. Tegelijk wordt de afstand 2 keer zo groot. Hoe verandert de coulombkracht?'],
+                 [('a', 'F = k · Q₁ · Q₂ / r²: de afstand staat in het kwadraat in de noemer → 3² = 9 keer kleiner.'),
+                  ('b', 'De afstand halveert → de kracht wordt 2² = 4 keer groter.'),
+                  ('c', 'Het scherm en het stofdeeltje gedragen zich als twee ladingen. De afstand wordt 3 keer groter → 9 keer zwakker.'),
+                  ('d', 'Lading × 4 → kracht × 4. Afstand × 2 → kracht : 4. Samen: de kracht blijft gelijk.')],
+                 'De coulombkracht is evenredig met elke lading en omgekeerd evenredig met het kwadraat van de afstand.',
+                 'Transferreeks: a direct · b verwoord (halveren = × ½) · c verstopt (scherm en stof als twee ladingen) · d valstrik (twee grootheden veranderen). '
+                 'Typische fouten: a "3 keer", d "2 keer groter" (kwadraat vergeten).'),
+    },
+    'cursus-lorentzkracht.html': {
+        '9': oef('9', 'Sorteren: welke situaties horen samen?',
+                 'Lees de zes situaties. Je hoeft niets te berekenen. Maak groepen volgens het verband: de grootheid wordt '
+                 'evenredig groter, omgekeerd evenredig kleiner, of omgekeerd evenredig met het kwadraat kleiner. Schrijf bij elke groep in één zin wat de situaties gemeen hebben.',
+                 ['De afstand tussen twee ladingen wordt 2 keer zo groot. Wat gebeurt er met de coulombkracht?',
+                  'De stroom door een draad in een magnetisch veld wordt 2 keer zo groot. Wat gebeurt er met de lorentzkracht?',
+                  'Je meet de magnetische inductie naast een rechte stroomdraad, eerst op 5 cm en dan op 10 cm. Wat gebeurt er met de magnetische inductie?',
+                  'Je meet het veld van een puntlading op 2 keer zo grote afstand. Wat gebeurt er met de veldsterkte?',
+                  'De afstand tussen twee platen wordt 2 keer zo groot, met dezelfde spanning. Wat gebeurt er met de veldsterkte tussen de platen?',
+                  'Een spoel krijgt 2 keer zoveel windingen op dezelfde lengte, met dezelfde stroom. Wat gebeurt er met de magnetische inductie in de spoel?'],
+                 [('evenredig', 'b en f: F<sub>L</sub> = B · I · L en B = μ₀ · N · I / L → 2 keer groter.'),
+                  ('omgekeerd evenredig', 'c en e: B = μ₀ · I / (2π · r) en E = U / d → 2 keer kleiner.'),
+                  ('omgekeerd met het kwadraat', 'a en d: de coulombkracht en het veld van een puntlading → 2² = 4 keer kleiner.')],
+                 'Niet het onderwerp (lading, veld of magneet) bepaalt de groep, maar hoe de grootheid in de formule staat.',
+                 'Sorteeropdracht over thema 1 en thema 3. Valstrik: c (draad, omgekeerd evenredig, niet kwadratisch) en e (homogeen veld). Vervangt meerkeuzevraag 9.'),
+    },
+    # ---------- 5Wet: halveren per vaste tijd (Thema 4) ----------
+    'cursus-kernverval.html': {
+        '4': oef('4', 'Zelfde principe, andere verpakking: halveringstijd',
+                 'Vier situaties. Bereken niets ingewikkelds: redeneer met "hoeveel keer gehalveerd".' + VAST,
+                 ['Er zijn 3 halveringstijden voorbij. Welk deel van de kernen is er nog over?',
+                  'Jodium-131 heeft een halveringstijd van 8,0 dagen. Een patiënt krijgt een dosis met een activiteit van 400 MBq. Hoe groot is de activiteit na 24 dagen?',
+                  'Een ziekenhuis bestelt technetium-99m (halveringstijd 6,0 uur). Het transport duurt 12 uur. Bij aankomst moet de activiteit 100 MBq zijn. Hoeveel moet het ziekenhuis bestellen?',
+                  'Een labo heeft twee bronnen kobalt-60. Bron P heeft 2 keer zoveel kernen als bron Q. Na hoeveel tijd is bron P gehalveerd, vergeleken met bron Q?'],
+                 [('a', '½ · ½ · ½ = ⅛.'),
+                  ('b', '24 dagen = 3 halveringstijden → 400 MBq · ⅛ = 50 MBq.'),
+                  ('c', '12 uur = 2 halveringstijden → bij aankomst nog ¼. Bestellen: 4 · 100 MBq = 400 MBq.'),
+                  ('d', 'Even snel: de halveringstijd hangt niet af van het aantal kernen. Alleen de activiteit van P is 2 keer zo groot.')],
+                 'Per halveringstijd halveert de hoeveelheid. Na n halveringstijden blijft (½)ⁿ over, hoeveel je ook had.',
+                 'Transferreeks: a direct · b verwoord (activiteit in plaats van kernen) · c verstopt (terugrekenen: × 2 per halveringstijd) · '
+                 'd valstrik (een andere grootheid verandert, de halveringstijd niet). Typische fouten: a "⅓", c "200 MBq", d "P duurt 2 keer zo lang".'),
+    },
+    'cursus-radioactiviteit.html': {
+        '8': oef('8', 'Sorteren: welke situaties horen samen?',
+                 'Lees de zes situaties. Je hoeft niets te berekenen. Maak groepen: de grootheid halveert telkens in dezelfde tijd, '
+                 'neemt elke tijd met evenveel af, of blijft gelijk. Schrijf bij elke groep in één zin waarom.',
+                 ['De hoeveelheid C-14 in een bot, na de dood van het dier.',
+                  'Een kaars wordt elk uur 2 cm korter.',
+                  'De activiteit van technetium-99m in een spuitje in het ziekenhuis.',
+                  'Het aantal protonen in een stabiele kern koolstof-12.',
+                  'Een vat lekt elke minuut 1 liter water.',
+                  'De halveringstijd van een bron jodium-131, als je de bron in twee deelt.'],
+                 [('halveert', 'a en c: radioactief verval: per halveringstijd blijft de helft over.'),
+                  ('evenveel af', 'b en e: elke minuut of elk uur gaat er hetzelfde stuk af; na een tijd is alles op.'),
+                  ('gelijk', 'd en f: een stabiele kern vervalt niet; de halveringstijd hangt niet af van de hoeveelheid.')],
+                 'Kijk niet naar het voorwerp, maar naar hoe de hoeveelheid afneemt: met een vaste fractie of met een vast stuk.',
+                 'Sorteeropdracht over hoofdstuk 2 en 3. Valstrik: f (de bron wordt kleiner, de halveringstijd niet). Vervangt meerkeuzevraag 8.'),
+    },
 }
 
 CSS = '<style id="transfer-css">.vaste-vraag{margin:6px 0 4px;padding:6px 10px;border-left:3px solid #2F6FB0;background:#f4f8fc}</style>'
@@ -173,6 +237,15 @@ def vervang(s, nr, nieuw):
     return s[:j] + nieuw + s[k:]
 
 
+def schakelaars(s):
+    """Elke transferoefening krijgt een schakelaar opl_N in VRIJGAVE (standaard dicht)."""
+    for k in re.findall(r'<!--transfer:\w+--><div class="oef" data-vrij="(opl_\w+)"', s):
+        if re.search(rf'\b{k}\s*:', s):
+            continue
+        s = s.replace('const VRIJGAVE = {\n', f'const VRIJGAVE = {{\n  {k}: false,{" " * max(1, 22 - len(k))}// oplossing transferoefening\n', 1)
+    return s
+
+
 n = 0
 for pag, oefs in T.items():
     f = R / pag
@@ -181,7 +254,7 @@ for pag, oefs in T.items():
         s = vervang(s, nr, nieuw); n += 1
     if 'id="transfer-css"' not in s:
         s = s.replace('</head>', CSS + '</head>', 1)
-    f.write_text(s, encoding='utf-8')
+    f.write_text(schakelaars(s), encoding='utf-8')
 print(f'transfer: {n} oefeningen')
 
 
@@ -304,5 +377,5 @@ for pag, oefs in T2.items():
     f = R / pag; s = f.read_text(encoding='utf-8')
     for nr, nieuw in oefs.items():
         s = vervang(s, nr, nieuw); n2 += 1
-    f.write_text(s, encoding='utf-8')
+    f.write_text(schakelaars(s), encoding='utf-8')
 print(f'tekenoefeningen: {n2}')

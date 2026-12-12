@@ -440,13 +440,156 @@ def scene_slinger(cx, cy):
     return ''.join(g)
 
 
+def scene_autodeur(cx, cy):
+    g = [f'<path d="M{cx-170} {cy+40} V{cy-20} q0 -30 40 -40 h120 q30 4 50 40 h60 q30 0 30 30 v10 z" fill="#cbd5e1" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-120} {cy-52} h90 v32 h-110 z" fill="#e0f2fe" stroke="{INK}" stroke-width="1.4"/>',
+         f'<line x1="{cx-20}" y1="{cy-55}" x2="{cx-20}" y2="{cy+40}" stroke="{INK}" stroke-width="1.4"/>',
+         f'<rect x="{cx-50}" y="{cy-6}" width="22" height="6" rx="3" fill="{INK}"/>',
+         f'<circle cx="{cx-120}" cy="{cy+42}" r="18" fill="#475569" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx+90}" cy="{cy+42}" r="18" fill="#475569" stroke="{INK}" stroke-width="1.6"/>',
+         # hand nadert de deur
+         f'<path d="M{cx+100} {cy-30} h-70 q-12 0 -12 8 q0 8 12 8 h70" fill="#e8c4a0" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx+24} {cy-26} l-6 -6 l4 6 l-8 2 l8 2 l-4 6 l6 -6" fill="none" stroke="#f59e0b" stroke-width="1.8"/>']
+    return ''.join(g)
+
+
+def scene_twee_ballonnen(cx, cy):
+    t = cy - 66
+    g = [f'<line x1="{cx-90}" y1="{t}" x2="{cx+90}" y2="{t}" stroke="{INK}" stroke-width="2.4"/>']
+    for x, lbl, q in ((cx - 40, 'A', '− − −'), (cx + 40, 'B', '−')):
+        g.append(f'<line x1="{x}" y1="{t}" x2="{x}" y2="{cy+2}" stroke="{INK}" stroke-width="1.2"/>')
+        g.append(f'<ellipse cx="{x}" cy="{cy+28}" rx="22" ry="27" fill="#fecaca" stroke="{INK}" stroke-width="1.6"/>')
+        g.append(f'<text x="{x}" y="{cy+26}" text-anchor="middle" font-size="15" font-weight="700" fill="{INK}">{lbl}</text>')
+        g.append(f'<text x="{x}" y="{cy+42}" text-anchor="middle" font-size="11" fill="{DIM}">{q}</text>')
+    g.append(f'<text x="{cx}" y="{cy+34}" text-anchor="middle" font-size="22" font-weight="700" fill="{DIM}">?</text>')
+    return ''.join(g)
+
+
+def scene_auto_bliksem(cx, cy):
+    y = cy + 50
+    g = [f'<line x1="{cx-190}" y1="{y}" x2="{cx+190}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-80} {y-16} v-24 q0 -10 16 -14 l20 -20 h70 l24 20 h22 q14 2 14 18 v20 z" fill="#cbd5e1" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-38} {y-56} l16 -16 h28 v16 z M{cx+12} {y-56} v-16 h26 l16 16 z" fill="#e0f2fe" stroke="{INK}" stroke-width="1.2"/>',
+         f'<circle cx="{cx-46}" cy="{y-14}" r="14" fill="#475569" stroke="{INK}" stroke-width="1.4"/>',
+         f'<circle cx="{cx+64}" cy="{y-14}" r="14" fill="#475569" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx+30} {cy-90} l-16 26 h14 l-14 24" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/>']
+    return ''.join(g)
+
+
+def scene_vdg(cx, cy):
+    import math
+    g = [f'<rect x="{cx-58}" y="{cy-24}" width="16" height="64" fill="#e5e7eb" stroke="{INK}" stroke-width="1.4"/>',
+         f'<rect x="{cx-80}" y="{cy+38}" width="60" height="10" fill="#94a3b8" stroke="{INK}" stroke-width="1.4"/>',
+         f'<circle cx="{cx-50}" cy="{cy-44}" r="30" fill="#e2e8f0" stroke="{INK}" stroke-width="1.8"/>',
+         _lbl(cx - 50, cy - 40, '100 000 V', size=11),
+         f'<circle cx="{cx+50}" cy="{cy-26}" r="18" fill="#fff" stroke="{INK}" stroke-width="1.6"/>']
+    for k in range(7):
+        r = math.radians(-150 + k * 20)
+        g.append(f'<line x1="{cx+50+18*math.cos(r):.1f}" y1="{cy-26+18*math.sin(r):.1f}" x2="{cx+50+32*math.cos(r):.1f}" y2="{cy-26+32*math.sin(r):.1f}" stroke="{INK}" stroke-width="1.4"/>')
+    g += [f'<rect x="{cx+26}" y="{cy+22}" width="48" height="8" fill="#93c5fd" stroke="{INK}" stroke-width="1.2"/>',
+          f'<path d="M{cx+32} {cy+30} v16 M{cx+68} {cy+30} v16" stroke="{INK}" stroke-width="1.6"/>',
+          _lbl(cx + 84, cy + 32, 'plastic krukje', 'start', size=11)]
+    return ''.join(g)
+
+
+def scene_stekkerdoos(cx, cy):
+    g = [f'<rect x="{cx-110}" y="{cy+6}" width="220" height="38" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx+110} {cy+25} q50 0 60 -40" fill="none" stroke="{INK}" stroke-width="2"/>']
+    for k, nm in enumerate(['waterkoker', 'föhn', 'strijkijzer']):
+        x = cx - 70 + k * 70
+        g.append(f'<rect x="{x-12}" y="{cy-6}" width="24" height="18" rx="3" fill="#94a3b8" stroke="{INK}" stroke-width="1.2"/>')
+        g.append(f'<path d="M{x} {cy-6} q0 -24 -10 -40" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+        g.append(_lbl(x - 10, cy - 52, nm, size=11))
+    g.append(_lbl(cx, cy + 62, 'zekering springt'))
+    return ''.join(g)
+
+
+def scene_kompas_draad(cx, cy):
+    g = [f'<line x1="{cx-180}" y1="{cy-40}" x2="{cx+180}" y2="{cy-40}" stroke="#b45309" stroke-width="3"/>',
+         _lbl(cx + 130, cy - 50, 'koperdraad'),
+         f'<circle cx="{cx}" cy="{cy+20}" r="34" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-18} {cy+38} L{cx} {cy+20} L{cx+4} {cy+24} Z" fill="{INK}"/>',
+         f'<path d="M{cx+18} {cy+2} L{cx} {cy+20} L{cx-4} {cy+16} Z" fill="#dc2626"/>',
+         f'<circle cx="{cx}" cy="{cy+20}" r="3" fill="{INK}"/>',
+         _lbl(cx + 70, cy + 24, 'kompas', 'start')]
+    return ''.join(g)
+
+
+def scene_luidspreker(cx, cy):
+    g = [f'<path d="M{cx-20} {cy-30} L{cx+70} {cy-80} V{cy+80} L{cx-20} {cy+30} Z" fill="#e5e7eb" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-90}" y="{cy-34}" width="54" height="68" fill="#94a3b8" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx - 63, cy + 4, 'magneet', size=11),
+         f'<rect x="{cx-36}" y="{cy-22}" width="16" height="44" fill="#fde68a" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 28, cy + 50, 'spoeltje', size=11),
+         _lbl(cx + 40, cy - 88, 'vlies', size=11)]
+    return ''.join(g)
+
+
+def scene_dynamo(cx, cy):
+    g = [f'<circle cx="{cx-60}" cy="{cy+10}" r="64" fill="none" stroke="{INK}" stroke-width="6"/>',
+         f'<circle cx="{cx-60}" cy="{cy+10}" r="4" fill="{INK}"/>',
+         f'<rect x="{cx+6}" y="{cy-48}" width="26" height="46" rx="8" fill="#94a3b8" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx+19}" cy="{cy}" r="6" fill="#475569" stroke="{INK}"/>',
+         _lbl(cx + 19, cy - 56, 'dynamo'),
+         f'<path d="M{cx+32} {cy-30} q40 -10 70 0" fill="none" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+102} {cy-38} h22 l8 8 l-8 8 h-22 z" fill="#fde68a" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx + 116, cy - 6, 'lamp')]
+    return ''.join(g)
+
+
+def scene_vuurwerk(cx, cy):
+    import math
+    g = []
+    for x0, y0, kl, nm in ((cx - 70, cy - 20, '#0d9488', 'koper'), (cx + 70, cy - 20, '#dc2626', 'strontium')):
+        for k in range(12):
+            r = math.radians(k * 30)
+            g.append(f'<line x1="{x0+10*math.cos(r):.1f}" y1="{y0+10*math.sin(r):.1f}" x2="{x0+40*math.cos(r):.1f}" y2="{y0+40*math.sin(r):.1f}" stroke="{kl}" stroke-width="2" stroke-linecap="round"/>')
+        g.append(f'<path d="M{x0} {y0+44} q-6 30 4 56" fill="none" stroke="{LINE}" stroke-dasharray="3 3"/>')
+        g.append(_lbl(x0, y0 + 70, nm))
+    return ''.join(g)
+
+
+def scene_verval_doos(cx, cy):
+    import random
+    rnd = random.Random(7)
+    pts = [(rnd.uniform(-22, 22), rnd.uniform(-20, 30)) for _ in range(16)]
+    g = []
+    for k, (x0, lbl) in enumerate(((cx - 120, 'start'), (cx, 'na 8 dagen'), (cx + 120, 'na 16 dagen'))):
+        g.append(f'<path d="M{x0-30} {cy-40} h60 v76 q0 10 -10 10 h-40 q-10 0 -10 -10 z" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
+        g.append(f'<rect x="{x0-14}" y="{cy-54}" width="28" height="14" fill="#e5e7eb" stroke="{INK}" stroke-width="1.2"/>')
+        if k < 2:
+            for (dx, dy) in pts[: 16 if k == 0 else 8]:
+                g.append(f'<circle cx="{x0+dx:.1f}" cy="{cy+dy:.1f}" r="4" fill="#f59e0b" stroke="{INK}" stroke-width="0.8"/>')
+        else:
+            g.append(f'<text x="{x0}" y="{cy+12}" text-anchor="middle" font-size="26" font-weight="700" fill="{DIM}">?</text>')
+        g.append(_lbl(x0, cy + 64, lbl))
+    for x0 in (cx - 75, cx + 45):
+        g.append(f'<path d="M{x0} {cy} h28" stroke="{LINE}" stroke-width="2"/><path d="M{x0+24} {cy-5} l5 5 l-5 5" fill="none" stroke="{LINE}" stroke-width="2"/>')
+    return ''.join(g)
+
+
+def scene_appel(cx, cy):
+    g = [f'<path d="M{cx} {cy-26} c-30 -16 -58 6 -50 40 c6 26 28 40 50 30 c22 10 44 -4 50 -30 c8 -34 -20 -56 -50 -40 z" fill="#fca5a5" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx} {cy-26} q2 -16 10 -22" fill="none" stroke="#78350f" stroke-width="2.4"/>',
+         f'<path d="M{cx+6} {cy-40} q16 -12 26 0 q-12 8 -26 0 z" fill="#86efac" stroke="{INK}" stroke-width="1"/>']
+    for k in range(4):
+        y = cy - 30 + k * 20
+        g.append(f'<path d="M{cx-180} {y} q10 -6 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="{LINE}" stroke-width="1.4"/>')
+        g.append(f'<path d="M{cx-80} {y-4} l8 4 l-8 4" fill="none" stroke="{LINE}" stroke-width="1.4"/>')
+    g.append(_lbl(cx - 140, cy + 64, 'straling'))
+    return ''.join(g)
+
+
 SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scene_spiegel_blad, 'rietje': scene_rietje,
           'lens_raam': scene_lens_raam, 'gsm': scene_gsm, 'kist_touwen': scene_kist_touwen, 'iss': scene_iss,
           'kast_vloer': scene_kast_vloer, 'veer_tas': scene_veer_tas, 'deur': scene_deur, 'bakker': scene_bakker,
           'meter': scene_meter, 'sneeuw': scene_sneeuw, 'rietje_drank': scene_rietje_drank, 'stuwdam': scene_stuwdam,
           'schip_spijker': scene_schip_spijker, 'gsm_leeg': scene_gsm_leeg, 'tas_omhoog': scene_tas_omhoog, 'bal_botst': scene_bal_botst,
           'banken': scene_banken, 'pot_vuur': scene_pot_vuur, 'ballon_diepvries': scene_ballon_diepvries, 'ballon_muur': scene_ballon_muur,
-          'lamp_schakelaar': scene_lamp_schakelaar, 'vogel_draad': scene_vogel_draad, 'slinger': scene_slinger}
+          'lamp_schakelaar': scene_lamp_schakelaar, 'vogel_draad': scene_vogel_draad, 'slinger': scene_slinger,
+          'autodeur': scene_autodeur, 'twee_ballonnen': scene_twee_ballonnen, 'auto_bliksem': scene_auto_bliksem, 'vdg': scene_vdg,
+          'stekkerdoos': scene_stekkerdoos, 'kompas_draad': scene_kompas_draad, 'luidspreker': scene_luidspreker, 'dynamo': scene_dynamo,
+          'vuurwerk': scene_vuurwerk, 'verval_doos': scene_verval_doos, 'appel': scene_appel}
 
 
 

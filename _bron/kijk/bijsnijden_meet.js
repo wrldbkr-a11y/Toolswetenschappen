@@ -13,7 +13,7 @@ const MARGE = 30;   // 0,75 cm
       const svgs = [...document.querySelectorAll('figure.opschaal svg')].filter(s => !s.parentElement.closest('svg'));
       const meet = svg => {
         const v = svg.getAttribute('viewBox').split(/\s+/).map(Number);
-        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, t0 = 1e9, u0 = 1e9, t1 = -1e9, u1 = -1e9;
         for (const c of svg.querySelectorAll('rect, path, circle, ellipse, line, polygon, polyline, text, image')) {
           if (c.closest('defs, marker, pattern, g.schaallijn')) continue;
           let bb; try { bb = c.getBBox(); } catch (e) { continue; }
@@ -22,11 +22,12 @@ const MARGE = 30;   // 0,75 cm
           const M = svg.getScreenCTM().inverse().multiply(c.getScreenCTM());
           const hoek = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]].map(([x, y]) => { const q = svg.createSVGPoint(); q.x = x; q.y = y; return q.matrixTransform(M); });
           const X0 = Math.min(...hoek.map(q => q.x)), Y0 = Math.min(...hoek.map(q => q.y)), X1 = Math.max(...hoek.map(q => q.x)), Y1 = Math.max(...hoek.map(q => q.y));
-          if (X1 - X0 >= 0.9 * v[2] || Y1 - Y0 >= 0.9 * v[3]) continue;     // grond, plafond, achtergrond
+          if (c.tagName !== 'text' && (X1 - X0 >= 0.9 * v[2] || Y1 - Y0 >= 0.9 * v[3])) continue;     // grond, plafond, achtergrond
           const pijl = c.getAttribute('marker-end') || c.getAttribute('marker-start') ? 12 : 0;   // pijlpunt als marker
+          if (c.tagName === 'text') { t0 = Math.min(t0, X0); u0 = Math.min(u0, Y0); t1 = Math.max(t1, X1); u1 = Math.max(u1, Y1); }
           x0 = Math.min(x0, X0 - pijl); y0 = Math.min(y0, Y0 - pijl); x1 = Math.max(x1, X1 + pijl); y1 = Math.max(y1, Y1 + pijl);
         }
-        return { v, bb: [x0, y0, x1, y1] };
+        return { v, bb: [x0, y0, x1, y1], tb: [t0, u0, t1, u1] };
       };
       const m = svgs.map(meet);
       // oefening en oplossing in dezelfde .oef krijgen hetzelfde kader
@@ -37,7 +38,10 @@ const MARGE = 30;   // 0,75 cm
         svgs.forEach((t, j) => { if (j !== i && groep[j] === groep[i] && m[j].bb[0] < 1e8) { const b2 = m[j].bb; x0 = Math.min(x0, b2[0]); y0 = Math.min(y0, b2[1]); x1 = Math.max(x1, b2[2]); y1 = Math.max(y1, b2[3]); } });
         const v = m[i].v;
         if (x0 > 1e8) { out.push(null); return; }
-        x0 = Math.max(v[0], x0 - MARGE); y0 = Math.max(v[1], y0 - MARGE); x1 = Math.min(v[0] + v[2], x1 + MARGE); y1 = Math.min(v[1] + v[3], y1 + MARGE);
+        // binnen het huidige tekenvlak blijven; alleen een tekst die erbuiten valt, mag het vlak vergroten
+        const T = m[i].tb;
+        x0 = Math.max(Math.min(v[0], T[0] - 4), x0 - MARGE); y0 = Math.max(Math.min(v[1], T[1] - 4), y0 - MARGE);
+        x1 = Math.min(Math.max(v[0] + v[2], T[2] + 4), x1 + MARGE); y1 = Math.min(Math.max(v[1] + v[3], T[3] + 4), y1 + MARGE);
         // schaallijntje links onder de tekening
         let dx = null, dy = null;
         const g = s.querySelector('g.schaallijn');
