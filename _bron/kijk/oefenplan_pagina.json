@@ -51,16 +51,16 @@
 "10": "klas",
 "15": "klas",
 "16": "kern",
-"17": "klas",
 "3": "thuis",
 "11": "thuis",
-"18": "thuis",
+"17": "thuis",
 "12": "toets",
 "13": "toets",
 "14": "toets",
 "U1": "toets",
 "U2": "toets",
-"U3": "toets"
+"U3": "toets",
+"U4": "toets"
 },
 "cursus-lenzen": {
 "1": "kern",

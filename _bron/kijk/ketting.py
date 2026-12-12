@@ -87,7 +87,9 @@ OEF = ('<!--ketting-oef-->'
                   'Het licht komt in je oog.', LEEG, '<b>Tot:</b> de bodem lijkt hoger: het zwembad lijkt minder diep.']),
        [('ontbreekt', 'Je oog volgt het licht in een rechte lijn terug.')],
        'Zonder die schakel is de uitleg niet af: je kan nog vragen waarom je de bodem dan hoger ziet.')
- + oef(18, 'Ketting: bouw ze zelf',
+ + '<!--/ketting-oef-->')
+OEF_U = ('<!--ketting-u4-->'
+ + oef('U4', 'Ketting: bouw ze zelf',
        'Je kijkt van onderen schuin naar het wateroppervlak van een aquarium. Het oppervlak werkt als een spiegel: je ziet de vissen erin. '
        'Vul de ketting aan. Schrijf ze daarna in zinnen met <i>daardoor</i>, <i>dus</i> of <i>omdat</i>.'
        + ketting(['<b>Van:</b> licht van een vis gaat schuin naar het wateroppervlak, van water naar lucht.', LEEG, LEEG, LEEG,
@@ -99,10 +101,15 @@ OEF = ('<!--ketting-oef-->'
         ('3', 'Het weerkaatste licht komt in je oog.'), ('4', 'Je oog volgt het licht in een rechte lijn terug.')],
        'Het licht gaat van water naar lucht en valt zo schuin in dat de invalshoek groter is dan de grenshoek. Daardoor wordt het totaal weerkaatst. '
        'Het weerkaatste licht komt in je oog. Omdat je oog het licht rechtdoor terug volgt, zie je de vis in het wateroppervlak.')
- + '<!--/ketting-oef-->')
+ + '<!--/ketting-u4-->')
 if '<!--ketting-oef-->' not in s:
     k = s.index('<h3 style="margin-top:28px">Uitdagingen</h3>')
     s = s[:k] + OEF + s[k:]
+# zelf bouwen is zwaar: als uitdaging (in de klas of als extra), niet als thuisoefening
+if '<!--ketting-u4-->' not in s:
+    k = s.index('<section', s.index('data-vrij="opl_u3"'))
+    k = s.rindex('</section>', 0, k)
+    s = s[:k] + OEF_U + s[k:]
 
 # 4. Terug naar de cartoon: eerst de ketting, dan de zinnen
 t0 = s.index('id="cartoonterug_d1"')
@@ -110,8 +117,9 @@ a = re.compile(r'<p>Kijk opnieuw naar de cartoon bij de start van dit hoofdstuk\
 m = a.search(s, t0)
 if m and '<!--ketting-terug-->' not in s:
     nieuw = ('<!--ketting-terug--><p>Kijk opnieuw naar de cartoon bij de start van dit hoofdstuk. Wie heeft gelijk? '
-             '<b>Bouw eerst de ketting</b> van het licht. Schrijf ze daarna in 3 à 4 zinnen. Gebruik de woorden: ' + m.group(1) + '.</p>'
-             + ketting(['<b>Van:</b> licht van het stuk rietje onder water gaat naar de lucht.', LEEG, LEEG, LEEG,
+             '<b>Vul eerst de ketting aan</b>: welke schakel ontbreekt? Schrijf ze daarna in 3 à 4 zinnen. Gebruik de woorden: ' + m.group(1) + '.</p>'
+             + ketting(['<b>Van:</b> licht van het stuk rietje onder water gaat naar de lucht.',
+                        'Het licht breekt aan het wateroppervlak van de normaal weg.', 'Het licht komt in je oog.', LEEG,
                         '<b>Tot:</b> het rietje lijkt geknikt.'])
              + '<p><i>Zinsbegin:</i> … heeft gelijk, want … · <i>Verbindingswoorden:</i> daardoor · dus · omdat</p>')
     s = s[:m.start()] + nieuw + s[m.end():]
