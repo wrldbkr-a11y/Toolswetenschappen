@@ -198,6 +198,7 @@ function blokken(items, ctx) {
         if (RUSTIG && !(f.opschaal && f.vbw)) {   // standaard 8–11 cm breed, hoogstens 11 cm hoog; brede detailfiguren tot de volle breedte
           const cm = 37.795, breed = f.w / f.h >= 2.2 && f.w > 11 * cm, doel = breed ? Math.min(f.w, 17 * cm) : Math.min(Math.max(f.w, 8 * cm), 11 * cm);
           sch = Math.min(doel / f.w, 11 * cm / f.h, f.w < 5 * cm ? 1.6 : 9); }
+        if (RUSTIG && it.vol) { const cm = 37.795; sch = Math.min(16 * cm / f.w, 12 * cm / f.h); }   // figuur.vol (bv. conceptcartoon): volle breedte, tekst leesbaar
         out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: RUSTIG ? { before: 180, after: 80 } : { before: 120, after: 40 },
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
         out.push(new Paragraph({ alignment: RUSTIG ? AlignmentType.CENTER : undefined, keepNext: kijkNa || samen, keepLines: true, spacing: { after: kijkNa ? 80 : RUSTIG ? 180 : 200, line: RUSTIG ? 260 : undefined }, children: runs(it.cap, { size: RUSTIG ? 17 : 19, color: DIM }) }));
@@ -375,11 +376,13 @@ if (J) {
       const deelNr = id => { const m = /^(?:deel|oefeningen_d)(\d+)$/.exec(id); return m ? +m[1] : null; };   // oefeningen_dN: oefeningen na deel N
       const voor = ['voorkennis', 'lesdoelen'], na = ['oefeningen', 'begrippen', 'samenvatting'];
       const kies = H.secties.filter(S => S.id !== 'cornell' && (
-        (c.eerste && voor.includes(S.id)) || (deelNr(S.id) !== null && deelNr(S.id) >= c.van && deelNr(S.id) <= c.tot) || (c.laatste && na.includes(S.id))));
+        (c.eerste && voor.includes(S.id)) || (deelNr(S.id) !== null && deelNr(S.id) >= c.van && deelNr(S.id) <= c.tot) || (c.laatste && na.includes(S.id)) ||
+        S.id === 'cartoon_d' + c.van || S.id === 'cartoonterug_d' + c.van));   // conceptcartoon bij de start en het slot van dit hoofdstuk
       kies.forEach(S => {
         kids.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
         ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis'; ctx.eersteNaKop = true;
-        kids.push(...blokken(S.body, ctx));
+        const hs = ctx.houdSamen; if (S.id.startsWith('cartoonterug')) ctx.houdSamen = true;   // slot van de cartoon: één blok, niet over twee pagina's
+        kids.push(...blokken(S.body, ctx)); ctx.houdSamen = hs;
       });
     });
   });
@@ -395,7 +398,8 @@ D.forEach((H, hi) => {
     if (S.id === 'cornell') return;
     kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
     ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis';
-    kids.push(...blokken(S.body, ctx));
+    const hs = ctx.houdSamen; if (S.id.startsWith('cartoonterug')) ctx.houdSamen = true;
+    kids.push(...blokken(S.body, ctx)); ctx.houdSamen = hs;
   });
   bijlagen.push({ h, kop: kopVan(H, h), titel: H.titel, items: ctx.bijlage, opl: H.opl || [] });
 });

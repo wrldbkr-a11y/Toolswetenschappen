@@ -110,7 +110,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           else if (tag === 'H3' || tag === 'H4') out.push({ type: tag.toLowerCase(), t: n.textContent.trim() });
           else if (tag === 'UL' || tag === 'OL') out.push({ type: tag === 'UL' ? 'ul' : 'ol', letters: n.getAttribute('type') === 'a', items: [...n.children].map(li => trim(runsVan(li))) });
           else if (tag === 'TABLE') out.push({ type: 'table', grid: n.classList.contains('grid'), rows: [...n.querySelectorAll('tr')].map(tr => [...tr.children].map(td => trim(runsVan(td)))) });
-          else if (tag === 'FIGURE') out.push({ type: 'fig', i: figNr++, liggend: n.classList.contains('liggend'), cap: n.querySelector('figcaption') ? trim(runsVan(n.querySelector('figcaption'))) : [] });
+          else if (tag === 'FIGURE') out.push({ type: 'fig', i: figNr++, liggend: n.classList.contains('liggend'), vol: n.classList.contains('vol'), cap: n.querySelector('figcaption') ? trim(runsVan(n.querySelector('figcaption'))) : [] });
           else if (tag === 'A' && c.contains('toolknop')) out.push({ type: 'tool', t: n.textContent.replace('▶', '').trim(), href: n.href });
           else if (c.contains('def')) out.push({ type: 'def', wet: c.contains('wet'), kop: n.querySelector('.kop').textContent, body: items(n) });
           else if (c.contains('vgl')) out.push({ type: 'vgl', runs: trim(runsVan(n.querySelector('.f'))), n: (n.querySelector('.n') || {}).textContent || '' });

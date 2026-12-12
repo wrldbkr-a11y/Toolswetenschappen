@@ -36,27 +36,27 @@ CSS = '''<style id="cartoon-css">
 </style>'''
 
 JS = '''<script id="cartoon-js">(function(){
- var KEY='cartoon:'+location.pathname.split('/').pop();
- function lees(){try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
- function zet(v){try{localStorage.setItem(KEY,v)}catch(e){}}
- function toon(){var v=lees();
-  document.querySelectorAll('.cartoon .bel').forEach(function(b){b.classList.toggle('gekozen',b.dataset.l===v)});
-  document.querySelectorAll('.mijnkeuze').forEach(function(m){var b=document.querySelector('.cartoon .bel[data-l="'+v+'"]');
-   m.textContent=b?('Bij de start koos je: '+v+' ('+b.dataset.naam+').'):'Je koos bij de start nog geen mening.'})}
+ var PAG=location.pathname.split('/').pop();
+ function get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+ function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function sleutel(el){return 'cartoon:'+PAG+':'+el.dataset.sleutel}
+ function toon(){
+  document.querySelectorAll('.cartoon').forEach(function(c){var v=get(sleutel(c));
+   c.querySelectorAll('.bel').forEach(function(b){b.classList.toggle('gekozen',b.dataset.l===v)})});
+  document.querySelectorAll('.terug-cartoon').forEach(function(t){var k=sleutel(t),v=get(k),i=get(k+':idee');
+   var c=document.querySelector('.cartoon[data-sleutel="'+t.dataset.sleutel+'"]');
+   var b=c&&c.querySelector('.bel[data-l="'+v+'"]');
+   t.querySelector('.mijnkeuze').textContent=b?('Bij de start koos je: '+v+' ('+b.dataset.naam+').'):'Je koos bij de start nog geen mening.';
+   t.querySelector('.mijnidee').textContent=i?('Jouw idee bij de start: “'+i+'”'):''})}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cartoon .bel');if(!b)return;
-  zet(lees()===b.dataset.l?'':b.dataset.l);toon()});
+  var k=sleutel(b.closest('.cartoon'));put(k,get(k)===b.dataset.l?'':b.dataset.l);toon()});
  document.addEventListener('keydown',function(e){var b=e.target.closest&&e.target.closest('.cartoon .bel');
   if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.click()}});
- var IK=KEY+':idee';
- function init(){var c=document.querySelector('.cartoon');if(!c)return;var t=c.querySelector('.eigen-idee');
-  try{t.value=localStorage.getItem(IK)||''}catch(e){}
-  t.addEventListener('input',function(){try{localStorage.setItem(IK,t.value)}catch(e){}});
-  if(!/leerkracht/.test(location.search)&&!lees())c.classList.add('dicht');
-  c.querySelector('.toon-meningen').addEventListener('click',function(){c.classList.remove('dicht')});
-  document.querySelectorAll('.mijnidee').forEach(function(m){var v='';try{v=localStorage.getItem(IK)||''}catch(e){}
-   m.textContent=v?('Jouw idee bij de start: “'+v+'”'):''})}
+ function init(){document.querySelectorAll('.cartoon').forEach(function(c){var k=sleutel(c),t=c.querySelector('.eigen-idee');
+   t.value=get(k+':idee');t.addEventListener('input',function(){put(k+':idee',t.value);toon()});
+   if(!/leerkracht/.test(location.search)&&!get(k))c.classList.add('dicht');
+   c.querySelector('.toon-meningen').addEventListener('click',function(){c.classList.remove('dicht')})});toon()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',toon);else toon();
 })();</script>'''
 
 
@@ -101,12 +101,192 @@ def scene_voetbal(cx, cy):
     return ''.join(g)
 
 
-SCENES = {'voetbal': scene_voetbal}
+def _lbl(x, y, t, anchor='middle', size=12):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{DIM}">{t}</text>'
+
+
+def scene_donker(cx, cy):
+    g = [f'<rect x="{cx-85}" y="{cy-52}" width="170" height="96" rx="4" fill="{INK}"/>',
+         f'<rect x="{cx-22}" y="{cy-30}" width="44" height="74" fill="none" stroke="#3d4d5c" stroke-width="1.5"/>',
+         f'<circle cx="{cx+14}" cy="{cy+12}" r="2.5" fill="#3d4d5c"/>',
+         f'<rect x="{cx+104}" y="{cy-22}" width="18" height="28" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.5"/>',
+         f'<rect x="{cx+109}" y="{cy-10}" width="8" height="12" rx="1.5" fill="{INK}"/>',
+         _lbl(cx + 113, cy + 22, 'licht uit'), _lbl(cx, cy + 58, 'kamer zonder ramen')]
+    return ''.join(g)
+
+
+def scene_spiegel_blad(cx, cy):
+    g = [f'<circle cx="{cx}" cy="{cy-44}" r="11" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-6}" y="{cy-66}" width="12" height="10" fill="{INK}"/>',
+         f'<line x1="{cx}" y1="{cy-66}" x2="{cx}" y2="{cy-74}" stroke="{INK}" stroke-width="1.4"/>']
+    for x2 in (cx - 105, cx + 105):
+        g.append(f'<line x1="{cx + (-8 if x2 < cx else 8)}" y1="{cy-38}" x2="{x2}" y2="{cy-6}" stroke="{LINE}" stroke-width="1.3" stroke-dasharray="4 3"/>')
+    g += [f'<rect x="{cx-160}" y="{cy-22}" width="90" height="62" rx="3" fill="#eef3f7" stroke="{INK}" stroke-width="2.2"/>',
+          f'<path d="M{cx-150} {cy+14} l22 -30 M{cx-142} {cy+28} l30 -42" stroke="#fff" stroke-width="3"/>',
+          f'<path d="M{cx+70} {cy-22} h74 l16 16 v46 h-90 z" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+          f'<path d="M{cx+144} {cy-22} v16 h16" fill="none" stroke="{INK}" stroke-width="1.2"/>',
+          _lbl(cx - 115, cy + 56, 'spiegel'), _lbl(cx + 115, cy + 56, 'wit blad')]
+    return ''.join(g)
+
+
+def scene_rietje(cx, cy):
+    top, bot, wl = cy - 58, cy + 56, cy - 14
+    g = [f'<path d="M{cx-38} {wl} L{cx-31} {bot} H{cx+31} L{cx+38} {wl} Z" fill="#dcebf5"/>',
+         f'<line x1="{cx-38}" y1="{wl}" x2="{cx+38}" y2="{wl}" stroke="#7aa3c2" stroke-width="1.4"/>',
+         f'<line x1="{cx+30}" y1="{cy-84}" x2="{cx+6}" y2="{wl}" stroke="{DIM}" stroke-width="6" stroke-linecap="round"/>',
+         f'<line x1="{cx+6}" y1="{wl}" x2="{cx-34}" y2="{wl+40}" stroke="{DIM}" stroke-width="6" stroke-linecap="round"/>'   # knik op het wateroppervlak, lijnen sluiten aan,
+         f'<path d="M{cx-45} {top} L{cx-35} {bot} H{cx+35} L{cx+45} {top}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
+         _lbl(cx + 80, wl + 4, 'water', 'start')]
+    return ''.join(g)
+
+
+def scene_lens_raam(cx, cy):
+    g = [f'<rect x="{cx-200}" y="{cy-42}" width="64" height="76" fill="#eef3f7" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-168} {cy-42} v76 M{cx-200} {cy-4} h64" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 168, cy + 52, 'raam'),
+         f'<line x1="{cx}" y1="{cy+50}" x2="{cx}" y2="{cy+66}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>',
+         f'<ellipse cx="{cx}" cy="{cy}" rx="9" ry="50" fill="#eef3f7" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-17}" y="{cy-60}" width="34" height="58" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx + 24, cy - 40, 'papier', 'start'), _lbl(cx + 24, cy + 30, 'vergrootglas', 'start'),
+         f'<line x1="{cx+175}" y1="{cy-62}" x2="{cx+175}" y2="{cy+62}" stroke="{INK}" stroke-width="5"/>',
+         f'<text x="{cx+150}" y="{cy+9}" text-anchor="middle" font-size="26" font-weight="700" fill="{DIM}">?</text>',
+         _lbl(cx + 175, cy + 78, 'muur')]
+    return ''.join(g)
+
+
+def scene_gsm(cx, cy):
+    g = [f'<rect x="{cx-46}" y="{cy-64}" width="92" height="132" rx="12" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-38}" y="{cy-50}" width="76" height="104" rx="3" fill="#f4f6f8"/>',
+         f'<rect x="{cx-14}" y="{cy-60}" width="28" height="4" rx="2" fill="{INK}"/>',
+         f'<rect x="{cx-34}" y="{cy-30}" width="68" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="1.2"/>',
+         f'<text x="{cx-28}" y="{cy-14}" font-size="11.5" fill="{INK}">Ik ben er</text>',
+         f'<text x="{cx-28}" y="{cy+2}" font-size="11.5" fill="{INK}">binnen 10.</text>']
+    return ''.join(g)
+
+
+def scene_kist_touwen(cx, cy):
+    x0, y0 = cx - 150, cy - 12
+    g = [f'<rect x="{x0}" y="{y0-6}" width="62" height="56" fill="#f3ede4" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{x0+6}" y="{y0}" width="50" height="44" fill="none" stroke="{INK}" stroke-width="1"/>',
+         _lbl(x0 + 31, y0 + 66, 'van bovenaf gezien')]
+    for dy, lab in ((-48, 'touw 1: 30 N'), (40, 'touw 2: 30 N')):
+        g.append(f'<path d="M{x0+62} {y0+22} L{cx+100} {y0+22+dy}" stroke="{DIM}" stroke-width="2.4" fill="none"/>')
+        g.append(f'<circle cx="{cx+104}" cy="{y0+22+dy}" r="4" fill="#fff" stroke="{DIM}" stroke-width="2"/>')
+        g.append(_lbl(cx + 116, y0 + 26 + dy, lab, 'start'))
+    return ''.join(g)
+
+
+def scene_iss(cx, cy):
+    g = [f'<path d="M{cx-190} {cy+66} Q{cx} {cy+20} {cx+190} {cy+66} Z" fill="#e3eef6" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx + 70, cy + 60, 'aarde'),
+         f'<line x1="{cx}" y1="{cy-26}" x2="{cx}" y2="{cy+40}" stroke="{LINE}" stroke-width="1.3" stroke-dasharray="4 3"/>',
+         _lbl(cx + 8, cy + 14, '400 km', 'start')]
+    sx, sy = cx, cy - 40
+    g += [f'<rect x="{sx-20}" y="{sy-7}" width="40" height="14" rx="3" fill="#fff" stroke="{INK}" stroke-width="1.6"/>']
+    for d in (-1, 1):
+        x = sx + d * 24 - (36 if d < 0 else 0)
+        g.append(f'<line x1="{sx + d*20}" y1="{sy}" x2="{sx + d*24}" y2="{sy}" stroke="{INK}" stroke-width="1.6"/>')
+        g.append(f'<rect x="{x}" y="{sy-11}" width="36" height="22" fill="#eef3f7" stroke="{INK}" stroke-width="1.4"/>')
+        g.append(f'<path d="M{x+12} {sy-11} v22 M{x+24} {sy-11} v22 M{x} {sy} h36" stroke="{INK}" stroke-width=".8"/>')
+    g.append(_lbl(sx, sy - 18, 'ruimtestation'))
+    return ''.join(g)
+
+
+def scene_kast_vloer(cx, cy):
+    g = [f'<line x1="{cx-170}" y1="{cy+54}" x2="{cx+170}" y2="{cy+54}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-42}" y="{cy-62}" width="84" height="110" rx="2" fill="#f3ede4" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx} {cy-58} v102" stroke="{INK}" stroke-width="1.3"/>',
+         f'<circle cx="{cx-6}" cy="{cy-6}" r="2.6" fill="{INK}"/><circle cx="{cx+6}" cy="{cy-6}" r="2.6" fill="{INK}"/>',
+         f'<rect x="{cx-38}" y="{cy+48}" width="8" height="6" fill="{INK}"/><rect x="{cx+30}" y="{cy+48}" width="8" height="6" fill="{INK}"/>']
+    return ''.join(g)
+
+
+def scene_veer_tas(cx, cy):
+    top = cy - 54
+    g = [f'<line x1="{cx-90}" y1="{top}" x2="{cx+90}" y2="{top}" stroke="{INK}" stroke-width="2"/>']
+    for k in range(9):
+        g.append(f'<line x1="{cx-86+k*20}" y1="{top}" x2="{cx-96+k*20}" y2="{top-8}" stroke="{INK}" stroke-width="1"/>')
+
+    def veer(x, L, n):
+        p = [f'M{x} {top} v6']
+        st = (L - 12) / 12
+        for k in range(12):
+            p.append(f'l{8 if k % 2 == 0 else -16 if k < 11 else 8} {st:.1f}' if k else f'l8 {st:.1f}')
+        p.append('l0 0')
+        d = f'M{x} {top} v6 ' + ' '.join(f'L{x + (8 if k % 2 == 0 else -8)} {top + 6 + st*(k+0.5):.1f}' for k in range(12)) + f' L{x} {top + L - 6:.1f} v6'
+        out = [f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="1.5"/>']
+        y = top + L
+        for b in range(n):
+            out.append(f'<path d="M{x-6} {y} q6 -8 12 0" fill="none" stroke="{INK}" stroke-width="1.3"/>' if b == 0 else '')
+            out.append(f'<path d="M{x-16} {y+2+b*26} h32 l3 22 h-38 z" fill="#f3ede4" stroke="{INK}" stroke-width="1.5"/>')
+            if b: out.append(f'<line x1="{x}" y1="{y+2+b*26-4}" x2="{x}" y2="{y+2+b*26}" stroke="{INK}" stroke-width="1.3"/>')
+        return ''.join(out)
+    g.append(veer(cx - 70, 44, 1))
+    g.append(f'<path d="M{cx-44} {top} v44" stroke="{LINE}" stroke-width="1.2"/>')
+    g.append(_lbl(cx - 40, top + 26, '4 cm', 'start'))
+    g.append(veer(cx + 70, 58, 2))
+    g.append(f'<text x="{cx+100}" y="{top+40}" font-size="22" font-weight="700" fill="{DIM}">?</text>')
+    return ''.join(g)
+
+
+def scene_deur(cx, cy):
+    g = [f'<line x1="{cx-150}" y1="{cy+60}" x2="{cx+150}" y2="{cy+60}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-55}" y="{cy-64}" width="110" height="124" fill="#f3ede4" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-44}" y="{cy-52}" width="88" height="44" fill="none" stroke="{INK}" stroke-width="1"/>',
+         f'<rect x="{cx-44}" y="{cy}" width="88" height="48" fill="none" stroke="{INK}" stroke-width="1"/>',
+         f'<rect x="{cx-58}" y="{cy-50}" width="6" height="14" fill="{INK}"/><rect x="{cx-58}" y="{cy+34}" width="6" height="14" fill="{INK}"/>',
+         f'<circle cx="{cx+42}" cy="{cy-4}" r="3.5" fill="{INK}"/><rect x="{cx+30}" y="{cy-6}" width="14" height="4" rx="2" fill="{INK}"/>',
+         _lbl(cx - 66, cy - 40, 'scharnieren', 'end'), _lbl(cx + 66, cy, 'klink', 'start')]
+    return ''.join(g)
+
+
+def scene_bakker(cx, cy):
+    y = cy + 30
+    g = [f'<line x1="{cx-190}" y1="{y}" x2="{cx+190}" y2="{y}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-180} {y} v-34 h40 v34 M{cx-186} {y-32} l26 -22 l26 22" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-166}" y="{y-18}" width="12" height="18" fill="none" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx - 160, y + 18, 'thuis'),
+         f'<rect x="{cx+138}" y="{y-38}" width="48" height="38" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+134} {y-38} h56 l-6 -10 h-44 z" fill="#f3ede4" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx + 162, y + 18, 'bakker'),
+         f'<path d="M{cx-130} {y-52} H{cx+124}" stroke="{DIM}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>',
+         f'<path d="M{cx+118} {y-57} l8 5 l-8 5" fill="none" stroke="{DIM}" stroke-width="1.5"/>',
+         f'<path d="M{cx+124} {y-66} H{cx-130}" stroke="{DIM}" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>',
+         f'<path d="M{cx-124} {y-71} l-8 5 l8 5" fill="none" stroke="{DIM}" stroke-width="1.5"/>',
+         _lbl(cx, y - 74, 'heen en terug'), _lbl(cx, y + 18, '300 m')]
+    return ''.join(g)
+
+
+def scene_meter(cx, cy):
+    import math
+    ox, oy, r = cx, cy + 34, 66
+    g = [f'<path d="M{ox-r} {oy} A{r} {r} 0 0 1 {ox+r} {oy}" fill="#fff" stroke="{INK}" stroke-width="1.8"/>']
+    for v in range(0, 161, 20):
+        a = math.pi * (1 - v / 160)
+        x1, y1 = ox + r * math.cos(a), oy - r * math.sin(a)
+        x2, y2 = ox + (r - 9) * math.cos(a), oy - (r - 9) * math.sin(a)
+        g.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{INK}" stroke-width="1.3"/>')
+        if v % 40 == 0:
+            g.append(f'<text x="{ox + (r-20)*math.cos(a):.1f}" y="{oy - (r-20)*math.sin(a) + 4:.1f}" text-anchor="middle" font-size="10" fill="{DIM}">{v}</text>')
+    a = math.pi * (1 - 100 / 160)
+    g.append(f'<line x1="{ox}" y1="{oy}" x2="{ox + (r-14)*math.cos(a):.1f}" y2="{oy - (r-14)*math.sin(a):.1f}" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
+    g.append(f'<circle cx="{ox}" cy="{oy}" r="4" fill="{INK}"/>')
+    g.append(_lbl(ox, oy + 16, 'km/h'))
+    g.append(_lbl(cx - 110, cy - 4, 'Brussel → Gent', 'end'))
+    g.append(_lbl(cx - 110, cy + 14, '55 km in 1 uur', 'end'))
+    return ''.join(g)
+
+
+SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scene_spiegel_blad, 'rietje': scene_rietje,
+          'lens_raam': scene_lens_raam, 'gsm': scene_gsm, 'kist_touwen': scene_kist_touwen, 'iss': scene_iss,
+          'kast_vloer': scene_kast_vloer, 'veer_tas': scene_veer_tas, 'deur': scene_deur, 'bakker': scene_bakker,
+          'meter': scene_meter}
+
 
 
 def svg(c):
     W, H = 680, 470
-    cx, cy = W / 2, 228
+    cx, cy = W / 2, 236
     bw, bh = 260, 112
     pos = [(14, 14), (W - 14 - bw, 14), (14, H - 14 - bh - 40), (W - 14 - bw, H - 14 - bh - 40)]
     # gezichtjes (rondje met beginletter) onder of boven de ballon, staartje ernaartoe
@@ -136,7 +316,7 @@ def svg(c):
 
 def start(c):
     lk = ''.join(f'<li><b>{L}</b> {html.escape(t)}</li>' for L, t in c['lk'].items())
-    return ('<!--cartoon--><section class="blok cartoon" id="cartoon">\n<h2>Wat denk jij?</h2>\n'
+    return (f'<!--cartoon--><section class="blok cartoon" id="cartoon_d{c["van"]}" data-sleutel="{c["van"]}">\n<h2>Wat denk jij?</h2>\n'
             f'<p class="vraag-groot"><b>{html.escape(c["vraag"])}</b></p>'
             '<p><b>1. Eerst zelf.</b> Wat denk jij? Schrijf je idee op, nog zonder naar de meningen te kijken. '
             'Je mag fout zijn: op het einde van het hoofdstuk kom je hierop terug.</p>'
@@ -144,7 +324,7 @@ def start(c):
             '<p class="online"><textarea class="eigen-idee" rows="2" placeholder="Mijn idee: …"></textarea></p>'
             '<p class="online"><button class="knop licht toon-meningen" type="button">Toon de meningen</button></p>'
             '<div class="meningen"><p><b>2. Vier leerlingen geven hun mening.</b> Wie heeft volgens jou gelijk?</p>'
-            f'<figure class="figuur">{svg(c)}</figure>'
+            f'<figure class="figuur vol">{svg(c)}</figure>'
             '<p class="keuze-uitleg online">Klik op de mening die het dichtst bij jouw idee ligt.</p>'
             '<p class="papier"><b>Mijn keuze:</b> A ☐   B ☐   C ☐   D ☐   Iets anders ☐</p></div>' +
             f'<div class="edi"><div class="kop">Bij de cartoon (alleen voor de leerkracht)</div>'
@@ -155,30 +335,46 @@ def start(c):
 
 
 def einde(c):
-    return ('<!--cartoon-terug--><section class="blok terug-cartoon" id="cartoon-terug">\n<h2>Terug naar de cartoon</h2>\n'
+    return (f'<!--cartoon-terug--><section class="blok terug-cartoon" id="cartoonterug_d{c["van"]}" data-sleutel="{c["van"]}">\n<h2>Terug naar de cartoon</h2>\n'
             f'<p class="vraag-groot"><b>{html.escape(c["vraag"])}</b></p>'
             '<p class="mijnkeuze online"></p><p class="mijnidee online"></p>'
             '<p>Kijk opnieuw naar de cartoon bij de start van dit hoofdstuk. Wie heeft gelijk? Leg uit in 3 à 4 zinnen. '
             f'Gebruik de woorden: <b>{html.escape(c["woorden"])}</b>.</p>'
             '<p><i>Zinsbegin:</i> … heeft gelijk, want … · … heeft ongelijk, want … · Dat komt door …</p>'
-            + LIJN * 6 +
-            '<p class="papier"><b>Veranderde je mening?</b> Wat deed je van mening veranderen?</p>' + LIJN * 2 +
+            + LIJN * 5 +
+            '<p class="papier"><b>Veranderde je mening? Waarom?</b> ' + '.' * 100 + '</p>' +
             f'<details class="kijk-antw"><summary>Modelantwoord</summary><p>{html.escape(c["model"])}</p></details>'
             '</section><!--/cartoon-terug-->\n')
 
 
+def deel_re(n):
+    return re.compile(rf'<section class="blok[^"]*" id="deel{n}"')
+
+
+per_pagina = {}
+for c in CARTOONS:
+    per_pagina.setdefault(c['pagina'], []).append(c)
+
 n = 0
-for naam, c in CARTOONS.items():
+for naam, lijst in per_pagina.items():
+    lijst = sorted(lijst, key=lambda c: c['van'])
     f = REPO / (naam + '.html')
     s = f.read_text(encoding='utf-8')
     s = re.sub(r'<!--cartoon-->.*?<!--/cartoon-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--cartoon-terug-->.*?<!--/cartoon-terug-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--cartoon-doel-->.*?<!--/cartoon-doel-->', '', s, flags=re.S)
-    a, b = '<section class="blok" id="voorkennis">', '<section class="blok" id="begrippen">'
-    assert s.count(a) == 1 and s.count(b) == 1, naam
-    s = s.replace(a, start(c) + a).replace(b, einde(c) + b)
+    vk, bg = '<section class="blok" id="voorkennis">', '<section class="blok" id="begrippen">'
+    assert s.count(vk) == 1 and s.count(bg) == 1, naam
+    for k, c in enumerate(lijst):
+        if k == 0:
+            assert c['van'] == 1, naam
+            s = s.replace(vk, start(c) + vk)
+        else:   # terug-blok van het vorige hoofdstuk en de cartoon van dit hoofdstuk, vlak voor zijn eerste deel
+            m = deel_re(c['van']).search(s); assert m, (naam, c['van'])
+            s = s[:m.start()] + einde(lijst[k - 1]) + start(c) + s[m.start():]
+    s = s.replace(bg, einde(lijst[-1]) + bg)
     for blok, id_ in ((CSS, 'cartoon-css'), (JS, 'cartoon-js')):
         s = re.sub(rf'<(style|script) id="{id_}">.*?</\1>', '', s, flags=re.S)
     s = s.replace('</head>', CSS + '</head>', 1).replace('</body>', JS + '</body>', 1)
-    f.write_text(s, encoding='utf-8'); n += 1
-print(f"cartoon: {n} pagina's")
+    f.write_text(s, encoding='utf-8'); n += len(lijst)
+print(f"cartoon: {n} cartoons op {len(per_pagina)} pagina's")

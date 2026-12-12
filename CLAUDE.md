@@ -54,6 +54,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Biologische tekeningen organisch en realistisch: delen sluiten vloeiend aan, geen staafjes en bolletjes.
 - Mensen vloeiend en divers (bv. één van twee met een donkere huidskleur). Vingers met een nagel.
 - Labo-materiaal herkenbaar (maatcilinder met gesloten bodem, pipet met een punt). Voorwerpen echt (een potlood met de punt exact in het punt).
+- Lijnen die doorlopen, verspringen niet: een lichtstraal of een rietje knikt op het grensvlak, maar de twee stukken sluiten aan. Breking fysisch juist: van water naar lucht breekt het licht van de normaal weg, dus een rietje in water lijkt onder water vlakker (hoger) dan erboven. Maak een knik duidelijk zichtbaar.
 - Vectoren met een dunne lijn. Meerdere krachten op één voorwerp dicht bij elkaar rond de werklijn.
 - Resulterende kracht: de componenten zijn getekend, de leerling tekent F_r (niet in 3ASO).
 - Tekenoefening met krachten: schaal in cm (1 cm ≙ … N), geen ruitjes, met een schaallijn van 1 cm in elke tekening. In Word staan die tekeningen op ware grootte (afdrukken op 100 %). Een kracht is 1,5 tot 7 cm lang (zo lang als de tekening toelaat, de tekening zelf wordt niet groter). Alleen ronde schalen: 1, 2, 2,5, 3, 4 of 5 keer een macht van 10 (10 N, 25 N, 50 N …), nooit 14 N of 15 N. 3ASO vooral ronde lengtes; 3NW, 4NW en 5Wet ook lengtes als 2,7 cm. Optica-constructies houden hun ruitjes; de tools op het scherm werken met hokjes.
@@ -119,7 +120,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Oefenplan (`_bron/kijk/oefenplan.py`): per hoofdstuk in de klas, thuis (hoogstens 3: leerlingen moeten ook studeren) en toets/examen (meerkeuze, gemengd, uitdagingen). Staat in de jaarplanning en als label bij elke oefening in de leerkrachtversie.
 - Word-versie: een volledig jaar per vak, elk hoofdstuk een eigen sectie, een sober voorblad per thema, niets dat onderaan een pagina begint. Vooraan een QR-code naar de Leerplek. Bij elke verwijzing naar een tool staat de naam van de tool. Makkelijk aan te passen: geen verborgen tabellen, vectortekens zichtbaar.
 
-### Word en PDF: bladspiegel (rustig profiel, `RUSTIG=1`, in test bij fysica 3ASO)
+### Word en PDF: bladspiegel (rustig profiel, `RUSTIG=1`, bij fysica 3ASO en fysica 3NW)
 - A4, marges 2 cm. Rustige voettekst: links de cursusnaam, rechts het paginanummer; doorlopende paginering.
 - Broodtekst schreefloos 10 pt, regelhoogte 1,35, 6 pt na een alinea. Koppen 16 / 13 / 12 pt, met genoeg ruimte boven en onder.
 - Koppen, oefentitels en inleidende zinnen blijven gekoppeld aan wat volgt: nooit een kop of inleidende zin alleen onderaan een pagina.
@@ -127,7 +128,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Ken dit en kernregels/formules: het vaste anker. Lichte tint, gekleurde rand links, 9,5 pt, 8 pt binnenmarge, 10 pt ruimte rondom.
 - Denkvragen ingetogen: wit kader, dunne grijze rand, klein lampje en het label "Denkvraag n" in grijs. Ze mogen niet meer opvallen dan Ken dit.
 - Voorbeelden (uitgewerkt voorbeeld, voorbeeld uit het leven): geen kader, een potloodje bij de titel; bij een voorbeeldblok een dunne grijze lijn links.
-- Figuren gecentreerd op een eigen regel, 8–10 pt marge. Standaard 8–11 cm breed (50–70 % van de tekstbreedte), hoogstens 11 cm hoog; alleen brede detailfiguren tot de volle breedte. Verhoudingen blijven. Eén bijschrift van 8,5 pt, gecentreerd en gekoppeld aan de figuur. Tekenoefeningen blijven op ware grootte.
+- Figuren gecentreerd op een eigen regel, 8–10 pt marge. Standaard 8–11 cm breed (50–70 % van de tekstbreedte), hoogstens 11 cm hoog; alleen brede detailfiguren en de conceptcartoon (`figure.vol`) tot de volle breedte. Verhoudingen blijven. Eén bijschrift van 8,5 pt, gecentreerd en gekoppeld aan de figuur. Tekenoefeningen blijven op ware grootte.
 - Schaallijntje (1 cm) dicht bij de tekening: links onder wat getekend staat, niet los in een hoek.
 - Formules met een echte horizontale breukstreep, ook in de lopende tekst (geen "a / b"). Bij een omvorming staat elke stap (→) op een eigen regel.
 - Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
