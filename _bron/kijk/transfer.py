@@ -115,3 +115,126 @@ for pag, oefs in T.items():
         s = s.replace('</head>', CSS + '</head>', 1)
     f.write_text(s, encoding='utf-8')
 print(f'transfer: {n} oefeningen')
+
+
+# ---------- Tekenoefeningen kracht en beweging (situaties aangebracht door S) ----------
+F = 'Atkinson Hyperlegible,sans-serif'
+U = 40 / 200    # 1 cm = 40 eenheden ≙ 200 N  →  eenheden per newton
+
+
+def pijl(x1, y1, x2, y2, kl, w=2):
+    import math
+    a = math.atan2(y2 - y1, x2 - x1); L = 12
+    bx, by = x2 - L * math.cos(a), y2 - L * math.sin(a)
+    px, py = 5.5 * math.sin(a), -5.5 * math.cos(a)
+    return (f'<line x1="{x1}" y1="{y1}" x2="{bx:.1f}" y2="{by:.1f}" stroke="{kl}" stroke-width="{w}" stroke-linecap="round"/>'
+            f'<path d="M{x2:.1f},{y2:.1f} L{bx+px:.1f},{by+py:.1f} L{bx-px:.1f},{by-py:.1f}Z" fill="{kl}"/>')
+
+
+def vlabel(x, y, letter, sub, kl, anchor='middle'):
+    t = f'<tspan font-size="10" dy="4">{sub}</tspan>' if sub else ''
+    return (f'<text x="{x}" y="{y}" fill="{kl}" font-size="14" font-weight="700" text-anchor="{anchor}" font-family="{F}">{letter}{t}</text>'
+            f'<path d="M{x-5 if anchor=="middle" else (x+1 if anchor=="start" else x-11)},{y-15} h9 m-3,-3 l3,3 l-3,3" stroke="{kl}" stroke-width="1.3" fill="none"/>')
+
+
+def schaal(x, y, tekst='1 cm ≙ 200 N'):
+    return (f'<g class="schaallijn"><rect x="{x-4}" y="{y-13}" width="120" height="22" fill="#fff" fill-opacity=".85"/>'
+            f'<path d="M{x},{y-3} V{y+3} M{x},{y} H{x+40} M{x+40},{y-3} V{y+3}" stroke="#1D2A36" stroke-width="1.5" fill="none"/>'
+            f'<text x="{x+46}" y="{y+4}" font-size="11" fill="#1D2A36" font-family="{F}">{tekst}</text></g>')
+
+
+BL, RD, PA, GR = '#2563eb', '#dc2626', '#7c3aed', '#16a34a'
+
+
+def fig19(opl):
+    rij = [('a)', 'auto trekt op', 'r', [(800, 'r', 'F', 'm', BL), (300, 'l', 'F', 'w', RD)], (500, 'r'), 'langer', 'sneller'),
+           ('b)', 'auto bolt uit', 'r', [(400, 'l', 'F', 'w', RD)], (400, 'l'), 'korter', 'trager'),
+           ('c)', 'rijdt naar links', 'l', [(1000, 'l', 'F', 'm', BL), (400, 'r', 'F', 'w', RD)], (600, 'l'), 'langer', 'sneller'),
+           ('d)', 'auto staat stil', None, [(600, 'r', 'F', 'm', BL), (200, 'l', 'F', 'w', RD)], (400, 'r'), 'nieuw', 'begint te rijden')]
+    W, cx, ox = 760, 370, 650
+    o = [f'<svg viewBox="0 0 {W} 530" width="{W}" height="530" xmlns="http://www.w3.org/2000/svg">',
+         f'<text x="{cx}" y="24" fill="#64748b" font-size="13" font-weight="700" text-anchor="middle" font-family="{F}">nu</text>',
+         f'<text x="{ox}" y="24" fill="#64748b" font-size="13" font-weight="700" text-anchor="middle" font-family="{F}">even later</text>']
+    for k, (lt, naam, v, kr, fr, vl, wat) in enumerate(rij):
+        y = 92 + k * 112
+        o.append(f'<text x="14" y="{y+5}" fill="#1D2A36" font-size="15" font-weight="700" font-family="{F}">{lt}</text>')
+        o.append(f'<text x="14" y="{y+24}" fill="#51606E" font-size="11" font-family="{F}">{naam}</text>')
+        o.append(f'<rect x="{cx-30}" y="{y-18}" width="60" height="36" rx="4" fill="#e7c9a9" stroke="#7c2d12" stroke-width="1.5"/>')
+        o.append(f'<rect x="{ox-68}" y="{y-18}" width="136" height="36" rx="4" fill="none" stroke="#7c2d12" stroke-width="1.5" stroke-dasharray="5 4"/>')
+        if v:   # snelheid nu: 2 cm boven het blok
+            s = 1 if v == 'r' else -1
+            o.append(pijl(cx, y - 34, cx + s * 80, y - 34, PA)); o.append(vlabel(cx + s * 92, y - 30, 'v', '', PA, 'start' if s > 0 else 'end'))
+        else:
+            o.append(f'<text x="{cx}" y="{y-30}" fill="{PA}" font-size="12" font-weight="700" text-anchor="middle" font-family="{F}">v = 0</text>')
+        for N, r, L, sb, kl in kr:
+            s = 1 if r == 'r' else -1; e = cx + s * N * U
+            o.append(pijl(cx, y, e, y, kl)); o.append(vlabel(e + s * 8, y + 22, L, sb, kl, 'start' if s > 0 else 'end'))
+        o.append(f'<circle cx="{cx}" cy="{y}" r="3" fill="#1D2A36"/>')
+        if opl:
+            N, r = fr; s = 1 if r == 'r' else -1
+            o.append(pijl(cx, y + 44, cx + s * N * U, y + 44, GR, 2.4)); o.append(vlabel(cx + s * (N * U + 10), y + 50, 'F', 'r', GR, 'start' if s > 0 else 'end'))
+            sv = (1 if v == 'r' else -1) if v else s
+            lengte = {'langer': 112, 'korter': 48, 'nieuw': 40}[vl]
+            o.append(pijl(ox - sv * lengte / 2, y, ox + sv * lengte / 2, y, PA))
+            o.append(f'<text x="{ox}" y="{y+34}" fill="{PA}" font-size="11" font-weight="700" text-anchor="middle" font-family="{F}">{wat}</text>')
+        else:
+            o.append(f'<circle cx="{ox}" cy="{y}" r="3" fill="#1D2A36"/>')
+    o.append(schaal(20, 516)); o.append('</svg>')
+    return ''.join(o)
+
+
+def fig25(opl):
+    W, H, cx, cy = 420, 520, 150, 270
+    o = [f'<svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+         f'<path d="M{cx-70} {cy-34} Q{cx} {cy-92} {cx+70} {cy-34} Z" fill="#eef3f7" stroke="#1D2A36" stroke-width="1.5"/>',
+         f'<path d="M{cx-70} {cy-34} L{cx-8} {cy-6} M{cx+70} {cy-34} L{cx+8} {cy-6} M{cx-24} {cy-56} L{cx-4} {cy-6} M{cx+24} {cy-56} L{cx+4} {cy-6}" stroke="#94a3b8" stroke-width="1"/>',
+         f'<rect x="{cx-10}" y="{cy-8}" width="20" height="30" rx="6" fill="#e7c9a9" stroke="#7c2d12" stroke-width="1.5"/>',
+         pijl(cx, cy, cx, cy - 1000 * U, RD), vlabel(cx + 12, cy - 1000 * U + 10, 'F', 'w', RD, 'start'),
+         pijl(cx, cy, cx, cy + 800 * U, BL), vlabel(cx + 12, cy + 800 * U - 4, 'F', 'z', BL, 'start'),
+         f'<circle cx="{cx}" cy="{cy}" r="3" fill="#1D2A36"/>',
+         pijl(cx - 70, cy - 20, cx - 70, cy + 60, PA), vlabel(cx - 78, cy + 66, 'v', '', PA, 'end'),
+         f'<text x="{cx-70}" y="{cy+90}" fill="{PA}" font-size="11" text-anchor="middle" font-family="{F}">nu</text>',
+         f'<circle cx="{cx+120}" cy="{cy}" r="3" fill="#1D2A36"/><text x="{cx+120}" y="{cy-16}" fill="#64748b" font-size="12" font-weight="700" text-anchor="middle" font-family="{F}">even later</text>']
+    if opl:
+        o.append(pijl(cx + 40, cy + 10, cx + 40, cy + 10 - 200 * U, GR, 2.4)); o.append(vlabel(cx + 50, cy + 16 - 200 * U, 'F', 'r', GR, 'start'))
+        o.append(pijl(cx + 120, cy, cx + 120, cy + 40, PA)); o.append(f'<text x="{cx+128}" y="{cy+30}" fill="{PA}" font-size="11" font-weight="700" font-family="{F}">korter: trager</text>')
+    o.append(schaal(14, H - 14)); o.append('</svg>')
+    return ''.join(o)
+
+
+def tekenoef(nr, titel, tekst, delen, figf, stappen, besluit):
+    li = ''.join(f'<li>{d}</li>' for d in delen)
+    st = ''.join(f'<li><span class="stap">{a}</span> {b}</li>' for a, b in stappen)
+    return (f'<!--transfer:{nr}--><div class="oef" data-vrij="opl_{nr}">\n  <div class="titel"><span class="nr">{nr}</span>{titel}</div>\n'
+            f'  <div class="tekst">{tekst}<ol class="deelvragen" type="a">{li}</ol><figure class="figuur opschaal">{figf(False)}</figure></div>\n  <div class="onder" style="margin-top:8px"></div>\n'
+            f'  <div class="redenering"><ol>{st}</ol><div class="besluit">{besluit}</div><figure class="oplfig opschaal">\n{figf(True)}</figure></div>\n</div><!--/transfer:{nr}-->')
+
+
+T2 = {'cursus-krachten-beweging.html': {
+    '19': tekenoef('19', 'Tekenen: wat doen de krachten met de snelheid van een auto?',
+                   'Bij elke auto zijn de krachten getekend (1 cm ≙ 200 N). De snelheid nu is paars. Teken eerst de resulterende kracht onder de auto. '
+                   'Teken daarna rechts de snelheid even later: langer, korter of even lang? Schrijf erbij: sneller, trager of even snel.', [],
+                   fig19,
+                   [('a', 'F<sub>r</sub> = 800 N − 300 N = 500 N naar rechts (2,5 cm). Dezelfde zin als v → v langer → sneller.'),
+                    ('b', 'Alleen de wrijving: F<sub>r</sub> = 400 N naar links (2 cm). Tegengesteld aan v → v korter, nog naar rechts → trager.'),
+                    ('c', 'F<sub>r</sub> = 1000 N − 400 N = 600 N naar links (3 cm). Dezelfde zin als v (naar links) → v langer → sneller.'),
+                    ('d', 'F<sub>r</sub> = 600 N − 200 N = 400 N naar rechts (2 cm). De auto stond stil → hij begint naar rechts te rijden: even later een kleine v-pijl naar rechts.')],
+                   'F<sub>r</sub> in de zin van v: sneller · F<sub>r</sub> tegen v in: trager · v = 0: het voorwerp begint te bewegen in de zin van F<sub>r</sub>.'),
+    '25': tekenoef('25', 'Tekenen: een parachute gaat open',
+                   'Een parachutist valt naar beneden. Net op dit moment gaat zijn parachute open. De krachten zijn getekend (1 cm ≙ 200 N).',
+                   ['Teken de resulterende kracht.', 'Teken de snelheid even later. Valt hij sneller, trager of even snel?',
+                    'Lina zegt: "De resulterende kracht wijst naar boven, dus de parachutist gaat nu naar boven." Klopt dat? Leg uit.'],
+                   fig25,
+                   [('a', 'F<sub>r</sub> = 1000 N − 800 N = 200 N naar boven (1 cm).'),
+                    ('b', 'F<sub>r</sub> is tegengesteld aan v → v wordt korter, maar wijst nog naar beneden: hij valt trager.'),
+                    ('c', 'Nee. F<sub>r</sub> verandert de snelheid, niet meteen de richting van de beweging. Hij valt nog naar beneden, maar steeds trager.')],
+                   'F<sub>r</sub> naar boven terwijl hij naar beneden valt: hij valt trager (hij gaat niet naar boven).'),
+}}
+
+n2 = 0
+for pag, oefs in T2.items():
+    f = R / pag; s = f.read_text(encoding='utf-8')
+    for nr, nieuw in oefs.items():
+        s = vervang(s, nr, nieuw); n2 += 1
+    f.write_text(s, encoding='utf-8')
+print(f'tekenoefeningen: {n2}')

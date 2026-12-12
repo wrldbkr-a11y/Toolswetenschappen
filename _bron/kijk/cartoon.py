@@ -378,7 +378,7 @@ for naam, lijst in per_pagina.items():
             assert c['van'] == 1, naam
             s = s.replace(vk, start(c) + vk)
         else:   # terug-blok van het vorige hoofdstuk en de cartoon van dit hoofdstuk, vlak voor zijn eerste deel
-            m = deel_re(c['van']).search(s); assert m, (naam, c['van'])
+            m = re.search(rf'<!--hfd:{c["van"]}-->', s) or deel_re(c['van']).search(s); assert m, (naam, c['van'])   # vóór de eigen voorkennis van het hoofdstuk
             s = s[:m.start()] + einde(lijst[k - 1]) + start(c) + s[m.start():]
     s = s.replace(bg, einde(lijst[-1]) + bg)
     for blok, id_ in ((CSS, 'cartoon-css'), (JS, 'cartoon-js')):

@@ -58,6 +58,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Vectoren met een dunne lijn. Meerdere krachten op één voorwerp dicht bij elkaar rond de werklijn.
 - Resulterende kracht: de componenten zijn getekend, de leerling tekent F_r (niet in 3ASO).
 - Tekenoefening met krachten: schaal in cm (1 cm ≙ … N), geen ruitjes, met een schaallijn van 1 cm in elke tekening. In Word staan die tekeningen op ware grootte (afdrukken op 100 %). Een kracht is 1,5 tot 7 cm lang (zo lang als de tekening toelaat, de tekening zelf wordt niet groter). Alleen ronde schalen: 1, 2, 2,5, 3, 4 of 5 keer een macht van 10 (10 N, 25 N, 50 N …), nooit 14 N of 15 N. 3ASO vooral ronde lengtes; 3NW, 4NW en 5Wet ook lengtes als 2,7 cm. Optica-constructies houden hun ruitjes; de tools op het scherm werken met hokjes.
+- Het tekenvlak van een tekening op schaal is niet groter dan nodig: de tekening, de plaats die de oplossing inneemt en 0,75 cm marge (`_bron/kijk/bijsnijden.py`). Geen grondstrook of plafond die het vlak onnodig breed maakt. Het schaallijntje staat links onder de tekening.
+- Krachten en beweging in situaties uit het leven (auto, parachutist): zelf getekend en sober (blok met label), nooit een foto van het internet.
 - x(t) in 3ASO: rechte stukken met knikken.
 - Wat leerlingen zelf moeten kunnen tekenen, oefenen ze zelf: geef enkel de basis (bv. de weg bij een fata morgana) en genoeg plaats.
 - Warmte: drie kleine horizontale golflijntjes (geen pijl, geen wifi-boogjes).
@@ -103,6 +105,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Start van elk hoofdstuk, in deze volgorde: conceptcartoon ("Wat denk jij?") → voorkennis en "Weet je nog?" → lesdoelen.
 - Conceptcartoon (`_bron/kijk/cartoon.py`, inhoud in `cartoon_inhoud.py`): een verwonderende vraag over een fenomeen uit het dagelijks leven, die geen voorkennis vraagt. Eerst zelf denken: de leerling schrijft zijn eigen idee op als beredeneerde hypothese ("Ik denk dat …, omdat …", LPD 1S); pas daarna verschijnen 4 meningen (A–D, leerlingen als rondje met beginletter, geen getekende figuurtjes). De foute meningen zijn de typische misconcepties. Alle meningen zijn even overtuigend: een reden uit het dagelijks leven, gewone taal, ongeveer even lang. De juiste mening heeft geen vakwoorden en staat niet altijd op dezelfde plaats. Leerkrachtversie: welke mening klopt, de misconceptie achter elke andere, en in welk deel het antwoord valt (daar even terugblikken).
 - Op het einde van het hoofdstuk, vóór de begrippenlijst: "Terug naar de cartoon". De leerling ziet (online) zijn idee en keuze van bij de start terug en legt in 3 à 4 zinnen uit wie gelijk heeft, met de vakwoorden van het hoofdstuk en een zinsbegin als steun; daarna "Hoe zeker ben je nu, en waarom? Veranderde je mening?". Het modelantwoord staat alleen online.
+- Staan meerdere hoofdstukken op één cursuspagina, dan krijgt elk hoofdstuk zijn eigen voorkennis, "Weet je nog?" en lesdoelen (`_bron/kijk/splits_hoofdstukken.py`). De voorkennis van een hoofdstuk verwijst alleen naar wat al gezien is.
 - Per deel, altijd in deze volgorde:
   1. Het idee: 1 à 2 zinnen, vóór de figuur.
   2. Ken dit (groen): definities, formules.

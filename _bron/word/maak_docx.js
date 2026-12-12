@@ -377,10 +377,10 @@ if (J) {
       const voor = ['voorkennis', 'lesdoelen'], na = ['oefeningen', 'begrippen', 'samenvatting'];
       const kies = H.secties.filter(S => S.id !== 'cornell' && (
         (c.eerste && voor.includes(S.id)) || (deelNr(S.id) !== null && deelNr(S.id) >= c.van && deelNr(S.id) <= c.tot) || (c.laatste && na.includes(S.id)) ||
-        S.id === 'cartoon_d' + c.van || S.id === 'cartoonterug_d' + c.van));   // conceptcartoon bij de start en het slot van dit hoofdstuk
+        S.id === 'cartoon_d' + c.van || S.id === 'cartoonterug_d' + c.van || S.id === 'voorkennis_d' + c.van || S.id === 'lesdoelen_d' + c.van));   // cartoon, voorkennis en lesdoelen van dit hoofdstuk   // conceptcartoon bij de start en het slot van dit hoofdstuk
       kies.forEach(S => {
         kids.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
-        ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis'; ctx.eersteNaKop = true;
+        ctx.doelen = /^(lesdoelen|voorkennis)/.test(S.id); ctx.eersteNaKop = true;
         const hs = ctx.houdSamen; if (S.id.startsWith('cartoonterug')) ctx.houdSamen = true;   // slot van de cartoon: één blok, niet over twee pagina's
         kids.push(...blokken(S.body, ctx)); ctx.houdSamen = hs;
       });
@@ -397,7 +397,7 @@ D.forEach((H, hi) => {
   H.secties.forEach(S => {
     if (S.id === 'cornell') return;
     kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, pageBreakBefore: S.id.startsWith('oefeningen'), children: [new TextRun((S.nr ? S.nr + '  ' : '') + S.titel)] }));
-    ctx.doelen = S.id === 'lesdoelen' || S.id === 'voorkennis';
+    ctx.doelen = /^(lesdoelen|voorkennis)/.test(S.id);
     const hs = ctx.houdSamen; if (S.id.startsWith('cartoonterug')) ctx.houdSamen = true;
     kids.push(...blokken(S.body, ctx)); ctx.houdSamen = hs;
   });

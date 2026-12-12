@@ -174,4 +174,6 @@ Conceptcartoon bij de start en "Terug naar de cartoon" op het einde van elk hoof
 
 Transferreeksen en sorteeropdrachten (LPD 1F): `_bron/kijk/transfer.py` vervangt gekozen oefeningen (zelfde nummer) door een transferoefening. Idempotent (markers `<!--transfer:N-->`). Draai na de cursusbouw, vóór `lettertype.py`.
 
+Voorkennis en lesdoelen per hoofdstuk op pagina's met meerdere hoofdstukken: `_bron/kijk/splits_hoofdstukken.py` (secties `voorkennis_dN`, `lesdoelen_dN`; draai vóór of na `cartoon.py`, de volgorde blijft juist). Tekenvlakken op schaal bijsnijden: `python3 _bron/kijk/bijsnijden.py <pagina's>` (meet met `bijsnijden_meet.js`; draai na `transfer.py`).
+
 Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).
