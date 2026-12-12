@@ -76,7 +76,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Hefbomen: "uitgeoefende kracht", niet "macht".
 - Arbeid: W = F · Δx.
 - Behoud van energie (4NW): de energiebalans als wipplank. Rekenen vanuit E_begin = E_eind, dan invullen (geen tabel).
-- Lenzen: symbolische lens (lijn met twee pijlpunten). Alle stralen uit één punt van het voorwerp komen samen in hetzelfde beeldpunt. Constructies vertrekken van de top van de voorwerppijl; in de theorie een lege opstelling op ruitjes, samen te construeren. Onder elke constructie: grootte, aard, stand en toepassing.
+- Lenzen: symbolische lens (lijn met twee pijlpunten), ook in de tools; tekening groot genoeg dat F, 2F, V en B duidelijk zijn. Alle stralen uit één punt van het voorwerp komen samen in hetzelfde beeldpunt. Constructies vertrekken van de top van de voorwerppijl; in de theorie een lege opstelling op ruitjes, samen te construeren. Onder elke constructie: grootte, aard, stand en toepassing.
 - Stappenplan beeldconstructie (cursus en tool, `_bron/kijk/stappenplan_lens.py`): eerst de kant bepalen (het licht komt van het voorwerp; F ligt aan de kant van het voorwerp, F' aan de andere kant), dan de drie hoofdstralen als vaste regels. Ook een gespiegelde situatie (voorwerp rechts). Tool en cursus gebruiken dezelfde namen: F en F'.
 - Optica 3NW (vanaf 2027-2028, `_bron/kijk/optica_2027.py`): geen berekeningen of vraagstukken in het eerste trimester. Vergrotingsfactor: voorwerp en beeld op de tekening meten met een lat en zeggen hoeveel keer het beeld groter of kleiner is (geen N = B/V, geen omvormen); oefeningen met pijlen om te meten. Kleur hoort bij weerkaatsing: een voorwerp slorpt een deel van het licht op en weerkaatst de rest; een lichtbron telt kleuren op. Gezichtsveld tekenen, glasvezel en fata morgana zijn uitbreiding (label "Uitbreiding · niet voor de toets"); voor de toets alleen de dode hoek uitleggen. Totale weerkaatsing kwalitatief.
 - Grenshoek: de leerling tekent Ĝ en vergelijkt Î met Ĝ.
@@ -141,8 +141,10 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Denkvragen ingetogen: wit kader, dunne grijze rand, klein lampje en het label "Denkvraag n" in grijs. Ze mogen niet meer opvallen dan Ken dit.
 - Voorbeelden (uitgewerkt voorbeeld, voorbeeld uit het leven): geen kader, een potloodje bij de titel; bij een voorbeeldblok een dunne grijze lijn links.
 - Figuren gecentreerd op een eigen regel, 8–10 pt marge. Standaard 8–11 cm breed (50–70 % van de tekstbreedte), hoogstens 11 cm hoog; alleen brede detailfiguren en de conceptcartoon (`figure.vol`) tot de volle breedte. Verhoudingen blijven. Eén bijschrift van 8,5 pt, gecentreerd en gekoppeld aan de figuur. Tekenoefeningen blijven op ware grootte.
-- Schaallijntje (1 cm) dicht bij de tekening: links onder wat getekend staat, niet los in een hoek.
-- Een smalle tekening op schaal (≤ 8,5 cm) in een oefening staat rechts naast de tekst, met tekstomloop (geen tabel); de volgende oefening begint pas onder de tekening.
+- Schaallijntje (1 cm) dicht bij de tekening: links onder wat getekend staat, niet los in een hoek. In Word staat de schaal als gewone tekst onder de tekening (lijntje van 1 cm + "1 cm ≙ … N"), niet in de afbeelding: zo pas je ze aan zonder de figuur te vervangen.
+- Makkelijk aan te passen in Word: geen tabs buiten de inhoudstafel; alleen korte blokken blijven samen op één pagina (kop + inleidende zin, korte oefening, tabel tot 8 rijen; bij een langere tabel alleen de kop). Een regel invoegen laat de rest niet verspringen.
+- Vectornamen in figuren met een echte index (F_z, F_r), via `_bron/kijk/vector_sub.py`.
+- Een smalle tekening op schaal (≤ 8,5 cm breed, ≤ 7 cm hoog) in een oefening staat rechts naast de tekst, met tekstomloop (geen tabel); daarna een regeleinde "onder de tekening", zodat de volgende oefening pas onder de tekening begint. Een hogere tekening staat op een eigen regel.
 - Formules met een echte horizontale breukstreep, ook in de lopende tekst (geen "a / b"). Bij een omvorming staat elke stap (→) op een eigen regel.
 - Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
 - Na elke export naar PDF: alle pagina's nakijken op afgesneden figuren of labels, losse koppen, weggevallen symbolen en formules. PDF maken met LibreOffice mét LibreOffice Math (anders vallen breuken weg).

@@ -140,6 +140,11 @@ function doos(kinderen, { fill = 'FFFFFF', rand = NAVY, links = 24, stijl = Bord
 }
 const ruimte = (pt = 3) => RUSTIG ? new Paragraph({ spacing: { before: 0, after: 0, line: pt * 20, lineRule: 'exact' }, children: [] }) : new Paragraph({ spacing: { after: 60 }, children: [] });
 const icoon = (naam, px = 14) => { const p = '/home/claude/word/beeld/' + naam + '.png'; return fs.existsSync(p) ? [new ImageRun({ type: 'png', data: fs.readFileSync(p), transformation: { width: px, height: px }, altText: { title: naam, description: naam, name: naam } }), new TextRun({ text: ' ', size: 17 })] : []; };
+// schaal als aanpasbare tekst met een lijntje van precies 1 cm
+const SCHAAL_PNG = fs.readFileSync(__dirname + '/schaal_1cm.png');
+const schaalPar = (t, links) => new Paragraph({ alignment: links ? undefined : AlignmentType.CENTER, keepNext: false, spacing: { before: 40, after: 120 }, children: [
+  new ImageRun({ type: 'png', data: SCHAAL_PNG, transformation: { width: 37.795, height: 11.5 }, altText: { title: 'schaallijn 1 cm', description: '1 cm', name: 'schaal' } }),
+  new TextRun({ text: '  ' + t, font: SANS, size: 18 })] });
 const klein = (g, f) => { const oud = FS; FS = g; try { return f(); } finally { FS = oud; } };
 // kolombreedtes volgens de inhoud: ruime kolommen, Word laat de tekst teruglopen
 const kolommen = (rows, nk, tot) => { if (!RUSTIG) return Array.from({ length: nk }, () => Math.floor(tot / nk));
@@ -157,7 +162,8 @@ function blokken(items, ctx) {
     const samen = ctx.houdSamen && ix < items.length - 1;   // oefening: niet over twee pagina's
     switch (it.type) {
       case 'p': if (RUSTIG && it.runs && it.runs[0] && /^(Uitgewerkt voorbeeld|Voorbeeld)/.test(it.runs[0].t || '')) { out.push(new Paragraph({ keepNext: true, keepLines: true, spacing: { before: 180, after: 100, line: 324 }, children: [...icoon('potlood'), ...runs(it.runs)] })); ctx.eersteNaKop = false; break; }
-        out.push(par(it.runs, (samen || BIJ.includes(nx.type) || kijkNa || /kijk-v/.test(it.cls || '') || ctx.eersteNaKop) ? { keepNext: true, keepLines: true } : { keepLines: true })); ctx.eersteNaKop = false; break;
+        { const tk = (it.runs || []).map(r => r.t || '').join('').trim(), inleiding = /[:?]$/.test(tk) || tk.length <= 120;
+          out.push(par(it.runs, (samen || (BIJ.includes(nx.type) && inleiding) || kijkNa || /kijk-v/.test(it.cls || '') || ctx.eersteNaKop) ? { keepNext: true, keepLines: true } : { keepLines: true })); ctx.eersteNaKop = false; break; }
       case 'h3': out.push(new Paragraph({ heading: kopNiv(3), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'h4': out.push(new Paragraph({ heading: kopNiv(4), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'ul': {
@@ -176,14 +182,14 @@ function blokken(items, ctx) {
           out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
             rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, tableHeader: ri === 0, children: ws.map((w, k) => new TableCell({ width: { size: w, type: WidthType.DXA },
               borders: { top: rand, bottom: rand, left: rand, right: rand }, shading: ri === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF4', color: 'auto' } : undefined,
-              margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && it.rows.length <= 25, children: runs(r[k] || [], Object.assign({ size: RUSTIG ? 18 : 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
+              margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && (it.rows.length <= 8 || ri === 0), children: runs(r[k] || [], Object.assign({ size: RUSTIG ? 18 : 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
           out.push(RUSTIG ? ruimte(10) : ruimte()); break;
         }
         const ws = RUSTIG ? kolommen(it.rows.map(x => x.slice(0, 2)), 2, W) : [1900, W - 1900]; if (RUSTIG) out.push(ruimte(10));
         out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
           rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.slice(0, 2).map((c, k) => new TableCell({ width: { size: ws[k], type: WidthType.DXA },
             borders: { top: geen, bottom: geen, left: geen, right: geen },
-            margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 20, bottom: 20, left: 60, right: 60 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && it.rows.length <= 25, children: runs(c, Object.assign(RUSTIG ? { size: 18 } : {}, k === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
+            margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 20, bottom: 20, left: 60, right: 60 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && (it.rows.length <= 8 || ri === 0), children: runs(c, Object.assign(RUSTIG ? { size: 18 } : {}, k === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
         out.push(RUSTIG ? ruimte(10) : ruimte()); break; }
       case 'fig': {
         const f = ctx.figs[it.i];
@@ -201,6 +207,7 @@ function blokken(items, ctx) {
         if (RUSTIG && it.vol) { const cm = 37.795; sch = Math.min(16 * cm / f.w, 12 * cm / f.h); }   // figuur.vol (bv. conceptcartoon): volle breedte, tekst leesbaar
         out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: RUSTIG ? { before: 180, after: 80 } : { before: 120, after: 40 },
           children: [new ImageRun({ type: 'png', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * sch), height: Math.round(f.h * sch) }, altText: { title: 'figuur', description: (it.cap || []).map(r => r.t || '').join(''), name: 'figuur' } })] }));
+        if (f.schaal) out.push(schaalPar(f.schaal));
         out.push(new Paragraph({ alignment: RUSTIG ? AlignmentType.CENTER : undefined, keepNext: kijkNa || samen, keepLines: true, spacing: { after: kijkNa ? 80 : RUSTIG ? 180 : 200, line: RUSTIG ? 260 : undefined }, children: runs(it.cap, { size: RUSTIG ? 17 : 19, color: DIM }) }));
         break; }
       case 'tool': out.push(new Paragraph({ spacing: RUSTIG ? { before: 60, after: 120 } : { after: 100 }, children: [new TextRun({ text: 'Online: ', font: SANS, size: RUSTIG ? 17 : 19, color: DIM }), new ExternalHyperlink({ link: it.href.replace('file:///home/claude/toolswetenschappen/', 'https://wrldbkr-a11y.github.io/Toolswetenschappen/'), children: [new TextRun({ text: it.t, style: 'Hyperlink', font: SANS, size: RUSTIG ? 17 : 19 })] }), ...(toolNaam(it.href) ? [new TextRun({ text: ` · op Leerplek wetenschappen: tool${NB}«${toolNaam(it.href).replace(/ (?=\S+$)/, NB)}»`, font: SANS, size: RUSTIG ? 17 : 19, color: DIM })] : [])] })); break;
@@ -238,10 +245,10 @@ function blokken(items, ctx) {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 21 : 22 }),
           ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
-        // rustig: een smalle tekening op schaal (≤ 8,5 cm) komt rechts naast de tekst, met tekstomloop (geen tabel)
+        // rustig: een smalle, niet te hoge tekening op schaal (≤ 8,5 cm breed, ≤ 7 cm hoog) komt rechts naast de tekst, met tekstomloop (geen tabel)
         const fi = it.body.findIndex(b => b.type === 'fig'), ff = fi >= 0 ? ctx.figs[it.body[fi].i] : null;
         const nFig = it.body.filter(b => b.type === 'fig').length, cmE = 360000;
-        if (RUSTIG && ff && nFig === 1 && ff.opschaal && ff.vbw && ff.vbw * 0.5 / 20 <= 8.5) {
+        if (RUSTIG && ff && nFig === 1 && ff.opschaal && ff.vbw && ff.vbw * 0.5 / 20 <= 8.5 && ff.vbh * 0.5 / 20 <= 7) {   // hogere tekeningen staan gecentreerd op een eigen regel (verspringt niet)
           const wcm = ff.vbw * 0.5 / 20, hcm = ff.vbh * 0.5 / 20, kpx = 37.795;
           const titel = out[out.length - 1];
           out.pop();
@@ -254,17 +261,13 @@ function blokken(items, ctx) {
             new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 21 }),
             ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
           const rest = it.body.filter((b, k) => k !== fi && !(k === fi + 1 && b.type === 'p' && !(b.runs || []).length));
+          if (ff.schaal) out.push(schaalPar(ff.schaal, true));
           const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(rest, ctx)); ctx.houdSamen = oud;
-          // tekst die naast de tekening staat: hoogte schatten; daarna ruimte tot onder de tekening (nooit tekst van de volgende oefening ernaast)
-          const tekstBreed = 17 - wcm - 0.3, perRegel = tekstBreed * 5.0;
-          const tel = r => Math.max(1, Math.ceil((r || []).map(x => x.t || '').join('').length / perRegel));
-          let regels = 1;
-          rest.forEach(b => { if (b.type === 'p') regels += tel(b.runs); else if (b.type === 'ol' || b.type === 'ul') b.items.forEach(li => regels += tel(li)); });
-          const tekstCm = regels * 0.5 + 0.4, tekort = hcm - 0.8 * tekstCm;
-          if (tekort > 0) out.push(new Paragraph({ spacing: { before: Math.round(tekort * 567), after: 0, line: 240 }, children: [new TextRun({ text: '', size: 2 })] }));
+          out.push(new Paragraph({ spacing: { before: 0, after: 0 }, children: [new TextRun({ text: '§§WISSEN§§', size: 2 })] }));   // wordt een regeleinde 'onder de tekening' (w:clear=all)
           break;
         }
-        const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(it.body, ctx)); ctx.houdSamen = oud; break; }
+        const kort = it.body.reduce((n, b) => n + (b.items ? b.items.length : b.type === 'fig' ? 6 : 1), 0) <= 12;   // lange oefening mag splitsen: anders verspringt alles
+        const oud = ctx.houdSamen; ctx.houdSamen = kort; out.push(...blokken(it.body, ctx)); ctx.houdSamen = oud; break; }
       default: break;
     }
   });

@@ -1646,17 +1646,10 @@ function snellRefractDeg(n1,n2,i){
   }
   function drawLens(){
     const lensX=LX(); const top={x:lensX,y:axisY-lensHalf}, bot={x:lensX,y:axisY+lensHalf};
-    const bulge=26;
-    ctx.save();
-    ctx.fillStyle='rgba(139,190,255,0.10)'; ctx.strokeStyle='rgba(139,190,255,0.55)'; ctx.lineWidth=2;
-    ctx.beginPath();
-    ctx.moveTo(top.x,top.y);
-    ctx.quadraticCurveTo(lensX+bulge,axisY,bot.x,bot.y);
-    ctx.quadraticCurveTo(lensX-bulge,axisY,top.x,top.y);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.restore();
-    arrowHead(ctx,lensX,top.y-2,-Math.PI/2,9,'#3d7fbf',0.9,6);
-    arrowHead(ctx,lensX,bot.y+2, Math.PI/2,9,'#3d7fbf',0.9,6);
+    // symbolische lens: een lijn met twee pijlpunten naar buiten (zoals in de cursus)
+    ctx.save(); ctx.strokeStyle='#1d4ed8'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(top.x,top.y); ctx.lineTo(bot.x,bot.y); ctx.stroke(); ctx.restore();
+    arrowHead(ctx,lensX,top.y-2,-Math.PI/2,12,'#1d4ed8');
+    arrowHead(ctx,lensX,bot.y+2, Math.PI/2,12,'#1d4ed8');
     labelNear(lensX,top.y,'bolle lens',-12);
   }
 
@@ -2888,31 +2881,38 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
 //////////////////// S16 — VERGROTINGSFACTOR ////////////////////
 (function(){
   const {ctx,W,H}=zCanvas('c16'); const vS=document.getElementById('s16-v'), gS=document.getElementById('s16-g'), read=document.getElementById('s16-read'), toonB=document.getElementById('s16-toon'); let toon=false;
-  const VS=[4,6,8,15,18,20,25,30,40], f=10, LX=430, AY=250, K=9;
+  const VS=[4,6,8,15,18,20,25,30,40], f=10;
   const fmt=(x,d=1)=>(Math.round(x*10**d)/10**d).toString().replace('.',',');
-  function pijl(x,y0,y1,kleur,stippel){ ctx.save(); ctx.strokeStyle=kleur; ctx.lineWidth=3.5; if(stippel) ctx.setLineDash([7,5]); ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke(); ctx.restore(); arrowHead(ctx,x,y1,y1<y0?-Math.PI/2:Math.PI/2,8,kleur); }
-  function maat(x0,x1,y,t){ ctx.save(); ctx.strokeStyle='#51606E'; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.moveTo(x0,y-5); ctx.lineTo(x0,y+5); ctx.moveTo(x1,y-5); ctx.lineTo(x1,y+5); ctx.stroke(); ctx.restore(); zText(ctx,t,(x0+x1)/2,y+18,{size:14,weight:700,align:'center'}); }
-  function hoog(x,y0,y1,t,links){ const xm=x+(links?-22:22); ctx.save(); ctx.strokeStyle='#51606E'; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(xm,y0); ctx.lineTo(xm,y1); ctx.moveTo(xm-5,y0); ctx.lineTo(xm+5,y0); ctx.moveTo(xm-5,y1); ctx.lineTo(xm+5,y1); ctx.stroke(); ctx.restore(); zText(ctx,t,xm+(links?-8:8),(y0+y1)/2+5,{size:14,weight:700,align:links?'right':'left'}); }
+  function pijl(x,y0,y1,kleur,stippel){ ctx.save(); ctx.strokeStyle=kleur; ctx.lineWidth=3.5; if(stippel) ctx.setLineDash([7,5]); ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke(); ctx.restore(); arrowHead(ctx,x,y1,y1<y0?-Math.PI/2:Math.PI/2,10,kleur); }
+  function hoog(x,y0,y1,t,links){ const xm=x+(links?-24:24); ctx.save(); ctx.strokeStyle='#51606E'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(xm,y0); ctx.lineTo(xm,y1); ctx.moveTo(xm-6,y0); ctx.lineTo(xm+6,y0); ctx.moveTo(xm-6,y1); ctx.lineTo(xm+6,y1); ctx.stroke(); ctx.restore(); zText(ctx,t,xm+(links?-9:9),(y0+y1)/2+6,{size:16,weight:700,align:links?'right':'left'}); }
+  // symbolische lens: een lijn met twee pijlpunten naar buiten
+  function lens(x,y0,half){ ctx.save(); ctx.strokeStyle='#1d4ed8'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x,y0-half); ctx.lineTo(x,y0+half); ctx.stroke(); ctx.restore();
+    arrowHead(ctx,x,y0-half-2,-Math.PI/2,12,'#1d4ed8'); arrowHead(ctx,x,y0+half+2,Math.PI/2,12,'#1d4ed8'); }
   function draw(){
     const v=VS[+vS.value], V=+gS.value, b=f*v/(v-f), B=V*b/v; // b<0: virtueel beeld
     document.getElementById('s16-v-l').textContent='Voorwerpsafstand v = '+v+' cm (f = 10 cm)';
     document.getElementById('s16-g-l').textContent='Voorwerpsgrootte V = '+fmt(V)+' cm';
+    const Ba=Math.abs(B), ba=Math.abs(b), N=Ba/V;
+    // schaal zo groot mogelijk: alles past op het scherm
+    const L=Math.max(v, b<0?ba:0, 2*f), Rr=Math.max(b>0?ba:0, 2*f), up=Math.max(V, b<0?Ba:0), dn=b>0?Ba:0;
+    // horizontaal en verticaal elk zo groot mogelijk (rechte lijnen en verhoudingen blijven kloppen)
+    const K=Math.min((W-280)/(L+Rr), 32), KV=Math.min((H-130)/(up+dn), 45), LX=150+L*K, AY=75+up*KV;
     ctx.clearRect(0,0,W,H); ctx.fillStyle='#fbfcfe'; ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='#31404f'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(10,AY); ctx.lineTo(W-10,AY); ctx.stroke();
-    // lens
-    ctx.fillStyle='rgba(139,190,255,0.18)'; ctx.strokeStyle='rgba(61,127,191,0.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(LX,AY-190); ctx.quadraticCurveTo(LX+22,AY,LX,AY+170); ctx.quadraticCurveTo(LX-22,AY,LX,AY-190); ctx.fill(); ctx.stroke();
-    [[-f,'F'],[f,"F'"]].forEach(([x,t])=>{ ctx.fillStyle='#1D2A36'; ctx.beginPath(); ctx.arc(LX+x*K,AY,3,0,Math.PI*2); ctx.fill(); zText(ctx,t,LX+x*K,AY+20,{size:12,align:'center',color:'#51606E'}); });
-    zText(ctx,'O',LX+8,AY+16,{size:12,weight:700});
-    const xo=LX-v*K, yo=AY-V*K, xb=LX+b*K, yb=AY+B*K; // B positief = omgekeerd (onder de as) bij reëel beeld
+    lens(LX,AY,Math.min(Math.max(up,dn)*KV+30, Math.min(AY-22, H-AY-22)));
+    [[-2*f,'2F'],[-f,'F'],[f,"F'"],[2*f,"2F'"]].forEach(([x,t])=>{ const px=LX+x*K; if(px<8||px>W-8) return; ctx.save(); ctx.strokeStyle='#1D2A36'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(px,AY-6); ctx.lineTo(px,AY+6); ctx.stroke(); ctx.restore(); zText(ctx,t,px,AY+24,{size:15,weight:700,align:'center',color:'#1D2A36'}); });
+    ctx.fillStyle='#1D2A36'; ctx.beginPath(); ctx.arc(LX,AY,3.5,0,Math.PI*2); ctx.fill(); zText(ctx,'O',LX+9,AY+20,{size:15,weight:700});
+    const xo=LX-v*K, yo=AY-V*KV, xb=LX+b*K, yb=AY+B*KV; // B positief = omgekeerd (onder de as) bij reëel beeld
     // straal door O
     ctx.strokeStyle='#00b894'; ctx.lineWidth=2.5;
     if(b>0){ ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(xb,yb); ctx.stroke(); }
     else { ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(LX+(LX-xo)*0.6,AY+(AY-yo)*0.6); ctx.stroke(); ctx.save(); ctx.setLineDash([6,5]); ctx.globalAlpha=0.6; ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(xb,yb); ctx.stroke(); ctx.restore(); }
     pijl(xo,AY,yo,'#1D2A36',false);
-    pijl(xb,AY,yb,b>0?'#ea580c':'#c23854',b<0); 
-    const Ba0=Math.abs(V*b/v); if(b>0) hoog(xo,AY,yo,'V = '+fmt(V)+' cm',true); else zText(ctx,'V = '+fmt(V)+' cm',xo+4,yo-14,{size:14,weight:700,align:'left'}); hoog(xb,AY,yb,'B = '+(toon?fmt(Ba0)+' cm':'?'),b<0);
-    zText(ctx,b>0?'reëel beeld':'virtueel beeld (aan dezelfde kant als het voorwerp)',20,28,{size:14,weight:700,color:b>0?'#ea580c':'#c23854'});
-    const Ba=Math.abs(B), ba=Math.abs(b), N=Ba/V;
+    pijl(xb,AY,yb,b>0?'#ea580c':'#c23854',b<0);
+    if(b>0) hoog(xo,AY,yo,'V = '+fmt(V)+' cm',true); else zText(ctx,'V = '+fmt(V)+' cm',xo,AY+50,{size:16,weight:700,align:'center'});
+    const tB='B = '+(toon?fmt(Ba)+' cm':'?');
+    if(b>0 && Ba*KV<48){ hoog(xb,AY,yb,'',false); zText(ctx,tB,xb,yb+26,{size:16,weight:700,align:'center'}); } else hoog(xb,AY,yb,tB,b<0);
+    zText(ctx,b>0?'reëel beeld':'virtueel beeld (aan dezelfde kant als het voorwerp)',20,28,{size:15,weight:700,color:b>0?'#ea580c':'#c23854'});
     const keer=N>=1?fmt(N,1)+' keer zo groot':fmt(1/N,1)+' keer kleiner';
     read.innerHTML=`<span class="k">gemeten:</span> <span class="v">V = ${fmt(V)} cm · B = ${toon?fmt(Ba)+' cm':'?'}</span><br>`+
       (toon?`<span class="ok">Het beeld is ${keer}: ${N>1.001?'vergroot':N<0.999?'verkleind':'even groot'} (vergrotingsfactor ${fmt(N,1)}).</span>`:`<span class="k">Schat eerst: hoeveel keer groter of kleiner is het beeld?</span>`);

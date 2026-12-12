@@ -44,11 +44,17 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
         const r = g.querySelector('rect'); const rx = +r.getAttribute('x'), ry = +r.getAttribute('y'), rh = +r.getAttribute('height'), rw = +r.getAttribute('width');
         const tx = Math.max(v[0] + 4, Math.min(x0 - 4, v[0] + v[2] - rw - 4)), ty = Math.min(y1 + 14, v[1] + v[3] - rh - 2);
         g.setAttribute('transform', `translate(${tx - rx},${ty - ry})`); });
+      // schaal: niet in de afbeelding, maar als tekst in Word (aanpasbaar); het lijntje van 1 cm komt ernaast
+      const schaal = await el.evaluate(svg => { let t = null; const RE = /^\s*1 cm ≙ [\d .,]+ ?N\s*$/;
+        if (!svg.querySelectorAll) return null;
+        svg.querySelectorAll('g.schaallijn').forEach(g => { const x = g.querySelector('text'); if (x && RE.test(x.textContent)) { t = t || x.textContent.trim(); g.remove(); } });
+        svg.querySelectorAll('text').forEach(x => { if (RE.test(x.textContent)) { t = t || x.textContent.trim(); x.remove(); } });
+        return t; });
       const f = `${UIT}/fig/${naam}_${i}.png`;
       await el.screenshot({ path: f });
       const bb = await el.boundingBox();
       const vb = await el.evaluate(e => { const v = (e.getAttribute('viewBox') || '').split(/\s+/).map(Number); return { op: !!e.closest('figure.opschaal'), w: v[2] || 0, h: v[3] || 0 }; });
-      figInfo.push({ f, w: bb.width, h: bb.height, opschaal: vb.op, vbw: vb.w, vbh: vb.h });
+      figInfo.push({ f, w: bb.width, h: bb.height, opschaal: vb.op, vbw: vb.w, vbh: vb.h, schaal });
     }
     // oplossingsfiguren (in redeneringen): los renderen, want ze kunnen verborgen zijn
     const oplHtml = await p.$$eval('figure.oplfig svg', a => a.map(s => s.outerHTML));

@@ -37,6 +37,7 @@ def invullen(pad, entries):
                 end = s.find('<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>', sep_end); assert end > 0
                 s = s[:sep_end] + par + s[end:]
                 s = s.replace('<m:r><m:t', '<m:r><m:rPr><m:sty m:val="p"/></m:rPr><m:t')   # formules recht, zoals de tekst
+                s = re.sub(r'<w:r>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)?<w:t(?: [^>]*)?>§§WISSEN§§</w:t></w:r>', '<w:r><w:br w:type="textWrapping" w:clear="all"/></w:r>', s)   # tekst gaat verder onder de zijtekening
                 data = s.encode('utf-8')
             zuit.writestr(item, data)
     os.replace(tmp, pad)
