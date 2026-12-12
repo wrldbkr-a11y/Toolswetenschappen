@@ -243,7 +243,12 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
   <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Kies zelf passende verbindingswoorden: gebruik er minstens twee verschillende.<ol class="deelvragen" type="a"><li>volume kleiner → deeltjes botsen vaker tegen de wand → druk groter</li><li>gas warmer → deeltjes sneller → harder en vaker botsen → druk groter</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> Als het volume kleiner wordt, botsen de deeltjes vaker tegen de wand. Daardoor wordt de druk groter.</li><li><span class="stap">b</span> Als het gas warmer wordt, bewegen de deeltjes sneller. Ze botsen vaker en harder tegen de wand, zodat de druk stijgt.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
-</div><!--gem--><h3 style="margin-top:28px">Gemengde reeks</h3><p style="font-size:.93em;color:#475569">Deze oefeningen mengen de hoofdstukken van het thema. Zoek eerst zelf: welk hoofdstuk, welke formule of welke regel heb je nodig?</p><div class="oef" data-vrij="opl_gem">
+</div><!--gem--><!--extra:molair--><div class="oef" data-vrij="opl_x13">
+  <div class="titel"><span class="nr">13</span>Molair volume en een echt gas</div>
+  <div class="tekst">Normomstandigheden: 0 °C en 1013 hPa. Gebruik <i>R</i> = 8,31 J/(mol·K).<ol class="deelvragen" type="a"><li>Bereken het volume van 1,00 mol ideaal gas bij normomstandigheden. Geef je antwoord in liter.</li><li>Hoeveel mol gas zit er in een ballon van 5,0 L bij normomstandigheden?</li><li>Waterdamp gedraagt zich bij 100 °C en lage druk bijna als een ideaal gas, maar niet meer als je hem sterk samendrukt. Waarom niet?</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> <i>V</i> = <span class="fr"><span><i>n</i> · <i>R</i> · <i>T</i></span><span><i>p</i></span></span> = <span class="fr"><span>1,00 mol · 8,31 J/(mol·K) · 273 K</span><span>1,013 · 10<sup>5</sup> Pa</span></span> = 2,24 · 10<sup>−2</sup> m³ = 22,4 L</li><li><span class="stap">b</span> <i>n</i> = <span class="fr"><span>5,0 L</span><span>22,4 L/mol</span></span> = 0,22 mol</li><li><span class="stap">c</span> Sterk samengedrukt komen de deeltjes dicht bij elkaar: de aantrekkingskrachten tussen de deeltjes spelen mee en het gas condenseert. Een ideaal gas heeft geen aantrekkingskrachten en condenseert nooit.</li></ol><div class="besluit">Elk ideaal gas heeft bij normomstandigheden een molair volume van 22,4 L/mol, welk gas het ook is.</div></div>
+</div><h3 style="margin-top:28px">Gemengde reeks</h3><p style="font-size:.93em;color:#475569">Deze oefeningen mengen de hoofdstukken van het thema. Zoek eerst zelf: welk hoofdstuk, welke formule of welke regel heb je nodig?</p><div class="oef" data-vrij="opl_gem">
   <div class="titel"><span class="nr">G1</span>Water koken</div>
   <div class="tekst">Je warmt 0,50 kg water op van 20 °C tot 100 °C en laat 0,10 kg ervan verdampen (L<sub>v</sub> = 2,26 · 10⁶ J/kg). a) Bereken de warmte om op te warmen. b) Bereken de warmte om te verdampen. c) Welke is groter?</div>
   <div class="onder" style="margin-top:8px"></div>
@@ -335,6 +340,7 @@ const VRIJGAVE = {
   opl_mc2: false,
   opl_mc3: false,
   opl_gem4: false,
+  opl_x13: false,          // oplossing oefening 13 (molair volume en een echt gas)
   samenvatting: false,       // samenvatting
 };
 

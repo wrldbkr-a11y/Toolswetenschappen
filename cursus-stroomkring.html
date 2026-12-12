@@ -223,6 +223,11 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
   <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Kies zelf passende verbindingswoorden: gebruik er minstens twee verschillende.<ol class="deelvragen" type="a"><li>grotere spanning → grotere stroom → weerstand constant (wet van Ohm)</li><li>te veel toestellen → stroom te groot → zekering onderbreekt de kring</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> Als de spanning groter wordt, wordt ook de stroom groter. Omdat de weerstand constant blijft, geldt de wet van Ohm.</li><li><span class="stap">b</span> Als er te veel toestellen aanstaan, wordt de stroom te groot. Daardoor onderbreekt de zekering de kring.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><!--extra:veilig--><div class="oef" data-vrij="opl_x11">
+  <div class="titel"><span class="nr">11</span>Wat loopt er mis, en wat beschermt je?</div>
+  <div class="tekst">Zeg bij elke situatie wat er gebeurt (kortsluiting, overbelasting of elektrocutie) en welk veiligheidssysteem je beschermt (automatische zekering, aarding of verliesstroomschakelaar).<ol class="deelvragen" type="a"><li>Je sluit een waterkoker, een microgolfoven en een strijkijzer tegelijk aan op één stekkerdoos.</li><li>Twee blanke draden in een lamp raken elkaar.</li><li>Door een defect raakt een draad de metalen buitenkant van de wasmachine. Iemand raakt de wasmachine aan.</li><li>Een haardroger valt in het bad.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">a</span> overbelasting: de stroomsterkte wordt te groot, de draden worden warm (joule-effect). De automatische zekering schakelt uit.</li><li><span class="stap">b</span> kortsluiting: de stroom gaat bijna zonder weerstand rond, de stroomsterkte wordt zeer groot. De automatische zekering schakelt uit.</li><li><span class="stap">c</span> gevaar voor elektrocutie: de stroom kan via de persoon naar de grond. De aarding voert de stroom af en de verliesstroomschakelaar schakelt uit.</li><li><span class="stap">d</span> elektrocutie: een deel van de stroom gaat via het water en het lichaam naar de grond. De verliesstroomschakelaar merkt het verschil tussen de stroom heen en terug en schakelt meteen uit.</li></ol><div class="besluit">Zekering: te grote stroom. Verliesstroomschakelaar: stroom die weglekt. Aarding: een veilige weg naar de grond.</div></div>
 </div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Een weerstand meten</div>
   <div class="tekst">Bij een proef meet je: U = 2,0 V → I = 0,10 A; U = 4,0 V → I = 0,20 A; U = 6,0 V → I = 0,30 A. Geldt de wet van Ohm? Bereken R en G. Hoe ziet de U(I)-grafiek eruit?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Bereken bij elke meting <span class="fr"><span>U</span><span>I</span></span>. Is de verhouding constant? Verbind dan met een recht evenredig verband.</p></details></div>
@@ -290,6 +295,7 @@ const VRIJGAVE = {
   opl_mc1: false,
   opl_mc2: false,
   opl_mc3: false,
+  opl_x11: false,          // oplossing oefening 11 (wat loopt er mis, en wat beschermt je?)
   samenvatting: false,       // samenvatting
 };
 
