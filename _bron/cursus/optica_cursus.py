@@ -527,7 +527,7 @@ h2_4 = f'''<p>Kijk je in een spiegel, dan lijkt het alsof er een voorwerp <b>ach
 <li>Doe hetzelfde met een tweede lichtstraal vanuit A. Waar de twee verlengden <b>snijden</b>, ligt <b>A'</b>.</li>
 <li>Herhaal stap 1 tot 4 voor <b>B</b>: zo vind je <b>B'</b>. Verbind A' en B' met een stippellijn: dat is het beeld.</li>
 <li><b>Controleer</b>: A' ligt op de loodlijn vanuit A, even ver achter de spiegel als A ervoor staat (kenmerk 4).</li></ol>
-<p>Je oog volgt de weerkaatste stralen in een rechte lijn terug. Daarom lijkt het licht uit A' te komen. Het beeld is <b>virtueel</b>: alleen de verlengden snijden elkaar, niet de stralen zelf.</p>
+<p>Je hersenen volgen de weerkaatste stralen in een rechte lijn terug. Daarom lijkt het licht uit A' te komen. Het beeld is <b>virtueel</b>: alleen de verlengden snijden elkaar, niet de stralen zelf.</p>
 {tool('optica.html#s12', 'Construeer het beeld van het potlood in de tool')}
 {denk('denk_4', 'Op een ambulance staat AMBULANCE in spiegelschrift. Waarom?', [
   ('Wie leest het?', 'Een chauffeur vóór de ambulance, in zijn binnenspiegel.'), ('Kenmerk 5', 'Een spiegel wisselt links en rechts om.'), ('Gevolg', 'Het spiegelschrift wordt in de spiegel weer gewoon leesbaar.')], 'In de achteruitkijkspiegel lees je AMBULANCE gewoon.')}'''
