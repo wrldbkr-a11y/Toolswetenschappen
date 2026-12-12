@@ -16,15 +16,22 @@ def FR(a, b):
     return f'<span class="fr"><span>{a}</span><span>{b}</span></span>'
 
 
-def lk(tekst):
-    return f'<div class="edi"><div class="kop">LPD 1F – verbanden tussen grootheden (alleen voor de leerkracht)</div><p>{tekst}</p></div>'
+LPD1F = 'LPD 1F – verbanden tussen grootheden'
 
 
-def oef(nr, titel, intro, deel, stappen, besluit, lktekst):
+def lk(tekst, kop=LPD1F):
+    return f'<div class="edi"><div class="kop">{kop} (alleen voor de leerkracht)</div><p>{tekst}</p></div>'
+
+
+def vast(vraag):
+    return f'<p class="vaste-vraag"><b>Vraag je telkens af:</b> {vraag}</p>'
+
+
+def oef(nr, titel, intro, deel, stappen, besluit, lktekst, kop=LPD1F):
     li = ''.join(f'<li>{d}</li>' for d in deel)
     st = ''.join(f'<li><span class="stap">{a}</span> {b}</li>' for a, b in stappen)
     return (f'<!--transfer:{nr}--><div class="oef" data-vrij="opl_{nr}">\n  <div class="titel"><span class="nr">{nr}</span>{titel}</div>\n'
-            f'  <div class="tekst">{intro}<ol class="deelvragen" type="a">{li}</ol>{lk(lktekst)}</div>\n  <div class="onder" style="margin-top:8px"></div>\n'
+            f'  <div class="tekst">{intro}<ol class="deelvragen" type="a">{li}</ol>{lk(lktekst, kop)}</div>\n  <div class="onder" style="margin-top:8px"></div>\n'
             f'  <div class="redenering"><ol>{st}</ol><div class="besluit">{besluit}</div></div>\n</div><!--/transfer:{nr}-->')
 
 
@@ -218,6 +225,72 @@ T = {
                  'Kijk niet naar het voorwerp, maar naar hoe de hoeveelheid afneemt: met een vaste fractie of met een vast stuk.',
                  'Sorteeropdracht over hoofdstuk 2 en 3. Valstrik: f (de bron wordt kleiner, de halveringstijd niet). Vervangt meerkeuzevraag 8.'),
     },
+    # ---------- 3ASO biologie: negatieve feedback (LPD 2B, STEM-concept terugkoppeling) ----------
+    'cursus-homeostase.html': {
+        '7': oef('7', 'Zelfde principe, andere verpakking: bijsturen',
+                 'Vier situaties. Ze lijken verschillend, maar achter elke situatie zit hetzelfde principe.' + vast('Wat verandert er? Wie merkt het op? Wat stuurt bij? Wat blijft gelijk?'),
+                 ['Tijdens het sporten stijgt je lichaamstemperatuur tot 38 °C. Wat gebeurt er daarna?',
+                  'De thermostaat in de klas staat op 20 °C. Het wordt 18 °C in de klas. Wat gebeurt er?',
+                  'Op een hete, droge dag sluit een plant in de volle zon zijn huidmondjes. Leg uit met hetzelfde principe.',
+                  'Je hebt koorts. Je temperatuur is 39 °C, en toch heb je het koud en ril je. Werkt het bijsturen dan niet meer?'],
+                 [('a', 'Receptoren merken de stijging. Je lichaam stuurt bij: je zweet en je huid wordt warmer van het bloed. De temperatuur daalt terug naar 37 °C.'),
+                  ('b', 'De thermometer van de thermostaat merkt de daling. De verwarming gaat aan tot het weer 20 °C is, en dan weer uit.'),
+                  ('c', 'De plant verliest te veel water. Door de huidmondjes te sluiten, verdampt er minder water. Zo blijft de hoeveelheid water in de plant in evenwicht.'),
+                  ('d', 'Het bijsturen werkt nog, maar de normale waarde is verhoogd. Je lichaam stuurt naar 39 °C: daarom ril je.')],
+                 'Negatieve feedback: een verandering wordt opgemerkt, en het systeem stuurt tegengesteld bij, terug naar de normale waarde.',
+                 'Transferreeks: a direct · b verwoord (een toestel) · c verstopt (plant, hoofdstuk 1) · d valstrik (de normale waarde verandert). '
+                 'Typische fout bij d: "de feedback is kapot". STEM-concept terugkoppeling; komt terug bij de bloedsuikerspiegel (thema 4).',
+                 kop='LPD 2B – biologische feedbacksystemen'),
+    },
+    'cursus-coordinatie.html': {
+        '9': oef('9', 'Sorteren: welke situaties horen samen?',
+                 'Lees de zes situaties. Je hoeft niets op te zoeken. Maak drie groepen: het lichaam stuurt terug naar normaal, '
+                 'het lichaam versterkt een verandering tot iets klaar is, of het is een eenmalige reactie zonder bijsturen. Schrijf bij elke groep in één zin waarom.',
+                 ['Na het eten daalt je bloedsuikerspiegel weer.',
+                  'Een wonde blijft bloeden tot er genoeg stolsel is, en dan stopt het.',
+                  'Je trekt je hand weg van een hete pan.',
+                  'Als je het koud hebt, ril je tot je weer warm genoeg bent.',
+                  'Je knippert als er een vlieg naar je oog vliegt.',
+                  'Na het sporten zweet je tot je weer afgekoeld bent.'],
+                 [('terug naar normaal', 'a, d en f: negatieve feedback, het lichaam stuurt tegengesteld bij.'),
+                  ('versterken tot het klaar is', 'b: positieve feedback, de verandering wordt sterker tot het doel bereikt is.'),
+                  ('eenmalige reactie', 'c en e: een reflex, er is geen waarde die constant moet blijven.')],
+                 'Kijk niet naar het orgaan (oog, huid, alvleesklier), maar naar wat er met de verandering gebeurt.',
+                 'Sorteeropdracht over thema 1, 3 en 4. Valstrik: c en e (een snelle reactie is nog geen bijsturen) en b (positieve feedback). Vervangt meerkeuzevraag 9.',
+                 kop='LPD 2B – biologische feedbacksystemen'),
+    },
+    # ---------- 3ASO chemie: behoud van stof en massa (LPD 4C, STEM-concept behoud van materie) ----------
+    'cursus-chemie-reactiewetten.html': {
+        '4': oef('4', 'Zelfde principe, andere verpakking: wat blijft er behouden?',
+                 'Vier situaties. Ze lijken verschillend, maar achter elke situatie zit hetzelfde principe.' + vast('Wat verandert er? Wat blijft gelijk? Komt er iets bij, of gaat er iets weg?'),
+                 ['10 g ijzer en 6 g zwavel reageren volledig tot ijzersulfide. Hoeveel ijzersulfide ontstaat er?',
+                  'Je lost 5 g suiker op in 100 g water. Hoeveel weegt de suikeroplossing?',
+                  'Een bruistablet van 4 g bruist in een open glas met 200 g water. Daarna weegt alles samen 203 g. Waar is 1 g naartoe? Wat zou je wegen in een gesloten fles?',
+                  'Een ijzeren spijker van 10 g ligt een jaar buiten en roest. Weegt de roestige spijker minder, evenveel of meer dan 10 g?'],
+                 [('a', 'De atomen blijven behouden, dus ook de massa: 10 g + 6 g = 16 g ijzersulfide.'),
+                  ('b', 'Oplossen is geen reactie, en er gaat niets weg: 5 g + 100 g = 105 g.'),
+                  ('c', 'Er ontstaat een gas (koolstofdioxide) dat ontsnapt. In een gesloten fles blijft het gas: je weegt 204 g.'),
+                  ('d', 'Meer: zuurstof uit de lucht reageert met het ijzer. Er komt massa bij, al zie je die niet komen.')],
+                 'De massa blijft behouden, als je alles meetelt wat erbij komt (uit de lucht) en wat weggaat (een gas).',
+                 'Transferreeks: a direct · b verwoord (fysisch: oplossen) · c verstopt (gas ontsnapt) · d valstrik (er komt een reagens bij uit de lucht). '
+                 'Typische fouten: c "massa verdwijnt", d "roest maakt lichter". STEM-concept behoud van materie.',
+                 kop='LPD 4C – wet van behoud van massa'),
+        '11': oef('11', 'Sorteren: welke situaties horen samen?',
+                  'Lees de zes situaties. Je hoeft niets te berekenen. Maak twee groepen: dezelfde stoffen blijven, of er ontstaan nieuwe stoffen. '
+                  'Schrijf daarna in één zin wat in beide groepen gelijk blijft.',
+                  ['Een ijsblokje smelt.',
+                   'Suiker lost op in thee.',
+                   'Aardgas verbrandt op het fornuis.',
+                   'Zout water dampt uit, en het zout blijft achter.',
+                   'Een ijzeren hek roest.',
+                   'Een ei bakt in de pan.'],
+                  [('dezelfde stoffen', 'a, b en d: fysische verschijnselen; de deeltjes blijven dezelfde.'),
+                   ('nieuwe stoffen', 'c, e en f: chemische reacties; de atomen worden herschikt tot nieuwe stoffen.'),
+                   ('altijd gelijk', 'In beide groepen blijven de atomen en de totale massa gelijk (als je alles meetelt).')],
+                  'Kijk niet of iets van vorm verandert, maar of er een nieuwe stof ontstaat. De massa blijft altijd behouden.',
+                  'Sorteeropdracht over thema 1 (fysisch of chemisch) en thema 4. Valstrik: a en d (verandering zonder nieuwe stof). Vervangt meerkeuzevraag 11.',
+                  kop='LPD 4C – wet van behoud van massa'),
+    },
 }
 
 CSS = '<style id="transfer-css">.vaste-vraag{margin:6px 0 4px;padding:6px 10px;border-left:3px solid #2F6FB0;background:#f4f8fc}</style>'
@@ -227,8 +300,9 @@ def vervang(s, nr, nieuw):
     m = re.search(rf'<!--transfer:{nr}-->.*?<!--/transfer:{nr}-->', s, re.S)
     if m:
         return s[:m.start()] + nieuw + s[m.end():]
-    i = s.index(f'<span class="nr">{nr}</span>')
+    i = s.index(f'<div class="titel"><span class="nr">{nr}</span>')   # alleen een oefening, nooit een kop met hetzelfde nummer
     j = s.rfind('<div class="oef"', 0, i)
+    assert j >= 0, (nr, 'geen oefening gevonden')
     k, diep = j, 0
     for t in re.finditer(r'<div\b|</div>', s[j:]):
         diep += 1 if t.group(0) == '<div' else -1

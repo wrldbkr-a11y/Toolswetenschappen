@@ -51,10 +51,10 @@ def verdeel(lijst, kaart=None):
     f = lambda l: ', '.join(l)
     return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f(toets)
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
- 'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand',
+ 'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand|parachute|^Sorteren',
  'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',
  'wrijving': r'(?i)wrijving|statisch|dynamisch|ABS|aquaplan|µ',
- 'veer': r'(?i)veer',
+ 'veer': r'(?i)veer|^Zelfde principe|^Sorteren',   # de transferlijn evenredigheid gebruikt veren: na hoofdstuk 6
 }
 def kies(lijst, flt):
     if not flt: return lijst

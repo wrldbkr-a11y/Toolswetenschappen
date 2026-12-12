@@ -580,6 +580,292 @@ def scene_appel(cx, cy):
     return ''.join(g)
 
 
+def _warmte(x, y, kl='#dc2626'):
+    """Warmte: drie kleine horizontale golflijntjes."""
+    return ''.join(f'<path d="M{x-12} {y+k*7} q3 -3 6 0 t6 0 t6 0 t6 0" fill="none" stroke="{kl}" stroke-width="1.6"/>' for k in range(3))
+
+
+def _pot(x, y):
+    return f'<path d="M{x-26} {y} h52 l-7 40 h-38 z" fill="#d6a77a" stroke="{INK}" stroke-width="1.6"/>'
+
+
+def scene_plant_slap(cx, cy):
+    y = cy + 20
+    g = [_pot(cx - 90, y), _pot(cx + 90, y)]
+    # slap
+    g.append(f'<path d="M{cx-90} {y} q2 -40 -4 -56" fill="none" stroke="#3E8E41" stroke-width="3"/>')
+    for d in (-1, 1):
+        g.append(f'<path d="M{cx-92} {y-40} q{d*22} 0 {d*30} 30 q{-d*14} -4 {-d*30} -30 z" fill="#86c98a" stroke="{INK}" stroke-width="1.2"/>')
+    # recht
+    g.append(f'<path d="M{cx+90} {y} v-62" fill="none" stroke="#3E8E41" stroke-width="3"/>')
+    for d in (-1, 1):
+        g.append(f'<path d="M{cx+90} {y-46} q{d*24} -18 {d*36} -10 q{-d*10} 16 {-d*36} 10 z" fill="#86c98a" stroke="{INK}" stroke-width="1.2"/>')
+    g.append(f'<path d="M{cx-40} {y-20} h70" stroke="{LINE}" stroke-width="2"/><path d="M{cx+25} {y-25} l6 5 l-6 5" fill="none" stroke="{LINE}" stroke-width="2"/>')
+    g.append(_lbl(cx - 5, y - 30, 'water geven', size=11))
+    return ''.join(g)
+
+
+def scene_thermometer(cx, cy):
+    g = [f'<rect x="{cx-9}" y="{cy-70}" width="18" height="110" rx="9" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx}" cy="{cy+48}" r="15" fill="#dc2626" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-4}" y="{cy-20}" width="8" height="62" fill="#dc2626"/>',
+         _lbl(cx + 16, cy - 16, '37 °C', 'start')]
+    # zon
+    g.append(f'<circle cx="{cx-120}" cy="{cy-10}" r="18" fill="#fde68a" stroke="{INK}" stroke-width="1.4"/>')
+    import math
+    for k in range(8):
+        r = math.radians(k * 45)
+        g.append(f'<line x1="{cx-120+24*math.cos(r):.1f}" y1="{cy-10+24*math.sin(r):.1f}" x2="{cx-120+32*math.cos(r):.1f}" y2="{cy-10+32*math.sin(r):.1f}" stroke="#d97706" stroke-width="2"/>')
+    g.append(_lbl(cx - 120, cy + 38, '35 °C'))
+    # sneeuwvlok
+    for k in range(3):
+        r = math.radians(k * 60)
+        g.append(f'<line x1="{cx+120-22*math.cos(r):.1f}" y1="{cy-10-22*math.sin(r):.1f}" x2="{cx+120+22*math.cos(r):.1f}" y2="{cy-10+22*math.sin(r):.1f}" stroke="#2F6FB0" stroke-width="2.4"/>')
+    g.append(_lbl(cx + 120, cy + 38, '−5 °C'))
+    return ''.join(g)
+
+
+def scene_bad(cx, cy):
+    g = [f'<path d="M{cx-120} {cy-6} h240 v30 q0 34 -40 34 h-160 q-40 0 -40 -34 z" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-116}" y="{cy-2}" width="232" height="22" fill="#dbeafe"/>',
+         f'<path d="M{cx-96} {cy+58} v10 M{cx+96} {cy+58} v10" stroke="{INK}" stroke-width="3"/>',
+         _warmte(cx - 40, cy - 34), _warmte(cx + 30, cy - 40)]
+    return ''.join(g)
+
+
+def scene_pupil(cx, cy):
+    g = [f'<path d="M{cx-110} {cy} q110 -80 220 0 q-110 80 -220 0 z" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="36" fill="#8b5e3c" stroke="{INK}" stroke-width="1.4"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="14" fill="#111"/>',
+         f'<text x="{cx+22}" y="{cy+5}" font-size="16" font-weight="700" fill="{DIM}">?</text>']
+    return ''.join(g)
+
+
+def scene_nacht(cx, cy):
+    g = [f'<rect x="{cx-150}" y="{cy-48}" width="300" height="100" rx="6" fill="#334155"/>',
+         f'<circle cx="{cx+110}" cy="{cy-24}" r="14" fill="#e5e7eb"/>',
+         f'<rect x="{cx-130}" y="{cy}" width="60" height="52" fill="#94a3b8"/><path d="M{cx-138} {cy} l38 -28 l38 28 z" fill="#64748b"/>',
+         f'<rect x="{cx-108}" y="{cy+14}" width="16" height="16" fill="#cbd5e1"/>',
+         f'<circle cx="{cx+20}" cy="{cy+6}" r="24" fill="#6b7280"/><rect x="{cx+16}" y="{cy+26}" width="8" height="26" fill="#4b5563"/>',
+         f'<circle cx="{cx+80}" cy="{cy+38}" r="9" fill="#9ca3af"/><circle cx="{cx+100}" cy="{cy+42}" r="7" fill="#9ca3af"/>']
+    return ''.join(g)
+
+
+def scene_plant_raam(cx, cy):
+    g = [f'<rect x="{cx+70}" y="{cy-50}" width="90" height="100" fill="#e0f2fe" stroke="{INK}" stroke-width="2"/>',
+         f'<line x1="{cx+115}" y1="{cy-50}" x2="{cx+115}" y2="{cy+50}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<line x1="{cx+70}" y1="{cy}" x2="{cx+160}" y2="{cy}" stroke="{INK}" stroke-width="1.6"/>',
+         f'<line x1="{cx-160}" y1="{cy+50}" x2="{cx+175}" y2="{cy+50}" stroke="{INK}" stroke-width="2.4"/>',
+         _pot(cx - 30, cy + 10),
+         f'<path d="M{cx-30} {cy+10} q0 -50 50 -74" fill="none" stroke="#3E8E41" stroke-width="3"/>',
+         f'<path d="M{cx} {cy-38} q20 -20 36 -8 q-14 16 -36 8 z" fill="#86c98a" stroke="{INK}" stroke-width="1.2"/>',
+         f'<path d="M{cx-22} {cy-18} q20 -14 34 -2 q-16 12 -34 2 z" fill="#86c98a" stroke="{INK}" stroke-width="1.2"/>',
+         ]
+    return ''.join(g)
+
+
+def scene_bal_oog(cx, cy):
+    g = [f'<path d="M{cx+20} {cy-24} q50 -40 100 0 q-50 40 -100 0 z" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<circle cx="{cx+70}" cy="{cy-24}" r="16" fill="#8b5e3c"/><circle cx="{cx+70}" cy="{cy-24}" r="6" fill="#111"/>',
+         f'<circle cx="{cx-120}" cy="{cy+10}" r="24" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-136} {cy-6} q16 16 0 34 M{cx-104} {cy-6} q-16 16 0 34" fill="none" stroke="{INK}" stroke-width="1.2"/>']
+    for k in range(3):
+        g.append(f'<line x1="{cx-170-k*10}" y1="{cy+k*6}" x2="{cx-150-k*10}" y2="{cy+k*6}" stroke="{LINE}" stroke-width="1.6"/>')
+    g.append(f'<path d="M{cx-90} {cy+2} L{cx+4} {cy-18}" stroke="{LINE}" stroke-width="2" stroke-dasharray="5 4"/>')
+    return ''.join(g)
+
+
+def scene_arm(cx, cy):
+    # bovenarm horizontaal, onderarm gebogen omhoog (sober)
+    g = [f'<rect x="{cx-140}" y="{cy}" width="130" height="36" rx="18" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx-30}" y="{cy-100}" width="36" height="120" rx="18" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
+         f'<ellipse cx="{cx-78}" cy="{cy+2}" rx="40" ry="14" fill="#f4a3a3" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx - 78, cy - 18, 'samengetrokken', size=11),
+         f'<path d="M{cx+30} {cy-60} q40 30 10 70" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="5 4"/>',
+         f'<text x="{cx+52}" y="{cy-10}" font-size="18" font-weight="700" fill="{DIM}">?</text>']
+    return ''.join(g)
+
+
+def scene_eten(cx, cy):
+    g = [f'<ellipse cx="{cx+80}" cy="{cy-40}" rx="70" ry="38" fill="#fff" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx+10}" cy="{cy+4}" r="7" fill="#fff" stroke="{INK}" stroke-width="1.4"/><circle cx="{cx-4}" cy="{cy+18}" r="4" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
+         f'<ellipse cx="{cx+80}" cy="{cy-34}" rx="44" ry="12" fill="#e5e7eb" stroke="{INK}" stroke-width="1.2"/>',
+         f'<path d="M{cx+50} {cy-40} q10 -16 20 0 q10 -16 20 0 q10 -16 20 0" fill="#fbbf24" stroke="{INK}" stroke-width="1.2"/>',
+         f'<circle cx="{cx-60}" cy="{cy+30}" r="34" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-76} {cy+40} q16 12 32 0" fill="none" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-48} {cy+48} q2 8 -2 12" fill="none" stroke="#3b82f6" stroke-width="2"/>']
+    return ''.join(g)
+
+
+def scene_bananen(cx, cy):
+    g = [f'<path d="M{cx-60} {cy-60} h150 l10 120 h-170 z" fill="#d6b98c" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-40} {cy+10} q60 40 120 -10 q-60 20 -120 10 z" fill="#facc15" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-40} {cy-20} q60 40 120 -10 q-60 20 -120 10 z" fill="#86c98a" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx + 130, cy - 10, 'groen', 'start', size=11), _lbl(cx + 130, cy + 20, 'rijp', 'start', size=11)]
+    return ''.join(g)
+
+
+def scene_hart(cx, cy):
+    g = [f'<path d="M{cx} {cy+40} C{cx-70} {cy-4} {cx-40} {cy-60} {cx} {cy-28} C{cx+40} {cy-60} {cx+70} {cy-4} {cx} {cy+40} z" fill="#f87171" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx-150} {cy-20} l-12 22 h12 l-12 22" fill="none" stroke="#f59e0b" stroke-width="3"/>',
+         _lbl(cx - 150, cy + 44, 'schrik'),
+         f'<path d="M{cx+80} {cy-8} h20 l8 -10 l10 30 l10 -40 l8 20 h24" fill="none" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx + 120, cy + 30, 'hartslag')]
+    return ''.join(g)
+
+
+def scene_hoofd(cx, cy):
+    g = [f'<ellipse cx="{cx}" cy="{cy-6}" rx="78" ry="64" fill="#f5f5f4" stroke="{INK}" stroke-width="3"/>',
+         f'<ellipse cx="{cx}" cy="{cy-6}" rx="66" ry="52" fill="#bfdbfe"/>',
+         f'<path d="M{cx-52} {cy-6} q0 -42 52 -44 q52 2 52 44 q-4 34 -52 36 q-48 -2 -52 -36 z" fill="#f9a8d4" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-30} {cy-20} q10 -10 20 0 q10 10 20 0 M{cx-36} {cy+4} q12 -8 24 0 q12 8 24 0 q8 -6 16 0" fill="none" stroke="{INK}" stroke-width="1.1"/>',
+         _lbl(cx + 96, cy - 50, 'vocht', 'start', size=11),
+         f'<line x1="{cx+94}" y1="{cy-48}" x2="{cx+60}" y2="{cy-36}" stroke="{LINE}"/>']
+    return ''.join(g)
+
+
+def scene_teen(cx, cy):
+    g = [f'<rect x="{cx+40}" y="{cy-80}" width="20" height="140" fill="#b45309" stroke="{INK}" stroke-width="1.4"/>',
+         f'<path d="M{cx-150} {cy+60} h150 q30 0 34 -20 q-10 -14 -40 -14 h-100 q-30 -40 -44 -40 z" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+36} {cy+28} l8 -6 M{cx+38} {cy+40} l10 0 M{cx+36} {cy+52} l8 6" stroke="#dc2626" stroke-width="2"/>',
+         ]
+    return ''.join(g)
+
+
+def scene_pan(cx, cy):
+    g = [f'<path d="M{cx-60} {cy} h120 v34 q0 12 -12 12 h-96 q-12 0 -12 -12 z" fill="#94a3b8" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx+60}" y="{cy+6}" width="90" height="10" rx="5" fill="#475569" stroke="{INK}" stroke-width="1.2"/>',
+         _warmte(cx - 20, cy - 30), _warmte(cx + 20, cy - 36),
+         ]
+    return ''.join(g)
+
+
+def scene_pasta(cx, cy):
+    g = [f'<ellipse cx="{cx-70}" cy="{cy+20}" rx="80" ry="26" fill="#fff" stroke="{INK}" stroke-width="1.8"/>']
+    for k in range(5):
+        g.append(f'<path d="M{cx-120+k*20} {cy+18} q10 -16 20 0 q10 16 20 0" fill="none" stroke="#f59e0b" stroke-width="2.6"/>')
+    g += [f'<circle cx="{cx+110}" cy="{cy}" r="32" fill="#fff" stroke="{INK}" stroke-width="1.8"/>',
+          f'<path d="M{cx+110} {cy} v-20 M{cx+110} {cy} l16 8" stroke="{INK}" stroke-width="2"/>',
+          _lbl(cx + 110, cy + 50, 'een paar uur later')]
+    return ''.join(g)
+
+
+def scene_ijs_toast(cx, cy):
+    g = [f'<rect x="{cx-140}" y="{cy-34}" width="46" height="46" rx="8" fill="#e0f2fe" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-148} {cy+26} q34 8 70 0" fill="none" stroke="#60a5fa" stroke-width="3"/>',
+         f'<path d="M{cx-90} {cy+12} q4 6 0 10" fill="none" stroke="#60a5fa" stroke-width="2"/>',
+         _lbl(cx - 115, cy + 48, 'ijsblokje smelt'),
+         f'<path d="M{cx+75} {cy-20} q-10 -16 18 -20 h34 q28 4 18 20 v50 h-70 z" fill="#57534e" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+96} {cy-46} q6 -8 0 -16 M{cx+116} {cy-46} q6 -8 0 -16" fill="none" stroke="{LINE}" stroke-width="2"/>',
+         _lbl(cx + 110, cy + 48, 'brood verbrandt')]
+    return ''.join(g)
+
+
+def scene_kraanwater(cx, cy):
+    g = [f'<path d="M{cx-80} {cy-70} h70 v18 h-20 v20 h-14 v-20 h-36 z" fill="#cbd5e1" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx-27} {cy-30} v40" stroke="#93c5fd" stroke-width="5"/>',
+         f'<path d="M{cx-60} {cy+10} h66 l-8 60 h-50 z" fill="#e0f2fe" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+60} {cy+20} h70 v50 h-70 z" fill="#fff" stroke="{INK}" stroke-width="1.6"/><path d="M{cx+130} {cy+30} q20 0 20 16 q0 16 -20 16" fill="none" stroke="{INK}" stroke-width="1.6"/>',
+         f'<path d="M{cx+64} {cy+62} q30 -6 62 0" fill="none" stroke="#a8a29e" stroke-width="3"/>',
+         _lbl(cx + 95, cy + 12, 'waterkoker', size=11)]
+    return ''.join(g)
+
+
+def scene_zout_water(cx, cy):
+    g = [f'<path d="M{cx-40} {cy-40} v100 q0 10 10 10 h60 q10 0 10 -10 v-100" fill="#e0f2fe" stroke="{INK}" stroke-width="1.8"/>',
+         f'<path d="M{cx+70} {cy-60} l-60 40" stroke="{INK}" stroke-width="3"/><ellipse cx="{cx+4}" cy="{cy-18}" rx="14" ry="6" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
+         f'<circle cx="{cx+2}" cy="{cy-20}" r="1.5" fill="{INK}"/><circle cx="{cx+8}" cy="{cy-18}" r="1.5" fill="{INK}"/><circle cx="{cx-2}" cy="{cy-17}" r="1.5" fill="{INK}"/>',
+         f'<text x="{cx+60}" y="{cy+30}" font-size="22" font-weight="700" fill="{DIM}">?</text>',
+         _lbl(cx - 70, cy + 40, 'zout water', 'end')]
+    return ''.join(g)
+
+
+def scene_modellen(cx, cy):
+    g = [f'<circle cx="{cx-120}" cy="{cy}" r="28" fill="#cbd5e1" stroke="{INK}" stroke-width="1.6"/>',
+         f'<circle cx="{cx-40}" cy="{cy}" r="28" fill="#fecaca" stroke="{INK}" stroke-width="1.6"/>']
+    for dx, dy in ((-10, -10), (8, -4), (-4, 10), (12, 12)):
+        g.append(f'<circle cx="{cx-40+dx}" cy="{cy+dy}" r="3" fill="#2F6FB0"/>')
+    g += [f'<circle cx="{cx+40}" cy="{cy}" r="4" fill="#dc2626"/>',
+          f'<circle cx="{cx+40}" cy="{cy}" r="24" fill="none" stroke="{INK}" stroke-width="1.2"/><circle cx="{cx+40}" cy="{cy}" r="34" fill="none" stroke="{INK}" stroke-width="1.2"/>',
+          f'<circle cx="{cx+64}" cy="{cy}" r="3" fill="#2F6FB0"/><circle cx="{cx+40}" cy="{cy-34}" r="3" fill="#2F6FB0"/>',
+          f'<circle cx="{cx+130}" cy="{cy}" r="28" fill="none" stroke="{LINE}" stroke-width="1.6" stroke-dasharray="5 4"/>',
+          f'<text x="{cx+130}" y="{cy+8}" text-anchor="middle" font-size="22" font-weight="700" fill="{DIM}">?</text>']
+    return ''.join(g)
+
+
+def scene_ringen(cx, cy):
+    g = [f'<ellipse cx="{cx-60}" cy="{cy}" rx="44" ry="44" fill="none" stroke="#d4a017" stroke-width="12"/>',
+         f'<ellipse cx="{cx+60}" cy="{cy}" rx="44" ry="44" fill="none" stroke="#9ca3af" stroke-width="12"/>',
+         _lbl(cx - 60, cy + 66, 'goud'), _lbl(cx + 60, cy + 66, 'zilver')]
+    return ''.join(g)
+
+
+def scene_neon(cx, cy):
+    g = [f'<path d="M{cx-150} {cy-20} h100 q14 0 14 14 v20 q0 14 14 14 h40" fill="none" stroke="#f472b6" stroke-width="8" stroke-linecap="round"/>',
+         _lbl(cx - 100, cy + 46, 'neonbuis'),
+         f'<path d="M{cx+55} {cy-40} v64 q0 8 8 8 h64 q8 0 8 -8 v-64" fill="#e0f2fe" stroke="{INK}" stroke-width="1.6"/>',
+         f'<rect x="{cx+88}" y="{cy-22}" width="14" height="10" fill="#d1d5db" stroke="{INK}"/>']
+    for k in range(4):
+        g.append(f'<circle cx="{cx+82+k*8}" cy="{cy-4+k*7}" r="3" fill="none" stroke="#2F6FB0"/>')
+    g.append(_lbl(cx + 95, cy + 46, 'natrium in water'))
+    return ''.join(g)
+
+
+def scene_sportdrank(cx, cy):
+    g = [f'<path d="M{cx-26} {cy-50} h52 v12 q20 10 20 30 v80 q0 10 -10 10 h-72 q-10 0 -10 -10 v-80 q0 -20 20 -30 z" fill="#bae6fd" stroke="{INK}" stroke-width="1.8"/>',
+         f'<rect x="{cx-18}" y="{cy-70}" width="36" height="20" fill="#2F6FB0" stroke="{INK}" stroke-width="1.4"/>',
+         f'<rect x="{cx-40}" y="{cy}" width="80" height="34" fill="#fff" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx, cy + 22, 'natrium', size=11)]
+    return ''.join(g)
+
+
+def scene_water_vuur(cx, cy):
+    g = []
+    for k, x in enumerate((cx - 30, cx, cx + 30)):
+        g.append(f'<path d="M{x} {cy+50} q-22 -30 0 -70 q22 40 0 70 z" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>')
+    g += [f'<path d="M{cx-60} {cy+52} h120" stroke="#78350f" stroke-width="8"/>',
+          f'<path d="M{cx+60} {cy-46} h56 l-8 40 h-40 z" fill="#94a3b8" stroke="{INK}" stroke-width="1.6"/>',
+          f'<path d="M{cx+60} {cy-30} q-24 12 -36 34" fill="none" stroke="#60a5fa" stroke-width="6" stroke-dasharray="6 5"/>',
+          _lbl(cx + 132, cy - 26, 'water', 'start')]
+    return ''.join(g)
+
+
+def scene_zout_kaars(cx, cy):
+    g = []
+    for k in range(5):
+        x = cx - 140 + (k % 3) * 22; y = cy + 20 + (k // 3) * 22
+        g.append(f'<rect x="{x}" y="{y}" width="18" height="18" fill="#fff" stroke="{INK}" stroke-width="1.4"/>')
+    g.append(_lbl(cx - 110, cy + 80, 'keukenzout'))
+    g += [f'<rect x="{cx+70}" y="{cy-30}" width="40" height="90" fill="#fef3c7" stroke="{INK}" stroke-width="1.6"/>',
+          f'<path d="M{cx+90} {cy-30} v-10" stroke="{INK}" stroke-width="2"/>',
+          f'<path d="M{cx+90} {cy-70} q-10 14 0 28 q10 -14 0 -28 z" fill="#f59e0b" stroke="#b45309"/>',
+          _lbl(cx + 90, cy + 80, 'kaars')]
+    return ''.join(g)
+
+
+def scene_houtblok(cx, cy):
+    g = [f'<rect x="{cx-170}" y="{cy}" width="110" height="40" rx="20" fill="#a16207" stroke="{INK}" stroke-width="1.6"/>',
+         f'<ellipse cx="{cx-170}" cy="{cy+20}" rx="10" ry="20" fill="#d6b98c" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx - 115, cy + 62, '2 kg'),
+         f'<path d="M{cx-40} {cy+20} h50" stroke="{LINE}" stroke-width="2"/><path d="M{cx+4} {cy+14} l6 6 l-6 6" fill="none" stroke="{LINE}" stroke-width="2"/>',
+         f'<path d="M{cx+50} {cy+40} q30 -16 60 0 z" fill="#9ca3af" stroke="{INK}" stroke-width="1.2"/>',
+         _lbl(cx + 80, cy + 62, 'as'),
+         f'<path d="M{cx+80} {cy+20} q-14 -30 6 -60 q-14 -20 4 -40" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="4 4"/>']
+    return ''.join(g)
+
+
+def scene_handwarmer(cx, cy):
+    import math
+    g = [f'<rect x="{cx-150}" y="{cy-20}" width="90" height="60" rx="12" fill="#fecaca" stroke="{INK}" stroke-width="1.6"/>',
+         _warmte(cx - 105, cy - 46), _lbl(cx - 105, cy + 62, 'handwarmer'),
+         f'<rect x="{cx+60}" y="{cy-20}" width="90" height="60" rx="12" fill="#bfdbfe" stroke="{INK}" stroke-width="1.6"/>',
+         _lbl(cx + 105, cy + 62, 'koud kompres')]
+    for k in range(3):
+        r = math.radians(k * 60)
+        g.append(f'<line x1="{cx+105-12*math.cos(r):.1f}" y1="{cy-40-12*math.sin(r):.1f}" x2="{cx+105+12*math.cos(r):.1f}" y2="{cy-40+12*math.sin(r):.1f}" stroke="#2F6FB0" stroke-width="2"/>')
+    return ''.join(g)
+
+
 SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scene_spiegel_blad, 'rietje': scene_rietje,
           'lens_raam': scene_lens_raam, 'gsm': scene_gsm, 'kist_touwen': scene_kist_touwen, 'iss': scene_iss,
           'kast_vloer': scene_kast_vloer, 'veer_tas': scene_veer_tas, 'deur': scene_deur, 'bakker': scene_bakker,
@@ -589,7 +875,8 @@ SCENES = {'voetbal': scene_voetbal, 'donker': scene_donker, 'spiegel_blad': scen
           'lamp_schakelaar': scene_lamp_schakelaar, 'vogel_draad': scene_vogel_draad, 'slinger': scene_slinger,
           'autodeur': scene_autodeur, 'twee_ballonnen': scene_twee_ballonnen, 'auto_bliksem': scene_auto_bliksem, 'vdg': scene_vdg,
           'stekkerdoos': scene_stekkerdoos, 'kompas_draad': scene_kompas_draad, 'luidspreker': scene_luidspreker, 'dynamo': scene_dynamo,
-          'vuurwerk': scene_vuurwerk, 'verval_doos': scene_verval_doos, 'appel': scene_appel}
+          'vuurwerk': scene_vuurwerk, 'verval_doos': scene_verval_doos, 'appel': scene_appel,
+          'plant_slap': scene_plant_slap, 'thermometer': scene_thermometer, 'bad': scene_bad, 'pupil': scene_pupil, 'nacht': scene_nacht, 'plant_raam': scene_plant_raam, 'bal_oog': scene_bal_oog, 'arm': scene_arm, 'eten': scene_eten, 'bananen': scene_bananen, 'hart': scene_hart, 'hoofd': scene_hoofd, 'teen': scene_teen, 'pan': scene_pan, 'pasta': scene_pasta, 'ijs_toast': scene_ijs_toast, 'kraanwater': scene_kraanwater, 'zout_water': scene_zout_water, 'modellen': scene_modellen, 'ringen': scene_ringen, 'neon': scene_neon, 'sportdrank': scene_sportdrank, 'water_vuur': scene_water_vuur, 'zout_kaars': scene_zout_kaars, 'houtblok': scene_houtblok, 'handwarmer': scene_handwarmer}
 
 
 
