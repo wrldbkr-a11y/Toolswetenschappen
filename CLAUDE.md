@@ -149,6 +149,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Een smalle tekening op schaal (≤ 8,5 cm breed, ≤ 7 cm hoog) in een oefening staat rechts naast de tekst, met tekstomloop (geen tabel); daarna een regeleinde "onder de tekening", zodat de volgende oefening pas onder de tekening begint. Een hogere tekening staat op een eigen regel.
 - Formules met een echte horizontale breukstreep, ook in de lopende tekst (geen "a / b"). Bij een omvorming staat elke stap (→) op een eigen regel.
 - Paragraafnummers zijn uniek en lopen op (geen twee keer 3.2).
+- Na elke nieuwe bouw: de Word- en PDF-bestanden (leerling en leerkracht) vervangen in de map van S op de computer: Bureaublad\SChoolvakken\Cursussen (OneDrive). De leerlingen-docx heet daar "… (1).docx"; bestaat ook de naam zonder " (1)", vervang die ook.
 - Na elke export naar PDF: alle pagina's nakijken op afgesneden figuren of labels, losse koppen, weggevallen symbolen en formules. PDF maken met LibreOffice mét LibreOffice Math (anders vallen breuken weg).
 - Checklists gebruiken overal hetzelfde vakje; "Online:"-verwijzingen hebben overal dezelfde vorm.
 - Labels in figuren uniform, 8,5–9 pt.
