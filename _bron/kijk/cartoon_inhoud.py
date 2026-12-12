@@ -69,9 +69,9 @@ CARTOONS = [
                'kwam. Daarom zie je dat stuk rietje op een schijnbare plaats, hoger dan waar het echt is.'),
 
     dict(pagina='cursus-lenzen', van=1, scene='lens_raam',
-         vraag='Met een vergrootglas maak je een beeld van het raam op de muur. Dan dek je de bovenste helft van het vergrootglas af met een blad papier. Wat zie je nu op de muur?',
+         vraag='Met een bolle lens maak je een beeld van het raam op de muur. Dan dek je de bovenste helft van de lens af met een blad papier. Wat zie je nu op de muur?',
          mening=[('Kenza', 'Alleen de onderste helft van het raam. De bovenste helft is weg, want die heb je afgedekt.'),
-                 ('Bilal', 'Niets meer. Als het glas niet helemaal vrij is, kan er geen beeld gevormd worden.'),
+                 ('Bilal', 'Niets meer. Als de lens niet helemaal vrij is, kan er geen beeld gevormd worden.'),
                  ('Zoë', 'Alleen de bovenste helft van het raam. Het beeld staat omgekeerd, dus het wisselt om.'),
                  ('Rayan', 'Nog altijd het hele raam, maar minder fel. Er komt gewoon minder licht door.')],
          juist='D',

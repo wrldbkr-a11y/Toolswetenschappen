@@ -141,16 +141,23 @@ def scene_rietje(cx, cy):
 
 
 def scene_lens_raam(cx, cy):
-    g = [f'<rect x="{cx-200}" y="{cy-42}" width="64" height="76" fill="#eef3f7" stroke="{INK}" stroke-width="1.8"/>',
-         f'<path d="M{cx-168} {cy-42} v76 M{cx-200} {cy-4} h64" stroke="{INK}" stroke-width="1.4"/>',
-         _lbl(cx - 168, cy + 52, 'raam'),
-         f'<line x1="{cx}" y1="{cy+50}" x2="{cx}" y2="{cy+66}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>',
-         f'<ellipse cx="{cx}" cy="{cy}" rx="9" ry="50" fill="#eef3f7" stroke="{INK}" stroke-width="1.8"/>',
-         f'<rect x="{cx-17}" y="{cy-60}" width="34" height="58" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
-         _lbl(cx + 24, cy - 40, 'papier', 'start'), _lbl(cx + 24, cy + 30, 'vergrootglas', 'start'),
-         f'<line x1="{cx+175}" y1="{cy-62}" x2="{cx+175}" y2="{cy+62}" stroke="{INK}" stroke-width="5"/>',
-         f'<text x="{cx+150}" y="{cy+9}" text-anchor="middle" font-size="26" font-weight="700" fill="{DIM}">?</text>',
-         _lbl(cx + 175, cy + 78, 'muur')]
+    t = cy + 52                                   # tafel
+    g = [f'<line x1="{cx-210}" y1="{t}" x2="{cx+200}" y2="{t}" stroke="{INK}" stroke-width="1.6"/>',
+         # raam in de linkermuur
+         f'<line x1="{cx-200}" y1="{cy-70}" x2="{cx-200}" y2="{t}" stroke="{INK}" stroke-width="3"/>',
+         f'<rect x="{cx-206}" y="{cy-50}" width="12" height="70" fill="#e3eef6" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 186, cy - 56, 'raam', 'start'),
+         # bolle lens op een voetje
+         f'<path d="M{cx} {cy-62} Q{cx+28} {cy-12} {cx} {cy+38} Q{cx-28} {cy-12} {cx} {cy-62} Z" fill="#e3eef6" stroke="{INK}" stroke-width="1.8"/>',
+         f'<line x1="{cx}" y1="{cy+38}" x2="{cx}" y2="{t-4}" stroke="{INK}" stroke-width="2"/>',
+         f'<rect x="{cx-14}" y="{t-5}" width="28" height="5" fill="{INK}"/>',
+         # blad papier voor de bovenste helft van de lens
+         f'<rect x="{cx-26}" y="{cy-66}" width="4" height="54" fill="#fff" stroke="{INK}" stroke-width="1.4"/>',
+         _lbl(cx - 32, cy - 50, 'papier', 'end'), _lbl(cx + 24, cy + 20, 'bolle lens', 'start'),
+         # muur rechts
+         f'<line x1="{cx+180}" y1="{cy-70}" x2="{cx+180}" y2="{t}" stroke="{INK}" stroke-width="5"/>',
+         f'<text x="{cx+158}" y="{cy}" text-anchor="middle" font-size="26" font-weight="700" fill="{DIM}">?</text>',
+         _lbl(cx + 188, cy - 58, 'muur', 'start')]
     return ''.join(g)
 
 
@@ -319,9 +326,10 @@ def start(c):
     return (f'<!--cartoon--><section class="blok cartoon" id="cartoon_d{c["van"]}" data-sleutel="{c["van"]}">\n<h2>Wat denk jij?</h2>\n'
             f'<p class="vraag-groot"><b>{html.escape(c["vraag"])}</b></p>'
             '<p><b>1. Eerst zelf.</b> Wat denk jij? Schrijf je idee op, nog zonder naar de meningen te kijken. '
-            'Je mag fout zijn: op het einde van het hoofdstuk kom je hierop terug.</p>'
+            'Zeg ook waarom. Je mag fout zijn: op het einde van het hoofdstuk kom je hierop terug.</p>'
+            '<p><i>Zinsbegin:</i> Ik denk dat …, omdat …</p>'
             + LIJN * 2 +
-            '<p class="online"><textarea class="eigen-idee" rows="2" placeholder="Mijn idee: …"></textarea></p>'
+            '<p class="online"><textarea class="eigen-idee" rows="2" placeholder="Ik denk dat …, omdat …"></textarea></p>'
             '<p class="online"><button class="knop licht toon-meningen" type="button">Toon de meningen</button></p>'
             '<div class="meningen"><p><b>2. Vier leerlingen geven hun mening.</b> Wie heeft volgens jou gelijk?</p>'
             f'<figure class="figuur vol">{svg(c)}</figure>'
@@ -342,7 +350,7 @@ def einde(c):
             f'Gebruik de woorden: <b>{html.escape(c["woorden"])}</b>.</p>'
             '<p><i>Zinsbegin:</i> … heeft gelijk, want … · … heeft ongelijk, want … · Dat komt door …</p>'
             + LIJN * 5 +
-            '<p class="papier"><b>Veranderde je mening? Waarom?</b> ' + '.' * 100 + '</p>' +
+            '<p><b>Hoe zeker ben je nu, en waarom?</b> Veranderde je mening?</p>' + LIJN +
             f'<details class="kijk-antw"><summary>Modelantwoord</summary><p>{html.escape(c["model"])}</p></details>'
             '</section><!--/cartoon-terug-->\n')
 
