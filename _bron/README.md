@@ -178,4 +178,6 @@ Voorkennis en lesdoelen per hoofdstuk op pagina's met meerdere hoofdstukken: `_b
 
 Grafieken lezen in stappen (3NW Snelheid, oefening 7 en 13): `_bron/kijk/grafieken_reeks.py` (één stuk → twee stukken → vier stukken; voegt ook de schakelaars opl_10–13 toe). Idempotent.
 
+Extra tekenoefeningen samenstellen en ontbinden (3NW, E1 en E2 na oefening 15): `_bron/kijk/extra_krachten.py` (draai vóór `bijsnijden.py`).
+
 Rustige bladspiegel: `RUSTIG=1 python3 _bron/word/bouw_jaar.py <id>` (zie CLAUDE.md §11).
