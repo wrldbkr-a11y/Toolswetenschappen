@@ -161,7 +161,7 @@ s = vervang(s, '<span class="nr">10</span>Glasvezel en fata morgana</div>', f'<s
 s = vervang(s, '2. Hoe blijft licht in een glasvezel?</p>', '2. Noem de twee voorwaarden voor totale weerkaatsing.</p>', 'TJ q2')
 s = vervang(s, '<li><span class="stap">2</span> Het valt telkens met een invalshoek groter dan de grenshoek op de wand: totale weerkaatsing.</li>',
             '<li><span class="stap">2</span> Het licht gaat van dicht naar ijl, en de invalshoek is groter dan de grenshoek.</li>', 'TJ a2')
-s = vervang(s, '<li>een <b>fata morgana</b> verklaren met een tekening;</li><li>de werking van een <b>glasvezelkabel</b> uitleggen.</li></ul>', '</ul>', 'doelen')
+s = s.replace('<li>een <b>fata morgana</b> verklaren met een tekening;</li><li>de werking van een <b>glasvezelkabel</b> uitleggen.</li>', '')  # lesdoelen: uitbreiding
 s = vervang(s, 'Toepassingen: <b>glasvezel</b>, <b>fata morgana</b>.</p>', 'Uitbreiding: glasvezel, fata morgana.</p>', 'samenv')
 f.write_text(s, encoding='utf-8')
 

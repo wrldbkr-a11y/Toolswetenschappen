@@ -42,13 +42,13 @@ K = [
   ('optica.html#z3', 'Optica · schaduw'), [4, 5, 7, 8], ('optica.html#z4', 'Bekijk zons- en maansverduistering in de tool')),
  ('optica-weerkaatsing', 'Fysica 3de jaar', 'Zien door weerkaatsing', 'cursus-weerkaatsing.html', 'schema',
   'Teken op ruitjespapier een spiegel, een invallende straal en de weerkaatste straal. Duid de normaal, de invalshoek en de weerkaatsingshoek aan. Teken daarna het beeld van een potlood in een vlakke spiegel.',
-  ('optica.html#s12', 'Optica · beeld bij een vlakke spiegel'), [2, 3, 6, 9], ('optica.html#s13', 'Oefen het gezichtsveld in de tool')),
+  ('optica.html#s12', 'Optica · beeld bij een vlakke spiegel'), [2, 3, 6, 11], ('optica.html#s3', 'Bekijk diffuse weerkaatsing in de tool')),
  ('optica-breking', 'Fysica 3de jaar', 'Lichtbreking', 'cursus-lichtbreking.html', 'redenering',
   'Leg uit, met een tekening erbij: wat gebeurt er met een lichtstraal van lucht naar water? En van water naar lucht? Wanneer krijg je totale weerkaatsing? Gebruik de woorden normaal, ijl, dicht en grenshoek.',
   ('optica.html#s5', 'Optica · breking'), [2, 4, 5, 7], ('optica.html#s6', 'Bekijk totale weerkaatsing in de tool')),
  ('optica-lenzen', 'Fysica 3de jaar', 'Lenzen', 'cursus-lenzen.html', 'schema',
   'Teken op ruitjespapier een bolle lens met F en F\'. Teken de 3 hoofdstralen vanuit de top van een pijl die voorbij 2F staat. Schrijf bij elke straal de regel. Noteer de kenmerken van het beeld.',
-  ('optica.html#s10', 'Optica · bolle lens'), [2, 5, 10, 13], ('optica.html#s16', 'Oefen de vergrotingsfactor in de tool')),
+  ('optica.html#s10', 'Optica · bolle lens'), [2, 5, 10, 13], ('optica.html#s16', 'Meet de vergrotingsfactor in de tool')),
  ('krachten', 'Fysica 3de jaar', 'Krachten', 'cursus-krachten-beweging.html', 'schema',
   'Teken op schaal (1 cm = 10 N) twee krachten van 30 N en 50 N: eens in dezelfde zin, eens in tegengestelde zin en eens loodrecht op elkaar. Teken telkens de resulterende kracht en schrijf de grootte erbij.',
   ('krachten-construeren.html#1.1', 'Krachten samenstellen en ontbinden'), [3, 6, 9, 12], ('krachten-beweging.html', 'Oefenen in de tool Traagheid en beweging')),
@@ -130,8 +130,13 @@ PLAATS = plaatsen()
 
 def doelen_van(cursus):
     h = open(ROOT + cursus, encoding='utf-8').read()
-    lijsten = [(m.start(), m.group(1)) for m in re.finditer(r'<ul class="doelen">(.*?)</ul>', h, re.S)]
-    ul = next((u for i, u in lijsten if 'Lesdoelen' in h[max(0, i - 400):i]), lijsten[0][1])   # niet de voorkennis
+    # alle lesdoelen van de pagina, ook als ze per hoofdstuk gesplitst zijn (lesdoelen_d1, lesdoelen_d2 …)
+    secties = re.findall(r'<section class="blok" id="lesdoelen(?:_d\d+)?"[^>]*>(.*?)</section>', h, re.S)
+    if secties:
+        ul = ''.join(''.join(re.findall(r'<ul class="doelen">(.*?)</ul>', x, re.S)) for x in secties)
+    else:
+        lijsten = [(m.start(), m.group(1)) for m in re.finditer(r'<ul class="doelen">(.*?)</ul>', h, re.S)]
+        ul = next((u for i, u in lijsten if 'Lesdoelen' in h[max(0, i - 400):i]), lijsten[0][1])   # niet de voorkennis
     ds = [re.sub(r'\s+', ' ', re.sub(r'<(?!/?(sub|sup)>)[^>]+>', '', li)).strip().rstrip(';.') for li in re.findall(r'<li>(.*?)</li>', ul, re.S)]
     ds = ['Ik kan ' + d for d in ds]
     oefs = dict((int(n), re.sub('<[^>]+>', '', t).strip()) for n, t in re.findall(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">(\d+)</span>(.*?)</div>', h))

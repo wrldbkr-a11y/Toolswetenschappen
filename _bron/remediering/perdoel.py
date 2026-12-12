@@ -27,9 +27,9 @@ MAP = {
 'chemie-energie': ['o3 o4 v1 v3', 'o1 o2 v2'],
 # ---- Fysica 3de jaar (3NW)
 'optica-zien': ['o3', 'o1 o11 v1', 'o2', 'o10 v4', 'o4 v2', 'o5 o6 o7 v5', 'o8', 'o9 v3'],
-'optica-weerkaatsing': ['o4 v2', 'o1 o2 v1', 'o1 o2 o12', 'o1 o12', 'o3 o4', 'o3 v2', 'o5 v4', 'o6 o7 o8', 'o9 o10 o11 v3 v5'],
-'optica-breking': ['o11 v5', 'o1 o2 o3 o8', 'o1 o11 v1', 'o2 v4', 'o6 o9 v3', 'o3 o4 o5 o7 v2', 'o10', 'o10'],
-'optica-lenzen': ['o1 o8 v1', 'o2 o3 o4 o5 o6 o7 o9 o10 o11 o12 o13 v4 v5', 'o2 o3 o5 o17 o18 v3', 'o14 v2', 'o15 o16 v2'],
+'optica-weerkaatsing': ['o4 v2', 'o1 o2 v1', 'o1 o2 o12', 'o1 o12', 'o3 o4', 'o3 v2', 'o11 v5', 'o5 v4', 'o6 o7 o8', 'v3'],
+'optica-breking': ['o11 v5', 'o1 o2 o3 o8', 'o1 o11 v1', 'o2 v4', 'o6 o9 v3', 'o3 o4 o5 o7 v2'],
+'optica-lenzen': ['o1 o8 v1', 'o2 o3 o4 o5 o6 o7 o9 o10 o11 o12 o13 v4 v5', 'o2 o3 o5 o17 o18 v3', 'o14 o15 o16 v2'],
 'krachten': ['o1', 'o22', 'o2 o5', 'o3 o4', 'o6 o7 o8 o9 o10 o11 o12 v1 v2 v4', 'o13 o14 o15 v5', 'o17 o21 o22 v3', 'o16 o18 o19 o20 v3'],
 'zw-wrijving-veer': ['o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o16', 'o11 o12 o13', 'o14 o19 v1', 'o15 o17 o18 o25', 'o20 o26 v2', 'o21 o22 o23 o24', 'o27 o28 o29 o30 o31 o32 v3'],
 'krachtmoment': ['o1 o10', 'o2', 'o2 o3', 'o4 o7 o8 v1', 'o5 o6 v2', 'o9 v3', 'o9'],

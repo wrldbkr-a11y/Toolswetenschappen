@@ -372,7 +372,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
     </div>
   </section>
 
-  <section class="scene" id="s13" data-nr="2.5" data-title="Gezichtsveld — platte spiegel" data-cat="weerkaatsing">
+  <section class="scene" id="s13" data-nr="2.5" data-title="Gezichtsveld — platte spiegel (uitbreiding)" data-cat="weerkaatsing">
     <div class="scene-head"><span class="num">2.5</span><h3>Constructie van het gezichtsveld vanuit één oogpunt</h3></div>
     <p class="scene-sub">Spiegel het oogpunt O tot O' achter de spiegel. De rechten van O' door de twee uiteinden van de spiegel, verlengd in de kamer, begrenzen het gebied dat het oog via de spiegel kan zien: het <strong>gezichtsveld</strong>. De échte weerkaatste stralen komen vanuit diezelfde uiteinden, maar lopen naar het oog zelf.</p>
     <div class="grid">
@@ -506,7 +506,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
     </div>
   </section>
 
-  <section class="scene" id="s7" data-nr="3" data-title="Toepassing — glasvezel" data-cat="breking">
+  <section class="scene" id="s7" data-nr="3" data-title="Toepassing — glasvezel (uitbreiding)" data-cat="breking">
     <div class="scene-head"><span class="num">3</span><h3>Toepassing: totale weerkaatsing in een glasvezel</h3></div>
     <p class="scene-sub">In een glasvezel is de kern optisch dichter dan de mantel eromheen. Zolang licht de kern-mantelgrens raakt onder een hoek groter dan de grenshoek, treedt telkens opnieuw totale weerkaatsing op — het licht "kaatst" zo over grote afstanden door de vezel, praktisch zonder verlies.</p>
     <div class="grid">
@@ -525,7 +525,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
     </div>
   </section>
 
-  <section class="scene" id="s8" data-nr="3" data-title="Fata morgana boven een weg" data-cat="breking">
+  <section class="scene" id="s8" data-nr="3" data-title="Fata morgana boven een weg (uitbreiding)" data-cat="breking">
     <div class="scene-head"><span class="num">3</span><h3>Luchtspiegeling (fata morgana) boven een warme weg</h3></div>
     <p class="scene-sub">Vlak boven een hete weg is de lucht warm en dus <strong>optisch ijl</strong> (lage brekingsindex). Daarboven is de lucht koeler en <strong>optisch dichter</strong> (hogere brekingsindex). Licht van de lucht (bv. van de blauwe hemel) doorloopt daardoor geen scherp grensvlak, maar een reeks van steeds dunnere luchtlaagjes: bij elke laag gaat het van dichter naar ijler, dus buigt de straal telkens een klein beetje <strong>weg van de (verticale) normaal</strong> — net als bij gewone breking dicht→ijl. Naarmate de straal verder daalt, wordt de hoek t.o.v. die normaal steeds groter, tot ze in de buurt van het wegdek de grenshoek nadert: daar gebeurt in feite hetzelfde als bij totale weerkaatsing — de straal buigt zo ver weg van de normaal dat ze niet verder kan dalen, en krult terug omhoog, zonder het wegdek ooit echt te raken.</p>
     <div class="grid">
@@ -636,15 +636,15 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
 
   <section class="scene" id="s16" data-nr="4.3" data-title="Vergrotingsfactor" data-cat="lenzen">
     <div class="scene-head"><span class="num">4.3</span><h3>De vergrotingsfactor van een bolle lens</h3></div>
-    <p class="scene-sub">De straal door het optisch middelpunt O gaat rechtdoor. Zo ontstaan twee <strong>gelijkvormige driehoeken</strong>: één met het voorwerp en één met het beeld. Daarom is de verhouding beeldgrootte/voorwerpsgrootte gelijk aan de verhouding beeldafstand/voorwerpsafstand. Dat getal is de <strong>vergrotingsfactor N</strong>.</p>
+    <p class="scene-sub">Meet op de constructie het <strong>voorwerp V</strong> en het <strong>beeld B</strong>. De <strong>vergrotingsfactor</strong> zegt hoeveel keer het beeld groter is dan het voorwerp. Groter dan 1: vergroot. Gelijk aan 1: even groot. Kleiner dan 1: verkleind.</p>
     <div class="grid">
       <div class="canvas-wrap"><canvas id="c16" width="800" height="440"></canvas></div>
       <div class="controls">
-        <div class="formule-box" style="font-size:17px;font-weight:700;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff">N = B / V = b / v</div>
+        <button class="playbtn" id="s16-toon">Toon de meting van B</button>
         <div class="ctrl-group"><label id="s16-v-l">Voorwerpsafstand v</label><input type="range" id="s16-v" min="0" max="8" step="1" value="4"></div>
         <div class="ctrl-group"><label id="s16-g-l">Voorwerpsgrootte V</label><input type="range" id="s16-g" min="1" max="4" step="0.5" value="2"></div>
         <div class="readout" id="s16-read"></div>
-        <div class="note" data-vak="ken"><strong>Symbolen:</strong> V = grootte van het voorwerp, B = grootte van het beeld, v = voorwerpsafstand, b = beeldafstand (tot het optisch middelpunt).<br><strong>Omvormen:</strong> B = N · V &nbsp;·&nbsp; V = B / N &nbsp;·&nbsp; b = N · v &nbsp;·&nbsp; v = b / N</div>
+        <div class="note" data-vak="ken"><strong>Zo meet je:</strong> van de hoofdas tot de top van de pijl, ook als het beeld omgekeerd onder de hoofdas staat. Schat eerst zelf hoeveel keer B groter of kleiner is dan V, en klik dan op de knop.</div>
       </div>
     </div>
   </section>
@@ -2887,11 +2887,12 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
 
 //////////////////// S16 — VERGROTINGSFACTOR ////////////////////
 (function(){
-  const {ctx,W,H}=zCanvas('c16'); const vS=document.getElementById('s16-v'), gS=document.getElementById('s16-g'), read=document.getElementById('s16-read');
+  const {ctx,W,H}=zCanvas('c16'); const vS=document.getElementById('s16-v'), gS=document.getElementById('s16-g'), read=document.getElementById('s16-read'), toonB=document.getElementById('s16-toon'); let toon=false;
   const VS=[4,6,8,15,18,20,25,30,40], f=10, LX=430, AY=250, K=9;
   const fmt=(x,d=1)=>(Math.round(x*10**d)/10**d).toString().replace('.',',');
   function pijl(x,y0,y1,kleur,stippel){ ctx.save(); ctx.strokeStyle=kleur; ctx.lineWidth=3.5; if(stippel) ctx.setLineDash([7,5]); ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke(); ctx.restore(); arrowHead(ctx,x,y1,y1<y0?-Math.PI/2:Math.PI/2,8,kleur); }
   function maat(x0,x1,y,t){ ctx.save(); ctx.strokeStyle='#51606E'; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1,y); ctx.moveTo(x0,y-5); ctx.lineTo(x0,y+5); ctx.moveTo(x1,y-5); ctx.lineTo(x1,y+5); ctx.stroke(); ctx.restore(); zText(ctx,t,(x0+x1)/2,y+18,{size:14,weight:700,align:'center'}); }
+  function hoog(x,y0,y1,t,links){ const xm=x+(links?-22:22); ctx.save(); ctx.strokeStyle='#51606E'; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(xm,y0); ctx.lineTo(xm,y1); ctx.moveTo(xm-5,y0); ctx.lineTo(xm+5,y0); ctx.moveTo(xm-5,y1); ctx.lineTo(xm+5,y1); ctx.stroke(); ctx.restore(); zText(ctx,t,xm+(links?-8:8),(y0+y1)/2+5,{size:14,weight:700,align:links?'right':'left'}); }
   function draw(){
     const v=VS[+vS.value], V=+gS.value, b=f*v/(v-f), B=V*b/v; // b<0: virtueel beeld
     document.getElementById('s16-v-l').textContent='Voorwerpsafstand v = '+v+' cm (f = 10 cm)';
@@ -2903,24 +2904,21 @@ function zOog(ctx,x,y,dir=-1){ ctx.save(); ctx.translate(x,y); ctx.scale(dir,1);
     [[-f,'F'],[f,"F'"]].forEach(([x,t])=>{ ctx.fillStyle='#1D2A36'; ctx.beginPath(); ctx.arc(LX+x*K,AY,3,0,Math.PI*2); ctx.fill(); zText(ctx,t,LX+x*K,AY+20,{size:12,align:'center',color:'#51606E'}); });
     zText(ctx,'O',LX+8,AY+16,{size:12,weight:700});
     const xo=LX-v*K, yo=AY-V*K, xb=LX+b*K, yb=AY+B*K; // B positief = omgekeerd (onder de as) bij reëel beeld
-    // gelijkvormige driehoeken
-    ctx.fillStyle='rgba(37,99,235,0.15)'; ctx.beginPath(); ctx.moveTo(LX,AY); ctx.lineTo(xo,AY); ctx.lineTo(xo,yo); ctx.closePath(); ctx.fill();
-    ctx.fillStyle='rgba(234,88,12,0.15)'; ctx.beginPath(); ctx.moveTo(LX,AY); ctx.lineTo(xb,AY); ctx.lineTo(xb,yb); ctx.closePath(); ctx.fill();
     // straal door O
     ctx.strokeStyle='#00b894'; ctx.lineWidth=2.5;
     if(b>0){ ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(xb,yb); ctx.stroke(); }
     else { ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(LX+(LX-xo)*0.6,AY+(AY-yo)*0.6); ctx.stroke(); ctx.save(); ctx.setLineDash([6,5]); ctx.globalAlpha=0.6; ctx.beginPath(); ctx.moveTo(xo,yo); ctx.lineTo(xb,yb); ctx.stroke(); ctx.restore(); }
-    pijl(xo,AY,yo,'#1D2A36',false); zText(ctx,'V',xo-12,(AY+yo)/2+5,{size:15,weight:700,align:'right'});
-    pijl(xb,AY,yb,b>0?'#ea580c':'#c23854',b<0); zText(ctx,'B',xb+(b>0?12:-12),(AY+yb)/2+5,{size:15,weight:700,align:b>0?'left':'right',color:b>0?'#ea580c':'#c23854'});
-    if(b>0){ maat(xo,LX,AY+150,'v = '+v+' cm'); maat(LX,xb,AY+150,'b = '+fmt(b)+' cm'); }
-    else { maat(xo,LX,AY+105,'v = '+v+' cm'); maat(xb,LX,AY+145,'b = '+fmt(-b)+' cm'); }
+    pijl(xo,AY,yo,'#1D2A36',false);
+    pijl(xb,AY,yb,b>0?'#ea580c':'#c23854',b<0); 
+    const Ba0=Math.abs(V*b/v); if(b>0) hoog(xo,AY,yo,'V = '+fmt(V)+' cm',true); else zText(ctx,'V = '+fmt(V)+' cm',xo+4,yo-14,{size:14,weight:700,align:'left'}); hoog(xb,AY,yb,'B = '+(toon?fmt(Ba0)+' cm':'?'),b<0);
     zText(ctx,b>0?'reëel beeld':'virtueel beeld (aan dezelfde kant als het voorwerp)',20,28,{size:14,weight:700,color:b>0?'#ea580c':'#c23854'});
     const Ba=Math.abs(B), ba=Math.abs(b), N=Ba/V;
-    read.innerHTML=`<span class="k">uit de constructie:</span><br><span class="v">V = ${fmt(V)} cm · B = ${fmt(Ba)} cm</span><br><span class="v">v = ${v} cm · b = ${fmt(ba)} cm</span><br>`+
-      `<span class="k">N = B / V =</span> <span class="v">${fmt(Ba)} / ${fmt(V)} = ${fmt(N,2)}</span><br><span class="k">N = b / v =</span> <span class="v">${fmt(ba)} / ${v} = ${fmt(ba/v,2)}</span><br>`+
-      `<span class="ok">${N>1.001?'N > 1: het beeld is vergroot.':N<0.999?'N < 1: het beeld is verkleind.':'N = 1: het beeld is even groot.'}</span>`;
+    const keer=N>=1?fmt(N,1)+' keer zo groot':fmt(1/N,1)+' keer kleiner';
+    read.innerHTML=`<span class="k">gemeten:</span> <span class="v">V = ${fmt(V)} cm · B = ${toon?fmt(Ba)+' cm':'?'}</span><br>`+
+      (toon?`<span class="ok">Het beeld is ${keer}: ${N>1.001?'vergroot':N<0.999?'verkleind':'even groot'} (vergrotingsfactor ${fmt(N,1)}).</span>`:`<span class="k">Schat eerst: hoeveel keer groter of kleiner is het beeld?</span>`);
+    toonB.textContent=toon?'Verberg de meting van B':'Toon de meting van B';
   }
-  vS.oninput=draw; gS.oninput=draw; draw();
+  vS.oninput=()=>{toon=false;draw();}; gS.oninput=()=>{toon=false;draw();}; toonB.onclick=()=>{toon=!toon;draw();}; draw();
 })();
 
 // secties doorlopend nummeren (in de volgorde van de pagina)
