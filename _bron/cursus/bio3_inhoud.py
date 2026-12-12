@@ -87,7 +87,7 @@ C['water'] = dict(delen=[
  uitd=[('Uitdaging · De vergeten kamerplant', 'Hamza vergeet een week lang zijn kamerplant water te geven. De blaadjes hangen slap. Leg uit wat er gebeurd is, van de bodem tot in de sluitcellen. Hoe probeert de plant zelf het verlies te beperken?',
         [('Bodem en wortel', 'de bodem is droog: de wortelhaartjes kunnen bijna geen water opnemen.'),
          ('Transport', 'er stijgt weinig water in de houtvaten, maar in het blad verdampt nog water.'),
-         ('Cellen', 'de cellen verliezen water: de vacuoles krimpen, de turgor daalt. Daardoor hangen de blaadjes slap.'),
+         ('Cellen', 'de cellen verliezen water: de vacuolen krimpen, de turgor daalt. Daardoor hangen de blaadjes slap.'),
          ('Feedback', 'ook de sluitcellen verliezen water: de huidmondjes sluiten en de plant verdampt minder (negatieve feedback).')],
         'De plant verdampt meer dan ze opneemt; het sluiten van de huidmondjes remt het verlies.',
         'Volg het water: bodem → wortel → houtvaten → blad → huidmondjes. Kijk bij elke stap wat er misloopt. Gebruik daarna de woorden vacuole en turgor.'),

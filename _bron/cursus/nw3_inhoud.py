@@ -268,7 +268,7 @@ C['krachten'] = dict(delen=[
                                    ('Welke richting en zin?', 'langs welke lijn, naar welke kant?'),
                                    ('Hoe groot?', 'grootte ÷ schaal = lengte van de pijl.')])),
  D('Werken er meer krachten op één punt, dan vervang je ze door één kracht met hetzelfde effect: de resulterende kracht F_r.',
-   ('Touwtrekken', 'Twee leerlingen trekken aan een touw: 300 N naar links en 250 N naar rechts. Wat is F_r?',
+   ('Touwtrekken', 'Twee leerlingen trekken aan een touw: 300 N naar links en 250 N naar rechts. Hoe groot is de resulterende kracht?',
     [('Zelfde richting, tegengestelde zin', 'F_r = de grootste min de kleinste, want ze werken elkaar tegen.'),
      ('Rekenen', 'F_r = 300 N − 250 N = 50 N.'),
      ('Zin', 'de zin van de grootste kracht: naar links.')]),

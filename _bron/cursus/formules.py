@@ -19,12 +19,14 @@ def _blok(inner):
     uit = delen[0]; heeft_is = '=' in _plat(delen[0])
     for sep, deel in zip(seps, delen[1:]):
         p = _plat(deel)
-        sinds = _plat(uit).rsplit('=', 1)[-1]
+        # indexcijfers (F<sub>1</sub>) zijn geen getal; tel alleen vanaf het laatste '=' in dezelfde zin (na ': ' of '. ' begint iets nieuws)
+        sinds = _plat(re.sub(r'<sub>.*?</sub>', '', uit)).rsplit('=', 1)[-1]
+        zin = re.split(r'[:.]\s', _plat(uit))[-1]
         # in een rekenketen (… = ρ · g · h · A = …) is · een maalteken; een scheiding herken je aan &nbsp;, aan een breuk erna of aan een getal ervoor
         # … · ΔT = 4186 J/(kg·°C) · …: na '=' volgt een getal, dus de keten loopt door (invullen) en is '·' een maalteken
         invullen = re.match(r'^\s*\S+\s*=\s*[−-]?[\d(√½]', p) and not re.search(r'\d', sinds)
         echt = '&nbsp;' in sep or ('/' in p and not invullen) or re.search(r'\d', sinds)
-        if heeft_is and BEGIN.match(p) and echt and not re.search(r'[−+-]', sinds):
+        if heeft_is and '=' in zin and BEGIN.match(p) and echt and not re.search(r'[−+-]', sinds):
             uit += SEP + deel           # nieuwe formule of nieuw gegeven
         else:
             uit += sep + deel

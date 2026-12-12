@@ -424,7 +424,7 @@ w_oef = [
    ('a', '298 K'), ('b', '255 K'), ('c', '27 °C'), ('d', '15 K')], 'T = t + 273; een verschil is in °C en K gelijk.'),
  oef('opl_x', 0, 'Rekenen: water opwarmen', 'Je warmt 1,5 kg water op van 20 °C tot 100 °C.<ol class="deelvragen" type="a"><li>Hoeveel warmte is nodig?</li><li>Hoeveel warmte heb je nodig om evenveel ijzer even sterk op te warmen?</li></ol>', [
    ('a', 'Q = c · m · ΔT = 4186 J/(kg·°C) · 1,5 kg · 80 °C = 5,0 · 10⁵ J'), ('b', 'Q = 450 J/(kg·°C) · 1,5 kg · 80 °C = 5,4 · 10⁴ J: bijna 10 keer minder'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 5,4 · 10⁴ J')], 'Water heeft veel meer warmte nodig dan ijzer.'),
- oef('opl_x', 0, 'Rekenen: een onbekende stof', 'Een blok van 0,50 kg neemt 9,0 kJ op en warmt 20 °C op. Bereken c. Welke stof kan het zijn?', [
+ oef('opl_x', 0, 'Rekenen: een onbekende stof', 'Een blok van 0,50 kg neemt 9,0 kJ op en warmt 20 °C op. Bereken de specifieke warmtecapaciteit. Welke stof kan het zijn?', [
    ('Formule', 'c = Q / (m · ΔT)'), ('Invullen', 'c = Q / (m · ΔT) = 9000 J / (0,50 kg · 20 °C) = 900 J/(kg·°C)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 9,0 · 10² J/(kg·°C)')], 'Het is waarschijnlijk aluminium.'),
  oef('opl_x', 0, 'Grafiek: welk blokje heeft de grootste warmtecapaciteit?', 'Drie blokjes van 0,50 kg (A, B en C) krijgen warmte. Ze starten bij 20 °C.' + figuur(tq_graf([('#dc2626', [(0, 20), (9, 60)], 'A'), ('#2563eb', [(0, 20), (18, 60)], 'B'), ('#059669', [(0, 20), (2.6, 60)], 'C')], 20, 20, 60, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], [20, 30, 40, 50, 60]), '') + '<ol class="deelvragen" type="a"><li>Welk blokje heeft de grootste warmtecapaciteit? Welk de kleinste? Leg uit met de grafiek.</li><li>Lees af hoeveel warmte blokje B nodig heeft om tot 60 °C op te warmen. Bereken de warmtecapaciteit van B.</li><li>Bereken de specifieke warmtecapaciteit van B. Van welk metaal is het blokje? Gebruik de tabel.</li><li>Je geeft elk blokje 2,6 kJ. Welk blokje is dan het warmst?</li></ol>', [
    ('a', 'B is het minst steil: de grootste warmtecapaciteit. C is het steilst: de kleinste.'),
@@ -798,7 +798,7 @@ C_k = dict(delen=[
    ([('Wat is het joule-effect?', 'stroom maakt een geleider warm')], [('Te veel toestellen: welk gevaar?', 'overbelasting'), ('Joule-effect gewenst bij …?', 'waterkoker', 'computer')],
     [('Beschermt een zekering tegen elektrocutie?', 'niet goed: daarvoor dient de verliesstroomschakelaar')]),
    'Een zekering beschermt vooral de <b>leidingen</b> tegen te grote stromen, niet jou. Tegen elektrocutie dient de <b>verliesstroomschakelaar</b>.')],
- uitd=[('Uitdaging · Een weerstand meten', 'Bij een proef meet je: U = 2,0 V → I = 0,10 A; U = 4,0 V → I = 0,20 A; U = 6,0 V → I = 0,30 A. Geldt de wet van Ohm? Bereken R en G. Hoe ziet de U(I)-grafiek eruit?',
+ uitd=[('Uitdaging · Een weerstand meten', 'Bij een proef meet je: U = 2,0 V → I = 0,10 A; U = 4,0 V → I = 0,20 A; U = 6,0 V → I = 0,30 A. Geldt de wet van Ohm? Bereken de weerstand en de geleidbaarheid. Hoe ziet de U(I)-grafiek eruit?',
         [('Verhouding', 'U / I = 20 Ω bij elke meting: constant'), ('Ohm', 'ja: U en I recht evenredig'), ('G', 'G = 1 / 20 Ω = 0,050 S; grafiek: rechte door de oorsprong')],
         'De wet van Ohm geldt; R = 20 Ω.', 'Bereken bij elke meting U / I. Is de verhouding constant? Verbind dan met een recht evenredig verband.'),
        ('Uitdaging · Een lamp wordt warm', 'Een gloeilamp heeft koud een weerstand van 40 Ω. Brandend op 230 V loopt er 0,26 A. Bereken de weerstand als ze brandt. Geldt de wet van Ohm voor een gloeilamp?',
@@ -867,7 +867,7 @@ C_s = dict(delen=[
    [('Waarom staan de stopcontacten thuis parallel?', 'Elk toestel krijgt 230 V en werkt los van de andere.'), ('Waarom is de stroom in een serieschakeling overal gelijk?', 'Er is maar één weg: de lading kan nergens anders heen.')],
    ([('Wat meet een ampèremeter?', 'stroomsterkte')], [('Parallel: wat is overal gelijk?', 'de spanning', 'de stroom'), ('Serie: één lamp stuk?', 'alles uit')], [('Serie: U = …', 'U<sub>1</sub> + U<sub>2</sub>')])),
  D4('De substitutieweerstand vervangt alle weerstanden door één. Parallel bijzetten maakt de totale weerstand kleiner.',
-   ('Twee gelijke weerstanden parallel', 'Twee weerstanden van 100 Ω staan parallel. Bereken R<sub>s</sub>.',
+   ('Twee gelijke weerstanden parallel', 'Twee weerstanden van 100 Ω staan parallel. Bereken de substitutieweerstand.',
     [('Formule', '1 / R<sub>s</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub>.'), ('Invullen', '1 / 100 Ω + 1 / 100 Ω = 2 / 100 Ω.'), ('Omkeren', 'R<sub>s</sub> = 100 Ω / 2 = 50 Ω: de helft, want de stroom heeft twee wegen.')]),
    [('Waarom is R<sub>s</sub> bij parallel kleiner dan de kleinste weerstand?', 'Elke tak is een extra weg voor de stroom: de totale stroom wordt groter.'), ('Bereken de vervangingsweerstand van 6,0 Ω en 3,0 Ω in parallel, en van dezelfde weerstanden in serie.', 'Parallel: 1/R = 1/6,0 + 1/3,0 = 1/2,0, dus R = 2,0 Ω. Serie: R = 6,0 + 3,0 = 9,0 Ω.')],
    ([('Wet van Ohm?', 'R = U / I')], [('Serie 10 Ω + 30 Ω?', '40 Ω'), ('Parallel 10 Ω en 10 Ω?', '5 Ω', '20 Ω')], [('Vergeet je bij parallel het laatste stapje?', 'ja: 1 / R<sub>s</sub> omkeren')]),

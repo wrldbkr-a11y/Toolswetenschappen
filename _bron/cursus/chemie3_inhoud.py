@@ -261,7 +261,7 @@ C['bouw'] = dict(delen=[
     [('Z = …', 'het aantal protonen', 'het aantal neutronen')]),
    'A staat <b>boven</b>, Z staat <b>onder</b>. Het grootste getal is altijd A.'),
  D('De echte massa van een atoom (in kg) is heel klein. Daarom vergelijken we met de atomaire massa-eenheid u: dat geeft de relatieve atoommassa Ar.',
-   ('Ar van koolstof', 'Een koolstofatoom heeft een massa van 1,99 · 10⁻²⁶ kg. Wat is Ar?',
+   ('Ar van koolstof', 'Een koolstofatoom heeft een massa van 1,99 · 10⁻²⁶ kg. Hoe groot is de relatieve atoommassa?',
     [('Formule', 'Ar = absolute atoommassa ÷ u, want Ar zegt hoeveel keer zwaarder dan u.'),
      ('Invullen', 'Ar = 1,99 · 10⁻²⁶ kg ÷ 1,66 · 10⁻²⁷ kg = 12,0.'),
      ('Eenheid', 'geen: kg deelt weg tegen kg.')]),

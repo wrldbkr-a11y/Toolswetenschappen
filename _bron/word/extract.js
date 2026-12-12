@@ -68,6 +68,8 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
       }
       await q.close();
     }
+    // label "Uitbreiding · niet voor de toets" in een kop: in Word met een streepje ervoor, anders plakt het aan de titel
+    await p.evaluate(() => document.querySelectorAll('span.uitbr').forEach(e => { e.textContent = ' – ' + e.textContent.trim(); }));
     await p.evaluate(v => { window.MET_EDI = v; }, !!process.env.EDI);
     const data = await p.evaluate(() => {
       let oplNr = 0;

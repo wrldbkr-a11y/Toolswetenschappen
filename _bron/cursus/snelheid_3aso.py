@@ -126,7 +126,7 @@ C = dict(delen=[
     [('Wat is de baan?', 'de lijn die de puntmassa volgt', 'de weg zelf, met zijn breedte'), ('Een bal die je recht omhoog gooit: rechtlijnig?', 'ja')],
     [('Puntmassa = …', 'voorwerp zonder afmetingen, voorgesteld als punt')])),
  D('Positie is waar je bent. Verplaatsing is hoeveel je positie veranderd is. Tijdstip is wanneer, tijdsverloop is hoelang.',
-   ('Verplaatsing berekenen', 'De tram staat om t₁ = 20 s aan Halte B (x₁ = 300 m) en om t₂ = 60 s aan Halte C (x₂ = 700 m). Bereken Δx en Δt.',
+   ('Verplaatsing berekenen', 'De tram staat om t₁ = 20 s aan Halte B (x₁ = 300 m) en om t₂ = 60 s aan Halte C (x₂ = 700 m). Bereken de verplaatsing en het tijdsverloop.',
     [('Δx', 'x₂ − x₁ = 700 m − 300 m = 400 m, want Δ is altijd eind min begin.'),
      ('Δt', 't₂ − t₁ = 60 s − 20 s = 40 s, om dezelfde reden.'),
      ('Controle', 'de eenheden kloppen: Δx in m, Δt in s.')]),

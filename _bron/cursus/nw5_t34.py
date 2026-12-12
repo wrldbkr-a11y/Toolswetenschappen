@@ -513,7 +513,7 @@ k_oef = [
    'Het elektron buigt naar beneden af.', f_baan(True, True)),
  oef('opl_x', 0, 'Rekenen: een proton', 'Een proton (m = 1,67 · 10⁻²⁷ kg) vliegt met 2,0 · 10⁶ m/s loodrecht een veld van 0,10 T binnen.<ol class="deelvragen" type="a"><li>Bereken de lorentzkracht.</li><li>Bereken de straal van de cirkelbaan.</li></ol>', [
    ('a', 'F<sub>L</sub> = Q · v · B = 1,60 · 10⁻¹⁹ C · 2,0 · 10⁶ m/s · 0,10 T = 3,2 · 10⁻¹⁴ N'), ('b', 'r = m · v / (Q · B) = 1,67 · 10⁻²⁷ kg · 2,0 · 10⁶ m/s / (1,60 · 10⁻¹⁹ C · 0,10 T) = 0,2087 m'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,2087 m ≈ 0,21 m')], 'r = 21 cm.'),
- oef('opl_x', 0, 'Omvormen', '<ol class="deelvragen" type="a"><li>Op een draad van 0,30 m met 5,0 A werkt 0,12 N (loodrecht op het veld). Bereken B.</li><li>Hoe groot is F<sub>L</sub> als de draad evenwijdig met het veld ligt?</li></ol>', [
+ oef('opl_x', 0, 'Omvormen', '<ol class="deelvragen" type="a"><li>Op een draad van 0,30 m met 5,0 A werkt 0,12 N (loodrecht op het veld). Bereken de magnetische inductie.</li><li>Hoe groot is de lorentzkracht als de draad evenwijdig met het veld ligt?</li></ol>', [
    ('a', 'B = F<sub>L</sub> / (I · l) = 0,12 N / (5,0 A · 0,30 m) = 0,08 T'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,080 T'), ('b', 'α = 0°: sin 0° = 0, dus F<sub>L</sub> = 0 N')], 'Evenwijdig met het veld: geen kracht.'),
  oef('opl_x', 0, 'Redeneren: de motor', 'Waarom heeft een gelijkstroommotor een commutator nodig? Wat gebeurt er zonder?', [
    ('Commutator', 'keert de stroom om als de winding verticaal staat: de koppel blijft in dezelfde draaizin werken'), ('Zonder', 'de winding schommelt heen en weer rond de verticale stand')], 'Zonder commutator draait de motor niet rond.'),
@@ -1012,7 +1012,7 @@ C_r = dict(delen=[
    [('Word je radioactief van een röntgenfoto?', 'Nee: dat is bestraling. Er komt geen radioactieve stof in je lichaam.'), ('Waarom is besmetting gevaarlijker dan bestraling?', 'De bron zit in je lichaam en blijft je bestralen, ook α-straling die binnenin veel schade doet.')],
    ([('Noem een bron van natuurlijke straling.', 'radon, kosmische straling, kalium-40')], [('Radon inademen: bestraling of besmetting?', 'besmetting'), ('CT-scan?', 'bestraling')], [('Bestraling: word je radioactief?', 'nee')])),
  D5('Niet elke straling en niet elk orgaan is even gevoelig. Daarom reken je in drie stappen van energie naar effectieve dosis.',
-   ('Een longfoto', 'Bij een longfoto krijgen de longen (1,0 kg) 0,10 mJ van X-straling. Bereken D, H en E.',
+   ('Een longfoto', 'Bij een longfoto krijgen de longen (1,0 kg) 0,10 mJ van X-straling. Bereken de geabsorbeerde dosis, de equivalente dosis en de effectieve dosis.',
     [('D', 'D = E / m = 0,10 · 10⁻³ J / 1,0 kg = 0,10 mGy.'), ('H', 'X-straling: w<sub>R</sub> = 1 → H = 0,10 mSv.'), ('E', 'longen: w<sub>T</sub> = 0,12 → E = 0,012 mSv.')]),
    [('Waarom heeft α-straling een w<sub>R</sub> van 20?', 'α ioniseert heel sterk: dezelfde energie doet veel meer schade.'), ('Je krijgt een geabsorbeerde dosis van 2,0 mGy aan α-straling (stralingsweegfactor 20). Bereken de equivalente dosis.', 'H = w<sub>R</sub> · D = 20 · 2,0 mGy = 40 mSv.')],
    ([('Eenheid van energie?', 'joule')], [('Eenheid effectieve dosis?', 'sievert (Sv)'), ('w<sub>R</sub> van γ?', '1')], [('Geabsorbeerde dosis = …', 'energie per kg')])),

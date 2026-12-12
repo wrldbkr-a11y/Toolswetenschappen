@@ -16,6 +16,11 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 LIJN = '<p class="papier">' + '.' * 145 + '</p>'
 INK, DIM, LINE = '#1D2A36', '#51606E', '#9AA8B5'
 
+
+def esc(t):
+    """Escapen, maar <sub>, <sup>, <b> en <i> blijven opmaak (bv. F<sub>A</sub>)."""
+    return re.sub(r'&lt;(/?)(sub|sup|b|i)&gt;', r'<\1\2>', html.escape(t))
+
 CSS = '''<style id="cartoon-css">
 .cartoon .vraag-groot{font-size:1.12em;font-weight:700;margin:4px 0 10px;line-height:1.4}
 .cartoon svg{width:100%;max-width:680px;height:auto;display:block;margin:0 auto}
@@ -965,7 +970,7 @@ def svg(c):
 
 
 def start(c):
-    lk = ''.join(f'<li><b>{L}</b> {html.escape(t)}</li>' for L, t in c['lk'].items())
+    lk = ''.join(f'<li><b>{L}</b> {esc(t)}</li>' for L, t in c['lk'].items())
     return (f'<!--cartoon--><section class="blok cartoon" id="cartoon_d{c["van"]}" data-sleutel="{c["van"]}">\n<h2>Wat denk jij?</h2>\n'
             f'<p class="vraag-groot"><b>{html.escape(c["vraag"])}</b></p>'
             '<p><b>1. Eerst zelf.</b> Wat denk jij? Schrijf je idee op, nog zonder naar de meningen te kijken. '
@@ -994,7 +999,7 @@ def einde(c):
             '<p><i>Zinsbegin:</i> … heeft gelijk, want … · … heeft ongelijk, want … · Dat komt door …</p>'
             + LIJN * 5 +
             '<p><b>Hoe zeker ben je nu, en waarom?</b> Veranderde je mening?</p>' + LIJN +
-            f'<details class="kijk-antw"><summary>Modelantwoord</summary><p>{html.escape(c["model"])}</p></details>'
+            f'<details class="kijk-antw"><summary>Modelantwoord</summary><p>{esc(c["model"])}</p></details>'
             '</section><!--/cartoon-terug-->\n')
 
 
