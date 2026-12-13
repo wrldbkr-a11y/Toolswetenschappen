@@ -1,6 +1,6 @@
 """Stappenplan "Een evenwijdige lijn tekenen met je geodriehoek" (eigen tekening van een geodriehoek, geen foto).
-Methode: lange zijde op de lijn, lat tegen een korte zijde, geodriehoek langs de lat schuiven tot de lange zijde
-door het punt gaat, dan de lijn tekenen. Komt in cursus-krachten-beweging.html bij samenstellen (vóór de denkstappen)
+Methode: punt van de geodriehoek naar de lijn, een evenwijdig lijntje op de lijn, schuiven tot de lange zijde door het punt
+gaat, dan langs de lange zijde tekenen. Afbeelding: ARISTO Geo Dreieck 1550 (Wikimedia Commons, publiek domein). Komt in cursus-krachten-beweging.html bij samenstellen (vóór de denkstappen)
 en bij ontbinden (na "Zo ontbind je een kracht"), plus een korte verwijzing bij de eerste tekenoefening van elk.
 Idempotent (markers <!--geo:...-->). Draai vóór lettertype.py."""
 import math, os, re
@@ -46,40 +46,48 @@ def lat(x, y, lengte=270):
     return o + '</g>'
 
 
+GEO_PNG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'geodriehoek_aristo.png')
+# ARISTO Geo Dreieck 1550 (Gargan, Wikimedia Commons, publiek domein): 500 x 254 px, lange zijde op y = 3,
+# evenwijdige lijntjes om de 0,5 cm (1 cm = 30,7 px): 1 cm op y = 34, 2 cm op y = 64, 3 cm op y = 95.
+BRON = 'Geodriehoek: ARISTO Geo Dreieck 1550, tekening van Gargan, Wikimedia Commons, publiek domein.'
+
+
 def figuur(ontbinden=False):
-    W, H = 930, 300
-    O = (70, 250); kop2 = (130, 146)
+    import base64
+    b64 = base64.b64encode(open(GEO_PNG, 'rb').read()).decode()
+    W, H = 920, 300
+    k = 0.84                                   # schaal van de geodriehoek
+    y1 = 150                                   # hoogte van F1 (of de gegeven richting)
+    d = (95 - 3) * k                           # lijntje "3" ligt op F1: afstand van de lange zijde tot F1
+    yk = y1 - d                                # hoogte van de kop van F2 (= lange zijde)
+    O = (70, y1); kop2 = (O[0] + d / math.tan(math.radians(52)), yk)
     naam1, naam2 = ('richting 1', 'F') if ontbinden else ('F₁', 'F₂')
     kl2 = ROOD if ontbinden else GROEN
-    titels = ['1  Lange zijde op de lijn', '2  Lat tegen, geodriehoek schuiven', '3  De evenwijdige lijn tekenen']
+    titels = ['1  Lijntje op ' + naam1 + ', lange zijde door de kop van ' + naam2, '2  Teken de hulplijn langs de lange zijde']
     o = f'<rect width="{W}" height="{H}" fill="#fff"/>'
-    for n in range(3):
-        x0 = n * 310
-        g = f'<g transform="translate({x0} 0)">'
-        g += f'<text x="14" y="24" font-size="15" font-weight="800" fill="{INK}">{titels[n]}</text>'
-        if n == 0:
-            g += geo(20, O[1])
-        elif n == 1:
-            g += geo(20, O[1], schim=True) + lat(20 - 40, O[1] + 40) + geo(124, kop2[1])
-        else:
-            g += geo(124, kop2[1], op=.35)
-        # de lijn waarmee je evenwijdig tekent en het punt waardoor de nieuwe lijn moet gaan
+    for n in range(2):
+        x0 = n * 470
+        g = f'<g transform="translate({x0} 0)"><text x="10" y="24" font-size="15" font-weight="800" fill="{INK}">{titels[n]}</text>'
         if ontbinden:
-            g += f'<path d="M{O[0] - 40},{O[1]} H{O[0] + 220}" stroke="{GRIJS}" stroke-width="1.8" stroke-dasharray="7 5"/>'
+            g += f'<path d="M{O[0] - 40},{O[1]} H{O[0] + 330}" stroke="{GRIJS}" stroke-width="1.8" stroke-dasharray="7 5"/>'
         else:
-            g += pijl(O[0], O[1], O[0] + 160, O[1], BLAUW)
-        g += pijl(O[0], O[1], kop2[0], kop2[1], kl2)
-        g += f'<circle cx="{O[0]}" cy="{O[1]}" r="3.5" fill="{INK}"/><circle cx="{kop2[0]}" cy="{kop2[1]}" r="4.5" fill="none" stroke="{INK}" stroke-width="1.6"/>'
-        g += f'<text x="{O[0] + 120}" y="{O[1] + 22}" font-size="14" font-weight="700" fill="{GRIJS if ontbinden else BLAUW}" font-style="italic">{naam1}</text>'
-        g += f'<text x="{kop2[0] - 40}" y="{kop2[1] + 50}" text-anchor="end" font-size="14" font-weight="700" fill="{kl2}" font-style="italic">{naam2}</text>'
-        if n == 1:
-            g += f'<path d="M150,214 L196,168" stroke="{INK}" stroke-width="1.6" stroke-dasharray="4 3"/>' + pijl(180, 184, 198, 166, INK, 1.8)
-        elif n == 2:
-            g += f'<path d="M{kop2[0] - 20},{kop2[1]} H300" stroke="{INK}" stroke-width="2" stroke-dasharray="8 5"/>'
-            g += f'<text x="300" y="{kop2[1] - 10}" text-anchor="end" font-size="13" fill="{INK}">evenwijdig met {naam1}</text>'
+            g += pijl(O[0], O[1], O[0] + 270, O[1], BLAUW, 2.6)
+        g += pijl(O[0], O[1], kop2[0], kop2[1], kl2, 2.6)
+        g += f'<circle cx="{O[0]}" cy="{O[1]}" r="3.5" fill="{INK}"/><circle cx="{kop2[0]:.1f}" cy="{kop2[1]:.1f}" r="5" fill="none" stroke="{INK}" stroke-width="1.8"/>'
+        g += f'<text x="{O[0] + 270}" y="{O[1] + 24}" text-anchor="end" font-size="15" font-weight="700" fill="{GRIJS if ontbinden else BLAUW}" font-style="italic">{naam1}</text>'
+        g += f'<text x="{kop2[0] - 30:.1f}" y="{kop2[1] + 40:.1f}" text-anchor="end" font-size="15" font-weight="700" fill="{kl2}" font-style="italic">{naam2}</text>'
+        xg = 30                                     # linkerhoek van de lange zijde
+        if n == 0:
+            g += f'<image href="data:image/png;base64,{b64}" x="{xg}" y="{yk - 3 * k:.1f}" width="{500 * k:.1f}" height="{254 * k:.1f}"/>'
+            g += (f'<text x="{xg}" y="{yk - 12:.1f}" font-size="13" font-weight="700" fill="{ROOD}">lange zijde door de kop van {naam2}</text>'
+                  f'<text x="{xg + 500 * k - 56:.1f}" y="{y1 - 6:.1f}" font-size="13" font-weight="700" fill="{ROOD}">lijntje 3</text>'
+                  f'<text x="{xg + 500 * k - 56:.1f}" y="{y1 + 34:.1f}" font-size="13" font-weight="700" fill="{ROOD}">op {naam1}</text>')
+        else:
+            g += f'<path d="M{kop2[0] - 30:.1f},{yk:.1f} H{O[0] + 330}" stroke="{INK}" stroke-width="2" stroke-dasharray="9 6"/>'
+            g += f'<text x="{O[0] + 330}" y="{yk - 10:.1f}" text-anchor="end" font-size="14" fill="{INK}">hulplijn, evenwijdig met {naam1}</text>'
         o += g + '</g>'
     return (f'<svg viewBox="0 0 {W} {H}" style="width:100%;max-width:760px;height:auto" xmlns="http://www.w3.org/2000/svg" '
-            f'font-family="Atkinson Hyperlegible,Verdana,sans-serif" role="img" aria-label="een evenwijdige lijn tekenen met een geodriehoek en een lat">{o}</svg>')
+            f'font-family="Atkinson Hyperlegible,Verdana,sans-serif" role="img" aria-label="een evenwijdige lijn tekenen met een geodriehoek">{o}</svg>')
 
 
 def kader(ontbinden):
@@ -87,14 +95,14 @@ def kader(ontbinden):
     slot = ('Doe hetzelfde voor de andere richting. De componenten gaan van het aangrijpingspunt tot de snijpunten.' if ontbinden
             else 'Doe daarna hetzelfde door de kop van F₁, evenwijdig met F₂. De diagonaal van het parallellogram is F<sub>r</sub>.')
     return (f'<div class="kader"><div class="kop">Stappenplan · Een evenwijdige lijn tekenen met je geodriehoek</div>'
-            f'<ol><li>Leg de <b>lange zijde</b> van je geodriehoek op {lijn}.</li>'
-            f'<li>Leg je <b>lat</b> tegen een <b>korte zijde</b>. Hou de lat stil. Schuif de geodriehoek langs de lat tot de lange zijde door {punt} gaat.</li>'
-            f'<li>Teken langs de lange zijde de hulplijn door {punt}. Die lijn is <b>evenwijdig</b> met {lijn}.</li></ol>'
-            f'<p>{slot}</p></div>'
-            f'<figure class="figuur vol">{figuur(ontbinden)}<figcaption>Zo teken je met je geodriehoek en je lat een evenwijdige lijn door een punt.</figcaption></figure>')
+            f'<ol><li>Leg je geodriehoek met de <b>punt naar {lijn} toe</b>. Leg één van de <b>evenwijdige lijntjes</b> (1, 2 of 3 cm van de rand) precies op {lijn}.</li>'
+            f'<li><b>Schuif</b> de geodriehoek: het lijntje blijft op {lijn} liggen. Stop als de <b>lange zijde</b> door {punt} gaat. Past het niet? Kies een ander lijntje.</li>'
+            f'<li>Teken langs de lange zijde de <b>hulplijn</b> door {punt}. Die lijn is <b>evenwijdig</b> met {lijn}.</li></ol>'
+            f'<p>{slot}</p><p style="font-size:.9em">Ligt {punt} verder dan 3 cm? Teken dan eerst een hulplijn op 3 cm en doe hetzelfde nog eens vanaf die hulplijn.</p></div>'
+            f'<figure class="figuur vol">{figuur(ontbinden)}<figcaption>Zo teken je met je geodriehoek een evenwijdige lijn door een punt. <small>{BRON}</small></figcaption></figure>')
 
 
-TIP = ('<p class="geotip" style="font-size:.93em;color:#475569;margin:6px 0">📐 <i>Evenwijdige hulplijnen teken je met je geodriehoek en je lat: '
+TIP = ('<p class="geotip" style="font-size:.93em;color:#475569;margin:6px 0">📐 <i>Evenwijdige hulplijnen teken je met je geodriehoek: '
        'zie het stappenplan bij {waar}.</i></p>')
 
 
