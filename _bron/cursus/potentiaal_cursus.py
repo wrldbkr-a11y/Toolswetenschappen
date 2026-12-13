@@ -64,8 +64,7 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 <li>verwoorden wat een equipotentiaaloppervlak is en het in een homogeen veld tekenen;</li>
 <li>de definitie van spanning (potentiaalverschil) noteren;</li>
 <li>het verband uitleggen tussen potentiaalverschil en de verandering van potentiële en kinetische energie van een positieve en een negatieve lading in een homogeen veld;</li>
-<li>verwoorden wat de eenheid elektronvolt (eV) betekent.</li></ul>
-<p>Leerboek p. 47–60.</p>'''
+<li>verwoorden wat de eenheid elektronvolt (eV) betekent.</li></ul>'''
 
 voorkennis = '''<ul class="doelen">
 <li>Potentiële gravitationele energie: <i>E</i><sub>pot</sub> = <i>m</i>·<i>g</i>·<i>h</i>; kinetische energie: <i>E</i><sub>kin</sub> = ½·<i>m</i>·<i>v</i>².</li>

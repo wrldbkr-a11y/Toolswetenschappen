@@ -20,6 +20,9 @@ JAAR = {
     'fysica-5wet': ['ladingen.html', 'elektrostatica.html', 'krachten-op-ladingen.html', 'elektrisch-veld.html', 'potentiaal.html',
                     'schakelingen.html', 'elektromagnetisme.html', 'kernfysica.html'],
     'fysica-3aso': ['rekenen-fysica-3aso.html', 'krachten-3aso.html', 'krachten-beweging-3aso.html', 'snelheid-3aso.html'],
+    'biologie-3aso': ['biologie-klieren.html', 'biologie-zenuwstelsel.html'],
+    'chemie-3aso': ['chemie-stoffen.html', 'chemie-mengsels.html', 'chemie-scheidingstechnieken.html', 'chemie-atoommodellen.html',
+                    'chemie-atoombouw.html', 'chemie-pse.html', 'chemie-ionvorming.html', 'chemie-samenstelling.html', 'chemie-reactie.html'],
 }
 # welke cursuspagina's bij een tool horen
 TOOLPAG = {
@@ -37,7 +40,23 @@ TOOLPAG = {
     'kernfysica.html': ['cursus-atoommodel', 'cursus-kernverval', 'cursus-radioactiviteit'],
     'rekenen-fysica-3aso.html': ['cursus-krachten-3aso'], 'krachten-3aso.html': ['cursus-krachten-3aso'],
     'krachten-beweging-3aso.html': ['cursus-krachten-3aso'], 'snelheid-3aso.html': ['cursus-snelheid-3aso'],
+    'biologie-klieren.html': ['cursus-klieren'], 'biologie-zenuwstelsel.html': ['cursus-zenuwstelsel', 'cursus-coordinatie'],
+    'chemie-stoffen.html': ['cursus-chemie-wetenschap'], 'chemie-mengsels.html': ['cursus-chemie-mengsels'],
+    'chemie-scheidingstechnieken.html': ['cursus-chemie-scheidingstechnieken'], 'chemie-atoommodellen.html': ['cursus-chemie-atomen-elementen'],
+    'chemie-atoombouw.html': ['cursus-chemie-atoombouw'], 'chemie-pse.html': ['cursus-chemie-pse'], 'chemie-ionvorming.html': ['cursus-chemie-ionvorming'],
+    'chemie-samenstelling.html': ['cursus-chemie-samenstelling', 'cursus-chemie-bindingen'],
+    'chemie-reactie.html': ['cursus-chemie-reactiewetten', 'cursus-chemie-energie'],
 }
+# lesdoellijsten: ul.doelen (fysica) of de lijst in div.doel (biologie en chemie)
+UL = r'(<ul class="doelen"[^>]*>|<div class="doel"><span class="eyebrow">[^<]*</span>\s*<ul[^>]*>)(.*?)(</ul>)'
+
+
+def zonder_paginas(s):
+    """Geen verwijzingen naar het handboek: '· p. 19' in een label, '<small>p. 19</small>' in een tab, '(p. 11)'."""
+    s = re.sub(r'\s*·\s*p\.\s*\d+(?:–\d+)?(?:\s*en\s*\d+)?(?=</span>)', '', s)
+    s = re.sub(r'<small>([^<]*?)\s*p\.\s*\d+(?:–\d+)?(?:\s*en\s*\d+)?</small>', lambda m: f'<small>{m.group(1)}</small>' if m.group(1).strip() else '', s)
+    s = re.sub(r'\s*\(p\.\s*\d+(?:–\d+)?\)', '', s)
+    return s
 # handmatige correcties waar de automatische koppeling niet goed kiest: tool → {paragraafnummer (0, 1, …): [stukjes tekst van cursuslesdoelen]}
 OVERRIDE = {
     'krachten-beweging.html': {0: ['wat traagheid is'], 1: ['uit de resulterende kracht afleiden']},
@@ -46,6 +65,8 @@ OVERRIDE = {
     'kernfysica.html': {1: ['ontstaansgeschiedenis', 'foto-elektrisch', 'model van Bohr', 'ook golven', 'wat kwantumfysica', 'standaardmodel', 'Lemaître', 'relativiteitstheorie'],
                         3: ['massadefect', 'met een grafiek uitleggen dat kernen'], 10: ['natuurlijke en kunstmatige', 'bestraling en besmetting'],
                         11: ['geabsorbeerde', 'beschermt'], 12: ['datering'], 13: ['kernfusie', 'rustenergie daalt'], 14: ['STEM']},
+    'chemie-mengsels.html': {0: ['zuivere stof, bestanddeel', 'homogeen of heterogeen'], 1: ['aggregatietoestand']},
+    'chemie-stoffen.html': {0: ['bestudeerd', 'fysisch en een chemisch'], 1: ['gevarensymbolen', 'H-zinnen', 'verantwoorde']},
 }
 STOP = set('ik kan je de het een en van in op te voor met aan dat die dit is zijn wordt bij als of om tot uit naar door over ook hoe wat '
            'welke waarom wanneer deze weer geef noteer leg uitleggen noteren kunnen tekening tekenen gebruik formule '
@@ -104,7 +125,7 @@ def main(droog=False):
             s = open(os.path.join(ROOT, t), encoding='utf-8').read()
             kand = [i for i in range(len(cd)) if cd[i][0] in TOOLPAG[t]]
             groepen = []; scores = []
-            for m in re.finditer(r'(<ul class="doelen"[^>]*>)(.*?)(</ul>)', s, re.S):
+            for m in re.finditer(UL, s, re.S):
                 lis = re.findall(r'<li>(.*?)</li>', m.group(2), re.S)
                 idx = []; sc_l = []
                 for li in lis:
@@ -146,7 +167,9 @@ def main(droog=False):
             vorige = [j for j in range(i - 1, -1, -1) if cd[j][0] == p and j in eigenaar]
             volgende = [j for j in range(i + 1, len(cd)) if cd[j][0] == p and j in eigenaar]
             ref = vorige[0] if vorige else (volgende[0] if volgende else None)
-            if ref is None: rapport.append(f'{cid}: geen tool voor {tekst(c)[:80]} ({p})'); continue
+            if ref is None:
+                if any(p in TOOLPAG[t] for t in tools): rapport.append(f'{cid}: geen tool voor {tekst(c)[:80]} ({p})')
+                continue
             t, g = eigenaar[ref]
             G[t][g].append(i); eigenaar[i] = (t, g)
         # 3. schrijven
@@ -157,9 +180,9 @@ def main(droog=False):
             def vervang(m):
                 idx = next(it)
                 if not idx: rapport.append(f'{t}: lege paragraaf, oude lesdoelen blijven'); return m.group(0)
-                idx = sorted(set(idx))
-                return m.group(1) + ''.join(f'<li>{zin(cd[i][1])}</li>' for i in idx) + m.group(3)
-            s2 = re.sub(r'(<ul class="doelen"[^>]*>)(.*?)(</ul>)', vervang, s, flags=re.S)
+                idx = sorted(set(idx), key=lambda i: (TOOLPAG[t].index(cd[i][0]) if cd[i][0] in TOOLPAG[t] else 99, i))
+                return zonder_paginas(m.group(1)) + ''.join(f'<li>{zin(cd[i][1])}</li>' for i in idx) + m.group(3)
+            s2 = zonder_paginas(re.sub(UL, vervang, s, flags=re.S))
             if s2 != s and not droog: open(pad, 'w', encoding='utf-8').write(s2)
             rapport.append(f'{t}: {sum(len(set(g)) for g in G[t])} lesdoelen in {len(G[t])} paragrafen')
     print('\n'.join(rapport))

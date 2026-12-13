@@ -197,8 +197,7 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 <li>het begrip polarisatie uitleggen met een tekening;</li>
 <li>de bewegingen van ladingen bij laden door wrijving, contact en influentie illustreren met een tekening;</li>
 <li>het principe van een fotokopieertoestel uitleggen met de correcte terminologie;</li>
-<li>met de correcte terminologie uitleggen hoe swifferstofdoekjes werken.</li></ul>
-<p>Leerboek p. 13–26. Oefeningen in het leerboek: 1, 6, 7, 8, 9, 10 (p. 25–26).</p>'''
+<li>met de correcte terminologie uitleggen hoe swifferstofdoekjes werken.</li></ul>'''
 
 voorkennis = '''<p>Voor dit hoofdstuk heb je deze leerstof uit vorige jaren nodig.</p>
 <ul class="doelen">
@@ -313,7 +312,7 @@ d12 = f'''<h3>1.2.1 Laden door wrijving en door contact</h3>
   ('Waarom netto aantrekking?', 'De positieve kant ligt dichter bij het doekje dan de negatieve kant; de aantrekking is dus groter dan de afstoting.')],
   'De leerling heeft geen gelijk. Ook neutrale deeltjes worden aangetrokken, door polarisatie.')}'''
 
-oefs = f'''<p>Maak deze oefeningen op papier. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben. Maak ook de oefeningen 1, 6, 7, 8, 9 en 10 in het leerboek (p. 25–26).</p>
+oefs = f'''<p>Maak deze oefeningen op papier. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben..</p>
 <p><button class="knop licht" data-print="oef">Oefeningen afdrukken</button></p>
 {oef('opl_1', 1, 'Elementaire lading', 'Een voorwerp heeft 5,0 · 10¹¹ elektronen te weinig.<ol class="deelvragen" type="a"><li>Is het voorwerp positief of negatief geladen?</li><li>Bereken de lading in C en in nC.</li></ol>', [
   ('a', 'Elektronentekort: positief geladen.'), ('b', '<i>Q</i> = <i>n</i> · <i>e</i> = 5,0 · 10¹¹ · 1,602 · 10⁻¹⁹ C = 8,0 · 10⁻⁸ C = 80 nC')], '<i>Q</i> = +8,0 · 10⁻⁸ C = +80 nC')}

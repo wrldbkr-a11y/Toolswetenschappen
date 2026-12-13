@@ -66,8 +66,7 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 <li>de richting, de zin en de grootte bepalen van de coulombkracht die twee ladingen op elkaar uitoefenen, en de formule van de coulombkracht omvormen om andere grootheden te berekenen;</li>
 <li>redeneervragen over de coulombkracht tussen twee ladingen oplossen;</li>
 <li>de richting, de zin en de grootte bepalen van de coulombkracht die meerdere ladingen op één lijn op elkaar uitoefenen, en de formule omvormen;</li>
-<li>in een geometrie van drie ladingen die niet op één lijn liggen, de resulterende coulombkracht op één welbepaalde lading tekenen (eenvoudige opgaven).</li></ul>
-<p>Leerboek p. 27–32. Oefeningen in het leerboek: 1 tot en met 11 (p. 31–32).</p>'''
+<li>in een geometrie van drie ladingen die niet op één lijn liggen, de resulterende coulombkracht op één welbepaalde lading tekenen (eenvoudige opgaven).</li></ul>'''
 
 voorkennis = '''<ul class="doelen">
 <li>Gelijke ladingen stoten elkaar af, tegengestelde ladingen trekken elkaar aan (hoofdstuk 1).</li>
@@ -114,7 +113,7 @@ d22 = f'''<h3>2.2.1 Ladingen op één lijn</h3>
 {denk('denk_2', 'In figuur 2.3 vervang je Q₃ door een positieve lading van +2,0 μC. Wordt de resulterende kracht op Q₂ groter of kleiner? Verandert de zin?', [
   ('F₁₂', 'Verandert niet: 3,6 N naar rechts.'), ('F₃₂', 'Q₃ stoot Q₂ nu af: 0,45 N naar links.'), ('Samen', '3,6 N − 0,45 N = 3,1 N, nog altijd naar rechts.')], 'De resulterende kracht wordt kleiner (3,1 N), de zin blijft naar rechts.')}'''
 
-oefs = f'''<p>Maak deze oefeningen op papier. Gebruik: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Teken bij elke opgave eerst de krachten, vertrekkend op de lading waarop ze werken. Maak ook de oefeningen 1 tot en met 11 in het leerboek (p. 31–32).</p>
+oefs = f'''<p>Maak deze oefeningen op papier. Gebruik: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Teken bij elke opgave eerst de krachten, vertrekkend op de lading waarop ze werken..</p>
 <p><button class="knop licht" data-print="oef">Oefeningen afdrukken</button></p>
 {oef('opl_1', 1, 'Basis', 'Twee ladingen van +5,0 nC en +8,0 nC liggen 4,0 cm uit elkaar. Bereken de coulombkracht. Is ze aantrekkend of afstotend?', [
   ('Oplossing', '<i>F</i> = 8,99 · 10⁹ N·m²/C² · 5,0 · 10⁻⁹ C · 8,0 · 10⁻⁹ C / (0,040 m)² = 2,248 · 10⁻⁴ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,248 · 10⁻⁴ N ≈ 2,2 · 10⁻⁴ N'), ('Zin', 'Gelijke ladingen: afstotend.')], '<i>F</i> = 2,2 · 10⁻⁴ N, afstotend')}

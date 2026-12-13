@@ -151,8 +151,7 @@ lesdoelen = '''<p>De lesdoelen volgen het leerstofoverzicht. Na dit hoofdstuk ka
 <li>de veldlijnen rond één of meerdere puntladingen, rond een bolvormige geleider en in een homogeen veld tekenen en berekenen;</li>
 <li>de grafieken van de grootte van het elektrisch veld bij een radiaal en een homogeen veld tekenen;</li>
 <li>het gedrag van geleiders en isolatoren in een elektrisch veld verklaren (kooi van Faraday);</li>
-<li>twee voorbeelden van de kooi van Faraday noteren en hun functie uitleggen.</li></ul>
-<p>Leerboek p. 35–46. Oefeningen in het leerboek: 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 17, 19, 20 (p. 44–46).</p>'''
+<li>twee voorbeelden van de kooi van Faraday noteren en hun functie uitleggen.</li></ul>'''
 
 voorkennis = '''<ul class="doelen">
 <li>De wet van Coulomb: <i>F</i> = <i>k</i> · |<i>Q</i>₁| · |<i>Q</i>₂| / <i>r</i>² (hoofdstuk 2).</li>
@@ -215,7 +214,7 @@ d32 = f'''<h3>3.2.1 Elektrische veldlijnen</h3>
 {denk('denk_2', 'Waarom is het gevaarlijk om tijdens een onweer op het grasveld van het Jubelpark te staan, maar veilig om in een auto te zitten?', [
   ('Grasveld', 'Je bent het hoogste punt in de buurt en je lichaam geleidt: de bliksem kan via jou naar de aarde gaan.'), ('Auto', 'Het metalen koetswerk is een kooi van Faraday: de lading loopt over de buitenkant naar de aarde.'), ('Binnenin', 'Het veld in de auto is nul; er gaat geen stroom door je lichaam.')], 'In de auto ben je beschermd door de kooi van Faraday.')}'''
 
-oefs = f'''<p>Maak deze oefeningen op papier. Teken telkens eerst het veld en de kracht, vertrekkend in het punt of op de lading. Maak ook de oefeningen 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 17, 19 en 20 in het leerboek (p. 44–46).</p>
+oefs = f'''<p>Maak deze oefeningen op papier. Teken telkens eerst het veld en de kracht, vertrekkend in het punt of op de lading..</p>
 <p><button class="knop licht" data-print="oef">Oefeningen afdrukken</button></p>
 {oef('opl_1', 1, 'Veldsterkte meten', 'Een proeflading van +4,0 nC ondervindt in punt P een kracht van 2,0 · 10⁻⁴ N naar rechts.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte in P.</li><li>Welke kracht ondervindt een elektron in P?</li></ol>', [
   ('a', '<i>E</i> = <i>F</i> / <i>Q</i><sub>p</sub> = 2,0 · 10⁻⁴ N / 4,0 · 10⁻⁹ C = 5,0 · 10⁴ N/C, naar rechts'), ('b', '<i>F</i> = |<i>Q</i>| · <i>E</i> = 1,602 · 10⁻¹⁹ C · 5,0 · 10⁴ N/C = 8,01 · 10⁻¹⁵ N, naar links'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8,01 · 10⁻¹⁵ N ≈ 8,0 · 10⁻¹⁵ N')], '<i>E</i> = 5,0 · 10⁴ N/C naar rechts')}
