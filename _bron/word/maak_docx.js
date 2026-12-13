@@ -281,6 +281,11 @@ function blokken(items, ctx) {
 }
 
 const kids = [];
+if (J && META.voorblad && fs.existsSync(META.voorblad)) {
+  kids.push({ __voorblad: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(META.voorblad), transformation: { width: 794, height: 1123 },
+    floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 }, verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 }, wrap: { type: TextWrappingType.NONE }, behindDocument: true },
+    altText: { title: 'voorblad', description: 'Voorblad van de cursus ' + META.titel, name: 'voorblad' } })] })] });
+}
 if (J) {
   const KL = J.kleur.replace('#', ''), geen0 = { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' }, rl = { top: geen0, bottom: geen0, left: geen0, right: geen0 };
   kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, borders: rl,
@@ -539,6 +544,11 @@ function secties() {
   const uit = []; let huidig = []; let kopNu = META.maker + ' · ' + META.titel;
   const kopT = () => ({ default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: RUSTIG ? kopNu.replace(META.maker + ' · ', '') : kopNu, font: SANS, size: 16, color: '9AA5B0' })] })] }) });
   for (const k of kids) {
+    if (k && k.__voorblad) {   // voorblad: afbeelding over het hele blad, zonder kop- of voettekst
+      const leeg = { default: new Header({ children: [new Paragraph('')] }) }, leegV = { default: new Footer({ children: [new Paragraph('')] }) };
+      uit.push({ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 0, bottom: 0, left: 0, right: 0, header: 0, footer: 0 } } }, headers: leeg, footers: leegV, children: k.__voorblad });
+      continue;
+    }
     if (k && k.__sectie) {
       if (huidig.length) uit.push({ properties: staand, headers: kopT(), footers: voet(), children: huidig });
       kopNu = k.__sectie.kop; huidig = []; continue;

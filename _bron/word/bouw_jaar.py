@@ -48,7 +48,7 @@ def bouw(o):
     sub = ' · '.join(f'{t["nr"]} {t["titel"]}' for t in th)
     for edi in ((True,) if os.environ.get('ALLEEN_EDI') else (False, True)):
         naam = f'Cursus_{vak}_{kort}_volledig_jaar{"_leerkracht" if edi else ""}.docx'
-        meta = dict(boven=f'{vak.upper()} {kort}' + (' · LEERKRACHT' if edi else ''), titel=vak, sub=sub, maker=maker, jaar=jf, geenBijlage=True,
+        meta = dict(voorblad=f'{BD}voorblad_{o["id"]}.png', boven=f'{vak.upper()} {kort}' + (' · LEERKRACHT' if edi else ''), titel=vak, sub=sub, maker=maker, jaar=jf, geenBijlage=True,
                     **({'pse': [BD + 'pse_kleur.png', BD + 'pse_leeg.png']} if o['id'] == 'chemie-3aso' else {}),
                     intro=INTRO if not edi else 'Leerkrachtenversie: per deel staan wisbordvragen met het antwoord en de typische fout.')
         env = dict(os.environ, **({'EDI': '1'} if edi else {}))

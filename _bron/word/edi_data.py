@@ -36,14 +36,16 @@ def hoofdstuk(h):
         t = re.search(r'<h2[^>]*>(.*?)</h2>', b, re.S)
         titel = tx(re.sub(r'<span class="nr">.*?</span>', '', t.group(1))) if t else ''
         check = None
-        m = re.search(r'<h4>Einde</h4>\s*<ol>\s*<li>(.*?)</li>', b, re.S) or re.search(r'<h4>Tijdens[^<]*</h4>\s*<ol>\s*<li>(.*?)</li>', b, re.S)
-        if m:
-            li = m.group(1)
-            g = lambda c: (lambda mm: tx(mm.group(1)) if mm else '')(re.search(r'<span class="' + c + r'">(.*?)</span>', li, re.S))
-            check = dict(vraag=g('wb'), antw=g('antw').lstrip('→ ').strip(), fout=g('fout').strip('() ').replace('fout:', '').strip())
-            if not check['fout']:
-                f = re.search(r'<span class="fout">(.*?)</span>', b, re.S)
-                if f: check['fout'] = tx(f.group(1)).strip('() ').replace('fout:', '').strip()
+        lis = []
+        for kop in ('Einde', 'Tijdens', 'Start'):
+            m = re.search(r'<h4>' + kop + r'[^<]*</h4>\s*<ol>(.*?)</ol>', b, re.S)
+            if m: lis += re.findall(r'<li>(.*?)</li>', m.group(1), re.S)
+        def g(li, c):
+            mm = re.search(r'<span class="' + c + r'">(.*?)</span>', li, re.S)
+            return tx(mm.group(1)) if mm else ''
+        if lis:
+            li = next((x for x in lis if 'class="fout"' in x), lis[0])
+            check = dict(vraag=g(li, 'wb'), antw=g(li, 'antw').lstrip('→ ').strip(), fout=g(li, 'fout').strip('() ').replace('fout:', '').strip())
         lo = re.search(r'<b[^>]*>Let op\.</b>(.*?)</div>', b, re.S)
         lw = re.search(r'<div class="kop">Leefwereld · (.*?)</div><p><b>(.*?)</b>', b, re.S)
         delen.append(dict(titel=titel, check=check, letop=tx(lo.group(1)) if lo else '',
