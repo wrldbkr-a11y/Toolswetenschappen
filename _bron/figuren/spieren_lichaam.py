@@ -24,7 +24,10 @@ def lijn(p):
     return d
 
 
-def sp(p, cx, k): return [(cx + k * x, y) for x, y in p]
+S = 0.8   # breedte van het lichaam (1 = breed, 0.8 = slanker)
+
+
+def sp(p, cx, k): return [(cx + k * S * x, y) for x, y in p]
 
 
 # ---------- huid (halve vormen, rechterhelft vanuit de kijker; x = afstand tot de middellijn) ----------
@@ -81,7 +84,7 @@ def achterhoofd(cx):
 
 
 def vingers(cx, k):
-    x = lambda dx: cx + k * dx
+    x = lambda dx: cx + k * S * dx
     return ''.join(f'<path d="M{x(108 + 5 * i)},{412 + (i % 2) * 3} L{x(108 + 5 * i)},{428 - abs(i - 1.5) * 2}" stroke="{HUIDR}" stroke-width="1" fill="none"/>' for i in range(4))
 
 
@@ -131,11 +134,11 @@ def achterkant(cx):
                    [[(10, 330), (40, 320), (66, 340)], [(10, 352), (40, 344), (66, 356)]]))      # bilspier
     o.append(spier([(12, 380), (44, 376), (68, 370), (70, 404), (62, 452), (52, 474), (36, 474), (22, 446), (12, 410)], cx,
                    [[(28, 382), (34, 430), (40, 470)], [(52, 378), (58, 430), (50, 470)]]))      # hamstrings
-    o.append(f'<path d="M{cx-41},382 C{cx-42},420 {cx-44},450 {cx-44},472 M{cx+41},382 C{cx+42},420 {cx+44},450 {cx+44},472" stroke="{LIJN}" stroke-width="1" fill="none"/>')
+    o.append(f'<path d="M{cx-41*S},382 C{cx-42*S},420 {cx-44*S},450 {cx-44*S},472 M{cx+41*S},382 C{cx+42*S},420 {cx+44*S},450 {cx+44*S},472" stroke="{LIJN}" stroke-width="1" fill="none"/>')
     o.append(spier([(23, 500), (42, 492), (61, 502), (64, 540), (56, 574), (44, 584), (32, 574), (23, 540)], cx,
                    [[(32, 500), (34, 540), (40, 578)], [(52, 500), (56, 540), (48, 578)]]))      # kuitspier
     o.append(pees([(39, 580), (49, 580), (48, 616), (40, 616)], cx))                                # achillespees
-    o.append(f'<path d="M{cx},262 L{cx-16},316 L{cx},330 L{cx+16},316 Z" fill="#f4efe6" stroke="#c9b9a2" stroke-width="1"/>')  # peesplaat onderrug
+    o.append(f'<path d="M{cx},262 L{cx-16*S},316 L{cx},330 L{cx+16*S},316 Z" fill="#f4efe6" stroke="#c9b9a2" stroke-width="1"/>')  # peesplaat onderrug
     o.append(''.join(f'<ellipse cx="{cx}" cy="{y}" rx="3" ry="2.4" fill="#f4efe6" stroke="#c9b9a2" stroke-width=".8"/>' for y in range(126, 250, 12)))  # ruggenwervels
     o.append(vingers(cx, -1) + vingers(cx, 1))
     return ''.join(o)
