@@ -323,7 +323,8 @@ if (J) {
     ['Ken dit', 'De leerstof die je moet kennen: definities, regels en formules.'],
     ['Uitgewerkt voorbeeld', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
     ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
-    ['Voorbeeld', 'De leerstof in het dagelijks leven.'],
+    ['Voorbeeld', 'Een opgave of toepassing, volledig uitgewerkt.'],
+    ['Leefwereld', 'Een situatie uit je eigen leven, als vraag. Denk eerst zelf na. Daaronder staat wat erachter zit. Zo’n vraag kan ook op de toets komen.'],
     ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken.'],
     ['Denkvraag', 'Denk eerst zelf na. De redenering vind je online, na de les.']]));
   kids.push(kopZW('Aan het einde van elk hoofdstuk'));

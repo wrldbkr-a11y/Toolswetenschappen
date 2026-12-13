@@ -14,7 +14,7 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
  ['<b>Het idee</b>', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'], ['<b>Kijk en denk</b>', 'Een vraag bij een figuur. Kijk goed en antwoord in een zin. Gebruik het zinsbegin.'],
  ['<b>Ken dit</b>', 'De leerstof die je moet kennen: definities, regels en formules.'], ['<b>Uitgewerkt voorbeeld</b>', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
- ['<b>Let op</b>', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'], ['<b>Voorbeeld</b>', 'De leerstof in het dagelijks leven.'],
+ ['<b>Let op</b>', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'], ['<b>Voorbeeld</b>', 'Een opgave of toepassing, volledig uitgewerkt.'], ['<b>Leefwereld</b>', 'Een situatie uit je eigen leven, als vraag. Denk eerst zelf na. Daaronder staat wat erachter zit. Zo’n vraag kan ook op de toets komen.'],
  ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na. De redenering vind je online, na de les.']])}
 <h2>Aan het einde van elk hoofdstuk</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
