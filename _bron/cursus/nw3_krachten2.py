@@ -337,13 +337,13 @@ oefs = re.sub(r'<div class="oef" data-vrij="opl_\w+">(\s*<div class="titel">)<sp
 
 LD = ('<p>Na dit deel kan je:</p><ul class="doelen">' + ''.join(f'<li>{x}</li>' for x in [
     'meetresultaten weergeven in de SI-eenheid, in wetenschappelijke notatie en met het juiste aantal beduidende cijfers;',
-    'het verschil uitleggen tussen <b>zwaarteveld</b> en <b>zwaartekracht</b>, en F<sub>z</sub> als vector tekenen;',
+    'het verschil uitleggen tussen <b>zwaarteveld</b> en <b>zwaartekracht</b> (ook op andere hemellichamen), en F<sub>z</sub> als vector tekenen;',
     'F<sub>z</sub> = m · g gebruiken en omvormen, en de juiste grafiek herkennen;',
     'het verschil uitleggen tussen <b>massa</b>, <b>gewicht</b> en <b>zwaartekracht</b>, en gewichtloosheid uitleggen;',
     'F<sub>N</sub>, F<sub>z</sub> en F<sub>G</sub> in woorden en als vector onderscheiden;',
     'statische en dynamische wrijving onderscheiden, het verschil tussen rollen en glijden (rolweerstand en schuifwrijving) uitleggen, en ABS en aquaplaning uitleggen;',
     'F<sub>w,s,max</sub> = μ<sub>s</sub> · F<sub>N</sub> gebruiken en omvormen;',
-    'veerkracht tekenen, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']) + '</ul>')
+    'veerkracht tekenen, uitleggen wat een waarde van de veerconstante betekent, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']) + '</ul>')
 VK = '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li>Een kracht is een <b>vector</b>: aangrijpingspunt, richting, zin, grootte (N).</li><li>Een kracht tekenen op schaal.</li><li>Krachten <b>samenstellen</b> en <b>ontbinden</b> (hoofdstuk 2).</li><li>De <b>resulterende kracht</b> en de <b>traagheidswet</b>: F<sub>r</sub> = 0 → rust of ERB.</li><li>Recht evenredig: een rechte door de oorsprong (wiskunde).</li><li>Een formule omvormen.</li></ul>'
 samenv = kader('Samenvatting', '''<p><b>SI</b>: m, kg, s, N. Wetenschappelijke notatie a · 10<sup>n</sup>. Uitkomst afronden op het kleinste aantal BC.</p>
 <p><b>Zwaartekracht</b> F<sub>z</sub> = m · g, in het zwaartepunt, naar het middelpunt van de aarde. <b>Massa</b> (kg) overal gelijk. <b>Gewicht</b> F<sub>G</sub> werkt op de steun; gewichtloos: F<sub>G</sub> = 0. <b>Normaalkracht</b> F<sub>N</sub> werkt op het voorwerp.</p>

@@ -42,7 +42,7 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
      [('Wat zegt de traagheidswet?', 'Is de resulterende kracht 0 N, dan blijft een voorwerp in rust of beweegt het eenparig rechtlijnig verder.'),
       ('Twee krachten van 30 N en 20 N werken in dezelfde richting, maar in tegengestelde zin. Hoe groot is de resulterende kracht?', '30 N − 20 N = 10 N, in de zin van de grootste kracht.'),
       ('Schrijf 0,0035 m in wetenschappelijke notatie.', '3,5 · 10<sup>−3</sup> m.')],
-     ['het verschil uitleggen tussen <b>zwaarteveld</b> en <b>zwaartekracht</b>, en F<sub>z</sub> als vector tekenen;',
+     ['het verschil uitleggen tussen <b>zwaarteveld</b> en <b>zwaartekracht</b> (ook op andere hemellichamen), en F<sub>z</sub> als vector tekenen;',
       'F<sub>z</sub> = m · g gebruiken en omvormen, en de juiste grafiek herkennen;',
       'het verschil uitleggen tussen <b>massa</b>, <b>gewicht</b> en <b>zwaartekracht</b>, en gewichtloosheid uitleggen;',
       'F<sub>N</sub>, F<sub>z</sub> en F<sub>G</sub> in woorden en als vector onderscheiden.']),
@@ -62,7 +62,7 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
      [('Zet 15 cm om naar m.', '15 cm = 15 · 10<sup>−2</sup> m = 0,15 m.'),
       ('Een blokje van 300 g hangt stil (zwaarteveldsterkte ≈ 10 N/kg). Hoe groot is de zwaartekracht op het blokje?', '300 g = 0,300 kg; F<sub>z</sub> = 0,300 kg · 10 N/kg = 3,0 N.'),
       ('Waarom moet je harder duwen om een kast in beweging te krijgen dan om ze verder te schuiven?', 'De maximale statische wrijvingskracht is groter dan de dynamische wrijvingskracht.')],
-     ['veerkracht tekenen, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']),
+     ['veerkracht tekenen, uitleggen wat een waarde van de veerconstante betekent, F<sub>v</sub> = k · Δl gebruiken en omvormen, grafieken interpreteren en uitleggen wanneer de wet van Hooke geldt.']),
 ],
     'cursus-lading-stroom.html': [
     (1,  # 4NW Thema 4 H1 Elektrische lading
@@ -217,8 +217,8 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
      [('Wat is traagheid?', 'Een voorwerp wil zijn bewegingstoestand behouden: in rust blijven, of even snel rechtdoor verder bewegen.'),
       ('Twee krachten van 30 N trekken in tegengestelde zin aan een doos die stil ligt. Wat doet de doos?', 'Ze blijft stil liggen: de resulterende kracht is 0 N.'),
       ('Zet 450 g om naar kg.', '450 g = 450 · 10<sup>−3</sup> kg = 0,450 kg.')],
-     ['uitleggen dat de <b>zwaartekracht</b> werkt in het <b>zwaarteveld</b> van een hemellichaam, en het verschil tussen beide geven;',
-      'de formule <b>F<sub>z</sub> = m · g</b> gebruiken en omvormen;',
+     ['uitleggen dat de <b>zwaartekracht</b> werkt in het <b>zwaarteveld</b> van een hemellichaam, het verschil tussen beide geven en F<sub>z</sub> als vector tekenen;',
+      'de formule <b>F<sub>z</sub> = m · g</b> gebruiken en omvormen, en het verband tussen zwaartekracht en massa in woorden geven;',
       'het verschil geven tussen <b>massa</b>, <b>zwaartekracht</b>, <b>gewicht</b> en <b>normaalkracht</b>.']),
     (10,  # H5 Veerkracht
      ['F<sub>z</sub> = m · g (hoofdstuk 4).',
@@ -227,7 +227,7 @@ H = {'cursus-zwaartekracht-wrijving-veer.html': [
      [('Een blokje van 200 g hangt stil. De zwaarteveldsterkte is 9,81 N/kg. Hoe groot is de zwaartekracht op het blokje?', 'm = 200 g = 0,200 kg; F<sub>z</sub> = 0,200 kg · 9,81 N/kg = 1,96 N.'),
       ('Wat is het verschil tussen massa en gewicht?', 'Massa (kg) is de hoeveelheid stof en is overal gelijk. Gewicht (N) is de kracht die een voorwerp uitoefent op zijn steun of ophangpunt.'),
       ('Zet 12 cm om naar m.', '12 cm = 12 · 10<sup>−2</sup> m = 0,12 m.')],
-     ['uitleggen wat <b>veerkracht</b> is en de formule <b>F<sub>v</sub> = k · Δl</b> gebruiken en omvormen.']),
+     ['uitleggen wat <b>veerkracht</b> is, het verband tussen veerkracht, veerconstante en uitrekking in woorden geven, en de formule <b>F<sub>v</sub> = k · Δl</b> gebruiken en omvormen.']),
     ],
     'cursus-snelheid-3aso.html': [
     (1,  # H1 Basisbegrippen van een beweging

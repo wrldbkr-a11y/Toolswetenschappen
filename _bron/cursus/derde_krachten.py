@@ -355,7 +355,7 @@ lesdoelen = '''<p>Na dit hoofdstuk kan je:</p><ul class="doelen">
 <li>met een tekening of berekening de <b>resulterende kracht</b> bepalen van krachten met hetzelfde aangrijpingspunt, met dezelfde en/of verschillende richting en zin;</li>
 <li>een kracht <b>ontbinden</b> volgens zijn componenten;</li>
 <li>uitleggen wat <b>traagheid</b> is en de <b>traagheidswet</b> toepassen;</li>
-<li>uit de resulterende kracht afleiden of de snelheid van een voorwerp <b>toeneemt, afneemt, gelijk blijft of van richting verandert</b>.</li></ul>'''
+<li>uit de resulterende kracht afleiden of de snelheid van een voorwerp <b>toeneemt, afneemt, gelijk blijft of van richting verandert</b>, en de snelheidsvector even later tekenen.</li></ul>'''
 
 voorkennis = '<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul><li><b>Grootheden en eenheden</b>: elke grootheid heeft een symbool en een SI-eenheid, bv. massa m in kg, kracht F in N (hoofdstuk Rekenen in de fysica).</li><li>Sneller, trager of even snel bewegen herkennen (dagelijks leven).</li><li>Met een <b>lat</b> lengtes meten en met een <b>geodriehoek</b> hoeken meten en evenwijdige lijnen tekenen.</li><li><b>Stelling van Pythagoras</b> (wiskunde): in een rechthoekige driehoek is c² = a² + b².</li></ul>'
 

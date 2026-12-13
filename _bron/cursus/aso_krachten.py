@@ -34,10 +34,10 @@ lesdoelen = '''<p>Na dit thema kan je:</p><ul class="doelen">
 <li>een kracht voorstellen als <b>vector</b> en krachten <b>tekenen op schaal</b>;</li>
 <li>aantonen hoe de <b>bewegingstoestand</b> van een voorwerp verandert;</li>
 <li>het <b>traagheidsbeginsel</b> uitleggen en de <b>snelheidsvector</b> tekenen;</li>
-<li>uitleggen dat de <b>zwaartekracht</b> werkt in het <b>zwaarteveld</b> van een hemellichaam, en het verschil tussen beide geven;</li>
-<li>de formule <b>F<sub>z</sub> = m · g</b> gebruiken en omvormen;</li>
+<li>uitleggen dat de <b>zwaartekracht</b> werkt in het <b>zwaarteveld</b> van een hemellichaam, het verschil tussen beide geven en F<sub>z</sub> als vector tekenen;</li>
+<li>de formule <b>F<sub>z</sub> = m · g</b> gebruiken en omvormen, en het verband tussen zwaartekracht en massa in woorden geven;</li>
 <li>het verschil geven tussen <b>massa</b>, <b>zwaartekracht</b>, <b>gewicht</b> en <b>normaalkracht</b>;</li>
-<li>uitleggen wat <b>veerkracht</b> is en de formule <b>F<sub>v</sub> = k · Δl</b> gebruiken en omvormen.</li></ul>'''
+<li>uitleggen wat <b>veerkracht</b> is, het verband tussen veerkracht, veerconstante en uitrekking in woorden geven, en de formule <b>F<sub>v</sub> = k · Δl</b> gebruiken en omvormen.</li></ul>'''
 
 voorkennis = '''<p>Dit moet je al kennen. Twijfel je? Herhaal het dan eerst.</p><ul>
 <li>Met een <b>lat</b> een lengte meten in cm en mm.</li>
