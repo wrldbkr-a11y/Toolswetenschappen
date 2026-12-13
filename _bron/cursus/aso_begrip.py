@@ -128,7 +128,7 @@ u3 = oef_fig('opl_x', 0, 'Uitdaging · Duwen op een boek', 'Een boek van 1,0 kg 
     'F<sub>N</sub> = 20 N: de tafel duwt harder terug omdat jij mee duwt.', sc_boekhand(True))
 u4 = oef('opl_x', 0, 'Uitdaging · Klopt de redenering?', 'Yasmine zegt: "Een astronaut in het ISS is gewichtloos. Dus werkt er geen zwaartekracht op hem." Het ISS vliegt op 400 km hoogte; daar is g ongeveer 8,7 N/kg. Beoordeel haar redenering en verbeter ze.',
     [('Analyse', 'Yasmine haalt gewicht en zwaartekracht door elkaar.'), ('Zwaartekracht', 'g = 8,7 N/kg is niet 0, dus er werkt wel zwaartekracht: bijna 90 % van die op aarde.'),
-     ('Gewichtloos', 'hij duwt op geen enkele steun (alles valt samen rond de aarde), dus zijn gewicht is 0.')], 'Gewichtloos betekent: geen gewicht, niet: geen zwaartekracht.')
+     ('Gewichtloos', 'hij oefent op geen enkele steun een kracht uit (alles valt samen rond de aarde), dus zijn gewicht is 0.')], 'Gewichtloos betekent: geen gewicht, niet: geen zwaartekracht.')
 u5 = oef('opl_x', 0, 'Uitdaging · Een rotonde', 'Een auto rijdt aan constant 30 km/h door een rotonde. Ilias zegt: "De snelheid blijft gelijk, dus is F<sub>r</sub> = 0." Maak een schets van de rotonde met de snelheidsvector op twee plaatsen. Heeft Ilias gelijk? Waar wijst F<sub>r</sub>?',
     [('Schets', 'twee even lange pijlen, rakend aan de cirkel, in verschillende richtingen'), ('Analyse', 'de grootte blijft gelijk, maar de richting verandert: de bewegingstoestand verandert'),
      ('Besluit', 'er is een resulterende kracht nodig, loodrecht op de beweging, naar het midden van de rotonde (de wrijving tussen banden en weg)')], 'Ilias heeft geen gelijk: F<sub>r</sub> ≠ 0 en wijst naar het midden.')

@@ -187,3 +187,5 @@ Stappenplan beeldconstructie bij een bolle lens (cursus-lenzen deel 2 en optica.
 Optica 3NW vanaf 2027-2028 (kleur, dode hoek, uitbreidingen, vergrotingsfactor meten): `_bron/kijk/optica_2027.py`. Idempotent. Draai na kijkvragen.py, rekenverwijzingen.py, meerkeuze_rest.py en herhaling.py (hun inhoud is mee aangepast).
 
 Rustig profiel online (alle cursuspagina's): `_bron/kijk/rustig_online.py` (idempotent, `<style id="rustig-online">`). Draai na elke cursusbouw.
+
+Breuken en afronden in de oplossingen: `_bron/kijk/breuken_tekst.py` zet een schuine breukstreep in de tekst ("m = F_z / g", "12 V / 6 Ω") om naar een echte breuk (`span.fr`); twijfelgevallen (woorden, "2 / 8 / 1", logaritmes, eenheden als N/kg, exponenten) blijven staan. Daarna `_bron/kijk/afronden.py`: oefeningen met rekenstappen (Formule, Oplossing …) zonder stap "Afronden" krijgen die met de afgeronde uitkomst; oefeningen met delen a, b … niet (te onzeker). Beide idempotent; draai ze na de cursusbouw en de andere kijk-scripts, vóór `lettertype.py`. Nakijken van alle cursussen (spelling en richtlijnen): zie de nakijklijst; vervangingen in pagina én bron tegelijk.

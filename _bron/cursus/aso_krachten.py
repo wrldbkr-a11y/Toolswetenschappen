@@ -244,7 +244,7 @@ _O = [
  oef('opl_9', 9, 'Omvormen', 'a) Op aarde werkt een zwaartekracht van 196 N op een kind. Bereken zijn massa. b) Op Mars werkt op een massa van 10 kg een zwaartekracht van 37 N. Bereken g op Mars.',
      [('a', 'm = F<sub>z</sub> / g = 196 N / 9,81 N/kg = 20 kg'), ('b', 'g = F<sub>z</sub> / m = 37 N / 10 kg = 3,7 N/kg')], 'a) 20 kg · b) 3,7 N/kg'),
  oef('opl_10', 10, 'Massa, zwaartekracht of gewicht?', 'Juist of fout? Verbeter de foute uitspraken.<ol class="deelvragen" type="a"><li>Op de maan is je massa kleiner.</li><li>Een astronaut in het ISS is gewichtloos.</li><li>Gewicht meet je in kg.</li><li>Het gewicht van een boek werkt op de tafel.</li></ol>',
-     [('a', 'Fout: je massa blijft gelijk, de zwaartekracht is kleiner.'), ('b', 'Juist: hij duwt op geen enkele steun.'), ('c', 'Fout: gewicht is een kracht, in N.'), ('d', 'Juist.')], 'b en d zijn juist.'),
+     [('a', 'Fout: je massa blijft gelijk, de zwaartekracht is kleiner.'), ('b', 'Juist: hij oefent op geen enkele steun een kracht uit.'), ('c', 'Fout: gewicht is een kracht, in N.'), ('d', 'Juist.')], 'b en d zijn juist.'),
  oef('opl_11', 11, 'Drie krachten', 'Een fles water (1,5 kg) staat op een tafel. Geef voor F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub>: door wie, op wat, en de grootte.',
      [('F<sub>z</sub>', 'door de aarde, op de fles: 1,5 · 9,81 = 15 N'), ('F<sub>N</sub>', 'door de tafel, op de fles: 15 N omhoog'), ('F<sub>G</sub>', 'door de fles, op de tafel: 15 N omlaag')], 'Alle drie 15 N, maar drie verschillende krachten.'),
  t_boek, t_lamp,

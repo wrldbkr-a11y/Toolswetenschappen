@@ -134,7 +134,7 @@ PAGINAS = {
                    'De werklijn van de zwaartekracht valt buiten het steunvlak.',
                    'Bij de lage, brede pot valt de werklijn binnen het steunvlak: geen kantelend moment.')],
    uitdaging=zelf('K3', 'Met een koevoet (een lange ijzeren staaf) til je een zware steen op met een kleine kracht.',
-                  'je duwt op het lange uiteinde van de koevoet; die draait rond een steunpunt vlak bij de steen.', 'je tilt de zware steen op met een kleine kracht.', 3,
+                  'je oefent een kracht uit op het lange uiteinde van de koevoet; die draait rond een steunpunt vlak bij de steen.', 'je tilt de zware steen op met een kleine kracht.', 3,
                   [('2', 'Jouw kracht heeft een grote arm, de kracht van de steen een kleine arm.'), ('3', 'Moment = kracht · arm: met een kleine kracht maak je toch een groot moment.'),
                    ('4', 'Is jouw moment groter dan het moment van de steen, dan draait de koevoet en gaat de steen omhoog.')],
                   'Een hefboom ruilt kracht voor arm.'),

@@ -82,8 +82,8 @@ d3 = NW(a['h4b']) + '''<table style="border-collapse:collapse;margin:8px 0 12px;
     figuur(fig_graf, 'Links: dubbele massa, dubbele zwaartekracht. Midden: dubbele g, dubbele zwaartekracht. Rechts: de massa blijft gelijk, waar je ook bent.')
 d4 = kader('Definities', '''<p><b>Massa m</b> (kg): hoeveel stof een voorwerp bevat. Ze is overal even groot.</p>
 <p><b>Gewicht F<sub>G</sub></b> (N): de kracht die een voorwerp uitoefent op zijn steun of zijn ophangpunt.</p>
-<p><b>Gewichtloosheid</b>: een voorwerp duwt op geen enkele steun en trekt aan geen ophangpunt: F<sub>G</sub> = 0. De zwaartekracht werkt nog wel.</p>''') + \
-'''<p>Een astronaut in het ISS en een springer op een trampoline in de lucht zijn <b>gewichtloos</b>. Ze vallen samen met alles rond hen: niets duwt op een steun. De zwaartekracht werkt wel: zonder zwaartekracht zou het ISS rechtdoor de ruimte in vliegen.</p>''' + \
+<p><b>Gewichtloosheid</b>: een voorwerp oefent op geen enkele steun en op geen enkel ophangpunt een kracht uit: F<sub>G</sub> = 0. De zwaartekracht werkt nog wel.</p>''') + \
+'''<p>Een astronaut in het ISS en een springer op een trampoline in de lucht zijn <b>gewichtloos</b>. Ze vallen samen met alles rond hen: niets oefent een kracht uit op een steun. De zwaartekracht werkt wel: zonder zwaartekracht zou het ISS rechtdoor de ruimte in vliegen.</p>''' + \
 LET + 'Op een weegschaal lees je een massa in kg af, maar de weegschaal meet je <b>gewicht</b>: hoe hard je erop drukt. Spring je op de weegschaal, dan geeft ze even meer aan.</div>'
 _h4c = NW(a['h4c'])
 d5 = _h4c[_h4c.index('<p>Een <b>normaalkracht'):]
@@ -160,7 +160,7 @@ C = dict(delen=[
    ('In de lift', 'Je staat op een weegschaal in een lift. De kabel breekt (in gedachten!) en de lift valt. Wat toont de weegschaal?',
     [('Massa', 'blijft gelijk: dezelfde hoeveelheid stof.'), ('Zwaartekracht', 'werkt nog: je valt.'),
      ('Gewicht', 'jij en de weegschaal vallen even snel: je drukt er niet meer op. De weegschaal toont 0: gewichtloos.')]),
-   [('Waarom is een astronaut in het ISS gewichtloos, terwijl de zwaartekracht daar nog bijna even groot is?', 'Hij valt samen met het ISS rond de aarde: hij duwt op geen enkele steun. F<sub>G</sub> = 0, F<sub>z</sub> ≠ 0.'),
+   [('Waarom is een astronaut in het ISS gewichtloos, terwijl de zwaartekracht daar nog bijna even groot is?', 'Hij valt samen met het ISS rond de aarde: hij oefent op geen enkele steun een kracht uit. F<sub>G</sub> = 0, F<sub>z</sub> ≠ 0.'),
     ('Wat is het verschil tussen massa en gewicht?', 'Massa: hoeveelheid stof (kg), overal gelijk. Gewicht: kracht op de steun of het ophangpunt (N).')],
    ([('Wat meet een weegschaal echt?', 'je gewicht')], [('Gewicht: eenheid?', 'N', 'kg'), ('Gewichtloos: werkt F<sub>z</sub> nog?', 'ja', 'nee')], [('Waar werkt het gewicht op?', 'op de steun of het ophangpunt')]),
    '"Gewichtloos" betekent <b>niet</b> "geen zwaartekracht". De zwaartekracht werkt nog, je drukt alleen op niets.'),
@@ -317,7 +317,7 @@ o_v_drie = oef('opl_x', 0, 'Drie veren, één blokje', 'Aan drie veren hangt tel
 o_maan = oef('opl_x', 0, 'Redeneren: een astronaut op de maan', 'Een astronaut heeft op aarde een massa van 80 kg. Op de maan is de zwaarteveldsterkte 1,6 N/kg.<ol class="deelvragen" type="a"><li>Wat verandert er op de maan: haar massa, de zwaartekracht op haar, haar gewicht? Leg uit in zinnen.</li><li>Waarom kan ze op de maan veel hoger springen?</li><li>In het ruimtestation is ze gewichtloos. Werkt daar nog een zwaartekracht op haar?</li></ol>', [
    ('a', 'de massa blijft 80 kg: ze bestaat uit evenveel stof. De zwaartekracht wordt kleiner: 80 kg · 1,6 N/kg = 128 N in plaats van ongeveer 785 N. Haar gewicht op de grond wordt ook kleiner.'),
    ('b', 'de zwaartekracht trekt haar minder hard terug naar beneden, maar haar beenspieren duwen even hard.'),
-   ('c', 'ja: de zwaartekracht werkt nog, maar ze valt samen met het station rond de aarde. Ze drukt niet op een steun: haar gewicht is 0.')], 'Massa blijft gelijk. Zwaartekracht en gewicht hangen af van de plaats.')
+   ('c', 'ja: de zwaartekracht werkt nog, maar ze valt samen met het station rond de aarde. Ze oefent geen kracht uit op een steun: haar gewicht is 0.')], 'Massa blijft gelijk. Zwaartekracht en gewicht hangen af van de plaats.')
 o_nat = oef('opl_x', 0, 'Redeneren: doorrijden of remmen op een natte strook', 'Een fietser rijdt over een natte, gladde witte streep.<ol class="deelvragen" type="a"><li>Ze rijdt gewoon even snel door. Glijdt ze weg? Leg uit.</li><li>Ze remt hard op de streep. Wat kan er gebeuren? Leg uit met statische en dynamische wrijving.</li><li>Een auto rijdt snel door een grote plas en kan plots niet meer sturen. Hoe heet dat, en wat gebeurt er tussen band en weg?</li></ol>', [
    ('a', 'nee: even snel rechtdoor rijden vraagt bijna geen wrijving, alleen de kleine rolweerstand. Het contactpunt van de band schuift niet.'),
    ('b', 'om te remmen moet de wrijving een grote kracht leveren. Op een natte, gladde streep is de maximale statische wrijvingskracht klein. Het wiel blokkeert en schuift: nu werkt de dynamische wrijving, die nog kleiner is. Ze glijdt en kan vallen.'),
