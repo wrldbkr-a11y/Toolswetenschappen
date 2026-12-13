@@ -7,10 +7,10 @@ UIT = '/home/claude/word/beeld/'
 W, H = 1240, 1754
 INFO = {
     'fysica-3nw': ('Fysica', '3NW', '3de jaar · Natuurwetenschappen', '#2F6FB0', 'drie'),
-    'fysica-4nw': ('Fysica', '4NW', '4de jaar · Natuurwetenschappen', '#2F6FB0', 'vat'),
+    'fysica-4nw': ('Fysica', '4NW', '4de jaar · Natuurwetenschappen', '#2F6FB0', 'vier'),
     'fysica-5wet': ('Fysica', '5Wet', '5de jaar · Wetenschappen', '#2F6FB0', 'veld'),
     'fysica-3aso': ('Fysica', '3ASO', '3de jaar', '#2F6FB0', 'beweging'),
-    'biologie-3aso': ('Biologie', '3ASO', '3de jaar', '#3E8E41', 'blad'),
+    'biologie-3aso': ('Biologie', '3ASO', '3de jaar', '#3E8E41', 'reflex'),
     'chemie-3aso': ('Chemie', '3ASO', '3de jaar', '#D46A1A', 'atoom'),
 }
 LIJN = 'stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round"'
@@ -167,7 +167,68 @@ def drie():  # 3NW: lenzen, kracht en snelheid
     return s
 
 
-TEKEN = dict(drie=drie, lens=lens, vat=vat, veld=veld, beweging=beweging, blad=blad, atoom=atoom)
+def vier():  # 4NW: archimedeskracht, warmte, elektriciteit
+    s = ''
+    # archimedes: bak water met een drijvend blok, F_A naar boven en F_z naar beneden (even groot)
+    x0, x1, top, bod, lvl = 300, 940, 470, 900, 600
+    s += f'<path d="M{x0},{top} V{bod} H{x1} V{top}" {LIJN} stroke-width="6"/>'
+    s += f'<rect x="{x0 + 4}" y="{lvl}" width="{x1 - x0 - 8}" height="{bod - lvl - 4}" fill="#fff" opacity=".12"/>'
+    s += f'<path d="M{x0 + 4},{lvl} H{x1 - 4}" {LIJN} stroke-width="3" opacity=".8"/>'
+    bx, bw, bh = 560, 120, 110
+    s += f'<rect x="{bx}" y="{lvl - 40}" width="{bw}" height="{bh}" rx="6" fill="#fff" fill-opacity=".25" {LIJN.replace("fill=\"none\" ", "")} stroke-width="5"/>'
+    mx, my = bx + bw / 2, lvl - 40 + bh / 2
+    s += f'<circle cx="{mx - 14}" cy="{my}" r="7" fill="#fff"/>' + pijl(mx - 14, my, mx - 14, my + 150, 5, 22) + f'<circle cx="{mx + 14}" cy="{lvl + 35}" r="6" fill="#fff"/>' + pijl(mx + 14, lvl + 35, mx + 14, lvl + 35 - 150, 5, 22, .85)
+    # warmte: pan op een vuur, met drie kleine horizontale golflijntjes (warmte)
+    py = 1290
+    s += f'<path d="M150,{py} H470 L440,{py + 120} H180 Z" {LIJN} stroke-width="5"/><path d="M470,{py + 20} H560" {LIJN} stroke-width="6"/>'
+    for k in range(3):
+        y = py - 50 - k * 34
+        s += f'<path d="M230,{y} q25,-14 50,0 t50,0 t50,0 t50,0" {LIJN} stroke-width="4" opacity=".9"/>'
+    for k in range(4):
+        x = 215 + k * 65
+        s += f'<path d="M{x},{py + 190} q-18,-30 0,-55 q16,22 0,55 Z" {LIJN} stroke-width="3" opacity=".85"/>'
+    # elektriciteit: kring met spanningsbron, schakelaar en lamp
+    cx0, cy0, cw, ch = 700, 1080, 390, 300
+    s += f'<path d="M{cx0},{cy0} H{cx0 + 140} M{cx0 + 250},{cy0} H{cx0 + cw} V{cy0 + ch} H{cx0 + 230} M{cx0 + 170},{cy0 + ch} H{cx0} V{cy0}" {LIJN} stroke-width="5"/>'
+    s += f'<path d="M{cx0 + 140},{cy0 - 45} V{cy0 + 45} M{cx0 + 170},{cy0 - 25} V{cy0 + 25}" {LIJN} stroke-width="6"/>'   # bron
+    s += f'<path d="M{cx0 + 170},{cy0} H{cx0 + 250}" {LIJN} stroke-width="5" opacity="0"/>'
+    s += f'<path d="M{cx0 + 170},{cy0} H{cx0 + 190}" {LIJN} stroke-width="5"/><path d="M{cx0 + 190},{cy0} L{cx0 + 245},{cy0 - 30}" {LIJN} stroke-width="5"/><circle cx="{cx0 + 250}" cy="{cy0}" r="6" fill="#fff"/>'  # schakelaar (open)
+    lx, ly = cx0 + 200, cy0 + ch
+    s += f'<circle cx="{lx}" cy="{ly}" r="30" {LIJN} stroke-width="5"/><path d="M{lx - 21},{ly - 21} L{lx + 21},{ly + 21} M{lx - 21},{ly + 21} L{lx + 21},{ly - 21}" {LIJN} stroke-width="4"/>'
+    return s
+
+
+def reflex():  # 3ASO biologie: receptor → gevoelszenuwcel → ruggenmerg → bewegingszenuwcel → effector; hersenen erboven
+    s = ''
+    # hersenen (zijaanzicht, vloeiende omtrek met windingen)
+    s += f'<path d="M430,640 C400,520 520,450 640,470 C760,450 860,520 840,620 C860,690 790,740 720,735 C690,770 630,770 600,745 C540,770 450,740 430,690 Z" fill="#fff" fill-opacity=".12" {LIJN.replace("fill=\"none\" ", "")} stroke-width="5"/>'
+    for d in ('M500,560 q40,-30 80,0 t80,0', 'M520,640 q35,25 70,0 t70,0', 'M690,540 q30,30 60,0', 'M700,690 q35,-25 70,0'):
+        s += f'<path d="{d}" {LIJN} stroke-width="3" opacity=".7"/>'
+    # ruggenmerg (doorsnede: ovaal met vlindervormige grijze stof), verbonden met de hersenen
+    rx, ry = 640, 1050
+    s += f'<path d="M640,760 V{ry - 95}" {LIJN} stroke-width="7" opacity=".8"/>'
+    s += f'<ellipse cx="{rx}" cy="{ry}" rx="110" ry="90" fill="#fff" fill-opacity=".12" {LIJN.replace("fill=\"none\" ", "")} stroke-width="5"/>'
+    s += f'<path d="M{rx},{ry - 10} C{rx - 30},{ry - 70} {rx - 85},{ry - 55} {rx - 60},{ry - 15} C{rx - 85},{ry + 30} {rx - 40},{ry + 75} {rx},{ry + 15} C{rx + 40},{ry + 75} {rx + 85},{ry + 30} {rx + 60},{ry - 15} C{rx + 85},{ry - 55} {rx + 30},{ry - 70} {rx},{ry - 10} Z" fill="#fff" fill-opacity=".35" stroke="none"/>'
+    # receptor in de huid van een vinger (links), gevoelszenuwcel naar het ruggenmerg
+    s += f'<path d="M110,1330 C160,1290 250,1290 300,1310 C330,1325 330,1360 300,1372 C250,1390 160,1385 110,1350" {LIJN} stroke-width="5"/>'
+    s += f'<circle cx="290" cy="1338" r="12" fill="#fff"/>'
+    s += f'<path d="M290,1338 C380,1300 430,1180 520,1120 C560,1095 590,1080 {rx - 40},{ry - 35}" {LIJN} stroke-width="4"/>'
+    s += f'<circle cx="455" cy="1185" r="13" fill="#fff"/>'
+    # bewegingszenuwcel naar de spier (effector, rechts)
+    s += f'<path d="M{rx + 40},{ry + 30} C700,1120 760,1200 830,1260 C870,1290 890,1300 910,1305" {LIJN} stroke-width="4"/>'
+    s += f'<path d="M900,1305 C950,1250 1080,1250 1130,1305 C1080,1360 950,1360 900,1305 Z" fill="#fff" fill-opacity=".2" {LIJN.replace("fill=\"none\" ", "")} stroke-width="5"/>'
+    for x in (960, 1010, 1060):
+        s += f'<path d="M{x},1275 Q{x + 20},1305 {x},1335" {LIJN} stroke-width="2" opacity=".6"/>'
+    # pijlkoppen: richting van de impuls
+    for (x1, y1, x2, y2) in ((360, 1290, 380, 1270), (790, 1225, 810, 1242)):
+        g = math.atan2(y2 - y1, x2 - x1)
+        s += f'<path d="M{x2 - 22 * math.cos(g - .45):.1f},{y2 - 22 * math.sin(g - .45):.1f} L{x2},{y2} L{x2 - 22 * math.cos(g + .45):.1f},{y2 - 22 * math.sin(g + .45):.1f}" {LIJN} stroke-width="4"/>'
+    for x, y, t, a in ((200, 1440, 'receptor', 'middle'), (640, 1195, 'ruggenmerg', 'middle'), (1015, 1400, 'effector', 'middle'), (880, 480, 'hersenen', 'start')):
+        s += f'<text x="{x}" y="{y}" fill="#fff" font-size="30" text-anchor="{a}" opacity=".9">{t}</text>'
+    return s
+
+
+TEKEN = dict(drie=drie, vier=vier, reflex=reflex, lens=lens, vat=vat, veld=veld, beweging=beweging, blad=blad, atoom=atoom)
 
 
 def svg(id_):
