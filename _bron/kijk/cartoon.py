@@ -681,14 +681,36 @@ def scene_bal_oog(cx, cy):
 
 
 def scene_arm(cx, cy):
-    # bovenarm horizontaal, onderarm gebogen omhoog (sober)
-    g = [f'<rect x="{cx-140}" y="{cy}" width="130" height="36" rx="18" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
-         f'<rect x="{cx-30}" y="{cy-100}" width="36" height="120" rx="18" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
-         f'<ellipse cx="{cx-78}" cy="{cy+2}" rx="40" ry="14" fill="#f4a3a3" stroke="{INK}" stroke-width="1.2"/>',
-         _lbl(cx - 78, cy - 18, 'samengetrokken', size=11),
-         f'<path d="M{cx+30} {cy-60} q40 30 10 70" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="5 4"/>',
-         f'<text x="{cx+52}" y="{cy-10}" font-size="18" font-weight="700" fill="{DIM}">?</text>']
-    return ''.join(g)
+    # gebogen arm (zijaanzicht): huid, beenderen, biceps samengetrokken (dik, rood), triceps ontspannen (licht), pezen; vuist met duimnagel
+    X = lambda dx: cx + dx
+    Y = lambda dy: cy + dy
+    huid = (f'M{X(-150)},{Y(24)} C{X(-150)},{Y(0)} {X(-140)},{Y(-14)} {X(-120)},{Y(-18)} C{X(-80)},{Y(-40)} {X(-20)},{Y(-44)} {X(20)},{Y(-14)} '
+            f'C{X(36)},{Y(-2)} {X(48)},{Y(-8)} {X(58)},{Y(-30)} L{X(76)},{Y(-66)} L{X(110)},{Y(-58)} L{X(100)},{Y(-10)} '
+            f'C{X(96)},{Y(20)} {X(100)},{Y(44)} {X(86)},{Y(62)} C{X(70)},{Y(78)} {X(40)},{Y(74)} {X(10)},{Y(70)} '
+            f'C{X(-40)},{Y(70)} {X(-100)},{Y(64)} {X(-128)},{Y(56)} C{X(-146)},{Y(50)} {X(-150)},{Y(40)} {X(-150)},{Y(24)} Z')
+    g = [f'<path d="{huid}" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>',
+         # beenderen
+         f'<path d="M{X(-130)},{Y(26)} L{X(60)},{Y(36)}" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".85"/>',
+         f'<path d="M{X(70)},{Y(36)} L{X(90)},{Y(-54)}" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"/>',
+         # triceps (ontspannen, dun) met pees naar de elleboog
+         f'<path d="M{X(-120)},{Y(42)} C{X(-60)},{Y(64)} {X(20)},{Y(62)} {X(70)},{Y(52)} C{X(20)},{Y(48)} {X(-60)},{Y(46)} {X(-120)},{Y(42)} Z" fill="#f6cfcf" stroke="{INK}" stroke-width="1"/>',
+         f'<path d="M{X(70)},{Y(52)} L{X(86)},{Y(50)}" stroke="#f3f4f6" stroke-width="3" stroke-linecap="round"/>',
+         # biceps (samengetrokken: kort en dik) met pezen naar de schouder en de onderarm
+         f'<path d="M{X(-104)},{Y(12)} C{X(-80)},{Y(-34)} {X(0)},{Y(-36)} {X(30)},{Y(6)} C{X(0)},{Y(18)} {X(-70)},{Y(20)} {X(-104)},{Y(12)} Z" fill="#ef8f8f" stroke="{INK}" stroke-width="1.3"/>']
+    for k in range(4):
+        g.append(f'<path d="M{X(-96 + 4 * k)},{Y(8 - 2 * k)} C{X(-60)},{Y(-24 + 7 * k)} {X(-10)},{Y(-24 + 7 * k)} {X(24 - 3 * k)},{Y(4 + k)}" fill="none" stroke="#b45454" stroke-width=".8" opacity=".7"/>')
+    g += [f'<path d="M{X(-104)},{Y(12)} L{X(-126)},{Y(16)} M{X(30)},{Y(6)} L{X(64)},{Y(10)}" stroke="#f3f4f6" stroke-width="3.2" stroke-linecap="round"/>',
+          f'<path d="M{X(-104)},{Y(12)} L{X(-126)},{Y(16)} M{X(30)},{Y(6)} L{X(64)},{Y(10)}" stroke="{INK}" stroke-width=".6" stroke-linecap="round" opacity=".5"/>',
+          # vuist: vingers als drie kootjes, duim met nagel
+          f'<path d="M{X(70)},{Y(-62)} C{X(62)},{Y(-84)} {X(70)},{Y(-104)} {X(92)},{Y(-106)} C{X(112)},{Y(-108)} {X(124)},{Y(-92)} {X(118)},{Y(-70)} C{X(116)},{Y(-60)} {X(110)},{Y(-56)} {X(104)},{Y(-56)} Z" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
+          f'<path d="M{X(68)},{Y(-74)} q-8,-4 -6,-12 M{X(70)},{Y(-90)} q-8,-4 -4,-12 M{X(82)},{Y(-104)} q-4,-6 2,-10" fill="none" stroke="{INK}" stroke-width="1.1"/>',
+          f'<path d="M{X(74)},{Y(-66)} C{X(78)},{Y(-80)} {X(84)},{Y(-92)} {X(96)},{Y(-96)} C{X(104)},{Y(-98)} {X(106)},{Y(-90)} {X(100)},{Y(-86)} C{X(92)},{Y(-80)} {X(88)},{Y(-72)} {X(86)},{Y(-64)}" fill="#e8c4a0" stroke="{INK}" stroke-width="1.3"/>',
+          f'<path d="M{X(94)},{Y(-95)} q6,-1 7,4 q-4,3 -8,0 Z" fill="#fff" stroke="{INK}" stroke-width=".9"/>',
+          _lbl(cx - 40, cy - 52, 'samengetrokken', size=15),
+          f'<path d="M{X(128)},{Y(-72)} q44 34 14 92" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="5 4"/>',
+          f'<path d="M{X(136)},{Y(14)} l6,8 l6,-10" fill="none" stroke="{LINE}" stroke-width="2"/>',
+          f'<text x="{X(-20)}" y="{Y(92)}" font-size="24" font-weight="700" fill="{DIM}">?</text>']
+    return f'<g transform="translate({cx - 10} {cy}) scale(.75) translate({-cx} {-cy})">' + ''.join(g) + '</g>'
 
 
 def scene_eten(cx, cy):
