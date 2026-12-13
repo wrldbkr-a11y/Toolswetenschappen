@@ -139,7 +139,7 @@ C['scheid'] = dict(delen=[
      ('Techniek', 'het vergiet houdt de grote pasta tegen en laat het water door: zeven (of filtreren).'),
      ('Eigenschap', 'verschil in deeltjesgrootte.')]),
    [('Wat is het verschil tussen het residu en het filtraat?', 'Het residu blijft op de filter liggen. Het filtraat gaat door de filter.'),
-    ('Waarom gaat centrifugeren sneller dan decanteren?', 'Door het snelle draaien worden de zware deeltjes veel sneller naar buiten (de bodem) gedrukt.')],
+    ('Waarom gaat centrifugeren sneller dan decanteren?', 'Door het snelle draaien komen de deeltjes met de grootste massadichtheid veel sneller op de bodem terecht dan bij decanteren.')],
    ([('Wat doet een vergiet?', 'houdt grote stukken tegen')],
     [('Decanteren: welke eigenschap?', 'massadichtheid', 'deeltjesgrootte'), ('Wat blijft op het filtreerpapier?', 'het residu', 'het filtraat')],
     [('Noem de vier technieken voor heterogene mengsels.', 'zeven, decanteren, filtreren, centrifugeren')]),

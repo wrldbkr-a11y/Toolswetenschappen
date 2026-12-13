@@ -309,7 +309,7 @@ C['krachten'] = dict(delen=[
     [('F_r', '80 N − 80 N = 0 N.'), ('Traagheidswet', 'F_r = 0: rust of eenparig rechtlijnige beweging.'),
      ('Besluit', 'de fietser rijdt even snel rechtdoor. Hij heeft geen extra kracht nodig om te blijven rijden.')]),
    [('Waarom gaat een bal in een cirkel als je hem aan een touw rondzwaait?', 'Het touw oefent een kracht uit op de bal, loodrecht op zijn snelheid en naar het midden. Daardoor verandert de richting van de snelheid.'),
-    ('Wat gebeurt er met de snelheid als F_r tegen de beweging werkt?', 'De snelheid neemt af.')],
+    ('Wat gebeurt er met de snelheid als F_r tegen de beweging werkt?', 'De snelheid neemt af: het voorwerp vertraagt.')],
    ([('Wat betekent F_r = 0?', 'krachten heffen elkaar op')],
     [('F_r mee met v: …', 'sneller'), ('F_r = 0 en het voorwerp beweegt: …', 'ERB', 'het stopt')],
     [('F_r loodrecht op v: …', 'bocht')]),

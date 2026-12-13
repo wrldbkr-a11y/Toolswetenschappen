@@ -165,7 +165,7 @@ C = dict(delen=[
     [('Twee punten', 'kies twee punten die je goed kan aflezen, op een hoek van het rooster.'),
      ('Differentiequotiënt', 'Δx/Δt = (300 m − 100 m) ÷ (30 s − 10 s) = 200 m ÷ 20 s.'),
      ('Besluit', 'v = 10 m/s. Omdat de grafiek een rechte is, is de snelheid overal 10 m/s.')]),
-   [('Waarom is de v(t)-grafiek van een ERB een horizontale rechte?', 'De snelheid verandert niet. Op elk tijdstip staat hetzelfde getal.'),
+   [('Waarom is de v(t)-grafiek van een ERB een horizontale rechte?', 'Bij een ERB is de snelheid constant. Op elk tijdstip staat hetzelfde getal.'),
     ('Een fietser vertrekt in x = 0 m en rijdt 10 s lang 5,0 m/s. Teken de x(t)- en de v(t)-grafiek.', 'x(t): een rechte van (0 s; 0 m) tot (10 s; 50 m). v(t): een horizontale lijn op 5,0 m/s, van 0 s tot 10 s.')],
    ([('Wat staat op de horizontale as?', 'de tijd t')],
     [('Steilere x(t)-lijn: sneller of trager?', 'sneller'), ('Horizontaal stuk in x(t)?', 'stilstand', 'constante snelheid')],

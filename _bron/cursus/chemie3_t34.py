@@ -582,7 +582,7 @@ C['energie'] = dict(delen=[
    ('Een diagram lezen', 'In een energiediagram liggen de reactieproducten hoger dan de reagentia. Welke soort reactie?',
     [('Vergelijk', 'de producten hebben meer energie dan de reagentia.'), ('Waar komt die vandaan?', 'uit de omgeving: de reactie nam energie op.'), ('Besluit', 'endo-energetisch.')]),
    [('Wat stelt de rode pijl in een energiediagram voor?', 'De energie die afgegeven of opgenomen wordt.'),
-    ('Waarom ligt de lijn van de reactieproducten lager bij een verbranding?', 'Bij een verbranding komt energie vrij: de producten houden minder energie over.')],
+    ('Waarom ligt de lijn van de reactieproducten lager bij een verbranding?', 'Bij een verbranding komt energie vrij: de reactieproducten hebben minder energie dan de reagentia. De reactie is exo-energetisch.')],
    ([('Wat staat op de verticale as?', 'energie')],
     [('Producten lager: exo of endo?', 'exo', 'endo'), ('Pijl naar boven: exo of endo?', 'endo')],
     [('Waarmee vergelijk je de producten?', 'met de reagentia')]),
