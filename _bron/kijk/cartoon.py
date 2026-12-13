@@ -752,10 +752,27 @@ def scene_hoofd(cx, cy):
 
 
 def scene_teen(cx, cy):
-    g = [f'<rect x="{cx+40}" y="{cy-80}" width="20" height="140" fill="#b45309" stroke="{INK}" stroke-width="1.4"/>',
-         f'<path d="M{cx-150} {cy+60} h150 q30 0 34 -20 q-10 -14 -40 -14 h-100 q-30 -40 -44 -40 z" fill="#e8c4a0" stroke="{INK}" stroke-width="1.6"/>',
-         f'<path d="M{cx+36} {cy+28} l8 -6 M{cx+38} {cy+40} l10 0 M{cx+36} {cy+52} l8 6" stroke="#dc2626" stroke-width="2"/>',
-         ]
+    # blote voet (zijaanzicht) met de grote teen tegen een houten tafelpoot; jeans erboven; rode pijnstreepjes
+    X = lambda d: cx + d
+    Y = lambda d: cy + d
+    huid, huidr = '#d9a37a', '#8a5a3c'
+    g = [f'<path d="M{X(-140)} {Y(62)} H{X(140)}" stroke="{LINE}" stroke-width="2"/>',
+         # tafelpoot met houtnerf
+         f'<path d="M{X(54)} {Y(-66)} H{X(76)} V{Y(58)} q0 4 -4 4 H{X(58)} q-4 0 -4 -4 Z" fill="#b7793f" stroke="{INK}" stroke-width="1.5"/>',
+         f'<path d="M{X(60)} {Y(-60)} q4 40 0 80 q-3 20 2 34 M{X(68)} {Y(-56)} q-3 30 1 60 q3 30 -1 50" fill="none" stroke="#8a5528" stroke-width="1" opacity=".7"/>',
+         # voet
+         f'<path d="M{X(-38)} {Y(-41)} C{X(-36)} {Y(-18)} {X(-30)} {Y(-4)} {X(-16)} {Y(8)} C{X(2)} {Y(22)} {X(26)} {Y(28)} {X(44)} {Y(32)} '
+         f'C{X(55)} {Y(35)} {X(57)} {Y(50)} {X(52)} {Y(56)} C{X(48)} {Y(61)} {X(42)} {Y(62)} {X(34)} {Y(62)} L{X(-80)} {Y(62)} '
+         f'C{X(-100)} {Y(61)} {X(-108)} {Y(46)} {X(-104)} {Y(30)} C{X(-100)} {Y(14)} {X(-90)} {Y(-8)} {X(-88)} {Y(-41)} Z" fill="{huid}" stroke="{huidr}" stroke-width="1.8" stroke-linejoin="round"/>',
+         f'<ellipse cx="{X(-62)}" cy="{Y(-6)}" rx="7" ry="5" fill="none" stroke="{huidr}" stroke-width="1" opacity=".6"/>',   # enkelknobbel
+         f'<path d="M{X(16)} {Y(24)} q8 -4 13 3 M{X(28)} {Y(27)} q8 -3 11 4" fill="none" stroke="{huidr}" stroke-width="1.1"/>',  # kleine tenen
+         f'<path d="M{X(43)} {Y(33)} q9 0 10 8 q-6 3 -11 -1 Z" fill="#f6e7dc" stroke="{huidr}" stroke-width="1"/>',            # teennagel
+         # jeans
+         f'<path d="M{X(-96)} {Y(-62)} H{X(-28)} L{X(-25)} {Y(-34)} Q{X(-60)} {Y(-30)} {X(-97)} {Y(-34)} Z" fill="#3b6ea5" stroke="{INK}" stroke-width="1.5"/>',
+         f'<path d="M{X(-95)} {Y(-40)} Q{X(-60)} {Y(-36)} {X(-27)} {Y(-40)}" fill="none" stroke="#c9a227" stroke-width="1.2" stroke-dasharray="4 3"/>',
+         # pijn: rode streepjes bij de teen, bewegingsstreepjes achter de hiel
+         f'<path d="M{X(38)} {Y(18)} l-6 -14 M{X(48)} {Y(16)} l1 -16 M{X(56)} {Y(20)} l7 -12" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>',
+         f'<path d="M{X(-114)} {Y(26)} h-20 M{X(-112)} {Y(40)} h-26 M{X(-112)} {Y(54)} h-18" stroke="{LINE}" stroke-width="2" stroke-linecap="round"/>']
     return ''.join(g)
 
 
