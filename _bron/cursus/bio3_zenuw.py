@@ -124,7 +124,7 @@ C_a = dict(delen=[
     [('Waar vertrekken bevelen voor bewuste bewegingen?', 'in de grote hersenen')]),
    'De <b>kleine hersenen</b> zijn niet ‘minder belangrijk’: ze regelen je <b>evenwicht</b>.'),
  D('Een neuron ontvangt impulsen met de dendrieten en geeft ze door via het axon en de eindknopjes. Drie soorten neuronen werken samen.',
-   ('Een splinter', 'Je voelt een splinter in je vinger. Volg de impuls door de neuronen.',
+   ('Een naald', 'Je prikt je vinger aan een naald. Volg de impuls door de neuronen.',
     [('Receptor', 'de pijnreceptor in je vinger maakt een impuls.'), ('Sensorisch neuron', 'brengt de impuls naar het CZS.'),
      ('Schakelneuron', 'in het CZS geeft het de impuls door, want het verbindt neuronen.'), ('Motorisch neuron', 'brengt het bevel naar je armspier: je trekt je hand weg.')]),
    [('Wat doet de myelineschede?', 'Ze isoleert het axon en maakt de geleiding sneller.'),
