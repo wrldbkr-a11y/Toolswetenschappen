@@ -188,7 +188,7 @@ rr_oef = [
      [('a', '3 keer groter'), ('b', '4 keer kleiner'), ('c', '16 keer groter')], 'Kijk naar de vorm van de formule.'),
  oef('opl_x', 0, 'Tekenen: deeltjes en krachten bij de zuignap', 'Een zuignap kleeft op een tegel. Teken (a) de luchtdeeltjes binnen en buiten de zuignap en (b) de krachten van de lucht op de zuignap, met dunne pijlen. Verklaar daarna met de verklaringsladder.',
      [('a', 'onder de zuignap bijna geen deeltjes, buiten veel'), ('b', 'grote kracht van buiten naar de tegel toe, bijna geen kracht van binnen'), ('Ladder', 'minder deeltjes onder de zuignap → lagere druk → kracht van buiten groter → zuignap wordt tegen de tegel gedrukt')],
-     'De luchtdruk buiten drukt de zuignap tegen de tegel; er zuigt niets.'),
+     'De lucht buiten oefent een grotere kracht uit op de zuignap dan de lucht eronder; er zuigt niets.'),
  oef('opl_x', 0, 'Tekenen: zoek het punt', 'Teken op ruitjes een as met Q₁ = +4,0 μC in x = 0 en Q₂ = +1,0 μC in x = 6 hokjes (1 hokje ≙ 5 cm). Duid de zone aan waar het veld nul kan zijn, en bereken de plaats.',
      [('Zone', 'tussen de ladingen, dichter bij Q₂'), ('Wortel', '2 / x = 1 / (0,30 − x)'), ('Plaats', 'x = 0,20 m = 4 hokjes van Q₁')], 'Het veld is nul op 4 hokjes van Q₁.'),
 ]

@@ -256,7 +256,7 @@ def vracht(opl):
     o += pijl(zx, zy, zx + 4 * HK, zy, B) + label(zx + 2 * HK, zy - 10, 'F', 'a', B, 'middle')
     if opl: o += pijl(zx, zy, zx - 4 * HK, zy, R) + label(zx - 2 * HK, zy - 10, 'F', 'w', R, 'middle')
     o += punt(zx, zy, INK, 4) + t(zx + 4, zy + 20, 'Z', INK, 'start', 13)
-    o += t(590, 244, '1 hokje ≙ 500 N', INK, 'end', 13, 600)
+    # schaal: zie de schaallijn (geen losse schaaltekst)
     return svg(o, w, h)
 def pakket(opl):
     w, h = 600, 440; o = rooster(w, h)
@@ -272,7 +272,7 @@ def pakket(opl):
             o += pijl(cx, zy, cx, zy + 8 * HK, PAARS) + label(cx + 8, zy + 8 * HK - 6, 'F', 'z', PAARS)
             o += pijl(cx, zy, cx, zy - fl * HK, R) + label(cx + 16, zy - fl * HK + 6, 'F', 'lucht', R)
         o += punt(cx, zy, INK, 4)
-    o += t(590, 432, '1 hokje ≙ 50 N', INK, 'end', 13, 600)
+    # schaal: zie de schaallijn (geen losse schaaltekst)
     return svg(o, w, h)
 def veer_zz(x, y1, y2, n=9, b=14):
     pts = [(x, y1), (x, y1 + 8)]; L = (y2 - 8) - (y1 + 8)

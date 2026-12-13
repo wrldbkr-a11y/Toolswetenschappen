@@ -49,6 +49,8 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
         if (!svg.querySelectorAll) return null;
         svg.querySelectorAll('g.schaallijn').forEach(g => { const x = g.querySelector('text'); if (x && RE.test(x.textContent)) { t = t || x.textContent.trim(); g.remove(); } });
         svg.querySelectorAll('text').forEach(x => { if (RE.test(x.textContent)) { t = t || x.textContent.trim(); x.remove(); } });
+        // ook een schaallijn met alleen "1 cm" (schaal staat in de opgave): weg uit de afbeelding, het lijntje van 1 cm komt als tekst eronder
+        svg.querySelectorAll('g.schaallijn').forEach(g => { t = t || '1 cm'; g.remove(); });
         return t; });
       const f = `${UIT}/fig/${naam}_${i}.png`;
       await el.screenshot({ path: f });

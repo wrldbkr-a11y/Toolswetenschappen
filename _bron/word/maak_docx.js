@@ -300,6 +300,11 @@ if (J) {
   kids.push(new Paragraph({ spacing: { before: 700 }, children: [new TextRun({ text: 'Naam: ______________________________     Klas: ________', font: SANS, size: 22 })] }));
   kids.push(new Paragraph({ spacing: { before: 900, after: 60 }, children: [new TextRun({ text: 'Gemaakt door de vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI', font: SANS, size: 17, color: DIM })] }));
   kids.push(new Paragraph({ children: [new TextRun({ text: 'Licentie: CC BY-NC-SA 4.0. Je mag dit materiaal gebruiken en aanpassen, niet commercieel, met naamsvermelding en onder dezelfde licentie.', font: SANS, size: 17, color: DIM })] }));
+  // ---------- inhoudstafel meteen na de titelpagina (makkelijk te vinden)
+  kids.push(new Paragraph({ children: [new PageBreak()] }));
+  kids.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'Inhoud', font: SANS, bold: true, size: 32, color: NAVY })] }));
+  kids.push(new TableOfContents('Inhoud', { hyperlink: true, headingStyleRange: '1-2' }));
+  var TOC_GEDAAN = true;
   // ---------- Zo werkt deze cursus
   const T2 = (t, o = {}) => new TextRun({ text: t, font: SANS, ...o });
   const kopZW = t => new Paragraph({ keepNext: true, spacing: { before: 280, after: 120 }, children: [T2(t, { bold: true, size: 26, color: KL })] });
@@ -364,9 +369,11 @@ kids.push(new Paragraph({ spacing: { before: 600, after: 60 }, children: [new Te
 kids.push(new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: 'Licentie: CC BY-NC-SA 4.0. Je mag dit materiaal gebruiken en aanpassen, niet commercieel, met naamsvermelding en onder dezelfde licentie.', font: SANS, size: 18, color: DIM })] }));
 kids.push(new Paragraph({ spacing: { before: 600 }, children: [new TextRun({ text: 'Naam: ______________________________     Klas: ________', font: SANS, size: 22 })] }));
 }
+if (typeof TOC_GEDAAN === 'undefined') {
 kids.push(new Paragraph({ children: [new PageBreak()] }));
 kids.push(new Paragraph({ spacing: { after: 200 }, children: [new TextRun({ text: 'Inhoud', font: SANS, bold: true, size: 32, color: NAVY })] }));
 kids.push(new TableOfContents('Inhoud', { hyperlink: true, headingStyleRange: '1-2' }));
+}
 
 const bijlagen = [];
 const img = (f, w, h, alt) => new ImageRun({ type: 'png', data: fs.readFileSync(f), transformation: { width: w, height: h }, altText: { title: alt, description: alt, name: alt } });
