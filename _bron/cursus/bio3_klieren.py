@@ -51,7 +51,7 @@ k3 = f'''<h3>De zweetklieren</h3>
   ['speekselklier', 'speeksel', 'maakt voedsel nat en glad, en begint met de vertering van zetmeel'],
   ['zweetklier', 'zweet', 'koelt het lichaam af als het zweet verdampt'],
   ['traanklier', 'traanvocht', 'houdt het oog vochtig en spoelt vuil weg']])}
-<p>Nog voorbeelden: de talgklier en de melkklier.</p>
+<h3>Overzicht: waar liggen de exocriene klieren?</h3><p>Een overzicht om op te zoeken. Je hoeft ze niet allemaal te kennen: ken er twee van elke soort.</p><table class="vb grid"><tr><td><b>Exocriene klier</b></td><td><b>Waar ligt ze?</b></td><td><b>Waar gaat de afscheiding naartoe?</b></td></tr><tr><td>traanklieren</td><td>boven de oogkassen</td><td>traanvocht naar het oog</td></tr><tr><td>speekselklieren</td><td>onder de tong, onder de kaak en voor de oren</td><td>speeksel via buisjes naar de mondholte</td></tr><tr><td>zweetklieren en talgklieren</td><td>verspreid over bijna de hele huid</td><td>zweet en talg naar de huid</td></tr><tr><td>maagklieren en darmklieren</td><td>in het slijmvlies van de maagwand en de darmwand</td><td>verteringssappen in de maag en de darm</td></tr><tr><td>alvleesklier (exocrien deel) en lever</td><td>in de bovenbuik</td><td>alvleessap en gal via buisjes naar de dunne darm</td></tr><tr><td>melkklieren</td><td>in het borstweefsel</td><td>melk via de tepel naar buiten</td></tr></table>
 {tool(KTOOL + '#lesB', 'Oefen met de exocriene klieren in de tool')}'''
 
 k4 = f'''<p>Hormoonklieren liggen verspreid over het hele lichaam. Ze hebben geen afvoerbuis: hun <b>hormonen</b> gaan in het bloed.</p>
@@ -61,7 +61,7 @@ k4 = f'''<p>Hormoonklieren liggen verspreid over het hele lichaam. Ze hebben gee
   ['schildklier', 'thyroxine', 'regelt hoe snel je stofwisseling werkt en helpt bij de groei'],
   ['bijnier', 'adrenaline', 'maakt je lichaam klaar voor actie bij schrik of stress'],
   ['alvleesklier', 'insuline en glucagon', 'regelt de hoeveelheid suiker in je bloed']])}
-<p>Nog hormoonklieren: de hypofyse, de eierstokken en de teelballen.</p>
+<h3>Overzicht: waar liggen de hormoonklieren?</h3><p>Een overzicht om op te zoeken. Je hoeft ze niet allemaal te kennen: ken er twee van elke soort.</p><table class="vb grid"><tr><td><b>Endocriene klier</b></td><td><b>Waar ligt ze?</b></td></tr><tr><td>hypofyse en pijnappelklier</td><td>diep in de hersenen</td></tr><tr><td>schildklier en bijschildklieren</td><td>vooraan in de hals, rond de luchtpijp</td></tr><tr><td>thymus (zwezerik)</td><td>achter het borstbeen, tussen de longen</td></tr><tr><td>bijnieren</td><td>als kleine kapjes boven op de nieren</td></tr><tr><td>alvleesklier</td><td>bovenaan in de buikholte, achter de maag (de eilandjes van Langerhans zijn het endocriene deel)</td></tr><tr><td>geslachtsklieren</td><td>eierstokken: links en rechts onderaan in de buikholte (vrouw); teelballen: in de balzak (man)</td></tr></table><p>Al deze klieren geven hun hormonen af aan het <b>bloed</b>.</p>
 <p>De <b>alvleesklier</b> is bijzonder: ze is ook een <b>exocriene</b> klier. Via een afvoerbuis brengt ze alvleessap naar de darm, voor de vertering.</p>
 {tool(KTOOL + '#lesC', 'Klik de hormoonklieren aan in de tool')}'''
 

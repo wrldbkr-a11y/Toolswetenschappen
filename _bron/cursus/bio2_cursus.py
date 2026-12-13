@@ -174,8 +174,10 @@ def fig_arm(buigen=True, tx=330):
     if buigen: o += t(tx, 330, 'biceps trekt samen:', INK, size=14) + t(tx, 350, 'de arm buigt', INK, size=14)
     else: o += t(tx, 470, 'triceps trekt samen:', INK, size=14) + t(tx, 488, 'de arm strekt', INK, size=14)
     return o
-def fig_armen():
-    return svg(fig_arm(True, 230) + f'<g transform="translate(330,0)">{fig_arm(False, 200)}</g>', 680, 500)
+def fig_armen():   # eigen tekening: _bron/figuren/biceps_triceps.py
+    sys.path.insert(0, '/home/claude/toolswetenschappen/_bron/figuren')
+    from biceps_triceps import figuur as bt
+    return bt().replace('width="760" xmlns', 'style="width:100%;max-width:680px;height:auto" xmlns')
 def slokdarm(o, x0, x1, yc, bx, hw=26, toon_spieren=True, labels=False):
     """slokdarm van x0 tot x1 (mond links, maag rechts); voedselbrok in bx.
     Achter de brok (links): kringspieren samen -> nauw. Voor de brok (rechts): lengtespieren samen -> wijd."""
@@ -476,7 +478,7 @@ b6_2 = f'''{figuur(plat('svg-spiertypes'), 'De drie soorten spierweefsel onder d
   ['cellen vertakt', 'nee', 'nee', 'ja'], ['werking', 'bewust (je kan ze sturen)', 'onbewust (vanzelf)', 'onbewust (vanzelf)'], ['vermoeid', 'raakt snel vermoeid', 'raakt niet snel vermoeid', 'raakt niet vermoeid']])}
 {tool(TOOL + '#e3', 'Oefen: kruis de juiste vakjes aan')}'''
 b6_3 = f'''<p>Een spier trekt samen als ze een <b>impuls</b> krijgt. Ze kan zichzelf niet uitrekken. Dat doet haar <b>antagonist</b>: de spier die de tegengestelde beweging maakt.</p>
-{figuur(fig_armen(), 'Biceps en triceps zijn antagonisten.')}
+{figuur(fig_armen(), 'Biceps en triceps zijn antagonisten. Donkerrood: de spier trekt samen (kort en dik). Lichtrood: de spier is ontspannen (lang en dun).')}
 <p>Andere antagonisten: <b>quadriceps</b> (been strekken) en <b>hamstrings</b> (been buigen).</p>
 <h3>De slokdarm: peristaltiek</h3>
 <p>In de wand van de slokdarm liggen twee lagen <b>gladde spieren</b>:</p>
