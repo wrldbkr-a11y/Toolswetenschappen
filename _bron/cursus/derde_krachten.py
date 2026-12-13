@@ -430,8 +430,8 @@ d4 = f'''<p><b>Ontbinden</b> is het omgekeerde van samenstellen: je vervangt é�
 <p>Je trekt een koffer met wieltjes met een kracht van 50 N, schuin omhoog onder 30° met de grond. Alleen de <b>horizontale component</b> F<sub>x</sub> ≈ 43 N trekt de koffer <b>vooruit</b>. De <b>verticale component</b> F<sub>y</sub> ≈ 25 N tilt de koffer een beetje <b>op</b>. Controle met Pythagoras: √(43² + 25²) ≈ 50 N. Hoe schuiner je trekt, hoe kleiner F<sub>x</sub>.</p>
 <h3>Ontbinden in het dagelijks leven</h3>
 <p>Vaak werkt maar één component van een kracht mee. Kijk welk deel van de kracht nuttig is.</p>
-<table class="vb"><tr><td>Een grasmaaier duwen</td><td>Je duwt schuin naar beneden langs de stang. F<sub>x</sub> duwt de maaier vooruit. F<sub>y</sub> drukt hem tegen de grond: dat helpt niet om vooruit te gaan.</td></tr>
-<tr><td>Een slee op een helling</td><td>De zwaartekracht wijst recht naar beneden. Je ontbindt ze langs de helling (de slee glijdt naar beneden) en loodrecht op de helling (de slee drukt tegen de helling). Hoe steiler de helling, hoe groter de component langs de helling.</td></tr>
+<table class="vb"><tr><td>Een grasmaaier duwen</td><td>Je duwt schuin naar beneden langs de stang. F<sub>x</sub> duwt de maaier vooruit. F<sub>y</sub> is naar de grond gericht: dat helpt niet om vooruit te gaan.</td></tr>
+<tr><td>Een slee op een helling</td><td>De zwaartekracht wijst recht naar beneden. Je ontbindt ze langs de helling (de slee glijdt naar beneden) en loodrecht op de helling (naar de helling toe). Hoe steiler de helling, hoe groter de component langs de helling.</td></tr>
 <tr><td>Een lamp aan twee kabels</td><td>Je ontbindt de zwaartekracht op de lamp in de richting van elke kabel. De kabel die het steilst hangt, moet het meest dragen.</td></tr>
 <tr><td>Natte was aan een waslijn</td><td>Hangt de waslijn bijna horizontaal, dan zijn de krachten in de lijn veel groter dan het gewicht van de was. Daarom kan een strak gespannen waslijn knappen.</td></tr></table>
 <p>De gegeven richtingen hoeven dus niet loodrecht te zijn (de lamp, de waslijn): je kan een kracht volgens elke twee richtingen ontbinden met dezelfde methode.</p>

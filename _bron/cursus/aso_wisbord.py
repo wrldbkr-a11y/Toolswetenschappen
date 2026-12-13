@@ -54,5 +54,5 @@ WB = {
             [('Een boek ligt op een tafel. Welke kracht werkt op de tafel?', 'het gewicht F<sub>G</sub>', 'de zwaartekracht'),
              ('Teken ' + VF + '<sub>N</sub> op een boek op een tafel.', 'vanuit het contactvlak, op het boek, naar boven'),
              ('Hoe groot is het gewicht van een astronaut in het ISS? En zijn massa?', 'gewicht 0 (gewichtloos), massa blijft', 'massa 0')],
-            [('Wat meet een weegschaal eigenlijk?', 'het gewicht (hoe hard je erop drukt); ze toont kg')]),
+            [('Wat meet een weegschaal eigenlijk?', 'het gewicht (de kracht die je op de weegschaal uitoefent); ze toont kg')]),
 }

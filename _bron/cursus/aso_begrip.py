@@ -24,7 +24,7 @@ IDEE = {
  'h3c': 'Niet elke kracht apart bepaalt de beweging, maar alle krachten samen: de resulterende kracht. Is die nul, dan verandert er niets aan de beweging.',
  'h4a': 'De aarde trekt aan alles in haar buurt, ook zonder het aan te raken. Altijd naar haar middelpunt, dus voor ons naar beneden.',
  'h4b': 'Hoe meer massa, hoe harder de aarde trekt. Op een ander hemellichaam trekt het veld sterker of zwakker: dat zegt g.',
- 'h4c': 'Massa is hoeveel stof je hebt en blijft overal gelijk. Gewicht is hoe hard je op je steun drukt. Normaalkracht is hoe hard de steun terugduwt.',
+ 'h4c': 'Massa is hoeveel stof je hebt en blijft overal gelijk. Gewicht is de kracht die je uitoefent op een steun. Normaalkracht is de kracht die de steun op jou uitoefent.',
  'h5': 'Een veer wil altijd terug naar haar eigen lengte. Hoe verder je ze uitrekt of samendrukt, hoe harder ze terug trekt of duwt.',
 }
 
@@ -125,7 +125,7 @@ u3 = oef_fig('opl_x', 0, 'Uitdaging · Duwen op een boek', 'Een boek van 1,0 kg 
     [('Analyse', 'op het boek werken drie krachten: F<sub>z</sub> (aarde), F<sub>hand</sub> (je hand) en F<sub>N</sub> (tafel).'),
      ('Rust', 'het boek blijft liggen → F<sub>r</sub> = 0: naar boven = naar beneden'), ('Normaalkracht', 'F<sub>N</sub> = F<sub>z</sub> + F<sub>hand</sub> = 10 N + 10 N = 20 N'),
      ('Tekenen', 'F<sub>z</sub>: 4 hokjes vanuit het midden naar beneden · F<sub>hand</sub>: 4 hokjes vanuit de stip bovenaan (daar raakt je hand het boek), naar beneden · F<sub>N</sub>: 8 hokjes vanuit het contactvlak naar boven')],
-    'F<sub>N</sub> = 20 N: de tafel duwt harder terug omdat jij mee duwt.', sc_boekhand(True))
+    'F<sub>N</sub> = 20 N: de tafel oefent een grotere kracht uit op het boek, omdat jij er ook een kracht op uitoefent.', sc_boekhand(True))
 u4 = oef('opl_x', 0, 'Uitdaging · Klopt de redenering?', 'Yasmine zegt: "Een astronaut in het ISS is gewichtloos. Dus werkt er geen zwaartekracht op hem." Het ISS vliegt op 400 km hoogte; daar is g ongeveer 8,7 N/kg. Beoordeel haar redenering en verbeter ze.',
     [('Analyse', 'Yasmine haalt gewicht en zwaartekracht door elkaar.'), ('Zwaartekracht', 'g = 8,7 N/kg is niet 0, dus er werkt wel zwaartekracht: bijna 90 % van die op aarde.'),
      ('Gewichtloos', 'hij oefent op geen enkele steun een kracht uit (alles valt samen rond de aarde), dus zijn gewicht is 0.')], 'Gewichtloos betekent: geen gewicht, niet: geen zwaartekracht.')

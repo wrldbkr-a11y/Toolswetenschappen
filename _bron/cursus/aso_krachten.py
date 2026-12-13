@@ -130,7 +130,7 @@ figuur(fig_boek, 'Een boek op een tafel: drie even grote, maar verschillende kra
 <tr><td>F<sub>z</sub></td><td>de aarde</td><td>het boek</td><td>zwaartepunt van het boek</td></tr>
 <tr><td>F<sub>N</sub></td><td>de tafel</td><td>het boek</td><td>contactvlak, op het boek</td></tr>
 <tr><td>F<sub>G</sub></td><td>het boek</td><td>de tafel</td><td>contactvlak, op de tafel</td></tr></table>''' + \
-LET + 'Op een weegschaal lees je je massa in kg af, maar de weegschaal meet eigenlijk je gewicht: hoe hard je erop drukt.</div>' + \
+LET + 'Op een weegschaal lees je je massa in kg af, maar de weegschaal meet eigenlijk je gewicht: de kracht die je op de weegschaal uitoefent.</div>' + \
 tool('krachten-3aso.html#zw4', 'Bekijk de drie krachten in drie situaties')
 
 # ---------- hoofdstuk 5: veerkracht ----------

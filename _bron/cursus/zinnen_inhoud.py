@@ -105,7 +105,7 @@ Z = {
    'Als de resulterende kracht nul is, verandert de snelheid niet. Het voorwerp blijft dus stilstaan of beweegt even snel rechtdoor.')],
  'cursus-zwaartekracht-wrijving-veer.html': [
   ('volle kast → grotere normaalkracht → grotere maximale statische wrijvingskracht → moeilijker te verschuiven',
-   'Een volle kast drukt harder op de vloer, zodat de normaalkracht groter is. Daardoor is ook de maximale statische wrijvingskracht groter. Daarom is een volle kast moeilijker te verschuiven.'),
+   'Een volle kast oefent een grotere kracht uit op de vloer, zodat de normaalkracht groter is. Daardoor is ook de maximale statische wrijvingskracht groter. Daarom is een volle kast moeilijker te verschuiven.'),
   ('wielen blokkeren → banden schuiven → dynamische wrijving → kleiner → langere remweg',
    'Als de wielen blokkeren, schuiven de banden over de weg. Dan werkt de dynamische wrijving, en die is kleiner dan de statische. Daardoor wordt de remweg langer.')],
  # ---------------- fysica 3ASO

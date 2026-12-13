@@ -84,7 +84,7 @@ d4 = kader('Definities', '''<p><b>Massa m</b> (kg): hoeveel stof een voorwerp be
 <p><b>Gewicht F<sub>G</sub></b> (N): de kracht die een voorwerp uitoefent op zijn steun of zijn ophangpunt.</p>
 <p><b>Gewichtloosheid</b>: een voorwerp oefent op geen enkele steun en op geen enkel ophangpunt een kracht uit: F<sub>G</sub> = 0. De zwaartekracht werkt nog wel.</p>''') + \
 '''<p>Een astronaut in het ISS en een springer op een trampoline in de lucht zijn <b>gewichtloos</b>. Ze vallen samen met alles rond hen: niets oefent een kracht uit op een steun. De zwaartekracht werkt wel: zonder zwaartekracht zou het ISS rechtdoor de ruimte in vliegen.</p>''' + \
-LET + 'Op een weegschaal lees je een massa in kg af, maar de weegschaal meet je <b>gewicht</b>: hoe hard je erop drukt. Spring je op de weegschaal, dan geeft ze even meer aan.</div>'
+LET + 'Op een weegschaal lees je een massa in kg af, maar de weegschaal meet je <b>gewicht</b>: de kracht die je op de weegschaal uitoefent. Spring je op de weegschaal, dan geeft ze even meer aan.</div>'
 _h4c = NW(a['h4c'])
 d5 = _h4c[_h4c.index('<p>Een <b>normaalkracht'):]
 d6 = kader('Definities', f'''<p><b>Wrijvingskracht</b>: de kracht die de beweging van een voorwerp tegenwerkt. Ze werkt op het voorwerp, in het contactvlak, evenwijdig met de ondergrond.</p>
@@ -98,7 +98,7 @@ d6 = kader('Definities', f'''<p><b>Wrijvingskracht</b>: de kracht die de bewegin
 d7 = kader('Formule', f'''<p class="formule">{FWM} = {MU} · F<sub>N</sub></p>
 <p>{MU} = <b>statische wrijvingscoëfficiënt</b> (geen eenheid). Hij hangt af van de twee oppervlakken: rubber op droog asfalt ≈ 0,9, rubber op nat asfalt ≈ 0,5, ijzer op ijs ≈ 0,03.</p>
 <p>Omvormen: <b>{MU} = {FWM} / F<sub>N</sub></b> en <b>F<sub>N</sub> = {FWM} / {MU}</b>.</p>''') + \
-    f'''<p>In woorden: hoe groter de normaalkracht, hoe groter de maximale statische wrijvingskracht (recht evenredig). Een volle kast duwt harder op de vloer, dus moet je harder duwen. Op een horizontale vloer is F<sub>N</sub> = F<sub>z</sub> = m · g.</p>''' + \
+    f'''<p>In woorden: hoe groter de normaalkracht, hoe groter de maximale statische wrijvingskracht (recht evenredig). Een volle kast oefent een grotere kracht uit op de vloer, dus moet je harder duwen. Op een horizontale vloer is F<sub>N</sub> = F<sub>z</sub> = m · g.</p>''' + \
     tool('krachten.html#wr2', 'Verander de normaalkracht en de oppervlakken in de tool') + \
     '<h3>Rollen, remmen en glijden</h3>' + figuur(f_rollen(), 'Links rolt het wiel: het stukje band dat de weg raakt, schuift niet. Rechts blokkeert het wiel bij hard remmen: de band schuift over de weg.') + \
     kader('Rolweerstand en schuifwrijving', '<p><b>Rollen</b>: een wiel en een band vervormen een beetje. Dat geeft een kleine tegenwerkende kracht: de <b>rolweerstand</b>. Ze is veel kleiner dan de schuifwrijving. Daarom rolt een fiets lang uit.</p><p><b>Schuiven</b>: blokkeert het wiel, dan schuift de band over de weg. Dan werkt de <b>schuifwrijving</b>: de dynamische wrijving, en die is kleiner dan ' + FWM + '.</p>') + \
@@ -156,14 +156,14 @@ C = dict(delen=[
     ('Bereken de zwaartekracht op een astronaut van 75 kg op de maan (zwaarteveldsterkte 1,62 N/kg).', 'F<sub>z</sub> = m · g = 75 kg · 1,62 N/kg = 1,2 · 10² N.')],
    ([('Eenheid van kracht?', 'N')], [('F<sub>z</sub> = 98 N op aarde: m?', '10 kg', '961 kg'), ('Massa op de maan tegenover de aarde?', 'gelijk', 'kleiner')], [('Grafiek m in functie van g?', 'horizontale lijn')]),
    steun='Gegeven → gevraagd → formule → oplossing met eenheden → antwoordzin.'),
- D('Massa is hoeveel stof je hebt. Gewicht is hoe hard je op je steun drukt. Zonder steun ben je gewichtloos, maar de zwaartekracht werkt nog.',
+ D('Massa is hoeveel stof je hebt. Gewicht is de kracht die je uitoefent op een steun. Zonder steun ben je gewichtloos, maar de zwaartekracht werkt nog.',
    ('In de lift', 'Je staat op een weegschaal in een lift. De kabel breekt (in gedachten!) en de lift valt. Wat toont de weegschaal?',
     [('Massa', 'blijft gelijk: dezelfde hoeveelheid stof.'), ('Zwaartekracht', 'werkt nog: je valt.'),
-     ('Gewicht', 'jij en de weegschaal vallen even snel: je drukt er niet meer op. De weegschaal toont 0: gewichtloos.')]),
+     ('Gewicht', 'jij en de weegschaal vallen even snel: je oefent er geen kracht meer op uit. De weegschaal toont 0: gewichtloos.')]),
    [('Waarom is een astronaut in het ISS gewichtloos, terwijl de zwaartekracht daar nog bijna even groot is?', 'Hij valt samen met het ISS rond de aarde: hij oefent op geen enkele steun een kracht uit. F<sub>G</sub> = 0, F<sub>z</sub> ≠ 0.'),
     ('Wat is het verschil tussen massa en gewicht?', 'Massa: hoeveelheid stof (kg), overal gelijk. Gewicht: kracht op de steun of het ophangpunt (N).')],
    ([('Wat meet een weegschaal echt?', 'je gewicht')], [('Gewicht: eenheid?', 'N', 'kg'), ('Gewichtloos: werkt F<sub>z</sub> nog?', 'ja', 'nee')], [('Waar werkt het gewicht op?', 'op de steun of het ophangpunt')]),
-   '"Gewichtloos" betekent <b>niet</b> "geen zwaartekracht". De zwaartekracht werkt nog, je drukt alleen op niets.'),
+   '"Gewichtloos" betekent <b>niet</b> "geen zwaartekracht". De zwaartekracht werkt nog, maar je oefent op niets een kracht uit.'),
  D('Ligt een voorwerp op een steun, dan werken er drie verschillende krachten: F_z op het voorwerp, F_N op het voorwerp, en F_G op de steun.',
    ('Een laptop op je knieën', 'Je laptop (2,0 kg) ligt op je knieën. Benoem de drie krachten en zeg waar ze werken.',
     [(FZ, 'de aarde oefent een kracht uit op de laptop: op de laptop, in het zwaartepunt, 20 N naar beneden.'), (FN, 'je knieën oefenen een kracht uit op de laptop: op de laptop, vanuit het contactvlak, 20 N naar boven.'),
@@ -181,7 +181,7 @@ C = dict(delen=[
     ('Waarom remt een auto met ABS korter?', 'De wielen blokkeren niet: de statische wrijving werkt, en die is groter dan de dynamische. Je kan bovendien blijven sturen.')],
    ([('Waarom glij je uit op ijs?', 'weinig wrijving')], [('Je duwt 50 N, de kast blijft staan. F<sub>w,s</sub>?', '50 N', '0 N'), ('Blokkerende wielen: statisch of dynamisch?', 'dynamisch')], [('Wat is aquaplaning?', 'water tussen band en weg: bijna geen wrijving')]),
    'Wrijving is niet altijd lastig: zonder wrijving kan je niet stappen, niet fietsen en niet remmen.'),
- D('De maximale statische wrijvingskracht hangt af van hoe hard het voorwerp op de ondergrond drukt (F_N) en van de twee oppervlakken (μ_s).',
+ D('De maximale statische wrijvingskracht hangt af van de normaalkracht (F_N) en van de twee oppervlakken (μ_s).',
    ('Kan Youssef de kast verschuiven?', 'Een kast van 60 kg staat op een houten vloer (μ<sub>s</sub> = 0,40). Youssef duwt met 200 N. Komt ze in beweging? (g = 9,81 N/kg)',
     [('Normaalkracht', 'op een horizontale vloer is F<sub>N</sub> = F<sub>z</sub> = 60 kg · 9,81 N/kg = 589 N.'), ('Maximum', 'F<sub>w,s,max</sub> = μ<sub>s</sub> · F<sub>N</sub> = 0,40 · 589 N = 235,6 N.'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 235,6 N ≈ 2,4 · 10² N'),
      ('Besluit', '200 N < 236 N: de kast blijft staan. Hij moet harder duwen dan 236 N.')]),
