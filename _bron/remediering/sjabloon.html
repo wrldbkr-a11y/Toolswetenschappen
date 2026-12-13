@@ -94,9 +94,7 @@ const BOOKWIDGETS = {
   'Biologie 3de jaar': 'https://www.bookwidgets.com/play/G5P1BHu2-iQAFmHwsGQAAA/SJP57SU/remediering-3-a?teacher_id=5350926381481984'
 };
 const BW_NAAM = {'Chemie 3de jaar':'Remediëring Chemie 3ASO','Fysica 3de jaar':'Remediëring Fysica 3NW','Fysica 4de jaar':'Remediëring Fysica 4NW','Fysica 5de jaar':'Remediëring Fysica 5Wet','Biologie 3de jaar':'Remediëring Biologie 3ASO','Fysica 3ASO':'Remediëring Fysica 3ASO'};
-const bwStappen = (k, moment) => BOOKWIDGETS[k.id]
-  ? `<ol class="bw"><li>Open de BookWidget <b>Remediëring ${e(k.titel)}</b>.</li><li>Kies <b>${moment}</b>.</li><li>Laad je foto's op.</li><li>Typ je voornaam, je naam en je klas.</li><li>Klik op <b>Indienen</b>.</li></ol>`
-  : `<ol class="bw"><li>Open de BookWidget <b>${BW_NAAM[k.groep] || 'Remediëring'}</b>.</li><li>Vraag 1: kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b>.</li><li>Vraag 2: kies <b>${moment}</b>.</li><li>Vraag 3: laad je foto's op.</li><li>Typ je voornaam, je naam en je klas.</li><li>Klik op <b>Indienen</b>.</li></ol>`;
+const bwStappen = (k, moment) => `<ol class="bw"><li>Open <b>Smartschool</b> en zoek in je planner de opdracht <b>Remediëring</b>.</li><li>Open daar de BookWidget. Je bent al aangemeld: je naam staat er vanzelf bij.</li><li>Kies <b>${k.plaats ? e(k.plaats) + ' · ' : ''}${e(k.titel)}</b> en <b>${moment}</b>.</li><li>Laad je foto's op en klik op <b>Indienen</b>.</li></ol>`;
 /* ============================================================================================ */
 const KAARTEN = /*KAARTEN*/;
 const STRAT = /*STRAT*/;
@@ -184,7 +182,6 @@ function kaartNa(k){
   <section class="stap"><h2><span class="nr">4</span>Lever in</h2>
     <p>Neem duidelijke foto's van je tabel, je verbeterde vragen, je testoefening en je zin. Vul daarna je <a href="foutenlogboek.html"><b>foutenlogboek</b></a> aan: één rij voor deze toets.</p>
     ${bwStappen(k, 'na de toets')}
-    <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
   <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (na de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
@@ -228,7 +225,6 @@ function kaart(k, modus){
   <section class="stap"><h2><span class="nr">3</span>Lever in</h2>
     <p>Neem duidelijke foto's van <b>alles wat je op papier maakte</b>: je doelen met <span class="schaal">✓ ~ ✗</span>, je woorden en al je oefeningen, verbeterd in het groen.</p>
     ${bwStappen(k, 'voor de toets')}<p>Lever in ten laatste de dag voor de toets.</p>
-    <div class="links">${bw ? `<a href="${bw}" target="_blank" rel="noopener">📤 Naar BookWidgets</a>` : `<button class="knop" disabled>📤 Link naar BookWidgets volgt</button>`}</div>
   </section>
 
   <details class="extra"><summary>Wil je nog meer oefenen?</summary>
