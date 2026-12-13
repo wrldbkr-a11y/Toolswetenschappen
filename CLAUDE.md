@@ -180,7 +180,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 ## 14. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).
 - Per hoofdstuk de lesdoelen in leerlingentaal, met het leerplandoel erbij.
-- Per hoofdstuk: de typische fouten, 1 à 2 voorbeelden uit de leefwereld, wat leerlingen zelf moeten kunnen tekenen of berekenen.
+- Per hoofdstuk: de typische fouten en wat leerlingen zelf moeten kunnen tekenen of berekenen.
+- Leefwereld: Claude stelt per hoofdstuk 2 à 3 situaties voor (met toetsvraag); de collega kiest er één en past ze aan aan de eigen leerlingen. De nalezer kijkt na of ze binnen de leerstof van de richting valt.
 - Bronmateriaal dat mag gebruikt worden (eigen cursus, notities, oefeningen).
 - Een vaste nalezer per hoofdstuk, die binnen een afgesproken termijn feedback geeft.
 - De basis (deze richtlijnen, het stramien, de vormgeving) blijft gemeenschappelijk. Voorstellen om de basis te wijzigen gaan naar de coördinator, niet rechtstreeks in de bestanden.
