@@ -176,7 +176,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Titels in de remediëring zijn exact de hoofdstuknamen uit de cursus (`TITEL` in `bouw_rem.py`). Verklaren heet ook hier de ketting (van … daardoor … tot). Voor de toets: ook de Leefwereld-situaties uitleggen.
 - Verbetercodes (nog in test, enkel bij S): fysica (3NW, 4NW, 5Wet) 1–13, natuurwetenschappen 3ASO 1–14. De groepen A–D zijn de gemeenschappelijke basis; de gedetailleerde codes zijn optioneel (openklikbaar).
 - Foutenlogboek (foutenlogboek.html): per toets de streepjes per groep A–D, de code die het vaakst terugkomt en de actie; vóór het examen een korte reflectie.
-- Alles wat de leerling op papier maakt, gaat als foto mee via BookWidgets (één widget per vak en richting). De leerkracht koppelt de widget aan een opdracht "Remediëring" in Smartschool: de leerling opent ze via de planner, is automatisch aangemeld (geen naam typen) en de leerkracht ziet wie indiende en wie niet. De remediëringspagina verwijst naar die opdracht, niet naar een losse BookWidgets-link.
+- Alles wat de leerling op papier maakt, gaat als foto mee via BookWidgets (één widget per vak en richting). De leerkracht koppelt de widget aan één opdracht "Remediëring" per klas per trimester in Smartschool (bij een nieuwe inzending wist de leerling eerst de vorige; de leerkracht blijft de vorige inzendingen zien): de leerling opent ze via de planner, is automatisch aangemeld (geen naam typen) en de leerkracht ziet wie indiende en wie niet. De remediëringspagina verwijst naar die opdracht, niet naar een losse BookWidgets-link.
 
 ## 14. Wat een collega aanlevert voor een nieuw vak of jaar
 - Het leerstofoverzicht van het jaar (thema's en hoofdstukken, in volgorde).
