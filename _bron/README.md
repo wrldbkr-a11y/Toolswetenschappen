@@ -197,3 +197,4 @@ Oplossingenweergave: `_bron/kijk/oplossingen_weergave.py` (idempotent, `<script 
 Zonder hulp: `_bron/kijk/zonder_hulp.py` (inhoud `zonder_hulp_inhoud.py`, idempotent): per paragraaf van de lesdoelen één opdracht op papier met model en zelfbeoordeling; lesdoelen pas afvinkbaar na "Juist". Draai na de bouw van de tools, vóór `doelen_kort.py` (die neemt de opdracht mee in de groep) en `lettertype.py`.
 
 Helder: `_bron/kijk/helder.py` (idempotent): Test jezelf met een eigen label, de regel "Wat moet je kennen?" onder de lesdoelen en onderaan "Wat moet je kennen en kunnen?" (vervangt de samenvatting; de kern blijft tussen <!--kern--> en <!--/kern-->). Draai na leefwereld.py en vóór lettertype.py. Word: extract.js zet `test` bij Test jezelf, maak_docx.js geeft het label "✓ Test jezelf".
+Video's van buiten (alleen online, een link, geen kopie): `_bron/kijk/video.py` (lijst in het script; idempotent, `<!--video-->`). Draai vóór `lettertype.py`.
