@@ -35,7 +35,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 ## 5. Vakwoorden (algemeen)
 - Krachten: de pijl begint op het voorwerp waarop de kracht werkt, in het aangrijpingspunt. F_z in het zwaartepunt. F_G = gewicht, op de steun of het ophangpunt. F_N vanuit het contactvlak op het voorwerp.
 - Krachten neutraal beschrijven: "X oefent een kracht uit op Y". De leerling besluit zelf de richting en de zin. Nooit "drukt op", "duwt omhoog".
-- Gewicht is de kracht uitgeoefend op een steun (of een ophangpunt). Niet "hoe hard je op je steun drukt". Een weegschaal meet je gewicht: de kracht die je op de weegschaal uitoefent. Een persoon die duwt ("je duwt een kast") mag gewone taal blijven.
+- Gewicht is de kracht uitgeoefend op een steun (of een ophangpunt). Gewichtloos: er is geen steun (en geen ophangpunt); in het ISS valt alles mee, ook de vloer. Niet "hoe hard je op je steun drukt". Een weegschaal meet je gewicht: de kracht die je op de weegschaal uitoefent. Een persoon die duwt ("je duwt een kast") mag gewone taal blijven.
 - Druk is geen kracht.
 - Rechterhandregel: duim = I, wijsvinger = B, middelvinger = F_L.
 - Vectorteken boven het symbool bij een pijl in een tekening; geen pijltje als er een grootte bij staat (F₁ = 60 N).
