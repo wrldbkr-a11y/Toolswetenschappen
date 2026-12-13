@@ -401,6 +401,7 @@ w3 = f'''{ttabel(['Manier', 'Wat doen de deeltjes?', 'Voorbeeld'], [
 w4 = f'''{kader('Specifieke warmtecapaciteit', '<p>Q = c · m · ΔT</p><p><b>c</b>: de warmte die nodig is om <b>1 kg</b> van een stof <b>1 °C</b> op te warmen, in J/(kg · °C).</p><p>Omvormen: c = Q / (m · ΔT)&emsp;&emsp;m = Q / (c · ΔT)&emsp;&emsp;ΔT = Q / (c · m)</p>')}
 {kader('Warmtecapaciteit', '<p>C = c · m (in J/°C): de warmte om een <b>voorwerp</b> 1 °C op te warmen.</p>')}
 {ttabel(['Stof', 'water', 'aluminium', 'glas', 'ijzer', 'koper', 'lood'], [['c in J/(kg · °C)', '4186', '900', '840', '450', '390', '130']])}
+<p><b>Water</b> heeft een heel grote specifieke warmtecapaciteit (ook <b>soortelijke warmtecapaciteit</b> genoemd): 4186 J/(kg · °C). Water heeft veel warmte nodig om op te warmen en geeft veel warmte af als het afkoelt. Daarom is het klimaat aan zee milder, koelt water de motor van een auto en blijft een warmwaterkruik lang warm.</p>
 <h3>Warmtecapaciteit aflezen uit een grafiek</h3>
 <p>Je geeft twee voorwerpen evenveel warmte. Het voorwerp met de <b>kleinste</b> warmtecapaciteit wordt het <b>warmst</b>: het heeft minder warmte nodig per graad.</p>
 {figuur(tq_graf([('#dc2626', [(0, 20), (10, 60)], 'A'), ('#2563eb', [(0, 20), (20, 40)], 'B')], 20, 20, 60, [0, 5, 10, 15, 20], [20, 30, 40, 50, 60]), 'A stijgt steiler dan B: bij dezelfde warmte wordt A warmer. A heeft de kleinste warmtecapaciteit.')}
