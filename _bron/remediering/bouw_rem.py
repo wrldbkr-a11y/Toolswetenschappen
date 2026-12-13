@@ -205,6 +205,26 @@ for basis, delen in SPLIT.items():     # één remediëring per toets
                                  [f'v{nv[int(t[1:])]}' for t in MAP[basis][x].split() if t[0] == 'v' and int(t[1:]) in nv]) for x in d['doelen']]
         nieuw.append(k)
     kaarten[i:i] = nieuw
+
+# titels exact zoals de hoofdstukken in de cursus (richtlijn §4: zelfde namen); één toets kan meerdere hoofdstukken dekken
+TITEL = {
+ 'chemie-pse': 'Periodiek systeem van de elementen', 'chemie-samenstelling': 'Enkelvoudige en samengestelde stoffen',
+ 'chemie-reactiewetten': 'Chemische reactiewetten', 'chemie-energie': 'Energie bij chemische reacties',
+ 'krachten-inleiding': 'Krachten (2.1–2.2): effect en tekenen', 'krachten-samenstellen': 'Krachten (2.3–2.4): samenstellen en ontbinden',
+ 'krachtmoment': 'Krachtmoment', 'snelheid-3nw': 'Basisbegrippen van een beweging en Snelheid',
+ 'energie-behoud': 'Behoud van energie en rendement', 'gaswetten': 'De gaswetten',
+ 'lading-stroom': 'Geladen toestand en Spanning en stroomsterkte', 'stroomkring': 'Enkelvoudige stroomkring',
+ 'schakelingen-4nw': 'Schakelingen en elektrische energie', 'magnetisme': 'Magnetische verschijnselen',
+ 'lorentzkracht': 'Kracht op een elektrische stroom', 'atoommodel': 'Het atoommodel', 'kernverval': 'Verval van kernen',
+ 'radioactiviteit': 'Radioactiviteit in de maatschappij', 'bio-oog': 'Bouw van het oog en Werking van het oog',
+ 'bio-klieren': 'Reactie door klieren en Reactie bij andere organismen',
+ 'bio-zenuwstelsel': 'Het menselijk organisme als systeem, Bouw en functie van het zenuwstelsel en Impulsen doorgeven',
+ 'bio-coordinatie': 'Coördinerende rol van het zenuwstelsel en van het hormoonstelsel',
+ 'krachten-3aso': 'Rekenen in de fysica, Krachten, Zwaartekracht en Veerkracht',
+ 'snelheid-3aso': 'Basisbegrippen van een beweging en Snelheid',
+}
+for k in kaarten:
+    if k['id'] in TITEL: k['titel'] = TITEL[k['id']]
 groepvolg = list(dict.fromkeys(k['groep'] for k in kaarten))
 def _volg(k):
     m = re.match(r'Thema (\d+) · H(\d+)', k['plaats'] or ''); return (groepvolg.index(k['groep']), int(m.group(1)) if m else 99, int(m.group(2)) if m else 99)

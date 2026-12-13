@@ -4,10 +4,10 @@
 SPLIT = {
  'krachten': [
   dict(id='krachten-inleiding', titel='Inleiding krachten: effect en tekenen', plaats='Thema 2 · H2 (2.1–2.2)', doelen=[0, 1, 2, 3], oef=[1, 2, 3, 4, 5], vragen=[],
-       strat='toets', opdr='Schrijf met je cursus dicht op: wat is het statisch en wat is het dynamisch effect van een kracht? Geef van elk een voorbeeld. Wat zijn de vier kenmerken van een kracht? Teken daarna op ruitjes een kracht van 60 N naar rechts (1 hokje ≙ 20 N). Kijk na en verbeter in het groen.',
+       strat='toets', opdr='Schrijf met je cursus dicht op: wat is het statisch en wat is het dynamisch effect van een kracht? Geef van elk een voorbeeld. Wat zijn de vier kenmerken van een kracht? Teken daarna een kracht van 60 N naar rechts, op schaal (1 cm ≙ 20 N), met een schaallijn van 1 cm. Kijk na en verbeter in het groen.',
        tool=('krachten-construeren.html', 'Krachten construeren'), extra=('krachten-construeren.html', 'Oefenen in de tool Krachten construeren')),
   dict(id='krachten-samenstellen', titel='Samenstellen en ontbinden van krachten', plaats='Thema 2 · H2 (2.3–2.4)', doelen=[4, 5], oef=[6, 7, 8, 9, 10, 11, 12, 13, 14, 15], vragen=[0, 1, 3, 4],
-       strat='schema', opdr='Teken op ruitjes twee krachten van 30 N en 50 N op hetzelfde punt: eens in dezelfde zin, eens in tegengestelde zin en eens loodrecht op elkaar (1 hokje ≙ 10 N). Teken telkens de resulterende kracht en schrijf de grootte erbij. Ontbind daarna een schuine kracht volgens twee gegeven richtingen.',
+       strat='schema', opdr='Teken op schaal (1 cm ≙ 10 N) twee krachten van 30 N en 50 N op hetzelfde punt: eens in dezelfde zin, eens in tegengestelde zin en eens loodrecht op elkaar. Teken telkens de resulterende kracht en schrijf de grootte erbij. Ontbind daarna een schuine kracht volgens twee gegeven richtingen.',
        tool=('krachten-construeren.html#1.1', 'Krachten samenstellen en ontbinden'), extra=('krachten-construeren.html', 'Oefenen in de tool Krachten construeren')),
   dict(id='krachten-beweging', titel='Kracht en beweging', plaats='Thema 2 · H3', doelen=[6, 7], oef=[16, 17, 18, 19, 20, 21, 22, 23], vragen=[2],
        strat='redenering', opdr='Leg in vier stappen uit wat er met je lichaam gebeurt als de bus plots remt: vóór, wat verandert er, traagheid, gevolg. Leg daarna uit wat er met de snelheid van een fiets gebeurt als de resulterende kracht naar achteren wijst.',

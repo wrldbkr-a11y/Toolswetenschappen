@@ -54,7 +54,7 @@ K += [
   ('kernfysica.html#r4', 'Kernfysica · dosis'), [3, 4, 5, 6], ('kernfysica.html#oef', 'Oefenen in de tool')),
  # ---------------- Fysica 3ASO
  ('krachten-3aso', 'Fysica 3ASO', 'Krachten', 'cursus-krachten-3aso.html', 'schema',
-  'Teken op ruitjes een doos met een duwkracht van 60 N naar rechts (1 hokje ≙ 15 N). Teken daarna een boek op een tafel met F_z, F_N en F_G. Schrijf bij elke kracht wie ze uitoefent en op wat.',
+  'Teken een doos met een duwkracht van 60 N naar rechts, op schaal (1 cm ≙ 20 N), met een schaallijn van 1 cm. Teken daarna een boek op een tafel met F_z, F_N en F_G. Schrijf bij elke kracht wie ze uitoefent en op wat.',
   ('krachten-beweging-3aso.html#s0b', 'Krachten · tekenen op schaal'), [19, 20, 38, 41], ('krachten-3aso.html#oef', 'Oefenen in de tool')),
  ('traagheid-3aso', 'Fysica 3ASO', 'Kracht en beweging', 'cursus-krachten-3aso.html', 'redenering',
   'Leg in vier stappen (vóór, wat verandert er, traagheid, gevolg) uit waarom je in een bus naar voren valt als hij remt, en naar achteren als hij vertrekt. Leg daarna uit wat er gebeurt met een kar als de resulterende kracht mee, tegen of 0 N is.',
@@ -156,7 +156,7 @@ V.update({
  (3, 'Waarom gebruikt men in een kerncentrale geen fusie maar fissie? Wat is het verschil?', 'Fissie: een zware kern splitst. Fusie: lichte kernen smelten samen. Fusie vraagt enorme temperaturen die nog niet stabiel haalbaar zijn op aarde.'),
  ('mc', 'In welke eenheid druk je de equivalente dosis uit?', ['gray (Gy)', 'sievert (Sv)', 'becquerel (Bq)', 'joule (J)'], 1, 'De equivalente dosis houdt rekening met de soort straling: in sievert.')],
 'krachten-3aso': [
- (2, 'Teken in gedachten een kracht van 80 N met de schaal 1 hokje ≙ 20 N. Hoeveel hokjes is de pijl?', '80 N : 20 N = 4 hokjes.'),
+ (2, 'Teken in gedachten een kracht van 80 N met de schaal 1 cm ≙ 20 N. Hoe lang is de pijl?', '80 N : 20 N = 4 → 4 cm.'),
  (3, 'Een fles van 1,5 kg staat op een tafel. Geef de drie krachten: wie oefent ze uit, op wat, en hoe groot (g ≈ 10 N/kg)?', 'F_z: door de aarde op de fles, 15 N. F_N: door de tafel op de fles, 15 N omhoog. F_G: door de fles op de tafel, 15 N omlaag.'),
  ('mc', 'Je knijpt in een stressbal. Welk effect heeft de kracht?', ['statisch', 'dynamisch', 'allebei', 'geen'], 0, 'De vorm verandert: statisch effect.')],
 'traagheid-3aso': [
