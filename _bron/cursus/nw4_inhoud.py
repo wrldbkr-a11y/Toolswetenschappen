@@ -15,7 +15,7 @@ C['druk-vast'] = dict(delen=[
     [('Wat blijft gelijk?', 'haar gewicht: F = m · g = 50 kg · 9,81 N/kg = 491 N. Het is dezelfde Sofia, dus dezelfde kracht.'),
      ('Wat verandert?', 'de oppervlakte: 1,0 cm² tegenover 150 cm². Die bepaalt hoe de kracht verdeeld wordt.'),
      ('Vergelijk', 'de oppervlakte is 150 keer zo klein, dus de druk is 150 keer zo groot (p = F / A).')]),
-   [('Waarom snijdt een bot mes slecht, ook als je hard duwt?', 'Het snijvlak van een bot mes is breder. Dezelfde kracht geeft dan een kleinere druk, zodat het mes minder goed in het voedsel dringt.'),
+   [('Waarom snijdt een bot mes slecht, ook als je hard duwt?', 'Een bot mes heeft een bredere rand. De oppervlakte die het voedsel raakt, is groter. De kracht wordt meer verspreid, dus de druk is kleiner (grotere A → kleinere p). Het mes dringt minder goed in het voedsel.'),
     ('Is druk een kracht? Leg uit.', 'Nee. Druk is de kracht per oppervlakte-eenheid, in Pa. Een kracht is een vector in N.')],
    ([('Wat gebeurt er met een steen in zand als je hem rechtop zet?', 'hij zakt dieper weg', 'hij wordt zwaarder')],
     [('Formule van druk?', 'p = F / A'), ('Eenheid van druk?', 'pascal (Pa) = N/m²', 'N')],
@@ -40,8 +40,8 @@ C['druk-vast'] = dict(delen=[
     [('Welke kracht?', 'het gewicht van de rugzak op je schouders. <i>Waarom?</i> Die kracht verandert niet met de banden.'),
      ('Wat doet een brede band?', 'de oppervlakte wordt groter. <i>Waarom belangrijk?</i> p = F / A.'),
      ('Besluit', 'dezelfde kracht op een grotere oppervlakte geeft een kleinere druk: drukverlagend, het doet minder pijn.')]),
-   [('Waarom heeft een tram van de MIVB smalle stalen wielen?', 'Een smal wiel op de rail heeft een kleine contactoppervlakte. Daardoor is de druk groot: drukverhogend. Het wiel blijft goed op de rail.'),
-    ('Een tractor heeft brede banden. Drukverhogend of drukverlagend? Waarom is dat nuttig?', 'Drukverlagend: de grote oppervlakte geeft een kleine druk, zodat de tractor niet wegzakt in de modder.')],
+   [('Waarom heeft een tram van de MIVB smalle stalen wielen?', 'Een smal wiel op de rail heeft een kleine contactoppervlakte. De kracht wordt geconcentreerd, dus de druk is groot: drukverhogend. Het wiel blijft goed op de rail.'),
+    ('Een tractor heeft brede banden. Drukverhogend of drukverlagend? Waarom is dat nuttig?', 'Drukverlagend: de grote oppervlakte verspreidt de kracht, dus de druk is klein. De tractor zakt niet weg in de modder.')],
    ([('Wat is scherper: een mes of een lepel?', 'een mes')],
     [('Noppen onder voetbalschoenen?', 'drukverhogend', 'drukverlagend'), ('Rupsbanden?', 'drukverlagend')],
     [('Kleine oppervlakte → …', 'grote druk')])),
@@ -51,7 +51,7 @@ C['druk-vast'] = dict(delen=[
      ('Factor van A', '× 4. <i>Waarom?</i> De poten zijn breder.'),
      ('Combineer', 'p × 2/4 = × 1/2. <i>Waarom zo?</i> In p = F / A staat F boven en A onder de breuk.'),
      ('Besluit', 'de druk wordt 2 keer zo klein.')]),
-   [('Waarom wordt p 2 keer zo klein als A 2 keer zo groot wordt?', 'A staat onder de breuk: p is omgekeerd evenredig met A. Dezelfde kracht wordt over 2 keer zoveel oppervlak verdeeld.'),
+   [('Waarom wordt p 2 keer zo klein als A 2 keer zo groot wordt?', 'A staat onder de breuk: p is omgekeerd evenredig met A. Dezelfde kracht wordt over een 2 keer zo grote oppervlakte verspreid.'),
     ('F en A worden allebei 3 keer zo groot. Wat gebeurt er met de druk? Waarom?', 'Niets: p × 3/3 = × 1. Beide effecten heffen elkaar op.')],
    ([('Wat betekent "recht evenredig"?', 'de ene × 2 → de andere × 2')],
     [('Kracht × 3, oppervlakte gelijk: druk?', '× 3'), ('Kracht gelijk, oppervlakte × 2: druk?', '× 1/2', '× 2')],
@@ -72,7 +72,7 @@ C['druk-vast'] = dict(delen=[
         [('Kracht', 'F = m · g = 70 kg · 9,81 N/kg = 687 N'), ('Totale oppervlakte nodig', 'A = F / p = 687 N / 3,0 · 10⁶ Pa = 2,29 · 10⁻⁴ m² = 229 mm²'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 2,29 · 10⁻⁴ m² ≈ 2,3 · 10⁻⁴ m²'), ('Aantal spijkers', '229 mm² / 1,0 mm² ≈ 229')],
         'Hij moet op minstens 230 spijkers tegelijk liggen.', None)],
  begrip=[('druk p', 'kracht per oppervlakte-eenheid: p = F / A'), ('pascal (Pa)', 'eenheid van druk: 1 Pa = 1 N/m²'), ('kPa, hPa', '1 kPa = 1000 Pa · 1 hPa = 100 Pa'),
-         ('contactoppervlak', 'het deel van het oppervlak waar twee voorwerpen elkaar raken'), ('drukverhogend', 'kleine oppervlakte → grote druk'), ('drukverlagend', 'grote oppervlakte → kleine druk'),
+         ('contactoppervlak', 'het deel van het oppervlak waar twee voorwerpen elkaar raken'), ('drukverhogend', 'kleine oppervlakte → de kracht wordt meer geconcentreerd → grote druk'), ('drukverlagend', 'grote oppervlakte → de kracht wordt meer verspreid → kleine druk'),
          ('recht evenredig', 'de ene grootheid × 2 → de andere × 2'), ('omgekeerd evenredig', 'de ene grootheid × 2 → de andere : 2')])
 
 # ======================================================================= H2 DRUK BIJ GASSEN

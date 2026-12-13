@@ -12,14 +12,14 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
 <p class="klein">De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.</p>
 <h2>Zo is elk deel opgebouwd</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
- ['<b>Het idee</b>', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'], ['<b>Kijk en denk</b>', 'Een vraag bij een figuur. Kijk goed en antwoord in een zin. Gebruik het zinsbegin.'],
+ ['<b>Het idee</b>', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'], ['<b>Kijk terug naar de figuur</b>', 'Een vraag bij een figuur, op het einde van het deel. Antwoord in een zin. Gebruik het zinsbegin.'],
  ['<b>Ken dit</b>', 'De leerstof die je moet kennen: definities, regels en formules.'], ['<b>Uitgewerkt voorbeeld</b>', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
  ['<b>Let op</b>', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'], ['<b>Voorbeeld</b>', 'Een opgave of toepassing, volledig uitgewerkt.'], ['<b>Leefwereld</b>', 'Een situatie uit je eigen leven, als vraag. Denk eerst zelf na. Daaronder staat wat erachter zit. Zo’n vraag kan ook op de toets komen.'],
- ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na. De redenering vind je online, na de les.']])}
+ ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo vraagt de toets.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na. De redenering vind je online, na de les.']])}
 <h2>Aan het einde van elk hoofdstuk</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
  ['<b>Oefeningen</b>', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'], ['<b>Van pijlen naar zinnen</b>', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
- ['<b>Uitdagingen</b>', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'], ['<b>Begrippen en samenvatting</b>', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']])}
+ ['<b>Uitdagingen</b>', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'], ['<b>Begrippenlijst</b>', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['<b>Wat moet je kennen en kunnen?</b>', 'De kern die je precies kent, de lesdoelen als checklist en hoe je studeert.']])}
 <h2>Zo ga je aan de slag met deze cursus</h2>
 {tabel(['Wanneer?', 'Wat doe je?'], [
  ['<b>Start van een hoofdstuk</b>', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],

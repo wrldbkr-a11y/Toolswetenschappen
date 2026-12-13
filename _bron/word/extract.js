@@ -125,7 +125,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           else if (c.contains('voorbeeld') || c.contains('kader') || c.contains('verdieping')) out.push({ type: c.contains('voorbeeld') ? 'vb' : c.contains('kader') ? 'kader' : 'verd', kop: n.querySelector('.kop').textContent, body: items(n) });
           else if (c.contains('denk')) {
             const red = n.querySelector('.redenering');
-            out.push({ type: 'denk', vraag: trim(runsVan(n.querySelector('.vraag p'))), stappen: [...red.querySelectorAll('li')].map(li => ({ stap: li.querySelector('.stap').textContent, runs: trim(runsVan(li)).filter(r => r.t !== li.querySelector('.stap').textContent) })), besluit: trim(runsVan(red.querySelector('.besluit'))), opl: oplVan(red) });
+            out.push({ type: 'denk', test: c.contains('testjezelf'), vraag: trim(runsVan(n.querySelector('.vraag p'))), stappen: [...red.querySelectorAll('li')].map(li => ({ stap: li.querySelector('.stap').textContent, runs: trim(runsVan(li)).filter(r => r.t !== li.querySelector('.stap').textContent) })), besluit: trim(runsVan(red.querySelector('.besluit'))), opl: oplVan(red) });
           }
           else if (c.contains('oef')) {
             const red = n.querySelector('.redenering');

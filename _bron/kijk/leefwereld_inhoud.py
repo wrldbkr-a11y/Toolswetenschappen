@@ -128,9 +128,9 @@ L = [
     # ---------------- Fysica 4NW ----------------
     dict(pagina='cursus-druk-vaste-stoffen', deel='deel3', titel='Brede schouderbanden',
          vraag='Een zware rugzak met smalle koordjes snijdt in je schouders. Met brede schouderbanden draag je dezelfde rugzak veel makkelijker. Waarom?',
-         erachter='De kracht op je schouders is even groot. Met brede banden is de oppervlakte groter. Druk is kracht gedeeld door oppervlakte: de druk op je schouders wordt kleiner. Daarom doet het minder pijn.',
+         erachter='De kracht op je schouders is even groot. Met brede banden is de oppervlakte groter: de kracht wordt meer verspreid. Druk is kracht gedeeld door oppervlakte: de druk op je schouders wordt kleiner. Daarom doet het minder pijn.',
          toets='Waarom heeft een vork scherpe, smalle tanden? Gebruik het begrip druk.',
-         antwoord='De tanden hebben een kleine oppervlakte. Met een kleine kracht is de druk groot, groot genoeg om in het eten te prikken.'),
+         antwoord='De tanden hebben een kleine oppervlakte: de kracht wordt geconcentreerd. Zelfs met een kleine kracht is de druk groot, groot genoeg om in het eten te prikken.'),
     dict(pagina='cursus-druk-gassen', deel='deel2', titel='Ploppende oren',
          vraag='In een vliegtuig dat daalt, of in een snelle lift, voelen je oren raar. Na slikken “ploppen” ze. Wat gebeurt er?',
          erachter='De luchtdruk buiten verandert snel. Achter je trommelvlies zit lucht met nog de oude druk. Het drukverschil zorgt voor een kracht op je trommelvlies: het bolt een beetje. Bij slikken stroomt lucht naar je middenoor en wordt de druk aan beide kanten weer gelijk.',

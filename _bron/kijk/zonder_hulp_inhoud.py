@@ -280,7 +280,7 @@ ZH['druk.html'] = [
              'Waarom snijdt een scherp mes beter dan een bot mes?'),
      p(f'a. p = {fr("F","A")} = {fr("600 N","0,0040 m²")} = 1,5 · 10⁵ Pa.',
        'b. De oppervlakte is 100 keer groter, dus de druk 100 keer kleiner: 1,5 · 10³ Pa.',
-       'c. De snede van een scherp mes heeft een kleinere oppervlakte. Met dezelfde kracht is de druk dan groter.')),
+       'c. De rand van een scherp mes heeft een kleinere oppervlakte. De kracht wordt meer geconcentreerd: met dezelfde kracht is de druk groter.')),
     ('2.1', ol('Leg met het deeltjesmodel uit hoe een gas druk uitoefent.',
                'Waarom stijgt de druk in een gesloten fles als je ze opwarmt?',
                'De luchtdruk is 1,0 · 10⁵ Pa. Bereken de kracht van de lucht op een tafelblad van 1,2 m².'),

@@ -229,6 +229,12 @@ function blokken(items, ctx) {
         RUSTIG ? { fill: 'F7F9FB', rand: NAVY, links: 18, alle: 'D5DDE5' } : { fill: 'EAEFF5' })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
       case 'verd': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop.toUpperCase(), bold: true, font: SANS, color: '6B5D33', size: 18 })] }), ...blokken(it.body, ctx)], { fill: 'FBF8F0', rand: '8A7F63', stijl: BorderStyle.DASHED, alle: '8A7F63', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
       case 'denk': {
+        if (it.test) {   // Test jezelf: het checkmoment voor het lesdoel, eigen label, geen nummer
+          ctx.bijlage.push({ soort: 'test', it });
+          out.push(ruimte(4));
+          out.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: '✓ Test jezelf', bold: true, font: SANS, color: '1E293B', size: 18 })] }),
+            klein(19, () => par(it.vraag)), new Paragraph({ children: [new TextRun({ text: 'Antwoord zonder in je cursus te kijken. De antwoorden staan online in de cursus.', italics: true, font: SERIF, size: 17, color: '7A848E' })] })],
+            { fill: 'FFFFFF', rand: '334155', links: 18, alle: 'CBD5E1', marge: { top: 120, bottom: 120, left: 160, right: 160 } })); out.push(ruimte(10)); break; }
         const nr = ++ctx.denk; ctx.bijlage.push({ soort: 'denk', nr, it });
         const hint = META.geenBijlage ? 'Denk eerst zelf na. De redenering staat online in de cursus.' : 'Denk eerst zelf na. De redenering staat in de bijlage achteraan.';
         if (RUSTIG) { const zacht = 'E3E6EA';   // ingetogen: wit, dunne grijze rand, klein lampje; Ken dit blijft het anker
@@ -319,20 +325,20 @@ if (J) {
   kids.push(kopZW('Zo is elk deel opgebouwd'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
     ['Het idee', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'],
-    ['Kijk en denk', 'Een vraag bij een figuur. Kijk goed en antwoord in een zin. Gebruik het zinsbegin.'],
+    ['Kijk terug naar de figuur', 'Een vraag bij een figuur, op het einde van het deel. Antwoord in een zin. Gebruik het zinsbegin.'],
     ['Ken dit', 'De leerstof die je moet kennen: definities, regels en formules.'],
     ['Uitgewerkt voorbeeld', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
     ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
     ['Voorbeeld', 'Een opgave of toepassing, volledig uitgewerkt.'],
     ['Leefwereld', 'Een situatie uit je eigen leven, als vraag. Denk eerst zelf na. Daaronder staat wat erachter zit. Zo’n vraag kan ook op de toets komen.'],
-    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken.'],
+    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo vraagt de toets.'],
     ['Denkvraag', 'Denk eerst zelf na. De redenering vind je online, na de les.']]));
   kids.push(kopZW('Aan het einde van elk hoofdstuk'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
     ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'],
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
-    ['Begrippen en samenvatting', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']]));
+    ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De kern die je precies kent, de lesdoelen als checklist en hoe je studeert.']]));
   kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo ga je aan de slag met deze cursus', { bold: true, size: 26, color: KL })] }));
   kids.push(tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [
     ['Start van een hoofdstuk', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
@@ -446,7 +452,7 @@ kids.push(par([{ t: 'Kijk pas hier nadat je zelf hebt nagedacht en de oefening h
 bijlagen.forEach(B => {
   kids.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, children: [new TextRun(`${B.kop} · ${B.titel}`)] }));
   B.items.forEach(x => {
-    const kop = x.soort === 'denk' ? `Denkvraag ${x.nr}` : `Oefening ${x.it.nr} · ${x.it.titel}`;
+    const kop = x.soort === 'test' ? 'Test jezelf' : x.soort === 'denk' ? `Denkvraag ${x.nr}` : `Oefening ${x.it.nr} · ${x.it.titel}`;
     kids.push(new Paragraph({ keepNext: true, spacing: { before: 160, after: 40 }, children: [new TextRun({ text: kop, bold: true, font: SANS, color: NAVY, size: 21 })] }));
     x.it.stappen.forEach(s => kids.push(new Paragraph({ spacing: { after: 40, line: 312 }, indent: { left: 280 }, children: [new TextRun({ text: s.stap + ': ', bold: true, font: SERIF }), ...runs(s.runs.map((r, i) => i === 0 && r.t ? { ...r, t: r.t.replace(/^\s+/, '') } : r))] })));
     (x.it.opl || []).forEach(k => { const f = B.opl[k]; if (!f) return;

@@ -17,7 +17,7 @@ d_lesdoelen = '''<p>Na dit hoofdstuk kan je:</p><ul class="doelen">
 <li>met de factoren die de druk beïnvloeden uitleggen waarom een voorwerp <b>drukverhogend</b> of <b>drukverlagend</b> is (bv. een mes, rupsbanden);</li>
 <li><b>beredeneren</b> wat er met de druk gebeurt als de kracht en/of de oppervlakte met een bepaalde factor groter of kleiner worden.</li></ul>'''
 
-d1 = f'''<p>Druk je met je duim op een stuk hout, dan gebeurt er niets. Druk je even hard op een <b>punaise</b>, dan gaat de punaise in het hout. De kracht is dezelfde, maar het <b>contactoppervlak</b> is veel kleiner. Daardoor is de <b>druk</b> veel groter.</p>
+d1 = f'''<p>Druk je met je duim op een stuk hout, dan gebeurt er niets. Druk je even hard op een <b>punaise</b>, dan gaat de punaise in het hout. De kracht is dezelfde, maar het <b>contactoppervlak</b> is veel kleiner. De kracht wordt meer <b>geconcentreerd</b>: daardoor is de <b>druk</b> veel groter.</p>
 {figuur(fig_steen, 'Hoe kleiner het contactoppervlak, hoe dieper de steen in het zand zakt.')}
 {kader('Definitie', '<p><b>Druk</b> is de kracht per oppervlakte-eenheid. Druk vertelt hoe sterk een kracht verdeeld is over een oppervlak.</p>')}
 <p>Om de druk te berekenen, deel je de kracht door de oppervlakte waarop ze werkt:</p>
@@ -27,9 +27,9 @@ d1 = f'''<p>Druk je met je duim op een stuk hout, dan gebeurt er niets. Druk je 
 {tool('druk.html#s1', 'Probeer het in de tool: bakstenen op zand')}
 {denk('denk_1', 'Waarom zak je met gewone schoenen diep weg in verse sneeuw, maar met sneeuwschoenen niet? Je gewicht is toch hetzelfde?', [
   ('Wat blijft gelijk?', 'Je gewicht, dus de kracht F op de sneeuw, is in beide gevallen even groot.'),
-  ('Wat verandert er?', 'Sneeuwschoenen hebben een veel grotere oppervlakte A dan gewone schoenen.'),
+  ('Wat verandert er?', 'Sneeuwschoenen hebben een veel grotere oppervlakte A dan gewone schoenen. De kracht wordt meer verspreid.'),
   ('Wat zegt de formule?', 'p = F / A: dezelfde F gedeeld door een grotere A geeft een kleinere p.'),
-], 'Met sneeuwschoenen is de druk op de sneeuw kleiner, daarom zak je minder diep weg.')}'''
+], 'Met sneeuwschoenen is de oppervlakte groter: de kracht wordt meer verspreid en de druk op de sneeuw is kleiner. Daarom zak je minder diep weg.')}'''
 
 d2 = f'''<p>In de formule moet de oppervlakte in <b>m²</b> staan. Vaak krijg je ze in cm² of mm². Dan moet je eerst omzetten.</p>
 {kader('Oppervlakte omzetten', '<p>1 m = 100 cm, dus <b>1 m² = 100 cm × 100 cm = 10 000 cm²</b><br>1 m = 1000 mm, dus <b>1 m² = 1 000 000 mm²</b></p><p>Van cm² naar m²: <b>delen door 10 000</b>. Bv. 250 cm² = 250 / 10 000 m² = 0,025 m²</p>')}
@@ -52,12 +52,12 @@ d2 = f'''<p>In de formule moet de oppervlakte in <b>m²</b> staan. Vaak krijg je
 ], 'Haar druk is 10 000 keer te klein. Zet de oppervlakte altijd eerst om naar m².')}'''
 
 d3 = f'''<p>Uit p = F / A volgt: hoe <b>kleiner</b> de oppervlakte, hoe <b>groter</b> de druk. Hoe <b>groter</b> de oppervlakte, hoe <b>kleiner</b> de druk.</p>
-{kader('Drukverhogend en drukverlagend', '<p><b>Drukverhogend</b>: een kleine oppervlakte zorgt voor een grote druk. Bv. een scherp mes, de punt van een spijker of naald, de noppen onder voetbalschoenen, de smalle stalen wielen van een tram van de MIVB op de rails.</p><p><b>Drukverlagend</b>: een grote oppervlakte zorgt voor een kleine druk. Bv. sneeuwschoenen, rupsbanden, brede schouderbanden van een rugzak, brede banden van een tractor.</p>')}
+{kader('Drukverhogend en drukverlagend', '<p>Als de oppervlakte <b>kleiner</b> is, wordt de kracht meer <b>geconcentreerd</b> en wordt de druk <b>groter</b>. Als de oppervlakte <b>groter</b> is, wordt de kracht meer <b>verspreid</b> en wordt de druk <b>kleiner</b>.</p><p><b>Drukverhogend</b>: een kleine oppervlakte concentreert de kracht, de druk is groot. Bv. een scherp mes, de punt van een spijker of naald, de noppen onder voetbalschoenen, de smalle stalen wielen van een tram van de MIVB op de rails.</p><p><b>Drukverlagend</b>: een grote oppervlakte verspreidt de kracht, de druk is klein. Bv. sneeuwschoenen, rupsbanden, brede schouderbanden van een rugzak, brede banden van een tractor.</p>')}
 {tool('druk.html#s2', 'Bekijk de voorbeelden in de tool')}
 {denk('denk_3', 'Een punaise is tegelijk drukverhogend én drukverlagend. Hoe kan dat?', [
   ('Kijk naar de twee uiteinden.', 'De punaise heeft een scherpe punt en een brede, platte kop.'),
   ('Wat is de kracht?', 'De kracht van je duim gaat door de punaise heen: op de kop en op de punt werkt even veel kracht.'),
-  ('Vergelijk de oppervlakten.', 'De punt heeft een heel kleine oppervlakte: grote druk op het hout. De kop heeft een grote oppervlakte: kleine druk op je duim.'),
+  ('Vergelijk de oppervlakten.', 'De punt heeft een heel kleine oppervlakte: de kracht wordt geconcentreerd, de druk op het hout is groot. De kop heeft een grote oppervlakte: de kracht wordt verspreid, de druk op je duim is klein.'),
 ], 'De punt is drukverhogend (ze dringt in het hout), de kop is drukverlagend (je duim doet geen pijn).')}'''
 
 d4 = f'''<p>Je hoeft niet altijd te rekenen. Vaak kan je <b>redeneren</b> met de formule p = F / A:</p>
@@ -89,9 +89,9 @@ d_oef = f'''<p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik tel
   ('Gegeven', 'F = 900 N · p = 30 kPa = 30 000 Pa'), ('Gevraagd', 'A (in cm²)'), ('Formule', 'A = F / p'), ('Oplossing', 'A = F / p = 900 N / 30 000 Pa = 0,03 m² = 0,030 · 10 000 cm² = 300 cm²'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,030 m²')], 'Het contactoppervlak moet minstens 300 cm² zijn.')}
 {oef('opl_6', 6, 'Redeneren', 'Wat gebeurt er met de druk? Leg uit met de formule.<ol class="deelvragen" type="a"><li>F wordt 3 keer zo groot, A blijft gelijk.</li><li>F blijft gelijk, A wordt 2 keer zo klein.</li><li>F wordt 2 keer zo groot, A wordt 4 keer zo groot.</li><li>F en A worden allebei 2 keer zo klein.</li></ol>', [
   ('a', 'p × 3: de druk wordt 3 keer zo groot.'), ('b', 'p × 1 / (1/2) = × 2: de druk wordt 2 keer zo groot.'), ('c', 'p × 2/4 = × 1/2: de druk wordt 2 keer zo klein.'), ('d', 'p × (1/2)/(1/2) = × 1: de druk blijft gelijk.')], 'Factor van F boven, factor van A onder de breuk.')}
-{oef('opl_7', 7, 'Uitleggen', 'Is het drukverhogend of drukverlagend? Leg telkens uit met de oppervlakte en de druk.<ol class="deelvragen" type="a"><li>Een rugzak heeft brede schouderbanden.</li><li>Een spijker heeft een scherpe punt.</li><li>Een vrachtwagen voor zacht terrein heeft brede banden.</li><li>Een schaats heeft een dun ijzer.</li></ol>', [
-  ('a', 'Drukverlagend: grote oppervlakte → kleine druk op je schouders.'), ('b', 'Drukverhogend: kleine oppervlakte → grote druk, de spijker gaat makkelijk in het hout.'),
-  ('c', 'Drukverlagend: grote oppervlakte → kleine druk, de vrachtwagen zakt niet weg.'), ('d', 'Drukverhogend: kleine oppervlakte → grote druk op het ijs.')], 'Kleine A → grote p (drukverhogend). Grote A → kleine p (drukverlagend).')}
+{oef('opl_7', 7, 'Uitleggen', 'Is het drukverhogend of drukverlagend? Leg telkens uit met de oppervlakte, de kracht en de druk.<ol class="deelvragen" type="a"><li>Een rugzak heeft brede schouderbanden.</li><li>Een spijker heeft een scherpe punt.</li><li>Een vrachtwagen voor zacht terrein heeft brede banden.</li><li>Een schaats heeft een dun ijzer.</li></ol>', [
+  ('a', 'Drukverlagend: grote oppervlakte → de kracht wordt meer verspreid → kleine druk op je schouders.'), ('b', 'Drukverhogend: kleine oppervlakte → de kracht wordt meer geconcentreerd → grote druk, de spijker gaat makkelijk in het hout.'),
+  ('c', 'Drukverlagend: grote oppervlakte → de kracht wordt meer verspreid → kleine druk, de vrachtwagen zakt niet weg.'), ('d', 'Drukverhogend: kleine oppervlakte → de kracht wordt meer geconcentreerd → grote druk op het ijs.')], 'Kleine A → grote p (drukverhogend). Grote A → kleine p (drukverlagend).')}
 {oef('opl_8', 8, 'De baksteen', 'Een baksteen van 2,0 kg is 20 cm lang, 10 cm breed en 5,0 cm hoog. Bereken de druk op de grond als de steen (a) plat ligt, (b) op de zijkant ligt en (c) rechtop staat. Wanneer is de druk het grootst?', [
   ('Kracht', 'F = m · g = 2,0 kg · 9,81 N/kg = 19,6 N (in alle gevallen gelijk)'),
   ('a', 'A = 20 cm · 10 cm = 200 cm² = 0,020 m² → p = 19,6 N / 0,020 m² = 981 Pa'),
@@ -104,7 +104,7 @@ d_cornell = f'''<p>Op het bord bouwen we samen een <b>Cornellschema</b> op. Link
 
 d_samenv = f'''{kader('Samenvatting', '''<p><b>Druk</b> is kracht per oppervlakte-eenheid: <b>p = F / A</b>, in pascal (1 Pa = 1 N/m²).</p>
 <p>Omvormen: <b>F = p · A</b> en <b>A = F / p</b>. Zet de oppervlakte altijd om naar <b>m²</b> (1 m² = 10 000 cm²).</p>
-<p>Kleine oppervlakte → grote druk: <b>drukverhogend</b> (mes, spijker). Grote oppervlakte → kleine druk: <b>drukverlagend</b> (sneeuwschoenen, rupsbanden).</p>
+<p>Kleine oppervlakte → de kracht wordt meer geconcentreerd → grote druk: <b>drukverhogend</b> (mes, spijker). Grote oppervlakte → de kracht wordt meer verspreid → kleine druk: <b>drukverlagend</b> (sneeuwschoenen, rupsbanden).</p>
 <p>p is recht evenredig met F en omgekeerd evenredig met A.</p>''')}'''
 
 bouw('cursus-druk-vaste-stoffen.html', 'Fysica 4de jaar · Thema 1 Druk · Hoofdstuk 1', 'Druk bij vaste stoffen',
