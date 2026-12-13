@@ -208,7 +208,7 @@ b_oef = (oef_fig('opl_1', 1, 'Tekenen: de reflexboog', 'Benoem de delen bij de l
 b_sam = '''<p><b>Animaal zenuwstelsel</b>: bewust, skeletspieren, met je wil. <b>Autonoom zenuwstelsel</b>: vanzelf, organen (hart, ademhaling, vertering).</p>
 <p><b>Reflex</b>: snel en automatisch, via het <b>ruggenmerg</b> of de <b>hersenstam</b>. <b>Bewuste beweging</b>: via de <b>grote hersenen</b>, trager.</p>
 <p><b>Zenuwstelsel</b>: impulsen via zenuwen, snel en kort. <b>Hormoonstelsel</b>: hormonen via het bloed, traag en lang.</p>
-<p><b>Bloedsuikerspiegel</b> (0,7 – 1,1 g/L): de alvleesklier maakt <b>insuline</b> (spiegel daalt) of <b>glucagon</b> (spiegel stijgt). <b>Diabetes</b>: type 1, type 2, zwangerschapsdiabetes.</p>'''
+<p><b>Bloedsuikerspiegel</b>: de alvleesklier maakt <b>insuline</b> (spiegel daalt) of <b>glucagon</b> (spiegel stijgt). <b>Diabetes</b>: type 1, type 2, zwangerschapsdiabetes.</p>'''
 C_b = dict(delen=[
  D('Het animale zenuwstelsel stuur je zelf. Het autonome zenuwstelsel werkt vanzelf.',
    ('Trappen oplopen', 'Je loopt de trappen op naar je klas. Welke stelsels zijn aan het werk?',
@@ -251,7 +251,7 @@ C_b = dict(delen=[
         'Zenuwstelsel en hormoonstelsel werken samen.', None)],
  begrip=[('animaal zenuwstelsel', 'bewust, skeletspieren, met je wil'), ('autonoom zenuwstelsel', 'vanzelf, organen; niet met je wil'), ('reflex', 'snelle, automatische reactie via ruggenmerg of hersenstam'),
          ('reflexboog', 'weg van de impuls bij een reflex'), ('bewuste beweging', 'beweging via de grote hersenen'), ('adrenaline', 'hormoon van de bijnieren bij schrik'),
-         ('bloedsuikerspiegel', 'hoeveelheid glucose in het bloed (0,7 – 1,1 g/L)'), ('alvleesklier', 'maakt insuline en glucagon'), ('insuline', 'hormoon: bloedsuikerspiegel daalt'),
+         ('bloedsuikerspiegel', 'hoeveelheid glucose in het bloed'), ('alvleesklier', 'maakt insuline en glucagon'), ('insuline', 'hormoon: bloedsuikerspiegel daalt'),
          ('glucagon', 'hormoon: bloedsuikerspiegel stijgt'), ('glycogeen', 'opslagvorm van glucose in lever en spieren'), ('diabetes', 'suikerziekte: de bloedsuikerspiegel blijft te hoog')])
 
 pagina('cursus-zenuwstelsel.html', T4 + '1 tot 3', 'Bouw en werking van het zenuwstelsel', I(), LD(a_doelen), a_vk,

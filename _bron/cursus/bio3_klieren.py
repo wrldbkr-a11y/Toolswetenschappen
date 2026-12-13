@@ -50,20 +50,18 @@ k3 = f'''<h3>De zweetklieren</h3>
 {ttabel(['Exocriene klier', 'Klierafscheiding', 'Functie'], [
   ['speekselklier', 'speeksel', 'maakt voedsel nat en glad, en begint met de vertering van zetmeel'],
   ['zweetklier', 'zweet', 'koelt het lichaam af als het zweet verdampt'],
-  ['traanklier', 'traanvocht', 'houdt het oog vochtig en spoelt vuil weg'],
-  ['talgklier', 'talg (huidvet)', 'houdt huid en haar soepel'],
-  ['melkklier', 'moedermelk', 'voeding voor een baby']])}
+  ['traanklier', 'traanvocht', 'houdt het oog vochtig en spoelt vuil weg']])}
+<p>Nog voorbeelden: de talgklier en de melkklier.</p>
 {tool(KTOOL + '#lesB', 'Oefen met de exocriene klieren in de tool')}'''
 
 k4 = f'''<p>Hormoonklieren liggen verspreid over het hele lichaam. Ze hebben geen afvoerbuis: hun <b>hormonen</b> gaan in het bloed.</p>
 {figuur(kf('hormoon', 420), 'De belangrijkste hormoonklieren.')}
 {kader('Hormoon', '<p>Een <b>hormoon</b> is een stof die een endocriene klier aan het bloed afgeeft. Het werkt alleen op bepaalde <b>doelorganen</b>. Al is er heel weinig van, toch heeft het een groot effect.</p>')}
 {ttabel(['Endocriene klier', 'Hormoon', 'Functie'], [
-  ['hypofyse', 'groeihormoon, en hormonen die andere hormoonklieren aansturen', 'de "baas" van veel hormoonklieren; regelt de groei'],
   ['schildklier', 'thyroxine', 'regelt hoe snel je stofwisseling werkt en helpt bij de groei'],
   ['bijnier', 'adrenaline', 'maakt je lichaam klaar voor actie bij schrik of stress'],
-  ['alvleesklier', 'insuline en glucagon', 'regelt de hoeveelheid suiker in je bloed'],
-  ['eierstok / teelbal', 'oestrogeen / testosteron', 'vrouwelijke / mannelijke geslachtskenmerken']])}
+  ['alvleesklier', 'insuline en glucagon', 'regelt de hoeveelheid suiker in je bloed']])}
+<p>Nog hormoonklieren: de hypofyse, de eierstokken en de teelballen.</p>
 <p>De <b>alvleesklier</b> is bijzonder: ze is ook een <b>exocriene</b> klier. Via een afvoerbuis brengt ze alvleessap naar de darm, voor de vertering.</p>
 {tool(KTOOL + '#lesC', 'Klik de hormoonklieren aan in de tool')}'''
 
@@ -78,23 +76,23 @@ k5 = f'''<h3>Dieren: de kikker</h3>
 oefs_k = f'''{oef('opl_1', 1, 'Excretie of secretie?', 'Is het excretie of secretie? Leg kort uit.<ol class="deelvragen" type="a"><li>urine</li><li>speeksel</li><li>koolstofdioxide die je uitademt</li><li>insuline</li><li>traanvocht</li></ol>', [
   ('a', 'excretie: afvalstof'), ('b', 'secretie: helpt bij de vertering'), ('c', 'excretie: afvalstof van de verbranding'), ('d', 'secretie: een hormoon met een taak'), ('e', 'secretie: houdt het oog vochtig')],
   'Afval = excretie. Stof met een functie uit kliercellen = secretie.')}
-{oef_fig('opl_2', 2, 'Klieren benoemen', 'Schrijf bij elk nummer de juiste naam.', schema(False, False), [
-  ('1', 'afvoerbuis'), ('2 en 5', 'kliercellen'), ('3 en 6', 'slagader'), ('4 en 7', 'ader')], 'De linkse klier heeft een afvoerbuis: exocrien. De rechtse niet: endocrien.', schema(True, False))}
+{oef_fig('opl_2', 2, 'Klieren herkennen', 'Welke klier is exocrien, A of B? En welke is endocrien? Waaraan zie je dat? Schrijf ook bij 1 en 2 de juiste naam.', schema(False, False), [
+  ('A', 'exocrien: de klier heeft een afvoerbuis'), ('B', 'endocrien: geen afvoerbuis, de hormonen gaan in het bloed'), ('1', 'afvoerbuis'), ('2', 'haarvaten (bloed)')], 'Afvoerbuis: exocrien. Geen afvoerbuis, hormonen in het bloed: endocrien.', schema(True, False))}
 {oef_fig('opl_3', 3, 'Tekenen: de weg van de stoffen', 'Teken met pijlen op de figuur hoe de stoffen bewegen: uit het bloed in de klier, en uit de klier weer weg. Teken het bij beide klieren.', schema(False, False), [
   ('Exocrien', 'pijlen uit de bloedvaten naar de kliercellen, dan naar de holte en door de afvoerbuis naar buiten'),
-  ('Endocrien', 'een pijl uit de slagader in de klier, en een pijl uit de klier naar de ader: de hormonen gaan in het bloed')], 'Exocrien: naar buiten. Endocrien: naar het bloed.', schema(True, True))}
+  ('Endocrien', 'pijlen uit de kliercellen in de haarvaten: de hormonen gaan in het bloed en het bloed voert ze weg')], 'Exocrien: naar buiten. Endocrien: naar het bloed.', schema(True, True))}
 {oef('opl_4', 4, 'Exocriene klieren', 'Geef bij elke klier de klierafscheiding en de functie.<ol class="deelvragen" type="a"><li>speekselklier</li><li>zweetklier</li><li>traanklier</li></ol>', [
   ('a', 'speeksel: voedsel nat en glad maken, vertering van zetmeel beginnen'), ('b', 'zweet: afkoelen als het verdampt'), ('c', 'traanvocht: oog vochtig houden, vuil wegspoelen')], '')}
 {oef('opl_5', 5, 'Endocriene klieren', 'Welke klier maakt het hormoon, en wat doet het?<ol class="deelvragen" type="a"><li>adrenaline</li><li>insuline</li><li>thyroxine</li></ol>', [
   ('a', 'bijnier: maakt je lichaam klaar voor actie bij schrik'), ('b', 'alvleesklier: regelt de suiker in je bloed'), ('c', 'schildklier: regelt de snelheid van de stofwisseling en de groei')], '')}
-{oef('opl_6', 6, 'Exocrien of endocrien?', 'Exocrien of endocrien? Waarom?<ol class="deelvragen" type="a"><li>een talgklier</li><li>de hypofyse</li><li>een melkklier</li><li>de schildklier</li></ol>', [
+{oef('opl_6', 6, 'Exocrien of endocrien?', 'Exocrien of endocrien? Waarom?<ol class="deelvragen" type="a"><li>een talgklier: de talg komt via een buisje op je huid</li><li>de hypofyse: geeft hormonen af aan het bloed</li><li>een melkklier: de melk komt via buisjes naar buiten</li><li>de schildklier</li></ol>', [
   ('a', 'exocrien: talg gaat via een afvoerbuis naar de huid'), ('b', 'endocrien: hormonen in het bloed'), ('c', 'exocrien: melk gaat via afvoerbuizen naar buiten'), ('d', 'endocrien: thyroxine in het bloed')],
   'Afvoerbuis naar buiten of naar een holte: exocrien. Hormonen in het bloed: endocrien.')}
 {oef('opl_7', 7, 'Dieren en planten', '<ol class="deelvragen" type="a"><li>Wat gebeurt er met een kikkervisje als het geen thyroxine kan maken?</li><li>Je wil groene bananen sneller laten rijpen. Wat doe je, en waarom werkt het?</li></ol>', [
   ('a', 'Het blijft een kikkervisje: zonder thyroxine is er geen metamorfose.'), ('b', 'Leg ze in een zak met een rijpe banaan. Die geeft ethyleen af, een rijpingshormoon.')], '')}'''
 
 k_sam = '''<p><b>Excretie</b>: afvalstoffen verwijderen (urine, CO₂). <b>Secretie</b>: kliercellen maken stoffen met een functie (speeksel, traanvocht, hormonen).</p>
-<p><b>Exocriene klier</b>: met afvoerbuis, naar buiten of naar een holte (speeksel-, zweet-, traan-, talg-, melkklier). <b>Endocriene klier</b>: zonder afvoerbuis, hormonen in het bloed (hypofyse, schildklier, bijnier, alvleesklier, eierstok, teelbal).</p>
+<p><b>Exocriene klier</b>: met afvoerbuis, naar buiten of naar een holte (bv. speekselklier, zweetklier). <b>Endocriene klier</b>: zonder afvoerbuis, hormonen in het bloed (bv. schildklier, alvleesklier). Ken van elke soort <b>twee klieren</b>, met hun afscheiding en hun functie.</p>
 <p>Een <b>hormoon</b> werkt alleen op zijn <b>doelorganen</b>; weinig hormoon, groot effect. De alvleesklier is exocrien én endocrien.</p>
 <p><b>Dieren</b>: thyroxine stuurt de metamorfose van de kikker. <b>Planten</b>: het gas ethyleen laat vruchten rijpen.</p>'''
 

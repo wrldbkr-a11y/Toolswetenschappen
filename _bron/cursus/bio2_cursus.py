@@ -423,8 +423,8 @@ b4_oef = f'''{oef('opl_1', 1, 'Welke prikkel?', 'Welke prikkel vangt het organis
   ('a', 'fototropie'), ('b', 'geotropie'), ('c', 'fototropie')], 'Foto = licht, geo = aarde (zwaartekracht).')}
 {oef('opl_4', 4, 'Redeneren: de venusvliegenval', 'De val van een venusvliegenval klapt pas dicht als een haartje <b>twee keer</b> aangeraakt wordt. Waarom is dat nuttig voor de plant?', [
   ('Eén keer', 'Een regendruppel of een blad kan de val per ongeluk één keer raken.'), ('Twee keer', 'Een levend insect beweegt en raakt de haartjes meerdere keren.'), ('Nut', 'De plant verspilt geen energie aan dichtklappen voor niets.')], 'Zo reageert de val alleen op een prooi.')}'''
-b4_sam = '''<p><b>Dieren</b>: groefkopslang (warmte), vleermuis (echo), haai (elektrische velden), bij (uv-licht), kat (snorharen).</p>
-<p><b>Planten</b>: fototropie (groeien naar het licht), geotropie (wortel naar beneden), kruidje-roer-mij-niet en venusvliegenval (aanraking).</p>'''
+b4_sam = '''<p>Je kent de dieren en planten <b>niet van buiten</b>. Je <b>herkent</b> in een omschrijving of een tekst welke prikkel een dier of een plant opvangt, en met welke soort receptor.</p>
+<p>Voorbeelden. <b>Dieren</b>: groefkopslang (warmte), vleermuis (echo), haai (elektrische velden), bij (uv-licht), kat (snorharen). <b>Planten</b>: fototropie (groeien naar het licht), geotropie (wortel naar beneden), kruidje-roer-mij-niet en venusvliegenval (aanraking).</p>'''
 
 # ================================================================ B5 DE MENS REAGEERT
 b5_doelen = ['voor eigen voorbeelden het schema <b>prikkel → receptor → verwerking → effector → effect</b> invullen en noteren of de reactie <b>bewust</b> of <b>onbewust</b> is;',

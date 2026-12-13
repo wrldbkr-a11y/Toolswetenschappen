@@ -9,6 +9,7 @@ PIJL, INK = '#4FA3D9', '#1D2A36'
 def defs():
     return (f'<defs><marker id="kp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto-start-reverse">'
             f'<path d="M0 0.5L9.5 5L0 9.5z" fill="{PIJL}"/></marker>'
+            f'<linearGradient id="haarkl" x1="480" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{ROOD}"/><stop offset="1" stop-color="{BLAUW}"/></linearGradient>'
             f'<clipPath id="endoclip"><ellipse cx="560" cy="215" rx="118" ry="150"/></clipPath></defs>')
 
 def pijl(d, w=7):
@@ -58,31 +59,31 @@ def exo():
     o += pijl('M190 300 V54 C190 44 184 40 172 36', 7)
     o += pijl('M190 70 C191 50 197 42 210 36', 6)
     o += label(30, 100, 'afvoerbuis', 168, 96)
-    o += label(6, 214, 'kliercellen', 104, 214)
-    o += label(14, 296, 'slagader', 36, 318)
-    o += label(374, 296, 'ader', 352, 318, 'end')
-    o += f'<text x="{cx}" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="{INK}">exocriene klier</text>'
+    o += f'<text x="{cx}" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="{INK}">{'exocriene klier' if MODUS['labels'] else 'klier A'}</text>'
     return o
 
 def endo():
+    # endocriene klier: haarvaten lopen dwars door de klier, tussen de kliercellen; de hormonen gaan daar in het bloed
     cx, cy = 560, 215
-    vaten = bloedvat('M410 330 C440 340 470 400 560 396', ROOD, ROODL) + bloedvat('M560 396 C650 400 680 340 710 330', BLAUW, BLAUWL)
     o = f'<ellipse cx="{cx}" cy="{cy}" rx="118" ry="150" fill="{GEEL}"/>'
     cellen = ''
     for r, y in enumerate(range(70, 380, 38)):
         sh = 0 if r % 2 == 0 else 26
         for x in range(430 + sh, 700, 52):
             cellen += f'<rect x="{x}" y="{y}" width="52" height="38" rx="9" fill="{GEEL}" stroke="{GEELR}" stroke-width="1.4"/><ellipse cx="{x + 26}" cy="{y + 19}" rx="6" ry="5" fill="{KERN}" opacity=".85"/>'
-    o += f'<g clip-path="url(#endoclip)">{cellen}</g><ellipse cx="{cx}" cy="{cy}" rx="118" ry="150" fill="none" stroke="{GEELR}" stroke-width="2.5"/>'
-    # stoffen uit de slagader in de klier, hormonen uit de klier in de ader
-    o += vaten
-    o += pijl('M488 384 C476 330 500 290 506 240 C510 200 498 170 486 150', 8)
-    o += pijl('M622 140 C636 180 618 220 624 270 C628 310 636 345 632 382', 8)
-    o += label(420, 62, 'kliercellen', 500, 92, 'end')
-    o += label(410, 450, 'slagader', 440, 352)
-    o += label(712, 450, 'ader', 682, 352, 'end')
+    lussen = ('M492 330 C478 262 520 236 560 236 C600 236 642 262 628 330',
+              'M496 330 C466 200 520 162 560 162 C600 162 654 200 624 330',
+              'M500 330 C462 150 520 98 560 98 C600 98 658 150 620 330')
+    haar = ''.join(f'<path d="{d}" fill="none" stroke="url(#haarkl)" stroke-width="13" stroke-linecap="round"/>'
+                   f'<path d="{d}" fill="none" stroke="#F3C6D6" stroke-width="6" stroke-linecap="round"/>' for d in lussen)
+    o += f'<g clip-path="url(#endoclip)">{cellen}{haar}</g><ellipse cx="{cx}" cy="{cy}" rx="118" ry="150" fill="none" stroke="{GEELR}" stroke-width="2.5"/>'
+    o += bloedvat('M400 346 C430 350 470 346 496 330', ROOD, ROODL) + bloedvat('M624 330 C650 346 690 350 720 346', BLAUW, BLAUWL)
+    # hormonen: uit de kliercellen in de haarvaten, en met het bloed weg
+    o += pijl('M560 120 V150', 6) + pijl('M604 200 C600 210 596 218 592 228', 6) + pijl('M520 200 C524 210 528 218 532 228', 6)
+    o += pijl('M650 372 C672 378 694 378 714 372', 7)
+    o += label(752, 196, 'haarvaten', 637, 268, 'end')
     o += label(752, 62, 'geen afvoerbuis', 640, 90, 'end')
-    o += f'<text x="{cx}" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="{INK}">endocriene klier</text>'
+    o += f'<text x="{cx}" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="{INK}">{'endocriene klier' if MODUS['labels'] else 'klier B'}</text>'
     return o
 
 def legende():

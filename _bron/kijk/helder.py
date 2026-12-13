@@ -68,7 +68,7 @@ def slot(s):
     doelen = kunnen_lijst(s)
     uitbr = uitbreidingen(s)
     h = ['<h2>Wat moet je kennen en kunnen?</h2>',
-         '<div class="kader"><div class="kop">De kern · ken je precies</div><!--kern-->' + kern + '<!--/kern--></div>']
+         '<div class="kader"><div class="kop">De kern · ' + ('herkennen' if 'niet van buiten' in kern else 'ken je precies') + '</div><!--kern-->' + kern + '<!--/kern--></div>']
     if doelen:
         h.append('<h3>Kan je dit?</h3><p>Vink af wat je kan zonder in je cursus te kijken.</p>')
         h.append('<ul class="kunnen">' + ''.join(f'<li>☐ Ik kan {d}.</li>' for d in doelen) + '</ul>')
