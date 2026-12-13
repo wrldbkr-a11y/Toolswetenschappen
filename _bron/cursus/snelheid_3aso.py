@@ -142,7 +142,7 @@ C = dict(delen=[
      ('Formule', 'v<sub>gem</sub> = <span class="fr"><span>Δx</span><span>Δt</span></span> = <span class="fr"><span>3600 m</span><span>720 s</span></span> = 5,0 m/s.'),
      ('km/h', 'v = 5,0 m/s = 5,0 · 3,6 km/h = 18 km/h.'),
      ('Antwoord', 'Amina fietst gemiddeld 5,0 m/s, of 18 km/h.')]),
-   [('Waarom is de gemiddelde snelheid van een tramrit lager dan de snelheid tussen de haltes?', 'De tram staat ook stil aan de haltes. Dat tijdsverloop telt mee, maar de tram verplaatst zich dan niet.'),
+   [('Waarom is de gemiddelde snelheid van een tramrit lager dan de snelheid tussen de haltes?', 'De tram staat ook stil aan de haltes. Dat tijdsverloop telt mee, maar de tram verplaatst zich dan niet. In v<sub>gem</sub> = <span class="fr"><span>Δx</span><span>Δt</span></span> wordt Δt groter en Δx niet.'),
     ('Hoeveel km/h is 15 m/s?', '15 m/s = 15 · 3,6 km/h = 54 km/h.')],
    ([('Hoeveel seconden zitten in een uur?', '3600')],
     [('10 m/s = ? km/h', '36 km/h', '2,8 km/h'), ('72 km/h = ? m/s', '20 m/s')],

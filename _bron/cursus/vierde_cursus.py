@@ -509,7 +509,7 @@ e2 = f'''<p>Til je een boek op, dan krijgt het energie: laat je het los, dan val
 {kader('Potentiële energie in een veld', '<p>Een veld oefent een kracht uit op afstand. Verplaats je een voorwerp tegen die kracht in, dan neemt de <b>potentiële energie</b> toe. Laat je los, dan doet de kracht het voorwerp bewegen en wordt die energie omgezet, bv. in kinetische energie.</p>')}
 {tool('energie-vermogen.html#s3', 'Bekijk potentiële energie in de drie velden')}
 {denk('denk_2', 'Twee magneten stoten elkaar af. Wanneer bevat dit systeem de meeste potentiële energie: als de magneten dicht bij elkaar of ver uit elkaar zijn?', [
-  ('Welke kracht werkt er?', 'De magneten stoten elkaar af: de kracht duwt ze uit elkaar.'),
+  ('Welke kracht werkt er?', 'De magneten stoten elkaar af: elke magneet oefent een kracht uit op de andere, weg van elkaar.'),
   ('Wanneer doe je moeite?', 'Je moet tegen die kracht in werken om ze dichter bij elkaar te brengen.'),
   ('Wat gebeurt er bij loslaten?', 'Laat je ze dicht bij elkaar los, dan vliegen ze uit elkaar: de opgeslagen energie wordt kinetische energie.'),
 ], 'Dicht bij elkaar bevat het systeem de meeste potentiële energie.')}'''

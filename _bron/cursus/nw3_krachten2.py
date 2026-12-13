@@ -146,7 +146,7 @@ C = dict(delen=[
     [('Aangrijpingspunt', 'in het zwaartepunt van elke bal, want de kracht werkt op de hele bal.'), ('Richting en zin', 'naar het middelpunt van de aarde, want daar trekt de aarde naar toe.'),
      ('Besluit', 'in Brussel naar "onder", in Australië ook naar "onder" voor hen, maar in de tekening wijzen de pijlen naar elkaar toe.')]),
    [('Wat is het verschil tussen zwaarteveld en zwaartekracht?', 'Het zwaarteveld is het gebied rond een hemellichaam. De zwaartekracht is de kracht op een voorwerp in dat gebied.'),
-    ('Waarom valt de maan niet op de aarde, terwijl de aarde eraan trekt?', 'De maan beweegt snel opzij. De zwaartekracht buigt die beweging telkens af: zo draait ze rond de aarde.')],
+    ('Waarom valt de maan niet op de aarde, terwijl de aarde er een zwaartekracht op uitoefent?', 'De maan beweegt snel opzij. De zwaartekracht buigt die beweging telkens af: zo draait ze rond de aarde.')],
    ([('Waarom valt een appel naar beneden?', 'de aarde trekt eraan')], [('Waar teken je F<sub>z</sub>?', 'in het zwaartepunt', 'onderaan, op de grond'), ('Zin van F<sub>z</sub>?', 'naar het middelpunt van de aarde')], [('Zwaarteveld = …', 'gebied waar de zwaartekracht werkt')])),
  D('Hoe groot de zwaartekracht is, hangt af van de massa en van het zwaarteveld: F_z = m · g.',
    ('Een rover op Mars', 'Een rover heeft een massa van 900 kg. Hoe groot is de zwaartekracht op aarde en op Mars?',

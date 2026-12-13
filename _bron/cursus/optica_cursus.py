@@ -314,7 +314,7 @@ h1_3 = f'''<p>Licht plant zich voort in rechte lijnen. Staat er een donker licha
 ], 'Een grote lichtbron geeft naast kernschaduw ook bijschaduw: daardoor is de rand vaag.')}
 {denk('denk_4', 'Waarom is er niet elke maand een zonsverduistering, al draait de maan elke maand rond de aarde?', [
   ('Wat is nodig?', 'Zon, maan en aarde moeten precies op één rechte liggen, met de maan in het midden.'),
-  ('Wat gebeurt er meestal?', 'De baan van de maan ligt een beetje schuin. Meestal valt de schaduw van de maan boven of onder de aarde.'),
+  ('Wat gebeurt er meestal?', 'De baan van de maan ligt een beetje schuin. Meestal valt de kernschaduw van de maan boven of onder de aarde.'),
 ], 'Zon, maan en aarde staan maar zelden precies op één lijn.')}'''
 
 op_schaduw = schaduw_fig([(70, 110)], ox=280, oy=140, r=28, oplossing=False)
@@ -530,7 +530,7 @@ h2_4 = f'''<p>Kijk je in een spiegel, dan lijkt het alsof er een voorwerp <b>ach
 <p>Je hersenen volgen de weerkaatste stralen in een rechte lijn terug. Daarom lijkt het licht uit A' te komen. Het beeld is <b>virtueel</b>: alleen de verlengden snijden elkaar, niet de stralen zelf.</p>
 {tool('optica.html#s12', 'Construeer het beeld van het potlood in de tool')}
 {denk('denk_4', 'Op een ambulance staat AMBULANCE in spiegelschrift. Waarom?', [
-  ('Wie leest het?', 'Een chauffeur vóór de ambulance, in zijn binnenspiegel.'), ('Kenmerk 5', 'Een spiegel wisselt links en rechts om.'), ('Gevolg', 'Het spiegelschrift wordt in de spiegel weer gewoon leesbaar.')], 'In de achteruitkijkspiegel lees je AMBULANCE gewoon.')}'''
+  ('Wie leest het?', 'Een chauffeur vóór de ambulance, in zijn binnenspiegel.'), ('Kenmerk 5', 'Het beeld is gespiegeld: links en rechts zijn omgewisseld.'), ('Gevolg', 'Het spiegelschrift wordt in de spiegel weer gewoon leesbaar.')], 'In de achteruitkijkspiegel lees je AMBULANCE gewoon.')}'''
 
 h2_5 = f'''<p>In een spiegel zie je maar een deel van de ruimte. Dat deel noem je het <b>gezichtsveld</b> van de spiegel. Het hangt af van <b>waar je oog staat</b> en van <b>hoe groot</b> de spiegel is.</p>
 {figuur(fig_gezicht, "Gezichtsveld (groen) vanuit oogpunt O. O' is het spiegelbeeld van het oog.")}

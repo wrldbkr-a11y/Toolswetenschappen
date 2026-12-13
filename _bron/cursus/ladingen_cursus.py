@@ -282,12 +282,12 @@ d12 = f'''<h3>1.2.1 Laden door wrijving en door contact</h3>
 <li>Verbind de bol met de aarde. De weggeduwde elektronen stromen naar de aarde: zo komen ze nog verder van de staaf. De + ladingen aan de kant van de staaf blijven zonder partner: er komen geen elektronen van de aarde bij, want de negatieve staaf stoot elektronen af.</li>
 <li>Verbreek de verbinding met de aarde, terwijl de staaf er nog is.</li>
 <li>Haal de staaf weg. De bol heeft nu een elektronentekort: hij is <b>positief</b> geladen.</li></ol>
-{kader('Tekentip bij influentie', '<p>Staat er een geladen staaf in de buurt, dan wordt de bol bij het aarden <b>niet</b> neutraal. Teken elke + met zijn eigen −. De staaf duwt een paar elektronen naar de verre kant: zij hebben geen partner meer. Juist die elektronen vertrekken via de aarding, want de staaf duwt ze weg en de aarde biedt een weg om nog verder weg te gaan. Hoeveel het er zijn, hangt af van hoe sterk de staaf geladen is; in de tekening kies je zelf een klein aantal, bv. 2.</p>')}
+{kader('Tekentip bij influentie', '<p>Staat er een geladen staaf in de buurt, dan wordt de bol bij het aarden <b>niet</b> neutraal. Teken elke + met zijn eigen −. De staaf stoot een paar elektronen af naar de verre kant: zij hebben geen partner meer. Juist die elektronen vertrekken via de aarding, want de staaf duwt ze weg en de aarde biedt een weg om nog verder weg te gaan. Hoeveel het er zijn, hangt af van hoe sterk de staaf geladen is; in de tekening kies je zelf een klein aantal, bv. 2.</p>')}
 {kader('Let op de volgorde', '<p>Haal je de staaf weg <b>vóór</b> je de aarding verbreekt, dan komen de elektronen terug van de aarde en is de bol weer neutraal. Bij laden door influentie krijgt de geleider altijd een lading die <b>tegengesteld</b> is aan die van het geladen voorwerp.</p>')}
 {tool(TOOL + '#l5', 'Tool: influentie en polarisatie')}
 {denk('denk_2', 'Je laadt een metalen bol door contact met een negatieve staaf, en een tweede bol door influentie met dezelfde staaf. Welk teken heeft elke bol? Verklaar met de beweging van de elektronen.', [
   ('Contact', 'Bij het contact gaan elektronen van de staaf naar de bol. De bol krijgt een elektronenoverschot: negatief.'),
-  ('Influentie', 'De staaf duwt elektronen van de bol weg naar de aarde. Na het verbreken van de aarding heeft de bol een elektronentekort: positief.')],
+  ('Influentie', 'De negatieve staaf stoot elektronen van de bol af: ze stromen weg naar de aarde. Na het verbreken van de aarding heeft de bol een elektronentekort: positief.')],
   'Contact geeft hetzelfde teken als de staaf (−), influentie het tegengestelde teken (+).')}
 
 <h3>1.2.3 Toepassingen</h3>
