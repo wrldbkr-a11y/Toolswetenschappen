@@ -297,7 +297,7 @@ def svg(id_):
 <text x="110" y="170" fill="#fff" font-size="34" font-weight="700" letter-spacing="6" opacity=".85">{vak.upper()} · {kort}</text>
 <text x="104" y="300" fill="#fff" font-size="128" font-weight="800">{vak}</text>
 <text x="110" y="370" fill="#fff" font-size="40" opacity=".9">{sub}</text>
-{TEKEN[motief]()}
+{('<g transform="translate(1240,40) scale(-1,1)">' + TEKEN[motief]() + '</g>') if motief == 'reflex' else TEKEN[motief]()}
 <text x="110" y="1600" fill="#fff" font-size="40" font-weight="600">Cursus voor het hele schooljaar</text>
 <text x="110" y="1656" fill="#fff" font-size="30" opacity=".8">Leerplek wetenschappen · Maria Assumpta Lyceum</text>
 </svg>'''
