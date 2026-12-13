@@ -26,7 +26,7 @@ BLOK = r'''<!--doelkort--><style>
     d.insertBefore(balk, uitleg);
     groepen.forEach(([p, ul], i) => {
       const w = document.createElement('div'); w.className = 'dk-groep'; w.hidden = true;
-      d.insertBefore(w, p); w.appendChild(p); w.appendChild(ul);
+      const nx = ul.nextElementSibling; d.insertBefore(w, p); w.appendChild(p); w.appendChild(ul); if (nx && nx.matches('details.zh')) w.appendChild(nx);
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
       const t = p.textContent.trim(), m = t.match(/^[\d.]+(\s+en\s+[\d.]+)?/);
       b.innerHTML = (m ? m[0] : t.slice(0, 18)) + '<span class="dk-n">· ' + ul.children.length + '</span>'; b.title = t;

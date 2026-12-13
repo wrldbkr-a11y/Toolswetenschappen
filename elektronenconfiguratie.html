@@ -315,12 +315,12 @@
   <h1>Elektronenconfiguratie &amp; ionbinding</h1>
   <p class="sub">Oefeningen bij de eerste 18 elementen van het periodiek systeem</p>
   <div class="extra"><b>Extra oefenen.</b> De uitleg staat in <a href="chemie-atoombouw.html">Bouw van het atoom</a> (elektronenconfiguratie) en <a href="chemie-ionvorming.html">Ionvorming</a>. Hier oefen je met veel elementen na elkaar.</div>
-  <div class="doel"><span class="eyebrow">Lesdoelen</span><ul>
+  <div class="doel"><span class="eyebrow">Lesdoelen</span><ul data-zh="0">
     <li>Ik kan voor de eerste 18 elementen de elektronenconfiguratie tekenen en noteren.</li>
     <li>Ik kan de definitie van valentie-elektronen noteren.</li>
     <li>Ik leg uit wanneer een ion gevormd wordt.</li>
     <li>Ik benoem een ion en geef de notatie weer.</li>
-    <li>Ik leg uit hoe een ionbinding tot stand komt.</li></ul></div>
+    <li>Ik leg uit hoe een ionbinding tot stand komt.</li></ul><!--zh--><details class="zh" data-zh="0"><summary>✎ Zonder hulp: kan ik het zelf? <span class="zh-st"></span></summary><p class="zh-slot" hidden>Je vinkt deze lesdoelen af als je deze opdracht zonder hulp kan.</p><p class="zh-op"><b>Op papier, cursus dicht.</b></p><ol type="a"><li>Noteer de elektronenconfiguratie van magnesium (Z = 12) en chloor (Z = 17).</li><li>Welk ion vormt elk atoom? Leg uit waarom.</li><li>Welke stof vormen ze samen? Hoeveel ionen van elk heb je nodig?</li></ol><button type="button" class="zh-knop">Toon het model</button><div class="zh-model" hidden><p>a. Mg: 2/8/2. Cl: 2/8/7.</p><p>b. Mg geeft 2 elektronen af → Mg²⁺. Cl neemt 1 elektron op → Cl⁻. Zo krijgen ze allebei een volle buitenste schil (edelgasconfiguratie).</p><p>c. MgCl₂: één Mg²⁺ en twee Cl⁻, zodat de totale lading 0 is. Ze houden elkaar vast door een ionbinding.</p><p><b>Vergelijk met je eigen antwoord.</b> Hoe ging het?</p><div class="zh-opties"><button type="button" data-v="ja">✓ Juist</button><button type="button" data-v="bijna">Bijna</button><button type="button" data-v="nee">Nog niet</button></div></div></details><!--/zh--></div>
   <nav class="tabs">
     <button data-tab="atoombouw" class="active">Atoombouw</button>
     <button data-tab="ionvorming">Ionvorming</button>
@@ -1302,5 +1302,69 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
 })();
 </script>
 <!--/vinkjes-->
+<!--zhjs--><style>
+details.zh{margin:6px 0 12px;border:1px solid #c9d6e3;border-radius:8px;background:#fff;padding:6px 12px;font-size:14px;line-height:1.5}
+details.zh>summary{cursor:pointer;font-weight:700;color:#2F6FB0;min-height:30px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.zh .zh-st{font-weight:500;font-size:13px;color:#64748b}
+details.zh .zh-st.ok{color:#15803d}
+details.zh .zh-op{margin:6px 0}
+details.zh ol{margin:4px 0 6px;padding-left:22px}
+details.zh .zh-knop{font:inherit;font-size:13px;font-weight:600;border:1px solid #c9d6e3;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;min-height:32px}
+details.zh .zh-model{border-left:3px solid #94a3b8;padding:4px 10px;margin:8px 0;background:#f8fafc}
+details.zh .zh-model p{margin:4px 0}
+details.zh .zh-opties{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+details.zh .zh-opties button{font:inherit;font-size:13px;font-weight:700;border:1px solid #c9d6e3;background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;min-height:32px}
+details.zh .zh-opties button[aria-pressed="true"]{border-color:#2F6FB0;background:#eaf2fb}
+details.zh .zh-slot{font-size:13px;color:#b45309;margin:4px 0}
+details.zh .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .12em;font-size:.95em}
+details.zh .fr>span{padding:0 .25em;white-space:nowrap}details.zh .fr>span:first-child{border-bottom:1.3px solid currentColor}
+@media print{details.zh{display:none}}
+</style><script>
+(function(){
+  var K = 'zh:' + location.pathname.split('/').pop(), st = {};
+  try { st = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
+  function bewaar(){ try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }
+  var TXT = {ja: 'gelukt ✓', bijna: 'bijna: nog eens oefenen', nee: 'nog niet: oefen en probeer opnieuw'};
+  function ulVan(i){ return document.querySelector('ul[data-zh="' + i + '"]'); }
+  function toon(d){
+    var i = d.dataset.zh, v = st[i], s = d.querySelector('.zh-st');
+    s.textContent = v ? '· ' + TXT[v] : '· nog doen'; s.classList.toggle('ok', v === 'ja');
+    d.querySelectorAll('.zh-opties button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+  }
+  var lijst = document.querySelectorAll('details.zh');
+  lijst.forEach(function(d){
+    toon(d);
+    d.querySelector('.zh-knop').addEventListener('click', function(){
+      var m = d.querySelector('.zh-model'); m.hidden = !m.hidden; this.textContent = m.hidden ? 'Toon het model' : 'Verberg het model';
+    });
+    d.querySelectorAll('.zh-opties button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = d.dataset.zh; st[i] = b.dataset.v; bewaar(); toon(d);
+        var ul = ulVan(i); if (!ul) return;
+        ul.querySelectorAll(':scope > li').forEach(function(li){
+          var aan = li.classList.contains('aan');
+          if ((st[i] === 'ja') !== aan) li.click();
+        });
+        d.querySelector('.zh-slot').hidden = true;
+      });
+    });
+    /* lessites: de opdracht verschijnt en verdwijnt samen met de lesdoelen */
+    var ul = ulVan(d.dataset.zh);
+    if (ul && ul.parentNode && ul.parentNode.classList && ul.parentNode.classList.contains('doel')) {
+      var sync = function(){ d.hidden = ul.hidden; }; sync();
+      new MutationObserver(sync).observe(ul, {attributes: true, attributeFilter: ['hidden']});
+    }
+  });
+  /* een lesdoel is pas af te vinken als "Zonder hulp" gelukt is */
+  document.addEventListener('click', function(e){
+    var li = e.target.closest && e.target.closest('ul[data-zh] > li'); if (!li || !e.isTrusted) return;
+    var i = li.parentNode.dataset.zh;
+    if (st[i] === 'ja' || li.classList.contains('aan')) return;
+    e.stopPropagation(); e.preventDefault();
+    var d = document.querySelector('details.zh[data-zh="' + i + '"]'); if (!d) return;
+    d.open = true; var s = d.querySelector('.zh-slot'); s.hidden = false;
+  }, true);
+})();
+</script><!--/zhjs-->
 </body>
 </html>

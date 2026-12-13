@@ -164,7 +164,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Feedback bij typische fouten is specifiek (bv. "nitraat is NO₃, niet NO₄"; "de totale lading moet 0 zijn").
 - Meerkeuze: eerst zelf denken, de keuzes verschijnen pas na een klik. Geen hints in de opties.
 - "Duid aan" op figuren uit de les.
-- Per lesdoel "Zonder hulp": een opdracht op papier, daarna het model en zelfbeoordeling (juist, bijna, nog niet). Het vinkje komt pas als de oefeningen goed gaan én de opdracht zonder hulp lukt.
+- "Zonder hulp" per paragraaf (`_bron/kijk/zonder_hulp.py`, inhoud in `zonder_hulp_inhoud.py`): één opdracht op papier die de lesdoelen van die paragraaf dekt, daarna het model en zelfbeoordeling (juist, bijna, nog niet). De lesdoelen van die paragraaf zijn pas af te vinken als de opdracht zonder hulp lukt ("Juist" vinkt ze af). In de chemie- en biologietools met scores komt het vinkje pas als de oefeningen goed gaan én de opdracht lukt.
 - Figuren niet te groot. Interne links openen in hetzelfde tabblad; externe links in een nieuw tabblad.
 
 ## 13. Remediëring

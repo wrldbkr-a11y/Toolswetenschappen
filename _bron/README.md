@@ -193,3 +193,5 @@ Breuken en afronden in de oplossingen: `_bron/kijk/breuken_tekst.py` zet een sch
 Leefwereld per hoofdstuk: `_bron/kijk/leefwereld.py` (inhoud `leefwereld_inhoud.py`; idempotent, markers `<!--leefwereld-->`). Draai vóór `breuken_tekst.py` en `afronden.py`, dan `lettertype.py`. Het staat ook in de tabel "Zo is elk deel opgebouwd" (`maak_docx.js`, `_bron/organizer/zo_werkt.py`).
 
 Oplossingenweergave: `_bron/kijk/oplossingen_weergave.py` (idempotent, `<script id="oplweergave">`): `cursus-….html?oplossingen` toont alleen de oefeningensecties. Draai na de cursusbouw, vóór `lettertype.py`.
+
+Zonder hulp: `_bron/kijk/zonder_hulp.py` (inhoud `zonder_hulp_inhoud.py`, idempotent): per paragraaf van de lesdoelen één opdracht op papier met model en zelfbeoordeling; lesdoelen pas afvinkbaar na "Juist". Draai na de bouw van de tools, vóór `doelen_kort.py` (die neemt de opdracht mee in de groep) en `lettertype.py`.
