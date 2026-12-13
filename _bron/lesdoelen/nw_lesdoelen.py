@@ -53,7 +53,11 @@ def kop_schoon(k):
     return re.sub(r'^([\d.]+ )(\w)', lambda m: m.group(1) + m.group(2).upper(), k)
 
 
+FIX = [('\\s*\\((zie ook )?(groene kader )?p ?\\d+(\\s*-\\s*\\d+)?\\)', ''), (',\\s*p \\d+(-\\d+)?', ''), (' p \\d+(-\\d+)?(?=[,)])', ''), ('\\(luidspreker, poollicht, deeltjesversneller\\)', '(luidspreker, poollicht, deeltjesversneller)'), ('Ik kende formule', 'Ik ken de formule'), ('Ik van een tekening', 'Ik kan van een tekening'), ('het begrip polarisatie uit met een tekening uitleggen', 'het begrip polarisatie met een tekening uitleggen'), ('Ik kan het verband uit tussen', 'Ik kan het verband uitleggen tussen'), ('wat en een equipotentiaaloppervlak', 'wat een equipotentiaaloppervlak'), ('de de stralengang', 'de stralengang'), ('wat in wat het effect', 'wat het effect'), ('dagelijk leven', 'dagelijks leven'), ('statische wrijvingscoëfficiënt bespreken op de wrijvingskracht bespreken', 'statische wrijvingscoëfficiënt op de wrijvingskracht bespreken'), ('parellelschakelingen', 'parallelschakelingen'), ('latente warme', 'latente warmte'), ('Ik kan wat gebeurt bij een bliksemontlading uitleggen', 'Ik kan uitleggen wat er gebeurt bij een bliksemontlading'), ('een kracht aan in concrete situaties herkennen', 'een kracht in concrete situaties herkennen')]
+
+
 def doel_schoon(d):
+    for a, b in FIX: d = re.sub(a, b, d)
     d = d.strip()
     return d if d.endswith(('.', '?', '!', ')')) else d + '.'
 
