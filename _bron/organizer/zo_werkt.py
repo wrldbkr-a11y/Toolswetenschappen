@@ -18,14 +18,18 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
  ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na. De redenering vind je online, na de les.']])}
 <h2>Aan het einde van elk hoofdstuk</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
- ['<b>Oefeningen</b>', 'Maak ze in je schrift. Bij tekenoefeningen werk je op ruitjes, met een schaal.'], ['<b>Van pijlen naar zinnen</b>', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
- ['<b>Uitdagingen</b>', 'Moeilijkere opgaven die leerstof combineren. Een tip staat achter een klapje: probeer eerst zelf.'], ['<b>Begrippen en samenvatting</b>', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']])}
-<h2>Zo studeer je met deze cursus</h2>
+ ['<b>Oefeningen</b>', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'], ['<b>Van pijlen naar zinnen</b>', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
+ ['<b>Uitdagingen</b>', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'], ['<b>Begrippen en samenvatting</b>', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']])}
+<h2>Zo ga je aan de slag met deze cursus</h2>
 {tabel(['Wanneer?', 'Wat doe je?'], [
- ['<b>Na de les</b>', 'Lees het deel opnieuw. Dek het vak Ken dit af en zeg de leerstof op. Maak Test jezelf zonder te kijken (<i>toets jezelf</i>).'],
- ['<b>Elke week</b>', 'Herhaal ook een ouder hoofdstuk, een beetje per keer (<i>spreiden</i>). Maak oefeningen van verschillende delen door elkaar (<i>oefen door elkaar</i>).'],
- ['<b>Voor de toets</b>', 'Vink de lesdoelen af (<i>vertrek van doelen</i>). Wat nog niet lukt, oefen je in de tool. Kijk naar je fouten: waarom was het fout? (<i>leer uit je fouten</i>)'],
- ['<b>Altijd</b>', 'Leg een redenering uit in je eigen woorden, hardop of op papier (<i>leg de redenering uit</i>). Maak een schema of tekening.']])}
+ ['<b>Start van een hoofdstuk</b>', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
+ ['<b>In de les</b>', 'Doe mee met de vragen op je wisbordje. Bij een denkvraag of een Leefwereld-vraag denk je eerst zelf na, vóór je verder leest.'],
+ ['<b>Na de les (thuis, ± 20 minuten)</b>', '1. Lees het deel opnieuw. 2. Dek het vak Ken dit af en zeg de leerstof op. 3. Maak Test jezelf zonder te kijken (<i>toets jezelf</i>). 4. Maak de oefeningen die je leerkracht opgeeft, in je schrift. 5. Verbeter ze online als de oplossingen er staan. Schrijf bij een fout waarom het fout was (<i>leer uit je fouten</i>).'],
+ ['<b>Elke week (± 10 minuten)</b>', 'Herhaal een ouder hoofdstuk, een beetje per keer (<i>spreiden</i>): een vraag van “Weet je nog?”, een Leefwereld-vraag of een oefening uit de gemengde reeks (<i>oefen door elkaar</i>).'],
+ ['<b>Voor de toets</b>', 'Vertrek van de lesdoelen (<i>vertrek van doelen</i>) en vink ze af met “Beheers ik het echt?”. Wat nog niet lukt, oefen je in de tool. Leg de Leefwereld-situaties uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft.'],
+ ['<b>Na de toets</b>', 'Zoek je fouten op en noteer ze in je foutenlogboek. Kies één ding dat je volgende keer anders doet.'],
+ ['<b>Altijd</b>', 'Leg een redenering uit in je eigen woorden, hardop of op papier (<i>leg de redenering uit</i>). Maak een schema of een tekening.'],
+ ['<b>Loop je vast?</b>', 'Lees het idee en het uitgewerkt voorbeeld opnieuw. Bekijk het deel in de tool. Stel je vraag in de les: zo leer je.']])}
 <h2>Beheers ik het echt?</h2>
 <p>Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:</p>
 <ul class="vink"><li>Ik kan het zonder te kijken.</li><li>Ik kan het nog na een week, zonder eerst te herhalen.</li><li>Ik kan het in een oefening die ik nog niet gezien heb.</li><li>Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.</li><li>Ik vind de fout in een fout antwoord.</li></ul>

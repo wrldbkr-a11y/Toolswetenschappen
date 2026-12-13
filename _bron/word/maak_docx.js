@@ -333,12 +333,16 @@ if (J) {
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
     ['Begrippen en samenvatting', 'Alle begrippen en de kern van het hoofdstuk, om te herhalen.']]));
-  kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo studeer je met deze cursus', { bold: true, size: 26, color: KL })] }));
-  kids.push(tabelZW([2000, W - 2000], ['Wanneer?', 'Wat doe je?'], [
-    ['Na de les', 'Lees het deel opnieuw. Dek het vak Ken dit af en zeg de leerstof op. Maak Test jezelf zonder te kijken (toets jezelf).'],
-    ['Elke week', 'Herhaal ook een ouder hoofdstuk, een beetje per keer (spreiden). Maak oefeningen van verschillende delen door elkaar (oefen door elkaar).'],
-    ['Voor de toets', 'Vink de lesdoelen af (vertrek van doelen). Wat nog niet lukt, oefen je in de tool. Kijk naar je fouten: waarom was het fout? (leer uit je fouten)'],
-    ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of tekening.']]));
+  kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo ga je aan de slag met deze cursus', { bold: true, size: 26, color: KL })] }));
+  kids.push(tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [
+    ['Start van een hoofdstuk', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
+    ['In de les', 'Doe mee met de vragen op je wisbordje. Bij een denkvraag of een Leefwereld-vraag denk je eerst zelf na, vóór je verder leest.'],
+    ['Na de les (thuis, ± 20 minuten)', '1. Lees het deel opnieuw. 2. Dek het vak Ken dit af en zeg de leerstof op. 3. Maak Test jezelf zonder te kijken (toets jezelf). 4. Maak de oefeningen die je leerkracht opgeeft, in je schrift. 5. Verbeter ze online als de oplossingen er staan. Schrijf bij een fout waarom het fout was (leer uit je fouten).'],
+    ['Elke week (± 10 minuten)', 'Herhaal een ouder hoofdstuk, een beetje per keer (spreiden): een vraag van “Weet je nog?”, een Leefwereld-vraag of een oefening uit de gemengde reeks (oefen door elkaar).'],
+    ['Voor de toets', 'Vertrek van de lesdoelen (vertrek van doelen) en vink ze af met “Beheers ik het echt?”. Wat nog niet lukt, oefen je in de tool. Leg de Leefwereld-situaties uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft.'],
+    ['Na de toets', 'Zoek je fouten op en noteer ze in je foutenlogboek. Kies één ding dat je volgende keer anders doet.'],
+    ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of een tekening.'],
+    ['Loop je vast?', 'Lees het idee en het uitgewerkt voorbeeld opnieuw. Bekijk het deel in de tool. Stel je vraag in de les: zo leer je.']]));
   kids.push(kopZW('Beheers ik het echt?'));
   kids.push(tekst('Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:'));
   ['Ik kan het zonder te kijken.', 'Ik kan het nog na een week, zonder eerst te herhalen.', 'Ik kan het in een oefening die ik nog niet gezien heb.', 'Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.', 'Ik vind de fout in een fout antwoord.']
