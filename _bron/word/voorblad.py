@@ -202,6 +202,7 @@ def reflex():  # 3ASO biologie: zenuwstelsel met reflexboog. Hersenen + ruggenme
     V = LIJN.replace('fill="none" ', '')
     s = '<defs><clipPath id="gh"><path id="ghp" d="M640,640 C585,600 585,500 650,462 C715,425 810,422 878,446 C948,470 990,525 978,592 C972,632 948,652 918,654 C890,656 862,650 842,646 C812,672 748,690 702,674 C672,664 654,654 640,640 Z"/></clipPath></defs>'
     # grote hersenen: omtrek, windingen (binnen de omtrek), sulcus centralis en de laterale groeve
+    s += '<g transform="translate(260,30) scale(.8)">'
     s += f'<use href="#ghp" fill="#fff" fill-opacity=".14" {V} stroke-width="5"/>'
     s += '<g clip-path="url(#gh)">'
     for d in ('M800,428 C795,460 812,485 800,510 C790,535 805,560 790,600', 'M765,440 C758,470 772,495 760,520 C750,545 762,565 748,590',
@@ -219,45 +220,68 @@ def reflex():  # 3ASO biologie: zenuwstelsel met reflexboog. Hersenen + ruggenme
     s += f'<path d="M850,652 C880,640 940,645 960,665 C975,690 950,725 905,728 C870,730 845,710 845,690 Z" fill="#fff" fill-opacity=".18" {V} stroke-width="4"/>'
     for k in range(4):
         s += f'<path d="M{856 + k * 2},{668 + k * 14} C{885},{660 + k * 14} {925},{662 + k * 14} {955 - k * 4},{675 + k * 13}" {LIJN} stroke-width="2" opacity=".55"/>'
-    # ruggenmerg: lange streng vanuit de hersenstam, met zenuwen die links en rechts vertrekken
-    rx = 815
-    s += f'<path d="M{rx - 26},650 C{rx - 24},700 {rx - 18},740 {rx - 18},780 V1470 Q{rx},1500 {rx + 18},1470 V780 C{rx + 18},740 {rx + 10},700 {rx + 6},660" fill="#fff" fill-opacity=".22" {V} stroke-width="4"/>'
-    for y in range(810, 1460, 55):
-        if abs(y - 880) < 50: continue
-        for z in (-1, 1):
-            s += f'<path d="M{rx + z * 18},{y} q{z * 40},10 {z * 80},40" {LIJN} stroke-width="3" opacity=".45"/>'
-    # arm (zijaanzicht, persoon kijkt naar links): huid, beenderen, biceps met pezen
-    huid = 'M300,1120 C360,1118 410,1112 440,1106 C470,1080 482,1030 492,975 C500,920 515,850 560,835 C610,815 665,840 668,890 C672,990 600,1120 560,1190 C545,1225 510,1240 470,1232 C420,1224 350,1216 300,1212'
-    s += f'<path d="{huid} Z" fill="#fff" fill-opacity=".08"/><path d="{huid}" {LIJN} stroke-width="4" opacity=".75"/>'
-    s += f'<path d="M590,872 C585,960 560,1080 522,1180" {LIJN} stroke-width="10" opacity=".28"/><path d="M505,1185 C440,1176 375,1170 318,1170" {LIJN} stroke-width="9" opacity=".28"/>'
-    s += f'<path d="M562,880 C522,930 502,1010 500,1060 C498,1100 472,1125 448,1140 C498,1125 536,1100 548,1055 C562,1000 577,930 562,880 Z" fill="#fff" fill-opacity=".35" {V} stroke-width="4"/>'
-    for k in range(4):
-        s += f'<path d="M{550 - k * 9},{902 + k * 8} C{538 - k * 8},980 {532 - k * 8},1050 {505 - k * 6},{1118 - k * 4}" {LIJN} stroke-width="1.8" opacity=".55"/>'
-    s += f'<path d="M562,880 L582,856 M448,1140 L425,1150" {LIJN} stroke-width="4"/>'
-    # hand: gestrekte wijsvinger met nagel, gebogen vingers, duim met nagel
-    s += (f'<path d="M300,1120 C260,1120 220,1124 190,1128 L95,1136 C70,1138 68,1172 92,1171 L175,1166 '
-          f'C148,1170 146,1199 172,1200 C147,1205 148,1233 175,1234 C158,1241 166,1262 192,1260 C240,1258 280,1240 300,1212" fill="#fff" fill-opacity=".12" {V} stroke-width="4"/>')
-    s += f'<path d="M98,1138 Q94,1150 100,1157 L122,1156 Q125,1146 121,1137" {LIJN} stroke-width="2.5"/><path d="M140,1140 q-4,14 0,28" {LIJN} stroke-width="2" opacity=".6"/>'
-    s += f'<path d="M288,1150 C250,1165 215,1178 190,1184 C170,1189 172,1207 192,1204 C228,1199 262,1186 294,1174" fill="#fff" fill-opacity=".12" {V} stroke-width="3.5"/>'
-    s += f'<path d="M190,1186 q-6,8 0,16" {LIJN} stroke-width="2.2"/>'
-    # kaars met vlam onder de vingertop
-    s += f'<path d="M84,1182 C66,1202 70,1226 84,1240 C98,1226 102,1202 84,1182 Z M84,1240 V1250" {LIJN} stroke-width="3"/>'
-    s += f'<rect x="67" y="1250" width="34" height="100" rx="4" fill="#fff" fill-opacity=".2" {V} stroke-width="3.5"/>'
-    # receptor: vertakt zenuwuiteinde in de vingertop
-    s += f'<circle cx="86" cy="1154" r="8" fill="#fff"/>' + ''.join(f'<path d="M86,1154 l{dx},{dy}" {LIJN} stroke-width="2.5"/>' for dx, dy in ((-8, -10), (-10, 4), (0, 11)))
-    # gevoelszenuw: vingertop → onderarm → achterkant bovenarm → cellichaam (zenuwknoop) → ruggenmerg
-    y1, y2 = 905, 858
-    s += f'<path d="M86,1154 C150,1152 240,1160 330,1163 C420,1166 500,1168 540,1150 C590,1110 622,1000 632,950 C640,915 665,905 700,905 L{rx - 18},{y1}" {LIJN} stroke-width="4.5"/>'
-    s += f'<circle cx="728" cy="{y1}" r="15" fill="#fff"/>'
-    # schakelcel in het ruggenmerg; bewegingszenuw over de schouder naar de biceps, met vertakte eindplaatjes
-    s += f'<path d="M{rx - 18},{y1} C{rx + 4},{y1 - 5} {rx + 4},{y2 + 5} {rx - 18},{y2}" {LIJN} stroke-width="3.5"/><circle cx="{rx - 4}" cy="{(y1 + y2) / 2}" r="7" fill="#fff"/>'
-    s += f'<path d="M{rx - 18},{y2} C720,{y2} 650,{y2 - 2} 600,{y2 + 8} C570,{y2 + 18} 560,950 548,1000" {LIJN} stroke-width="4.5"/>'
-    s += ''.join(f'<path d="M548,1000 l{dx},{dy}" {LIJN} stroke-width="2.5"/>' for dx, dy in ((-16, -8), (-14, 10), (-2, 16)))
-    for (x, y, g) in ((300, 1163, 0), (690, 905, 0), (660, y2, math.pi), (556, 962, 1.82)):
-        s += f'<path d="M{x - 20 * math.cos(g - .5):.1f},{y - 20 * math.sin(g - .5):.1f} L{x},{y} L{x - 20 * math.cos(g + .5):.1f},{y - 20 * math.sin(g + .5):.1f}" {LIJN} stroke-width="4"/>'
-    for x, y, t, a in ((990, 470, 'hersenen', 'start'), (860, 1300, 'ruggenmerg', 'start'), (100, 1105, 'receptor', 'middle'),
-                       (420, 1295, 'gevoelszenuw', 'middle'), (640, 815, 'bewegingszenuw', 'end'), (380, 960, 'effector (spier)', 'middle')):
-        s += f'<text x="{x}" y="{y}" fill="#fff" font-size="27" text-anchor="{a}" opacity=".92">{t}</text>'
+    s += '</g>'
+    # ruggenmerg met wervels (zonder tekst)
+    rx = 912
+    s += f'<path d="M{rx},548 V1480" {LIJN} stroke-width="10" opacity=".9"/>'
+    for y in range(650, 1470, 56):
+        s += f'<rect x="{rx - 34}" y="{y}" width="68" height="44" rx="14" fill="#fff" fill-opacity=".22" {LIJN.replace("fill=\"none\" ", "")} stroke-width="3" opacity=".75"/>'
+
+    def tak(x, y, h, l, n, w):
+        x2, y2 = x + l * math.cos(h), y + l * math.sin(h)
+        t = f'<path d="M{x:.0f},{y:.0f} L{x2:.0f},{y2:.0f}" {LIJN} stroke-width="{w}"/>'
+        if n:
+            for dh in (-.55, .5):
+                t += tak(x2, y2, h + dh, l * .62, n - 1, max(1.6, w - .8))
+        return t
+
+    def ster(cx, cy, r, rot, axon):  # cellichaam van een zenuwcel met dendrieten; axon = hoek van de punt waar de axon vertrekt
+        hk = [rot + k * 2 * math.pi / 5 for k in range(5)]
+        pt = lambda h, q: (cx + q * math.cos(h), cy + q * math.sin(h))
+        d = 'M%.0f,%.0f' % pt(hk[0], r)
+        for k in range(5):
+            c = pt(hk[k] + math.pi / 5, r * .3); e = pt(hk[(k + 1) % 5], r)
+            d += ' Q%.0f,%.0f %.0f,%.0f' % (*c, *e)
+        t = ''
+        for h in hk:
+            if abs((h - axon + math.pi) % (2 * math.pi) - math.pi) > .3:
+                t += tak(*pt(h, r), h, r * .9, 2, 3.4)
+        t += f'<path d="{d} Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
+        t += f'<ellipse cx="{cx}" cy="{cy}" rx="{r * .3:.0f}" ry="{r * .18:.0f}" fill="#2a5a2c"/>'
+        return t
+
+    def axon(x1, x2, y, seg=88):  # axon met myeline-schede (stukjes met insnoeringen ertussen)
+        t = f'<path d="M{x1},{y} H{x2}" {LIJN} stroke-width="4"/>'
+        lo, hi = min(x1, x2) + 30, max(x1, x2) - 30
+        x = lo
+        while x + seg <= hi:
+            t += f'<rect x="{x}" y="{y - 12}" width="{seg}" height="24" rx="12" fill="#fff" fill-opacity=".15" {LIJN.replace("fill=\"none\" ", "")} stroke-width="2.5" opacity=".85"/>'
+            x += seg + 14
+        return t
+
+    # gevoelszenuwcel: zintuigcel/receptor links, axon naar het ruggenmerg, cellichaam op een steeltje
+    ys = 770
+    s += f'<ellipse cx="160" cy="{ys}" rx="40" ry="62" {LIJN} stroke-width="2.5" stroke-dasharray="7 7" opacity=".8"/>'
+    for h in (-1.1, -.55, 0, .55, 1.1):
+        s += f'<path d="M185,{ys} q{-25 * math.cos(h):.0f},{-25 * math.sin(h) * 1.4:.0f} {-45 * math.cos(h):.0f},{-40 * math.sin(h) * 1.4:.0f}" {LIJN} stroke-width="3"/>'
+    s += axon(185, 870, ys)
+    s += f'<path d="M540,{ys} V{ys - 60}" {LIJN} stroke-width="4"/><circle cx="540" cy="{ys - 90}" r="32" fill="#fff"/><ellipse cx="540" cy="{ys - 90}" rx="11" ry="7" fill="#2a5a2c"/>'
+    s += f'<path d="M860,{ys - 6} L878,{ys} L860,{ys + 6}" {LIJN} stroke-width="4"/>'
+    s += f'<path d="M870,{ys} C900,{ys} 930,{ys + 40} 945,{ys + 110}" {LIJN} stroke-width="4"/>' + tak(945, ys + 110, 1.4, 34, 2, 3)
+    # schakelzenuwcel in het ruggenmerg
+    s += ster(985, 980, 62, -1.25, 1.95)
+    s += f'<path d="M{985 + 62 * math.cos(1.95):.0f},{980 + 62 * math.sin(1.95):.0f} C950,1080 930,1120 905,1150" {LIJN} stroke-width="4"/>' + tak(905, 1150, 2.2, 30, 2, 3)
+    # bewegingszenuwcel: axon naar de spier, met vertakte eindplaatjes
+    ym = 1250
+    s += ster(830, ym, 64, math.pi, math.pi)
+    s += axon(766, 290, ym)
+    s += f'<ellipse cx="200" cy="{ym}" rx="95" ry="130" fill="#fff" fill-opacity=".18" {LIJN.replace("fill=\"none\" ", "")} stroke-width="4"/>'
+    for k in range(-3, 4):
+        s += f'<path d="M{200 + k * 22},{ym - 118 + abs(k) * 12} Q{205 + k * 26},{ym} {200 + k * 22},{ym + 118 - abs(k) * 12}" {LIJN} stroke-width="1.6" opacity=".45"/>'
+    for (dx, dy) in ((-70, -75), (-95, -10), (-80, 55), (-45, 95), (-30, -105)):
+        x2, y2 = 290 + dx, ym + dy
+        s += f'<path d="M290,{ym} Q{290 + dx * .4:.0f},{ym + dy * .1:.0f} {x2},{y2}" {LIJN} stroke-width="3"/><ellipse cx="{x2}" cy="{y2}" rx="9" ry="5" fill="#fff"/>'
+    s += f'<path d="M318,{ym - 6} L300,{ym} L318,{ym + 6}" {LIJN} stroke-width="4"/>'
     return s
 
 
