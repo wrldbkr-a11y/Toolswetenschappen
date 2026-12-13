@@ -6,7 +6,7 @@ import math, os
 UIT = '/home/claude/word/beeld/'
 W, H = 1240, 1754
 INFO = {
-    'fysica-3nw': ('Fysica', '3NW', '3de jaar · Natuurwetenschappen', '#2F6FB0', 'lens'),
+    'fysica-3nw': ('Fysica', '3NW', '3de jaar · Natuurwetenschappen', '#2F6FB0', 'drie'),
     'fysica-4nw': ('Fysica', '4NW', '4de jaar · Natuurwetenschappen', '#2F6FB0', 'vat'),
     'fysica-5wet': ('Fysica', '5Wet', '5de jaar · Wetenschappen', '#2F6FB0', 'veld'),
     'fysica-3aso': ('Fysica', '3ASO', '3de jaar', '#2F6FB0', 'beweging'),
@@ -28,12 +28,11 @@ def pijl(x1, y1, x2, y2, w=5, kop=22, op=1):
             f'<path d="M{p1[0]:.1f},{p1[1]:.1f} L{x2:.1f},{y2:.1f} L{p2[0]:.1f},{p2[1]:.1f}" {LIJN} stroke-width="{w}" opacity="{op}"/>')
 
 
-def lens():  # bolle lens, voorwerp buiten 2F: echte constructie met de drie hoofdstralen
-    cx, ay, f, do, h = 620, 930, 180, 400, 150
+def lens(cx=620, ay=930, f=180, do=400, h=150, half=250):  # bolle lens, voorwerp buiten 2F: echte constructie met de drie hoofdstralen
     di = 1 / (1 / f - 1 / do); hb = -h * di / do
     ox, ix = cx - do, cx + di
     s = f'<path d="M80,{ay} H1160" {LIJN} stroke-width="2.5" opacity=".55" stroke-dasharray="14 10"/>'
-    s += pijl(cx, ay + 250, cx, ay - 250, 4, 26, .95) + pijl(cx, ay - 250, cx, ay + 250, 4, 26, .95)  # symbolische lens
+    s += pijl(cx, ay + half, cx, ay - half, 4, 26, .95) + pijl(cx, ay - half, cx, ay + half, 4, 26, .95)  # symbolische lens
     for x, t in ((cx - f, 'F'), (cx + f, "F'"), (cx - 2 * f, '2F'), (cx + 2 * f, "2F'")):
         s += f'<circle cx="{x}" cy="{ay}" r="7" fill="#fff"/><text x="{x}" y="{ay + 48}" fill="#fff" font-size="30" text-anchor="middle" opacity=".85">{t}</text>'
     s += pijl(ox, ay, ox, ay - h, 6, 24)
@@ -149,7 +148,26 @@ def atoom():  # schillenmodel van natrium (2/8/1): K-schil 2 samen bovenaan, dan
     return s
 
 
-TEKEN = dict(lens=lens, vat=vat, veld=veld, beweging=beweging, blad=blad, atoom=atoom)
+def drie():  # 3NW: lenzen, kracht en snelheid
+    s = lens(cx=620, ay=690, f=150, do=330, h=120, half=190)
+    # kracht: blok op de grond, aandrijfkracht en wrijving (resulterende kracht naar rechts)
+    gy = 1330
+    s += f'<path d="M110,{gy} H560" {LIJN} stroke-width="3" opacity=".6"/>'
+    s += f'<rect x="250" y="{gy - 120}" width="150" height="120" rx="6" fill="#fff" fill-opacity=".12" {LIJN.replace("fill=\"none\" ", "")} stroke-width="5"/>'
+    s += f'<circle cx="325" cy="{gy - 60}" r="8" fill="#fff"/>'
+    s += pijl(325, gy - 60, 545, gy - 60, 6, 24) + pijl(325, gy - 60, 205, gy - 60, 6, 24, .8)
+    # geen labels: sober
+    # snelheid: x(t)-grafiek van een eenparige beweging
+    gx, gy2, gw, gh = 700, 1360, 400, 330
+    for i in range(1, 5):
+        s += f'<path d="M{gx + i * gw / 5},{gy2} V{gy2 - gh}" {LIJN} stroke-width="1.5" opacity=".25"/><path d="M{gx},{gy2 - i * gh / 5} H{gx + gw}" {LIJN} stroke-width="1.5" opacity=".25"/>'
+    s += pijl(gx, gy2, gx + gw + 30, gy2, 4, 18) + pijl(gx, gy2, gx, gy2 - gh - 30, 4, 18)
+    s += f'<path d="M{gx},{gy2} L{gx + gw * .9},{gy2 - gh * .85}" {LIJN} stroke-width="6"/>'
+    s += f'<text x="{gx + gw + 30}" y="{gy2 + 44}" fill="#fff" font-size="28" text-anchor="end">t</text><text x="{gx - 14}" y="{gy2 - gh - 40}" fill="#fff" font-size="28">x</text>'
+    return s
+
+
+TEKEN = dict(drie=drie, lens=lens, vat=vat, veld=veld, beweging=beweging, blad=blad, atoom=atoom)
 
 
 def svg(id_):
