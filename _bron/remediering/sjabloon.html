@@ -170,7 +170,7 @@ function kaartNa(k){
     ${codesVan(k).map(([l, t, c, w, lijst]) => `<details class="extra"><summary><b>${l}</b> · ${t}</summary><p>${w}</p><p class="wat">Codes: ${lijst.join(' · ')}</p></details>`).join('')}
     <p>Test jezelf: maak voor het doel van je grootste fout de testoefening, <b>zonder in de theorie of de oplossingen te kijken</b>. Kijk na en verbeter in het groen.</p>
     ${perDoelNa(k)}
-    <p class="wat">Herstel met je cursus op papier. De oplossingen staan <a href="${k.cursus}#oefeningen">online in de cursus</a>. Extra oefenen kan in de tool <a href="${k.tool[0]}">${e(k.tool[1])}</a>.</p>
+    <p class="wat">Herstel met je cursus op papier. De oplossingen staan <a href="${k.cursus}?oplossingen">online in de cursus</a>. Extra oefenen kan in de tool <a href="${k.tool[0]}">${e(k.tool[1])}</a>.</p>
   </section>
 
   <section class="stap"><h2><span class="nr">3</span>Kies één ding dat je anders doet</h2>
@@ -219,7 +219,7 @@ function kaart(k, modus){
     <p>Klik een doel open. Maak de oefeningen <b>zonder in de theorie of de oplossingen te kijken</b>. Kijk daarna na met de oplossingen en verbeter <b>in het groen</b>. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening.</p>
     <p>Leg ook de <b>Leefwereld</b>-situaties van dit hoofdstuk uit in je eigen woorden, zonder te kijken. Zo’n vraag kan op de toets komen.</p>
     ${perDoelVoor(k)}
-    <p class="wat">De oefeningen staan in je cursus op papier. De oplossingen om na te kijken staan online: <a href="${k.cursus}#oefeningen">oplossingen in de online cursus</a>.</p>
+    <p class="wat">De oefeningen staan in je cursus op papier. De oplossingen om na te kijken staan online: <a href="${k.cursus}?oplossingen">oplossingen in de online cursus</a>.</p>
   </section>
 
   <section class="stap"><h2><span class="nr">3</span>Lever in</h2>
@@ -231,7 +231,7 @@ function kaart(k, modus){
     <p>${sNaam(k.strat)} ${e(k.opdr)}</p>
     ${z.length ? `<div class="zin"><b>Zinsbouwers</b>${z.map(e).join(' · ')}</div>` : ''}
     <p>Maak je dit op papier? Neem er dan ook een foto van en lever het mee in.</p>
-    <p class="wat">Herstel met je cursus op papier. De oplossingen staan <a href="${k.cursus}#oefeningen">online in de cursus</a>. Extra oefenen kan in de tool <a href="${k.tool[0]}">${e(k.tool[1])}</a>.</p>
+    <p class="wat">Herstel met je cursus op papier. De oplossingen staan <a href="${k.cursus}?oplossingen">online in de cursus</a>. Extra oefenen kan in de tool <a href="${k.tool[0]}">${e(k.tool[1])}</a>.</p>
   </details>
 
   <div class="lk">Voor de leerkracht: <button class="knop licht" id="kopieer">🔗 Kopieer de link (voor de toets)</button><span class="ok" id="ok" hidden>Gekopieerd</span></div>`;
