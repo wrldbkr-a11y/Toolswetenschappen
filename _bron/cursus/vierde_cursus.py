@@ -85,7 +85,7 @@ g1 = f'''<p>Een gas bestaat uit deeltjes die kriskras door elkaar bewegen. Ze bo
 {denk('denk_1', 'Een gesloten spuitbus ligt in de zon op de vensterbank. Op de bus staat: "Niet blootstellen aan temperaturen boven 50 °C." Waarom is dat gevaarlijk?', [
   ('Wat gebeurt er met de deeltjes?', 'Door de warmte stijgt de temperatuur van het gas. De deeltjes bewegen sneller.'),
   ('Wat betekent dat voor de botsingen?', 'Ze botsen vaker en harder tegen de wand van de bus.'),
-  ('Wat volgt daaruit?', 'De kracht per m² op de wand, dus de druk, wordt groter. Het volume van de bus kan niet mee groter worden.'),
+  ('Wat volgt daaruit?', 'De kracht per oppervlakte-eenheid op de wand, dus de druk, wordt groter. Het volume van de bus kan niet mee groter worden.'),
 ], 'De druk in de bus stijgt zo sterk dat de bus kan openbarsten.')}'''
 
 g2 = f'''<p>Rond de aarde ligt een laag lucht van vele kilometers dik. De luchtdeeltjes botsen tegen alles wat ze raken: tegen jou, tegen een muur, tegen het wateroppervlak. De druk die daardoor ontstaat, noem je de <b>luchtdruk</b> of <b>atmosferische druk</b>.</p>
@@ -105,8 +105,8 @@ g2 = f'''<p>Rond de aarde ligt een laag lucht van vele kilometers dik. De luchtd
 {denk('denk_2', 'Waarom kan je met een rietje drinken? Je "zuigt" het drinken toch niet echt omhoog?', [
   ('Wat doe je met je mond?', 'Je maakt je mond groter en haalt lucht uit het rietje weg. In het rietje daalt de druk.'),
   ('Wat gebeurt er boven het drinken in het glas?', 'Daar blijft de luchtdruk gewoon even groot. De lucht oefent daar een kracht uit op het oppervlak van het drinken.'),
-  ('Vergelijk.', 'Buiten het rietje is de druk op het drinken groter dan in het rietje. Het drinken wordt het rietje in geduwd door de lucht buiten het rietje.'),
-], 'De lucht boven het glas duwt het drinken omhoog in het rietje, omdat de druk in het rietje lager is.')}'''
+  ('Vergelijk.', 'Buiten het rietje is de druk op het drinken groter dan in het rietje. De lucht buiten het rietje oefent een grotere kracht uit op het drinken dan de lucht in het rietje.'),
+], 'Door het drukverschil gaat het drinken omhoog in het rietje: de druk in het rietje is kleiner dan de luchtdruk buiten.')}'''
 
 g3 = f'''<h3>Toestellen</h3>
 <table class="vb"><tr><td>Barometer</td><td>meet de <b>luchtdruk</b> (de druk van de atmosfeer)</td></tr>
@@ -121,9 +121,9 @@ g3 = f'''<h3>Toestellen</h3>
 {tool('druk.html#s5', 'Oefen overdruk en onderdruk in de tool')}
 {denk('denk_3', 'Een Brusselse koffiebranderij verpakt haar koffie vacuüm. Waarom voelt zo’n pak keihard aan, en wordt het zacht zodra je er een gaatje in prikt?', [
   ('Hoe groot is de druk in het pak?', 'Er is bijna alle lucht uit gezogen: in het pak is er onderdruk.'),
-  ('Wat doet de lucht buiten?', 'Buiten botsen veel meer luchtdeeltjes tegen het pak. De lucht buiten oefent een veel grotere kracht uit dan de lucht binnen en drukt de koffie stevig samen.'),
+  ('Wat doet de lucht buiten?', 'Buiten botsen veel meer luchtdeeltjes tegen het pak. De lucht buiten oefent een veel grotere kracht uit op het pak dan de lucht binnen. Het pak wordt hard samengedrukt.'),
   ('Wat verandert er met het gaatje?', 'Er stroomt lucht binnen tot de druk binnen en buiten gelijk is. De krachten binnen en buiten zijn dan even groot.'),
-], 'Door de onderdruk drukt de lucht buiten het pak samen. Met een gaatje verdwijnt de onderdruk en wordt het pak zacht.')}'''
+], 'Door de onderdruk oefent de lucht buiten een grotere kracht uit op het pak dan de lucht binnen. Met een gaatje verdwijnt de onderdruk en wordt het pak zacht.')}'''
 
 g_oef = f'''{oef('opl_1', 1, 'Omzetten', 'Zet om.<ol class="deelvragen" type="a"><li>1013 hPa = … Pa</li><li>2,5 bar = … Pa</li><li>95 kPa = … hPa</li><li>120 000 Pa = … bar</li></ol>', [
   ('a', '1013 · 100 = 101 300 Pa'), ('b', '2,5 · 100 000 = 250 000 Pa'), ('c', '95 kPa = 95 000 Pa = 950 hPa'), ('d', '120 000 / 100 000 = 1,2 bar')], '1 hPa = 100 Pa · 1 kPa = 1000 Pa · 1 bar = 100 000 Pa')}
