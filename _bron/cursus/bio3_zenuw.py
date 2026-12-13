@@ -17,6 +17,8 @@ AANPAK_LEES = 'de prikkel, de organen en de reactie'
 exec(open(B + 'nieuw_formaat.py', encoding='utf-8').read())
 
 ZF = json.load(open('/home/claude/toolswetenschappen/_bron/cursus/biofig/zenuw.json', encoding='utf-8'))
+sys.path.insert(0, '/home/claude/toolswetenschappen/_bron/figuren')
+import synaps as SYN   # eigen tekening van de synaps (zijaanzicht)
 def zf(naam, breed=620, labels=True):
     s = ZF[naam]
     if not labels: s = re.sub(r'<text\b.*?</text>', '', s, flags=re.S)
@@ -73,7 +75,7 @@ a4 = f'''<p>Het zenuwstelsel bestaat uit miljarden <b>neuronen</b> (zenuwcellen)
 a5 = f'''{kader('Elektrische impulsgeleiding', '<p>Binnen een neuron loopt een kleine <b>elektrische impuls</b> als een golf over het membraan: van de <b>dendrieten</b> via het <b>cellichaam</b> en het <b>axon</b> naar de <b>eindknopjes</b>. Met een myelineschede springt de impuls van opening tot opening: tot ongeveer 100 m/s.</p>')}
 {figuur(zf('ov', 640), 'Twee neuronen. Tussen het eindknopje van neuron 1 en neuron 2 zit een synaps.')}
 <p>Neuronen raken elkaar niet. Tussen een eindknopje en de volgende cel zit een smalle spleet: de <b>synaptische spleet</b>. Een elektrische impuls kan daar niet over.</p>
-{figuur(zf('syn', 520), 'De synaps, ingezoomd.')}
+{figuur(SYN.figuur('labels', 520), 'De synaps, ingezoomd.')}
 {kader('Chemische impulsoverdracht in de synaps', '<ol><li>De elektrische impuls komt aan in het <b>eindknopje</b>.</li><li><b>Blaasjes</b> laten <b>neurotransmitter</b> vrij in de synaptische spleet.</li><li>De neurotransmitter bindt op de <b>receptoren</b> van het volgende neuron.</li><li>Daar ontstaat een <b>nieuwe elektrische impuls</b>.</li></ol>')}
 {tool(ZT + '#lesB', 'Bekijk de synaps stap voor stap in de tool')}
 {denk('denk_1', 'Waarom gaat een impuls in een neuron maar in één richting: van dendriet naar eindknopje?', [
@@ -86,9 +88,9 @@ a_oef = (oef_fig('opl_1', 1, 'Benoemen: het neuron', 'Benoem de vijf delen van h
          + oef_fig('opl_2', 2, 'Benoemen: de hersenen', 'Vul de namen in de lege kaders in: grote hersenen, hersenbalk, hersenstam, kleine hersenen, ruggenmerg. Kleur het deel dat je evenwicht regelt.', zf('br', 460, labels=False),
                    [('Linksboven', 'grote hersenen'), ('Midden', 'hersenbalk'), ('Links onder', 'hersenstam'), ('Rechts onder', 'kleine hersenen'), ('Onderaan', 'ruggenmerg'), ('Evenwicht', 'de kleine hersenen')],
                    'Kleine hersenen = evenwicht.', zf('br', 460))
-         + oef_fig('opl_3', 3, 'Benoemen: de synaps', 'Benoem het eindknopje, de synaptische spleet, de receptor en het volgende neuron. Schrijf in vier stappen hoe de impuls wordt doorgegeven.', zf('syn', 460, labels=False),
-                   [('1', 'een elektrische impuls komt in het eindknopje'), ('2', 'blaasjes laten neurotransmitter vrij in de synaptische spleet'), ('3', 'de neurotransmitter bindt op de receptoren'), ('4', 'in het volgende neuron ontstaat een nieuwe elektrische impuls')],
-                   'In de synaps gaat de overdracht chemisch.', zf('syn', 460))
+         + oef_fig('opl_3', 3, 'Benoemen: de synaps', 'Schrijf bij 1 tot 4 de juiste naam: eindknopje, synaptische spleet, receptor, volgend neuron. Schrijf daarna in vier stappen hoe de impuls wordt doorgegeven.', SYN.figuur('nummers', 460),
+                   [('1', 'eindknopje'), ('2', 'synaptische spleet'), ('3', 'receptor'), ('4', 'volgend neuron'), ('Stap 1', 'een elektrische impuls komt in het eindknopje'), ('Stap 2', 'blaasjes laten neurotransmitter vrij in de synaptische spleet'), ('Stap 3', 'de neurotransmitter bindt op de receptoren'), ('Stap 4', 'in het volgende neuron ontstaat een nieuwe elektrische impuls')],
+                   'In de synaps gaat de overdracht chemisch.', SYN.figuur('labels', 460))
          + oef('opl_4', 4, 'CZS of PZS?', '<ol class="deelvragen" type="a"><li>ruggenmerg</li><li>de zenuw in je arm</li><li>kleine hersenen</li><li>de zenuw van je oog naar je hersenen</li></ol>', [
              ('a', 'CZS'), ('b', 'PZS'), ('c', 'CZS'), ('d', 'PZS')], 'CZS = hersenen en ruggenmerg; PZS = alle zenuwen.')
          + oef('opl_5', 5, 'Welk neuron?', '<ol class="deelvragen" type="a"><li>Brengt de impuls van je huid naar je ruggenmerg.</li><li>Ligt in je ruggenmerg tussen twee andere neuronen.</li><li>Brengt de impuls naar je beenspier.</li></ol>', [
