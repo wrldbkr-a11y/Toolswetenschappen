@@ -60,11 +60,11 @@ def zonder_paginas(s):
 # handmatige correcties waar de automatische koppeling niet goed kiest: tool → {paragraafnummer (0, 1, …): [stukjes tekst van cursuslesdoelen]}
 OVERRIDE = {
     'krachten-beweging.html': {0: ['wat traagheid is'], 1: ['uit de resulterende kracht afleiden']},
-    'krachten.html': {0: ['zwaarteveld en'], 1: ['= m · g gebruiken'], 2: ['massa, gewicht en zwaartekracht'], 3: ['en FG in woorden'],
-                      4: ['statische en dynamische wrijving'], 5: ['max = μ'], 6: ['veerkracht tekenen']},
-    'kernfysica.html': {1: ['ontstaansgeschiedenis', 'foto-elektrisch', 'model van Bohr', 'ook golven', 'wat kwantumfysica', 'standaardmodel', 'Lemaître', 'relativiteitstheorie'],
-                        3: ['massadefect', 'met een grafiek uitleggen dat kernen'], 10: ['natuurlijke en kunstmatige', 'bestraling en besmetting'],
-                        11: ['geabsorbeerde', 'beschermt'], 12: ['datering'], 13: ['kernfusie', 'rustenergie daalt'], 14: ['STEM']},
+    'krachten.html': {0: ['zwaarteveld en'], 1: ['als vector tekenen', '= m · g de zwaartekracht', 'tegen m'], 2: ['massa, gewicht en zwaartekracht', 'gewichtloosheid'], 3: ['en FG onderscheiden'],
+                      4: ['statische en dynamische wrijving', 'rollen en glijden', 'ABS'], 5: ['max = μ'], 6: ['veerkracht als vector', 'veerconstante betekent', 'k · Δl', 'tegen de uitrekking', 'Hooke']},
+    'kernfysica.html': {1: ['foto-elektrisch', 'energie van een foton', 'model van Bohr', 'ook golven'],
+                        3: ['massadefect', 'rustenergie berekenen', 'bindingsenergie', 'met een grafiek uitleggen dat kernen'], 10: ['natuurlijke en kunstmatige', 'bestraling en besmetting'],
+                        11: ['geabsorbeerde', 'beschermt'], 12: ['ouderdom'], 13: ['kernfusie', 'rustenergie daalt', 'fusiereactor'], 14: ['samenleving']},
     'chemie-mengsels.html': {0: ['een zuivere stof en een mengsel', 'bestanddelen', 'homogeen'], 1: ['aggregatietoestand']},
     'chemie-stoffen.html': {0: ['in de chemie bestudeert', 'chemisch verschijnsel'], 1: ['gevarensymbool', 'H-zin', 'veilig']},
 }

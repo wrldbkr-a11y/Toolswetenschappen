@@ -9,6 +9,15 @@ Gebruik: python3 herkoppel_3aso.py <git-commit met de oude cursus>   (schrijft p
 import re, sys, math, subprocess, collections
 ROOT = '/home/claude/toolswetenschappen/'
 OUD = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
+FYS = len(sys.argv) > 2 and sys.argv[2] == 'fysica'
+KAART_FYS = {'optica-zien': 'zien-door-licht', 'optica-weerkaatsing': 'weerkaatsing', 'optica-breking': 'lichtbreking', 'optica-lenzen': 'lenzen',
+         'krachten': 'krachten-beweging', 'zw-wrijving-veer': 'zwaartekracht-wrijving-veer', 'krachtmoment': 'krachtmoment', 'snelheid-3nw': 'snelheid',
+         'druk-vast': 'druk-vaste-stoffen', 'druk-gas': 'druk-gassen', 'druk-vloeistof': 'druk-vloeistoffen', 'archimedes': 'archimedes',
+         'energie': 'energie-systemen', 'arbeid': 'arbeid-vermogen', 'energie-behoud': 'energie-behoud', 'warmte': 'warmte',
+         'faseovergangen': 'faseovergangen', 'gaswetten': 'gaswetten', 'lading-stroom': 'lading-stroom', 'stroomkring': 'stroomkring',
+         'schakelingen-4nw': 'schakelingen-4nw', 'ladingen': 'ladingen', 'coulomb': 'coulomb', 'veld': 'elektrisch-veld', 'potentiaal': 'potentiaal',
+         'schakelingen': 'schakelingen', 'magnetisme': 'magnetisme', 'lorentzkracht': 'lorentzkracht', 'inductie': 'inductie',
+         'atoommodel': 'atoommodel', 'kernverval': 'kernverval', 'radioactiviteit': 'radioactiviteit'}
 KAART = {'chemie-wetenschap': 'chemie-wetenschap', 'chemie-mengsels': 'chemie-mengsels', 'chemie-scheiding': 'chemie-scheidingstechnieken',
          'chemie-atomen': 'chemie-atomen-elementen', 'chemie-atoombouw': 'chemie-atoombouw', 'chemie-pse': 'chemie-pse',
          'chemie-ionvorming': 'chemie-ionvorming', 'chemie-samenstelling': 'chemie-samenstelling', 'chemie-bindingen': 'chemie-bindingen',
@@ -32,6 +41,11 @@ def doelen(h):
 def oefeningen(h):
     """nieuw nummer (alleen basis, numeriek) -> (oud nummer, tekst)"""
     uit = {}
+    if 'data-orig=' not in h:      # niet omgenummerd: nummers blijven
+        for m in re.finditer(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">(\d+)</span>', h):
+            e = h.find('<div class="redenering">', m.end())
+            uit[int(m.group(1))] = (m.group(1), tekst(h[m.end():e])[:600])
+        return uit
     for m in re.finditer(r'<div class="oef"[^>]*data-orig="([^"]+)"[^>]*>\s*<div class="titel"><span class="nr">(\d+)</span>', h):
         e = h.find('<div class="redenering">', m.end())
         uit[int(m.group(2))] = (m.group(1), tekst(h[m.end():e])[:600])
@@ -40,7 +54,7 @@ def oefeningen(h):
 
 exec(open(ROOT + '_bron/remediering/perdoel.py', encoding='utf-8').read())
 nieuwmap, nieuwnr = {}, {}
-for kid, pag in KAART.items():
+for kid, pag in (KAART_FYS if FYS else KAART).items():
     oud_h = subprocess.run(['git', '-C', ROOT, 'show', f'{OUD}:cursus-{pag}.html'], capture_output=True, text=True).stdout
     h = open(ROOT + f'cursus-{pag}.html', encoding='utf-8').read()
     od, nd, oefs = doelen(oud_h), doelen(h), oefeningen(h)

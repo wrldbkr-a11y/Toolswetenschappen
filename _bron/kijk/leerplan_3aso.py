@@ -9,7 +9,10 @@ Idempotent; draai na de bouwscripts en vóór oefenplan.py, planning.py, helder.
 """
 import re, pathlib, html as H
 R = pathlib.Path(__file__).resolve().parents[2]
-from leerplan_3aso_inhoud import DOELEN, BASIS, WIJZIG, NIEUW_OEF
+import sys, importlib
+_mod = importlib.import_module(sys.argv[1] if len(sys.argv) > 1 else 'leerplan_3aso_inhoud')
+DOELEN, WIJZIG, NIEUW_OEF = _mod.DOELEN, _mod.WIJZIG, _mod.NIEUW_OEF
+BASIS = getattr(_mod, 'BASIS', {})
 
 
 def einde(s, i, tag='div'):
