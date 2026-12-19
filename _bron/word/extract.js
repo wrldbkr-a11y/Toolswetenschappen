@@ -118,7 +118,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           if (c.contains('edi')) { if (window.MET_EDI) out.push({ type: 'kader', kop: n.querySelector('.kop').textContent, body: items(n) }); return; }
           if (tag === 'P') { if (n.querySelector('button')) return; const r = trim(runsVan(n)); if (r.length) out.push({ type: 'p', runs: r, cls: n.className }); }
           else if (tag === 'H3' || tag === 'H4') out.push({ type: tag.toLowerCase(), t: n.textContent.trim() });
-          else if (tag === 'UL' || tag === 'OL') out.push({ type: tag === 'UL' ? 'ul' : 'ol', letters: n.getAttribute('type') === 'a', items: [...n.children].map(li => trim(runsVan(li))) });
+          else if (tag === 'UL' || tag === 'OL') out.push({ type: tag === 'UL' ? 'ul' : 'ol', letters: n.getAttribute('type') === 'a', items: [...n.children].map(li => trim(runsVan(li)).concat(li.hasAttribute('data-enkel5wet') ? [{ t: '  (alleen 5Wet)', b: true }] : [])) });
           else if (tag === 'TABLE') out.push({ type: 'table', grid: n.classList.contains('grid'), rows: [...n.querySelectorAll('tr')].map(tr => [...tr.children].map(td => trim(runsVan(td)))) });
           else if (tag === 'FIGURE') out.push({ type: 'fig', i: figNr++, liggend: n.classList.contains('liggend'), vol: n.classList.contains('vol'), cap: n.querySelector('figcaption') ? trim(runsVan(n.querySelector('figcaption'))) : [] });
           else if (tag === 'A' && c.contains('toolknop')) out.push({ type: 'tool', t: n.textContent.replace('▶', '').trim(), href: n.href });

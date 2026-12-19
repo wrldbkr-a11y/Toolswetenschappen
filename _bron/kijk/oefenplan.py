@@ -25,6 +25,14 @@ THUIS_MAX = 3   # hoogstens 3 oefeningen thuis per hoofdstuk: leerlingen moeten 
 KLAS_EXTRA = 2  # fysica 3NW, 4NW, 5Wet (48 lesuren met buffer): in de klas de kern + hoogstens 2 andere; de rest is 'extra'
                 # (voor wie klaar is, differentiatie, remediëring). None = alles in de klas (3ASO heeft al Basis / Extra oefenen).
 MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
+# 5LaWi (III-NatS'-d, 1 lesuur per week, 23 lesuren met buffer): zelfde cursus als 5Wet (zie lawi.py). In de klas alleen de kern
+# (KLAS_LAWI), thuis hoogstens THUIS_MAX (verdeel_lawi). Oefeningen bij leerstof die alleen voor 5Wet is, staan apart.
+# Toetsplan 5LaWi (3 per semester): 1 Ladingen + Krachten tussen ladingen · 2 Elektrisch veld + Potentiaal · 3 Gemengde schakelingen ·
+# 4 Magnetische verschijnselen + Kracht op een elektrische stroom · 5 Elektromagnetische inductie (kort) · 6 Atoommodel (deel 1) + Verval van kernen + Radioactiviteit.
+KLAS_LAWI = 2   # 5LaWi: per hoofdstuk hoogstens 2 oefeningen in de klas (de eerste kernoefeningen); de rest thuis (hoogstens THUIS_MAX) of extra
+ENKEL5WET = {'lorentzkracht': {'6'},
+             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
+             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', 'K1', 'U2', 'U3'}}
 
 def verdeel(lijst, kaart=None, cap=None, nodig=()):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
@@ -105,21 +113,45 @@ BRON = {
 }
 BRON['5LaWi'] = {k: v for k, v in BRON['5Wet'].items() if k != 'T4 H1'}
 BRON['5LaWi']['T4 H2'] = [('atoommodel',), ('kernverval',)]
+def verdeel_lawi(lijst, kaart, nodig=()):
+    """5LaWi: 1 lesuur per week. Klas: de eerste KLAS_LAWI kernoefeningen. Thuis: hoogstens THUIS_MAX, eerst wat een lesdoel nodig heeft,
+    dan de ketting-oefening, dan wat 5Wet thuis maakt. Toets/examen zoals 5Wet. De rest is extra."""
+    tmp = {}; verdeel(lijst, tmp, 0)
+    volg = [nr for nr, _ in lijst]
+    kern = [n for n in volg if tmp.get(n) == 'kern' and not n.startswith('K')]
+    klas = kern[:KLAS_LAWI]
+    pool = [n for n in volg if tmp.get(n) in ('kern', 'klas', 'thuis', 'extra') and n not in klas]
+    orde = [n for n in pool if n in nodig] + [n for n in pool if n.startswith('K')] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
+    thuis = list(dict.fromkeys(orde))[:THUIS_MAX]
+    toets = [n for n in volg if tmp.get(n) == 'toets']
+    extra = [n for n in pool if n not in thuis]
+    for n in klas: kaart[n] = 'kern'
+    for n in thuis: kaart[n] = 'thuis'
+    for n in extra: kaart[n] = 'extra'
+    for n in toets: kaart[n] = 'toets'
+    srt = lambda l: [n for n in volg if n in l]
+    f = lambda l: ', '.join(srt(l))
+    return f(klas), f(thuis), f(toets) + (f' · extra: {f(extra)}' if extra else '')
 KAART = {}
+KAART_LAWI, NODIG_LAWI = {}, {}   # 5LaWi: eigen labels (niet weggeschreven) en eigen 'terug naar de klas'
 NODIG = {}   # oefeningen die in de klas moeten blijven: anders heeft een lesdoel geen oefening meer buiten 'extra'
-def lesdoelen_check():
+def lesdoelen_check(kaart_bron=None, nodig=None, groep=None, overslaan=None):
     """per lesdoel (remediering/perdoel.py) minstens één oefening in de klas of thuis; anders de eerste 'extra' terug naar de klas"""
     ns = {}; exec(open(R / '_bron/remediering/perdoel.py', encoding='utf-8').read(), ns)
     rem = (R / 'remediering.html').read_text(encoding='utf-8')
     kaarten = json.loads(re.search(r'const KAARTEN = (\[.*?\]);\n', rem, re.S).group(1))
     n = 0
+    kaart_bron = KAART if kaart_bron is None else kaart_bron
+    nodig = NODIG if nodig is None else nodig
     for k in kaarten:
-        pag = k['cursus'].replace('.html', ''); kaart = KAART.get(pag, {})
-        for rij in ns['MAP'].get(k['id'], []):
+        if groep and k['groep'] != groep: continue
+        pag = k['cursus'].replace('.html', ''); kaart = kaart_bron.get(pag, {})
+        for i, rij in enumerate(ns['MAP'].get(k['id'], [])):
+            if overslaan and i in overslaan.get(pag[7:], ()): continue
             nrs = [x[1:] for x in rij.split() if x.startswith('o')]
             lab = [kaart.get(x) for x in nrs]
             if 'extra' in lab and not any(l in ('kern', 'klas', 'thuis') for l in lab):
-                NODIG.setdefault(pag, set()).add(nrs[lab.index('extra')]); n += 1
+                nodig.setdefault(pag, set()).add(nrs[lab.index('extra')]); n += 1
     return n
 def plan():
     uit = {}
@@ -128,13 +160,23 @@ def plan():
             delen = []
             for b in bronnen:
                 p, sec, flt = (list(b) + [None, None])[:3]
-                k, t, s = verdeel(kies(oefeningen(p, sec), flt), KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()))
+                lijst = kies(oefeningen(p, sec), flt)
+                if klas == '5LaWi':     # eigen plan, schrijft niet in KAART (de labels in de cursus volgen 5Wet)
+                    weg = [nr for nr, _ in lijst if nr in ENKEL5WET.get(p, ())]
+                    k, t, s = verdeel_lawi([x for x in lijst if x[0] not in weg], KAART_LAWI.setdefault('cursus-' + p, {}), NODIG_LAWI.get('cursus-' + p, ()))
+                    if weg: s += f' · alleen 5Wet: {", ".join(weg)}'
+                else:
+                    k, t, s = verdeel(lijst, KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()))
                 pre = '' if len(bronnen) == 1 or sec else p.replace('chemie-', '').replace('-', ' ') + ': '
                 delen.append((pre, k, t, s))
             uit[f'{klas}|{sleutel}'] = ['; '.join(pre + x for pre, *xs in delen for x in [xs[i]] if x) for i in range(3)]
     return uit
 if __name__ == '__main__':
-    plan(); n = lesdoelen_check(); KAART.clear(); p = plan()
+    plan(); n = lesdoelen_check()
+    ns2 = {'__file__': str(R / '_bron/kijk/lawi.py')}; exec(open(R / '_bron/kijk/lawi.py', encoding='utf-8').read().split("if __name__")[0], ns2)
+    n2 = lesdoelen_check(KAART_LAWI, NODIG_LAWI, 'Fysica 5de jaar', {k: set(v[0]) for k, v in ns2['LAWI'].items()})
+    KAART.clear(); KAART_LAWI.clear(); p = plan()
+    print('5LaWi: lesdoelen die een oefening in de klas terugkregen:', n2)
     print('lesdoelen die een oefening in de klas terugkregen:', n)
     (R / '_bron/kijk/oefenplan_pagina.json').write_text(json.dumps(KAART, ensure_ascii=False, indent=0), encoding='utf-8'); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in p.items(): print(k, '|', v)
