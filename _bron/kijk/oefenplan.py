@@ -17,6 +17,9 @@ def oefeningen(pagina, sectie=None):
         titel = H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
         if re.fullmatch(r'E\d+', nr) and not titel.startswith('Meerkeuze'): continue   # Extra oefenen: vrijblijvend
         if re.fullmatch(r'[GUEK]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
+        elif re.fullmatch(r'[WR]\d+', nr):          # waar of niet waar / wat klopt niet (waarfout.py): de tekst erbij, zodat KW het hoofdstuk vindt
+            tk = re.search(r'<div class="tekst">(.*?)</div>', h[m.end():m.end() + 4000], re.S)
+            out.append((nr, titel + ' · ' + H.unescape(re.sub(r'<[^>]+>', ' ', tk.group(1) if tk else ''))))
     return out
 def soort(t):
     t = re.sub(r'^(Gemengd|Uitdaging)\s*·\s*', '', t)
@@ -31,13 +34,17 @@ MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
 # 4 Magnetische verschijnselen + Kracht op een elektrische stroom · 5 Elektromagnetische inductie (kort) · 6 Atoommodel (deel 1) + Verval van kernen + Radioactiviteit.
 KLAS_LAWI = 2   # 5LaWi: per hoofdstuk hoogstens 2 oefeningen in de klas (de eerste kernoefeningen); de rest thuis (hoogstens THUIS_MAX) of extra
 ENKEL5WET = {'lorentzkracht': {'6'},
-             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
+             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
              'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', 'K1', 'U2', 'U3'}}
 
 def verdeel(lijst, kaart=None, cap=None, nodig=()):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
     thuis: hoogstens THUIS_MAX, telkens de laatste oefening van een soort (nooit de eerste van een soort).
     in de klas: al de rest, ook 'Van pijlen naar zinnen' (samen redeneren)."""
+    wr = [nr for nr, _ in lijst if re.fullmatch(r'[WR]\d+', nr)]   # waar of niet waar / wat klopt niet: de eerste W en de R in de klas,
+    lijst = [x for x in lijst if x[0] not in wr]                       # de tweede W voor toets en examen (zelfde soort vraag)
+    wr_klas = [n for n in wr if n.startswith('W')][:1]                 # W1: kort, in de klas (± 5 min)
+    wr_thuis = [n for n in wr if n.startswith('R')]                     # R: verklaren op papier, thuis (oplossing online)
     toets = [nr for nr, t in lijst if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) and not t.startswith('Van pijlen') or t.startswith(('Gemengd', 'Uitdaging'))]
     nodig = set(nodig) | {nr for nr, _ in lijst if nr.startswith('K')}   # ketting-oefeningen: altijd in de klas (verklaren leer je samen)
     rest = [(nr, t) for nr, t in lijst if nr not in toets]
@@ -70,6 +77,15 @@ def verdeel(lijst, kaart=None, cap=None, nodig=()):
         houd |= {nr for nr, t in rest if re.match(r'(Redeneren|Hoeveel keer|Wat verandert|Juist of fout|Kan dit)', t)}   # redeneren met formules: nooit extra
         extra = [nr for nr in klas if nr not in kern and nr not in houd and nr not in nodig]
         klas = [nr for nr in klas if nr not in extra]
+    if wr_thuis:                                       # de R neemt een thuisplaats in; wat wegvalt, wordt extra (of klas zonder cap)
+        plaats = max(0, THUIS_MAX - len(wr_thuis))
+        orde = [n for n in thuis if n in nodig] + [n for n in thuis if n not in nodig]   # wat een lesdoel nodig heeft, blijft thuis
+        houd_t = set(orde[:plaats]); weg = [n for n in thuis if n not in houd_t]
+        thuis = wr_thuis + [n for n in thuis if n in houd_t]
+        if cap is None: klas += weg
+        else:
+            klas += [n for n in weg if n in nodig]; extra += [n for n in weg if n not in nodig]
+    klas += wr_klas; toets += [n for n in wr if n not in wr_klas and n not in wr_thuis]
     if kaart is not None:
         for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
         for nr in extra: kaart[nr] = 'extra'
