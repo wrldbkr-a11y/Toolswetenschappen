@@ -67,6 +67,7 @@ def verdeel(lijst, kaart=None, cap=None, nodig=()):
             so = soort(t); tel[so] = tel.get(so, 0) + 1; tl = t.lower()
             prio[nr] = 5 if tl.startswith('van pijlen') else 4 if any(w in tl for w in ('redeneren', 'uitleg', 'verklaar', 'juist of fout', 'kan dit', 'waarom')) else 3 if tel[so] == 1 else 1
         houd = set(sorted(prio, key=lambda n: -prio[n])[:cap])
+        houd |= {nr for nr, t in rest if re.match(r'(Redeneren|Hoeveel keer|Wat verandert|Juist of fout|Kan dit)', t)}   # redeneren met formules: nooit extra
         extra = [nr for nr in klas if nr not in kern and nr not in houd and nr not in nodig]
         klas = [nr for nr in klas if nr not in extra]
     if kaart is not None:
