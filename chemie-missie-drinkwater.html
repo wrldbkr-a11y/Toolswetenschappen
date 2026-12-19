@@ -393,7 +393,7 @@ const mix = (a, r) => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=M
 const vrnd = () => mulberry(st.slot*97 + (st.versie||'A').charCodeAt(0)*131 + 7);
 let CODE = [0,0,0,0,0,0];
 const SLOTNAMEN = ['Het monster','Eigenschappen','Technieken','Waarom?','Het plan','Destilleren'];
-const TECH = ['zeven','decanteren','filtreren','centrifugeren','uitdampen','destilleren','extraheren','adsorberen'];
+const TECH = ['zeven','decanteren','filtreren','centrifugeren','uitdampen','destilleren','extraheren'];
 const T = k => ({k, label:k});
 
 let st = {fase:'start', slot:0, hints:0, getoond:0, start:0, namen:['','',''], klaar:null, versie:null, code:null};
@@ -480,7 +480,6 @@ const SLOTEN = [
     {vr:'het zand dat naar de bodem zakt', opties:TECH, goed:['decanteren'], hint:'Het zand ligt al op de bodem. Je giet het water erboven voorzichtig af.'},
     {vr:'de olie die bovenop drijft', opties:TECH, goed:['decanteren'], hint:'De olie drijft. Je kan het water eronder laten weglopen of de olie afgieten. Dat is dezelfde techniek als bij het zand.'},
     {vr:'de fijne modderdeeltjes die blijven zweven', opties:TECH, goed:['filtreren','centrifugeren'], hint:'Ze zakken niet vanzelf. Je laat het water door papier met heel kleine gaatjes lopen.'},
-    {vr:'de kleurstof en de vieze geur', opties:TECH, goed:['adsorberen'], hint:'Je gebruikt actieve kool. Daar blijven kleur- en geurstoffen aan hangen.'},
     {vr:'het opgeloste zout (we willen het water houden!)', opties:TECH, goed:['destilleren'], hint:'Bij uitdampen verdampt het water en ben je het kwijt. Je moet de waterdamp opvangen en afkoelen.'},
     {vr:'Met het zuivere water zet het dorp thee om te vieren. Welke techniek is thee zetten?', opties:TECH, goed:['extraheren'], hint:'Het hete water haalt kleur- en smaakstoffen uit de theeblaadjes. De blaadjes zelf lossen niet op.'}
    ],
@@ -489,14 +488,13 @@ const SLOTEN = [
  { titel:'Slot 4 · Waarop is het gebaseerd?', soort:'rijen',
    opdr:'Elke techniek werkt omdat de bestanddelen verschillen in een stofeigenschap. Welke?',
    rijen:[
-    {vr:'zeven', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['deeltjesgrootte'], hint:'Groot blijft liggen, klein valt door.'},
-    {vr:'decanteren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['massadichtheid'], hint:'Zwaar zakt, licht drijft.'},
-    {vr:'filtreren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['deeltjesgrootte'], hint:'De gaatjes in het papier zijn te klein voor de modder.'},
-    {vr:'adsorberen', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['adsorptievermogen'], hint:'Sommige stoffen blijven beter aan actieve kool hangen dan andere.'},
-    {vr:'destilleren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['kooktemperatuur'], hint:'Water kookt bij 100 °C, zout pas bij meer dan 1400 °C.'},
-    {vr:'extraheren (thee zetten)', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'], goed:['oplosbaarheid'], hint:'De smaakstoffen lossen op in heet water, de blaadjes niet.'}
+    {vr:'zeven', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'], goed:['deeltjesgrootte'], hint:'Groot blijft liggen, klein valt door.'},
+    {vr:'decanteren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'], goed:['massadichtheid'], hint:'Zwaar zakt, licht drijft.'},
+    {vr:'filtreren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'], goed:['deeltjesgrootte'], hint:'De gaatjes in het papier zijn te klein voor de modder.'},
+    {vr:'destilleren', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'], goed:['kooktemperatuur'], hint:'Water kookt bij 100 °C, zout pas bij meer dan 1400 °C.'},
+    {vr:'extraheren (thee zetten)', opties:['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'], goed:['oplosbaarheid'], hint:'De smaakstoffen lossen op in heet water, de blaadjes niet.'}
    ],
-   zeg:'Destilleren is gebaseerd op een verschil in [kooktemperatuur]. Adsorberen is gebaseerd op een verschil in [adsorptievermogen].' },
+   zeg:'Destilleren is gebaseerd op een verschil in [kooktemperatuur]. Filtreren is gebaseerd op een verschil in [deeltjesgrootte].' },
 
  { titel:'Slot 5 · Maak het zuiveringsplan', soort:'volgorde',
    opdr:'Zet de stappen in de juiste volgorde: wat doe je eerst, wat doe je als laatste? Gebruik de pijltjes.',
@@ -504,10 +502,9 @@ const SLOTEN = [
     {t:'zeven', w:'kiezels en takjes', why:'Eerst het grootste vuil eruit. Anders raakt alles verstopt.'},
     {t:'decanteren', w:'zand en olie', why:'Het zand zakt en de olie drijft. Giet het water ertussen af.'},
     {t:'filtreren', w:'fijne modder', why:'Pas filtreren als het grove vuil weg is. Anders zit de filter meteen vol.'},
-    {t:'adsorberen', w:'kleur en geur', why:'De actieve kool werkt het best met water dat al helder is.'},
     {t:'destilleren', w:'zout', why:'Als laatste: zo hou je zuiver water over.'}
    ],
-   zeg:'Je begint met de [grootste] deeltjes. De kleurstof en de geur blijven hangen aan [actieve kool]: dat is [adsorberen]. Je eindigt met wat [opgelost] is.' },
+   zeg:'Je begint met de [grootste] deeltjes. Je eindigt met wat [opgelost] is.' },
 
  { titel:'Slot 6 · De destillatie', soort:'dest',
    opdr:'Laatste stap! Benoem de onderdelen van de destillatieopstelling en beantwoord de vraag.',
@@ -585,7 +582,7 @@ const rozenPot = `<svg viewBox="0 0 560 250" role="img" aria-label="Een glazen p
   </g></svg>`;
 
 /* ================= sloten B: zout uit de zee ================= */
-const EIG5 = ['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid','adsorptievermogen'];
+const EIG5 = ['deeltjesgrootte','massadichtheid','kooktemperatuur','oplosbaarheid'];
 const MSOORT = ['suspensie','emulsie','oplossing','schuim','nevel','grof mengsel'];
 const SLOTEN_B = [
  { titel:'Slot 1 · Bekijk het monster', soort:'rijen',
@@ -618,7 +615,6 @@ const SLOTEN_B = [
     {vr:'het zand dat naar de bodem zakt', opties:TECH, goed:['decanteren'], hint:'Het zand ligt al op de bodem. Je giet het water erboven af.'},
     {vr:'de fijne zanddeeltjes die blijven zweven', opties:TECH, goed:['filtreren'], hint:'Ze zakken niet vanzelf. Je laat het water door papier met heel kleine gaatjes lopen.'},
     {vr:'In het labo test men snel een klein staaltje met heel fijn slib, in buisjes die heel snel ronddraaien.', opties:TECH, goed:['centrifugeren'], hint:'Door het snelle draaien zakken de zware deeltjes naar de bodem van het buisje.'},
-    {vr:'de bruine kleur en de vissengeur', opties:TECH, goed:['adsorberen'], hint:'Je gebruikt actieve kool. Kleur- en geurstoffen blijven eraan hangen.'},
     {vr:'het zout (we willen het zout houden, het water mag weg)', opties:TECH, goed:['uitdampen'], hint:'Het water mag gewoon verdampen. Je hoeft de waterdamp niet op te vangen. Welke techniek is het eenvoudigst?'},
     {vr:'Het dorp wil ook drinkwater maken uit zeewater (nu willen we het water houden).', opties:TECH, goed:['destilleren'], hint:'Je wilt het water houden. Je laat het verdampen en vangt de damp op in een koeler.'},
     {vr:'Van het wier maakt het dorp soep. De smaak gaat uit het wier in het hete water. Welke techniek is dat?', opties:TECH, goed:['extraheren'], hint:'De smaakstoffen lossen op in het hete water. Het wier zelf lost niet op.'}
@@ -630,7 +626,6 @@ const SLOTEN_B = [
     {vr:'zeven', opties:EIG5, goed:['deeltjesgrootte'], hint:'Groot blijft liggen, klein valt door.'},
     {vr:'decanteren', opties:EIG5, goed:['massadichtheid'], hint:'Zwaar zakt, licht drijft.'},
     {vr:'filtreren', opties:EIG5, goed:['deeltjesgrootte'], hint:'De gaatjes in het papier zijn te klein voor het zand.'},
-    {vr:'adsorberen', opties:EIG5, goed:['adsorptievermogen'], hint:'Sommige stoffen blijven beter aan actieve kool hangen.'},
     {vr:'uitdampen', opties:EIG5, goed:['kooktemperatuur'], hint:'Water kookt bij 100 °C, zout pas bij meer dan 1400 °C.'},
     {vr:'extraheren (wiersoep)', opties:EIG5, goed:['oplosbaarheid'], hint:'De smaakstoffen lossen op in water, het wier niet.'},
     {vr:'centrifugeren', opties:EIG5, goed:['massadichtheid'], hint:'De zwaardere deeltjes zakken, maar sneller door het draaien.'},
@@ -643,7 +638,6 @@ const SLOTEN_B = [
     {t:'zeven', w:'schelpjes en wier', why:'Eerst het grootste vuil eruit.'},
     {t:'decanteren', w:'zand en olie', why:'Het zand zakt en de olie drijft. Giet het water ertussen af.'},
     {t:'filtreren', w:'fijn zand', why:'Pas filtreren als het grove vuil weg is. Anders zit de filter meteen vol.'},
-    {t:'adsorberen', w:'kleur en geur', why:'De actieve kool werkt het best met water dat al helder is.'},
     {t:'uitdampen', w:'zout', why:'Als laatste: het water verdampt en het zuivere zout blijft over.'}
    ],
    zeg:'Je begint met de [grootste] deeltjes. Wat [opgelost] is, haal je er als laatste uit door [uitdampen].' },
@@ -687,7 +681,6 @@ const SLOTEN_C = [
     {vr:'de grote blaadjes en takjes uit de alcohol halen', opties:TECH, goed:['zeven'], hint:'Ze zijn groot. Je houdt ze tegen met een rooster met gaatjes.'},
     {vr:'de aarde die naar de bodem zakt', opties:TECH, goed:['decanteren'], hint:'De aarde ligt op de bodem. Je giet de alcohol erboven af.'},
     {vr:'heel fijne troebele deeltjes, snel, in buisjes in een machine die heel snel ronddraait', opties:TECH, goed:['centrifugeren'], hint:'Door het snelle draaien zakken de zware deeltjes naar de bodem van het buisje.'},
-    {vr:'een vieze bruine kleur', opties:TECH, goed:['adsorberen'], hint:'Je gebruikt actieve kool. Kleurstoffen blijven eraan hangen.'},
     {vr:'de alcohol opvangen om opnieuw te gebruiken (alcohol kookt al bij 78 °C)', opties:TECH, goed:['destilleren'], hint:'Je wilt de alcohol houden. Je laat ze verdampen en vangt de damp op in een koeler.'}
    ],
    zeg:'De geur haal ik uit de blaadjes door te [extraheren]. De alcohol win ik terug door te [destilleren].' },
@@ -698,7 +691,6 @@ const SLOTEN_C = [
     {vr:'zeven', opties:EIG5, goed:['deeltjesgrootte'], hint:'Groot blijft liggen, klein valt door.'},
     {vr:'decanteren', opties:EIG5, goed:['massadichtheid'], hint:'Zwaar zakt naar de bodem.'},
     {vr:'centrifugeren', opties:EIG5, goed:['massadichtheid'], hint:'Ook hier zakken de zwaardere deeltjes, maar sneller door het draaien.'},
-    {vr:'adsorberen', opties:EIG5, goed:['adsorptievermogen'], hint:'Sommige stoffen blijven beter aan actieve kool hangen.'},
     {vr:'destilleren', opties:EIG5, goed:['kooktemperatuur'], hint:'Alcohol kookt al bij 78 °C.'}
    ],
    zeg:'Extraheren is gebaseerd op een verschil in [oplosbaarheid]. Centrifugeren is gebaseerd op een verschil in [massadichtheid].' },
@@ -709,7 +701,6 @@ const SLOTEN_C = [
     {t:'zeven', w:'blaadjes en takjes', why:'Daarna haal je het grootste vaste materiaal eruit.'},
     {t:'decanteren', w:'aarde', why:'De aarde zakt naar de bodem. Giet de alcohol erboven af.'},
     {t:'centrifugeren', w:'fijne troebeling', why:'De heel fijne deeltjes die blijven zweven, haal je er nu uit.'},
-    {t:'adsorberen', w:'bruine kleur', why:'De actieve kool werkt het best met een heldere vloeistof.'},
     {t:'destilleren', w:'een deel van de alcohol', why:'Als laatste: je vangt de alcohol op en houdt sterker parfum over.'}
    ],
    zeg:'Eerst [extraheren]: de geur moet in de alcohol. Daarna haal je de [vaste] deeltjes eruit.' },
@@ -726,7 +717,7 @@ const SLOTEN_C = [
 const DATA = {
   A:{ sloten:SLOTEN, beeld:emmer, opst:OPST_A, slotnamen:['Het monster','Eigenschappen','Technieken','Waarom?','Het plan','Destilleren'],
       kop:'Het dorp heeft geen drinkwater meer',
-      verhaal:'Na een storm is het water van de rivier vervuild. Er zit olie, zand, modder, kleurstof en zout in. Jullie zijn het team van de waterzuivering. Maak het water weer drinkbaar!',
+      verhaal:'Na een storm is het water van de rivier vervuild. Er zit olie, zand, modder en zout in. Jullie zijn het team van de waterzuivering. Maak het water weer drinkbaar!',
       doel:'de kraan', eind:'Het dorp heeft weer drinkwater!' },
   B:{ sloten:SLOTEN_B, beeld:zeeEmmer, opst:OPST_B, slotnamen:['Het monster','Eigenschappen','Technieken','Waarom?','Het plan','Uitdampen'],
       kop:'De zoutmakers hebben geen zuiver zout meer',

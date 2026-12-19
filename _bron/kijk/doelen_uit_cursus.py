@@ -65,8 +65,8 @@ OVERRIDE = {
     'kernfysica.html': {1: ['ontstaansgeschiedenis', 'foto-elektrisch', 'model van Bohr', 'ook golven', 'wat kwantumfysica', 'standaardmodel', 'Lemaître', 'relativiteitstheorie'],
                         3: ['massadefect', 'met een grafiek uitleggen dat kernen'], 10: ['natuurlijke en kunstmatige', 'bestraling en besmetting'],
                         11: ['geabsorbeerde', 'beschermt'], 12: ['datering'], 13: ['kernfusie', 'rustenergie daalt'], 14: ['STEM']},
-    'chemie-mengsels.html': {0: ['zuivere stof, bestanddeel', 'homogeen of heterogeen'], 1: ['aggregatietoestand']},
-    'chemie-stoffen.html': {0: ['bestudeerd', 'fysisch en een chemisch'], 1: ['gevarensymbolen', 'H-zinnen', 'verantwoorde']},
+    'chemie-mengsels.html': {0: ['een zuivere stof en een mengsel', 'bestanddelen', 'homogeen'], 1: ['aggregatietoestand']},
+    'chemie-stoffen.html': {0: ['in de chemie bestudeert', 'chemisch verschijnsel'], 1: ['gevarensymbool', 'H-zin', 'veilig']},
 }
 STOP = set('ik kan je de het een en van in op te voor met aan dat die dit is zijn wordt bij als of om tot uit naar door over ook hoe wat '
            'welke waarom wanneer deze weer geef noteer leg uitleggen noteren kunnen tekening tekenen gebruik formule '

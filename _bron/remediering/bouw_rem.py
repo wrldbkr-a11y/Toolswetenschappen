@@ -27,13 +27,13 @@ K = [
   ('chemie-mengsels.html#les22', 'Mengsels en stofeigenschappen'), [1, 3, 4, 5], ('chemie-mengsels.html', 'Sorteeroefeningen in de tool')),
  ('chemie-scheiding', 'Chemie 3de jaar', 'Scheidingstechnieken', 'cursus-chemie-scheidingstechnieken.html', 'schema',
   'Teken de opstelling van filtreren en van destilleren. Schrijf de namen van alle onderdelen erbij. Schrijf onder elke tekening op welke stofeigenschap je gebruikt.',
-  ('chemie-scheidingstechnieken.html#les32', 'Scheidingstechnieken · werking en onderdelen'), [2, 3, 5, 6], ('chemie-scheidingstechnieken.html#lesov', 'Test jezelf: onderdelen en voorbeelden')),
+  ('chemie-scheidingstechnieken.html#les32', 'Scheidingstechnieken · werking en onderdelen'), [2, 3, 4, 1], ('chemie-scheidingstechnieken.html#lesov', 'Test jezelf: onderdelen en voorbeelden')),
  ('chemie-atomen', 'Chemie 3de jaar', 'Atomen en elementen', 'cursus-chemie-atomen-elementen.html', 'toets',
   'Schrijf met je cursus dicht: de 6 atoommodellen in de juiste volgorde, met de wetenschapper en één kenmerk. Schrijf daarna de symbolen van de elementen 1 tot 20 en de Latijnse symbolen. Kijk na en verbeter in het groen.',
   ('chemie-atoommodellen.html', 'Atomen en elementen'), [2, 4, 5, 6], ('chemie-atoommodellen.html#les12', 'Test jezelf: symbolen')),
  ('chemie-atoombouw', 'Chemie 3de jaar', 'Bouw van het atoom', 'cursus-chemie-atoombouw.html', 'schema',
   'Teken het schillenmodel van zuurstof, natrium en chloor. Schrijf het aantal protonen en neutronen in de kern, kleur de valentie-elektronen en noteer de elektronenconfiguratie.',
-  ('chemie-atoombouw.html', 'Bouw van het atoom · atoombouwer'), [3, 5, 6, 7], ('elektronenconfiguratie.html', 'Oefen elektronenconfiguraties')),
+  ('chemie-atoombouw.html', 'Bouw van het atoom · atoombouwer'), [3, 6, 1, 2], ('elektronenconfiguratie.html', 'Oefen elektronenconfiguraties')),
  ('chemie-pse', 'Chemie 3de jaar', 'Het periodiek systeem', 'cursus-chemie-pse.html', 'redenering',
   'Kies 3 elementen uit verschillende groepen. Leg voor elk uit wat je uit de plaats in het PSE weet: groep → aantal valentie-elektronen, periode → aantal schillen, links of rechts van de trap → metaal of niet-metaal.',
   ('chemie-pse.html#lesC', 'Periodiek systeem · groep en periode'), [3, 4, 6, 7], ('chemie-pse.html', 'Oefenen in de tool')),
@@ -87,7 +87,7 @@ K = [
   ('schakelingen.html#gemengd', 'Gemengde schakelingen · stap voor stap'), [2, 3, 4, 7], ('schakelingen.html#oefenen', 'Nieuwe opgaven in de tool')),
  ('water-planten', 'Biologie 3de jaar', 'Waterhuishouding in planten', 'cursus-waterhuishouding-planten.html', 'schema',
   'Teken een plant met wortel, stengel en blad. Teken met pijlen de weg van het water (houtvaten, opwaarts) en van de assimilaten (zeefvaten). Schrijf bij elk deel welk weefsel het werk doet.',
-  ('biologie-prikkels.html#p6', 'Water, prikkels en reacties · transport'), [2, 5, 7, 8], ('biologie-prikkels.html#p2', 'Oefen de weefsels in de tool')),
+  ('biologie-prikkels.html#p6', 'Water, prikkels en reacties · transport'), [2, 4, 5, 6], ('biologie-prikkels.html#p2', 'Oefen de weefsels in de tool')),
  ('bio-homeostase', 'Biologie 3de jaar', 'Homeostase en feedbacksystemen', 'cursus-homeostase.html', 'schema',
   'Teken het schema prikkel → receptor → verwerking → effector → effect voor zweten bij warmte. Teken daarna een grafiek van negatieve feedback (lichaamstemperatuur) en een grafiek van positieve feedback (bevalling).',
   ('biologie-prikkels.html#f2', 'Water, prikkels en reacties · feedback'), [1, 3, 5, 6], ('biologie-prikkels.html#f1', 'Oefen: intern of extern milieu')),
@@ -105,7 +105,7 @@ K = [
   ('biologie-prikkels.html#e1', 'Water, prikkels en reacties · reageren'), [1, 2, 3, 4], ('biologie-prikkels.html#e1', 'Vul het schema in de tool in')),
  ('bio-spieren', 'Biologie 3de jaar', 'Reactie door spieren', 'cursus-spieren.html', 'redenering',
   'Leg uit hoe je je arm buigt en strekt. Gebruik de woorden biceps, triceps, samentrekken, ontspannen, pees en antagonist. Leg daarna uit hoe voedsel door je slokdarm gaat.',
-  ('biologie-prikkels.html#e4', 'Water, prikkels en reacties · samentrekken'), [1, 3, 4, 5], ('biologie-prikkels.html#e3', 'Oefen de soorten spierweefsel')),
+  ('biologie-prikkels.html#e4', 'Water, prikkels en reacties · samentrekken'), [2, 3, 4, 1], ('biologie-prikkels.html#e3', 'Oefen de soorten spierweefsel')),
 ]
 
 

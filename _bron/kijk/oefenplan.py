@@ -13,7 +13,9 @@ def oefeningen(pagina, sectie=None):
     out = []
     for m in re.finditer(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">([^<]+)</span>(.*?)</div>', h, re.S):
         nr = m.group(1).strip()
-        if re.fullmatch(r'[GU]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
+        titel = H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
+        if re.fullmatch(r'E\d+', nr) and not titel.startswith('Meerkeuze'): continue   # Extra oefenen: vrijblijvend
+        if re.fullmatch(r'[GUE]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
     return out
 def soort(t):
     t = re.sub(r'^(Gemengd|Uitdaging)\s*·\s*', '', t)
