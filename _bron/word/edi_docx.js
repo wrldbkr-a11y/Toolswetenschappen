@@ -62,7 +62,7 @@ for (const th of D.themas) {
       rijen.push([kop(`Deel ${i + 1}`).concat([par(d.titel, { c: DIM, after: 0 })]), k]);
     });
     const p = h.oefenplan, s = (l, x) => x.length ? [run(l, { b: true }), run(x.join(', ') + '   ')] : [];
-    if (p.klas.length + p.thuis.length + p.toets.length) rijen.push([kop('Oefenplan'), [par([...s('In de klas: ', p.klas), ...s('Thuis: ', p.thuis), ...s('Toets: ', p.toets)], { after: 0 })]]);
+    if (p.klas.length + p.thuis.length + p.toets.length) rijen.push([kop('Oefenplan'), [par([...s('In de klas: ', p.klas), ...s('Thuis: ', p.thuis), ...s('Toets: ', p.toets), ...s('Extra (wie klaar is): ', p.extra || [])], { after: 0 })]]);
     doc.push(tabel(rijen, w2));
     doc.push(par('', { after: 80 }));
   }

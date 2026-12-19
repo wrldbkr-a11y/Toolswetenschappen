@@ -6,7 +6,7 @@
 #     redeneren (Juist of fout, Kan dit? ...), de tweede teken- en rekenoefening; daar is feedback nodig;
 #   - thuis: oefeningen van een soort die al in de klas aan bod kwam, en eenvoudige oefeningen (omzetten, herkennen);
 #   - uitdagingen: voor wie klaar is in de klas, of als extra thuis.
-import glob, html as H, os, re
+import glob, html as H, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OVERSLAAN = {'cursus-rekenen-redeneren.html', 'cursus-toelatingsexamen.html'}
@@ -50,11 +50,27 @@ def voorstel(sec):
     return klas, thuis, uitd
 
 
-def kader(klas, thuis, uitd):
+KAART = json.load(open(os.path.join(ROOT, '_bron/kijk/oefenplan_pagina.json'), encoding='utf-8'))
+
+
+def uit_oefenplan(sec, kaart):
+    """zelfde verdeling als het oefenplan (oefenplan.py): kern/klas, thuis, extra; uitdagingen apart"""
+    klas, thuis, extra, uitd = [], [], [], []
+    for _id, nr, titel, blok in OEF.findall(sec):
+        nr = nr.strip(); lab = kaart.get(nr)
+        if nr.startswith('U'): uitd.append(nr)
+        elif lab in ('kern', 'klas') or nr.startswith('K'): klas.append(nr)
+        elif lab == 'thuis': thuis.append(nr)
+        elif lab == 'extra': extra.append(nr)
+    return klas, thuis, extra, uitd
+
+
+def kader(klas, thuis, uitd, extra=()):
     r = lambda l: ', '.join(l) if l else '–'
     s = ('<!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div>'
          f'<p><b>In de klas:</b> {r(klas)}. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p>'
          f'<p><b>Thuis:</b> {r(thuis)}. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p>')
+    if extra: s += f'<p><b>Extra:</b> {r(extra)}. Voor wie klaar is, om te differentiëren of in de remediëring.</p>'
     if uitd: s += f'<p><b>Uitdagingen</b> ({r(uitd)}): voor wie klaar is in de klas, of als extra thuis.</p>'
     s += '<p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->'
     return s
@@ -66,9 +82,11 @@ def verwerk(pad):
     tot = [0, 0, 0]
     # elke oefeningensectie (ook oefeningen_dN: oefeningen na een hoofdstuk) krijgt een eigen voorstel; van achter naar voor invoegen
     for m in reversed(list(re.finditer(r'(<section[^>]*id="oefeningen(?:_d\d+)?"[^>]*>\s*<h2>.*?</h2>)(.*?)(?=<section|\Z)', s, re.S))):
-        klas, thuis, uitd = voorstel(m.group(2))
+        kaart = KAART.get(os.path.basename(pad)[:-5])
+        if kaart: klas, thuis, extra, uitd = uit_oefenplan(m.group(2), kaart)
+        else: (klas, thuis, uitd), extra = voorstel(m.group(2)), []
         if not klas and not thuis: continue
-        s = s[:m.end(1)] + kader(klas, thuis, uitd) + s[m.end(1):]
+        s = s[:m.end(1)] + kader(klas, thuis, uitd, extra) + s[m.end(1):]
         tot = [tot[0] + len(klas), tot[1] + len(thuis), tot[2] + len(uitd)]
     if not any(tot): return None
     open(pad, 'w', encoding='utf-8').write(s)

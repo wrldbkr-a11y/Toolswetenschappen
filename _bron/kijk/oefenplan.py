@@ -2,7 +2,8 @@
 Regels (aan te passen in REGELS hieronder):
 - toets/examen: meerkeuzevragen, gemengde oefeningen (G, 'Gemengd') en uitdagingen (U, 'Uitdaging');
 - in de klas: per soort (Tekenen, Rekenen, Grafiek, Redeneren, ...) de eerste oefening, bij Tekenen de eerste twee;
-- thuis: de rest (ook 'Van pijlen naar zinnen').
+- thuis: hoogstens 3;
+- fysica 3NW, 4NW, 5Wet: in de klas de kern + hoogstens KLAS_EXTRA andere, de rest is extra (wie klaar is, remediëring).
 Uitvoer: _bron/kijk/oefenplan.json met per sleutel (pagina[#sectie][|filter]) de drie lijsten."""
 import re, json, pathlib, html as H
 R = pathlib.Path(__file__).resolve().parents[2]
@@ -15,22 +16,26 @@ def oefeningen(pagina, sectie=None):
         nr = m.group(1).strip()
         titel = H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
         if re.fullmatch(r'E\d+', nr) and not titel.startswith('Meerkeuze'): continue   # Extra oefenen: vrijblijvend
-        if re.fullmatch(r'[GUE]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
+        if re.fullmatch(r'[GUEK]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
     return out
 def soort(t):
     t = re.sub(r'^(Gemengd|Uitdaging)\s*·\s*', '', t)
     return t.split(':')[0].strip() if ':' in t else 'overig'
 THUIS_MAX = 3   # hoogstens 3 oefeningen thuis per hoofdstuk: leerlingen moeten ook nog studeren
+KLAS_EXTRA = 2  # fysica 3NW, 4NW, 5Wet (48 lesuren met buffer): in de klas de kern + hoogstens 2 andere; de rest is 'extra'
+                # (voor wie klaar is, differentiatie, remediëring). None = alles in de klas (3ASO heeft al Basis / Extra oefenen).
+MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
 
-def verdeel(lijst, kaart=None):
+def verdeel(lijst, kaart=None, cap=None, nodig=()):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
     thuis: hoogstens THUIS_MAX, telkens de laatste oefening van een soort (nooit de eerste van een soort).
     in de klas: al de rest, ook 'Van pijlen naar zinnen' (samen redeneren)."""
     toets = [nr for nr, t in lijst if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) and not t.startswith('Van pijlen') or t.startswith(('Gemengd', 'Uitdaging'))]
+    nodig = set(nodig) | {nr for nr, _ in lijst if nr.startswith('K')}   # ketting-oefeningen: altijd in de klas (verklaren leer je samen)
     rest = [(nr, t) for nr, t in lijst if nr not in toets]
     per = {}
     for nr, t in rest:
-        if not t.startswith('Van pijlen'): per.setdefault(soort(t), []).append(nr)
+        if not t.startswith('Van pijlen') and not nr.startswith('K'): per.setdefault(soort(t), []).append(nr)
     kand = [v[-1] for v in per.values() if len(v) > 1]               # laatste van elke soort met meer dan 1 oefening
     if len(kand) < THUIS_MAX:                                          # aanvullen met andere niet-eerste oefeningen, de laatste eerst
         extra = [nr for v in per.values() for nr in reversed(v[1:-1])]
@@ -46,12 +51,23 @@ def verdeel(lijst, kaart=None):
     for nr in klas:                                   # minstens 3 kernoefeningen per hoofdstuk
         if len(kern) >= 3: break
         if nr not in kern and not any(nr == x and t.startswith('Van pijlen') for x, t in rest): kern.add(nr)
+    extra = []
+    if cap is not None:                                # middenweg: kern + hoogstens cap andere, op prioriteit (taal en redeneren eerst)
+        tel, prio = {}, {}
+        for nr, t in rest:
+            if nr not in klas or nr in kern or nr in nodig: continue
+            so = soort(t); tel[so] = tel.get(so, 0) + 1; tl = t.lower()
+            prio[nr] = 5 if tl.startswith('van pijlen') else 4 if any(w in tl for w in ('redeneren', 'uitleg', 'verklaar', 'juist of fout', 'kan dit', 'waarom')) else 3 if tel[so] == 1 else 1
+        houd = set(sorted(prio, key=lambda n: -prio[n])[:cap])
+        extra = [nr for nr in klas if nr not in kern and nr not in houd and nr not in nodig]
+        klas = [nr for nr in klas if nr not in extra]
     if kaart is not None:
         for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
+        for nr in extra: kaart[nr] = 'extra'
         for nr in thuis: kaart[nr] = 'thuis'
         for nr in toets: kaart[nr] = 'toets'
     f = lambda l: ', '.join(l)
-    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f(toets)
+    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f(toets) + (f' · extra: {f(extra)}' if extra else '')
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
  'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand|parachute|^Sorteren',
  'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',
@@ -90,6 +106,21 @@ BRON = {
 BRON['5LaWi'] = {k: v for k, v in BRON['5Wet'].items() if k != 'T4 H1'}
 BRON['5LaWi']['T4 H2'] = [('atoommodel',), ('kernverval',)]
 KAART = {}
+NODIG = {}   # oefeningen die in de klas moeten blijven: anders heeft een lesdoel geen oefening meer buiten 'extra'
+def lesdoelen_check():
+    """per lesdoel (remediering/perdoel.py) minstens één oefening in de klas of thuis; anders de eerste 'extra' terug naar de klas"""
+    ns = {}; exec(open(R / '_bron/remediering/perdoel.py', encoding='utf-8').read(), ns)
+    rem = (R / 'remediering.html').read_text(encoding='utf-8')
+    kaarten = json.loads(re.search(r'const KAARTEN = (\[.*?\]);\n', rem, re.S).group(1))
+    n = 0
+    for k in kaarten:
+        pag = k['cursus'].replace('.html', ''); kaart = KAART.get(pag, {})
+        for rij in ns['MAP'].get(k['id'], []):
+            nrs = [x[1:] for x in rij.split() if x.startswith('o')]
+            lab = [kaart.get(x) for x in nrs]
+            if 'extra' in lab and not any(l in ('kern', 'klas', 'thuis') for l in lab):
+                NODIG.setdefault(pag, set()).add(nrs[lab.index('extra')]); n += 1
+    return n
 def plan():
     uit = {}
     for klas, d in BRON.items():
@@ -97,11 +128,13 @@ def plan():
             delen = []
             for b in bronnen:
                 p, sec, flt = (list(b) + [None, None])[:3]
-                k, t, s = verdeel(kies(oefeningen(p, sec), flt), KAART.setdefault('cursus-' + p, {}))
+                k, t, s = verdeel(kies(oefeningen(p, sec), flt), KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()))
                 pre = '' if len(bronnen) == 1 or sec else p.replace('chemie-', '').replace('-', ' ') + ': '
                 delen.append((pre, k, t, s))
             uit[f'{klas}|{sleutel}'] = ['; '.join(pre + x for pre, *xs in delen for x in [xs[i]] if x) for i in range(3)]
     return uit
 if __name__ == '__main__':
-    p = plan(); (R / '_bron/kijk/oefenplan_pagina.json').write_text(json.dumps(KAART, ensure_ascii=False, indent=0), encoding='utf-8'); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
+    plan(); n = lesdoelen_check(); KAART.clear(); p = plan()
+    print('lesdoelen die een oefening in de klas terugkregen:', n)
+    (R / '_bron/kijk/oefenplan_pagina.json').write_text(json.dumps(KAART, ensure_ascii=False, indent=0), encoding='utf-8'); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in p.items(): print(k, '|', v)

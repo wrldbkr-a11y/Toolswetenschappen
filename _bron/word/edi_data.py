@@ -53,7 +53,7 @@ def hoofdstuk(h):
     oef = sectie(s, f'oefeningen_d{tot}') or (sectie(s, 'oefeningen') if h.get('laatste') or 'oefeningen_d' not in s else '')
     nrs = re.findall(r'<span class="nr">([^<]+)</span>', oef)
     plan = PLAN.get(h['page'], {})
-    soort = {'klas': [], 'thuis': [], 'toets': []}
+    soort = {'klas': [], 'thuis': [], 'toets': [], 'extra': []}
     for n in nrs:
         p = plan.get(n.strip())
         if p: soort['klas' if p in ('kern', 'klas') else p].append(n.strip())
