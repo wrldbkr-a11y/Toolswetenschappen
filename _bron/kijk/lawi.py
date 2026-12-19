@@ -68,7 +68,7 @@ def verwerk(pag, doelen, delen, toets, regel):
     m = re.search(r'(<section class="blok" id="samenvatting"[^>]*>.*?<!--/kern--></div>)', s, re.S)
     assert m, (pag, 'kern')
     s = s[:m.end(1)] + f'<!--lawi--><p class="lawi"><b>5LaWi</b> · {toets} {regel}</p><!--/lawi-->' + s[m.end(1):]
-    s = s.replace('</head>', CSS + '</head>', 1)
+    s = s.replace('<style id="leesbaar">', CSS + '<style id="leesbaar">', 1) if '<style id="leesbaar">' in s else s.replace('</head>', CSS + '</head>', 1)   # lettertype.py houdt zijn stijl als laatste
     open(pad, 'w', encoding='utf-8').write(s)
     return len(doelen), len(delen)
 
