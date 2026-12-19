@@ -22,6 +22,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 ## 3. Richtingen en leerplannen
 - Wetenschappelijke richtingen (3NW, 4NW, 5Wet): leerplan II-NatS-d / III-NatS-d.
 - Andere richtingen (3ASO): leerplan II-Nat'-d, volgens het leerstofoverzicht en de lesdoelen van 3ASO. Respecteer de beheersingsniveaus. Geen NW-leerstof (geen optica, wrijving enkel als concept, geen veldkracht, geen oppervlakte onder v(t), geen versnellen of vertragen in x(t), geen resulterende kracht laten tekenen).
+- Prioritair: het leerplan is volledig afgedekt en elk lesdoel volgt het handelingswerkwoord van het leerplandoel (zie het glossarium van het leerplan). Vraagt het leerplan "uitleggen", "onderzoeken", "gebruiken" of "opstellen", dan is "noteren" of "benoemen" te laag; vraagt het "illustreren", dan met voorbeelden. Wat niet in het leerplan staat (ook niet als "kan"-wenk), gaat eruit of wordt uitbreiding. Oefeningen en toetsvragen vragen op het niveau van dat werkwoord.
 - Toets alles af aan de lesdoelen van de juiste richting. Op de startpagina staan de tools per richting (tabs), per jaar en per thema/hoofdstuk, elk met een eigen icoon.
 
 ## 4. Vormgeving
