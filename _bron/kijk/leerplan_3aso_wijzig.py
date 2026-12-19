@@ -20,8 +20,9 @@ def ken(titel, inhoud):
 
 
 def voorbeeld(titel, vraag, stappen):
-    return (f'<p><b>Uitgewerkt voorbeeld · {titel}.</b> {vraag}</p><ol>'
-            + ''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in stappen) + '</ol>')
+    punt = '' if titel[-1] in '?!' else '.'
+    return (f'<p><b>Uitgewerkt voorbeeld · {titel}{punt}</b> {vraag}</p><ol>'
+            + ''.join(f'<li><b>{a}{"" if a[-1] in "?!" else ":"}</b> {b}</li>' for a, b in stappen) + '</ol>')
 
 
 def testjezelf(sleutel, vragen):
