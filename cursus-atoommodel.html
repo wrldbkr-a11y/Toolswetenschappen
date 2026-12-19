@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -220,7 +228,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 5, 6, 13. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 4, 7, 8, 9, 10, 11, 12. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 6, 13. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 7, 8, 9, 10, 11, 12, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Tekenen: kern en proton</div>
   <div class="tekst"><ol class="deelvragen" type="a"><li>Teken de kern van <span style="display:inline-flex;align-items:center;gap:1px"><span style="display:inline-flex;flex-direction:column;font-size:.7em;line-height:1.05;text-align:right"><span>7</span><span>3</span></span><span>Li</span></span>: protonen rood, neutronen grijs.</li><li>Teken de quarks in een proton. Schrijf bij elk quark de lading en tel op.</li></ol><figure class="figuur"><svg viewBox="0 0 600 220" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="220" fill="#fff"/><circle cx="150" cy="100" r="55" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/><circle cx="420" cy="90" r="50" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="150" y="175" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">kern van Li-7</text><text x="420" y="175" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">proton</text></svg><figcaption></figcaption></figure></div>
@@ -289,6 +297,11 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="tekst">Vul eerst de pijlenketen aan: welke stappen ontbreken? Schrijf daarna de redenering in correcte zinnen met verbindingswoorden.<ol class="deelvragen" type="a"><li>proton = u + u + d → … → lading +1</li><li>sterke wisselwerking → … → kern valt niet uit elkaar</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> <i>proton = u + u + d → +⅔ + ⅔ − ⅓ → lading +1</i><br>Een proton bestaat uit twee up-quarks en één down-quark. Als je hun ladingen optelt, krijg je +1.</li><li><span class="stap">b</span> <i>sterke wisselwerking → houdt de nucleonen samen → kern valt niet uit elkaar</i><br>De sterke wisselwerking houdt de nucleonen samen. Daardoor valt de kern niet uit elkaar, ook al stoten de protonen elkaar af.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: in de juiste volgorde</div>
+  <div class="tekst">Rood licht maakt geen elektronen vrij uit een zinkplaat, uv-licht wel. De schakels staan door elkaar. Eén schakel hoort er niet bij. Zet de letters in de juiste volgorde en schrap de schakel die er niet bij hoort.<ol class="deelvragen" type="a"><li>Uv-licht maakt elektronen vrij, rood licht niet.</li><li>Licht bestaat uit fotonen met energie E = h · f.</li><li>Uv-licht heeft een hogere frequentie dan rood licht.</li><li>Daardoor heeft één uv-foton genoeg energie om een elektron los te maken, een rood foton niet.</li><li>Rood licht is minder fel dan uv-licht.</li><li>Je schijnt rood en uv-licht op een zinkplaat.</li></ol><p>Volgorde: ……… → ……… → ……… → ……… → ………      Schrap: ………</p><p>Waarom komt c vóór d?</p><p class="papier">.................................................................................................................................................</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">volgorde</span> f → b → c → d → a</li><li><span class="stap">schrap</span> e: ook heel fel rood licht maakt geen elektronen vrij; de frequentie telt, niet de felheid.</li><li><span class="stap">waarom</span> Pas als je weet dat de frequentie hoger is, weet je dat de energie van één foton groter is.</li></ol><div class="besluit">Frequentie → energie per foton → elektron los of niet.</div></div>
 </div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Massa van een kern en van zijn deeltjes</div>
   <div class="tekst">Bereken de massa van 2 protonen en 2 neutronen samen, in u. De kern van helium-4 weegt 4,001506 u. Wat valt je op? (Dit is de start van hoofdstuk 2.)<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Tel eerst de losse massa’s op. Vergelijk dan met de massa van de kern.</p></details></div>
@@ -371,6 +384,7 @@ const VRIJGAVE = {
   opl_mc01: false,
   opl_mc02: false,
   opl_mc03: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

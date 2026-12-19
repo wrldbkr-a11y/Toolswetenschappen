@@ -139,7 +139,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -231,7 +239,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 6, 7, 9, 10, 14, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 4, 5, 8, 11, 12, 13, 15, 16. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 6, 7, 9, 10, 14, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 4, 5, 8, 11, 12, 13, 15, 16, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>
 <div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Potentiële energie</div>
@@ -335,7 +343,12 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> F = <span class="fr"><span>8,99 · 10⁹ N·m²/C² · 3,0 · 10⁻⁹ C · 3,0 · 10⁻⁹ C</span><span>(0,10 m)²</span></span> = 8,091 · 10⁻⁶ N</li><li><span class="stap">Afronden</span> het gegeven met de minste beduidende cijfers heeft er 2: 8,1 · 10⁻⁶ N</li><li><span class="stap">b</span> aantrekken: tegengestelde ladingen</li><li><span class="stap">c</span> vlak bij de ladingen: daar liggen de veldlijnen het dichtst</li></ol><div class="besluit">F = 8,1 · 10⁻⁶ N, aantrekkend.</div></div>
 </div>
-<!--/gem--><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+<!--/gem--><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: welke schakel ontbreekt?</div>
+  <div class="tekst">Een elektron wordt versneld tussen twee platen. Je maakt de spanning 2 keer zo groot. Er ontbreekt één schakel. Schrijf ze op de lege plaats.<ol class="ketting"><li><b>Van:</b> de spanning wordt 2 keer zo groot.</li><li>Het elektrisch veld levert arbeid: W = Q · U.</li><li>De arbeid wordt 2 keer zo groot.</li><li class="leeg">…………………………………………………………………………</li><li><b>Tot:</b> het elektron komt met een grotere snelheid aan.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">ontbreekt</span> Daardoor wordt de kinetische energie van het elektron 2 keer zo groot (ΔE<sub>kin</sub> = Q · U).</li></ol><div class="besluit">Spanning → arbeid → kinetische energie.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Elektronenkanon</div>
   <div class="tekst">In een oude beeldbuis versnelt een spanning van 15 kV de elektronen vanuit rust. Bereken de eindsnelheid. Vergelijk met de lichtsnelheid (3,0 · 10⁸ m/s).<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Gebruik behoud van energie: alle winst aan energie (e · U) wordt kinetische energie. Vorm dan ½ · m · v² om naar v.</p></details></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -413,6 +426,7 @@ const VRIJGAVE = {
   opl_mc03: false,
   opl_x15: false,          // oplossing oefening 15 (elektronvolt omrekenen)
   opl_x16: false,          // oplossing oefening 16 (grafieken in een homogeen veld)
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

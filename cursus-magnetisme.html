@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -187,7 +195,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 5, 8, 12. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 6, 7, 9, 10, 11. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 5, 8, 12. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 6, 7, 9, 10, 11, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Tekenen: kompassen bij twee magneten</div>
   <div class="tekst">Twee staafmagneten liggen in elkaars verlengde. Teken in elk kompas de naald met de noordpool in het rood. Trekken de magneten elkaar aan of stoten ze af?<figure class="figuur"><svg viewBox="0 0 640 300" width="640" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="300" fill="#fff"/><rect x="60" y="128" width="80" height="44" fill="#2563eb"/><rect x="140" y="128" width="80" height="44" fill="#dc2626"/><text x="100" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">Z</text><text x="180" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">N</text><rect x="400" y="128" width="80" height="44" fill="#2563eb"/><rect x="480" y="128" width="80" height="44" fill="#dc2626"/><text x="440" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">Z</text><text x="520" y="157" fill="#fff" font-size="20" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">N</text><circle cx="310" cy="150" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="310" cy="60" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="310" cy="245" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="140" cy="50" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/><circle cx="600" cy="150" r="16" fill="#fff" stroke="#1D2A36" stroke-width="1.5"/></svg><figcaption></figcaption></figure></div>
@@ -251,6 +259,11 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="tekst">Vul eerst de pijlenketen aan: welke stappen ontbreken? Schrijf daarna de redenering in correcte zinnen met verbindingswoorden.<ol class="deelvragen" type="a"><li>magneet in de buurt → … → ijzer wordt magnetisch</li><li>meer windingen en een ijzeren kern → … → sterke elektromagneet</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> <i>magneet in de buurt → weissgebieden richten zich → ijzer wordt magnetisch</i><br>Als je een magneet in de buurt brengt, richten de weissgebieden in het ijzer zich. Daardoor wordt het ijzer zelf magnetisch.</li><li><span class="stap">b</span> <i>meer windingen en een ijzeren kern → sterker veld → sterke elektromagneet</i><br>Met meer windingen en een ijzeren kern wordt het magnetisch veld sterker. Zo maak je een sterke elektromagneet.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: in de juiste volgorde</div>
+  <div class="tekst">Je maakt de stroom door een elektromagneet 2 keer zo groot. Een spijker wordt sterker aangetrokken. De schakels staan door elkaar. Eén schakel hoort er niet bij. Zet de letters in de juiste volgorde en schrap de schakel die er niet bij hoort.<ol class="deelvragen" type="a"><li>De spijker wordt sterker aangetrokken.</li><li>De stroom door de spoel wordt 2 keer zo groot.</li><li>B in een spoel is recht evenredig met de stroom: B wordt 2 keer zo groot.</li><li>Daardoor wordt de spijker sterker gemagnetiseerd (magnetische influentie).</li><li>De spoel wordt 2 keer zo lang.</li><li>Je draait de bronspanning hoger.</li></ol><p>Volgorde: ……… → ……… → ……… → ……… → ………      Schrap: ………</p><p>Waarom komt c vóór d?</p><p class="papier">.................................................................................................................................................</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">volgorde</span> f → b → c → d → a</li><li><span class="stap">schrap</span> e: de lengte van de spoel verandert niet.</li><li><span class="stap">waarom</span> Eerst wordt het veld sterker, pas daardoor wordt de spijker sterker gemagnetiseerd.</li></ol><div class="besluit">Stroom → veld → influentie → kracht.</div></div>
 </div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Twee draden</div>
   <div class="tekst">Twee evenwijdige draden liggen 10 cm uit elkaar. In beide loopt 5,0 A, in dezelfde zin. Bereken B van draad 1 ter hoogte van draad 2. Teken (in bovenaanzicht, ⊙ ⊙) het veld van draad 1 bij draad 2.<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Gebruik eerst de formule voor een rechte geleider. Bepaal daarna de zin met de rechterhandregel. Teken de veldlijn door draad 2.</p></details></div>
@@ -325,6 +338,7 @@ const VRIJGAVE = {
   opl_mc01: false,
   opl_mc02: false,
   opl_mc03: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

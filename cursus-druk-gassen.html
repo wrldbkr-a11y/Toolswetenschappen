@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -209,7 +217,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 11, 12, 16. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 6, 7, 8, 9, 10, 13, 14, 15. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 11, 12, 16. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 6, 7, 8, 9, 10, 13, 14, 15, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik telkens het stappenplan. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Omzetten</div>
   <div class="tekst">Zet om.<ol class="deelvragen" type="a"><li>1013 hPa = … Pa</li><li>2,5 bar = … Pa</li><li>95 kPa = … hPa</li><li>120 000 Pa = … bar</li></ol></div>
@@ -302,6 +310,11 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="tekst">Schrijf de redenering in correcte Nederlandse zinnen. Kies zelf passende verbindingswoorden: gebruik er minstens twee verschillende.<ol class="deelvragen" type="a"><li>temperatuur stijgt → deeltjes sneller → vaker en harder botsen → druk stijgt</li><li>lucht onder zuignap weg → onderdruk → buitenlucht drukt zuignap vast</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> Als de temperatuur stijgt, bewegen de deeltjes sneller. Daardoor botsen ze vaker en harder tegen de wand, zodat de druk stijgt.</li><li><span class="stap">b</span> Onder de zuignap is de lucht weggeduwd, dus daar is er onderdruk. De lucht buiten oefent daardoor een grotere kracht uit en drukt de zuignap vast.</li></ol><div class="besluit">Andere zinnen kunnen ook juist zijn, als de verbindingswoorden kloppen.</div></div>
+</div><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: welke schakel ontbreekt?</div>
+  <div class="tekst">Je drukt een zuignap tegen een glazen wand. Hij blijft hangen. Er ontbreekt één schakel. Schrijf ze op de lege plaats.<ol class="ketting"><li><b>Van:</b> je drukt de lucht onder de zuignap weg.</li><li>Onder de zuignap zitten nog maar weinig luchtdeeltjes.</li><li>Daardoor is de druk onder de zuignap kleiner dan de luchtdruk buiten.</li><li class="leeg">…………………………………………………………………………</li><li><b>Tot:</b> de zuignap blijft hangen.</li></ol></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">ontbreekt</span> Door het drukverschil duwt de buitenlucht de zuignap tegen de wand: de kracht van buiten is groter dan die van binnen.</li></ol><div class="besluit">Niet de zuignap “zuigt”: de buitenlucht duwt.</div></div>
 </div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Het deksel van de jampot</div>
   <div class="tekst">Een jampot is warm dichtgedraaid. Na het afkoelen krijg je het deksel moeilijk open. Het deksel heeft een oppervlakte van 40 cm². In de pot is de druk gedaald tot 80 kPa; buiten is het 100 kPa. Verklaar met het deeltjesmodel en bereken de resulterende kracht van de lucht op het deksel.<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Bereken de kracht van de lucht buiten en die van de lucht binnen apart (F = p · A). De resulterende kracht is het verschil.</p></details></div>
@@ -382,6 +395,7 @@ const VRIJGAVE = {
   opl_mc1: false,
   opl_mc2: false,
   opl_mc3: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

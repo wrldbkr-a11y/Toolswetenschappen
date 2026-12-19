@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -192,7 +200,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 5, 7, 8, 14, G1. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 6, 9, 10, 11, 12, 13. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 5, 7, 8, 14, G1, K1. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 6, 9, 10, 11, 12, 13. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Wet van Ohm</div>
   <div class="tekst"><ol class="deelvragen" type="a"><li>Over een weerstand van 220 Ω staat 9,0 V. Bereken de stroomsterkte.</li><li>Door een weerstand loopt 25 mA bij 5,0 V. Bereken de weerstand.</li><li>Door een weerstand van 47 Ω loopt 0,20 A. Bereken de spanning.</li></ol></div>
@@ -279,7 +287,12 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> parallel: <span class="fr"><span>8,0 Ω</span><span>2</span></span> = 4,0 Ω; R<sub>s</sub> = 4,0 Ω + 4,0 Ω = 8,0 Ω</li><li><span class="stap">b</span> I = <span class="fr"><span>U</span><span>R<sub>s</sub></span></span> = <span class="fr"><span>12 V</span><span>8,0 Ω</span></span> = 1,5 A</li><li><span class="stap">c</span> Q = I · Δt = 1,5 A · 10 s = 15 C</li></ol><div class="besluit">R<sub>s</sub> = 8,0 Ω; I = 1,5 A; Q = 15 C.</div></div>
 </div>
-<!--/gem--><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+<!--/gem--><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: bouw ze zelf</div>
+  <div class="tekst">In een gemengde schakeling plaats je een extra weerstand parallel met R<sub>2</sub>. De stroom uit de bron wordt groter. Vul de ketting aan. Schrijf ze daarna in zinnen met <i>daardoor</i>, <i>dus</i> of <i>omdat</i>.<ol class="ketting"><li><b>Van:</b> er komt een weerstand parallel bij R<sub>2</sub>.</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li><b>Tot:</b> de stroom uit de bron wordt groter.</li></ol><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">2</span> Parallel wordt de substitutieweerstand van die tak kleiner dan de kleinste weerstand.</li><li><span class="stap">3</span> Daardoor wordt de totale weerstand van de kring kleiner.</li><li><span class="stap">4</span> Bij dezelfde bronspanning wordt de stroom groter: I = U / R.</li></ol><div class="besluit">Parallel bijplaatsen → kleinere totale weerstand → grotere stroom.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Een lamp met een regelweerstand</div>
   <div class="tekst">Een lampje (6,0 V; 0,50 A) moet branden op een batterij van 9,0 V. Welke weerstand zet je in serie? En als je er een tweede, identiek lampje parallel aan het eerste bij zet: welke serieweerstand is dan nodig?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Teken eerst het schema. Het lampje heeft 6,0 V nodig: de rest van de spanning moet over de serieweerstand staan. Welke stroom gaat er door die weerstand?</p></details></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -356,6 +369,7 @@ const VRIJGAVE = {
   opl_mc01: false,
   opl_mc02: false,
   opl_mc03: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -190,7 +198,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 6, 10, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 5, 7, 8, 9. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 4, 6, 10, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 5, 7, 8, 9, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Tekenen: kernfusie</div>
   <div class="tekst">Een deuteriumkern (D) en een tritiumkern (T) fuseren tot een heliumkern en een deeltje. Teken de producten in de kader: protonen rood, neutronen grijs. Welk deeltje komt vrij?<figure class="figuur"><svg viewBox="0 0 600 180" width="600" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="180" fill="#fff"/><circle cx="70.0" cy="90.0" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><circle cx="63.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><text x="70" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">D</text><text x="120" y="96" fill="#1D2A36" font-size="20" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">+</text><circle cx="170.0" cy="90.0" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="163.0" cy="96.4" r="11" fill="#94a3b8" stroke="#1D2A36" stroke-width="1"/><circle cx="171.2" cy="76.7" r="11" fill="#dc2626" stroke="#1D2A36" stroke-width="1"/><text x="170" y="150" fill="#1D2A36" font-size="13" font-weight="700" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif">T</text><line x1="220" y1="90" x2="279.6" y2="90.0" stroke="#1D2A36" stroke-width="1.5" stroke-linecap="round"/><path d="M290.0,90.0 L278.1,95.3 L278.1,84.7Z" fill="#1D2A36"/><rect x="320" y="40" width="200" height="100" rx="8" fill="none" stroke="#cbd5e1" stroke-dasharray="5 4"/></svg><figcaption></figcaption></figure></div>
@@ -256,7 +264,12 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> D = <span class="fr"><span>E</span><span>m</span></span> = <span class="fr"><span>1,0 · 10⁻³ J</span><span>0,50 kg</span></span> = 2,0 · 10⁻³ Gy = 2,0 mGy</li><li><span class="stap">b</span> H = w<sub>R</sub> · D = 1 · 2,0 mGy = 2,0 mSv</li></ol><div class="besluit">D = 2,0 mGy; H = 2,0 mSv.</div></div>
 </div>
-<!--/gem--><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+<!--/gem--><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: bouw ze zelf</div>
+  <div class="tekst">Een technicus gaat 2 keer zo ver van een gammabron staan. Hij krijgt veel minder straling. Vul de ketting aan. Schrijf ze daarna in zinnen met <i>daardoor</i>, <i>dus</i> of <i>omdat</i>.<ol class="ketting"><li><b>Van:</b> de afstand tot de bron wordt 2 keer zo groot.</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li><b>Tot:</b> de technicus krijgt een veel kleinere dosis.</li></ol><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">2</span> De straling verspreidt zich over een bol: de oppervlakte groeit met het kwadraat van de afstand.</li><li><span class="stap">3</span> Daardoor is de intensiteit 2² = 4 keer kleiner.</li><li><span class="stap">4</span> In dezelfde tijd krijgt hij dus ongeveer 4 keer minder dosis.</li></ol><div class="besluit">Afstand houden is een goede bescherming.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>Ötzi</div>
   <div class="tekst">In het lichaam van Ötzi, de ijsmummie uit de Alpen, zit nog ongeveer 53 % van het oorspronkelijke C-14. Bereken hoe oud hij is. Waarom kan je de exacte ouderdom van één bot niet tot op het jaar bepalen?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Schrijf N / N₀ = (½)<sup>t / T½</sup> en neem van beide kanten de logaritme. Gebruik tot slot wat je weet over stochastische processen.</p></details></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -332,6 +345,7 @@ const VRIJGAVE = {
   opl_mc01: false,
   opl_mc02: false,
   opl_mc03: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 

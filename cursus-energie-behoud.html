@@ -122,7 +122,15 @@ footer{max-width:900px;margin:0 auto;padding:0 24px 40px;color:var(--text-dim);f
 .kenregel{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;margin:12px 0 4px;font-size:.95em;background:#fff}
 ul.kunnen{list-style:none;padding-left:0}
 ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
-</style><!--/helderstijl--><style id="leesbaar">body{line-height:1.6}</style></head>
+</style><!--/helderstijl--><style id="ketting">
+ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
+ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
+ol.ketting>li+li{margin-top:24px;position:relative}
+ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
+ol.ketting>li.leeg{color:#94a3b8}
+@media print{ol.ketting>li{break-inside:avoid}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
 <body><!--terug--><a class="terug-leerplek" href="index.html" style="display:inline-block;margin:10px 0 0 16px;font:600 15px/1.3 inherit;color:#1f5f8b;text-decoration:none">← Leerplek wetenschappen</a><style>@media print{.terug-leerplek{display:none!important}}</style>
 <div id="banner"></div>
 <header class="top">
@@ -183,7 +191,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </div>
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
-<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 9, 11, 15, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 6, 7, 8, 10, 12, 13, 14. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
+<h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 9, 11, 15, G1, G2. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 6, 7, 8, 10, 12, 13, 14, K1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
 <p>Maak deze oefeningen <b>op papier</b>, in je schrift. Gebruik telkens het stappenplan. Tekenoefeningen maak je op de figuur of op ruitjespapier, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><div class="stappenplan"><span>1 · gegeven</span><span>2 · gevraagd</span><span>3 · formule</span><span>4 · oplossing</span><span>5 · antwoord met eenheid</span></div><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Tekenen: energiestroomdiagram van een gloeilamp</div>
   <div class="tekst">Een oude gloeilamp krijgt 60 J elektrische energie. Ze geeft 3 J licht. Teken het energiestroomdiagram: de breedte van elke pijl past bij de energie. Bereken het rendement.</div>
@@ -275,7 +283,12 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> W = F · Δx = 50 N · 30 m = 1500 J</li><li><span class="stap">Afronden</span> het gegeven met de minste beduidende cijfers heeft er 2: 1500 J ≈ 1,5 · 10³ J</li><li><span class="stap">b</span> naar warmte door wrijving: de kinetische energie verandert niet</li></ol><div class="besluit">W = 1,5 · 10³ J.</div></div>
 </div>
-<!--/gem--><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
+<!--/gem--><!--ketting3-oef--><div class="oef" data-vrij="opl_k3k1">
+  <div class="titel"><span class="nr">K1</span>Ketting: bouw ze zelf</div>
+  <div class="tekst">Een karretje van een achtbaan rijdt van de eerste top naar beneden. De tweede top is even hoog, maar het karretje haalt hem niet. Vul de ketting aan. Schrijf ze daarna in zinnen met <i>daardoor</i>, <i>dus</i> of <i>omdat</i>.<ol class="ketting"><li><b>Van:</b> het karretje start op de eerste top.</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li class="leeg">…………………………………………………………………………</li><li><b>Tot:</b> het karretje haalt de tweede, even hoge top niet.</li></ol><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p><p class="papier">.................................................................................................................................................</p></div>
+  <div class="onder" style="margin-top:8px"></div>
+  <div class="redenering"><ol><li><span class="stap">2</span> Bij het naar beneden rijden wordt potentiële energie kinetische energie.</li><li><span class="stap">3</span> Door wrijving wordt een deel van de energie warmte (energiedissipatie).</li><li><span class="stap">4</span> Daardoor is er minder kinetische energie over om weer even hoog te komen.</li></ol><div class="besluit">De totale energie blijft gelijk, maar een deel wordt warmte.</div></div>
+</div><h3 style="margin-top:28px">Uitdagingen</h3><p style="font-size:.93em;color:#475569;margin:10px 0 4px">🧭 <i>Zo pak je een uitdaging aan: lees · analyseer · plan · leg uit met vaktermen · controleer.</i></p><div class="oef" data-vrij="opl_u1">
   <div class="titel"><span class="nr">U1</span>De pompcentrale van Coo</div>
   <div class="tekst">De pompcentrale pompt ’s nachts 1,0 · 10⁶ kg water 250 m omhoog. Overdag stroomt het terug. De turbine heeft een rendement van 85 %. Hoeveel elektrische energie levert het water overdag? Hoeveel wordt thermische energie?<style>@media print{.tip-plakje{display:none!important}}</style><details class="tip-plakje" style="margin-top:8px"><summary style="cursor:pointer;display:inline-block;background:#FEF3C7;border:1.5px dashed #D97706;border-radius:8px;padding:4px 12px;font-size:.92em;color:#92400E;list-style:none">💡 Tip voor de aanpak · probeer eerst zelf, klik dan</summary><p style="margin:6px 0 0;font-size:.95em;color:#475569">Bereken eerst de opgeslagen energie met hoofdstuk 1. Gebruik daarna het rendement. Controleer met de energiebalans.</p></details></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -352,6 +365,7 @@ const VRIJGAVE = {
   opl_mc1: false,
   opl_mc2: false,
   opl_mc3: false,
+  opl_k3k1: false,            // oplossing ketting-oefening
   samenvatting: false,       // samenvatting
 };
 
