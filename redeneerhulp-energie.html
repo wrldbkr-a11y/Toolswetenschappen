@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redeneerhulp · Behoud van energie en rendement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2F6FB0;--bg:#EEF2F5;--panel:#FFFFFF;--text:#1D2A36;--line:#D3DCE5;--ok:#1F7A4A;--warn:#9A5B00;--dim:#5B6B7A;
+--font:'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 48px}
+.terug{display:inline-block;margin:6px 0 8px;font-weight:700;text-decoration:none}
+h1{font-size:1.5rem;margin:4px 0 2px}
+.sub{color:var(--dim);margin:0 0 14px}
+.kaart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.uitleg p{margin:.35em 0}
+.vragen{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 2px}
+.vragen button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.vragen button[aria-pressed="true"]{border-color:var(--accent);background:#E7F0FA;font-weight:700}
+.vraag{font-size:1.08rem;font-weight:700;margin:2px 0 6px}
+.vantot{color:var(--dim);font-size:.93rem;margin:0 0 8px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:1rem;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus{outline:3px solid #BFD6EE;border-color:var(--accent)}
+.knoppen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.knop{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--accent);color:#fff}
+.knop.licht{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.knop:disabled{opacity:.45;cursor:default}
+.steun{font-size:.92rem;color:var(--dim);margin-top:6px}
+h2{font-size:1.1rem;margin:4px 0 8px}
+h3{font-size:1rem;margin:14px 0 6px}
+ul.schakels{list-style:none;margin:0;padding:0}
+ul.schakels li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px solid #EDF1F5}
+ul.schakels li:first-child{border-top:0}
+.teken{flex:0 0 auto;width:1.6em;height:1.6em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.ja .teken{background:#E3F3EA;color:var(--ok);border:1.5px solid var(--ok)}
+.nee .teken{background:#fff;color:var(--warn);border:1.5px dashed var(--warn)}
+.nee .tip{color:#5a4100;font-size:.93rem;display:block}
+.letop{border-left:4px solid #E08A00;background:#FFF6E8;border-radius:8px;padding:8px 12px;margin:8px 0}
+.letop b{color:#8A4B00}
+ul.taal{margin:4px 0 0 1.1em;padding:0}
+ul.taal li{margin:3px 0}
+.model{border-left:4px solid var(--ok);background:#F2F9F5;border-radius:8px;padding:10px 14px;margin-top:10px}
+ol.ketting{list-style:none;margin:6px 0 10px;padding:0}
+ol.ketting li{position:relative;border:1px solid #C9DCCF;background:#fff;border-radius:8px;padding:5px 10px;margin:0 0 22px}
+ol.ketting li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:12px;font-size:.82rem;color:var(--dim)}
+ol.ketting li.van,ol.ketting li.tot{border-style:dashed}
+.zelf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.zelf button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}
+.zelf button[aria-pressed="true"]{border-color:var(--ok);background:#E3F3EA;font-weight:700}
+.verborgen{display:none}
+.voet{color:var(--dim);font-size:.85rem;margin-top:26px}
+@media print{.knoppen,.vragen,.terug{display:none}}
+</style>
+<style id="leesbaar">body{line-height:1.6}</style></head>
+<body>
+<div class="wrap">
+<a class="terug" href="cursus-energie-behoud.html">← Cursus: Behoud van energie en rendement</a>
+<h1>Redeneerhulp · Behoud van energie en rendement</h1>
+<p class="sub">Fysica 4NW · Thema 2 · Hoofdstuk 3</p>
+
+<div class="kaart uitleg">
+<p><b>Zo werkt het.</b> Kies een vraag. Schrijf je uitleg in 3 à 4 zinnen. Klik daarna op <b>Kijk mijn uitleg na</b>.</p>
+<p>Je krijgt feedback op twee dingen: <b>welke stappen van de ketting</b> je noemt (van … daardoor … tot) en <b>je taal</b> (vakwoorden, volledige zinnen, verbindingswoorden).</p>
+<p class="steun">Let op: de redeneerhulp kijkt of de stappen en de vakwoorden in je uitleg staan. Of je redenering echt klopt, zie je pas als je ze naast het modelantwoord legt. Je antwoord wordt nergens bewaard of doorgestuurd.</p>
+</div>
+
+<div class="kaart">
+<div class="vragen" id="vragen" role="group" aria-label="Kies een vraag"></div>
+</div>
+
+<div class="kaart">
+<p class="vraag" id="vraag"></p>
+<p class="vantot" id="vantot"></p>
+<label for="antw" class="steun">Jouw uitleg (zinsbegin: <i>Eerst … Daardoor … Dus …</i>)</label>
+<textarea id="antw" placeholder="Schrijf hier je uitleg in volledige zinnen."></textarea>
+<div class="knoppen">
+<button class="knop" id="na">Kijk mijn uitleg na</button>
+<button class="knop licht" id="toonmodel" disabled>Toon het modelantwoord</button>
+</div>
+<p class="steun" id="poging"></p>
+</div>
+
+<div class="kaart verborgen" id="fb" aria-live="polite"></div>
+<div class="kaart verborgen" id="mod"></div>
+
+<p class="voet">Vakgroep wetenschappen · Maria Assumpta Lyceum · ontwikkeld met hulp van AI · CC BY-NC-SA 4.0</p>
+</div>
+
+<script>
+/* Elke vraag: de schakels van de ketting (van … daardoor … tot). Een schakel is "ja" als elk patroon in `moet` voorkomt.
+   `fouten`: typische misconcepties met gerichte feedback. `kracht`: waarschuwen als "kracht" gebruikt wordt waar energie bedoeld is. */
+const VERLIES = {re: /(verdwijnt|verdwenen|verloren|verliest|verbruikt|opgebruikt|\bis op\b|gaat weg)/, maarNiet: /(niet (verloren|verdwenen|weg)|verdwijnt niet|gaat niet (verloren|weg)|nooit (verloren|weg))/,
+  fb: 'Energie verdwijnt nooit: dat zegt de <b>wet van behoud van energie</b>. Ze wordt <b>omgezet</b> in een vorm die je niet meer kan gebruiken, meestal thermische energie.'};
+const VRAGEN = [
+ {titel:'De stuiterbal', vraag:'Je laat een bal vallen. Hij botst terug, maar komt nooit meer zo hoog. Leg uit waarom.',
+  van:'je laat de bal los op een hoogte', tot:'de bal komt minder hoog terug', kracht:true,
+  schakels:[
+   {naam:'Bovenaan heeft de bal gravitationele energie.', moet:[/gravitatione|zwaarte-?energie|potenti[eë]le energie|hoogte-?energie|e ?pot/], tip:'Welke energie heeft de bal bovenaan, door zijn hoogte? (hoofdstuk 1)'},
+   {naam:'Tijdens de val wordt die omgezet in kinetische energie.', moet:[/kinetisch|bewegingsenergie|e ?kin/], tip:'Wat gebeurt er met die energie als de bal sneller gaat?'},
+   {naam:'Bij de botsing wordt een deel thermische energie (en geluid).', moet:[/thermisch|warmte/], tip:'Wat gebeurt er bij de botsing met een deel van de energie? (deel 3, energiedissipatie)'},
+   {naam:'Die energie is niet verdwenen (behoud van energie).', moet:[/behoud|niet (verloren|verdwenen)|gaat niet (verloren|weg)|verdwijnt niet|omgezet|blijft (gelijk|constant)/], tip:'Zeg dat de energie niet verloren gaat. (deel 1, Ken dit)'},
+   {naam:'Er blijft minder energie over om omhoog te gaan: de bal komt minder hoog.', moet:[/minder (hoog|energie|ver)|lager|niet meer (zo|even) hoog|kleinere hoogte/], tip:'Leg het verband met de hoogte: wat betekent minder energie voor de bal?'}],
+  fouten:[VERLIES,
+   {re:/zwaartekracht (neemt|haalt|pakt|kost|steelt)/, fb:'De zwaartekracht neemt geen energie weg. Ze zet gravitationele energie om in kinetische energie, en omgekeerd.'},
+   {re:/(grond|vloer) (houdt|neemt|slorpt|pakt)/, fb:'De grond "houdt" geen energie vast. Bij de botsing wordt een deel van de energie thermische energie en geluid, in de bal en in de grond.'}],
+  ketting:['Bovenaan heeft de bal gravitationele energie.','Tijdens de val wordt die energie kinetische energie.','Bij de botsing wordt een deel thermische energie en geluid (energiedissipatie).','Er blijft minder energie over om omhoog te gaan.'],
+  model:'Bovenaan heeft de bal gravitationele energie. Tijdens de val wordt die omgezet in kinetische energie. Bij elke botsing wordt een deel van de energie omgezet in thermische energie en geluid. Die energie gaat niet verloren, maar de bal kan ze niet meer gebruiken om omhoog te gaan: dat is energiedissipatie. Daardoor komt hij telkens minder hoog.'},
+
+ {titel:'Rendement van 120 %?', vraag:'Een verkoper zegt: "Deze motor heeft een rendement van 120 %." Kan dat? Leg uit.',
+  van:'het rendement zou 120 % zijn', tot:'dat kan niet', kracht:true,
+  schakels:[
+   {naam:'Het rendement is de nuttige energie gedeeld door de toegevoerde energie.', moet:[/nuttig/, /toegevoerd|toegevoegd|gekregen|krijgt|erin|geleverd/], tip:'Wat zegt het rendement? Noem de nuttige en de toegevoerde energie. (deel 3, Ken dit)'},
+   {naam:'Energie ontstaat niet uit het niets: de nuttige energie kan niet groter zijn dan de toegevoerde.', moet:[/uit het niets|ontstaat niet|niet (meer|groter)|nooit (meer|groter)|behoud|niet gemaakt/], tip:'Welke wet zegt dat een toestel geen energie kan bijmaken? (deel 1)'},
+   {naam:'Er wordt altijd een deel thermische energie (energiedissipatie).', moet:[/thermisch|warmte|dissipatie|wrijving/], tip:'Gaat alle toegevoerde energie naar nuttige energie?'},
+   {naam:'Het rendement is dus altijd kleiner dan 100 %: 120 % kan niet.', moet:[/kleiner dan 100|minder dan 100|onder (de )?100|kan niet|onmogelijk|klopt niet|niet mogelijk/], tip:'Trek een besluit: kan 120 % of niet?'}],
+  fouten:[VERLIES,{re:/efficiënt|super ?zuinig|heel goed/, fb:'Ook een heel goede motor zet niet meer energie om dan hij krijgt. Een rendement boven 100 % zou betekenen dat er energie uit het niets ontstaat.'}],
+  ketting:['Rendement = nuttige energie : toegevoerde energie · 100 %.','Energie ontstaat niet uit het niets: nuttig is nooit meer dan toegevoerd.','Er wordt altijd een deel thermische energie.','Het rendement is kleiner dan 100 %.'],
+  model:'Het rendement is de nuttige energie gedeeld door de toegevoerde energie. Volgens de wet van behoud van energie ontstaat energie niet uit het niets, dus de nuttige energie kan nooit groter zijn dan de toegevoerde. Bovendien wordt er altijd een deel thermische energie, door wrijving. Daardoor is het rendement altijd kleiner dan 100 %: een rendement van 120 % kan niet.'},
+
+ {titel:'Een warme gsm', vraag:'Tijdens het gamen wordt je gsm warm. Leg uit waar die warmte vandaan komt en wat dat zegt over het rendement.',
+  van:'je gamet op je gsm', tot:'het rendement is kleiner dan 100 %', kracht:true,
+  schakels:[
+   {naam:'De batterij levert elektrische energie.', moet:[/elektrisch/], tip:'Welke energie levert de batterij?'},
+   {naam:'Een deel wordt nuttig: licht en geluid.', moet:[/licht|stralingsenergie|geluid|scherm|beeld/], tip:'Welke energie is nuttig bij gamen?'},
+   {naam:'Een ander deel wordt thermische energie (niet nuttig).', moet:[/thermisch|warmte/], tip:'Waar komt de warmte vandaan?'},
+   {naam:'Die energie is niet verdwenen, maar je kan ze niet meer gebruiken.', moet:[/niet (verdwenen|verloren)|gaat niet verloren|behoud|omgezet|niet (meer )?(gebruiken|nuttig)|dissipatie/], tip:'Zeg wat er met die energie gebeurt: verdwijnt ze? (deel 1)'},
+   {naam:'Daarom is het rendement kleiner dan 100 %.', moet:[/rendement/], tip:'Wat betekent dit voor het rendement? (deel 3)'}],
+  fouten:[VERLIES],
+  ketting:['De batterij levert elektrische energie.','Een deel wordt licht en geluid (nuttig).','Een ander deel wordt thermische energie (niet nuttig).','Het rendement is kleiner dan 100 %.'],
+  model:'De batterij levert elektrische energie. Een deel daarvan wordt nuttig gebruikt: licht en geluid. Een ander deel wordt omgezet in thermische energie, daardoor wordt de gsm warm. Die energie is niet verdwenen, maar je kan ze niet meer gebruiken. Dus is het rendement kleiner dan 100 %.'},
+
+ {titel:'Remmen met de fiets', vraag:'Een fietser remt hard tot hij stilstaat. Daarna zijn de remblokjes warm. Leg uit met energie.',
+  van:'de fietser rijdt en remt', tot:'de remblokjes zijn warm', kracht:false,
+  schakels:[
+   {naam:'De rijdende fietser heeft kinetische energie.', moet:[/kinetisch|bewegingsenergie|e ?kin/], tip:'Welke energie heeft de fietser omdat hij beweegt?'},
+   {naam:'Bij het remmen neemt de snelheid af, dus ook de kinetische energie.', moet:[/(snelheid|kinetische energie|e ?kin)[^.]*(af|kleiner|minder|daalt|nul)|trager|vertraagt|stilstaan|staat stil|stopt/], tip:'Wat gebeurt er met de snelheid, en dus met de kinetische energie?'},
+   {naam:'Door wrijving wordt die energie thermische energie in de remblokjes.', moet:[/wrijving/, /thermisch|warmte|warm/], tip:'Wat gebeurt er tussen de remblokjes en het wiel? (wrijving → ?)'},
+   {naam:'De energie is niet verdwenen: ze is omgezet.', moet:[/omgezet|niet (verdwenen|verloren)|behoud/], tip:'Zeg dat de energie niet verloren gaat. (deel 1)'}],
+  fouten:[VERLIES,{re:/remblok\w* (maken|produceren|maakt) (warmte|energie)/, fb:'De remblokjes maken geen energie. De kinetische energie van de fietser wordt door wrijving omgezet in thermische energie.'}],
+  ketting:['De fietser heeft kinetische energie.','Bij het remmen neemt zijn snelheid af: de kinetische energie neemt af.','Door wrijving wordt die energie thermische energie.','De remblokjes worden warm.'],
+  model:'De rijdende fietser heeft kinetische energie. Bij het remmen neemt zijn snelheid af, dus neemt ook zijn kinetische energie af. Door de wrijving tussen de remblokjes en het wiel wordt die energie omgezet in thermische energie. Daardoor worden de remblokjes warm. De energie is dus niet verdwenen, maar omgezet.'},
+
+ {titel:'Licht of zwaar?', vraag:'Twee ballen rollen zonder wrijving van dezelfde helling: een lichte en een zware. Leg uit waarom ze onderaan even snel zijn.',
+  van:'twee ballen starten op dezelfde hoogte', tot:'ze zijn onderaan even snel', kracht:true,
+  schakels:[
+   {naam:'Bovenaan heeft elke bal gravitationele energie: m · g · h.', moet:[/gravitatione|zwaarte-?energie|potenti|e ?pot|m ?[·*x] ?g ?[·*x] ?h|mgh/], tip:'Welke energie heeft een bal bovenaan? Schrijf de formule. (hoofdstuk 1)'},
+   {naam:'Onderaan is dat kinetische energie: ½ · m · v².', moet:[/kinetisch|e ?kin|½|1\/2|0,5 ?[·*x]? ?m/], tip:'Welke energie heeft de bal onderaan? Schrijf de formule.'},
+   {naam:'Zonder wrijving wordt alle gravitationele energie kinetische energie: E begin = E eind.', moet:[/behoud|e ?begin ?= ?e ?eind|(helemaal|volledig|alle)[^.]*(kinetisch|e ?kin)|evenveel|gelijk aan|= ?½/], tip:'Zeg dat de energie bovenaan gelijk is aan de energie onderaan. (deel 2, Ken dit)'},
+   {naam:'De massa staat links en rechts: ze valt weg.', moet:[/massa|\bm\b/, /valt weg|schrap|vallen weg|in beide|aan beide|links en rechts|deel(en)? door|hangt niet af|speelt geen rol|maakt niet uit/], tip:'Wat gebeurt er met de massa in m · g · h = ½ · m · v²? (deel 2, Zo pak je het aan)'},
+   {naam:'De snelheid hangt dus alleen af van de hoogte: v = √(2 · g · h).', moet:[/hoogte|√|wortel|2 ?[·*x]? ?g ?[·*x]? ?h/], tip:'Waarvan hangt de snelheid onderaan dan nog af?'}],
+  fouten:[{re:/zwa+r\w*[^.]*sneller|sneller[^.]*zwa+r/, fb:'Een zware bal heeft meer gravitationele energie, maar hij heeft ook meer massa om in beweging te brengen. De massa valt weg: zonder wrijving zijn beide even snel.'}],
+  ketting:['Bovenaan: gravitationele energie m · g · h.','Zonder wrijving wordt die volledig kinetische energie ½ · m · v².','m · g · h = ½ · m · v²: de massa valt weg.','v = √(2 · g · h) hangt alleen af van de hoogte.'],
+  model:'Bovenaan heeft elke bal gravitationele energie, m · g · h. Zonder wrijving wordt die volledig omgezet in kinetische energie, ½ · m · v². Dus geldt m · g · h = ½ · m · v². De massa staat aan beide kanten, daardoor valt ze weg: v = √(2 · g · h). De snelheid onderaan hangt dus alleen af van de hoogte, niet van de massa.'},
+
+ {titel:'Ledlamp of gloeilamp', vraag:'Een ledlamp en een gloeilamp geven evenveel licht. Leg uit waarom de ledlamp toch beter is.',
+  van:'twee lampen geven evenveel licht', tot:'de ledlamp is beter', kracht:true,
+  schakels:[
+   {naam:'Beide lampen krijgen elektrische energie.', moet:[/elektrisch/], tip:'Welke energie krijgen de lampen?'},
+   {naam:'Nuttig is het licht (stralingsenergie).', moet:[/licht|stralingsenergie/, /nuttig/], tip:'Welke energie is nuttig bij een lamp?'},
+   {naam:'Een gloeilamp zet het grootste deel om in thermische energie.', moet:[/thermisch|warmte/], tip:'Waar gaat bij een gloeilamp het grootste deel van de energie naartoe?'},
+   {naam:'De ledlamp heeft een hoger rendement.', moet:[/rendement/, /hoger|groter|beter|meer/], tip:'Vergelijk het rendement van de twee lampen. (deel 3)'},
+   {naam:'Voor evenveel licht heeft de ledlamp minder elektrische energie nodig.', moet:[/minder (elektrische )?energie|minder vermogen|zuiniger|minder nodig|minder stroom/], tip:'Wat betekent een hoger rendement voor de energie die je nodig hebt?'}],
+  fouten:[],
+  ketting:['Beide lampen krijgen elektrische energie.','Nuttig is alleen het licht.','Een gloeilamp maakt vooral thermische energie, een ledlamp veel minder.','De ledlamp heeft een hoger rendement: minder elektrische energie voor evenveel licht.'],
+  model:'Beide lampen krijgen elektrische energie. Nuttig is alleen het licht. Een gloeilamp zet het grootste deel van de energie om in thermische energie, een ledlamp veel minder. Daardoor heeft de ledlamp een hoger rendement. Dus heeft ze minder elektrische energie nodig voor evenveel licht.'}
+];
+
+const VERBIND = /\b(daardoor|dus|omdat|want|zodat|waardoor|doordat|door|hierdoor|daarom|als gevolg)\b/g;
+let huidig = 0, pogingen = 0;
+const $ = id => document.getElementById(id);
+const norm = t => t.toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ');
+
+function kies(i){
+  huidig = i; pogingen = 0;
+  const v = VRAGEN[i];
+  document.querySelectorAll('#vragen button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('vraag').textContent = (i + 1) + '. ' + v.vraag;
+  $('vantot').innerHTML = '<b>Van:</b> ' + v.van + ' · <b>tot:</b> ' + v.tot;
+  $('antw').value = ''; $('fb').classList.add('verborgen'); $('mod').classList.add('verborgen');
+  $('toonmodel').disabled = true; $('poging').textContent = '';
+}
+
+function taal(tekst, v){
+  const uit = [];
+  const t = tekst.trim();
+  const zinnen = t.split(/[.!?]+/).map(z => z.trim()).filter(z => z.split(' ').length > 1);
+  const woorden = t.split(/\s+/).filter(Boolean).length;
+  if (woorden < 12) uit.push('Je uitleg is heel kort. Een goede uitleg is een ketting van 3 à 4 zinnen.');
+  else if (zinnen.length < 3) uit.push('Je schrijft ' + (zinnen.length === 1 ? 'één zin' : 'twee zinnen') + '. Een volledige ketting heeft meestal 3 à 4 korte zinnen: één stap per zin.');
+  if (!/[.!?]\s*$/.test(t)) uit.push('Sluit elke zin af met een punt.');
+  if (t && t[0] !== t[0].toUpperCase()) uit.push('Begin je zin met een hoofdletter.');
+  zinnen.forEach(z => { const n = z.split(/\s+/).length; if (n > 25) uit.push('Deze zin is lang (' + n + ' woorden): <i>"' + z.slice(0, 60) + '…"</i> Knip hem in twee.'); });
+  const nv = (norm(t).match(VERBIND) || []).length;
+  if (nv === 0) uit.push('Gebruik verbindingswoorden tussen je stappen: <b>daardoor</b>, <b>dus</b>, <b>omdat</b>, <b>waardoor</b>. Zo zie je de ketting.');
+  const n = norm(t);
+  if (/warmte/.test(n) && !/thermisch/.test(n)) uit.push('In de cursus heet het vakwoord <b>thermische energie</b>. Gebruik dat woord (warmte mag erbij).');
+  if (v.kracht && /\bkracht(en)?\b/.test(n.replace(/(zwaarte|wrijvings|veer|rem)kracht/g, ''))) uit.push('Je schrijft "kracht". Bedoel je <b>energie</b>? Een kracht (in N) is iets anders dan energie (in J).');
+  if (/\benergie\b/.test(n) && !/(gravitatione|kinetisch|thermisch|elektrisch|stralings|potenti|bewegings|zwaarte|nuttig|toegevoerd)/.test(n)) uit.push('Zeg telkens <b>welke</b> energie je bedoelt: gravitationele, kinetische, thermische, elektrische …');
+  return {uit, nv};
+}
+
+function nakijken(){
+  const tekst = $('antw').value;
+  if (tekst.trim().length < 3) { $('antw').focus(); return; }
+  const v = VRAGEN[huidig], n = norm(tekst);
+  pogingen++;
+  const res = v.schakels.map(s => s.moet.every(r => r.test(n)));
+  const aantal = res.filter(Boolean).length;
+  const fouten = v.fouten.filter(f => f.re.test(n) && !(f.maarNiet && f.maarNiet.test(n)));
+  const tl = taal(tekst, v);
+  let h = '<h2>Feedback</h2>';
+  h += '<p><b>Je ketting: ' + aantal + ' van de ' + v.schakels.length + ' stappen.</b> ' +
+       (aantal === v.schakels.length ? 'Alle stappen staan erin. Kijk nu of je zinnen goed op elkaar volgen.' :
+        'Vul de stappen aan die nog ontbreken. De vraag erbij helpt je op weg.') + '</p>';
+  h += '<ul class="schakels">' + v.schakels.map((s, k) => res[k]
+      ? '<li class="ja"><span class="teken">✓</span><span>' + s.naam + '</span></li>'
+      : '<li class="nee"><span class="teken">?</span><span><span class="tip">' + s.tip + '</span></span></li>').join('') + '</ul>';
+  fouten.forEach(f => { h += '<div class="letop"><b>Let op.</b> ' + f.fb + '</div>'; });
+  h += '<h3>Taal</h3>';
+  h += tl.uit.length ? '<ul class="taal">' + tl.uit.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+                     : '<p>Je schrijft in volledige zinnen, met verbindingswoorden en vakwoorden. Goed zo.</p>';
+  h += '<p class="steun">Verbeter je uitleg hierboven en klik opnieuw op <b>Kijk mijn uitleg na</b>. Vergelijk daarna met het modelantwoord.</p>';
+  $('fb').innerHTML = h; $('fb').classList.remove('verborgen');
+  $('toonmodel').disabled = false;
+  $('poging').textContent = pogingen > 1 ? 'Poging ' + pogingen : '';
+}
+
+function model(){
+  const v = VRAGEN[huidig];
+  const k = ['<li class="van"><b>Van:</b> ' + v.van + '</li>'].concat(v.ketting.map(x => '<li>' + x + '</li>'), ['<li class="tot"><b>Tot:</b> ' + v.tot + '</li>']);
+  $('mod').innerHTML = '<h2>Modelantwoord</h2><div class="model"><b>De ketting</b><ol class="ketting">' + k.join('') + '</ol>' +
+    '<b>In zinnen</b><p style="margin:.3em 0 0">' + v.model + '</p></div>' +
+    '<h3>Zelfcheck</h3><p style="margin:.2em 0">Leg je uitleg naast het modelantwoord. Staat elke stap erin, in de juiste volgorde? Welke stap ontbrak bij jou?</p>' +
+    '<div class="zelf" role="group" aria-label="Hoe ging het?"><button aria-pressed="false">Juist</button><button aria-pressed="false">Bijna</button><button aria-pressed="false">Nog niet</button></div>';
+  $('mod').classList.remove('verborgen');
+  $('mod').querySelectorAll('.zelf button').forEach(b => b.onclick = () => $('mod').querySelectorAll('.zelf button').forEach(c => c.setAttribute('aria-pressed', c === b)));
+  $('mod').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+$('vragen').innerHTML = VRAGEN.map((v, i) => '<button aria-pressed="false">' + (i + 1) + '. ' + v.titel + '</button>').join('');
+document.querySelectorAll('#vragen button').forEach((b, i) => b.onclick = () => kies(i));
+$('na').onclick = nakijken; $('toonmodel').onclick = model;
+kies(0);
+</script>
+</body>
+</html>
