@@ -20,13 +20,15 @@ def oef_html(pag, nr, o):
     sleutel = f'opl_wf{nr.lower()}'
     if o[0] == 'W':
         _, items, besluit, vraag = o
-        t = vraag + '<ol class="deelvragen" type="a">' + ''.join(f'<li>{u}{LIJN}</li>' for u, _, _ in items) + '</ol>'
+        t = (vraag + '<ol class="deelvragen" type="a">' + ''.join(f'<li>{u}</li>' for u, _, _ in items) + '</ol>'
+             + ''.join(LIJN.replace('">', f'">{chr(97 + i)} ', 1) for i in range(len(items))))
         st = ''.join(f'<li><span class="stap">{chr(97 + i)}</span> <b>{"Waar" if w else "Niet waar"}.</b> {x}</li>' for i, (_, w, x) in enumerate(items))
         titel = 'Waar of niet waar? Leg uit.'
     else:
         _, situatie, naam, zinnen, fout, waarom, juist, besluit = o
         t = (f'{situatie} {naam} legt uit:<ol class="deelvragen" type="1">' + ''.join(f'<li>{z}</li>' for z in zinnen) + '</ol>'
-             '<p>Eén zin klopt niet. a) Welke zin? b) Leg uit waarom die zin niet klopt. c) Schrijf de zin juist.</p>' + LIJN + LIJN)
+             '<p>Eén zin klopt niet. a) Welke zin? b) Leg uit waarom die zin niet klopt. c) Schrijf de zin juist.</p>'
+             + LIJN.replace('">', '">a) Zin ', 1).replace('.' * 60, '', 1) + LIJN.replace('">', '">b) ', 1) + LIJN.replace('">', '">c) ', 1))
         st = (f'<li><span class="stap">a</span> Zin {fout + 1}: "{zinnen[fout]}"</li>'
               f'<li><span class="stap">b</span> {waarom}</li><li><span class="stap">c</span> {juist}</li>')
         titel = 'Wat klopt niet in de verklaring?'
