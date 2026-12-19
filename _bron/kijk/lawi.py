@@ -32,7 +32,7 @@ LAWI = {
 LABEL = ('<span class="enkel5wet" style="display:inline-block;font-size:.72em;font-weight:700;color:#475569;border:1px solid #94a3b8;'
          'border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle">alleen 5Wet</span>')
 CSS = ('<style id="lawi-css">li[data-enkel5wet]::after{content:"alleen 5Wet";display:inline-block;font-size:.72em;font-weight:700;color:#475569;'
-       'border:1px solid #94a3b8;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle}'
+       'border:1px solid #94a3b8;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}'
        '.lawi{border-left:3px solid #94a3b8;padding:.2rem 0 .2rem .7rem;margin:.8rem 0}</style>')
 
 
