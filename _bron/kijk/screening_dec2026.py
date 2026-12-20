@@ -213,3 +213,107 @@ if __name__ == '__main__':
     f = pagina('klieren'); s = f.read_text(encoding='utf-8')
     s = s.replace('ethyleen', 'etheen').replace('<b>etheen</b> af (ook <b>etheen</b> genoemd)', '<b>etheen</b> af (ook <b>ethyleen</b> genoemd)').replace('Ethyleen', 'Etheen')
     f.write_text(s, encoding='utf-8')
+
+# ---------------- review fysica 3NW (december 2026) ----------------
+P3 = [
+# H1 krachtmoment: r is de krachtarm; bij een schuine kracht op afstand l: r = l · sin α
+('krachtmoment', '<p>M = F · r&emsp;(F loodrecht op de hefboom)&emsp;&emsp;M = F · r · sin α&emsp;(F onder een hoek α)</p>',
+ '<p>M = F · r&emsp;(r = de krachtarm)</p><p>Staat de kracht loodrecht op de hefboom, dan is r de afstand van het draaipunt tot het aangrijpingspunt. Staat de kracht onder een hoek α met de hefboom, op een afstand l van het draaipunt, dan is de krachtarm r = l · sin α, dus <b>M = F · l · sin α</b>.</p>'),
+('krachtmoment', 'Krachtmoment</b> M = F · r (of F · r · sin α), in N · m.', 'Krachtmoment</b> M = F · r, in N · m. Schuine kracht op afstand l: r = l · sin α, dus M = F · l · sin α.'),
+('krachtmoment', 'F · r · sin α', 'F · l · sin α'),
+('krachtmoment', 'Een voorwerp draait niet (het is in evenwicht) als', 'Een voorwerp in rust begint niet te draaien (het is in evenwicht) als'),
+('krachtmoment', 'Kind A weegt 2 keer zoveel als kind B.', 'Kind A heeft een 2 keer zo grote massa als kind B.'),
+('krachtmoment', 'linksom of rechtsom', 'in wijzerzin of tegen wijzerzin'),
+('krachtmoment', 'momenten linksom en rechtsom', 'momenten in wijzerzin en tegen wijzerzin'),
+('krachtmoment', '(linksom)', '(tegen wijzerzin)'),
+('krachtmoment', '(rechtsom)', '(in wijzerzin)'),
+('krachtmoment', 'Het moment linksom is groter', 'Het moment tegen wijzerzin is groter'),
+# M1 veerkracht: schaal 1 cm ≙ 1,0 N
+('zwaartekracht-wrijving-veer', '= 3,0 N → 3,0 N : 0,5 N = <b>3 cm</b>', '= 3,0 N → 3,0 N : 1,0 N = 3 → <b>3,0 cm</b>'),
+('zwaartekracht-wrijving-veer krachten-3aso', 'k = 25 N/m · g ≈ 10 N/kg', 'k = 25 N/m;&emsp;g ≈ 10 N/kg'),
+# M3 wrijving bij constante snelheid
+('zwaartekracht-wrijving-veer', 'Rijd je even snel rechtdoor, dan heb je bijna geen wrijving nodig: alleen de rolweerstand werkt.',
+ 'Rijd je even snel rechtdoor, dan moet de band maar een kleine kracht leveren: net genoeg om de luchtweerstand en de rolweerstand op te heffen. Dat is meestal ver onder F<sub>w,s,max</sub>.'),
+# L9 definitie wrijving
+('zwaartekracht-wrijving-veer', 'de kracht die de beweging van een voorwerp tegenwerkt.', 'de kracht die het schuiven (of het begin van het schuiven) van twee oppervlakken over elkaar tegenwerkt.'),
+# L3 hoofdstukverwijzing
+('zwaartekracht-wrijving-veer', '>Hoofdstuk 3 · Zwaartekracht, massa en gewicht<', '>Hoofdstuk 4 · Zwaartekracht, massa en gewicht<'),
+# L8 BC en g
+('zwaartekracht-wrijving-veer krachten-3aso', '55 kg · 9,81 N/kg = <b>540 N</b>', '55 kg · 9,81 N/kg = 539,55 N ≈ <b>5,4 · 10² N</b>'),
+('zwaartekracht-wrijving-veer', '200 N &lt; 236 N: de kast blijft staan. Hij moet harder duwen dan 236 N.', '200 N &lt; 2,4 · 10² N: de kast blijft staan. Hij moet harder duwen dan 2,4 · 10² N.'),
+('zwaartekracht-wrijving-veer', '200 N < 236 N: de kast blijft staan. Hij moet harder duwen dan 236 N.', '200 N < 2,4 · 10² N: de kast blijft staan. Hij moet harder duwen dan 2,4 · 10² N.'),
+('zwaartekracht-wrijving-veer', 'Je laptop (2,0 kg) ligt op je knieën.', 'Je laptop (2,0 kg) ligt op je knieën (g ≈ 10 N/kg).'),
+('zwaartekracht-wrijving-veer krachten-3aso', 'Bij een getal als 1200 weet je het niet.', 'Bij een getal als 1200 weet je het niet. Bij een meting tellen de nullen wel mee tot de kleinste stap van het toestel: 250 g op een keukenweegschaal (stap 1 g) heeft 3 BC.'),
+# T2 ABS, T3 proef
+('zwaartekracht-wrijving-veer', 'Waarom remt een auto met ABS korter?', 'Waarom kan je met ABS blijven sturen, en waarom is de remweg op asfalt meestal korter?'),
+('zwaartekracht-wrijving-veer', 'net voor de fiets schuift: dat is F<sub>w,s,max</sub>.', 'net voor de fiets schuift: dat is ongeveer F<sub>w,s,max</sub> van de achterband (genoeg om ondergronden te vergelijken).'),
+# L7 gewicht als voorwerp
+('zwaartekracht-wrijving-veer', 'Je hangt hetzelfde gewicht aan een veer', 'Je hangt hetzelfde blokje aan een veer'),
+('zwaartekracht-wrijving-veer', 'Twee veren krijgen hetzelfde gewicht.', 'Aan twee veren hangt hetzelfde blokje.'),
+# M2 schijnbare verhoging: geen oogpunt O
+('lichtbreking', 'Twee lichtstralen vertrekken uit punt V. Je oog is in punt O. Teken het oog in O, de normalen, de gebroken stralen naar het oog, de verlengden en het schijnbare punt V\'.',
+ 'Twee lichtstralen vertrekken uit punt V. Ze breken aan het wateroppervlak en vallen in je oog, dat van boven kijkt. Teken de normalen, de gebroken stralen (van de normaal weg), de verlengden en het schijnbare punt V\'.'),
+# L7 symbolen en woorden
+('weerkaatsing', 'ook al geldt i = r?', 'ook al geldt Î = R̂?'),
+('lichtbreking', 'Als i groter is dan g, …', 'Als Î groter is dan Ĝ, …'),
+('lichtbreking', '<li>ze breekt van de normaal af</li>', '<li>ze breekt van de normaal weg</li>'),
+('lichtbreking', 'de stralen breken aan het wateroppervlak van de normaal af, en je ogen verlengen ze rechtdoor',
+ 'de stralen breken aan het wateroppervlak van de normaal weg, en je hersenen volgen het licht in een rechte lijn terug'),
+# T1 fata morgana
+('lichtbreking', 'Licht van de lucht wordt vlak boven de weg totaal weerkaatst naar je oog.', 'Licht van de lucht buigt vlak boven de weg zo sterk af dat het terug omhoog gaat, alsof het weerkaatst wordt, naar je oog.'),
+# L6 vijf kenmerken
+('weerkaatsing', 'Welke vier kenmerken heeft het beeld?', 'Welke vijf kenmerken heeft het beeld?'),
+('weerkaatsing', '<span class="stap">2</span> Virtueel, rechtop, even groot, even ver achter de spiegel.', '<span class="stap">2</span> Virtueel, rechtop, even groot, even ver achter de spiegel en spiegelbeeldig.'),
+('weerkaatsing', 'vier kenmerken.</span> <span class="antw">→ virtueel, rechtop, even groot, even ver</span>', 'vijf kenmerken.</span> <span class="antw">→ virtueel, rechtop, even groot, even ver, spiegelbeeldig</span>'),
+# L5 voorkennis en Test jezelf in H2 krachten
+('krachten-beweging', '<li>Waar begint een krachtpijl?<details class="kijk-antw"><summary>Antwoord</summary><p>In het aangrijpingspunt, op het voorwerp waarop de kracht werkt.</p></details></li>',
+ '<li>Zet 2,4 km om naar meter.<details class="kijk-antw"><summary>Antwoord</summary><p>k = 10³, dus 2,4 km = 2,4 · 10³ m.</p></details></li>'),
+('krachten-beweging', '<li>Geef de vier kenmerken van een vector.<details class="kijk-antw"><summary>Antwoord</summary><p>Aangrijpingspunt, richting, zin en grootte.</p></details></li>',
+ '<li>Hoeveel beduidende cijfers heeft 0,0450 m?<details class="kijk-antw"><summary>Antwoord</summary><p>3: de nullen vooraan tellen niet, de laatste 0 wel.</p></details></li>'),
+('krachten-beweging', '2. Wat is het verschil tussen een elastische en een plastische vervorming?', '2. Geef een voorbeeld van een statisch en van een dynamisch effect van een kracht.'),
+('krachten-beweging', '<span class="stap">2</span> Elastisch: het voorwerp krijgt zijn vorm terug. Plastisch: de vervorming blijft.',
+ '<span class="stap">2</span> Statisch: je drukt een spons in (het voorwerp vervormt). Dynamisch: je schopt een bal weg (de bewegingstoestand verandert).'),
+# L10/L4/T4 snelheid 3NW
+('snelheid', '<span class="nr">1</span>Puntmassa en baan', '<span class="nr">1.1</span>Puntmassa en baan'),
+('snelheid', '<span class="nr">1</span>Positie, tijdstip, verplaatsing en tijdsverloop', '<span class="nr">1.2</span>Positie, tijdstip, verplaatsing en tijdsverloop'),
+('snelheid', '<span class="nr">2.2</span>De x(t)- en v(t)-grafiek van een ERB', '<span class="nr">2.3</span>De x(t)- en v(t)-grafiek van een ERB'),
+('snelheid', '<span class="nr">2.2</span>Bewegingstoestanden en de oppervlakte onder v(t)', '<span class="nr">2.4</span>Bewegingstoestanden en de oppervlakte onder v(t)'),
+('snelheid', 'Hoe snel de tram in elk stuk reed, bereken je in 2.2.', 'Hoe snel de tram in elk stuk reed, bereken je in 2.3.'),
+('snelheid', '<b>Kijk terug naar de figuur.</b> Hoe zie je in x(t)', '<b>Kijk terug naar de x(t)-grafieken.</b> Hoe zie je in x(t)'),
+('snelheid', '<b>Bewegingstoestanden</b>: x(t) steeds steiler = versnellen,', '<b>Bewegingstoestanden</b> (bij beweging vooruit): x(t) steeds steiler = versnellen,'),
+]
+
+ZIN = {   # "Van pijlen naar zinnen": een voorbeeld uit het eigen vak in plaats van druk
+ 'zien-door-licht': ('voorwerp houdt licht tegen → schaduw', '"<b>Doordat</b> het voorwerp het licht tegenhoudt, ontstaat er een schaduw." of "Het voorwerp houdt het licht tegen. <b>Daardoor</b> ontstaat er een schaduw."'),
+ 'krachten-beweging': ('F<sub>r</sub> tegen v in → trager', '"<b>Doordat</b> de resulterende kracht tegen de snelheid in wijst, gaat de fiets trager." of "De resulterende kracht wijst tegen de snelheid in. <b>Daardoor</b> gaat de fiets trager."'),
+ 'krachten-3aso': ('F<sub>r</sub> tegen v in → trager', '"<b>Doordat</b> de resulterende kracht tegen de snelheid in wijst, gaat de fiets trager." of "De resulterende kracht wijst tegen de snelheid in. <b>Daardoor</b> gaat de fiets trager."'),
+ 'ladingen': ('elektronen erbij → negatief geladen', '"<b>Doordat</b> de ballon elektronen krijgt, wordt hij negatief geladen." of "De ballon krijgt elektronen. <b>Daardoor</b> wordt hij negatief geladen."'),
+ 'waterhuishouding-planten': ('veel water verliezen → huidmondjes dicht', '"<b>Doordat</b> de plant veel water verliest, gaan de huidmondjes dicht." of "De plant verliest veel water. <b>Daardoor</b> gaan de huidmondjes dicht."'),
+ 'zenuwstelsel': ('impuls in het eindknopje → neurotransmitter vrij', '"<b>Doordat</b> de impuls in het eindknopje aankomt, komt er neurotransmitter vrij." of "De impuls komt in het eindknopje aan. <b>Daardoor</b> komt er neurotransmitter vrij."'),
+ 'chemie-wetenschap': ('nieuwe stof → chemisch verschijnsel', '"<b>Omdat</b> er een nieuwe stof ontstaat, is het een chemisch verschijnsel." of "Er ontstaat een nieuwe stof. <b>Daarom</b> is het een chemisch verschijnsel."'),
+}
+ZIN_OUD = ('<i>vaker botsen → grotere druk</i>',
+           '"<b>Doordat</b> de deeltjes vaker botsen, wordt de druk groter." of "De deeltjes botsen vaker. <b>Daardoor</b> wordt de druk groter."')
+
+if __name__ == '__main__':
+    for pags, oud, nieuw in P3:
+        for naam in pags.split():
+            f = pagina(naam); s = f.read_text(encoding='utf-8')
+            if oud in s and (nieuw not in s or oud not in nieuw):
+                f.write_text(s.replace(oud, nieuw), encoding='utf-8')
+            elif oud not in s and nieuw not in s:
+                print('NIET GEVONDEN', naam, oud[:60])
+    for naam, (pijl, zin) in ZIN.items():
+        f = pagina(naam); s = f.read_text(encoding='utf-8')
+        s = s.replace(ZIN_OUD[0], f'<i>{pijl}</i>').replace(ZIN_OUD[1], zin)
+        f.write_text(s, encoding='utf-8')
+    # delen per hoofdstuk nummeren (Thema 2 van 3NW): hoofdstuk.deel, zoals het leerstofoverzicht
+    NR = {'zwaartekracht-wrijving-veer': {'1': '1.1', '2': '4.1', '3': '4.2', '4': '4.3', '5': '4.4', '6': '5.1', '7': '5.2', '8': '6.1'},
+          'krachten-beweging': {'1': '2.1', '2': '2.2', '3': '2.3', '4': '2.4', '5': '3.1', '6': '3.2'},
+          'krachtmoment': {'1': '7.1', '2': '7.2', '3': '7.3'}}
+    import re
+    for naam, kaart in NR.items():
+        f = pagina(naam); s = f.read_text(encoding='utf-8')
+        s = re.sub(r'(<h2[^>]*><span class="nr">)(\d)(</span>)', lambda m: m.group(1) + kaart.get(m.group(2), m.group(2)) + m.group(3), s)
+        s = re.sub(r'Het antwoord valt in deel (\d) ', lambda m: f'Het antwoord valt in deel {kaart.get(m.group(1), m.group(1))} ', s)
+        f.write_text(s, encoding='utf-8')

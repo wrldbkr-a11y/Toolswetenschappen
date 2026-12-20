@@ -36,7 +36,8 @@ FORM = {
     ('Thema 2 · H5 Wrijvingskracht', [('Maximale statische wrijvingskracht', f'F{s("w,s,max")} = μ{s("s")} · F{s("N")}', 'N')]),
     ('Thema 2 · H6 Veerkracht', [('Veerkracht (wet van Hooke)', f'F{s("v")} = k · Δl', 'N (k in N/m, Δl in m)')]),
     ('Thema 2 · H7 Krachtmoment', [
-        ('Krachtmoment', 'M = F · r', 'N · m'),
+        ('Krachtmoment', 'M = F · r (r = krachtarm)', 'N · m'),
+        ('Schuine kracht op afstand l', 'M = F · l · sin α', 'N · m'),
         ('Momentenbalans', f'M{s("tegen wijzerzin")} = M{s("wijzerzin")}', '')]),
     ('Thema 4 · H1 Basisbegrippen van een beweging', SNEL[:2]),
     ('Thema 4 · H2 Snelheid', SNEL[2:]),
