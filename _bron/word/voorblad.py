@@ -87,6 +87,25 @@ def veld():  # veldlijnen van een positieve en een negatieve lading (berekend)
             if 230 < by < 1560:
                 g = math.atan2(by - ay, bx - ax)
                 s += f'<path d="M{bx - 20 * math.cos(g - .45):.1f},{by - 20 * math.sin(g - .45):.1f} L{bx:.1f},{by:.1f} L{bx - 20 * math.cos(g + .45):.1f},{by - 20 * math.sin(g + .45):.1f}" {LIJN} stroke-width="3" opacity=".9"/>'
+    # lijnen die in de negatieve lading eindigen maar niet uit de positieve komen (rechts van −): terug volgen
+    for k in range(n):
+        a = 2 * math.pi * (k + .5) / n
+        x, y = 800 + 22 * math.cos(a), 930 + 22 * math.sin(a)
+        pts = [(x, y)]; naar_plus = False
+        for _ in range(3000):
+            ex, ey = E(x, y); e = math.hypot(ex, ey)
+            x -= 3 * ex / e; y -= 3 * ey / e
+            if math.hypot(x - 440, y - 930) < 22: naar_plus = True; break
+            if not (70 < x < 1170 and 470 < y < 1480): break
+            pts.append((x, y))
+        if naar_plus or len(pts) < 10: continue
+        d = 'M' + ' L'.join(f'{px:.1f},{py:.1f}' for px, py in pts[::3])
+        s += f'<path d="{d}" {LIJN} stroke-width="3" opacity=".75"/>'
+        if len(pts) > 40:
+            i = len(pts) // 2; (ax, ay), (bx, by) = pts[i], pts[i - 4]   # zin van E: naar de negatieve lading toe
+            if 230 < by < 1560:
+                g = math.atan2(by - ay, bx - ax)
+                s += f'<path d="M{bx - 20 * math.cos(g - .45):.1f},{by - 20 * math.sin(g - .45):.1f} L{bx:.1f},{by:.1f} L{bx - 20 * math.cos(g + .45):.1f},{by - 20 * math.sin(g + .45):.1f}" {LIJN} stroke-width="3" opacity=".9"/>'
     for qx, qy, s_ in q:
         s += f'<circle cx="{qx}" cy="{qy}" r="44" fill="#fff"/><text x="{qx}" y="{qy + 20}" font-size="60" font-weight="700" text-anchor="middle" fill="#1F4E80">{"+" if s_ > 0 else "−"}</text>'
     return s
