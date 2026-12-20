@@ -167,7 +167,7 @@ T = {
                  'Vier situaties. Bereken niets: redeneer met "hoeveel keer".' + VAST,
                  ['De afstand tussen twee ladingen wordt 3 keer zo groot. Hoeveel keer kleiner wordt de coulombkracht?',
                   'Twee gewreven ballonnen hangen eerst 10 cm uit elkaar, daarna 5 cm. Hoe verandert de kracht waarmee ze elkaar afstoten?',
-                  'Een stofdeeltje zweeft eerst 2 mm van een geladen scherm, daarna 6 mm. Het scherm houdt dezelfde lading. Hoeveel keer zwakker trekt het scherm het stofdeeltje nu aan?',
+                  'Twee kleine geladen bolletjes liggen eerst 2 mm uit elkaar, daarna 6 mm. De ladingen blijven gelijk. Hoeveel keer zwakker trekken ze elkaar nu aan?',
                   'Eén lading wordt 4 keer zo groot. Tegelijk wordt de afstand 2 keer zo groot. Hoe verandert de coulombkracht?'],
                  [('a', 'F = k · Q₁ · Q₂ / r²: de afstand staat in het kwadraat in de noemer → 3² = 9 keer kleiner.'),
                   ('b', 'De afstand halveert → de kracht wordt 2² = 4 keer groter.'),

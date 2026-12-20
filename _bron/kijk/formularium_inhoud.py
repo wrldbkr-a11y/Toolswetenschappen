@@ -90,11 +90,14 @@ FORM = {
     ('Thema 1 · H2 Krachten tussen ladingen', [('Wet van Coulomb', 'F = ' + fr(f'k · |Q{s("1")}| · |Q{s("2")}|', 'r²'), 'N (k = 8,99 · 10⁹ N · m²/C²)')]),
     ('Thema 1 · H3 Elektrisch veld', [
         ('Elektrische veldsterkte', 'E = ' + fr('F', f'Q{s("p")}'), 'N/C'),
-        ('Veld van een puntlading', 'E = ' + fr(f'k · |Q{s("b")}|', 'r²'), 'N/C')]),
+        ('Veld van een puntlading', 'E = ' + fr(f'k · |Q{s("b")}|', 'r²'), 'N/C'),
+        ('Kracht in een elektrisch veld', 'F = |Q| · E', 'N')]),
     ('Thema 1 · H4 Potentiaal', [
         ('Potentiële elektrische energie (homogeen veld)', f'E{s("pot,E")} = Q · E · d', 'J'),
         ('Potentiaal', 'V = ' + fr(f'E{s("pot")}', 'Q'), 'V'),
         ('Spanning', f'U{s("AB")} = V{s("A")} − V{s("B")}', 'V'),
+        ('Homogeen veld tussen twee platen', 'E = ' + fr('U', 'd'), 'V/m = N/C'),
+        ('Arbeid van het veld', f'W{s("veld")} = −ΔE{s("pot")}', 'J'),
         ('Energie van een versnelde lading', f'ΔE{s("kin")} = Q · U', 'J (1 eV = 1,602 · 10⁻¹⁹ J)')]),
     ('Thema 2 · H3 Gemengde schakelingen', [
         ('Wet van Ohm', 'U = R · I', 'V'),
@@ -102,10 +105,11 @@ FORM = {
         ('Parallel', fr('1', f'R{s("s")}') + ' = ' + fr('1', f'R{s("1")}') + ' + ' + fr('1', f'R{s("2")}'), 'Ω')]),
     ('Thema 3 · H1 Magnetische verschijnselen', [
         ('Rechte geleider', 'B = ' + fr(f'μ{s("0")} · I', '2π · r'), 'T'),
-        ('Spoel', 'B = ' + fr(f'μ{s("0")} · μ{s("r")} · N · I', 'l'), 'T (μ₀ = 4π · 10⁻⁷ T · m/A)')]),
+        ('Spoel', 'B = ' + fr(f'μ{s("0")} · μ{s("r")} · N · I', 'l'), 'T (μ₀ = 4π · 10⁻⁷ T · m/A ≈ 1,257 · 10⁻⁶ T · m/A)')]),
     ('Thema 3 · H2 Kracht op een elektrische stroom', [
         ('Lorentzkracht op een geleider', f'F{s("L")} = B · I · l · sin α', 'N'),
-        ('Lorentzkracht op een lading', f'F{s("L")} = Q · v · B · sin α', 'N')]),
+        ('Lorentzkracht op een lading', f'F{s("L")} = Q · v · B · sin α', 'N'),
+        ('Straal van de cirkelbaan (v ⊥ B)', 'r = ' + fr('m · v', '|Q| · B'), 'm')]),
     ('Thema 3 · H3 Elektromagnetische inductie', [
         ('Magnetische flux (alleen 5Wet)', 'Φ = B · A · cos α', 'Wb'),
         ('Wet van Faraday (alleen 5Wet)', f'U{s("ind")} = −' + fr('N · ΔΦ', 'Δt'), 'V'),
@@ -114,15 +118,21 @@ FORM = {
     ('Thema 4 · H1 Het atoommodel', [
         ('Massagetal', 'A = Z + N', ''),
         ('Energie van een foton (alleen 5Wet)', 'E = h · f', 'J (h = 6,63 · 10⁻³⁴ J · s)'),
-        ('Foto-elektrisch effect (alleen 5Wet)', f'E{s("kin")} = h · f − W{s("u")}', 'J')]),
+        ('Foto-elektrisch effect (alleen 5Wet)', f'E{s("kin")} = h · f − W{s("u")}', 'J'),
+        ('Foton en golflengte (alleen 5Wet)', 'E = ' + fr('h · c', 'λ'), 'J (c = 3,00 · 10⁸ m/s)'),
+        ('Foton bij een sprong (alleen 5Wet)', f'E{s("foton")} = E{s("hoog")} − E{s("laag")}', 'J of eV'),
+        ('Golflengte van De Broglie (alleen 5Wet)', 'λ = ' + fr('h', 'm · v'), 'm'),
+        ('Atomaire massa-eenheid', '1 u = 1,660539 · 10⁻²⁷ kg', '')]),
     ('Thema 4 · H2 Verval van kernen', [
         ('Massadefect', f'Δm = Z · m{s("p")} + N · m{s("n")} − m{s("kern")}', 'u of kg'),
+        ('Rustenergie', f'E{s("0")} = m · c²', 'J'),
         ('Bindingsenergie', f'E{s("b")} = Δm · c²', 'J (1 u · c² = 931,5 MeV)'),
-        ('Halveringstijd', f'N = N{s("0")} · (½)<sup>n</sup>, n = aantal halveringstijden', '')]),
+        ('Halveringstijd', f'N = N{s("0")} · (½)<sup>n</sup>, n = ' + fr('t', f'T{s("½")}'), ''),
+        ('Activiteit', f'A = A{s("0")} · (½)<sup>n</sup>', 'Bq')]),
     ('Thema 4 · H3 Radioactiviteit in de maatschappij', [
         ('Geabsorbeerde dosis', 'D = ' + fr('E', 'm'), 'Gy'),
         ('Equivalente dosis', f'H = w{s("R")} · D', 'Sv'),
-        ('Effectieve dosis', f'E = w{s("T")} · H', 'Sv')]),
+        ('Effectieve dosis (E is hier geen veldsterkte)', f'E = w{s("T")} · H', 'Sv')]),
 ],
 }
 

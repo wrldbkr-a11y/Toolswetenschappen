@@ -225,7 +225,7 @@ d11 = f'''<h3>1.1.1 De elementaire lading</h3>
 <p>Wrijf je twee verschillende stoffen over elkaar, dan gaan er elektronen over van de ene stof naar de andere. De <b>tribo-elektrische reeks</b> rangschikt stoffen volgens hoe gemakkelijk ze elektronen afgeven (figuur 1.3).</p>
 {figuur(fig_tribo(), 'Tribo-elektrische reeks. Bij wrijven wordt de stof die hoger staat positief, de stof die lager staat negatief.')}
 {defi('Tribo-elektrische reeks', '<p>Bij het wrijven van twee stoffen <b>verliest</b> de stof die <b>hoger</b> in de reeks staat elektronen en wordt <b>positief</b>. De stof die <b>lager</b> staat, <b>krijgt</b> elektronen en wordt <b>negatief</b>.</p>')}
-<p>Er ontstaat geen nieuwe lading: elektronen verhuizen alleen. Beide voorwerpen krijgen daarom een even grote lading met een tegengesteld teken. Hoe verder de stoffen in de reeks uit elkaar staan, hoe meer lading er overgaat.</p>
+<p>Er ontstaat geen nieuwe lading: elektronen verhuizen alleen. Beide voorwerpen krijgen daarom een even grote lading met een tegengesteld teken. Hoe verder de stoffen in de reeks uit elkaar staan, hoe meer lading er meestal overgaat.</p>
 {tool(TOOL + '#l1', 'Tool: elementaire lading')} {tool(TOOL + '#l4', 'Tool: tribo-elektrische reeks')}
 {denk('denk_1', 'Je wrijft een glazen staaf met een zijden doek. Daarna wrijf je een ballon over je haar. Welke voorwerpen worden positief, welke negatief? Trekken de glazen staaf en de ballon elkaar aan of stoten ze af?', [
   ('Glas en zijde', 'Glas staat hoger dan zijde: glas verliest elektronen en wordt positief, zijde wordt negatief.'),

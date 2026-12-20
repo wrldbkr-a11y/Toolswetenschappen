@@ -258,7 +258,7 @@ DOELEN = {
     'met de stroom- en spanningsverdeling U, I en R van elke weerstand in een gemengde schakeling berekenen']},
  'cursus-magnetisme': {'lesdoelen': [
     'de krachtwerking tussen magneetpolen uitleggen',
-    'het verband uitleggen tussen de magnetische veldlijnen en de magnetische veldsterkte',
+    'het verband uitleggen tussen de magnetische veldlijnen en de sterkte van het magnetisch veld (B)',
     'de veldlijnen tekenen bij een permanente magneet en bij het aardmagnetisch veld',
     'het ontstaan van weissgebieden uitleggen met de spin en het verband leggen tussen magnetisme en bewegende lading',
     f'{B("magnetische influentie")} bij ferromagnetische stoffen uitleggen',
@@ -355,7 +355,7 @@ def _uitbr_h3(titel):
 
 WIJZIG = {
  'cursus-stroomkring': [_voor_test('deel3', VERMOGEN)],
- 'cursus-atoommodel': [_uitbr_h2('deel5'), _uitbr_h2('deel6')],
+ # cursus-atoommodel: deel 5 en 6 zijn 'alleen 5Wet' (screening 5Wet, december 2026)
  'cursus-zien-door-licht': [_uitbr_h3('Licht is een vorm van straling')],
 }
 NIEUW_OEF = {

@@ -13,7 +13,7 @@ VB = ('<!--vb-fe56--><p><b>Uitgewerkt voorbeeld · Bindingsenergie per nucleon v
       '<li><b>Losse deeltjes:</b> 26 · 1,007276 u + 30 · 1,008665 u = 26,189176 u + 30,259950 u = 56,449126 u.</li>'
       '<li><b>Massadefect:</b> Δm = 56,449126 u − 55,920662 u = 0,528464 u.</li>'
       '<li><b>Bindingsenergie:</b> E<sub>b</sub> = 0,528464 u · 931,4938 MeV/u = 492,26 MeV. <i>Waarom?</i> 1 u · c² = 931,4938 MeV.</li>'
-      '<li><b>Per nucleon:</b> <span class="fm"><span class="fr"><span>E<sub>b</sub></span><span>A</span></span></span> = 492,26 MeV / 56 = 8,7904 MeV. <i>Waarom delen door A?</i> Zo kan je grote en kleine kernen vergelijken. Ijzer-56 ligt op de top van de grafiek.</li>'
+      '<li><b>Per nucleon:</b> <span class="fm"><span class="fr"><span>E<sub>b</sub></span><span>A</span></span></span> = 492,26 MeV / 56 = 8,7904 MeV. <i>Waarom delen door A?</i> Zo kan je grote en kleine kernen vergelijken. Ijzer-56 ligt bij de top van de grafiek.</li>'
       '<li><b>Afronden:</b> de massa van het atoom ligt op 0,000001 u nauwkeurig; we houden 4 beduidende cijfers: E<sub>b</sub> = 492,3 MeV en 8,790 MeV per nucleon.</li></ol>'
       '<div id="letop-elektronen" style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> '
       'Krijg je de massa van het <b>atoom</b>, trek dan eerst de elektronen af. Vergeet je dat, dan is je massadefect te klein.</div><!--/vb-fe56-->')
@@ -31,7 +31,7 @@ OEF = ('<div class="oef" data-vrij="opl_8" id="oef-binding-u">\n  <div class="ti
        '<li><span class="stap">c</span> U: 92 · 1,007276 u + 143 · 1,008665 u = 236,908487 u, dus Δm = 1,915065 u. He: 4,031882 u − 4,001504 u = 0,030378 u.</li>'
        '<li><span class="stap">d</span> U: 1,915065 u · 931,4938 MeV/u = 1783,9 MeV. He: 0,030378 u · 931,4938 MeV/u = 28,30 MeV.</li>'
        '<li><span class="stap">e</span> U: 1783,9 MeV / 235 = 7,591 MeV. He: 28,30 MeV / 4 = 7,074 MeV.</li>'
-       '<li><span class="stap">f</span> Ijzer-56 heeft de grootste bindingsenergie per nucleon: die kern is het stabielst. Splijt uranium in twee middelzware kernen, '
+       '<li><span class="stap">f</span> Ijzer-56 ligt bij de top van de grafiek: een van de stabielste kernen. Splijt uranium in twee middelzware kernen, '
        'dan stijgt de bindingsenergie per nucleon (dichter bij de top van de grafiek): er verdwijnt massa en er komt energie vrij.</li></ol>'
        '<div class="besluit">U-235: 7,591 MeV per nucleon · He-4: 7,074 MeV per nucleon · Fe-56: 8,790 MeV per nucleon (het stabielst).</div></div>\n</div>')
 

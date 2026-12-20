@@ -225,7 +225,7 @@ L = [
          antwoord='De metalen wanden vormen een gesloten geleider. Binnenin wordt het elektrisch veld (en dus ook het signaal) sterk afgeschermd.'),
     dict(pagina='cursus-potentiaal', deel='deel3', titel='Bliksem',
          vraag='Tussen een onweerswolk en de grond kan een potentiaalverschil van honderd miljoen volt ontstaan. Wat betekent dat voor de lading die overspringt?',
-         erachter='Het potentiaalverschil zegt hoeveel energie elke coulomb lading krijgt of afgeeft: E = Q · U. Bij zo’n enorm potentiaalverschil komt bij elke coulomb heel veel energie vrij: licht, warmte en geluid (de donder).',
+         erachter='Het potentiaalverschil zegt hoeveel energie elke coulomb lading krijgt of afgeeft: E = Q · U (E is hier energie, niet de veldsterkte). Bij zo’n enorm potentiaalverschil komt bij elke coulomb heel veel energie vrij: licht, warmte en geluid (de donder).',
          toets='In een oude beeldbuis-tv versnelt een elektron over een potentiaalverschil van 2000 V. Hoeveel energie krijgt het, in eV en in J?',
          antwoord='E = e · U = 2000 eV. In joule: 2000 · 1,602 · 10⁻¹⁹ J = 3,204 · 10⁻¹⁶ J. Afronden: 3,2 · 10⁻¹⁶ J.'),
     dict(pagina='cursus-schakelingen', deel='deel2', titel='Kerstverlichting',

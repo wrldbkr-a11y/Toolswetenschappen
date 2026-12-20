@@ -56,7 +56,7 @@ WF = {
 
 'schakelingen': [('oefeningen', [
  W([('Als je een extra weerstand in serie schakelt, wordt de stroom uit de bron kleiner.', True, 'De vervangingsweerstand wordt groter, dus I = U/R_s wordt kleiner.'),
-    ('Als je een extra weerstand parallel schakelt, wordt de vervangingsweerstand groter.', False, 'Parallel geeft een extra weg voor de stroom: de vervangingsweerstand wordt kleiner.'),
+    ('Als je een extra weerstand parallel schakelt, wordt de vervangingsweerstand groter.', False, 'Parallel geeft een extra weg voor de stroom: de substitutieweerstand wordt kleiner.'),
     ('In een parallelschakeling is de totale stroom de som van de takstromen.', True, 'I = I₁ + I₂ (wet van behoud van lading).')],
    'Serie: R_s groter. Parallel: R_s kleiner dan de kleinste.'),
  W([('Een zekering springt als je te veel toestellen op één verlengkabel aansluit, omdat de spanning te groot wordt.', False, 'De spanning blijft 230 V. De toestellen staan parallel: de totale stroom wordt te groot.'),
