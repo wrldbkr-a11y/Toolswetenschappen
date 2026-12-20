@@ -31,7 +31,7 @@ W4 = ['<b>Van:</b> wat gebeurt er met de temperatuur of de warmte?',
       'Gevolg: de druk, de temperatuur of de fase verandert.',
       '<b>Tot:</b> wat je moet verklaren.']
 EL4 = ['<b>Van:</b> wat verandert er in de kring: de spanning, de weerstand of het aantal toestellen?',
-       'Welke wet gebruik je? (wet van Ohm, serie of parallel)',
+       'Welke regel of wet gebruik je? (geleider of isolator, wet van Ohm, serie of parallel)',
        'Wat gebeurt er daardoor met de stroomsterkte?',
        'Gevolg: warmte, een lamp die feller brandt, een zekering die springt …',
        '<b>Tot:</b> wat je moet verklaren.']
@@ -63,13 +63,13 @@ KEN = {
       '<b>Tot:</b> de spoorstaaf wordt langer.'],
      'De spoorstaaf wordt warmer, daardoor trillen de deeltjes sneller en duwen ze elkaar verder uit elkaar. Dus wordt de staaf langer.',
      'De deeltjes zelf worden niet groter: ze nemen meer plaats in omdat ze sneller trillen.'),
- 'cursus-lading-stroom': ken('Verklaren in een stroomkring', EL4, 'Waarom brandt een lamp minder fel met een extra weerstand in serie?',
-     'Je plaatst een extra weerstand in serie met een lamp. De lamp brandt minder fel.',
-     ['<b>Van:</b> er komt een extra weerstand in serie bij.', 'In serie tellen de weerstanden op: R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub>.',
-      'Daardoor is de stroomsterkte kleiner. <i>Waarom? I = U / R: U gelijk, R groter.</i>', 'Er gaat minder elektrische energie per seconde naar de lamp.',
-      '<b>Tot:</b> de lamp brandt minder fel.'],
-     'De extra weerstand maakt de totale weerstand groter. Daardoor is de stroom kleiner, dus krijgt de lamp minder energie per seconde en brandt ze minder fel.',
-     'De lamp “verbruikt” de stroom niet: de stroom is overal in de kring even groot.'),
+ 'cursus-lading-stroom': ken('Verklaren in een stroomkring', EL4, 'Waarom brandt de lamp niet meer als je een plastic lat in de kring zet?',
+     'In een gesloten kring brandt een lamp. Je vervangt een stuk koperdraad door een plastic lat. De lamp brandt niet meer.',
+     ['<b>Van:</b> een stuk koperdraad wordt een plastic lat.', 'Plastic is een isolator: er zijn geen vrije elektronen.',
+      'Daardoor kunnen er geen ladingen door de lat bewegen: de stroomsterkte wordt nul. <i>Waarom? Stroom is lading die beweegt.</i>', 'Er gaat geen elektrische energie meer naar de lamp.',
+      '<b>Tot:</b> de lamp brandt niet meer.'],
+     'Plastic is een isolator, dus zijn er geen vrije elektronen. Daardoor kan er geen stroom door de lat, en krijgt de lamp geen energie meer.',
+     'De spanningsbron werkt nog: er is wel spanning, maar geen stroom, omdat de kring onderbroken is door een isolator.'),
  'cursus-ladingen': ken('Verklaren met wat verandert', V5, 'Waarom wordt de kracht tussen twee ladingen 4 keer kleiner?',
      'De afstand tussen twee ladingen wordt 2 keer zo groot. Wat gebeurt er met de kracht?',
      ['<b>Van:</b> de afstand wordt 2 keer zo groot.', 'De wet van Coulomb: F = k · Q<sub>1</sub> · Q<sub>2</sub> / r².',
@@ -187,6 +187,10 @@ OEF = {
 }
 
 
+# het patroon over de stroomkring staat bij de stroom (deel 2.2), niet bij de lading (screening 4NW)
+KEN_DEEL = {'cursus-lading-stroom': 'deel4'}
+
+
 def sectie(s, sid):
     i = s.index(f'id="{sid}"'); i = s.rindex('<section', 0, i); j = s.index('</section>', i)
     return i, j
@@ -198,7 +202,7 @@ for pag, oefhtml in OEF.items():
     if 'id="ketting"' not in s:
         s = s.replace('</head>', '<style id="ketting">' + CSS.split('<style id="ketting">', 1)[1] + '\n</head>', 1)
     if pag in KEN and '<!--ketting2-ken-->' not in s:
-        i, j = sectie(s, 'deel1')
+        i, j = sectie(s, KEN_DEEL.get(pag, 'deel1'))
         k = min(x for x in (s.find('<div class="kijk"', i, j), s.find('<div class="denk', i, j), j) if x > 0)
         s = s[:k] + KEN[pag] + s[k:]
     if '<!--ketting3-oef-->' not in s:

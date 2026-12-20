@@ -33,7 +33,7 @@ C['druk-vast'] = dict(delen=[
    ([('Hoeveel cm in 1 m?', '100')],
     [('250 cm² = … m²?', '0,025 m²', '2,5 m²'), ('Formule voor A?', 'A = F / p')],
     [('Wat doe je eerst met een oppervlakte in cm²?', 'omzetten naar m² (÷ 10 000)')]),
-   'Van cm² naar m² deel je door <b>10 000</b>, niet door 100. Vergeet je dat, dan is je druk 10 000 keer te klein.',
+   'Van cm² naar m² deel je door <b>10 000</b>, niet door 100. Vergeet je om te zetten, dan is je druk 10 000 keer te klein. Deel je door 100, dan is hij 100 keer te klein.',
    steun='Een vraagstuk: gegeven (omzetten naar SI) → gevraagd → formule (omvormen) → oplossing → antwoord met eenheid.'),
  D('Een kleine oppervlakte maakt de druk groot: dat is drukverhogend. Een grote oppervlakte maakt de druk klein: dat is drukverlagend.',
    ('De rugzak', 'Waarom heeft een goede rugzak brede, zachte schouderbanden?',

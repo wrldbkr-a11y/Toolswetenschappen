@@ -478,7 +478,7 @@ C_w = dict(delen=[
         'Eén douche ≈ 47 minuten waterkoker.', 'Bereken eerst de warmte met Q = c · m · ΔT. Gebruik dan het rendement (thema 2) en tot slot P = E / Δt.'),
        ('Uitdaging · Het zeeklimaat', 'In de zomer is het aan zee overdag koeler dan in het binnenland, en ’s nachts minder koud. Leg uit met de specifieke warmtecapaciteit van water en van zand (830 J/(kg · °C)).',
         [('Overdag', 'water heeft een veel grotere c: het warmt trager op dan het land en koelt de lucht.'), ('’s Nachts', 'het water koelt traag af en geeft warmte aan de lucht.')], 'Zee dempt de temperatuurschommelingen.', 'Vergelijk de c-waarden.'),
-       ('Uitdaging · Een onbekend metaal', 'Een metalen blokje van 0,10 kg en 95 °C komt in 0,20 kg water van 20 °C in een geïsoleerd vat. De eindtemperatuur is 23 °C. Bereken c van het metaal. Welk metaal is het?',
+       ('Uitdaging · Een onbekend metaal', 'Een metalen blokje van 0,200 kg en 95,0 °C komt in 0,250 kg water van 20,0 °C in een geïsoleerd vat. De eindtemperatuur is 25,2 °C. Bereken c van het metaal. Welk metaal is het?',
         [('Opgenomen', 'Q<sub>op</sub> = 4186 J/(kg·°C) · 0,20 kg · 3 °C = 2,5 · 10³ J'), ('Afgestaan', 'c · 0,10 kg · 72 °C = 2,5 · 10³ J'), ('c', 'c = 2,5 · 10³ J / 7,2 kg·°C = 347,2 J/(kg·°C), het dichtst bij koper (390)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 347,2 J/(kg·°C) ≈ 3,5 · 10² J/(kg·°C)')],
         'Waarschijnlijk koper.', None)],
  begrip=[('temperatuur', 'maat voor de gemiddelde bewegingsenergie van de deeltjes'), ('thermische energie', 'totale bewegingsenergie van alle deeltjes'), ('warmte Q', 'energie die door een temperatuurverschil overgaat'),
@@ -492,7 +492,7 @@ f_doelen = ['het verschil tussen <b>merkbare warmte</b> en <b>latente warmte</b>
             'de faseovergangen <b>smelten</b>, <b>stollen</b>, <b>verdampen</b>, <b>condenseren</b>, <b>sublimeren</b> en <b>desublimeren</b> benoemen, ook op een grafiek;', 'het <b>smeltpunt</b> herkennen;',
             'de warmte bij een faseovergang berekenen en de <b>warmtebalans</b> met een faseovergang opstellen.']
 f_vk = VKh('Q = c · m · ΔT en de <b>warmtebalans</b> Q<sub>af</sub> = Q<sub>op</sub> (hoofdstuk 1).', 'De <b>aggregatietoestanden</b>: vast, vloeibaar, gas.', 'De <b>cohesiekracht</b> tussen deeltjes (hoofdstuk 1).')
-f1 = f'''{kader('Merkbare en latente warmte', '<ul><li><b>Merkbare warmte</b> doet de <b>temperatuur</b> veranderen: de deeltjes bewegen sneller of trager.</li><li><b>Latente warmte</b> veroorzaakt een <b>faseovergang</b>, zonder dat de temperatuur verandert: de <b>afstand</b> tussen de deeltjes verandert.</li></ul>')}
+f1 = f'''{kader('Merkbare en latente warmte', '<ul><li><b>Merkbare warmte</b> doet de <b>temperatuur</b> veranderen: de deeltjes bewegen sneller of trager.</li><li><b>Latente warmte</b> veroorzaakt een <b>faseovergang</b>, zonder dat de temperatuur verandert: de <b>afstand</b> tussen de deeltjes verandert. De energie wordt opgeslagen als energie tussen de deeltjes (ze trekken elkaar aan): de bewegingsenergie blijft gelijk.</li></ul>')}
 {figuur(f_tq(), 'Je warmt 1 kg ijs van −20 °C gelijkmatig op (niet op schaal). Op de schuine stukken: merkbare warmte. Op de horizontale stukken: latente warmte.')}
 <p>Op het horizontale stuk bij 0 °C smelt het ijs: dat is het <b>smeltpunt</b>. Bij 100 °C kookt het water.</p>
 <h3>Smeltwarmte aflezen uit een grafiek</h3>
@@ -604,7 +604,7 @@ g1 = f'''<p>Een gas bestaat uit deeltjes die tegen de wand botsen. Hoe vaker en 
 g2 = f'''{kader('Algemene gaswet', '<p>Voor een vaste hoeveelheid gas: p<sub>1</sub> · V<sub>1</sub> / T<sub>1</sub> = p<sub>2</sub> · V<sub>2</sub> / T<sub>2</sub></p><p>p, V en T zijn de <b>toestandsgrootheden</b>.</p>')}
 {kader('Ideale gaswet', '<p>p · V = n · R · T&emsp;&emsp;R = 8,31 J/(mol · K)</p><p>p in Pa, V in m³, n (stofhoeveelheid) in mol, T in K.</p><p>Omvormen: p = n · R · T / V&emsp;&emsp;V = n · R · T / p&emsp;&emsp;n = p · V / (R · T)&emsp;&emsp;T = p · V / (n · R)</p>')}
 {kader('Ideaal en reëel gas', '<p>Een <b>ideaal gas</b> is een model: de deeltjes hebben geen eigen volume en trekken elkaar niet aan. Het kan dus nooit condenseren. Een <b>reëel gas</b> condenseert bij lage temperatuur of hoge druk, want dan trekken de deeltjes elkaar wel aan.</p>')}
-<p><b>Normomstandigheden</b>: 0 °C (273 K) en 101 325 Pa. Dan neemt 1 mol gas V = n · R · T / p = 1 · 8,31 · 273 / 101 325 = 0,0224 m³ = <b>22,4 L</b> in: het <b>molair volume</b>.</p>
+<p><b>Normomstandigheden</b>: 0 °C (273 K) en 1013 hPa = 1,013 · 10⁵ Pa. Dan neemt 1 mol gas V = n · R · T / p = 1 · 8,31 · 273 / 101 325 = 0,0224 m³ = <b>22,4 L</b> in: het <b>molair volume</b>.</p>
 {tool('warmte-gassen.html#g4', 'Reken met de ideale gaswet in de tool')}'''
 g_oef = [
  oef_fig('opl_x', 0, 'Tekenen: de kracht van het gas op de zuiger', 'In een cilinder zit gas met een druk van 1,2 · 10⁵ Pa. De zuiger heeft een oppervlakte van 1,0 · 10⁻³ m².<ol class="deelvragen" type="a"><li>Bereken de kracht van het gas op de zuiger.</li><li>Teken die kracht. Schaal: 1 hokje ≙ 20 N. Begin in de stip.</li><li>Teken in de doos hoe de deeltjes zitten als je het volume halveert bij constante temperatuur. Hoe groot wordt de druk?</li></ol>', f_zuiger(False),
@@ -672,7 +672,7 @@ l1 = f'''{kader('Positieve en negatieve lading', '<ul><li>Een voorwerp met een <
 {tool('elektriciteit.html#e1', 'Wrijf de ballon in de tool')}'''
 l2 = f'''{ttabel(['', 'Geleider', 'Isolator'], [['elektronen', '<b>vrije elektronen</b> kunnen door het hele voorwerp bewegen', 'alle elektronen zitten <b>vast</b> in hun atomen of moleculen'],
   ['voorbeelden', 'metalen (koper, aluminium), grafiet', 'plastic, glas, rubber, hout, lucht'], ['link met chemie', '<b>metaalbinding</b>: vrije elektronen', 'atoombinding: elektronen gedeeld tussen twee atomen']])}
-<p>Breng je een negatieve staaf bij een <b>metalen bol</b>, dan duwt ze de vrije elektronen naar de andere kant. De kant bij de staaf wordt positief: de bol wordt aangetrokken. Bij een <b>plastic bol</b> kunnen de elektronen niet weg.</p>
+<p>Breng je een negatieve staaf bij een <b>metalen bol</b>, dan duwt ze de vrije elektronen naar de andere kant. De kant bij de staaf wordt positief: de bol wordt aangetrokken. Bij een <b>plastic bol</b> kunnen de elektronen niet weg. Toch wordt ook een isolator aangetrokken, maar zwakker: in elk atoom of molecule verschuiven de elektronen een klein beetje naar de andere kant. Dat heet <b>polarisatie</b>. De kant bij de staaf wordt een beetje positief. Zo trekt een geladen ballon de muur aan, en een geladen kam papiersnippers.</p>
 {tool('elektriciteit.html#e2', 'Breng een geladen staaf bij een bol in de tool')}'''
 l3 = f'''{kader('Elektrische spanning U', '<p>De <b>energie</b> die een spanningsbron aan elke coulomb lading meegeeft.</p><p>U = E / Q&emsp;&emsp;E = U · Q&emsp;&emsp;Q = E / U</p><p>Eenheid: <b>volt (V)</b>, 1 V = 1 J/C.</p>')}
 <p>Een batterij is een <b>gelijkspanningsbron</b>: ze zet chemische energie om in elektrische energie. Ze heeft een vaste <b>pluspool</b> en <b>minpool</b>, dus de ladingen stromen altijd in dezelfde richting.</p>
@@ -760,7 +760,7 @@ k3 = f'''{ttabel(['Gevaar', 'Oorzaak', 'Beveiliging'], [
   ['<b>kortsluiting</b>', 'de stroom gaat buiten het toestel om: bijna geen weerstand, een heel grote stroom', 'automatische zekering'],
   ['<b>overbelasting</b>', 'te veel toestellen op dezelfde kring: de totale stroom wordt te groot', 'automatische zekering (bv. 16 A)'],
   ['<b>elektrocutie</b>', 'er gaat stroom door je lichaam, bv. via een defect toestel', 'aarding en verliesstroomschakelaar']])}
-{kader('Joule-effect', '<p>Als er stroom door een geleider gaat, wordt die <b>warm</b>: elektrische energie wordt thermische energie.</p><ul><li>Gewenst: waterkoker, broodrooster, verwarming.</li><li>Ongewenst: lampen, computers, elektrische leidingen.</li></ul>')}
+{kader('Joule-effect', '<p>Als er stroom door een geleider gaat, wordt die <b>warm</b>: elektrische energie wordt thermische energie.</p><ul><li>Gewenst: waterkoker, broodrooster, verwarming.</li><li>Ongewenst: ledlampen, computers, elektrische leidingen.</li><li>Een gloeilamp heeft het joule-effect nodig om licht te geven, maar ± 95 % van de energie wordt warmte.</li></ul>')}
 <p>Een <b>automatische zekering</b> onderbreekt de kring als de stroom te groot wordt. De <b>aarding</b> leidt stroom van een metalen behuizing naar de grond. De <b>verliesstroomschakelaar</b> schakelt uit als er stroom "weglekt", bv. door je lichaam.</p>
 {tool('elektriciteit.html#e7', 'Steek toestellen in de stroomkring in de tool')}'''
 k_oef = [

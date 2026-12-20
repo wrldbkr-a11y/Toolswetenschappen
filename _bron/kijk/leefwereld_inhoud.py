@@ -139,7 +139,7 @@ L = [
     dict(pagina='cursus-druk-vloeistoffen', deel='deel1', titel='Pijn in je oren op de bodem',
          vraag='Duik je naar de bodem van het diepe bad (3,5 m), dan voel je druk op je oren. Aan het oppervlak niet. Waarom?',
          erachter='Hoe dieper, hoe meer water er boven je ligt. De hydrostatische druk is recht evenredig met de diepte (p = ρ · g · h): dubbel zo diep is dubbel zo grote druk. Op 3,5 m is de druk van het water groot genoeg om op je trommelvlies te voelen.',
-         toets='Je maakt drie gaatjes boven elkaar in een volle petfles. Uit welk gaatje spuit het water het verst? Leg uit.',
+         toets='Je maakt drie gaatjes boven elkaar in een volle petfles. Uit welk gaatje spuit het water het hardst? Leg uit.',
          antwoord='Uit het onderste gaatje. Daar is de diepte het grootst, dus ook de hydrostatische druk.'),
     dict(pagina='cursus-druk-vloeistoffen', deel='deel2', titel='De rem van een auto',
          vraag='Met een kleine duw van je voet op het rempedaal stop je een auto van een ton. Hoe kan dat?',

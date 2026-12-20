@@ -217,7 +217,7 @@ v_doelen = lesdoelen(
 
 v1 = f'''<p>Duik je naar de bodem van een zwembad, dan voel je de druk op je oren toenemen. Boven je ligt een steeds dikkere laag water. Het gewicht van die laag water oefent een kracht uit op alles eronder. De druk die zo ontstaat, noem je de <b>hydrostatische druk</b>.</p>
 {kader('Definitie', '<p>De <b>hydrostatische druk</b> is de druk in een vloeistof die ontstaat door het gewicht van de vloeistof boven dat punt.</p>')}
-{figuur(fig_vat, 'Een vat met drie gaatjes: uit het onderste gaatje spuit het water het verst.')}
+{figuur(fig_vat, 'Een vat met drie gaatjes, hoog op een sokkel: uit het onderste gaatje spuit het water het hardst.')}
 <h3>Waarvan hangt de hydrostatische druk af?</h3>
 <table class="vb"><tr><td>wel</td><td>de <b>diepte h</b> onder het vloeistofoppervlak · de <b>massadichtheid ρ</b> van de vloeistof · de <b>zwaarteveldsterkte g</b></td></tr>
 <tr><td>niet</td><td>de <b>vorm</b> van het vat · de <b>hoeveelheid</b> vloeistof · de <b>richting</b> waarin je meet (op dezelfde diepte is de druk in alle richtingen even groot)</td></tr></table>

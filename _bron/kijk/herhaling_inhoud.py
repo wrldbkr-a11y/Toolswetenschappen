@@ -193,7 +193,7 @@ GEM = {
    [('a', 'p<sub>h</sub> = ρ · g · h = 1000 kg/m³ · 9,81 N/kg · 5,0 m = 49 050 Pa'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 49 050 Pa ≈ 4,9 · 10⁴ Pa'), ('b', 'dezelfde kracht op een grotere oppervlakte: kleinere druk')], 'p<sub>h</sub> = 4,9 · 10⁴ Pa.'),
   ('Drijven en gas', 'Een strandbal van 0,010 m³ zit helemaal onder water. a) Bereken de archimedeskracht. b) Waarom stijgt de bal als je hem loslaat? c) De bal wordt in de zon warm. Wat gebeurt er met de druk van de lucht erin?',
    [('a', 'F<sub>A</sub> = ρ<sub>vl</sub> · g · V<sub>ond</sub> = 1000 kg/m³ · 9,81 N/kg · 0,010 m³ = 98,1 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 98,1 N ≈ 98 N'), ('b', 'de archimedeskracht is veel groter dan de zwaartekracht op de lichte bal'), ('c', 'de deeltjes bewegen sneller en botsen harder: de druk stijgt')], 'F<sub>A</sub> = 98 N; de bal stijgt.'),
-  ('Pascal en overdruk', 'Een fietspomp met een zuiger van 4,0 cm² duwt met 80 N. a) Bereken de druk in de pomp. b) Is dat overdruk of onderdruk?',
+  ('Pascal en overdruk', 'Je duwt met 80 N op de zuiger van een fietspomp (4,0 cm²). a) Bereken de overdruk die je zo maakt. b) Hoe groot is de totale druk in de pomp?',
    [('a', 'A = 4,0 cm² = 4,0 · 10⁻⁴ m² → p = F / A = 80 N / 4,0 · 10⁻⁴ m² = 2,0 · 10⁵ Pa'), ('b', 'overdruk: groter dan de luchtdruk (1,0 · 10⁵ Pa)')], 'p = 2,0 · 10⁵ Pa, overdruk.')],
  # thema energie (4NW) → energie-behoud
  'energie-behoud': [

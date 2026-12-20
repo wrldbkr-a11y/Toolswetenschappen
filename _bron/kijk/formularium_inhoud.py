@@ -60,7 +60,9 @@ FORM = {
         ('Vermogen', 'P = ' + fr('E', 'Δt'), 'W = J/s')]),
     ('Thema 2 · H3 Behoud van energie en rendement', [
         ('Behoud van energie', f'E{s("begin")} = E{s("eind")}', 'J'),
-        ('Rendement', 'η = ' + fr(f'E{s("nuttig")}', f'E{s("toegevoerd")}') + ' · 100 %', '%')]),
+        ('Behoud van energie met wrijving', f'E{s("begin")} = E{s("eind")} + E{s("therm")}', 'J'),
+        ('Energiedissipatie', f'E{s("dissipatie")} = E{s("toegevoerd")} − E{s("nuttig")}', 'J'),
+        ('Rendement', 'η = ' + fr(f'E{s("nuttig")}', f'E{s("toegevoerd")}') + ' · 100 % = ' + fr(f'P{s("nuttig")}', f'P{s("toegevoerd")}') + ' · 100 %', '%')]),
     ('Thema 3 · H1 Warmte', [
         ('Temperatuur in kelvin', 'T = t + 273', 'K'),
         ('Warmte', 'Q = c · m · ΔT', 'J'),
@@ -69,12 +71,17 @@ FORM = {
     ('Thema 3 · H2 Faseovergangen', [('Latente warmte', 'Q = m · L', 'J')]),
     ('Thema 3 · H3 De gaswetten', [
         ('Algemene gaswet', fr(f'p{s("1")} · V{s("1")}', f'T{s("1")}') + ' = ' + fr(f'p{s("2")} · V{s("2")}', f'T{s("2")}'), 'T in K'),
-        ('Ideale gaswet', 'p · V = n · R · T', 'R = 8,31 J/(mol · K)')]),
+        ('Ideale gaswet', 'p · V = n · R · T', 'R = 8,31 J/(mol · K)'),
+        ('Molair volume (0 °C en 1013 hPa)', f'V{s("m")} = 22,4 L/mol', '')]),
     ('Thema 4 · H2 Spanning en stroomsterkte', [
         ('Spanning', 'U = ' + fr('E', 'Q'), 'V = J/C'),
         ('Stroomsterkte', 'I = ' + fr('Q', 'Δt'), 'A = C/s')]),
-    ('Thema 4 · H3 Enkelvoudige stroomkring', [('Weerstand (wet van Ohm)', 'R = ' + fr('U', 'I'), 'Ω')]),
-    ('Thema 4 · H4 Schakelingen en elektrische energie', [
+    ('Thema 4 · H3 Enkelvoudige stroomkring', [
+        ('Weerstand (wet van Ohm)', 'R = ' + fr('U', 'I'), 'Ω'),
+        ('Geleidbaarheid', 'G = ' + fr('1', 'R'), 'S'),
+        ('Elektrisch vermogen', 'P = U · I = R · I²', 'W'),
+        ('Elektrische energie', 'E = P · Δt', 'J of kWh (1 kWh = 3,6 · 10⁶ J)')]),
+    ('Thema 4 · H4 Schakelingen', [
         ('Serie', f'R{s("s")} = R{s("1")} + R{s("2")}', 'Ω'),
         ('Parallel', fr('1', f'R{s("s")}') + ' = ' + fr('1', f'R{s("1")}') + ' + ' + fr('1', f'R{s("2")}'), 'Ω')]),
 ],
