@@ -103,8 +103,8 @@ WF = {
     ('Urine maken is secretie.', False, 'Urine verwijdert afvalstoffen: dat is excretie.')],
    'Secretie: een stof met een functie. Excretie: afval.'),
  F('Een groene banaan rijpt sneller in een zak met een rijpe appel.', 'Adam',
-   ['De rijpe appel geeft ethyleen af.', 'Ethyleen is een plantenhormoon.', 'De zak houdt het warm en donker, en daardoor rijpt de banaan.', 'Ethyleen brengt de rijping van de banaan op gang.'],
-   2, 'Warmte en donker spelen geen rol. De zak houdt het gas (ethyleen) bij elkaar.', 'De zak houdt het ethyleen bij de banaan.', 'Ook planten hebben hormonen.')])],
+   ['De rijpe appel geeft etheen af.', 'Ethyleen is een plantenhormoon.', 'De zak houdt het warm en donker, en daardoor rijpt de banaan.', 'Ethyleen brengt de rijping van de banaan op gang.'],
+   2, 'Warmte en donker spelen geen rol. De zak houdt het gas (etheen) bij elkaar.', 'De zak houdt het etheen bij de banaan.', 'Ook planten hebben hormonen.')])],
 
 'zenuwstelsel': [('oefeningen', [
  W([('Het zenuwstelsel werkt sneller dan het hormoonstelsel.', True, 'Elektrische impulsen via zenuwen gaan veel sneller dan hormonen via het bloed.'),

@@ -168,7 +168,7 @@ PAGINAS = {
  'cursus-homeostase': dict(
    deel='deel3', oefsectie='oefeningen', terugsectie='cartoonterug_d1', licht=True,
    ken=ken('Verklaren met bijsturen (negatieve feedback)', ['<b>Van:</b> een waarde in je lichaam wijkt af van de normale waarde.',
-            'Receptoren merken de verandering.', 'Het regelcentrum (de hersenen) vergelijkt met de normale waarde en stuurt een signaal.',
+            'Receptoren merken de verandering.', 'Een regelcentrum (bv. de hersenen bij de lichaamstemperatuur, de alvleesklier bij de bloedsuiker) vergelijkt met de normale waarde en stuurt een signaal.',
             'Effectoren (spieren of klieren) reageren.', '<b>Tot:</b> de waarde gaat terug naar de normale waarde.'],
            'Waarom zweet je als je sport?', 'Tijdens het sporten word je warm en begin je te zweten.',
            ['<b>Van:</b> door het sporten stijgt je lichaamstemperatuur boven 37 °C.', 'Receptoren in je huid en je hersenen merken de stijging.',

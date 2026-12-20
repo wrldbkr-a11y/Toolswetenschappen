@@ -60,7 +60,7 @@ Z = {
  'cursus-chemie-scheidingstechnieken.html': [
   ('magneet → oplossen en filtreren → uitdampen (zand, zout en ijzer)',
    'Eerst haal je het ijzer eruit met een magneet. Daarna los je het zout op in water en filtreer je het zand eruit. Ten slotte damp je het water uit, zodat het zout overblijft.'),
-  ('zand zwaarder dan water → zakt naar de bodem → water afgieten → decanteren',
+  ('zand heeft een grotere massadichtheid dan water → zakt naar de bodem → water afgieten → decanteren',
    'Omdat zand een grotere massadichtheid heeft dan water, zakt het naar de bodem. Daarna giet je het water voorzichtig af: dat is decanteren.')],
  'cursus-chemie-atomen-elementen.html': [
   ('bijna alle deeltjes rechtdoor → atoom vooral leeg · een paar terug → kleine, zware kern',
@@ -187,7 +187,7 @@ Z = {
 Z.update({
  'cursus-zenuwstelsel.html': [
   ('impuls komt in het eindknopje → neurotransmitter in de synaptische spleet → bindt op receptoren → nieuwe impuls',
-   'Als de impuls in het eindknopje komt, gaat er neurotransmitter in de synaptische spleet. Die bindt op de receptoren van het volgende neuron. Daardoor ontstaat er een nieuwe impuls.'),
+   'Als de impuls in het eindknopje komt, gaat er neurotransmitter in de synaptische spleet. Die bindt op de receptoreiwitten van het volgende neuron. Daardoor ontstaat er een nieuwe impuls.'),
   ('myelineschede → impuls springt → snellere geleiding',
    'Doordat het axon een myelineschede heeft, springt de impuls van opening tot opening. Daardoor gaat de geleiding sneller.')],
  'cursus-coordinatie.html': [

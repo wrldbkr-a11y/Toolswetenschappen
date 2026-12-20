@@ -62,7 +62,7 @@ VOORBEELD = ('<p><b>Uitgewerkt voorbeeld.</b> Amina hangt 300 g aan haar veer (k
     + figuur(veer(6, 6), 'De massa hangt stil: F<sub>v</sub> en F<sub>z</sub> zijn even groot en tegengesteld.')
     + '''<ol><li><b>Gegeven:</b> m = 300 g = 0,300 kg · k = 25 N/m · g ≈ 10 N/kg</li>
 <li><b>Zwaartekracht:</b> F<sub>z</sub> = m · g = 0,300 kg · 10 N/kg = 3,0 N → 3,0 N : 0,5 N = <b>6 hokjes</b>, vanuit het midden naar beneden.</li>
-<li><b>Veerkracht:</b> de massa hangt stil, dus F<sub>v</sub> = 3,0 N → <b>6 hokjes</b>, vanuit het ophangpunt naar boven.</li>
+<li><b>Veerkracht:</b> de massa hangt stil, dus F<sub>v</sub> = 3,0 N → <b>6 hokjes</b>, vanuit het punt waar de veer aan het blok vastzit, naar boven.</li>
 <li><b>Uitrekking:</b> Δl = F<sub>v</sub> / k = 3,0 N / 25 N/m = 0,12 m = <b>12 cm</b>.</li></ol>''')
 
 

@@ -208,14 +208,14 @@ a2_2 = f'''{kader('Onthoud', '<p>De schillen zijn <b>energieniveaus</b>. De <b>K
   ('K-schil', 'vol met 2 elektronen'), ('L-schil', 'vol met 8 elektronen: samen al 10'), ('11de elektron', 'past niet meer op K of L, dus naar de volgende schil: M')], 'Natrium: 2/8/1, met 1 valentie-elektron.')}'''
 a2_3 = f'''{kader('Atoomnummer en massagetal', '<ul><li><b>Atoomnummer Z</b> = het aantal <b>protonen</b>. Bij een neutraal atoom is dat ook het aantal <b>elektronen</b>.</li><li><b>Massagetal A</b> = het aantal <b>protonen + neutronen</b>.</li><li>Dus: aantal <b>neutronen = A − Z</b>.</li></ul>')}
 {figuur(fig_notatie(), 'De symbolische voorstelling van een atoom: massagetal boven, atoomnummer onder, links van het symbool.')}
-<p>Let op: protonen en neutronen zijn <b>niet altijd even veel</b>. Bij lichte atomen is het aantal neutronen gelijk aan of iets groter dan het aantal protonen. Hoe zwaarder het atoom, hoe meer neutronen. Reken daarom altijd: neutronen = A − Z.</p>
+<p>Let op: protonen en neutronen zijn <b>niet altijd even veel</b>. Bij lichte atomen is het aantal neutronen gelijk aan of iets groter dan het aantal protonen (uitzondering: gewoon waterstof heeft geen neutronen). Hoe zwaarder het atoom, hoe meer neutronen. Reken daarom altijd: neutronen = A − Z.</p>
 {ttabel(['Notatie', 'Z', 'A', 'p⁺', 'n⁰', 'e⁻'], [[f'<sup>{ELZ[z]["A"]}</sup><sub>{z}</sub>{ELZ[z]["s"]}', z, ELZ[z]['A'], z, ELZ[z]['A'] - z, z] for z in (1, 8, 13, 20)])}
 {tool('chemie-atoombouw.html#les22', 'Bouw het atoom uit de notatie in de tool')}
 {denk('denk_2', 'Een atoom heeft 17 protonen en 18 neutronen. Welk element is het? Schrijf de symbolische voorstelling.', [
   ('Z', 'Z = aantal protonen = 17 → chloor (Cl)'), ('A', 'A = 17 + 18 = 35')], 'Het is <sup>35</sup><sub>17</sub>Cl.')}'''
 a2_4 = f'''<p>Een atoom is heel licht. Een zuurstofatoom weegt 0,000 000 000 000 000 000 000 000 026 6 kg = <b>2,66 · 10⁻²⁶ kg</b>. Dat is de <b>absolute atoommassa</b>: de echte massa in kg. Met zulke getallen rekenen is lastig.</p>
 <p>Daarom vergelijken we met de <b>atomaire massa-eenheid u</b> = 1,66 · 10⁻²⁷ kg (1/12 van de massa van een koolstof-12-atoom).</p>
-{kader('Verband', '<p><b>A<sub>r</sub> = absolute atoommassa ÷ u</b></p><p>De <b>relatieve atoommassa A<sub>r</sub></b> zegt hoeveel keer zwaarder een atoom is dan u. A<sub>r</sub> heeft <b>geen eenheid</b>. A<sub>r</sub> is ongeveer gelijk aan het massagetal A. Je vindt A<sub>r</sub> in het PSE.</p>')}
+{kader('Verband', '<p><b>A<sub>r</sub> = absolute atoommassa ÷ u</b></p><p>De <b>relatieve atoommassa A<sub>r</sub></b> zegt hoeveel keer zwaarder een atoom is dan u. A<sub>r</sub> heeft <b>geen eenheid</b>. A<sub>r</sub> is ongeveer gelijk aan het massagetal A. Je vindt A<sub>r</sub> in het PSE, afgerond op een geheel getal.</p>')}
 <p><b>Voorbeeld</b>: zuurstof: A<sub>r</sub> = 2,66 · 10⁻²⁶ kg ÷ 1,66 · 10⁻²⁷ kg = <b>16,0</b>.</p>
 {denk('denk_3', 'Waarom is A<sub>r</sub> ongeveer gelijk aan het massagetal A?', [
   ('Massa', 'Een proton en een neutron hebben elk een massa van ongeveer 1 u. Elektronen wegen bijna niets.'),
@@ -255,7 +255,7 @@ a3_doelen = ['noteren dat de elementen in <b>eenzelfde groep</b> dezelfde chemis
              'de <b>categorieën</b> van elementen noteren en aanduiden waar ze in het PSE staan.']
 a3_vk = vk('De bouw van een atoom: protonen, neutronen en elektronen (hoofdstuk 2).', 'Atoomnummer Z en massagetal A (hoofdstuk 2).', 'De elektronenconfiguratie van de eerste 18 elementen en de valentie-elektronen (hoofdstuk 2).')
 a3_1 = f'''<p>In het <b>periodiek systeem van de elementen (PSE)</b> staan alle elementen in volgorde van <b>toenemend atoomnummer</b>. Elk element heeft een eigen vakje.</p>
-{figuur(fig_vakje(), 'Wat vertelt één vakje? Het atoomnummer, het symbool, het massagetal en de elektronegativiteit.')}
+{figuur(fig_vakje(), 'Wat vertelt één vakje? Het atoomnummer, het symbool, het massagetal (de relatieve atoommassa, afgerond) en de elektronegativiteit.')}
 <h3>Categorieën van elementen</h3>
 {ttabel(['Categorie', 'Waar in het PSE?', 'Eigenschappen', 'Voorbeelden'], [
   ['<b>metalen</b>', 'links van de trap; de grootste groep', 'glanzen, geleiden warmte en elektrische stroom', 'natrium, ijzer, koper, aluminium'],

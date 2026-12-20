@@ -72,7 +72,7 @@ body = r'''
     </section>
     <section class="blok">
       <div class="blok-kop"><span class="letter">4</span><h2>Ook planten maken hormonen</h2></div>
-      <p>Planten hebben geen klieren, maar hun cellen maken wel <b>plantenhormonen</b>. Een rijpe banaan geeft het gas <b>ethyleen</b> af. Dat is een rijpingshormoon: het laat vruchten in de buurt sneller rijpen.</p>
+      <p>Planten hebben geen hormoonklieren: gewone cellen, verspreid in de plant, maken <b>plantenhormonen</b>. Een rijpe banaan geeft het gas <b>etheen</b> af (ook <b>ethyleen</b> genoemd). Dat is een rijpingshormoon: het laat vruchten in de buurt sneller rijpen.</p>
       <div class="knoppen"><button type="button" class="knop" id="ban-met" aria-pressed="true">groene bananen + rijpe banaan in een zak</button><button type="button" class="knop" id="ban-zonder" aria-pressed="false">groene bananen alleen</button></div>
       <div class="knoppen"><label>dagen: <input type="range" id="ban-dag" min="0" max="6" value="0"></label><b id="ban-dagtxt">dag 0</b></div>
       <div class="fig"><svg id="ban-svg" viewBox="0 0 700 280" role="img" aria-label="rijping van bananen"></svg></div>
@@ -278,7 +278,7 @@ toonHK(3);
   S.innerHTML = s;
 })();
 
-/* ---------- 4 bananen en ethyleen ---------- */
+/* ---------- 4 bananen en etheen ---------- */
 (function(){
   const S = $('#ban-svg'), R = rng(11); let met = true, gid = 0;
   const mix = (a,c,f) => a.map((v,i)=>Math.round(v+(c[i]-v)*f));
@@ -298,9 +298,9 @@ toonHK(3);
     let s = `<rect width="700" height="280" rx="16" fill="#f4efe4"/><path d="M0 236 H700 V280 H0Z" fill="#dccfb4"/>`;
     if (met) s += `<path d="M140 26 C118 110 112 200 136 242 H564 C588 200 582 110 560 26 C470 36 230 36 140 26Z" fill="rgba(196,160,104,.38)" stroke="rgba(140,108,60,.6)" stroke-width="2"/><path d="M140 26 C230 44 470 44 560 26" fill="none" stroke="rgba(140,108,60,.5)" stroke-width="2"/><text x="350" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="#6b5530">papieren zak</text>`;
     [[262,120,-10,1],[352,138,3,2],[442,116,12,3]].forEach(([x,y,a,sd]) => s += banaan(x, y, a, rGroen, sd));
-    if (met){ s += banaan(350, 198, 2, .97, 9); for (let i = 0; i < 12; i++){ const x = 220 + R()*260, y = 80 + R()*130; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.2" fill="#6f9fc4" opacity=".6"/>`; } s += `<text x="350" y="264" text-anchor="middle" font-size="13" fill="#2f5a7a">blauwe stipjes = ethyleen</text>`; }
+    if (met){ s += banaan(350, 198, 2, .97, 9); for (let i = 0; i < 12; i++){ const x = 220 + R()*260, y = 80 + R()*130; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.2" fill="#6f9fc4" opacity=".6"/>`; } s += `<text x="350" y="264" text-anchor="middle" font-size="13" fill="#2f5a7a">blauwe stipjes = etheen</text>`; }
     S.innerHTML = s;
-    $('#ban-zin').innerHTML = met ? (d ? 'De rijpe banaan geeft <b>ethyleen</b> af. In de zak blijft het gas bij de groene bananen: ze worden <b>sneller</b> geel.' : 'Groene bananen en één rijpe banaan zitten samen in een zak.') : (d ? 'Zonder extra ethyleen rijpen de bananen <b>trager</b>.' : 'Groene bananen liggen alleen op tafel.');
+    $('#ban-zin').innerHTML = met ? (d ? 'De rijpe banaan geeft <b>etheen</b> af. In de zak blijft het gas bij de groene bananen: ze worden <b>sneller</b> geel.' : 'Groene bananen en één rijpe banaan zitten samen in een zak.') : (d ? 'Zonder extra etheen rijpen de bananen <b>trager</b>.' : 'Groene bananen liggen alleen op tafel.');
     $('#ban-met').setAttribute('aria-pressed', met); $('#ban-zonder').setAttribute('aria-pressed', !met); }
   $('#ban-met').onclick = () => { met = true; teken(); }; $('#ban-zonder').onclick = () => { met = false; teken(); }; $('#ban-dag').oninput = teken; teken();
 })();
@@ -325,16 +325,16 @@ aanduiden($('#oef-ktA'), {id:'ktA', titel:'Oefening 2b · Duid aan: exocriene en
 aanduiden($('#oef-huidA'), {id:'huidA', titel:'Oefening 3b · Duid aan: klieren in de huid', bron:'#huid-svg', namen:['zweetklier','talgklier','afvoerbuis','zweetporie']});
 aanduiden($('#oef-hkA'), {id:'hkA', titel:'Oefening 4b · Duid aan: de hormoonklieren', bron:'#hk-svg', namen:['hypofyse','schildklier','bijnier','alvleesklier','eierstok','teelbal']});
 sorteer($('#oef-ander'), {id:'ander', titel:'Oefening 5 · Dieren en planten', items:[
-  {tekst:'Welk hormoon zorgt voor de metamorfose van een kikkervisje?', opties:[{k:'a',label:'thyroxine uit de schildklier'},{k:'b',label:'ethyleen'},{k:'c',label:'adrenaline'}], antwoord:'a'},
-  {tekst:'Welk plantenhormoon laat vruchten rijpen?', opties:[{k:'a',label:'ethyleen'},{k:'b',label:'insuline'},{k:'c',label:'thyroxine'}], antwoord:'a'},
-  {tekst:'Je legt groene bananen bij een rijpe banaan in een zak. Wat gebeurt er?', opties:[{k:'a',label:'ze rijpen sneller'},{k:'b',label:'ze rijpen trager'},{k:'c',label:'er verandert niets'}], antwoord:'a', uitleg:'De rijpe banaan geeft ethyleen af.'}]});
+  {tekst:'Welk hormoon zorgt voor de metamorfose van een kikkervisje?', opties:[{k:'a',label:'thyroxine uit de schildklier'},{k:'b',label:'etheen'},{k:'c',label:'adrenaline'}], antwoord:'a'},
+  {tekst:'Welk plantenhormoon laat vruchten rijpen?', opties:[{k:'a',label:'etheen'},{k:'b',label:'insuline'},{k:'c',label:'thyroxine'}], antwoord:'a'},
+  {tekst:'Je legt groene bananen bij een rijpe banaan in een zak. Wat gebeurt er?', opties:[{k:'a',label:'ze rijpen sneller'},{k:'b',label:'ze rijpen trager'},{k:'c',label:'er verandert niets'}], antwoord:'a', uitleg:'De rijpe banaan geeft etheen af.'}]});
 const som = (...k) => { const a = k.map(x=>scores[x]).filter(Boolean); if(!a.length) return null; return {juist:a.reduce((t,x)=>t+x.juist,0), totaal:k.map(x=>scores[x]?scores[x].totaal:0).reduce((t,x)=>t+x,0), klaar:k.every(x=>scores[x]&&scores[x].klaar)}; };
 Object.assign(ZH, {
  es:{opdracht:'Leg het verschil uit tussen excretie en secretie. Geef van elk 2 voorbeelden.', model:'<p><b>Excretie</b>: het lichaam verwijdert afvalstoffen (urine, koolstofdioxide). <b>Secretie</b>: kliercellen maken stoffen met een functie (speeksel, traanvocht, hormonen).</p>'},
  type:{opdracht:'Teken een exocriene en een endocriene klier. Leg uit waar de klierafscheiding naartoe gaat.', model:figModel('#kt-svg') + '<p>Exocrien: met afvoerbuis, naar buiten of naar een holte. Endocrien: geen afvoerbuis, hormonen naar het bloed.</p>'},
  exo:{opdracht:'Noem 2 exocriene klieren. Schrijf bij elke klier de klierafscheiding en de functie.', model:'<p>speekselklier → speeksel → maakt voedsel nat en begint de vertering van zetmeel · zweetklier → zweet → koelt af als het verdampt (ook: traanklier, talgklier, melkklier)</p>'},
  endo:{opdracht:'Noem 2 hormoonklieren. Schrijf bij elke klier het hormoon en wat het doet.', model:'<p>schildklier → thyroxine → regelt de stofwisseling en helpt bij de groei · bijnier → adrenaline → maakt je klaar voor actie · alvleesklier → insuline en glucagon → regelt de bloedsuikerspiegel</p>'},
- ander:{opdracht:'Leg met een voorbeeld uit hoe een dier met hormonen reageert. Leg met een voorbeeld uit hoe een plant met hormonen reageert.', model:'<p>Kikkervisje: de schildklier geeft thyroxine af → metamorfose (poten, longen, geen staart). Banaan: een rijpe banaan geeft ethyleen af → vruchten in de buurt rijpen sneller.</p>'}
+ ander:{opdracht:'Leg met een voorbeeld uit hoe een dier met hormonen reageert. Leg met een voorbeeld uit hoe een plant met hormonen reageert.', model:'<p>Kikkervisje: de schildklier geeft thyroxine af → metamorfose (poten, longen, geen staart). Banaan: een rijpe banaan geeft etheen af → vruchten in de buurt rijpen sneller.</p>'}
 });
 ikkanFn = () => { $('#ikkan').innerHTML = `<h3>Controle hoofdstuk 3 en 4</h3><ul>
   ${regel('Ik leg het verschil uit tussen excretie- en secretieproducten.', scores.es, 'es')}

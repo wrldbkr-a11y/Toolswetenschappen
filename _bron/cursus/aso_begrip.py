@@ -19,7 +19,7 @@ IDEE = {
  'h1': 'In de fysica spreek je allemaal dezelfde taal: dezelfde eenheden (SI) en even nauwkeurig als je gemeten hebt. Zo kan iedereen je resultaat begrijpen en controleren.',
  'h2a': 'Een kracht zie je niet. Je ziet alleen wat ze doet: een voorwerp van vorm laten veranderen (statisch) of de beweging laten veranderen (dynamisch).',
  'h2b': 'Een getal alleen zegt niet genoeg over een kracht: je moet ook weten waar ze werkt en in welke richting en zin. Daarom teken je een kracht als een pijl.',
- 'h3a': 'Een voorwerp verandert pas van beweging (sneller, trager of van richting) als er een kracht op werkt. De snelheid is ook een pijl: hoe langer, hoe sneller.',
+ 'h3a': 'Een voorwerp verandert pas van beweging (sneller, trager of van richting) als de resulterende kracht op het voorwerp niet nul is. De snelheid is ook een pijl: hoe langer, hoe sneller.',
  'h3b': 'Een voorwerp "wil" blijven doen wat het deed: stilstaan of even snel rechtdoor. Dat is traagheid. Hoe groter de massa, hoe moeilijker je dat verandert.',
  'h3c': 'Niet elke kracht apart bepaalt de beweging, maar alle krachten samen: de resulterende kracht. Is die nul, dan verandert er niets aan de beweging.',
  'h4a': 'De aarde trekt aan alles in haar buurt, ook zonder het aan te raken. Altijd naar haar middelpunt, dus voor ons naar beneden.',
@@ -115,7 +115,7 @@ u1 = oef('opl_x', 0, 'Uitdaging · Een veer op planeet X', 'Een rover van 900 kg
      ('k van de veer', 'op aarde: F<sub>v</sub> = 0,500 kg · 9,81 N/kg = 4,9 N; k = 4,9 N / 0,040 m = 123 N/m'),
      ('Op X', 'F<sub>v</sub> = 0,500 kg · 3,7 N/kg = 1,8 N; Δl = 1,8 N / 123 N/m = 0,015 m'),
      ('Controle', 'g is op X ongeveer 2,7 keer kleiner, dus Δl ook: 4,0 cm : 2,7 ≈ 1,5 cm. Logisch.')], 'Δl ≈ 1,5 cm')
-u2 = oef('opl_x', 0, 'Uitdaging · Te zware koffer?', 'Op de luchthaven mag een koffer maximaal 23 kg wegen. Fatima hangt haar koffer aan een bagageweger met een veer (k = 2500 N/m). De veer rekt 9,6 cm uit (g ≈ 10 N/kg). Mag de koffer mee? Zo niet, hoeveel kilogram moet eruit?'
+u2 = oef('opl_x', 0, 'Uitdaging · Te zware koffer?', 'Op de luchthaven mag een koffer een massa van maximaal 23 kg hebben. Fatima hangt haar koffer aan een bagageweger met een veer (k = 2500 N/m). De veer rekt 9,6 cm uit (g ≈ 10 N/kg). Mag de koffer mee? Zo niet, hoeveel kilogram moet eruit?'
     + aanpak('hoofdstuk 5 en 4. Let op de eenheden.'),
     [('Analyse', 'gevraagd: de massa. Uit Δl en k haal je F<sub>v</sub>; de koffer hangt stil, dus F<sub>v</sub> = F<sub>z</sub>.'),
      ('Veerkracht', 'Δl = 9,6 cm = 0,096 m; F<sub>v</sub> = 2500 N/m · 0,096 m = 240 N'), ('Massa', 'm = F<sub>z</sub> / g = 240 N / 10 N/kg = 24 kg'),

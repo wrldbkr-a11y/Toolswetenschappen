@@ -96,7 +96,7 @@ tr += pijl(sx-14, 560, sx-14, 420, '#2563eb') + pijl(sx-14, 330, sx-14, 150, '#2
 tr += pijl(sx+16, 150, sx+16, 330, '#d97706') + pijl(sx+16, 420, sx+16, 560, '#d97706')
 tr += pijl(b0['st'][0]+20, b0['st'][1]+10, b0['st'][0]+90, b0['st'][1]-10, '#2563eb')
 tr += f'<g font-size="20" font-weight="700" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="440" y="40" fill="#2563eb">waterdamp</text><text x="440" y="64" fill="#2563eb">(huidmondjes)</text></g>'
-fig_transport = f'<svg viewBox="0 0 640 640" width="420" xmlns="http://www.w3.org/2000/svg" {FONT}>{tr}</svg><div style="font-size:14px;margin-top:6px"><span style="color:#2563eb;font-weight:700">▲ blauw</span>: water en mineralen via de houtvaten, opwaarts &nbsp; <span style="color:#b45309;font-weight:700">▼ oranje</span>: assimilaten via de zeefvaten, vooral neerwaarts</div>'
+fig_transport = f'<svg viewBox="0 0 640 640" width="420" xmlns="http://www.w3.org/2000/svg" {FONT}>{tr}</svg><div style="font-size:14px;margin-top:6px"><span style="color:#2563eb;font-weight:700">▲ blauw</span>: water en mineralen via de houtvaten, opwaarts &nbsp; <span style="color:#b45309;font-weight:700">▼ oranje</span>: assimilaten via de zeefvaten, naar beneden en naar boven</div>'
 
 # --- negatieve feedback: grafiek
 def fig_feedback():
@@ -260,7 +260,7 @@ d5 = f'''<p>De wortel neemt water en mineralen op uit de bodem. Ze is daaraan aa
 
 d6 = f'''{vk(['Ik ken de houtvaten en zeefvaten uit deel 4 en 5.', 'Ik weet wat fotosynthese is en welke stoffen de plant daarbij maakt.'])}
 <p>In een plant zijn er twee transportstromen.</p>
-{figuur(fig_transport, 'Water gaat omhoog, assimilaten gaan vooral naar beneden.')}
+{figuur(fig_transport, 'Water gaat omhoog, assimilaten gaan naar alle delen die ze nodig hebben.')}
 <h3>Watertransport: opwaarts</h3>
 <ol class="doelen"><li>De <b>wortelhaartjes</b> nemen water en mineralen op uit de bodem.</li>
 <li>Het water gaat door de cortex naar de <b>houtvaten</b> in het midden van de wortel.</li>
@@ -269,7 +269,7 @@ d6 = f'''{vk(['Ik ken de houtvaten en zeefvaten uit deel 4 en 5.', 'Ik weet wat 
 <h3>Assimilatentransport: vooral neerwaarts</h3>
 <p>In het blad maakt de plant <b>glucose</b> door fotosynthese. Daarmee maakt ze ook <b>zetmeel, eiwitten en vetten</b>. Al deze eindproducten van de fotosynthese heten <b>assimilaten</b>.</p>
 {kader('Definitie', '<p><b>Assimilaten</b> zijn de eindproducten van de fotosynthese: <b>glucose, zetmeel, eiwitten en vetten</b>.</p>')}
-<p>De assimilaten gaan via de <b>zeefvaten</b> van het blad naar alle delen van de plant. Een groot deel gaat naar de wortel en wordt daar opgeslagen, bv. als zetmeel: <b>neerwaarts transport</b>. Een deel gaat naar de bloem en later naar zaden en vruchten.</p>
+<p>De assimilaten gaan via de <b>zeefvaten</b> van het blad naar alle delen van de plant. Een deel gaat naar beneden, naar de wortel of een knol, en wordt daar opgeslagen, bv. als zetmeel: <b>neerwaarts transport</b>. Een ander deel gaat naar boven: naar groeitoppen, jonge bladeren, bloemen en vruchten.</p>
 {tool(TOOL+'#p6', 'Bekijk het transport in de tool')}
 {denk('denk_3', 'Een boom wordt rondom geringd: er wordt een ring schors weggesneden, net boven de grond. De zeefvaten zitten in de schors, de houtvaten niet. Na een tijd sterft de boom. Waarom?', [
   ('Wat wordt onderbroken?', 'De zeefvaten: de assimilaten kunnen niet meer naar de wortel.'),

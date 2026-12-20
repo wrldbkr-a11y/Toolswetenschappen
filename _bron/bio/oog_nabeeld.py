@@ -59,7 +59,7 @@ import json
 OVERLAY = (OVERLAY.replace('%VLAG%', json.dumps(VLAG_TEGEN)).replace('%WIT%', json.dumps(WIT))
            .replace('%NEG%', json.dumps(land('neg'))).replace('%GRIJS%', json.dumps(land('grijs'))))
 
-ZIN4 = '<p id="nabeeld-hersenen">Ook bij het nabeeld maken je <b>hersenen</b> het beeld: ze kleuren zelf een zwart-wittekening in.</p>'
+ZIN4 = '<p id="nabeeld-hersenen">Ook bij het nabeeld maken je <b>hersenen</b> het beeld: de vermoeide kegeltjes geven minder impulsen, en je hersenen maken daar een kleur van die er in werkelijkheid niet is.</p>'
 
 PIGM = ('<p id="pigmentcellen-functie">De <b>pigmentcellen</b> zijn donker. Ze vangen het licht op dat al door de staafjes en kegeltjes ging. '
         'Zo weerkaatst het niet en blijft het beeld scherp. Ze helpen ook om de lichtgevoelige stof in de staafjes en kegeltjes opnieuw aan te maken.</p>')

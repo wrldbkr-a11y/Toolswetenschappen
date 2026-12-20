@@ -263,11 +263,11 @@ T = {
     'cursus-chemie-reactiewetten.html': {
         '4': oef('4', 'Zelfde principe, andere verpakking: wat blijft er behouden?',
                  'Vier situaties. Ze lijken verschillend, maar achter elke situatie zit hetzelfde principe.' + vast('Wat verandert er? Wat blijft gelijk? Komt er iets bij, of gaat er iets weg?'),
-                 ['10 g ijzer en 6 g zwavel reageren volledig tot ijzersulfide. Hoeveel ijzersulfide ontstaat er?',
+                 ['14 g ijzer en 8 g zwavel reageren volledig tot ijzersulfide. Hoeveel ijzersulfide ontstaat er?',
                   'Je lost 5 g suiker op in 100 g water. Hoeveel weegt de suikeroplossing?',
                   'Een bruistablet van 4 g bruist in een open glas met 200 g water. Daarna weegt alles samen 203 g. Waar is 1 g naartoe? Wat zou je wegen in een gesloten fles?',
                   'Een ijzeren spijker van 10 g ligt een jaar buiten en roest. Weegt de roestige spijker minder, evenveel of meer dan 10 g?'],
-                 [('a', 'De atomen blijven behouden, dus ook de massa: 10 g + 6 g = 16 g ijzersulfide.'),
+                 [('a', 'De atomen blijven behouden, dus ook de massa: 14 g + 8 g = 22 g ijzersulfide.'),
                   ('b', 'Oplossen is geen reactie, en er gaat niets weg: 5 g + 100 g = 105 g.'),
                   ('c', 'Er ontstaat een gas (koolstofdioxide) dat ontsnapt. In een gesloten fles blijft het gas: je weegt 204 g.'),
                   ('d', 'Meer: zuurstof uit de lucht reageert met het ijzer. Er komt massa bij, al zie je die niet komen.')],

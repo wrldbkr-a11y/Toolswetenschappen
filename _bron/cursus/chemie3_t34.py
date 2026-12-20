@@ -267,7 +267,7 @@ s2 = f'''{kader('Definitie', '<ul><li>Bij een <b>analyse</b> ontleed je een same
 {tool('chemie-samenstelling.html#lesA', 'Bekijk analyse en synthese in de tool')}
 {denk('denk_1', 'Kan je zuurstofgas (O₂) ontleden in eenvoudigere stoffen?', [
   ('Formule', 'O₂ bevat maar één soort atomen: het is een enkelvoudige stof.'), ('Analyse', 'Een analyse kan alleen bij een samengestelde stof.')], 'Nee: een enkelvoudige stof kan je niet verder ontleden.')}'''
-s3 = f'''<p>Een <b>formule</b> zegt welke atomen in één deeltje zitten, en hoeveel.</p>
+s3 = f'''<p>Een <b>formule</b> zegt welke atomen in één deeltje zitten, en hoeveel. Bij een ionverbinding (zoals NaCl) geeft de formule de verhouding van de ionen.</p>
 {figuur(tf('lesB svg[viewBox="0 0 560 170"]', 520), '')}
 {kader('Index en coëfficiënt', '<ul><li>De <b>index</b> is het kleine getal <b>rechtsonder</b> een symbool. Hij zegt hoeveel atomen van die soort in <b>één deeltje</b> zitten. Geen index = 1.</li><li>De <b>coëfficiënt</b> is het grote getal <b>vóór</b> de formule. Hij zegt hoeveel <b>deeltjes</b> er zijn. Geen coëfficiënt = 1.</li></ul>')}
 {ttabel(['Notatie', 'Deeltjes', 'Atomen per deeltje', 'Atomen in totaal'], [
@@ -340,7 +340,7 @@ C['samen'] = dict(delen=[
         [('Doos A', 'twee soorten deeltjes: een mengsel van twee enkelvoudige stoffen.'), ('Doos B', 'één soort deeltjes met twee soorten atomen: een samengestelde stof.'),
          ('Scheiden', 'nee: water kan je alleen met een chemische reactie (analyse) ontleden.')], 'Een mengsel scheid je fysisch, een samengestelde stof ontleed je chemisch.',
         'Gebruik thema 1 en dit hoofdstuk.'),
-       ('Uitdaging · Methaan verbrandt', 'Aardgas (CH₄) verbrandt: 2 CH₄ + 4 O₂ → 2 CO₂ + 4 H₂O. Tel de atomen van elke soort links en rechts. Welke stoffen zijn enkelvoudig, welke samengesteld? Teken één deeltje van elke stof. Is dit een analyse, een synthese of geen van beide?',
+       ('Uitdaging · Methaan verbrandt', 'Aardgas (CH₄) verbrandt: CH₄ + 2 O₂ → CO₂ + 2 H₂O. Tel de atomen van elke soort links en rechts. Welke stoffen zijn enkelvoudig, welke samengesteld? Teken één deeltje van elke stof. Is dit een analyse, een synthese of geen van beide?',
         [('Links', 'C: 2; H: 2 · 4 = 8; O: 4 · 2 = 8.'), ('Rechts', 'C: 2; O: 2 · 2 + 4 = 8; H: 4 · 2 = 8: evenveel.'), ('Soort stof', 'O₂ is enkelvoudig; CH₄, CO₂ en H₂O zijn samengesteld.'),
          ('Soort reactie', 'twee stoffen worden twee andere stoffen: geen analyse (één stof wordt meerdere) en geen synthese (meerdere stoffen worden één).')],
         'Links en rechts evenveel atomen; alleen zuurstofgas is enkelvoudig; geen analyse en geen synthese.', None)],
@@ -557,10 +557,10 @@ e2 = f'''<p>Een <b>energiediagram</b> vergelijkt de energie van de <b>reagentia<
 e_oef = (oef_fig('opl_1', 1, 'Tekenen: een energiediagram afwerken', 'Teken bij elk diagram een pijl van het niveau van de reagentia naar het niveau van de reactieproducten. Schrijf erbij: exo- of endo-energetisch.',
                  ediag(True, True, False),
                  [('Diagram', 'producten lager dan reagentia: pijl naar beneden'), ('Besluit', 'energie afgegeven: exo-energetisch')], 'Producten lager = exo.', ediag(True))
-         + oef_fig('opl_2', 2, 'Tekenen: zelf een diagram', 'Een koud kompres koelt af als je erop drukt. Teken de lijn van het energiediagram: de reagentia en de reactieproducten. Zet de labels en de pijl.',
+         + oef_fig('opl_2', 2, 'Tekenen: zelf een diagram', 'Water ontleedt alleen zolang er stroom door gaat (elektrolyse). Teken de lijn van het energiediagram: de reagentia en de reactieproducten. Zet de labels en de pijl.',
                    ediag(True, False, False, False),
                    [('Wat merk je?', 'de omgeving koelt af: de reactie neemt energie op'), ('Diagram', 'reactieproducten hoger dan reagentia')], 'Endo-energetisch: producten hoger.', ediag(False))
-         + oef('opl_3', 3, 'Exo of endo?', '<ol class="deelvragen" type="a"><li>Een gasvuur brandt.</li><li>Een handwarmer wordt warm.</li><li>Water ontleedt met stroom.</li><li>Een ei bakt alleen zolang de pan op het vuur staat.</li></ol>', [
+         + oef('opl_3', 3, 'Exo of endo?', '<ol class="deelvragen" type="a"><li>Een gasvuur brandt.</li><li>Een handwarmer met ijzerpoeder wordt warm als je hem openmaakt.</li><li>Water ontleedt met stroom.</li><li>Een ei bakt alleen zolang de pan op het vuur staat.</li></ol>', [
              ('a', 'exo: warmte en licht'), ('b', 'exo: warmte'), ('c', 'endo: elektrische energie opgenomen'), ('d', 'endo: je moet energie blijven toevoegen')],
              'Geeft de reactie energie af (exo) of neemt ze energie op (endo)?')
          + oef('opl_4', 4, 'Redeneren: de batterij', 'In een batterij gebeurt een reactie. Is die exo- of endo-energetisch? Leg uit.', [
@@ -591,8 +591,8 @@ C['energie'] = dict(delen=[
         [('Elektrolyse', 'neemt elektrische energie op: endo; producten hoger.'), ('Verbranding', 'geeft warmte en geluid af: exo; producten lager.'), ('Verband', 'de reacties zijn elkaars omgekeerde: wat de ene opneemt, geeft de andere af.')],
         'Elektrolyse endo, verbranding exo.',
         'Bepaal bij elke reactie eerst wat je merkt (energie erin of eruit). Teken daarna de niveaus: reagentia links, producten rechts.'),
-       ('Uitdaging · Handwarmer of koud kompres?', 'Je wil een pakje maken voor een sporter met een verstuikte enkel. Kies je een exo- of een endo-energetische reactie? Leg uit wat er met de energie gebeurt en hoe het energiediagram eruitziet.',
-        [('Doel', 'de enkel afkoelen.'), ('Keuze', 'een endo-energetische reactie neemt warmte op uit de omgeving, dus ook uit de enkel.'), ('Diagram', 'producten hoger dan reagentia.')],
+       ('Uitdaging · Handwarmer of koud kompres?', 'Je wil een pakje maken voor een sporter met een verstuikte enkel. Kies je een exo- of een endo-energetisch proces? Leg uit wat er met de energie gebeurt en hoe het energiediagram eruitziet.',
+        [('Doel', 'de enkel afkoelen.'), ('Keuze', 'een endo-energetisch proces neemt warmte op uit de omgeving, dus ook uit de enkel (in een koud kompres lost een stof op in water: fysisch).'), ('Diagram', 'producten hoger dan reagentia.')],
         'Een koud kompres: endo-energetisch.', 'Denk aan wat de omgeving voelt.'),
        ('Uitdaging · De handwarmer', 'In een handwarmer zit ijzerpoeder. Als je de verpakking opent, reageert het met zuurstofgas uit de lucht tot ijzeroxide en wordt het warm. Is de reactie exo- of endo-energetisch? Waarom werkt de handwarmer pas na het openen? Je weegt de handwarmer voor en na gebruik: is hij zwaarder, lichter of even zwaar? Leg uit met de wet van behoud van massa.',
         [('Energie', 'de handwarmer wordt warm: de reactie geeft energie af, exo-energetisch.'), ('Openen', 'zuurstofgas is een reagens: zonder lucht kan de reactie niet doorgaan.'),

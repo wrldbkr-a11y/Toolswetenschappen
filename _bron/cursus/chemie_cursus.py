@@ -233,7 +233,7 @@ h2_2 = f'''<p>Mengsels krijgen een naam volgens de <b>aggregatietoestand</b> van
   ['schuim', 'gas in vloeistof of vast', 'slagroom, scheerschuim, piepschuim'],
   ['rook', 'vast in gas', 'rook van een vuur, uitlaatgassen met roet'],
   ['nevel', 'vloeistof in gas', 'mist boven het Ter Kamerenbos, wolk']])}
-<p>Rook en nevel uit een spuitbus noemen we samen een <b>aerosol</b>.</p>
+<p>Rook en nevel noemen we samen een <b>aerosol</b> (bv. mist, rook, de nevel uit een spuitbus).</p>
 <h3>Homogene mengsels</h3>
 {ttabel(['Naam', 'Bestanddelen', 'Voorbeeld'], [
   ['oplossing', 'vast, vloeistof of gas opgelost in een vloeistof', 'suikerwater, zout water, cola (CO₂ in water)'],
@@ -249,8 +249,8 @@ h2_3 = f'''{kader('Definitie', '<p>Een <b>stofeigenschap</b> is een eigenschap d
 <p>Een ijzeren spijker en een ijzeren brug hebben een andere massa en vorm (voorwerpseigenschappen), maar dezelfde massadichtheid (7,87 g/cm³) en smelttemperatuur (1538 °C): stofeigenschappen van ijzer.</p>
 <p><b>Atomium</b>: de bollen waren eerst bekleed met <b>aluminium</b>. Die bekleding was dof en aangetast. Bij de renovatie (2004–2006) koos men <b>roestvrij staal</b>: een stof die beter bestand is tegen weer en wind. Men koos dus een andere stof met betere stofeigenschappen.</p>
 {tool('chemie-mengsels.html#les23', 'Oefen stofeigenschap of voorwerpseigenschap in de tool')}
-{denk('denk_3', 'Een blokje kaarsvet en een kaars van 1 kg smelten allebei bij ongeveer 60 °C. Is de smelttemperatuur een stofeigenschap?', [
-  ('Hoeveelheid', 'De massa is heel verschillend.'), ('Smelttemperatuur', 'Toch is ze dezelfde: ze hangt niet af van hoeveel kaarsvet je hebt.')], 'Ja, de smelttemperatuur is een stofeigenschap.')}'''
+{denk('denk_3', 'Een ijsblokje en een blok ijs van 1 kg smelten allebei bij 0 °C. Is de smelttemperatuur een stofeigenschap?', [
+  ('Hoeveelheid', 'De massa is heel verschillend.'), ('Smelttemperatuur', 'Toch is ze dezelfde: ze hangt niet af van hoeveel ijs je hebt.')], 'Ja, de smelttemperatuur is een stofeigenschap.')}'''
 h2_oef = f'''{oef('opl_1', 1, 'Zuivere stof of mengsel?', 'Zuivere stof of mengsel? Is het mengsel homogeen of heterogeen?<ol class="deelvragen" type="a"><li>gedestilleerd water</li><li>kraantjeswater</li><li>lucht</li><li>goud (24 karaat)</li><li>soep met groentjes</li><li>cola</li><li>suiker</li></ol>', [
   ('a', 'zuivere stof'), ('b', 'homogeen mengsel (water met opgeloste zouten)'), ('c', 'homogeen mengsel (stikstof, zuurstof, …)'), ('d', 'zuivere stof'),
   ('e', 'heterogeen mengsel'), ('f', 'homogeen mengsel'), ('g', 'zuivere stof')], 'Eén soort deeltjes = zuivere stof.')}

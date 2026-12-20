@@ -42,13 +42,13 @@ kader('Ken dit · Beduidende cijfers tellen', '''<ul><li>Cijfers die geen nul zi
 <li>Nullen <b>achteraan, na de komma</b>, tellen: 5,0 → 2 BC; 12,00 → 4 BC.</li>
 <li>Bij een getal als 1200 weet je het niet. Schrijf dan in wetenschappelijke notatie: 1,2 · 10<sup>3</sup> (2 BC) of 1,20 · 10<sup>3</sup> (3 BC).</li></ul>''') + \
 kader('Ken dit · Rekenen met BC', '''<p>Bij <b>vermenigvuldigen en delen</b> krijgt de uitkomst evenveel BC als het gegeven met de minste BC: 2,5 m · 3,14 m = 7,85 m² → <b>7,9 m²</b> (2 BC).</p>
-<p>Bij <b>omzetten</b> blijft het aantal BC gelijk: 350 g = 0,350 kg (3 BC), niet 0,35 kg.</p>''') + \
+<p>Bij <b>omzetten</b> blijft het aantal BC gelijk: 352 g = 0,352 kg (3 BC); 0,50 kg = 5,0 · 10<sup>2</sup> g (2 BC), niet 500 g.</p>''') + \
 LET + 'Je rekenmachine weet niet hoe nauwkeurig je gemeten hebt. Neem nooit alle cijfers over: rond af op het juiste aantal BC.</div>'
 
 _MACHT = '''<h3>Werken met machten van 10</h3>
 <p><b>Het idee.</b> Een macht van 10 zegt hoeveel keer je met 10 vermenigvuldigt of door 10 deelt. Daarmee reken je snel met heel grote en heel kleine getallen.</p>''' + \
-kader('Ken dit · Machten van 10', '''<p>10<sup>3</sup> = 1000 · 10<sup>0</sup> = 1 · 10<sup>−3</sup> = 0,001</p>
-<p>Voorvoegsels zijn machten van 10: M (mega) = 10<sup>6</sup> · k (kilo) = 10<sup>3</sup> · c (centi) = 10<sup>−2</sup> · m (milli) = 10<sup>−3</sup> · µ (micro) = 10<sup>−6</sup>.</p>
+kader('Ken dit · Machten van 10', '''<p>10<sup>3</sup> = 1000;&emsp;10<sup>0</sup> = 1;&emsp;10<sup>−3</sup> = 0,001</p>
+<p>Voorvoegsels zijn machten van 10: M (mega) = 10<sup>6</sup>;&emsp;k (kilo) = 10<sup>3</sup>;&emsp;c (centi) = 10<sup>−2</sup>;&emsp;m (milli) = 10<sup>−3</sup>;&emsp;µ (micro) = 10<sup>−6</sup>.</p>
 <p><b>Vermenigvuldigen:</b> tel de exponenten op: 10<sup>4</sup> · 10<sup>3</sup> = 10<sup>7</sup>.<br><b>Delen:</b> trek de exponenten af: 10<sup>6</sup> : 10<sup>2</sup> = 10<sup>4</sup>.</p>''') + \
 '<p><b>Uitgewerkt voorbeeld · Rekenen in wetenschappelijke notatie.</b> Bereken (3,0 · 10<sup>4</sup>) · (4,0 · 10<sup>3</sup>).</p><ol>' \
 '<li><b>Getallen vooraan:</b> 3,0 · 4,0 = 12. <i>Waarom apart?</i> Je mag de volgorde van een vermenigvuldiging wisselen.</li>' \
@@ -182,7 +182,7 @@ figuur(fig_volume, 'Drie meetglazen voor een volume. Het smalste glas heeft de f
 kader('Ken dit · Een volume aflezen', '''<ul><li>Zoek de <b>kleinste stap</b>: hoeveel mL is er tussen twee streepjes?</li>
 <li>Kijk op <b>ooghoogte</b>, niet van boven of van onder.</li>
 <li>Het wateroppervlak is wat gebogen: de <b>meniscus</b>. Lees af aan de <b>onderkant</b> van de meniscus.</li>
-<li>Noteer tot op de kleinste stap: maatcilinder 64 mL, pipet 1,6 mL.</li></ul>''') + \
+<li>Noteer tot op de kleinste stap: maatcilinder 18 mL, pipet 1,6 mL.</li></ul>''') + \
 MEN_FIG + \
 LET + 'Een maatbeker of een erlenmeyer heeft maar een paar streepjes. Die gebruik je om <b>ongeveer</b> af te meten, niet om nauwkeurig te meten.</div>'
 

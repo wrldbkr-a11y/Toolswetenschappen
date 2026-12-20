@@ -90,7 +90,7 @@ d1 = f'''<p>Een tram van de MIVB rijdt van halte naar halte. Om die beweging te 
 {figuur(baan(tram=150), 'De tram als puntmassa (rood punt) op een rechte baan.')}
 <p>Of je een voorwerp als puntmassa mag zien, hangt af van de vraag. Voor de rit van Halte A naar Halte C is de tram klein tegenover de afstand. Wil je weten of de tram onder een brug past, dan zijn zijn afmetingen net belangrijk.</p>'''
 d2 = f'''<p>Op de baan kies je een <b>oorsprong</b> (de plaats 0 m). Elke plaats op de baan heeft dan een getal: de <b>positie</b>.</p>
-{kader('Definities', '<ul><li><b>Positie x</b>: de plaats op de baan, gemeten vanaf de oorsprong (in m).</li><li><b>Tijdstip t</b>: het moment waarop iets gebeurt (in s).</li><li><b>Verplaatsing Δx</b> = x<sub>2</sub> − x<sub>1</sub>: eindpositie min beginpositie.</li><li><b>Tijdsverloop Δt</b> = t<sub>2</sub> − t<sub>1</sub>: de tijd tussen twee tijdstippen.</li></ul><p>Δ (delta) betekent: <b>verschil</b>, altijd "eind min begin".</p>')}
+{kader('Definities', '<ul><li><b>Positie x</b>: de plaats op de baan, gemeten vanaf de oorsprong (in m).</li><li><b>Tijdstip t</b>: het moment waarop iets gebeurt (in s).</li><li><b>Verplaatsing Δx</b> = x<sub>2</sub> − x<sub>1</sub>: eindpositie min beginpositie.</li><li><b>Afgelegde weg</b>: de totale lengte van de weg die het voorwerp aflegt (altijd positief). Bij heen en terug is ze groter dan de verplaatsing.</li><li><b>Afgelegde weg</b>: de totale lengte van de weg die het voorwerp aflegt (altijd positief). Bij heen en terug is ze groter dan de verplaatsing.</li><li><b>Afgelegde weg</b>: de totale lengte van de weg die het voorwerp aflegt (altijd positief). Bij heen en terug is ze groter dan de verplaatsing.</li><li><b>Tijdsverloop Δt</b> = t<sub>2</sub> − t<sub>1</sub>: de tijd tussen twee tijdstippen.</li></ul><p>Δ (delta) betekent: <b>verschil</b>, altijd "eind min begin".</p>')}
 {figuur(baan(tram=700, x1=300, x2=700), 'Van Halte B (x₁ = 300 m) naar Halte C (x₂ = 700 m): Δx = 700 m − 300 m = 400 m.')}
 <p>Een <b>tijdstip</b> is één moment ("om 8.05 u", "t = 20 s"). Een <b>tijdsverloop</b> is een stuk tijd ("de rit duurt 40 s").</p>'''
 d3 = f'''{kader('Definities', '<ul><li>De <b>snelheid</b> zegt hoeveel meter een voorwerp zich verplaatst per seconde.</li><li>De <b>gemiddelde snelheid</b> = verplaatsing gedeeld door het tijdsverloop: <b>v<sub>gem</sub> = Δx / Δt</b>.</li><li>De <b>ogenblikkelijke snelheid</b> is de snelheid op één tijdstip. Je leest ze af op de snelheidsmeter.</li></ul>')}
@@ -136,7 +136,7 @@ C = dict(delen=[
     [('x₁ = 200 m, x₂ = 500 m: Δx?', '300 m', '700 m'), ('"De les duurt 50 minuten": tijdstip of tijdsverloop?', 'tijdsverloop', 'tijdstip')],
     [('Δx = …', 'x₂ − x₁')]),
    'Δ betekent altijd <b>eind min begin</b>, nooit begin min eind.'),
- D('Snelheid zegt hoeveel meter je per seconde aflegt. De gemiddelde snelheid kijkt naar de hele rit, de ogenblikkelijke snelheid naar één moment.',
+ D('Snelheid zegt hoeveel meter je je per seconde verplaatst. De gemiddelde snelheid kijkt naar de hele rit, de ogenblikkelijke snelheid naar één moment.',
    ('Gemiddelde snelheid van Amina', 'Amina fietst 3,6 km naar school in 12 minuten. Wat is haar gemiddelde snelheid in m/s en in km/h?' + GEHEUGEN,
     [('Eenheden', 'Δx = 3,6 km = 3600 m en Δt = 12 min = 720 s, want de formule werkt met m en s.'),
      ('Formule', 'v<sub>gem</sub> = <span class="fr"><span>Δx</span><span>Δt</span></span> = <span class="fr"><span>3600 m</span><span>720 s</span></span> = 5,0 m/s.'),
@@ -177,7 +177,7 @@ C = dict(delen=[
          ('Minimum', 'v = Δx / Δt = 300 m ÷ 240 s = 1,25 m/s: iets sneller wandelen is genoeg.')],
         'Hij haalt de bus niet als hij 1,2 m/s wandelt; met 1,25 m/s lukt het net.',
         'Zet eerst alles in m en s. Bereken dan de tijd die hij nodig heeft en vergelijk met de tijd die hij heeft.'),
-       ('Uitdaging · Grafiek lezen en vertellen', 'Kijk naar de x(t)-grafiek van de tram (deel 3). Vertel in drie zinnen wat de tram doet. Bereken de snelheid in elk stuk, in m/s en in km/h. Teken daarna de v(t)-grafiek op ruitjespapier.',
+       ('Uitdaging · Grafiek lezen en vertellen', 'Kijk naar de x(t)-grafiek van de tram (deel 2.1). Vertel in drie zinnen wat de tram doet. Bereken de snelheid in elk stuk, in m/s en in km/h. Teken daarna de v(t)-grafiek op ruitjespapier.',
         [('0–20 s', 'van 0 m naar 300 m: v = 300 m ÷ 20 s = 15 m/s = 54 km/h.'),
          ('20–40 s', 'de positie blijft 300 m: stilstand aan Halte B, v = 0 m/s.'),
          ('40–60 s', 'van 300 m naar 700 m: v = 400 m ÷ 20 s = 20 m/s = 72 km/h.'),

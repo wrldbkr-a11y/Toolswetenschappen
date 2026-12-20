@@ -225,7 +225,7 @@ CARTOONS = [
                'verplaatsing.'),
 
     dict(pagina='cursus-snelheid', van=3, scene='meter',
-         vraag='Een auto rijdt van Brussel naar Gent: 55 km in precies 1 uur. Toch stond de snelheidsmeter geen enkele keer op 55 km/h. Kan dat?',
+         vraag='Een auto rijdt van Brussel naar Gent: 55 km in precies 1 uur. Toch stond de snelheidsmeter bijna nooit op 55 km/h. Kan dat?',
          mening=[('Omar', 'Nee. Als je 55 km rijdt in 1 uur, rij je de hele tijd 55 km/h.'),
                  ('Lina', 'Nee. Dan was de snelheidsmeter kapot, want het moet kloppen.'),
                  ('Adam', 'Ja. Soms reed hij sneller, soms trager of stond hij stil. Gemiddeld komt het op 55 km/h uit.'),
@@ -1087,7 +1087,7 @@ CARTOONS = [
     {'pagina': 'cursus-chemie-energie',
      'van': 1,
      'scene': 'handwarmer',
-     'vraag': 'Een handwarmer wordt warm als je hem knakt. Een koud kompres wordt koud als je het knakt. Waar komt de warmte vandaan, en waar gaat ze '
+     'vraag': 'Een handwarmer wordt warm als je het zakje openmaakt. Een koud kompres wordt koud als je het knakt. Waar komt de warmte vandaan, en waar gaat ze '
               'naartoe?',
      'mening': [('Bilal', 'In de handwarmer geeft de stof energie af. In het kompres neemt ze energie op.'),
                 ('Zoë', 'De handwarmer heeft een kleine batterij binnenin, het kompres niet.'),
@@ -1199,7 +1199,7 @@ CARTOONS = [
          model='Hiba heeft gelijk. De verplaatsing is het verschil tussen je eindpositie en je beginpositie: Δx = x_eind − x_begin. Je begint thuis en '
                'eindigt thuis, dus je verplaatsing is 0 m. Je hebt wel 600 m gewandeld, maar dat is niet je verplaatsing.'),
     dict(pagina='cursus-snelheid-3aso', van=3, scene='meter',
-         vraag='Een auto rijdt van Brussel naar Gent: 55 km in precies 1 uur. Toch stond de snelheidsmeter geen enkele keer op 55 km/h. Kan dat?',
+         vraag='Een auto rijdt van Brussel naar Gent: 55 km in precies 1 uur. Toch stond de snelheidsmeter bijna nooit op 55 km/h. Kan dat?',
          mening=[('Omar', 'Nee. Als je 55 km rijdt in 1 uur, rij je de hele tijd precies 55 km/h.'),
                  ('Lina', 'Nee. Dan was de snelheidsmeter kapot, want het moet altijd kloppen.'),
                  ('Adam', 'Ja. Soms reed hij sneller, soms trager. Gemiddeld komt het op 55 km/h uit.'),

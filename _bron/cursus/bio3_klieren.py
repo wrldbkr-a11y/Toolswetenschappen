@@ -21,7 +21,7 @@ k_doelen = ['het verschil uitleggen tussen <b>excretie</b>- en <b>secretieproduc
             'uitleggen welke <b>kliertypes</b> bij de mens voorkomen: <b>exocriene</b> en <b>endocriene</b> klieren;',
             'twee voorbeelden geven van <b>exocriene klieren</b>, hun klierafscheiding en hun functie;',
             'twee voorbeelden geven van <b>endocriene klieren</b>, hun hormoon en hun functie;',
-            'uitleggen hoe ook <b>dieren</b> (kikker: metamorfose) en <b>planten</b> (banaan: ethyleen) met hormonen reageren.']
+            'uitleggen hoe ook <b>dieren</b> (kikker: metamorfose) en <b>planten</b> (banaan: etheen) met hormonen reageren.']
 k_vk = vk('<b>Effectoren</b>: spieren en klieren voeren een reactie uit (hoofdstuk 1).',
           'Het schema <b>prikkel → receptor → verwerking → effector → effect</b>.',
           '<b>Homeostase</b>: je lichaam houdt bv. de temperatuur constant (thema 1).',
@@ -69,7 +69,7 @@ k5 = f'''<h3>Dieren: de kikker</h3>
 <p>Een kikkervisje leeft in het water, ademt met kieuwen en heeft een staart. Als zijn <b>schildklier</b> het hormoon <b>thyroxine</b> afgeeft, verandert het lichaam: er groeien poten, de staart verdwijnt en er komen longen. Die verandering heet <b>metamorfose</b>. Zonder thyroxine blijft het een kikkervisje.</p>
 {figuur(kf('kikker', 640), 'Van kikkervisje tot kikker: de metamorfose wordt gestuurd door thyroxine.')}
 <h3>Planten: de banaan</h3>
-<p>Planten hebben geen klieren, maar hun cellen maken wel <b>plantenhormonen</b>. Een rijpe banaan geeft het gas <b>ethyleen</b> af. Dat is een rijpingshormoon: het laat vruchten in de buurt sneller rijpen.</p>
+<p>Planten hebben geen hormoonklieren: gewone cellen, verspreid in de plant, maken <b>plantenhormonen</b>. Een rijpe banaan geeft het gas <b>etheen</b> af (ook <b>ethyleen</b> genoemd). Dat is een rijpingshormoon: het laat vruchten in de buurt sneller rijpen.</p>
 {figuur(kf('banaan', 560), 'Groene bananen rijpen sneller in een zak met een rijpe banaan.')}
 {tool(KTOOL + '#lesD', 'Bekijk de kikker en de bananen in de tool')}'''
 
@@ -89,12 +89,12 @@ oefs_k = f'''{oef('opl_1', 1, 'Excretie of secretie?', 'Is het excretie of secre
   ('a', 'exocrien: talg gaat via een afvoerbuis naar de huid'), ('b', 'endocrien: hormonen in het bloed'), ('c', 'exocrien: melk gaat via afvoerbuizen naar buiten'), ('d', 'endocrien: thyroxine in het bloed')],
   'Afvoerbuis naar buiten of naar een holte: exocrien. Hormonen in het bloed: endocrien.')}
 {oef('opl_7', 7, 'Dieren en planten', '<ol class="deelvragen" type="a"><li>Wat gebeurt er met een kikkervisje als het geen thyroxine kan maken?</li><li>Je wil groene bananen sneller laten rijpen. Wat doe je, en waarom werkt het?</li></ol>', [
-  ('a', 'Het blijft een kikkervisje: zonder thyroxine is er geen metamorfose.'), ('b', 'Leg ze in een zak met een rijpe banaan. Die geeft ethyleen af, een rijpingshormoon.')], '')}'''
+  ('a', 'Het blijft een kikkervisje: zonder thyroxine is er geen metamorfose.'), ('b', 'Leg ze in een zak met een rijpe banaan. Die geeft etheen af, een rijpingshormoon.')], '')}'''
 
 k_sam = '''<p><b>Excretie</b>: afvalstoffen verwijderen (urine, CO₂). <b>Secretie</b>: kliercellen maken stoffen met een functie (speeksel, traanvocht, hormonen).</p>
 <p><b>Exocriene klier</b>: met afvoerbuis, naar buiten of naar een holte (bv. speekselklier, zweetklier). <b>Endocriene klier</b>: zonder afvoerbuis, hormonen in het bloed (bv. schildklier, alvleesklier). Ken van elke soort <b>twee klieren</b>, met hun afscheiding en hun functie.</p>
 <p>Een <b>hormoon</b> werkt alleen op zijn <b>doelorganen</b>; weinig hormoon, groot effect. De alvleesklier is exocrien én endocrien.</p>
-<p><b>Dieren</b>: thyroxine stuurt de metamorfose van de kikker. <b>Planten</b>: het gas ethyleen laat vruchten rijpen.</p>'''
+<p><b>Dieren</b>: thyroxine stuurt de metamorfose van de kikker. <b>Planten</b>: het gas etheen laat vruchten rijpen.</p>'''
 
 C['klier'] = dict(delen=[
  Dk('Je lichaam geeft afval af (excretie) en stoffen met een taak (secretie). Stoffen met een taak worden gemaakt door klieren.',
@@ -138,15 +138,15 @@ C['klier'] = dict(delen=[
    ([('Waar ligt je schildklier?', 'in je hals')],
     [('Klier die adrenaline maakt?', 'de bijnier', 'de schildklier'), ('Insuline regelt …', 'de suiker in je bloed')],
     [('Wat is een doelorgaan?', 'een orgaan waarop een hormoon werkt')])),
- Dk('Ook dieren en planten reageren met hormonen. Bij de kikker stuurt thyroxine de metamorfose; bij planten laat ethyleen vruchten rijpen.',
+ Dk('Ook dieren en planten reageren met hormonen. Bij de kikker stuurt thyroxine de metamorfose; bij planten laat etheen vruchten rijpen.',
    ('Rijpe en groene bananen', 'Je legt groene bananen in een zak, samen met één rijpe banaan. Na twee dagen zijn ze geel. Verklaar.',
-    [('Wat geeft de rijpe banaan af?', 'het gas ethyleen. <i>Waarom belangrijk?</i> Ethyleen is een plantenhormoon.'),
-     ('Effect', 'ethyleen laat vruchten in de buurt sneller rijpen.'),
+    [('Wat geeft de rijpe banaan af?', 'het gas etheen. <i>Waarom belangrijk?</i> Etheen is een plantenhormoon.'),
+     ('Effect', 'etheen laat vruchten in de buurt sneller rijpen.'),
      ('Waarom een zak?', 'zo blijft het gas bij de bananen.')]),
    [('Waarom blijft een kikkervisje zonder thyroxine een kikkervisje?', 'Thyroxine van de schildklier stuurt de metamorfose: poten, longen, de staart verdwijnt. Zonder dat hormoon gebeurt dat niet.'),
-    ('Hebben planten klieren? Hoe maken ze dan hormonen?', 'Nee. Hun cellen maken plantenhormonen, zoals ethyleen.')],
+    ('Hebben planten klieren? Hoe maken ze dan hormonen?', 'Nee. Hun cellen maken plantenhormonen, zoals etheen.')],
    ([('Hoe ademt een kikkervisje?', 'met kieuwen')],
-    [('Hormoon voor de metamorfose?', 'thyroxine', 'ethyleen'), ('Ethyleen is een …', 'gas, een plantenhormoon')],
+    [('Hormoon voor de metamorfose?', 'thyroxine', 'etheen'), ('Etheen is een …', 'gas, een plantenhormoon')],
     [('Wat is metamorfose?', 'een grote verandering van het lichaam, bv. van kikkervisje tot kikker')]))],
  uitd=[('Uitdaging · Twee klieren in één', 'De alvleesklier maakt alvleessap en insuline. Teken een schema van de alvleesklier met een exocrien en een endocrien deel. Duid met pijlen aan waar elke stof naartoe gaat.',
         [('Exocrien deel', 'kliercellen rond een holte, met een afvoerbuis naar de darm: alvleessap voor de vertering.'),
@@ -161,11 +161,11 @@ C['klier'] = dict(delen=[
        ('Uitdaging · Een proef met bananen', 'Ontwerp een proef om te bewijzen dat een rijpe banaan andere bananen sneller laat rijpen. Wat verander je, wat hou je gelijk, en wat meet je?',
         [('Veranderen', 'zak A: groene bananen + een rijpe banaan; zak B: alleen groene bananen.'), ('Gelijk houden', 'evenveel groene bananen, dezelfde temperatuur, dezelfde soort zak, even lang.'),
          ('Meten', 'elke dag de kleur van de groene bananen vergelijken.')],
-        'Zijn de bananen in zak A eerder geel, dan versnelt de rijpe banaan het rijpen (door ethyleen).', None)],
+        'Zijn de bananen in zak A eerder geel, dan versnelt de rijpe banaan het rijpen (door etheen).', None)],
  begrip=[('excretie', 'afvalstoffen uit het lichaam verwijderen'), ('secretie', 'kliercellen maken stoffen met een functie en geven ze af'), ('klier', 'orgaan of groep cellen die stoffen maakt en afgeeft'),
          ('klierafscheiding (secreet)', 'de stof die een klier afgeeft'), ('exocriene klier', 'klier met afvoerbuis, naar buiten of naar een holte'), ('endocriene klier (hormoonklier)', 'klier zonder afvoerbuis, geeft hormonen af aan het bloed'),
          ('afvoerbuis', 'buis die de klierafscheiding wegvoert'), ('hormoon', 'stof van een endocriene klier, werkt via het bloed op doelorganen'), ('doelorgaan', 'orgaan waarop een hormoon werkt'),
-         ('metamorfose', 'grote verandering van het lichaam, bv. kikkervisje wordt kikker'), ('thyroxine', 'hormoon van de schildklier'), ('ethyleen', 'plantenhormoon (gas) dat vruchten laat rijpen')])
+         ('metamorfose', 'grote verandering van het lichaam, bv. kikkervisje wordt kikker'), ('thyroxine', 'hormoon van de schildklier'), ('etheen', 'plantenhormoon (gas) dat vruchten laat rijpen')])
 
 k_oefs = g['oefblok'](g['hernummer'](oefs_k), (KTOOL + '#lesE', 'Oefen alle lesdoelen in de tool'))
 pagina('cursus-klieren.html', T3 + '3 en 4', 'Reactie door klieren en bij andere organismen',

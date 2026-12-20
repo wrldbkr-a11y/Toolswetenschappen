@@ -412,10 +412,10 @@ WIJZIG = {
      'Al deze eindproducten van de fotosynthese heten <b>assimilaten</b>.</p>',
      '<p>In het blad maakt de plant <b>suikers</b> (glucose) door fotosynthese. Die suikers heten <b>assimilaten</b>.</p>'),
     ('<p><b>Assimilaten</b> zijn de eindproducten van de fotosynthese: <b>glucose, zetmeel, eiwitten en vetten</b>.</p>',
-     '<p><b>Assimilaten</b> zijn de <b>suikers die de plant maakt</b> bij de fotosynthese.</p>'),
+     '<p><b>Assimilaten</b> zijn de <b>stoffen die de plant zelf maakt</b>, vertrekkend van de glucose uit de fotosynthese: suikers, zetmeel, vetten en eiwitten.</p>'),
     ('<li><span class="stap">2</span> glucose, zetmeel, eiwitten en vetten</li>',
-     '<li><span class="stap">2</span> de suikers die de plant maakt bij de fotosynthese</li>'),
-    ('<td>glucose, zetmeel, eiwitten en vetten</td>', '<td>suikers die de plant maakt bij de fotosynthese</td>'),
+     '<li><span class="stap">2</span> suikers, zetmeel, vetten en eiwitten: stoffen die de plant zelf maakt, vertrekkend van de glucose uit de fotosynthese</li>'),
+    ('<td>glucose, zetmeel, eiwitten en vetten</td>', '<td>stoffen die de plant zelf maakt uit de glucose van de fotosynthese (suikers, zetmeel, vetten, eiwitten)</td>'),
     ('<b>Assimilaten</b> (glucose, zetmeel, eiwitten, vetten)', '<b>Assimilaten</b> (suikers die de plant maakt)'),
     ('Benoem de delen van de stengel.<figure',
      'Welk nummer is de vaatbundel, welk de houtvaten en welk de zeefvaten? Wat vervoert elk soort vat? '
@@ -424,7 +424,7 @@ WIJZIG = {
      '<li><span class="stap">4</span> zeefvaten</li><li><span class="stap">5</span> deelweefsel</li><li><span class="stap">6</span> houtvaten</li>'
      '<li><span class="stap">7</span> vulweefsel</li>',
      '<li><span class="stap">3</span> vaatbundel</li><li><span class="stap">6</span> houtvaten: water en mineralen, omhoog</li>'
-     '<li><span class="stap">4</span> zeefvaten: assimilaten (suikers), vooral naar beneden</li>'),
+     '<li><span class="stap">4</span> zeefvaten: assimilaten (suikers), naar beneden en naar boven</li>'),
     ('<li>Wat zijn assimilaten?</li><li>Noem de vier soorten assimilaten.</li><li>Waar worden ze gemaakt?</li>',
      '<li>Wat zijn assimilaten?</li><li>Waar worden ze gemaakt?</li><li>Langs welke weg gaan ze naar de wortel?</li>'),
     ('<li><span class="stap">a</span> de eindproducten van de fotosynthese</li><li><span class="stap">b</span> glucose, zetmeel, eiwitten en vetten</li>'

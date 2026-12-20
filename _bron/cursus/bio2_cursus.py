@@ -232,7 +232,7 @@ b1_1 = f'''{kader('Definitie', '<p>Een <b>prikkel</b> is een verandering in het 
 <p>Planten en dieren werken als een <b>systeem</b>: ze vangen een prikkel op, verwerken die en reageren erop.</p>
 {figuur(plat('svg-schema'), 'Van prikkel tot reactie: je raakt een hete kookplaat aan.')}
 {ttabel(['Stap', 'Wat gebeurt er?'], [['prikkel', 'een verandering, bv. warmte'], ['receptor', 'vangt de prikkel op en zet ze om in een impuls'], ['verwerking', 'de hersenen of het ruggenmerg beslissen wat er moet gebeuren'], ['effector', 'voert de reactie uit: een spier of een klier'], ['effect (reactie)', 'wat er gebeurt, bv. je trekt je hand terug']])}
-{ttabel(['Extern milieu (omgeving)', 'Intern milieu (in het lichaam)'], [['licht, geluid, warmte, een geur', 'te weinig water (dorst), te veel suiker in het bloed'], ['de bel van de tram aan de Beurs', 'een volle maag, een te hoge lichaamstemperatuur']])}
+{ttabel(['Extern milieu (omgeving)', 'Intern milieu (in het lichaam)'], [['licht, geluid, warmte, een geur', 'te weinig water, te veel suiker in het bloed'], ['de bel van de tram aan de Beurs', 'een volle maag, een te hoge lichaamstemperatuur']])}
 {tool(TOOL + '#f1', 'Oefen: intern of extern milieu?')}
 {denk('denk_1', 'Je ruikt frieten bij een frietkot op het Flageyplein en je krijgt honger. Welke prikkel is dat, en komt hij uit het intern of het extern milieu?', [
   ('Prikkel', 'de geur van de frieten'), ('Milieu', 'De geur komt van buiten je lichaam: extern milieu.'), ('Let op', 'Je honger zelf (een lege maag) is een prikkel uit het intern milieu.')], 'De geur is een prikkel uit het extern milieu.')}'''
@@ -255,7 +255,7 @@ b1_3 = f'''<h3>Negatief feedbacksysteem</h3>
   ['huidmondjes bij watertekort (plant)', 'negatief', 'de huidmondjes sluiten, de plant verdampt minder water'],
   ['bevalling', 'positief', 'weeën → meer oxytocine (hormoon) → sterkere weeën'],
   ['bloedstolling', 'positief', 'stollingsstoffen lokken nog meer stollingsstoffen uit, tot de wonde dicht is'],
-  ['rijpen van fruit (plant)', 'positief', 'rijpe appels maken etheen; dat laat ander fruit sneller rijpen']])}
+  ['rijpen van fruit (plant)', 'positief', 'een rijpende vrucht maakt etheen (ethyleen); etheen zet de vrucht en fruit in de buurt aan om nog meer etheen te maken, zodat het rijpen steeds sneller gaat']])}
 {tool(TOOL + '#f2', 'Bekijk negatieve en positieve feedback in de tool')}
 {denk('denk_3', 'Een rijpe appel ligt in een fruitschaal tussen groene bananen. Na twee dagen zijn de bananen geel. Is dat negatieve of positieve feedback?', [
   ('Wat gebeurt er?', 'De rijpe appel maakt etheen. Daardoor rijpen de bananen, en die maken zelf ook etheen.'), ('Gevolg', 'Er komt steeds meer etheen: het rijpen versnelt.')], 'Positieve feedback: de reactie versterkt zichzelf.')}'''
@@ -374,7 +374,7 @@ b3_3 = f'''<p>Het netvlies heeft drie lagen: <b>zenuwcellen</b>, <b>fotoreceptor
 b3_4 = f'''<p>Je ogen vangen licht op, maar je <b>hersenen</b> maken er een beeld van. Daarbij gebruiken ze ervaring en verwachtingen.</p>
 {kader('Definitie', '<p>Een <b>optische illusie</b> is een beeld dat je hersenen anders verwerken dan het in werkelijkheid is.</p>')}
 {figuur(fig_muller(), 'Welke lijn is het langst?')}
-<p>De twee lijnen zijn even lang. Door de pijlpunten verwerken je hersenen lijn A als langer.</p>
+<p>De twee lijnen zijn even lang. Door de pijlpunten verwerken je hersenen lijn A als korter en lijn B als langer.</p>
 {tool(TOOL + '#r7', 'Bekijk meer optische illusies')}'''
 b3_oef = f'''{oef_fig('opl_1', 1, 'Delen van het oog', 'Schrijf de naam van elk deel.', num('fig-oog'), [(str(i + 1), n) for i, n in enumerate(OOG)], 'Werk van voor (links) naar achter (rechts).', lab('fig-oog'))}
 {oef('opl_2', 2, 'Functies', 'Welk deel van het oog …<ol class="deelvragen" type="a"><li>maakt de pupil groter of kleiner?</li><li>brengt impulsen naar de hersenen?</li><li>breekt het licht en kan boller of platter worden?</li><li>bevat de fotoreceptoren?</li><li>beschermt het oog aan de buitenkant?</li><li>is de plaats waar je het scherpst ziet?</li></ol>', [
@@ -421,7 +421,7 @@ b4_oef = f'''{oef('opl_1', 1, 'Welke prikkel?', 'Welke prikkel vangt het organis
   ('a', 'geluid (echo)'), ('b', 'warmte'), ('c', 'uv-licht'), ('d', 'zwakke elektrische velden'), ('e', 'zwaartekracht')], '')}
 {oef('opl_2', 2, 'Welke receptor?', 'Welke soort receptor gebruikt het dier?<ol class="deelvragen" type="a"><li>de snorharen van een kat</li><li>de putjes van een groefkopslang</li><li>de ogen van een bij</li></ol>', [
   ('a', 'mechanoreceptoren'), ('b', 'thermoreceptoren'), ('c', 'fotoreceptoren')], '')}
-{oef('opl_3', 3, 'Fototropie of geotropie?', '<ol class="deelvragen" type="a"><li>Een kamerplant groeit scheef naar het raam.</li><li>Je legt een kiemende boon schuin, en de wortel buigt naar beneden.</li><li>Zonnebloemen draaien mee met de zon.</li></ol>', [
+{oef('opl_3', 3, 'Fototropie of geotropie?', '<ol class="deelvragen" type="a"><li>Een kamerplant groeit scheef naar het raam.</li><li>Je legt een kiemende boon schuin, en de wortel buigt naar beneden.</li><li>Een kiemplant in een donkere doos groeit naar een gaatje waar licht binnenkomt.</li></ol>', [
   ('a', 'fototropie'), ('b', 'geotropie'), ('c', 'fototropie')], 'Foto = licht, geo = aarde (zwaartekracht).')}
 {oef('opl_4', 4, 'Redeneren: de venusvliegenval', 'De val van een venusvliegenval klapt pas dicht als een haartje <b>twee keer</b> aangeraakt wordt. Waarom is dat nuttig voor de plant?', [
   ('Eén keer', 'Een regendruppel of een blad kan de val per ongeluk één keer raken.'), ('Twee keer', 'Een levend insect beweegt en raakt de haartjes meerdere keren.'), ('Nut', 'De plant verspilt geen energie aan dichtklappen voor niets.')], 'Zo reageert de val alleen op een prooi.')}'''
@@ -481,13 +481,13 @@ b6_3 = f'''<p>Een spier trekt samen als ze een <b>impuls</b> krijgt. Ze kan zich
 {figuur(fig_armen(), 'Biceps en triceps zijn antagonisten. Donkerrood: de spier trekt samen (kort en dik). Lichtrood: de spier is ontspannen (lang en dun).')}
 <p>Andere antagonisten: <b>quadriceps</b> (been strekken) en <b>hamstrings</b> (been buigen).</p>
 <h3>De slokdarm: peristaltiek</h3>
-<p>In de wand van de slokdarm liggen twee lagen <b>gladde spieren</b>:</p>
+<p>In de wand van de slokdarm liggen twee lagen spieren, vooral <b>gladde spieren</b>:</p>
 <ul><li><b>kringspieren</b> liggen in een kring rond de slokdarm. Trekken ze samen, dan wordt de slokdarm <b>nauwer</b>.</li>
 <li><b>lengtespieren</b> liggen in de lengte van de slokdarm. Trekken ze samen, dan wordt de slokdarm <b>korter en wijder</b>.</li></ul>
 <p>Kringspieren en lengtespieren zijn <b>antagonisten</b>: als de ene soort samentrekt, ontspant de andere.</p>
 {figuur(fig_slok(), 'Achter het voedsel wordt de slokdarm nauw, vóór het voedsel wordt hij kort en wijd.')}
 {ttabel(['Plaats', 'Kringspieren', 'Lengtespieren', 'Gevolg'], [['achter het voedsel', 'trekken samen', 'ontspannen', 'de slokdarm wordt nauw en duwt het voedsel verder'], ['vóór het voedsel', 'ontspannen', 'trekken samen', 'de slokdarm wordt kort en wijd: het voedsel kan erin']])}
-{kader('Definitie', '<p><b>Peristaltiek</b> is een golf van samentrekkingen van de kringspieren en de lengtespieren, die het voedsel door de slokdarm (en de darmen) naar de maag duwt. Ze gebeurt <b>onbewust</b>.</p>')}
+{kader('Definitie', '<p><b>Peristaltiek</b> is een golf van samentrekkingen van de kringspieren en de lengtespieren, die het voedsel door de slokdarm naar de maag duwt (en verder door de darmen). Ze gebeurt <b>onbewust</b>.</p>')}
 {figuur(fig_golf(), 'Drie momenten na elkaar: de vernauwing en het voedsel schuiven samen op.')}
 {tool(TOOL + '#e4', 'Bekijk het samentrekken en ontspannen in de tool')}
 {denk('denk_1', 'Je kan een glas water ondersteboven drinken (bv. met je hoofd naar beneden). Hoe komt het water dan toch in je maag?', [

@@ -8,9 +8,9 @@ s = re.sub(r'<!--aanvul-->.*?<!--/aanvul-->', '', s, flags=re.S)
 KADER = {
  'deel1': ('<div class="kader"><div class="kop">Herken dit · Receptoren bij dieren</div><p>Veel dieren hebben receptoren voor prikkels die wij niet waarnemen.</p>'
            '<ul><li>Een <b>bij</b> ziet uv-licht.</li><li>Een <b>slang</b> voelt warmte (infrarood) van een prooi.</li><li>Een <b>vleermuis</b> hoort de echo van haar eigen geluid.</li><li>Een <b>haai</b> voelt elektrische velden van andere dieren.</li></ul></div>'),
- 'deel2': ('<div class="kader"><div class="kop">Herken dit · Receptoren bij planten</div><p>Planten vangen prikkels op en reageren door te <b>groeien</b>: een <b>tropisme</b>.</p>'
+ 'deel2': ('<div class="kader"><div class="kop">Herken dit · Receptoren bij planten</div><p>Planten vangen prikkels op en reageren meestal door te <b>groeien</b>: een <b>tropisme</b>. Sommige planten reageren snel, doordat cellen water verliezen of opnemen (turgor): het kruidje-roer-mij-niet en de venusvliegenval.</p>'
            '<ul><li><b>Fototropie</b>: groei naar het licht (stengel).</li><li><b>Geotropie</b>: groei volgens de zwaartekracht (wortel naar beneden).</li></ul></div>'
-           '<div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Een plant heeft geen zenuwstelsel en geen spieren. Ze reageert traag, door anders te groeien.</div>'),
+           '<div style="background:#FFF7ED;border-left:4px solid #D97706;border-radius:0 8px 8px 0;padding:8px 12px;margin:12px 0"><b style="color:#B45309">Let op.</b> Een plant heeft geen zenuwstelsel en geen spieren. Ze reageert meestal traag, door anders te groeien. Snelle bewegingen (kruidje-roer-mij-niet, venusvliegenval) komen door een verandering van turgor, niet door groei.</div>'),
 }
 n = 0
 for deel, blok in KADER.items():

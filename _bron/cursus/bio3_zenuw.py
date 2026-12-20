@@ -89,13 +89,13 @@ a_oef = (oef_fig('opl_1', 1, 'Benoemen: het neuron', 'Benoem de vijf delen van h
                    [('Linksboven', 'grote hersenen'), ('Midden', 'hersenbalk'), ('Links onder', 'hersenstam'), ('Rechts onder', 'kleine hersenen'), ('Onderaan', 'ruggenmerg'), ('Evenwicht', 'de kleine hersenen')],
                    'Kleine hersenen = evenwicht.', zf('br', 460))
          + oef_fig('opl_3', 3, 'Benoemen: de synaps', 'Schrijf bij 1 tot 4 de juiste naam: eindknopje, synaptische spleet, receptor, volgend neuron. Schrijf daarna in vier stappen hoe de impuls wordt doorgegeven.', SYN.figuur('nummers', 460),
-                   [('1', 'eindknopje'), ('2', 'synaptische spleet'), ('3', 'receptor'), ('4', 'volgend neuron'), ('Stap 1', 'een elektrische impuls komt in het eindknopje'), ('Stap 2', 'blaasjes laten neurotransmitter vrij in de synaptische spleet'), ('Stap 3', 'de neurotransmitter bindt op de receptoren'), ('Stap 4', 'in het volgende neuron ontstaat een nieuwe elektrische impuls')],
+                   [('1', 'eindknopje'), ('2', 'synaptische spleet'), ('3', 'receptor'), ('4', 'volgend neuron'), ('Stap 1', 'een elektrische impuls komt in het eindknopje'), ('Stap 2', 'blaasjes laten neurotransmitter vrij in de synaptische spleet'), ('Stap 3', 'de neurotransmitter bindt op de receptoreiwitten'), ('Stap 4', 'in het volgende neuron ontstaat een nieuwe elektrische impuls')],
                    'In de synaps gaat de overdracht chemisch.', SYN.figuur('labels', 460))
          + oef('opl_4', 4, 'CZS of PZS?', '<ol class="deelvragen" type="a"><li>ruggenmerg</li><li>de zenuw in je arm</li><li>kleine hersenen</li><li>de zenuw van je oog naar je hersenen</li></ol>', [
              ('a', 'CZS'), ('b', 'PZS'), ('c', 'CZS'), ('d', 'PZS')], 'CZS = hersenen en ruggenmerg; PZS = alle zenuwen.')
          + oef('opl_5', 5, 'Welk neuron?', '<ol class="deelvragen" type="a"><li>Brengt de impuls van je huid naar je ruggenmerg.</li><li>Ligt in je ruggenmerg tussen twee andere neuronen.</li><li>Brengt de impuls naar je beenspier.</li></ol>', [
              ('a', 'sensorisch neuron'), ('b', 'schakelneuron'), ('c', 'motorisch neuron')], 'Sensorisch naar het CZS, motorisch van het CZS weg.')
-         + oef('opl_6', 6, 'Redeneren: een val op het hoofd', 'Bij een val met de step botst Imane met haar hoofd op de grond. Welke vier dingen beschermen haar hersenen? Welke bescherming kan ze zelf toevoegen?', [
+         + oef('opl_6', 6, 'Redeneren: een val op het hoofd', 'Bij een val met de step botst Imane met haar hoofd op de grond. Welke vier dingen beschermen haar centraal zenuwstelsel? Welke bescherming kan ze zelf toevoegen?', [
              ('Lichaam', 'schedel, hersenvliezen, hersenvocht (vangt de schok op)'), ('Zelf', 'een helm dragen')], 'Schedel, hersenvliezen en hersenvocht; een helm helpt extra.'))
 a_sam = '''<p>Het <b>zenuwstelsel</b> (snel, elektrische impulsen via zenuwen) en het <b>hormoonstelsel</b> (trager, hormonen via het bloed) coördineren de reacties op prikkels.</p>
 <p><b>CZS</b> = hersenen + ruggenmerg; <b>PZS</b> = alle zenuwen. Bescherming: schedel, wervelkolom, hersenvliezen, hersenvocht.</p>
@@ -137,7 +137,7 @@ C_a = dict(delen=[
  D('Binnen een neuron gaat een impuls elektrisch. Tussen twee neuronen, in de synaps, gaat hij chemisch.',
    ('Van neuron 1 naar neuron 2', 'Hoe geraakt een impuls van het ene neuron in het volgende?',
     [('Elektrisch', 'de impuls loopt over het axon naar het eindknopje.'), ('Chemisch', 'in de synaps komen neurotransmitters vrij, want een elektrische impuls kan niet over de spleet.'),
-     ('Opnieuw elektrisch', 'de neurotransmitter bindt op de receptoren; in neuron 2 start een nieuwe impuls.')]),
+     ('Opnieuw elektrisch', 'de neurotransmitter bindt op de receptoreiwitten; in neuron 2 start een nieuwe impuls.')]),
    [('Waarom kan een elektrische impuls niet over de synaptische spleet?', 'De neuronen raken elkaar niet; de spleet onderbreekt de elektrische geleiding.'),
     ('Waarom gaat een impuls sneller in een axon met myelineschede?', 'De impuls springt van opening tot opening.')],
    ([('Wat is een synaps?', 'de plaats waar een neuron een impuls doorgeeft aan de volgende cel')],
@@ -150,7 +150,7 @@ C_a = dict(delen=[
         'Ogen → sensorisch → grote hersenen → motorisch → beenspieren.',
         'Gebruik het schema prikkel → receptor → verwerking → effector → effect. Zet bij elke pijl het juiste neuron. Denk ook aan het evenwicht.'),
        ('Uitdaging · Een gif in de synaps', 'Sommige slangengiffen blokkeren de receptoren van de spier in de synaps. Wat gebeurt er met de impuls? Waarom kan het slachtoffer niet meer bewegen?',
-        [('Normaal', 'neurotransmitter bindt op de receptoren van de spier: nieuwe impuls, de spier trekt samen.'), ('Met gif', 'de receptoren zijn bezet: de neurotransmitter kan niet binden.'), ('Gevolg', 'geen nieuwe impuls in de spier: de spier trekt niet samen.')],
+        [('Normaal', 'neurotransmitter bindt op de receptoreiwitten van de spier: nieuwe impuls, de spier trekt samen.'), ('Met gif', 'de receptoren zijn bezet: de neurotransmitter kan niet binden.'), ('Gevolg', 'geen nieuwe impuls in de spier: de spier trekt niet samen.')],
         'De overdracht in de synaps stopt.', 'Volg de vier stappen van de chemische overdracht.'),
        ('Uitdaging · Myelineschede', 'Bij de ziekte MS raakt de myelineschede beschadigd. Voorspel wat er met de impulsen gebeurt en welk gevolg dat heeft voor het bewegen.',
         [('Myelineschede', 'isoleert en maakt de geleiding sneller.'), ('Beschadigd', 'de impulsen gaan trager of komen niet goed aan.'), ('Gevolg', 'bewegingen gaan trager of minder goed.')],
@@ -179,7 +179,7 @@ b1 = f'''{ttabel(['', 'Animaal zenuwstelsel', 'Autonoom zenuwstelsel'], [
 {tool(ZT + '#lesC', 'Bekijk het animale en het autonome zenuwstelsel in de tool')}'''
 b2 = f'''{kader('Reflex', '<p>Een <b>reflex</b> is een snelle, automatische reactie. Je denkt er niet over na. De impuls gaat via het <b>ruggenmerg</b> of de <b>hersenstam</b>, niet via de grote hersenen. Dat bespaart tijd en beschermt je.</p>')}
 {figuur(zf('rb', 660), 'De reflexboog bij een hete pan: receptor → sensorisch neuron → schakelneuron in het ruggenmerg → motorisch neuron → spier.')}
-{kader('Bewuste beweging', '<p>Bij een <b>bewuste beweging</b> beslis je zelf. De impuls gaat via het ruggenmerg naar de <b>grote hersenen</b>. Daar wordt de informatie verwerkt en vertrekt het bevel naar de spieren. Dat duurt langer.</p>')}
+{kader('Bewuste beweging', '<p>Bij een <b>bewuste beweging</b> beslis je zelf. De impuls gaat naar de <b>grote hersenen</b>: vanuit romp en ledematen via het ruggenmerg, vanuit oog en oor rechtstreeks via een zenuw. Daar wordt de informatie verwerkt en vertrekt het bevel naar de spieren. Dat duurt langer.</p>')}
 <p>Bij de hete pan trek je je hand al terug vóór je de pijn voelt. De impuls gaat pas daarna verder naar je hersenen.</p>
 {tool(ZT + '#lesC', 'Volg de impuls bij een reflex en bij een bewuste beweging')}
 {denk('denk_1', 'Waarom is een reflex sneller dan een bewuste beweging?', [
@@ -187,7 +187,7 @@ b2 = f'''{kader('Reflex', '<p>Een <b>reflex</b> is een snelle, automatische reac
 b3 = f'''{ttabel(['', 'Zenuwstelsel', 'Hormoonstelsel'], [['boodschapper', 'elektrische impuls (en neurotransmitter)', 'hormoon'], ['weg', 'via zenuwen', 'via het bloed'],
   ['snelheid', 'zeer snel (milliseconden)', 'trager (seconden tot uren)'], ['duur van het effect', 'kort', 'lang'], ['bereik', 'een bepaalde spier of klier', 'alle cellen met de juiste receptor (doelorganen)']])}
 {kader('Voorbeeld · Schrik', '<p>Je schrikt van een harde knal in de metro. Je zenuwstelsel laat je meteen opspringen. Tegelijk stuurt het een impuls naar de <b>bijnieren</b>. Die geven <b>adrenaline</b> af aan het bloed: je hart blijft nog een tijd sneller kloppen.</p>')}'''
-b4 = f'''<p>De hoeveelheid glucose (suiker) in je bloed moet tussen <b>0,7 en 1,1 gram per liter</b> blijven. De <b>alvleesklier</b> houdt die <b>bloedsuikerspiegel</b> constant met twee hormonen: <b>homeostase</b>.</p>
+b4 = f'''<p>De hoeveelheid glucose (suiker) in je bloed moet nuchter tussen <b>0,7 en 1,1 gram per liter</b> blijven (na een maaltijd even hoger). De <b>alvleesklier</b> houdt die <b>bloedsuikerspiegel</b> constant met twee hormonen: <b>homeostase</b>.</p>
 {figuur(zf('bsch', 660), 'De regeling van de bloedsuikerspiegel. Het is negatieve feedback: de reactie werkt de verandering tegen.')}
 {ttabel(['', 'Insuline', 'Glucagon'], [['wanneer?', 'te veel suiker, bv. na het eten', 'te weinig suiker, bv. na het sporten'],
   ['wat gebeurt er?', 'lever en spieren nemen glucose op en slaan het op als glycogeen', 'de lever zet glycogeen om in glucose en geeft dat af'], ['gevolg', 'de bloedsuikerspiegel <b>daalt</b>', 'de bloedsuikerspiegel <b>stijgt</b>']])}
@@ -207,14 +207,14 @@ b_oef = (oef_fig('opl_1', 1, 'Tekenen: de reflexboog', 'Benoem de delen bij de l
              ('a', 'zenuwstelsel: snel en kort, één spier'), ('b', 'hormoonstelsel: traag, het effect duurt lang')], 'Snel en kort = zenuw; traag en lang = hormoon.')
          + oef('opl_6', 6, 'Redeneren: diabetes type 1', 'Jonas heeft diabetes type 1. Waarom moet hij insuline inspuiten, en waarom vooral na het eten?', [
              ('Oorzaak', 'Zijn alvleesklier maakt geen insuline.'), ('Na het eten', 'De bloedsuikerspiegel stijgt. Zonder insuline nemen lever en spieren de glucose niet op.')], 'De ingespoten insuline laat de bloedsuikerspiegel dalen.'))
-b_sam = '''<p><b>Animaal zenuwstelsel</b>: bewust, skeletspieren, met je wil. <b>Autonoom zenuwstelsel</b>: vanzelf, organen (hart, ademhaling, vertering).</p>
+b_sam = '''<p><b>Animaal zenuwstelsel</b>: bewust, skeletspieren, met je wil. <b>Autonoom zenuwstelsel</b>: vanzelf, organen (hart, vertering, zweetklieren). De ademhaling gaat vanzelf (hersenstam), maar je kan ze ook bewust sturen.</p>
 <p><b>Reflex</b>: snel en automatisch, via het <b>ruggenmerg</b> of de <b>hersenstam</b>. <b>Bewuste beweging</b>: via de <b>grote hersenen</b>, trager.</p>
 <p><b>Zenuwstelsel</b>: impulsen via zenuwen, snel en kort. <b>Hormoonstelsel</b>: hormonen via het bloed, traag en lang.</p>
 <p><b>Bloedsuikerspiegel</b>: de alvleesklier maakt <b>insuline</b> (spiegel daalt) of <b>glucagon</b> (spiegel stijgt). <b>Diabetes</b>: type 1, type 2, zwangerschapsdiabetes.</p>'''
 C_b = dict(delen=[
- D('Het animale zenuwstelsel stuur je zelf. Het autonome zenuwstelsel werkt vanzelf.',
+ D('Het animale zenuwstelsel kan je zelf sturen. Het autonome zenuwstelsel werkt vanzelf.',
    ('Trappen oplopen', 'Je loopt de trappen op naar je klas. Welke stelsels zijn aan het werk?',
-    [('Bewust', 'je beenspieren bewegen omdat jij dat wil: animaal.'), ('Vanzelf', 'je hart klopt sneller en je ademt dieper, zonder dat je erover nadenkt: autonoom.'), ('Besluit', 'de twee werken tegelijk.')]),
+    [('Bewust', 'je beenspieren bewegen omdat jij dat wil: animaal.'), ('Vanzelf', 'je hart klopt sneller en je zweet, zonder dat je erover nadenkt: autonoom.'), ('Besluit', 'de twee werken tegelijk.')]),
    [('Waarom kan je je hartslag niet met je wil stoppen?', 'De hartslag wordt geregeld door het autonome zenuwstelsel.'), ('Welke effectoren stuurt het animale zenuwstelsel?', 'De skeletspieren.')],
    ([('Noem een skeletspier.', 'biceps, dijspier')], [('Vertering: animaal of autonoom?', 'autonoom'), ('Je gsm pakken?', 'animaal')],
     [('Autonoom = …', 'vanzelf, niet met je wil')])),

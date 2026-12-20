@@ -123,7 +123,7 @@ D.update({
  'chemie-atomen-elementen': {'chemie-atoommodellen.html#les12': ('Z', ['Leer de symbolen met de tegels.', 'Doe de reeks tot je alles juist hebt.'], 'drie symbolen die je moeilijk vond.')},
  'chemie-atoombouw': {'chemie-atoombouw.html#les22': ('Z', ['Bouw het atoom uit de notatie.', 'Maak minstens 6 atomen.'], 'hoe je het aantal neutronen berekent.')},
  'chemie-pse': {'chemie-pse.html#lesB': ('Z', ['Klik op 6 elementen van verschillende groepen.', 'Zeg telkens eerst zelf: groep, periode, metaal of niet-metaal. Controleer dan.'], 'het verband tussen de groep en het aantal valentie-elektronen.')},
- 'chemie-ionvorming': {'chemie-ionvorming.html#lesA': ('Z', ['Bouw 6 ionen.', 'Voorspel eerst: geeft het atoom elektronen af of neemt het er op?'], 'de lading van een ion van groep 2 en van groep 17.')},
+ 'chemie-ionvorming': {'chemie-ionvorming.html#lesA': ('Z', ['Bouw 6 ionen.', 'Voorspel eerst: geeft het atoom elektronen af of neemt het er op?'], 'de lading van een ion van groep IIa en van groep VIIa.')},
  'chemie-samenstelling': {'chemie-samenstelling.html#lesB': ('Z', ['Lees 6 formules met de formulelezer.', 'Zeg eerst zelf hoeveel atomen van elke soort er zijn.'], 'het verschil tussen een index en een coëfficiënt.')},
  'chemie-bindingen': {'chemie-samenstelling.html#lesC': ('B', ['Bekijk eerst samen de ionbinding.', 'Voorspel bij NaCl, H₂O en Cu: ionbinding, atoombinding of metaalbinding?', 'Controleer in de tool.'], 'hoe je aan de soorten atomen ziet welke binding het is.')},
  'chemie-reactiewetten': {'chemie-reactie.html#lesB': ('Z', ['Balanceer 6 reacties in de tool.', 'Tel na elke coëfficiënt opnieuw de atomen.'], 'één reactie die eerst niet lukte: wat deed je fout?')},
