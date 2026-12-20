@@ -39,8 +39,8 @@ FORM = {
         ('Krachtmoment', 'M = F · r (r = krachtarm)', 'N · m'),
         ('Schuine kracht op afstand l', 'M = F · l · sin α', 'N · m'),
         ('Momentenbalans', f'M{s("tegen wijzerzin")} = M{s("wijzerzin")}', '')]),
-    ('Thema 4 · H1 Basisbegrippen van een beweging', SNEL[:2]),
-    ('Thema 4 · H2 Snelheid', SNEL[2:]),
+    ('Thema 3 · H1 Basisbegrippen van een beweging', SNEL[:2]),
+    ('Thema 3 · H2 Snelheid', SNEL[2:]),
 ],
 'fysica-4nw': [
     ('Thema 1 · H1 Druk bij vaste stoffen', [('Druk', 'p = ' + fr('F', 'A'), 'Pa = N/m²'), ('Oppervlakte', '1 m² = 10⁴ cm²', '')]),

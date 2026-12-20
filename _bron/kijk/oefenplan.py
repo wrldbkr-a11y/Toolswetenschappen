@@ -111,7 +111,7 @@ BRON = {
          'T2 H2': [('krachten-beweging', None, '!h3beweging')], 'T2 H3': [('krachten-beweging', None, 'h3beweging*')],
          'T2 H1': [('zwaartekracht-wrijving-veer', None, 'rekenen')], 'T2 H4': [('zwaartekracht-wrijving-veer', None, '!rekenen+wrijving+veer')],
          'T2 H5': [('zwaartekracht-wrijving-veer', None, 'wrijving')], 'T2 H6': [('zwaartekracht-wrijving-veer', None, 'veer*')],
-         'T2 H7': [('krachtmoment',)], 'T4 H2': [('snelheid',)]},
+         'T2 H7': [('krachtmoment',)], 'T3 H2': [('snelheid',)]},
  '4NW': {'T1 H1': [('druk-vaste-stoffen',)], 'T1 H2': [('druk-gassen',)], 'T1 H3': [('druk-vloeistoffen',)], 'T1 H4': [('archimedes',)],
          'T2 H1': [('energie-systemen',)], 'T2 H2': [('arbeid-vermogen',)], 'T2 H3': [('energie-behoud',)],
          'T5 H1': [('warmte',)], 'T5 H2': [('faseovergangen',)], 'T5 H3': [('gaswetten',)],

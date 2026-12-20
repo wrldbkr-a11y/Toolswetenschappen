@@ -206,7 +206,7 @@ CARTOONS = [
                'moment: kracht maal arm (M = F · r). Hoe groter de arm, hoe kleiner de kracht die je nodig hebt voor hetzelfde '
                'moment. Daarom zit de klink zo ver mogelijk van de draaias.'),
 
-    # ---------------- 3NW · Thema 4 Snelheid ----------------
+    # ---------------- 3NW · Thema 3 Snelheid ----------------
     dict(pagina='cursus-snelheid', van=1, scene='bakker',
          vraag='Je wandelt van thuis naar de bakker, 300 m verder, en daarna terug naar huis. Hoeveel ben je verplaatst?',
          mening=[('Ilias', '600 m. Ik heb 300 m heen en 300 m terug gestapt.'),

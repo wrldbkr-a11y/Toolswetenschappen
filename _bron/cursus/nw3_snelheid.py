@@ -1,4 +1,4 @@
-# Cursus fysica 3NW · Thema 4 Snelheid (hoofdstuk 1 en 2), nieuw formaat.
+# Cursus fysica 3NW · Thema 3 Snelheid (hoofdstuk 1 en 2), nieuw formaat.
 # Gebruik:  cd /home/claude/cursus && python3 /home/claude/toolswetenschappen/_bron/cursus/nw3_snelheid.py
 # Vertrekt van de 3ASO-cursus (snelheid_3aso.py) en voegt de NW-leerstof toe: bewegingstoestanden in x(t) en v(t)
 # (ook versnellen en vertragen), van x(t) naar v(t) en de oppervlakte onder de v(t)-grafiek als verplaatsing.
@@ -71,7 +71,7 @@ oefs += zinnen_oef('cursus-snelheid.html', False, oefs.count('class="oef"') + 1)
 blokken += [blok('oefeningen', '', 'Oefeningen op papier', oefs + uitdagingen(C['uitd'], False), 'oefeningen'),
             blok('begrippen', '', 'Begrippenlijst', begrippen(C['begrip'])),
             blok('samenvatting', '', 'Samenvatting', samenv, 'samenvatting')]
-BM.bouw('cursus-snelheid.html', 'Fysica 3de jaar · Thema 4 Snelheid · Hoofdstuk 1 en 2', 'Snelheid',
+BM.bouw('cursus-snelheid.html', 'Fysica 3de jaar · Thema 3 Snelheid · Hoofdstuk 1 en 2', 'Snelheid',
         'Werk dit thema samen met de tool <a href="snelheid-afgelegde-weg.html">Snelheid en afgelegde weg</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.',
         blokken, vrijgave(blokken, delen), [])
 print('gemaakt: cursus-snelheid.html')

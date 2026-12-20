@@ -79,7 +79,7 @@ def krachten(s):
 bouw('krachten.html', 'krachten-3aso.html', krachten)
 
 bouw('snelheid-afgelegde-weg.html', 'snelheid-3aso.html', lambda s: vervang(s, [
-    ('Fysica 3de jaar · Thema 4 · Snelheid · hoofdstuk 1 en 2', EY + 'Thema 2 · Rechtlijnige bewegingen · hoofdstuk 1 en 2'),
+    ('Fysica 3de jaar · Thema 3 · Snelheid · hoofdstuk 1 en 2', EY + 'Thema 2 · Rechtlijnige bewegingen · hoofdstuk 1 en 2'),
     ('<button type="button" id="tab-vt"', '<button type="button" style="display:none" id="tab-vt"'),
     ('<nav class="snav" id="snav"></nav>\n', '<nav class="snav" id="snav"></nav>\n' + lesdoelen('snelheid', [('1 Basisbegrippen', ['Ik geef het verschil weer tussen de begrippen puntmassa, baan, positie, tijdstip, verplaatsing en tijdsverloop.']), ('2.1 Gemiddelde en ogenblikkelijke snelheid', ['Ik leg het begrip snelheid uit.', 'Ik geef het verschil weer tussen de gemiddelde snelheid en de ogenblikkelijke snelheid.']), ('2.2 Eenparig rechtlijnige beweging', ['Ik beschrijf en herken een eenparig rechtlijnige beweging.', 'Ik gebruik de formule voor het berekenen van de gemiddelde snelheid.', 'Ik vorm de formule van de gemiddelde snelheid om voor het berekenen van de verplaatsing en het tijdsverloop.', 'Ik teken de x(t)-grafiek en de v(t)-grafiek van een eenparig rechtlijnige beweging.', 'Ik geef het verband weer tussen de helling van de grafiek en de snelheid van een lichaam.', 'Ik leg het differentiequotiënt Δx/Δt uit.'])], breed='none', pad='0')),
     ('Kijk naar de <b>helling</b> van de x(t)-grafiek en de <b>oppervlakte</b> onder de v(t)-grafiek.', 'Kijk naar de <b>helling</b> van de x(t)-grafiek en naar de v(t)-grafiek.'),

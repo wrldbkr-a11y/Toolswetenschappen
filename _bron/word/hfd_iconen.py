@@ -48,7 +48,7 @@ NIEUW = {
 
 # Per cursus: hoofdstuk (thema, nummer) -> icoon. Binnen één cursus komt elk icoon maar één keer voor.
 HFD = {
- 'fysica-3nw': {'1_1': 'lamp', '1_2': 'spiegel', '1_3': 'optica', '1_4': 'lens', '2_1': 'rekenen', '2_2': 'krachten', '2_3': 'beweging', '2_4': 'aarde', '2_5': 'wrijving', '2_6': 'veer', '2_7': 'wip', '4_1': 'as', '4_2': 'grafiek'},
+ 'fysica-3nw': {'1_1': 'lamp', '1_2': 'spiegel', '1_3': 'optica', '1_4': 'lens', '2_1': 'rekenen', '2_2': 'krachten', '2_3': 'beweging', '2_4': 'aarde', '2_5': 'wrijving', '2_6': 'veer', '2_7': 'wip', '3_1': 'as', '3_2': 'grafiek'},
  'fysica-4nw': {'1_1': 'punaise', '1_2': 'ballon', '1_3': 'druk', '1_4': 'boot', '2_1': 'energie', '2_2': 'arbeid', '2_3': 'rendement', '3_1': 'warmte', '3_2': 'ijsblok', '3_3': 'zuiger', '4_1': 'ladingen', '4_2': 'batterij', '4_3': 'meter', '4_4': 'schakeling'},
  'fysica-5wet': {'1_1': 'elektroscoop', '1_2': 'ladingen', '1_3': 'veldlijnen', '1_4': 'potentiaal', '2_3': 'schakeling', '3_1': 'magneet', '3_2': 'motor', '3_3': 'spoel', '4_1': 'atoom', '4_2': 'straling', '4_3': 'centrale'},
  'fysica-3aso': {'1_1': 'rekenen', '1_2': 'krachten', '1_3': 'beweging', '1_4': 'aarde', '1_5': 'veer', '2_1': 'as', '2_2': 'grafiek'},
