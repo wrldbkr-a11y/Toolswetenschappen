@@ -47,7 +47,7 @@ const mathKids = rs => { const out = []; let buf = '';
   (rs || []).forEach(r => { if (!r.t) return;
     if (r.sub || r.sup) { const base = buf.slice(-1) || ' '; buf = buf.slice(0, -1); flush();
       out.push(r.sub ? new MathSubScript({ children: [new MathRun(base)], subScript: [new MathRun(r.t)] }) : new MathSuperScript({ children: [new MathRun(base)], superScript: [new MathRun(r.t)] })); }
-    else buf += r.t; });
+    else buf += r.t.replace(/\|/g, '\u2223'); });   // | wordt ∣: LibreOffice leest een losse | in een formule als haakje
   flush(); return out; };
 // √( breuk ) wordt een echte vierkantswortel in Word
 const wortels = rs => { const out = [];
