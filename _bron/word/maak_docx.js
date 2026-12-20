@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { Math: OMath, MathRun, MathFraction, MathSubScript, MathSuperScript, Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType, ShadingType, BorderStyle,
-  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation, SectionType, HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, HorizontalPositionAlign, TextWrappingType, TextWrappingSide } = require('docx');
+  AlignmentType, LevelFormat, MathRadical, TabStopType, ImageRun, ExternalHyperlink, Footer, Header, PageNumber, TableOfContents, PageBreak, PageOrientation, SectionType, HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, HorizontalPositionAlign, TextWrappingType, TextWrappingSide, VerticalAlign } = require('docx');
 
 /* naam van elke tool zoals op de tegel van Leerplek wetenschappen (uit index.html) */
 const TOOLNAAM = (() => { const m = {}; try {
@@ -474,6 +474,26 @@ bijlagen.forEach(B => {
     if (x.it.besluit && x.it.besluit.length) kids.push(new Paragraph({ spacing: { after: 80 }, indent: { left: 280 }, children: [new TextRun({ text: '→ ', bold: true, font: SERIF, color: '1F7A4A' }), ...runs(x.it.besluit, { bold: true, color: '1F7A4A' })] }));
   });
 });
+}
+
+// formularium achteraan (MD 06.40): alle formules per hoofdstuk, het groeit mee met de cursus
+if (META.formularium) {
+  const F = META.formularium;
+  const rand = { style: BorderStyle.SINGLE, size: 4, color: 'D3DCE5' }, geen = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
+  const RB = { top: rand, bottom: rand, left: geen, right: geen };
+  const ws = [500, 3300, 3300, 1926];
+  const cel = (kids, w) => new TableCell({ width: { size: w, type: WidthType.DXA }, borders: RB, margins: { top: 80, bottom: 80, left: 80, right: 80 }, verticalAlign: VerticalAlign.CENTER,
+    children: [new Paragraph({ spacing: { after: 0 }, children: kids })] });
+  kids.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun(`Formularium ${F.naam}`)] }));
+  kids.push(par([{ t: 'Alle formules van het jaar, per hoofdstuk. Na elk hoofdstuk komen er formules bij. Vink aan wat je al gezien hebt. Gebruik het formularium om te oefenen en om een formule terug te vinden. Weet ook wat elke letter betekent en in welke eenheid je ze schrijft.' }]));
+  F.hfd.forEach(h => {
+    kids.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: h.titel, bold: true, font: SANS, color: NAVY, size: 21 })] }));
+    kids.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, rows: h.rijen.map((r, i) => new TableRow({ cantSplit: true, children: [
+      cel([new TextRun({ text: '☐', font: SANS, size: 20 })], ws[0]),
+      cel([new TextRun({ text: r.g, font: SANS, size: 19 })], ws[1]),
+      cel(runs(r.f, { bold: true, size: 20 }), ws[2]),
+      cel([new TextRun({ text: r.e, font: SANS, size: 18, color: DIM })], ws[3])] })) }));
+  });
 }
 
 // foutenlogboek achteraan de jaarcursus (leerlingenversie)

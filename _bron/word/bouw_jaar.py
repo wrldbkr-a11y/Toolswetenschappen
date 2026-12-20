@@ -40,6 +40,29 @@ def plan(o):
     return th, list(dict.fromkeys(h['page'] for h in alle))
 
 
+def html_runs(h):
+    """formule-HTML (fr, sub, sup) → runs voor maak_docx.js"""
+    import html as H
+    out = []
+    pos = 0
+    for m in re.finditer(r'<span class="fr"><span>(.*?)</span><span>(.*?)</span></span>|<sub>(.*?)</sub>|<sup>(.*?)</sup>', h):
+        if m.start() > pos: out.append({'t': H.unescape(h[pos:m.start()])})
+        if m.group(1) is not None: out.append({'frac': {'t': html_runs(m.group(1)), 'n': html_runs(m.group(2))}})
+        elif m.group(3) is not None: out.append({'t': H.unescape(m.group(3)), 'sub': True})
+        else: out.append({'t': H.unescape(m.group(4)), 'sup': True})
+        pos = m.end()
+    if pos < len(h): out.append({'t': H.unescape(h[pos:])})
+    return out
+
+
+def formularium(vid):
+    import sys as _s
+    _s.path.insert(0, '/home/claude/toolswetenschappen/_bron/kijk')
+    from formularium_inhoud import FORM, NAAM
+    if vid not in FORM: return None
+    return dict(naam=NAAM[vid], hfd=[dict(titel=t, rijen=[dict(g=g, f=html_runs(f), e=e) for g, f, e in rijen]) for t, rijen in FORM[vid]])
+
+
 def bouw(o):
     vak, kort, maker = LABEL[o['id']]
     th, paginas = plan(o)
@@ -50,6 +73,7 @@ def bouw(o):
         naam = f'Cursus_{vak}_{kort}_volledig_jaar{"_leerkracht" if edi else ""}.docx'
         meta = dict(voorblad=f'{BD}voorblad_{o["id"]}.png', boven=f'{vak.upper()} {kort}' + (' · LEERKRACHT' if edi else ''), titel=vak, sub=sub, maker=maker, jaar=jf, geenBijlage=True,
                     **({'pse': [BD + 'pse_kleur.png', BD + 'pse_leeg.png']} if o['id'] == 'chemie-3aso' else {}),
+                    **({'formularium': formularium(o['id'])} if formularium(o['id']) else {}),
                     intro=INTRO if not edi else 'Leerkrachtenversie: per deel staan wisbordvragen met het antwoord en de typische fout.')
         env = dict(os.environ, **({'EDI': '1'} if edi else {}))
         subprocess.run(['node', 'extract.js', *paginas], cwd=WD, env=env, check=True, stdout=subprocess.DEVNULL)
