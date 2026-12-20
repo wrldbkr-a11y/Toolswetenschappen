@@ -224,7 +224,7 @@ function blokken(items, ctx) {
             borders: { top: geen, bottom: geen, right: geen, left: { style: BorderStyle.SINGLE, size: 12, color: 'B7C0C8' } },
             children: [new Paragraph({ spacing: { after: 60 }, children: [...icoon('potlood'), new TextRun({ text: it.kop, bold: true, font: SANS, color: '4F6475', size: 19 })] }), ...blokken(it.body, ctx)] })] })] }));
           out.push(ruimte(10)); break; }
-        if (RUSTIG) out.push(ruimte(4));
+        if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 80, lineRule: 'exact' }, children: [] }));   // kop + kader samen
         out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 19 : 20 })] }), ...(RUSTIG ? klein(19, () => blokken(it.body, ctx)) : blokken(it.body, ctx))],
         RUSTIG ? { fill: 'F7F9FB', rand: NAVY, links: 18, alle: 'D5DDE5' } : { fill: 'EAEFF5' })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
       case 'verd': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop.toUpperCase(), bold: true, font: SANS, color: '6B5D33', size: 18 })] }), ...blokken(it.body, ctx)], { fill: 'FBF8F0', rand: '8A7F63', stijl: BorderStyle.DASHED, alle: '8A7F63', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
