@@ -37,10 +37,17 @@ ENKEL5WET = {'lorentzkracht': {'6'},
              'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
              'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', 'K1', 'U2', 'U3'}}
 
-def verdeel(lijst, kaart=None, cap=None, nodig=()):
+# Met de hand vastgelegd (gaat voor op de regels): pagina -> {oefening: 'klas' | 'thuis' | 'extra'}.
+# Druk 4NW (december 2026): LPD 6F vraagt verklaren; rekenen en omvormen blijven (LPD 1F, samenhang wiskunde 'formules omvormen').
+# Daarom elke keer één omvormoefening in de klas of thuis, en niet twee hydraulische berekeningen in de klas.
+VAST = {'druk-vaste-stoffen': {'4': 'thuis', '8': 'extra'},
+        'druk-vloeistoffen': {'3': 'klas', '8': 'thuis', '9': 'extra'}}
+
+def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
     thuis: hoogstens THUIS_MAX, telkens de laatste oefening van een soort (nooit de eerste van een soort).
     in de klas: al de rest, ook 'Van pijlen naar zinnen' (samen redeneren)."""
+    volg = [nr for nr, _ in lijst]
     wr = [nr for nr, _ in lijst if re.fullmatch(r'[WR]\d+', nr)]   # waar of niet waar / wat klopt niet: de eerste W en de R in de klas,
     lijst = [x for x in lijst if x[0] not in wr]                       # de tweede W voor toets en examen (zelfde soort vraag)
     wr_klas = [n for n in wr if n.startswith('W')][:1]                 # W1: kort, in de klas (± 5 min)
@@ -86,6 +93,15 @@ def verdeel(lijst, kaart=None, cap=None, nodig=()):
         else:
             klas += [n for n in weg if n in nodig]; extra += [n for n in weg if n not in nodig]
     klas += wr_klas; toets += [n for n in wr if n not in wr_klas and n not in wr_thuis]
+    if vast:
+        for nr, lab in vast.items():
+            if nr not in volg: continue
+            for l in (klas, thuis, extra, toets):
+                if nr in l: l.remove(nr)
+            kern.discard(nr)
+            {'klas': klas, 'thuis': thuis, 'extra': extra}[lab].append(nr)
+        o = lambda l: sorted(l, key=lambda n: (n[0] in 'KW', volg.index(n)))
+        klas, thuis, extra = o(klas), o(thuis), o(extra)
     if kaart is not None:
         for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
         for nr in extra: kaart[nr] = 'extra'
@@ -183,7 +199,7 @@ def plan():
                     k, t, s = verdeel_lawi([x for x in lijst if x[0] not in weg], KAART_LAWI.setdefault('cursus-' + p, {}), NODIG_LAWI.get('cursus-' + p, ()))
                     if weg: s += f' · alleen 5Wet: {", ".join(weg)}'
                 else:
-                    k, t, s = verdeel(lijst, KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()))
+                    k, t, s = verdeel(lijst, KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()), VAST.get(p))
                 pre = '' if len(bronnen) == 1 or sec else p.replace('chemie-', '').replace('-', ' ') + ': '
                 delen.append((pre, k, t, s))
             uit[f'{klas}|{sleutel}'] = ['; '.join(pre + x for pre, *xs in delen for x in [xs[i]] if x) for i in range(3)]
