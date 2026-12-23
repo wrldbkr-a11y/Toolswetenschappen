@@ -35,13 +35,17 @@ MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
 KLAS_LAWI = 2   # 5LaWi: per hoofdstuk hoogstens 2 oefeningen in de klas (de eerste kernoefeningen); de rest thuis (hoogstens THUIS_MAX) of extra
 ENKEL5WET = {'lorentzkracht': {'6'},
              'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
-             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', 'K1', 'U2', 'U3'}}
+             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'K1', 'U2', 'U3'}}
+EXTRA_LAWI = {'radioactiviteit': {'6'}}   # 5LaWi: rustenergie berekenen is daar geen doel; de effecten (11) en de veiligheid (12) wel
 
 # Met de hand vastgelegd (gaat voor op de regels): pagina -> {oefening: 'klas' | 'thuis' | 'extra'}.
 # Druk 4NW (december 2026): LPD 6F vraagt verklaren; rekenen en omvormen blijven (LPD 1F, samenhang wiskunde 'formules omvormen').
 # Daarom elke keer één omvormoefening in de klas of thuis, en niet twee hydraulische berekeningen in de klas.
 VAST = {'druk-vaste-stoffen': {'4': 'thuis', '8': 'extra'},
-        'druk-vloeistoffen': {'3': 'klas', '8': 'thuis', '9': 'extra'}}
+        'druk-vloeistoffen': {'3': 'klas', '8': 'thuis', '9': 'extra'},
+        # werkwoorden.py (december 2026): deze oefeningen halen het handelingswerkwoord van het leerplandoel, dus iedereen maakt ze
+        'stroomkring': {'14': 'klas', '15': 'klas'}, 'energie-systemen': {'17': 'klas'},
+        'radioactiviteit': {'11': 'klas', '12': 'klas'}, 'lorentzkracht': {'12': 'klas'}, 'atoommodel': {'14': 'klas'}}
 
 def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
@@ -196,7 +200,7 @@ def plan():
                 lijst = kies(oefeningen(p, sec), flt)
                 if klas == '5LaWi':     # eigen plan, schrijft niet in KAART (de labels in de cursus volgen 5Wet)
                     weg = [nr for nr, _ in lijst if nr in ENKEL5WET.get(p, ())]
-                    k, t, s = verdeel_lawi([x for x in lijst if x[0] not in weg], KAART_LAWI.setdefault('cursus-' + p, {}), NODIG_LAWI.get('cursus-' + p, ()))
+                    k, t, s = verdeel_lawi([x for x in lijst if x[0] not in weg], KAART_LAWI.setdefault('cursus-' + p, {}), set(NODIG_LAWI.get('cursus-' + p, ())) - EXTRA_LAWI.get(p, set()))
                     if weg: s += f' · alleen 5Wet: {", ".join(weg)}'
                 else:
                     k, t, s = verdeel(lijst, KAART.setdefault('cursus-' + p, {}), KLAS_EXTRA if klas in MET_CAP else None, NODIG.get('cursus-' + p, ()), VAST.get(p))

@@ -314,7 +314,9 @@ DOELEN = {
     f'het verschil uitleggen tussen {B("kernfusie")} en {B("kernsplijting")}, met toepassingen',
     'berekenen dat de totale rustenergie daalt bij kernsplijting',
     'de beperkingen van een fusiereactor uitleggen',
-    'de wisselwerking analyseren tussen kernfysica en de samenleving (energie, geneeskunde, wapens)']},
+    'de wisselwerking analyseren tussen kernfysica en de samenleving (energie, geneeskunde, wapens)',
+    f'de {B("effecten")} van ioniserende straling op organismen beschrijven',
+    f'de veiligheid van een kerncentrale en het omgaan met {B("radioactief afval")} beschrijven']},
 }
 
 VERMOGEN = (

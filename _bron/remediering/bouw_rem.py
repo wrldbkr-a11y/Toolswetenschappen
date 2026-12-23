@@ -137,7 +137,7 @@ def doelen_van(cursus):
     else:
         lijsten = [(m.start(), m.group(1)) for m in re.finditer(r'<ul class="doelen">(.*?)</ul>', h, re.S)]
         ul = next((u for i, u in lijsten if 'Lesdoelen' in h[max(0, i - 400):i]), lijsten[0][1])   # niet de voorkennis
-    ds = [re.sub(r'\s+', ' ', re.sub(r'<(?!/?(sub|sup)>)[^>]+>', '', li)).strip().rstrip(';.') for li in re.findall(r'<li>(.*?)</li>', ul, re.S)]
+    ds = [re.sub(r'\s+', ' ', re.sub(r'<(?!/?(sub|sup)>)[^>]+>', '', li)).strip().rstrip(';.') for li in re.findall(r'<li[^>]*>(.*?)</li>', ul, re.S)]
     ds = ['Ik kan ' + d for d in ds]
     oefs = dict((int(n), re.sub('<[^>]+>', '', t).strip()) for n, t in re.findall(r'<div class="oef"[^>]*>\s*<div class="titel"><span class="nr">(\d+)</span>(.*?)</div>', h))
     return ds, oefs

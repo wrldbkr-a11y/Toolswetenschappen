@@ -70,10 +70,11 @@ DOELEN = {
  'cursus-chemie-bindingen': {'lesdoelen': [
     f'een {B("ionbinding")} opstellen als streven naar de edelgasconfiguratie',
     f'een {B("atoombinding")} opstellen als streven naar de edelgasconfiguratie',
-    f'uitleggen hoe een {B("metaalbinding")} in elkaar zit',
+    f'een {B("metaalbinding")} opstellen als streven naar de edelgasconfiguratie',
     f'de {B("Lewisstructuur")} van een binaire stof opstellen',
     f'met het PSE een stof indelen als {B("ionverbinding")} of {B("covalente verbinding")}',
-    f'het {B("rooster")} van een stof herkennen: ionrooster, molecuulrooster, atoomrooster of metaalrooster']},
+    f'het {B("rooster")} van een stof herkennen: ionrooster, molecuulrooster, atoomrooster of metaalrooster',
+    f'de {B("chemische formule")} van een binaire stof opstellen']},
  'cursus-chemie-reactiewetten': {'lesdoelen': [
     f'in een {B("reactievergelijking")} de {B("reagentia")} en de {B("reactieproducten")} aanduiden',
     f'uitleggen wat de {B("wet van behoud van massa")} zegt',
@@ -122,8 +123,8 @@ DOELEN = {
         f'uitleggen dat het beeld ontstaat in de {B("hersenen")}',
         f'uitleggen wat een {B("optische illusie")} is']},
  'cursus-receptoren-organismen': {'lesdoelen': [
-    f'receptoren bij {B("dieren")} herkennen in een voorbeeld en zeggen welke prikkel ze opvangen',
-    f'receptoren bij {B("planten")} herkennen in een voorbeeld en zeggen hoe de plant reageert']},
+    f'met een voorbeeld uitleggen hoe een {B("dier")} een prikkel opvangt met een receptor',
+    f'met een voorbeeld uitleggen hoe een {B("plant")} een prikkel opvangt en erop reageert']},
  'cursus-reageren': {'lesdoelen': [
     f'bij een voorbeeld het schema prikkel → receptor → verwerking → effector → effect invullen',
     f'uitleggen of een reactie {B("bewust")} of {B("onbewust")} is',
@@ -132,7 +133,7 @@ DOELEN = {
     f'de functie van {B("spieren")}, {B("pezen")} en {B("gewrichten")} uitleggen',
     f'{B("dwarsgestreepte spieren")}, {B("gladde spieren")} en de {B("hartspier")} vergelijken',
     f'de drie soorten spierweefsel herkennen op een afbeelding',
-    f'met voorbeelden illustreren welke spieren je {B("bewust")} aanstuurt en welke {B("onbewust")}',
+    f'met voorbeelden het verschil in aansturing illustreren tussen dwarsgestreepte spieren ({B("bewust")}) en gladde spieren ({B("onbewust")})',
     f'met biceps en triceps uitleggen hoe {B("antagonisten")} samenwerken',
     f'uitleggen hoe de kringspieren van de slokdarm voedsel verder duwen']},
  'cursus-klieren': {'lesdoelen': [
@@ -166,7 +167,8 @@ DOELEN = {
     'lesdoelen_d4': [
         f'aantonen hoe een resulterende kracht de {B("bewegingstoestand")} verandert: sneller, trager of van richting',
         f'het {B("traagheidsbeginsel")} uitleggen in vier stappen',
-        f'de {B("snelheidsvector")} even later tekenen'],
+        f'de {B("snelheidsvector")} even later tekenen',
+        f'de {B("wrijvingskracht")} als vector tekenen'],
     'lesdoelen_d7': [
         f'uitleggen dat de {B("zwaartekracht")} werkt in het {B("zwaarteveld")} van een hemellichaam',
         f'F<sub>z</sub> als vector tekenen',
@@ -194,7 +196,8 @@ DOELEN = {
         f'de {B("x(t)-grafiek")} van een ERB tekenen en aflezen',
         f'de {B("v(t)-grafiek")} van een ERB tekenen en aflezen',
         f'het verband uitleggen tussen de {B("helling")} van de x(t)-grafiek en de snelheid',
-        f'uitleggen wat het {B("differentiequotiënt")} Δx/Δt betekent in een grafiek']},
+        f'uitleggen wat het {B("differentiequotiënt")} Δx/Δt betekent in een grafiek',
+        f'uit een v(t)-grafiek afleiden of een voorwerp {B("versnelt")}, {B("vertraagt")} of even snel beweegt']},
 }
 
 # basisoefeningen (oorspronkelijke nummers); de rest wordt "Extra oefenen". N… = nieuwe oefeningen.
