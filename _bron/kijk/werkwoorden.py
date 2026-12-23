@@ -75,7 +75,7 @@ def slee(opl):
          + f'<line x1="205" y1="30" x2="263" y2="30" stroke="{PA}" stroke-width="1.5"/><path d="M275 30L263 35L263 25Z" fill="{PA}"/>' + tx(240, 20, 'beweging', PA, 12)
          + f'<circle cx="240" cy="110" r="4" fill="{INK}"/>')
     if opl: b += pijl(240, 110, 120, BL, 'F', 'w')
-    b += f'<g class="schaallijn"><path d="M10 160V166M10 163H50M50 160V166" stroke="{INK}" stroke-width="1.5" fill="none"/>' + tx(56, 167, '1 cm', size=11, anker='start') + '</g>'
+    b += f'<g class="schaallijn"><rect x="6" y="150.0" width="66" height="22" fill="#fff" fill-opacity=".85"/><path d="M10 163V169M10 166H50M50 163V169" stroke="{INK}" stroke-width="1.5" fill="none"/>' + tx(56, 170, '1 cm', size=11, anker='start') + '</g>'
     return svg(380, 176, b)
 
 
