@@ -117,12 +117,24 @@ def titel_en_inhoud(h):
     return '', h
 
 
+# begrippen die S in het Word-overzicht groen kleurt: de leerling kent de definitie (kleur + vet + ✓, niet alleen kleur)
+GROEN = {'3nw-jun': ['de traagheid', 'de traagheidswet', 'het veld', 'de zwaartekracht', 'het zwaarteveld', 'de zwaarteveldsterkte', 'de massa', 'het gewicht', 'gewichtloos',
+                     'de normaalkracht', 'de statische wrijvingskracht', 'de maximale statische wrijvingskracht', 'de dynamische wrijvingskracht']}
+
+
+def groen(oid, h):
+    for b in GROEN.get(oid, []):
+        assert h.count(f'<td>{b}</td>') == 1, (oid, b, h.count(f'<td>{b}</td>'))
+        h = h.replace(f'<td>{b}</td>', f'<td style="background:#d9f2c4;color:#1f2937;font-weight:700">✓ {b}</td>')
+    return h
+
+
 def bouw():
     secties, knoppen = [], []
     klassen = []
     for oid, klas, examen, richting in OVERZICHTEN:
         bron = MAP / f'{oid}.md'
-        titel, inhoud = titel_en_inhoud(omzetten(bron.read_text(encoding='utf-8')))
+        titel, inhoud = titel_en_inhoud(groen(oid, omzetten(bron.read_text(encoding='utf-8'))))
         secties.append(f'<section class="lso" id="lso-{oid}" data-id="{oid}" data-klas="{klas}" hidden>\n'
                        f'<h2>{html.escape(klas)} · {html.escape(examen)}</h2>\n'
                        f'<p class="bron">{html.escape(titel)}</p>\n{inhoud}</section>')
