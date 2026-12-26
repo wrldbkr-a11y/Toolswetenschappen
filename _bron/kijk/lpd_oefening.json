@@ -584,8 +584,7 @@
 "LPD 9F energiebalans opstellen"
 ],
 "9": [
-"LPD 9F energiebalans opstellen",
-"LPD 10F kwantificeren"
+"LPD 9F energiebalans opstellen"
 ],
 "2": [
 "LPD 10F kwantificeren"
@@ -596,13 +595,13 @@
 "11": [
 "LPD 10F kwantificeren"
 ],
+"10": [
+"LPD 11F berekenen"
+],
 "1": [
 "LPD 11F berekenen"
 ],
 "U3": [
-"LPD 11F berekenen"
-],
-"10": [
 "LPD 11F berekenen"
 ],
 "U1": [
@@ -1352,6 +1351,9 @@
 "U3": [
 "LPD 8B uitleggen"
 ],
+"3": [
+"LPD 8B uitleggen"
+],
 "8": [
 "LPD 8B uitleggen"
 ],
@@ -1372,9 +1374,6 @@
 "opstap"
 ],
 "E1": [
-"opstap"
-],
-"3": [
 "opstap"
 ],
 "4": [
@@ -1678,6 +1677,12 @@
 "LPD 1C onderzoeken"
 ],
 "U1": [
+"LPD 1C onderzoeken"
+],
+"2": [
+"LPD 1C onderzoeken"
+],
+"E1": [
 "LPD 1C onderzoeken"
 ],
 "6": [

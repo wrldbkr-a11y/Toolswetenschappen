@@ -17,7 +17,7 @@ Dit is de vakterminologie die je correct moet kunnen gebruiken. Enkel van de in 
 | Lesdoelen: | - Ik kan een energiebalans zonder getallen opstellen als energie van de ene vorm in de andere overgaat. - Ik kan uitleggen wat **behoud van energie** in een geïsoleerd systeem betekent. - Ik kan met het behoud van energie een onbekende grootheid berekenen. |
 | De leerlingen voeren berekeningen uit in verband met vermogen en rendement bij energieomzettingen in systemen. |  |
 | 3.2 Rendement p 89, 90 | Groene kader p  100 Definitie: **energiedissipatie****, rendement** Oef 13, 19 |
-| Lesdoelen | - Ik kan uitleggen wat **energiedissipatie** is, en berekenen hoeveel energie er gedissipeerd is. - Ik kan uitleggen wat het **rendement** is. - Ik kan met de formule voor het rendement het rendement of een energie berekenen. |
+| Lesdoelen | - Ik kan uitleggen wat **energiedissipatie** is. - Ik kan berekenen hoeveel energie er **gedissipeerd** is. - Ik kan uitleggen wat het **rendement** is. - Ik kan met de formule voor het rendement het rendement of een energie berekenen. |
 |  |  |
 | **5 ****Thermodynamica** |  |
 | LPD De leerlingen verklaren het energietransport bij temperatuursveranderingen van stoffen aan de hand van het deeltjesmodel. |  |

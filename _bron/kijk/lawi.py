@@ -18,7 +18,7 @@ LAWI = {
     'potentiaal':     ([], [], 'Toets 2, samen met Elektrisch veld.', ALLES),
     'schakelingen':   ([], [], 'Toets 3.', ALLES),
     'magnetisme':     ([], [], 'Toets 4, samen met Kracht op een elektrische stroom.', ALLES),
-    'lorentzkracht':  ([6], [3], 'Toets 4, samen met Magnetische verschijnselen.',
+    'lorentzkracht':  ([5, 7], [3], 'Toets 4, samen met Magnetische verschijnselen.',
                        'De gelijkstroommotor (deel 3) hoef je niet te kennen. ' + EXTRA),
     'inductie':       ([0, 2, 3, 4, 7, 8], [2, 4], 'Toets 5, een korte toets.',
                        'Jij kent inductie zonder rekenen: beweegt een magneet tegenover een spoel, dan ontstaat er een spanning. '

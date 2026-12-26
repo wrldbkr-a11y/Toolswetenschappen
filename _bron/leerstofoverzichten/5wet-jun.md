@@ -14,7 +14,7 @@
 | **2.1 Lorentzkracht op een rechte ****stroomvoerende**** geleider ** | 2.1.1 Bepalen van de lorentzkracht op een geleider 2.1.2 Krachtwerking tussen twee stroomvoerende geleiders |
 | Lesdoelen: | - Ik kan met de rechterhandregel de **lorentzkracht** op een stroomvoerende geleider tekenen. - Ik kan de lorentzkracht op een stroomvoerende geleider berekenen. - Ik kan bij een toepassing uitleggen wat de lorentzkracht doet (luidspreker, noorderlicht). - Niet te kennen voor de evaluatie: de krachtwerking tussen twee evenwijdige stroomvoerende geleiders. |
 | **2.2 Lorentzkracht op een bewegende lading**** ** | 2.2.1 Bepalen van de lorentzkracht op een lading 2.2.2 Toepassingen op de kracht op een bewegende lading |
-|  | - Ik kan de richting, de zin en de grootte bepalen van de lorentzkracht op een bewegende lading. - Ik kan de baan van een geladen deeltje in een magnetisch veld tekenen. - Ik kan uitleggen hoe een **Hall-sensor** werkt en hoe het magnetisch veld van de aarde ons beschermt. |
+|  | - Ik kan de richting, de zin en de grootte bepalen van de lorentzkracht op een bewegende lading. - Ik kan de baan van een geladen deeltje in een magnetisch veld tekenen. - Ik kan uitleggen hoe een **Hall-sensor** werkt. - Ik kan uitleggen hoe het magnetisch veld van de **aarde** ons beschermt. |
 | **2.3 De gelijkstroommotor** | 2.3.1 Kracht op een stroomvoerende winding 2.3.2 Principe van de gelijkstroommotor |
 | Lesdoelen: | - Ik kan uitleggen hoe een **gelijkstroommotor** werkt, met de krachten op een winding. |
 | **HOOFDSTUK 3 ELEKTROMAGNETISCHE INDUCTIE**** (p158-179)** (Oef: oefeningen op extra bladen + oef 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14 (p 174-176) |  |

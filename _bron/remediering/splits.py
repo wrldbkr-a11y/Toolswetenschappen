@@ -23,7 +23,7 @@ SPLIT = {
   dict(id='wrijving-3nw', titel='Wrijvingskracht', plaats='Thema 2 · H5', doelen=[9, 10, 11, 12], oef=[20, 21, 22, 23, 24, 26], vragen=[1],
        strat='schema', opdr='Teken een kist die met constante snelheid over de vloer schuift, met alle krachten. Schrijf bij de wrijvingskracht of ze statisch of dynamisch is. Leg daarna uit waarom rollen minder wrijving geeft dan glijden.',
        tool=('krachten.html#wr1', 'Krachten · wrijving'), extra=('krachten.html#wr1', 'Oefenen in de tool Krachten')),
-  dict(id='veerkracht-3nw', titel='Veerkracht', plaats='Thema 2 · H6', doelen=[13, 14, 15, 16, 17], oef=[27, 28, 29, 30, 31, 32, 33], vragen=[2],
+  dict(id='veerkracht-3nw', titel='Veerkracht', plaats='Thema 2 · H6', doelen=[13, 14, 15, 16, 17, 18], oef=[27, 28, 29, 30, 31, 32, 33], vragen=[2],
        strat='redenering', opdr='Leg uit wat een veerconstante van 50 N/m betekent. Leg ook uit hoe je in een grafiek van de veerkracht tegen de uitrekking ziet welke veer het stijfst is, en wanneer de wet van Hooke niet meer geldt.',
        tool=('krachten.html#ve1', 'Krachten · veerkracht'), extra=('krachten.html#ve1', 'Oefenen in de tool Krachten')),
  ],

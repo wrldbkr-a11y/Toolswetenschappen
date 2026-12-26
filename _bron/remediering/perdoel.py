@@ -3,7 +3,7 @@
 # Een oefening mag bij meer dan één doel staan. "Van pijlen naar zinnen" staat bij geen enkel doel (algemeen).
 MAP = {
 # ---- Biologie 3de jaar
-'water-planten': ['o10 v5','o1 o2 o3 v2','o5 o8 o9 v1 v4','o5 v1 v4','o4 o5 o6 v3 v1 v4','o4 v3','o5 o7 v1 v4'],
+'water-planten': ['o10 v5', 'o1 o2 o3 v2', 'o2 o3', 'o5 o8 o9 v1 v4', 'o5 v1 v4', 'o4 o5 o6 v3 v1 v4', 'o4 v3', 'o5 o7 v1 v4'],
 'bio-homeostase': ['o2 o7', 'o1 o3 o4 o5 o6 v1 v2 v5', 'o1 o3 v1', 'o3 v3', 'o2', 'o4 o5 o6 v2 v5', 'o4 o5 o6 v2 v5', 'o3 v3'],
 'bio-receptoren': ['o1 v1','o2 o4 o6 v2 v5','o2 o3 o4 o5 v2 v3 v4','o2 o3 o5 o6 v3 v4 v5','o2 o3 o4 o5 v2 v3 v4','o2 o6 v5'],
 'bio-oog': ['o1 o2 v1','o4','o3 v1','o9','o5 v2','o7 v3 v4','o6 v5','o6 v5'],
@@ -11,12 +11,12 @@ MAP = {
 'bio-reageren': ['o1 o4 v1 v5', 'o1 o2 o3 o4 v1 v5 v2 v3 v4', 'o2 o3 v2 v3 v4'],
 'bio-spieren': ['o2','o5 o6 v2','o5 o6 v2','o1 o2 o8 v1','o2 o3 o4 v3 v4','o2 o3 o4 v3 v4'],
 'bio-klieren': ['o1 o2 o5 v3','o1 o2 o3 o4 o5 v3 v2','o3 o4 v2','o3 o4 v2','o6'],
-'bio-zenuwstelsel': ['o1','o4 v1','o2','o1','o5 v2','o1','o1 o3 o4 v1 v3'],
-'bio-coordinatie': ['o3 o6','o1 o4 v1','o4 v1','o5 v3','o2 o7 v2'],
+'bio-zenuwstelsel': ['o1', 'o4 v1', '', 'o2', 'o1', 'o5 v2', 'o1', 'o1 o3 o4 v1 v3'],
+'bio-coordinatie': ['o3 o6', 'o1 o4 v1', 'o4 v1', 'o5 v3', 'o2 o7 v2', 'o6'],
 # ---- Chemie 3de jaar
 'chemie-wetenschap': ['o1 o7 v1 v3 v4','o1 o2 o3 o4 v1 v3 v4 v2','o4 v2','o1 o5 o6 v1 v3 v4 v5'],
 'chemie-mengsels': ['o1 o2 o5 o7 v1', 'o1 o2 o3 o5 v1 v4 v2', 'o1 o2 v4', 'o3 v2', 'o1 o2 o4 v4 v5', 'o1 o2 o5 v1', 'o4 o6 v3'],
-'chemie-scheiding': ['o1 o2 o3 o5 v1 v2 v5', 'o2 o3 o9 v1 v2 v5', 'o1', 'o2 o6 v2', 'o7', 'o3 o4 o8 v3 v4'],
+'chemie-scheiding': ['o1 o2 o3 o5 v1 v2 v5', 'o2 o3 o9 v1 v2 v5', 'o1', 'o2', 'o2 o6 v2', 'o7', 'o3 o4 o8 v3 v4'],
 'chemie-atomen': ['o1 o7 v3','o2 o3 o6 v1 v4','o2 o3 o6 v1 v4','o1 v3','o4 o5 v2 v5'],
 'chemie-atoombouw': ['o1 v4', 'o1', 'o2 o3 o4 v5', 'o2 o3 o4 v5', 'o10 v5', 'o10 v5', 'o5 o10 v5', 'o6 o7 o9 v1 v4', 'o6 o7 o9 o11 v1 v4', 'o6 v3', 'o8 v2'],
 'chemie-pse': ['o3 o8 o9 v5','o1','o2 o4 o10 v1','o2 o4 v1','o2 o4 o5 v1','o6 v3 v4','o7 v2','o3 o8 o9 v5'],
@@ -31,7 +31,7 @@ MAP = {
 'optica-breking': ['o11 v5', 'o1 o2 o3 o8', 'o1 o11 o12 o16 o17 v1', 'o2 v4', 'o6 o9 o10 o13 v3', 'o11 o14 v5', 'o3 o4 o5 o7 v2'],
 'optica-lenzen': ['o1 o8 v1', 'o2 o3 o4 o5 o6 o7 o9 o10 o11 o12 o13 o19 v4 v5', 'o2 o3 o5 o17 o18 v3', 'o14 o15 o16 o20 o21 v2'],
 'krachten': ['o1', 'o22', 'o2 o5', 'o3 o4', 'o6 o7 o8 o9 o10 o11 o12 o23 v1 v2 v4', 'o13 o14 o15 v5', 'o17 o21 o22 v3', 'o16 o18 o19 o20 o24 v3', 'o16 o18 o19 o20 o25 v3'],
-'zw-wrijving-veer': ['o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o16', 'o15 o16 o17 o18 o25', 'o11 o12 o13 o21 o22 o23 o24', 'o11 o12 o13', 'o14 o19 o33 o35 v1', 'o14 o19 v1', 'o15 o17 o18 o25', 'o20 o26 v2', 'o20 o26 v2', 'o20 o26 v2', 'o21 o22 o23 o24 o34', 'o15 o16 o17 o18 o25', 'o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o21 o22 o23 o24 o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o27 o28 o29 o30 o31 o32 v3', 'o27 o28 o29 o30 o31 o32 v3'],
+'zw-wrijving-veer': ['o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o16', 'o15 o16 o17 o18 o25', 'o11 o12 o13 o21 o22 o23 o24', 'o11 o12 o13', 'o14 o19 o33 o35 v1', 'o14 o19 v1', 'o15 o17 o18 o25', 'o20 o26 v2', 'o20 o26 v2', 'o20 o26 v2', 'o21 o22 o23 o24 o34', 'o15 o16 o17 o18 o25', 'o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o21 o22 o23 o24 o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o27 o28 o29 o30 o31 o32 v3', 'o27 o28 o29 o30 o31 o32 v3', 'v3'],
 'krachtmoment': ['o1 o9','o1 o9','o2 o10 o11','o2 o12','o2 o3','o4 o7 o8 v1','o5 o6 v2','o5 v3'],
 'snelheid-3nw': ['o1', 'o2 o4 o11 v1 v2', 'o2 v1', 'o4 v1', 'o3', 'o3 v1', 'o3 v1', 'o5 o6 o13', 'o4 v2', 'o1 v2', 'o4 o7', 'o2 o4 o5 o6 o7 o10 v1', 'o8 o9 v3'],
 # ---- Fysica 3ASO (zelfde cursus en doelen voor krachten en traagheid; andere vragen)
@@ -45,7 +45,7 @@ MAP = {
 'archimedes': ['o2 o5 o6 o8 o9 o10 o11 o13 o14 o16 v2 v3 v4', 'o1 o12 o15', 'o1 o3 o4 v1', 'o1 o3 o4 v1', 'o12', 'o2 o5 o6 o10 o11 o13 o14 v2 v3', 'o2 o5 o6 o10 o11 o13 o14 o17 v2 v3', 'o7 v5', 'o8 o9'],
 'energie': ['o1 v2','o10','o2 o11 v4','o8 v3','o3 o4 o5 o6 o7 o9 o12 o13 o14 v1 v5','o3 o4 o5 o6 o7 o9 v1 v5'],
 'arbeid': ['o3 o13 o15 v3','o1 o2 o4 o5 o11 o12 v1','o1 o2 o4 o5 o11 o12 v1','o1 o2 o4 o5 o6 o11 o12 o14 v1 v5','o10 v4','o1 o2 o4 o5 o7 o8 o9 o10 o11 o12 v1 v2 v4','o7 o8 o9 o10 v2 v4'],
-'energie-behoud': ['o1 o3 o13', 'o2 o8 v2', 'o2 o4 o5 o6 o7 o11 o12 o14 v1', 'o8 o10 v2', 'o1 o9 v3', 'o1 o9 v3'],
+'energie-behoud': ['o1 o3 o13', 'o2 o8 v2', 'o2 o4 o5 o6 o7 o11 o12 o14 v1', 'o11 v2', 'o10 o11 v2', 'o1 o9 v3', 'o1 o9 v3'],
 'warmte': ['o2 o9 o10 o12', 'o1 o2 o7 v2 v3', 'o7', 'o2 o3', 'o2 o3', 'o1 o13 v2 v3', 'o4 o5 o6 v1', 'o4 o5 o6 v1', 'o7 o8 o11 o14'],
 'faseovergangen': ['o1 o2 v1', 'o1 o2 o5 o6 o7 o8 v1', 'o6 o9 v2', 'o3 o4 v3', 'o1 o2 o10', 'o5 o6 o7', 'o5 o6 o7'],
 'gaswetten': ['o3 o4 o5 o9 o11 v1 v3','o3 o4 o5 v1 v3','o6 o7','o8 o10','o13','o8','o8 o13','o1 o2 v2'],
@@ -59,9 +59,9 @@ MAP = {
 'potentiaal': ['o7 v3','o8 o12','o1 o11 v1','o2 v2','o2','o3','o9 v5','o1 o2 o4 o5 o6 o10 o13 v1','o4 o5 o6 o10 o15','o6 v4'],
 'schakelingen': ['o1 o2 o3 o5 o6 o7 o8 o13 v2', 'o2 o3 o5 o6 v2', 'o4 o5 o6 o9 o10 o11 o12 v1 v3 v4 v5'],
 'magnetisme': ['o1', 'o7 v1', 'o1 o10 v1', 'o8 o9', 'o8', 'o4 o5', 'o2 o3 o4 o5 o6 o11 v2 v3', 'o2 o3 o4 o5 o6 v2 v3', 'o3'],
-'lorentzkracht': ['o1 o2 o5 v1 v3','o1 o2 o3 o4 o5 o9 o11 v1 v3 v2','o7','o3 o4 v2','o3 o4 o8 v2','o7','o6'],
+'lorentzkracht': ['o1 o2 o5 v1 v3', 'o1 o2 o3 o4 o5 o9 o11 v1 v3 v2', 'o7', 'o3 o4 v2', 'o3 o4 o8 v2', '', 'o7', 'o6'],
 'inductie': ['o3 o9 v1 v3','o3 v1 v3','o3 o7 o8 v1 v3','o2 o6 v2','o1','o4','o1','o5','o10'],
 'atoommodel': ['o1 o2 o8 o9 o10 v3','o3 v1','o4','o5','o5 o11','o6 o12 v2','o7','o14','o8 o13','o9'],
-'kernverval': ['o5', 'o1', 'o3 v1', 'o6', 'o6', 'o6', 'o9', 'o1', 'o4 v2', 'o2 o7 v3', 'o7'],
-'radioactiviteit': ['o3', 'o3 v1', 'o4 v3', 'o3 o4 v3', 'o7', 'o5 o8', 'o1 o2 o3 v1 v2', 'o6 o9', 'o1 o2 v2', 'o4 o12', 'o11', 'o12'],
+'kernverval': ['o5', 'o1', 'o3 v1', 'o6', 'o6', 'o6', 'o9', 'o1', 'o4 v2', 'o2 o7 v3', 'o7', ''],
+'radioactiviteit': ['o3', 'o3 v1', 'o4 v3', 'o3 o4 v3', 'o7', 'o5 o8', 'o1 o2 o3 v1 v2', 'o6 o9', 'o1 o2 v2', 'o4 o12', 'o11', 'o12', 'o12'],
 }
