@@ -73,7 +73,7 @@ def tool(s):
 
 if __name__ == '__main__':
     n = 0
-    lijst = [f for f in sorted(R.glob('*.html')) if f.name not in ('zo-werkt-de-cursus.html', 'leerstofoverzichten.html', 'in-ontwerp.html')]
+    lijst = [f for f in sorted(R.glob('*.html')) if f.name not in ('zo-werkt-de-cursus.html', 'leerstofoverzichten.html', 'in-ontwerp.html', 'in-ontwerp-chemie.html')]
     for f in lijst + [R / '_bron/remediering/sjabloon.html']:
         s = f.read_text(encoding='utf-8')
         t = cursus(s) if f.name.startswith('cursus-') else tool(s)

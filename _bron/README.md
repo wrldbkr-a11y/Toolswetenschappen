@@ -226,3 +226,9 @@ Benamingen (december 2026): `_bron/kijk/benamingen.py` zet de labels voor de lee
 1. `python3 _bron/graad1/graad1.py open <map buiten de repo>`
 2. pas `jaar1.py`, `jaar2.py`, `fig.py` of `opmaak.py` aan
 3. `python3 _bron/graad1/graad1.py bouw <map>`
+
+## Chemie 3NW en 4NW (in ontwerp)
+`in-ontwerp-chemie.html` wordt gebouwd door `_bron/chemie_nw/chemie_nw.py`, met het slot en de code van de eerste graad (`_bron/graad1/slot.html`, `GRAAD1_WW`). Bovenaan het slot staan links tussen de ontwerpen; een wijziging in `slot.html` vraagt een nieuwe bouw van beide pagina's.
+1. `python3 _bron/chemie_nw/chemie_nw.py open <map buiten de repo>`
+2. pas `jaar3.py`, `jaar4.py`, `gemengd.py`, `basis.py` (figuren) of `opmaak.py` aan en draai `python3 controle.py` in die map
+3. `python3 _bron/chemie_nw/chemie_nw.py bouw <map>`

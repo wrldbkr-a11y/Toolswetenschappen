@@ -38,7 +38,7 @@ details summary{cursor:pointer;color:var(--c);padding:.25rem 0}.uitb{font-size:.
 <form id="slot"><h1>In ontwerp</h1><p>Deze pagina is nog niet klaar. Alleen voor leerkrachten.</p>
 <label for="ww">Code</label><input id="ww" type="password" inputmode="numeric" autocomplete="off" required>
 <button type="submit" id="ga">Open</button> <a href="index.html">Terug</a><p id="fout" role="alert"></p></form>
-<div id="inhoud" hidden></div></main>
+<nav id="cursussen" class="balk niet" aria-label="Cursussen in ontwerp" hidden><a href="in-ontwerp.html" style="margin:0">Eerste graad</a><a href="in-ontwerp-chemie.html" style="margin:0">Chemie 3NW en 4NW</a></nav><div id="inhoud" hidden></div></main>
 <script>
 const DATA="@@DATA@@",N=@@N@@,$=s=>document.querySelector(s);
 async function ontsluit(ww){
@@ -49,7 +49,7 @@ async function ontsluit(ww){
 }
 async function probeer(ww,stil){
   $("#ga").disabled=true;$("#fout").textContent=stil?"":"Even geduld …";
-  try{$("#inhoud").innerHTML=await ontsluit(ww);$("#slot").hidden=true;$("#inhoud").hidden=false;$("#fout").textContent="";
+  try{$("#inhoud").innerHTML=await ontsluit(ww);$("#slot").hidden=true;$("#inhoud").hidden=$("#cursussen").hidden=false;$("#fout").textContent="";
     try{sessionStorage.setItem("ontwerp",ww)}catch(e){} toon()}
   catch(e){$("#fout").textContent=stil?"":(window.crypto&&crypto.subtle?"De code klopt niet.":"Open deze pagina online, via https.");$("#ww").select()}
   $("#ga").disabled=false;
@@ -74,5 +74,6 @@ $("#inhoud").addEventListener("click",e=>{
 });
 addEventListener("beforeprint",()=>document.querySelectorAll(".meningen").forEach(m=>{m.dataset.was=m.hidden?1:"";m.hidden=false}));
 addEventListener("afterprint",()=>document.querySelectorAll(".meningen").forEach(m=>{m.hidden=!!m.dataset.was}));
+document.querySelectorAll("#cursussen a").forEach(a=>{if(location.pathname.endsWith("/"+a.getAttribute("href"))){a.setAttribute("aria-current","page");a.style.cssText+=";font-weight:700;color:inherit;text-decoration:none"}});
 let oud=null;try{oud=sessionStorage.getItem("ontwerp")}catch(e){} if(oud)probeer(oud,true);
 </script></body></html>

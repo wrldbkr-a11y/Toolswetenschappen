@@ -219,3 +219,11 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Taal: niveau 5de leerjaar in het 1ste jaar (korte zinnen, één idee per zin, gewone woorden). In het 2de jaar iets langere zinnen en meer verbanden (daardoor, daarom). Vaktermen altijd juist, uitgelegd bij het eerste gebruik.
 - Niet in de eerste graad: het woord "variabele" ("je verandert maar één ding"), scheidingstechnieken, formules omvormen, het PSE, rendement, natuurlijke selectie, hormonen en chromosomen.
 - Staat achter "In ontwerp" onderaan de Leerplek (`in-ontwerp.html`), versleuteld. De bron, de inhoud en de code staan nooit leesbaar in de openbare repo: zie `_bron/graad1/graad1.py` (open, aanpassen, bouwen).
+
+## 16. Chemie 3NW en 4NW (in ontwerp)
+- Leerplan II-NatS-d, 2de graad, 2 lesuren per week in elk jaar (4 graaduren). 3NW: 10 hoofdstukken, 4NW: 9 hoofdstukken, telkens 48 lesuren met toetsen, zodat er een buffer blijft. Zelfde principes en benamingen als §0 en §11, op het niveau van de andere NW-cursussen.
+- Verdeling: 3NW LPD 1C–15+ en 18C (stoffen, reactie, atoom, PSE, bindingen, stofklassen); 4NW LPD 16C, 17C en 19C–28C (alkanen, polariteit, oplossen, geleiding, mol, concentratie, neerslag en gas, zuur-base, redox).
+- Per hoofdstuk één demoproef (label "Demoproef"): de leerling voorspelt, neemt waar en verklaart met De basis. De leerkrachtversie geeft materiaal, werkwijze, veiligheid, waarneming, verklaring en tijd (8 à 15 min). Alleen proeven met weinig risico en kleine hoeveelheden; natrium en kalium in water alleen op film; geen brandbare vloeistof bij vlammen of statische elektriciteit. Etiket, COS-brochure en DBGS altijd eerst nakijken.
+- Naamgeving met telwoorden zoals in de tool Zuren en zouten (calciumdichloride, dialuminiumtrisulfaat). Oxidatiegetallen in Romeinse cijfers. In 4NW elke berekening met gegeven, formule, invullen, afronden.
+- Per jaar één volledig onderzoek: 3NW temperatuurdaling bij azijn en zuiveringszout, 4NW geleiding en hoeveelheid zout.
+- Staat achter "In ontwerp" (`in-ontwerp-chemie.html`), met dezelfde code. Bron versleuteld: `_bron/chemie_nw/chemie_nw.py` (open, aanpassen, bouwen). `controle.py` rekent alle reactievergelijkingen en de verwijzingen na.
