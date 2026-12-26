@@ -98,7 +98,7 @@ V.update({
 'krachtmoment': [
  (2, 'Je draait een bout los met een sleutel van 20 cm en een kracht van 50 N, loodrecht op de sleutel. Bereken het moment.', 'M = F · r = 50 N · 0,20 m = 10 N · m.'),
  (3, 'Op een wip zit een kind van 30 kg op 2,0 m van het draaipunt. Waar moet een kind van 40 kg zitten voor evenwicht? Leg uit.', 'Moment links = moment rechts: 30 · 2,0 = 40 · r, dus r = 1,5 m. Het zwaardere kind zit dichter bij het draaipunt.'),
- ('mc', 'Wanneer is een voorwerp in labiel evenwicht?', ['Het zwaartepunt ligt onder het steunpunt.', 'Het zwaartepunt ligt boven het steunpunt en gaat omlaag als het voorwerp kantelt.', 'Er werken geen krachten.', 'De resulterende kracht is groot.'], 1, 'Bij labiel evenwicht gaat het zwaartepunt omlaag bij een kleine verstoring: het voorwerp valt om.')],
+ ('mc', 'Wanneer is een lichaam in rust in statisch evenwicht?', ['Als er geen krachten werken.', 'Als de som van de krachten nul is en de som van de momenten nul is.', 'Als alleen de som van de krachten nul is.', 'Als alle krachten even groot zijn.'], 1, 'Is alleen de som van de krachten nul, dan kan het lichaam nog draaien, zoals een stuur.')],
 'snelheid-3nw': [
  (2, 'Een tram rijdt 600 m in 1,5 min. Bereken de gemiddelde snelheid in m/s en in km/h.', 'v = 600 m / 90 s = 6,7 m/s; 6,7 m/s = 6,7 · 3,6 km/h = 24 km/h.'),
  (3, 'Twee x(t)-grafieken zijn rechten. De ene is steiler dan de andere. Wat zegt dat over de snelheid? Wat betekent een horizontaal stuk?', 'Steiler = grotere snelheid (grotere helling Δx/Δt). Horizontaal = de positie verandert niet: stilstand.'),

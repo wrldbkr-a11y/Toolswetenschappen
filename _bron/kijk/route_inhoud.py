@@ -10,7 +10,7 @@ ROUTE = {
 'lenzen': '2|1|3|5F;3|2|7|5F;4|2|U2|5F;14|3|U1|5F',
 'zwaartekracht-wrijving-veer': '2|1|8|3S;6|4|7|3S;19|11|-|3F;17|TJ|16|3F;12|11|U2|1F;13|TJ|-|1F;19|14|U3|3F;TJ|14|-|3F;17|15|18|3F;22|20|24|7F;26|20|-|7F;26|20|U1|7F;21|TJ|U2|7F;30|TJ|-|3F;27|TJ|32|3F;27|TJ|31|1F;29|TJ|-|1F;LU|-|-|3F',
 'krachten-beweging': '1|TJ|-|3F;1|TJ|-|3F;2|TJ|5|3F;14|3|12|3F;10|6|12|7F;14|13|E2|7F;21|17|-|3F;20|18|U4|3F;19|16|25|3F',
-'krachtmoment': '1|TJ|U1|8F;2|1|3|8F;4|TJ|-|8F;2|1|G3|8F;2|3|-|8F;4|TJ|8|8F;5|4|6|8F;TJ|-|-|-;LU|-|-|-',
+'krachtmoment': '1|TJ|U1|8F;2|1|3|8F;4|TJ|-|8F;2|1|G3|8F;2|3|-|8F;4|TJ|8|8F;5|4|6|8F;5|2|U2|8F',
 'snelheid': '1|TJ|-|2F;LU|-|-|2F;2|TJ|G2|1F;TJ|-|-|2F;4|TJ|-|2F;4|TJ|U1|2F;3|2|U1|1F;5|4|U2|2F;4|TJ|-|2F;LU|4|-|2F;7|4|13|2F;U2|6|-|2F;8|TJ|-|2F',
 # ---------------- fysica 4NW
 'druk-vaste-stoffen': '6|TJ|-|6F;2|1|7|1F;3|2|4|1F;6|K1|U1|6F;5|TJ|-|6F',
@@ -51,7 +51,7 @@ ROUTE = {
 'klieren': '4|1|U1|6B;2|1|U1|6B;3|TJ|-|6B;4|TJ|-|6B;6|TJ|U3|9B',
 'zenuwstelsel': 'TJ|-|-|4B;TJ|4|-|4B;2|TJ|-|4B;1|TJ|-|4B;5|TJ|U1|4B;1|TJ|U3|4B;3|TJ|U2|4B',
 'coordinatie': '3|TJ|U2|4B;4|1|G1|4B;1|4|-|4B;5|TJ|G2|7B;6|2|U1|7B',
-'chemie-wetenschap': 'TJ|-|-|-;1|TJ|U1|4C;2|3|U2|3S;4|TJ|U2|3S;5|6|U3|3S',
+'chemie-wetenschap': '1|TJ|U1|4C;2|3|U2|3S;4|TJ|U2|3S;5|6|U3|3S',
 'chemie-mengsels': '1|2|-|1C;5|TJ|-|1C;1|2|U1|1C;3|TJ|-|1C;4|TJ|U2|1C;5|TJ|U3|1C;4|TJ|6|1C',
 'chemie-scheidingstechnieken': '1|TJ|8|1C;5|3|G1|1C;5|3|U1|1C;6|TJ|U2|1C;7|4|-|1C;3|TJ|-|1C',
 'chemie-atomen-elementen': '1|TJ|-|6C;2|3|-|6C;2|TJ|-|6C;6|2|U1|6C;4|5|-|3C',
@@ -80,7 +80,7 @@ def groep(p):
 DEEL = {k: v.split() for k, v in {
 'zien-door-licht': '1 2 2 2 2 3 3 3', 'weerkaatsing': '1 2 2 2 3 3 3 4 4 5', 'lichtbreking': '1 1 1 1 2 3 3', 'lenzen': '1 1 1 1',
 'zwaartekracht-wrijving-veer': '1.1 1.1 4.1 4.2 4.2 4.2 4.3 4.3 4.4 5.1 5.1 5.1 5.2 6.1 6.1 6.1 6.1 6.1',
-'krachten-beweging': '2.1 2.1 2.2 2.2 2.3 2.4 3.1 3.2 3.2', 'krachtmoment': '7.1 7.1 7.1 7.2 7.2 7.1 7.2 7.3 7.3',
+'krachten-beweging': '2.1 2.1 2.2 2.2 2.3 2.4 3.1 3.2 3.2', 'krachtmoment': '7.1 7.1 7.1 7.2 7.2 7.1 7.2 7.3',
 'snelheid': '1.2 2.1 2.1 2.1 2.2 2.2 2.2 2.3 2.3 2.3 2.4 2.4 2.4',
 'druk-vaste-stoffen': '1 2 2 3 4', 'druk-gassen': '1 2 2 1 2 1 3 3 1', 'druk-vloeistoffen': '1 1 1 1 1 1 1 1 2 2', 'archimedes': '1 1 1 1 1 3 3 3 4',
 'energie-systemen': '1 2 3 3 4 4', 'arbeid-vermogen': '1 1 1 1 2 2 2', 'energie-behoud': '1 1 2 3 3 3', 'warmte': '1 1 1 2 2 3 4 4 5',
@@ -94,6 +94,6 @@ DEEL = {k: v.split() for k, v in {
 'snelheid-3aso': '1.2 1.1 2.1 2.1 2.1 2.2 2.2 2.2 2.3 2.3 2.3 2.3 2.3', 'waterhuishouding-planten': '1 1 3 4 4 2 5', 'homeostase': '1 1 1 2 2 3 3 3',
 'receptoren': '1 1 2 2 2 3', 'oog': '1 3 2 2 3 3 4 4', 'receptoren-organismen': '1 1', 'reageren': '1 1 1', 'spieren': '1 2 2 2 3 3', 'klieren': '2 2 3 4 5',
 'zenuwstelsel': '1 2 3 4 4 5 5', 'coordinatie': '1 2 2 3 4',
-'chemie-wetenschap': '1 1 2 2 3', 'chemie-mengsels': '1 1 2 2 3 3 3', 'chemie-scheidingstechnieken': '1 1 1 2 2 4', 'chemie-atomen-elementen': '1 1 1 1 2',
+'chemie-wetenschap': '1 2 2 3', 'chemie-mengsels': '1 1 2 2 3 3 3', 'chemie-scheidingstechnieken': '1 1 1 2 2 4', 'chemie-atomen-elementen': '1 1 1 1 2',
 'chemie-atoombouw': '1 1 2 2 2 2 2 3 3 3 4', 'chemie-pse': '1 1 2 2 2 2 3 3', 'chemie-ionvorming': '1 1 2 2', 'chemie-samenstelling': '1 1 2 2 3 3 1',
 'chemie-bindingen': '1 2 3 2 1 3 1', 'chemie-reactiewetten': '1 2 2 3 3 3', 'chemie-energie': '1 2 2'}.items()}

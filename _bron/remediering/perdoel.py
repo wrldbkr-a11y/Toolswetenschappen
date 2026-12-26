@@ -14,7 +14,7 @@ MAP = {
 'bio-zenuwstelsel': ['o1','o4 v1','o2','o1','o5 v2','o1','o1 o3 o4 v1 v3'],
 'bio-coordinatie': ['o3 o6','o1 o4 v1','o4 v1','o5 v3','o2 o7 v2'],
 # ---- Chemie 3de jaar
-'chemie-wetenschap': ['','o1 o7 v1 v3 v4','o1 o2 o3 o4 v1 v3 v4 v2','o4 v2','o1 o5 o6 v1 v3 v4 v5'],
+'chemie-wetenschap': ['o1 o7 v1 v3 v4','o1 o2 o3 o4 v1 v3 v4 v2','o4 v2','o1 o5 o6 v1 v3 v4 v5'],
 'chemie-mengsels': ['o1 o2 o5 o7 v1', 'o1 o2 o3 o5 v1 v4 v2', 'o1 o2 v4', 'o3 v2', 'o1 o2 o4 v4 v5', 'o1 o2 o5 v1', 'o4 o6 v3'],
 'chemie-scheiding': ['o1 o2 o3 o5 v1 v2 v5', 'o2 o3 o9 v1 v2 v5', 'o1', 'o2 o6 v2', 'o7', 'o3 o4 o8 v3 v4'],
 'chemie-atomen': ['o1 o7 v3','o2 o3 o6 v1 v4','o2 o3 o6 v1 v4','o1 v3','o4 o5 v2 v5'],
@@ -32,7 +32,7 @@ MAP = {
 'optica-lenzen': ['o1 o8 v1', 'o2 o3 o4 o5 o6 o7 o9 o10 o11 o12 o13 o19 v4 v5', 'o2 o3 o5 o17 o18 v3', 'o14 o15 o16 o20 o21 v2'],
 'krachten': ['o1', 'o22', 'o2 o5', 'o3 o4', 'o6 o7 o8 o9 o10 o11 o12 o23 v1 v2 v4', 'o13 o14 o15 v5', 'o17 o21 o22 v3', 'o16 o18 o19 o20 o24 v3', 'o16 o18 o19 o20 o25 v3'],
 'zw-wrijving-veer': ['o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o1 o2 o3 o4 o5 o6 o7 o8 o9 o10', 'o16', 'o15 o16 o17 o18 o25', 'o11 o12 o13 o21 o22 o23 o24', 'o11 o12 o13', 'o14 o19 o33 o35 v1', 'o14 o19 v1', 'o15 o17 o18 o25', 'o20 o26 v2', 'o20 o26 v2', 'o20 o26 v2', 'o21 o22 o23 o24 o34', 'o15 o16 o17 o18 o25', 'o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o21 o22 o23 o24 o27 o28 o29 o30 o31 o32 v3', 'o11 o12 o13 o27 o28 o29 o30 o31 o32 v3', 'o27 o28 o29 o30 o31 o32 v3'],
-'krachtmoment': ['o1 o9','o1 o9','o2 o10 o11','o2 o12','o2 o3','o4 o7 o8 v1','o5 o6 v2','v3',''],
+'krachtmoment': ['o1 o9','o1 o9','o2 o10 o11','o2 o12','o2 o3','o4 o7 o8 v1','o5 o6 v2','o5 v3'],
 'snelheid-3nw': ['o1', 'o2 o4 o11 v1 v2', 'o2 v1', 'o4 v1', 'o3', 'o3 v1', 'o3 v1', 'o5 o6 o13', 'o4 v2', 'o1 v2', 'o4 o7', 'o2 o4 o5 o6 o7 o10 v1', 'o8 o9 v3'],
 # ---- Fysica 3ASO (zelfde cursus en doelen voor krachten en traagheid; andere vragen)
 'krachten-3aso': ['o1 o4 o5 o6 o7 o8', 'o1', 'o4 o5 o6 o7 o8', 'o2 o3', 'o9 v3', 'o9 o10 o11 o12 o13 o14 o22 v1', 'o9 o10 o11 o12 o13 o14 v1', 'o18 o19', 'o15 o16 o17 o30', 'o20 o21', 'o21', 'o22', 'o9 o10 o11 o12 o13 o14 o22 v1', 'o20 o21 o32', 'o20 o21 o32', 'o15 o16 o17 o20 o21 o22 o23 o24 o25 o30 o32 o33 o34 o35 v2', 'o22 o23 o24 o25 o33 o34 o35 v2', 'o22 o23 o24 o25 o33 o34 o35 v2', 'o15 o16 o17 o26 o27 o28 o29 o30 o32', 'o26 o27 o28 o29 o32', 'o26 o27 o28 o29 o32', 'o26 o27 o28 o29 o31 o32'],

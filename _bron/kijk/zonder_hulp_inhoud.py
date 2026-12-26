@@ -189,12 +189,10 @@ ZH['krachten.html'] = [
      p('a. Bv. een koevoet, een schaar, een kruiwagen, een flessenopener.',
        f'b. Momentenbalans: F<sub>1</sub> · r<sub>1</sub> = F<sub>2</sub> · r<sub>2</sub>. r<sub>2</sub> = {fr("F<sub>1</sub> · r<sub>1</sub>","F<sub>2</sub>")} = {fr("300 N · 2,0 m","400 N")} = 1,5 m.',
        'c. Zijn moment wordt groter: de wip draait naar zijn kant.')),
-    ('7.2', ol('Wanneer staat een voorwerp in stabiel evenwicht en wanneer in labiel evenwicht?',
-               'Geef twee manieren om een kast stabieler te maken.',
-               'Aan welke twee voorwaarden moet een voorwerp voldoen om in evenwicht te zijn?'),
-     p('a. Stabiel: na een kleine duw komt het terug, het zwaartepunt komt hoger als je het kantelt (bv. onder het steunpunt). Labiel: na een kleine duw valt het om, het zwaartepunt komt lager.',
-       'b. Het zwaartepunt lager leggen (zware spullen onderaan) en het steunvlak groter maken.',
-       'c. De som van de krachten is nul (geen verschuiving) en de som van de momenten is nul (geen draaiing).')),
+    ('7.2', ol('Aan welke twee voorwaarden moet een voorwerp in rust voldoen om in statisch evenwicht te zijn?',
+               'Op een stuur werken links en rechts twee even grote, tegengestelde krachten. Is het stuur in statisch evenwicht? Leg uit.'),
+     p('a. De som van de krachten is nul (geen verschuiving) en de som van de momenten is nul (geen draaiing).',
+       'b. Nee. De som van de krachten is nul, maar de twee momenten hebben dezelfde draaizin. Daardoor draait het stuur.')),
 ]
 
 # ---------------- ladingen / elektrostatica ----------------

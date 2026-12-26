@@ -133,7 +133,7 @@ WF = {
     ('De krachtarm is de loodrechte afstand van het draaipunt tot de werklijn.', True, 'Niet zomaar de afstand tot het aangrijpingspunt.'),
     ('Een wip is in evenwicht als links en rechts even zware kinderen zitten, waar ze ook zitten.', False, 'Het gaat om de momenten: M = F · r. De afstanden tot het draaipunt tellen ook.')],
    'Draaien: draaias → arm → moment → vergelijken.'),
- W([('Een voorwerp met een laag zwaartepunt en een groot steunvlak is stabieler.', True, 'De verticale lijn door het zwaartepunt valt minder snel buiten het steunvlak.'),
+ W([('Als de som van de krachten op een voorwerp nul is, kan het voorwerp niet draaien.', False, 'Twee even grote, tegengestelde krachten kunnen samen een moment geven, zoals op een stuur.'),
     ('Een kracht waarvan de werklijn door het draaipunt gaat, laat het voorwerp draaien.', False, 'De arm is dan 0 m, dus het moment is 0 N · m.'),
     ('Met een langere sleutel draai je een vastzittende moer makkelijker los.', True, 'Een langere arm geeft een groter moment bij dezelfde kracht.')],
    'M = F · r: kracht én arm.'),
