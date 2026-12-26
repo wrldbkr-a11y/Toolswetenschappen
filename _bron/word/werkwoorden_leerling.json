@@ -1,8 +1,5 @@
-[
-[
-"Beschrijven",
-"Je zegt in eigen zinnen hoe iets eruitziet of wat er gebeurt. Je moet niet zeggen waarom."
-],
+{
+"chemie-3aso": [
 [
 "Uitleggen",
 "Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
@@ -25,10 +22,165 @@
 ],
 [
 "Opstellen",
-"Je maakt iets zelf, stap voor stap. Bijvoorbeeld een formule."
+"Je maakt iets zelf, stap voor stap. Bijvoorbeeld een formule of een schema."
+],
+[
+"Beschrijven",
+"Je zegt in eigen zinnen hoe iets eruitziet of wat er gebeurt. Je moet niet zeggen waarom."
 ],
 [
 "Aflezen",
-"Je haalt informatie uit een figuur, een grafiek of het PSE."
+"Je haalt informatie uit een figuur, een grafiek of een tabel."
+]
+],
+"biologie-3aso": [
+[
+"Uitleggen",
+"Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
+],
+[
+"Verklaren",
+"Je zegt waarom iets gebeurt: eerst de oorzaak, dan het gevolg. Gebruik “omdat” of “daardoor”."
+],
+[
+"Illustreren",
+"Je geeft zelf een voorbeeld en zegt waarom het past."
+],
+[
+"Aantonen",
+"Je bewijst dat iets klopt met een berekening, een meting of een waarneming."
+],
+[
+"Vergelijken",
+"Je zegt wat hetzelfde is en wat verschilt."
+],
+[
+"Benoemen",
+"Je geeft de juiste naam."
+]
+],
+"fysica-3aso": [
+[
+"Uitleggen",
+"Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
+],
+[
+"Aantonen",
+"Je bewijst dat iets klopt met een berekening, een meting of een waarneming."
+],
+[
+"Voorspellen",
+"Je zegt vooraf wat er zal gebeuren en waarom je dat denkt."
+],
+[
+"Omvormen",
+"Je schrijft de formule zo dat de gevraagde grootheid alleen staat."
+],
+[
+"Aflezen",
+"Je haalt informatie uit een figuur, een grafiek of een tabel."
+]
+],
+"fysica-3nw": [
+[
+"Uitleggen",
+"Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
+],
+[
+"Verklaren",
+"Je zegt waarom iets gebeurt: eerst de oorzaak, dan het gevolg. Gebruik “omdat” of “daardoor”."
+],
+[
+"Aantonen",
+"Je bewijst dat iets klopt met een berekening, een meting of een waarneming."
+],
+[
+"Afleiden",
+"Je gebruikt wat je krijgt (een tekening, een grafiek, een formule) om zelf het antwoord te vinden."
+],
+[
+"Construeren",
+"Je tekent heel precies, met een lat en met vaste regels."
+],
+[
+"Omvormen",
+"Je schrijft de formule zo dat de gevraagde grootheid alleen staat."
+],
+[
+"Beschrijven",
+"Je zegt in eigen zinnen hoe iets eruitziet of wat er gebeurt. Je moet niet zeggen waarom."
+],
+[
+"Bepalen",
+"Je zoekt het antwoord met een tekening, een meting of een berekening."
+]
+],
+"fysica-4nw": [
+[
+"Uitleggen",
+"Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
+],
+[
+"Verklaren",
+"Je zegt waarom iets gebeurt: eerst de oorzaak, dan het gevolg. Gebruik “omdat” of “daardoor”."
+],
+[
+"Analyseren",
+"Je zoekt verbanden in de gegevens en trekt zelf een besluit."
+],
+[
+"Afleiden",
+"Je gebruikt wat je krijgt (een tekening, een grafiek, een formule) om zelf het antwoord te vinden."
+],
+[
+"Voorspellen",
+"Je zegt vooraf wat er zal gebeuren en waarom je dat denkt."
+],
+[
+"Opstellen",
+"Je maakt iets zelf, stap voor stap. Bijvoorbeeld een formule of een schema."
+],
+[
+"Omvormen",
+"Je schrijft de formule zo dat de gevraagde grootheid alleen staat."
+],
+[
+"Beschrijven",
+"Je zegt in eigen zinnen hoe iets eruitziet of wat er gebeurt. Je moet niet zeggen waarom."
+]
+],
+"fysica-5wet": [
+[
+"Uitleggen",
+"Je zegt in eigen zinnen wat iets betekent, hoe iets werkt of waarom je iets kiest. Je gebruikt de vakwoorden."
+],
+[
+"Verklaren",
+"Je zegt waarom iets gebeurt: eerst de oorzaak, dan het gevolg. Gebruik “omdat” of “daardoor”."
+],
+[
+"Illustreren",
+"Je geeft zelf een voorbeeld en zegt waarom het past."
+],
+[
+"Aantonen",
+"Je bewijst dat iets klopt met een berekening, een meting of een waarneming."
+],
+[
+"Analyseren",
+"Je zoekt verbanden in de gegevens en trekt zelf een besluit."
+],
+[
+"Voorspellen",
+"Je zegt vooraf wat er zal gebeuren en waarom je dat denkt."
+],
+[
+"Opstellen",
+"Je maakt iets zelf, stap voor stap. Bijvoorbeeld een formule of een schema."
+],
+[
+"Omvormen",
+"Je schrijft de formule zo dat de gevraagde grootheid alleen staat."
 ]
 ]
+}
