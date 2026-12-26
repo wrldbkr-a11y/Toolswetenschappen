@@ -119,7 +119,8 @@ def titel_en_inhoud(h):
 
 # begrippen die S in het Word-overzicht groen kleurt: de leerling kent de definitie (kleur + vet + ✓, niet alleen kleur)
 GROEN = {'3nw-jun': ['de traagheid', 'de traagheidswet', 'het veld', 'de zwaartekracht', 'het zwaarteveld', 'de zwaarteveldsterkte', 'de massa', 'het gewicht', 'gewichtloos',
-                     'de normaalkracht', 'de statische wrijvingskracht', 'de maximale statische wrijvingskracht', 'de dynamische wrijvingskracht']}
+                     'de normaalkracht', 'de statische wrijvingskracht', 'de maximale statische wrijvingskracht', 'de dynamische wrijvingskracht'],
+         '4nw-pasen': ['de wet van behoud van energie', 'de energiedissipatie', 'het rendement', 'de warmte', 'de temperatuur', 'de thermische energie', 'het absolute nulpunt', 'het thermisch evenwicht', 'de merkbare warmte', 'de latente warmte']}
 
 
 def groen(oid, h):

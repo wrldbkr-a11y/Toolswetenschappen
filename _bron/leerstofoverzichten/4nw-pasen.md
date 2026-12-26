@@ -67,3 +67,18 @@ Dit is de vakterminologie die je correct moet kunnen gebruiken. Enkel van de in 
 | **HOOFDSTUK 4 ELEKTRISCHE SCHAKELINGEN EN ELEKTRISCHE ENERGIE (p. 135)** (oef 5, 6, 7, 8, 9, 10, 11p 139 – 140) |  |
 | LPD De leerlingen kwantificeren grootheden in serie-, parallel- en gemengde elektrische gelijkstroomkringen met twee of drie weerstanden |  |
 | **4.1 Verschillende soorten schakelingen (p. 136)** | Lesdoelen: - Ik kan de eigenschappen van een **serieschakeling** en een **parallelschakeling** uitleggen. - Ik kan de **substitutieweerstand** van een serie- en een parallelschakeling berekenen. - Ik kan met de formule verklaren hoe de totale weerstand verandert als je een weerstand bijplaatst. - Ik kan in een eenvoudige gemengde schakeling de stromen en de spanningen berekenen. |
+
+**Begrippenlijst**
+
+| Begrip | Betekenis |
+| --- | --- |
+| de wet van behoud van energie | Energie gaat nooit verloren en ontstaat nooit uit het niets: ze wordt omgezet van de ene vorm in de andere. In een geïsoleerd systeem blijft de totale energie constant. |
+| de energiedissipatie | het verlies aan nuttige energie: een deel van de energie wordt omgezet in een vorm die je niet kan gebruiken, meestal thermische energie |
+| het rendement | het deel van de toegevoerde energie dat nuttig is, uitgedrukt in procent |
+| de warmte | de energie die door een temperatuurverschil overgaat van een warm naar een koud voorwerp |
+| de temperatuur | een maat voor de gemiddelde bewegingsenergie van de deeltjes |
+| de thermische energie | de totale bewegingsenergie van alle deeltjes van een voorwerp |
+| het absolute nulpunt | de laagste temperatuur die mogelijk is: 0 K of −273 °C; de deeltjes bewegen (bijna) niet meer |
+| het thermisch evenwicht | de toestand waarin twee voorwerpen dezelfde temperatuur hebben: er gaat geen warmte meer over |
+| de merkbare warmte | de warmte die de temperatuur van een stof doet veranderen |
+| de latente warmte | de warmte die een faseovergang veroorzaakt, terwijl de temperatuur gelijk blijft |
