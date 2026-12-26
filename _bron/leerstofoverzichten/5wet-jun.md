@@ -64,7 +64,7 @@
 | Lesdoelen: | - Ik kan met de halveringstijd de ouderdom van een voorwerp bepalen. |
 | **3.4 Energie uit atoomkernen** | 3.4.1 Kernfusie in de zon 3.4.2 Kernfusie op aarde 3.4.3 Kernfissie |
 | **LPD 9F ****De leerlingen beschrijven kernreacties in het kader van energievoorziening en bijbehorende veiligheidsaspecten.** Kernfusie en kernsplitsing |  |
-| Lesdoelen: | - Ik kan met toepassingen het verschil uitleggen tussen **kernfusie** en **kernsplijting**. - Ik kan uitleggen welke beperkingen een **fusiereactor** heeft. - Ik kan met een berekening aantonen dat de totale rustenergie daalt bij kernsplijting. - Ik kan uitleggen waarom de zon voor ons de belangrijkste fusiereactor is. |
+| Lesdoelen: | - Ik kan met toepassingen het verschil uitleggen tussen **kernfusie** en **kernsplijting**. - Ik kan uitleggen welke beperkingen een **fusiereactor** heeft. - Ik kan met een berekening aantonen dat de totale rustenergie daalt bij kernsplijting. - Ik kan uitleggen waarom de zon voor ons de belangrijkste fusiereactor is. - Ik kan beschrijven hoe men een **kerncentrale** veilig houdt. - Ik kan beschrijven wat men doet met **radioactief afval**. |
 | **3.5 Toepassingen van radioactieve materialen** | 3.5.1 Radioactieve tracers 3.5.2 Geneeskunde: medische beeldvorming en/of stralingstherapie 3.5.3 Doorstraling 3.5.4 Kwaliteitsmetingen in de industrie 3.5.5 Neutronenactiveringsanalyse 3.5.6 Kernenergie en oorlog |
 | Lesdoelen: | - Ik kan met toepassingen illustreren waar kernfysica gebruikt wordt, in vrede en in oorlog (bv. tomografie, tracers, radiotherapie, doorstraling, atoomwapens). |
 
