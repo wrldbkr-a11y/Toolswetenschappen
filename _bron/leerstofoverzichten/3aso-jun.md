@@ -1,10 +1,10 @@
 **Leerstofoverzicht Natuurwetenschappen 3de jaar Doorstroom PW juni**
 
-**Deel 1 – donderdag 18/6: Chemie (Thema 2 + 3 + 4) + Biologie (Thema 3, hoofdstuk 3 en 4)**
+**Deel 1: Chemie (Thema 2 + 3 + 4) + Biologie (Thema 3, hoofdstuk 3 en 4)**
 
-**Deel 2 – vrijdag 19/6: Fysica (Thema 1 + 2) + Biologie (Thema 4)**
+**Deel 2: Fysica (Thema 1 + 2) + Biologie (Thema 4)**
 
-**Leerstof deel 1 (Chemie + Biologie) → donderdag 18 juni**
+**Leerstof deel 1 (Chemie + Biologie)**
 
 | **Chemie – Thema 2: De atoombouw en het PSE (p. 70-84)** Wat ga ik leren? p. 49 – Samenvatting (Leren leren) p. 83 – Begrippenlijst p. 84 (verklaring op Scoodle) |  |
 | --- | --- |
@@ -54,7 +54,7 @@
 | Lesdoelen: | - Ik kan van twee **endocriene klieren** het hormoon en de functie geven. |
 | **HOOFDSTUK 4 REACTIE BIJ ANDERE ORGANISMEN (p. 95)** Enkel aangeduide kader p. 96 (dieren) en p. 100 (planten, banaan: ethyleen) |  |
 
-**Leerstof deel 2 (Fysica + Biologie) → vrijdag 19 juni**
+**Leerstof deel 2 (Fysica + Biologie)**
 
 | **Fysica – Thema 1: Krachten (p. 7-90)** Wat ga ik leren? p. 8-9 – Samenvatting (Leren leren) p. 88-89 – Begrippenlijst p. 90 (verklaring op Scoodle) |  |
 | --- | --- |
