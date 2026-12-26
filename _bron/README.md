@@ -218,3 +218,9 @@ Handelingswerkwoorden (december 2026): `_bron/kijk/werkwoorden.py` (idempotent, 
 Let op (december 2026): draai `leerplan_3aso.py`, `waarfout.py`, `helder.py`, `doelen_uit_cursus.py` en `oplossingen_weergave.py` niet zomaar opnieuw op alle pagina's: ze zetten latere verbeteringen terug. Kijk eerst met `git diff` na wat ze wijzigen. bouw_jaar.py heeft de map `/home/claude/word/data` nodig.
 
 Route per lesdoel en extra oefenen (december 2026): `_bron/kijk/route.py` (idempotent, markers `<!--route-->` en `<!--xoef-->`) zet onder elk lesdoel van de checklist de testoefening, de opstap en de oefening met een andere situatie (`route_inhoud.py`), plaatst het blok Extra oefenen (`extra_inhoud.py`, class `xoef`, niet in Word) en schrijft `lpd_oefening.json` voor de leerkrachtversie in Word. Altijd als laatste draaien. Volgorde: werkwoorden.py → bouw_rem.py → oefenplan.py → bouw_rem.py → oefenplan.py → planning.py → lettertype.py → route.py. Na een wijziging van `_bron/word/*.js` de bestanden kopiëren naar de werkmap van Word. `_bron/kijk/opruimen_dec2026.py` is eenmalig gebruikt (35 oefeningen geschrapt, 22 herschreven, hernummerd): niet opnieuw draaien. `_bron/kijk/oefblok.py` geeft alle oefeningblokken van een pagina.
+
+## Eerste graad (in ontwerp)
+`in-ontwerp.html` wordt gebouwd door `_bron/graad1/graad1.py`. De inhoud zit versleuteld in `_bron/graad1/bron.enc`; de code komt uit de omgevingsvariabele `GRAAD1_WW` (vraag ze aan S, zet ze nooit in de repo).
+1. `python3 _bron/graad1/graad1.py open <map buiten de repo>`
+2. pas `jaar1.py`, `jaar2.py`, `fig.py` of `opmaak.py` aan
+3. `python3 _bron/graad1/graad1.py bouw <map>`

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>In ontwerp</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D2A36;--muted:#51606E;--line:#CBD5DE;--c:#2F6FB0;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#EEF2F5;color:var(--ink);font:1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:48rem;margin:0 auto;padding:1.5rem 1rem 4rem}a{color:var(--c)}
+h1{font-size:1.7rem;line-height:1.2;margin:.4rem 0 1rem}h2{font-size:1.3rem;margin:2.4rem 0 .6rem;line-height:1.3}h3{font-size:1.08rem;margin:1.4rem 0 .4rem}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.45rem .8rem;min-height:2.6rem}
+button.aan{border:2px solid var(--c);font-weight:700}:focus-visible{outline:3px solid #7fb0e0;outline-offset:2px}
+#slot{max-width:22rem;margin:12vh auto 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.4rem}
+#slot input{width:100%;padding:.6rem;border:1px solid #8795a3;border-radius:6px;margin:.3rem 0 .8rem;font-size:1.1rem}
+#fout{color:#a3281c;min-height:1.6em;margin:.6rem 0 0}
+.balk{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}.balk a{margin-right:auto}
+.vel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1.1rem 1.2rem}
+.lijst{display:grid;gap:.5rem;padding:0;margin:0}.lijst button{display:flex;gap:.7rem;text-align:left;width:100%;align-items:center}.lijst small{margin-left:auto;color:var(--muted);white-space:nowrap}
+.ken{border-left:4px solid #3f8f4f;background:#f2f8f2;padding:.7rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.letop{border-left:4px solid #d08a2e;background:#fdf6ea;padding:.7rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.test{border:1px solid var(--line);border-left:4px solid var(--ink);padding:.7rem 1rem;margin:1rem 0;border-radius:0 6px 6px 0}
+.vb{border-left:1px solid #9aa7b3;padding:.1rem 0 .1rem 1rem;margin:1rem 0}
+.lab{display:block;font-weight:700;margin-bottom:.3rem}.ken>:last-child,.letop>:last-child,.vb>:last-child,.test>:last-child,.lk>:last-child{margin-bottom:0}
+.idee{font-size:1.1rem}.formule{text-align:center;font-weight:700}
+figure{margin:1.2rem 0;text-align:center;overflow-x:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:.9rem;color:var(--muted);margin-top:.3rem}
+.tb{overflow-x:auto;margin:.8rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}th{background:#f1f5f8}
+.oef{border-top:1px solid var(--line);padding:.4rem 0 .8rem}ol,ul{padding-left:1.5rem}li{margin:.25rem 0}
+.route{display:block;color:var(--muted);font-size:.95rem}.check{list-style:none;padding-left:0}.check>li{padding-left:1.7rem;position:relative;margin:.6rem 0}.check>li::before{content:"";position:absolute;left:0;top:.35em;width:.95rem;height:.95rem;border:1.5px solid var(--ink);border-radius:3px}
+.ketting{list-style:none;padding:0}.ketting li{border:1px solid #b9c9d8;background:#fff;border-radius:6px;padding:.35rem .7rem;margin:0 0 1.1rem;position:relative}.ketting li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-1.35rem;color:var(--muted)}.ketting li:last-child{margin-bottom:0}
+.mening{display:flex;gap:.7rem;align-items:flex-start;margin:.6rem 0;width:100%;text-align:left}.mening i{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;background:#dfe9f3;display:grid;place-items:center;font-style:normal;font-weight:700}
+textarea{width:100%;min-height:4.5rem;border:1px solid #8795a3;border-radius:6px;padding:.5rem;margin:.4rem 0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+details summary{cursor:pointer;color:var(--c);padding:.25rem 0}.uitb{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 .35rem;font-weight:400}
+.lk{background:#f6f3fa;border:1px dashed #9a86b8;border-radius:6px;padding:.6rem .9rem;margin:.7rem 0;font-size:.97rem}body:not(.leraar) .lk{display:none}
+.lijn{display:none}.zacht{color:var(--muted)}
+@media print{@page{size:A4;margin:2cm}body{background:#fff;font-size:10.5pt;line-height:1.4}main{max-width:none;padding:0}.vel{border:0;padding:0}.niet,textarea,button:not(.mening),details{display:none!important}.mening{border:0;padding:0;min-height:0}#meningen{display:block!important}.oef,.ken,.letop,.test,.vb,figure,tr{break-inside:avoid}h2,h3,.idee{break-after:avoid}body:not(.leraar) .lijn{display:block;border-bottom:1px solid #aab4bd;height:8.5mm}.ken,.letop{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<form id="slot"><h1>In ontwerp</h1><p>Deze pagina is nog niet klaar. Alleen voor leerkrachten.</p>
+<label for="ww">Code</label><input id="ww" type="password" inputmode="numeric" autocomplete="off" required>
+<button type="submit" id="ga">Open</button> <a href="index.html">Terug</a><p id="fout" role="alert"></p></form>
+<div id="inhoud" hidden></div></main>
+<script>
+const DATA="@@DATA@@",N=@@N@@,$=s=>document.querySelector(s);
+async function ontsluit(ww){
+  const b=Uint8Array.from(atob(DATA),c=>c.charCodeAt(0));
+  const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(ww),"PBKDF2",false,["deriveKey"]);
+  const s=await crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:b.slice(0,16),iterations:N},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(16,28)},s,b.slice(28)));
+}
+async function probeer(ww,stil){
+  $("#ga").disabled=true;$("#fout").textContent=stil?"":"Even geduld …";
+  try{$("#inhoud").innerHTML=await ontsluit(ww);$("#slot").hidden=true;$("#inhoud").hidden=false;$("#fout").textContent="";
+    try{sessionStorage.setItem("ontwerp",ww)}catch(e){} toon()}
+  catch(e){$("#fout").textContent=stil?"":(window.crypto&&crypto.subtle?"De code klopt niet.":"Open deze pagina online, via https.");$("#ww").select()}
+  $("#ga").disabled=false;
+}
+function toon(){
+  const id=location.hash.slice(1);let raak=false;
+  document.querySelectorAll("[data-blad]").forEach(e=>{const j=e.dataset.blad===id;e.hidden=!j;raak=raak||j});
+  if(!raak)$('[data-blad="start"]').hidden=false;
+  scrollTo(0,0);
+}
+addEventListener("hashchange",()=>{if(!$("#inhoud").hidden)toon()});
+$("#slot").onsubmit=e=>{e.preventDefault();probeer($("#ww").value.trim())};
+$("#inhoud").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const blad=b.closest("[data-blad]");
+  if(b.dataset.naar)location.hash=b.dataset.naar;
+  else if(b.dataset.zicht){document.body.classList.toggle("leraar",b.dataset.zicht==="leraar");document.querySelectorAll("[data-zicht]").forEach(x=>{const a=x.dataset.zicht===b.dataset.zicht;x.classList.toggle("aan",a);x.setAttribute("aria-pressed",a)})}
+  else if(b.dataset.druk!==undefined)print();
+  else if(b.dataset.dicht!==undefined){document.body.classList.remove("leraar");try{sessionStorage.removeItem("ontwerp")}catch(e){}location.hash="";location.reload()}
+  else if(b.dataset.idee!==undefined){const t=blad.querySelector(".idee1");if(t.value.trim().length<8){blad.querySelector(".hint").textContent="Schrijf eerst je eigen idee op.";t.focus();return}
+    blad.querySelector(".hint").textContent="";blad.querySelector(".meningen").hidden=false;blad.querySelector(".toen").textContent="Je idee bij de start: “"+t.value.trim()+"”"}
+  else if(b.classList.contains("mening"))b.parentElement.querySelectorAll(".mening").forEach(x=>{x.classList.toggle("aan",x===b);x.setAttribute("aria-pressed",x===b)});
+});
+addEventListener("beforeprint",()=>document.querySelectorAll(".meningen").forEach(m=>{m.dataset.was=m.hidden?1:"";m.hidden=false}));
+addEventListener("afterprint",()=>document.querySelectorAll(".meningen").forEach(m=>{m.hidden=!!m.dataset.was}));
+let oud=null;try{oud=sessionStorage.getItem("ontwerp")}catch(e){} if(oud)probeer(oud,true);
+</script></body></html>

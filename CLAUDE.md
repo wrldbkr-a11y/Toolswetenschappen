@@ -211,3 +211,9 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Bronmateriaal dat mag gebruikt worden (eigen cursus, notities, oefeningen).
 - Een vaste nalezer per hoofdstuk, die binnen een afgesproken termijn feedback geeft.
 - De basis (deze richtlijnen, het stramien, de vormgeving) blijft gemeenschappelijk. Voorstellen om de basis te wijzigen gaan naar de coördinator, niet rechtstreeks in de bestanden.
+
+## 15. Eerste graad natuurwetenschappen (in ontwerp)
+- Leerplan I-Nat-a (24 leerplandoelen, 3 keuzedoelen). 12 hoofdstukken, 25 lesuren per jaar, alleen leerstof. Dezelfde principes (§0, §11), maar lichter: per deel het idee, Ken dit, een voorbeeld, Let op, Test jezelf; per hoofdstuk hoogstens 3 oefeningen thuis en één oefening om te herkennen.
+- Taal: niveau 5de leerjaar in het 1ste jaar (korte zinnen, één idee per zin, gewone woorden). In het 2de jaar iets langere zinnen en meer verbanden (daardoor, daarom). Vaktermen altijd juist, uitgelegd bij het eerste gebruik.
+- Niet in de eerste graad: het woord "variabele" ("je verandert maar één ding"), scheidingstechnieken, formules omvormen, het PSE, rendement, natuurlijke selectie, hormonen en chromosomen.
+- Staat achter "In ontwerp" onderaan de Leerplek (`in-ontwerp.html`), versleuteld. De bron, de inhoud en de code staan nooit leesbaar in de openbare repo: zie `_bron/graad1/graad1.py` (open, aanpassen, bouwen).
