@@ -44,6 +44,8 @@ def cursus(s):
     s = s.replace('Dek de kaders Ken dit af', 'Dek de kaders “De basis” af').replace('Ken dit', 'De basis')
     s = re.sub(r'<p class="kijk-v"><b>(Kijk terug naar [^<]*)</b>', r'<div class="kop">Denkvraag</div><p class="kijk-v">\1', s)
     s = s.replace('<div class="kop">Leefwereld · ', '<div class="kop">Voorbeeld · ').replace('Toetsvraag bij Leefwereld (', 'Toetsvraag bij het voorbeeld (')
+    # 5Wet nummert de voorbeelden met een script: niet twee keer "Voorbeeld"
+    s = s.replace("(k.textContent?' · '+k.textContent:''); }", "(k.textContent?' · '+k.textContent.replace(/^Voorbeeld · /,''):''); }") if "'Voorbeeld '+HFST" in s else s
     # de vaste zin (niet waar de basis alleen herkennen is)
     s = s.replace(ZIN, '')
     s = re.sub(r'(<h2>Wat moet je kennen en kunnen\?</h2>\s*)(<div class="kader"><div class="kop">De basis · ken je precies)', lambda m: m.group(1) + ZIN + m.group(2), s)

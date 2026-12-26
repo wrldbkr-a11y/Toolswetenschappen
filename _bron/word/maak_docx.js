@@ -178,14 +178,16 @@ function blokken(items, ctx) {
         const nk = Math.max(...it.rows.map(r => r.length));
         if (nk > 2 || it.grid) {   // echte tabel met rasterlijnen; eerste rij als kop
           const rand = { style: BorderStyle.SINGLE, size: 4, color: 'B8C2CC' };
-          const ws = kolommen(it.rows, nk, W); if (RUSTIG) out.push(ruimte(10));
+          const ws = kolommen(it.rows, nk, W); if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 200, lineRule: 'exact' }, children: [] }));   // ruimte vóór de tabel, vast aan de kop erboven
+          
           out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
             rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, tableHeader: ri === 0, children: ws.map((w, k) => new TableCell({ width: { size: w, type: WidthType.DXA },
               borders: { top: rand, bottom: rand, left: rand, right: rand }, shading: ri === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF4', color: 'auto' } : undefined,
               margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && (it.rows.length <= 8 || ri === 0), children: runs(r[k] || [], Object.assign({ size: RUSTIG ? 18 : 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
           out.push(RUSTIG ? ruimte(10) : ruimte()); break;
         }
-        const ws = RUSTIG ? kolommen(it.rows.map(x => x.slice(0, 2)), 2, W) : [1900, W - 1900]; if (RUSTIG) out.push(ruimte(10));
+        const ws = RUSTIG ? kolommen(it.rows.map(x => x.slice(0, 2)), 2, W) : [1900, W - 1900]; if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 200, lineRule: 'exact' }, children: [] }));   // ruimte vóór de tabel, vast aan de kop erboven
+          
         out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
           rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.slice(0, 2).map((c, k) => new TableCell({ width: { size: ws[k], type: WidthType.DXA },
             borders: { top: geen, bottom: geen, left: geen, right: geen },

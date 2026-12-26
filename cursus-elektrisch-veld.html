@@ -504,8 +504,8 @@ const HFST = '3';
 const tel = {def:0, vgl:0, fig:0, vb:0};
 document.querySelectorAll('.def, .vgl, figure.figuur, .voorbeeld').forEach(el=>{
   if(el.classList.contains('vgl')){ tel.vgl++; const n=document.createElement('span'); n.className='n'; n.textContent='('+HFST+'.'+tel.vgl+')'; el.appendChild(n); el.id=el.id||('vgl'+tel.vgl); }
-  else if(el.classList.contains('def')){ tel.def++; const k=el.querySelector('.kop'); k.textContent=(el.classList.contains('wet')?'Wet ':'Definitie ')+HFST+'.'+tel.def+(k.textContent?' · '+k.textContent:''); }
-  else if(el.classList.contains('voorbeeld')){ tel.vb++; const k=el.querySelector('.kop'); k.textContent='Voorbeeld '+HFST+'.'+tel.vb+(k.textContent?' · '+k.textContent:''); }
+  else if(el.classList.contains('def')){ tel.def++; const k=el.querySelector('.kop'); k.textContent=(el.classList.contains('wet')?'Wet ':'Definitie ')+HFST+'.'+tel.def+(k.textContent?' · '+k.textContent.replace(/^Voorbeeld · /,''):''); }
+  else if(el.classList.contains('voorbeeld')){ tel.vb++; const k=el.querySelector('.kop'); k.textContent='Voorbeeld '+HFST+'.'+tel.vb+(k.textContent?' · '+k.textContent.replace(/^Voorbeeld · /,''):''); }
   else { const c=el.querySelector('figcaption'); if(!c || !c.textContent.trim() || el.closest('.cartoon, .terug-cartoon')) return; tel.fig++; c.innerHTML='<b class="fnr">Figuur '+HFST+'.'+tel.fig+'.</b> '+c.innerHTML; }   // cartoon en figuren zonder bijschrift tellen niet mee
 });
 
