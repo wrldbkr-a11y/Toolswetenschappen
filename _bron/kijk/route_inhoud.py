@@ -59,7 +59,7 @@ ROUTE = {
 'chemie-pse': 'TJ|1|-|8C;1|TJ|-|9C;4|2|U1|8C;4|2|U1|8C;5|2|G1|8C;6|TJ|U2|9C;7|TJ|-|9C;9|8|-|9C',
 'chemie-ionvorming': '6|1|U2|6C;3|TJ|U3|9C;3|TJ|U3|6C;5|4|U1|6C',
 'chemie-samenstelling': '1|TJ|U2|3C;4|TJ|-|2C;5|TJ|U1|-;5|TJ|-|3C;7|3|-|3C;7|3|-|3C;6|1|U3|3C',
-'chemie-bindingen': '1|TJ|U2|10C;2|TJ|-|10C;10|TJ|X2|10C;5|2|-|10C;3|TJ|U1|10C;6|TJ|-|10C;9|1|X1|11C',
+'chemie-bindingen': '1|TJ|U2|10C;2|TJ|-|10C;10|TJ|X2|10C;5|2|-|10C;3|TJ|U1|10C;6|TJ|-|10C;9|7|X1|11C;11|TJ|X1|13C;3|TJ|-|-',
 'chemie-reactiewetten': '3|TJ|U1|4C;4|TJ|-|4C;U3|4|-|4C;1|TJ|-|4C;7|5|8|4C;6|2|-|4C',
 'chemie-energie': '3|TJ|U3|5C;1|TJ|-|5C;2|1|U1|5C',
 }
@@ -69,7 +69,7 @@ WW = {   # werkwoord van het leerplandoel, voor de leerkracht
  'NW3': {'1F': 'problemen oplossen', '2F': 'analyseren en kwantificeren', '3F': 'analyseren en kwantificeren', '4F': 'kwantificeren', '5F': 'analyseren en kwantificeren', '6F': 'analyseren en kwantificeren', '7F': 'analyseren en kwantificeren', '8F': 'toelichten', '9F': 'beschrijven', '10F': 'toepassen', '11F': 'beschrijven', '24F': 'illustreren', '1K': 'kwantificeren', '5S': 'analyseren'},
  'ASO': {'1F': 'problemen oplossen', '2F': 'interpreteren', '3F': 'voorstellen en verband leggen', '2S': 'gebruiken', '3S': 'veilig werken',
          '1B': 'aantonen', '2B': 'illustreren', '3B': 'uitleggen', '4B': 'toelichten', '5B': 'illustreren', '6B': 'vergelijken', '7B': 'uitleggen', '8B': 'uitleggen', '9B': 'uitleggen',
-         '1C': 'onderzoeken', '2C': 'naam en formule geven', '3C': 'interpreteren', '4C': 'balanceren', '5C': 'interpreteren', '6C': 'gebruiken om te beschrijven', '7C': 'aantonen', '8C': 'beschrijven', '9C': 'gebruiken', '10C': 'opstellen', '11C': 'opstellen'},
+         '1C': 'onderzoeken', '2C': 'naam en formule geven', '3C': 'interpreteren', '4C': 'balanceren', '5C': 'interpreteren', '6C': 'gebruiken om te beschrijven', '7C': 'aantonen', '8C': 'beschrijven', '9C': 'gebruiken', '10C': 'opstellen', '11C': 'opstellen', '13C': 'naam en formule geven'},
 }
 NW3 = 'ladingen coulomb elektrisch-veld potentiaal schakelingen magnetisme lorentzkracht inductie atoommodel kernverval radioactiviteit'.split()
 def groep(p):
@@ -96,4 +96,4 @@ DEEL = {k: v.split() for k, v in {
 'zenuwstelsel': '1 2 3 4 4 5 5', 'coordinatie': '1 2 2 3 4',
 'chemie-wetenschap': '1 2 2 3', 'chemie-mengsels': '1 1 2 2 3 3 3', 'chemie-scheidingstechnieken': '1 1 1 2 2 4', 'chemie-atomen-elementen': '1 1 1 1 2',
 'chemie-atoombouw': '1 1 2 2 2 2 2 3 3 3 4', 'chemie-pse': '1 1 2 2 2 2 3 3', 'chemie-ionvorming': '1 1 2 2', 'chemie-samenstelling': '1 1 2 2 3 3 1',
-'chemie-bindingen': '1 2 3 2 1 3 1', 'chemie-reactiewetten': '1 2 2 3 3 3', 'chemie-energie': '1 2 2'}.items()}
+'chemie-bindingen': '1 2 3 2 1 3 2 2 2', 'chemie-reactiewetten': '1 2 2 3 3 3', 'chemie-energie': '1 2 2'}.items()}

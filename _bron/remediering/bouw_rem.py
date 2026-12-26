@@ -186,7 +186,7 @@ for (id_, groep, titel, cursus, strat, opdr, tool, oef, extra) in K:
             h = open(ROOT + cursus, encoding='utf-8').read()
             sec = re.search(r'<section class="blok" id="begrippen".*?</section>', h, re.S).group(0)
             rij = re.findall(r'<tr><th[^>]*>(.*?)</th><td>(.*?)</td></tr>', sec)
-            kaarten[-1]['woorden'] = [[re.sub('<[^>]+>', '', a), re.sub('<[^>]+>', '', b), ''] for a, b in rij][:10]
+            kaarten[-1]['woorden'] = [[re.sub('<[^>]+>', '', a), re.sub('<[^>]+>', '', b), ''] for a, b in rij][:14 if kaarten[-1]['id'] == 'chemie-bindingen' else 10]
 
 # per lesdoel: oefeningen en vragen (perdoel.py). Per doel één oefening apart voor "na de toets" (de leerling zag ze nog niet).
 exec(open(ROOT + '_bron/remediering/perdoel.py', encoding='utf-8').read())

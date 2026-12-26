@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OVERSLAAN = {'cursus-rekenen-redeneren.html', 'cursus-toelatingsexamen.html'}
 REDENEER = ('pijlen naar zinnen', 'redeneren', 'juist of fout', 'kan dit', 'uitleggen', 'uitleg', 'verklaren', 'verklaar',
             'welke hoek', 'of niet', 'ja of nee', 'waarom', 'wat gebeurt er')
-OEF = re.compile(r'<div class="oef" data-vrij="opl_(\w+)">\s*<div class="titel"><span class="nr">([^<]+)</span>(.*?)</div>(.*?)(?=<div class="oef" data-vrij=|</section>|<h3|\Z)', re.S)
+OEF = re.compile(r'<div class="oef" data-vrij="opl_(\w+)"[^>]*>\s*<div class="titel"><span class="nr">([^<]+)</span>(.*?)</div>(.*?)(?=<div class="oef" data-vrij=|</section>|<h3|\Z)', re.S)
 
 
 def plat(s):

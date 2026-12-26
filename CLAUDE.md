@@ -113,6 +113,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Gevarensymbolen: de officiële GHS-pictogrammen, geen zelfgetekende.
 - Stofklassen: "ternaire zuren" en "ternaire zouten" (niet oxozuren). Vaste mengsels: "grof mengsel". Uitdampen in een "bekerglas" (geen verdampschaal).
 - Ionbinding in een tabel: de ionverhouding als twee aparte getallen, onder elk element. Leerlingen typen het aantal protonen zelf.
+- 3ASO, chemische bindingen: het oxidatiegetal (Romeins cijfer, uit de groep in het PSE) blijft, want het 4de jaar bouwt erop voort. Ionbinding opstellen in een vaste tabel: groepsnummer, oxidatiegetal, ion, verhouding, formule, systematische naam. Naam van een binaire stof met telwoorden (calciumdichloride) en -ide (chloride, oxide, sulfide …), in de twee richtingen geoefend. Atoombinding: verschil in elektronegativiteit kleiner dan 0,5 is apolair, 0,5 of meer is polair.
 
 ## 10. Biologie
 - "Synaptische spleet" (niet "synapsspleet"). De blaasjes met neurotransmitter zitten in het eindknopje.

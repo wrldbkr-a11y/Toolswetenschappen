@@ -232,3 +232,5 @@ Benamingen (december 2026): `_bron/kijk/benamingen.py` zet de labels voor de lee
 1. `python3 _bron/chemie_nw/chemie_nw.py open <map buiten de repo>`
 2. pas `jaar3.py`, `jaar4.py`, `gemengd.py`, `basis.py` (figuren) of `opmaak.py` aan en draai `python3 controle.py` in die map
 3. `python3 _bron/chemie_nw/chemie_nw.py bouw <map>`
+
+Chemische bindingen 3ASO (december 2026): `_bron/kijk/bindingen_naam.py` (idempotent) zet de inoefenbladen van S, het oxidatiegetal, polair/apolair en de naamgeving van binaire stoffen in de cursus. Daarna `oefenplan.py`, `route.py`, `planning.py`, `bouw_rem.py`, `benamingen.py`. `werkwoorden.py` en `meerkeuze_rest.py` niet meer op deze pagina draaien. Word: `data-kol="11 12 …"` op een tabel geeft vaste kolombreedtes in %, en samengevoegde cellen (colspan) blijven samengevoegd.

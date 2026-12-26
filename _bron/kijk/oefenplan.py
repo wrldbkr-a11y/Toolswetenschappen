@@ -41,7 +41,8 @@ EXTRA_LAWI = {'radioactiviteit': {'6'}}   # 5LaWi: rustenergie berekenen is daar
 # Met de hand vastgelegd (gaat voor op de regels): pagina -> {oefening: 'klas' | 'thuis' | 'extra'}.
 # Druk 4NW (december 2026): LPD 6F vraagt verklaren; rekenen en omvormen blijven (LPD 1F, samenhang wiskunde 'formules omvormen').
 # Daarom elke keer één omvormoefening in de klas of thuis, en niet twee hydraulische berekeningen in de klas.
-VAST = {'druk-vaste-stoffen': {'3': 'thuis', '7': 'extra'},
+VAST = {'chemie-bindingen': {'2': 'klas', '4': 'extra', '7': 'klas', '8': 'extra', '9': 'thuis', '10': 'klas', '11': 'thuis'},   # inoefenen bindingen en naamgeving (december 2026)
+        'druk-vaste-stoffen': {'3': 'thuis', '7': 'extra'},
         'schakelingen': {'4': 'klas', '5': 'thuis'},      # gemengde schakelingen (1K): iedereen oefent ze (screening december 2026)
         'weerkaatsing': {'9': 'extra', '10': 'extra'},     # gezichtsveld is uitbreiding: geen huiswerk
         'druk-vloeistoffen': {'3': 'klas', '8': 'thuis', '9': 'extra'},
@@ -115,7 +116,7 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
         for nr in thuis: kaart[nr] = 'thuis'
         for nr in toets: kaart[nr] = 'basis' if nr in mk else 'toets'
     f = lambda l: ', '.join(l)
-    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f(mk)}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
+    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f([n for n in volg if n in mk])}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
  'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand|parachute|^Sorteren',
  'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',
@@ -171,7 +172,7 @@ def verdeel_lawi(lijst, kaart, nodig=()):
     for n in toets: kaart[n] = tmp[n]
     srt = lambda l: [n for n in volg if n in l]
     f = lambda l: ', '.join(srt(l))
-    return f(klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f(mk)}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
+    return f(klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f([n for n in volg if n in mk])}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
 KAART = {}
 KAART_LAWI, NODIG_LAWI = {}, {}   # 5LaWi: eigen labels (niet weggeschreven) en eigen 'terug naar de klas'
 NODIG = {}   # oefeningen die in de klas moeten blijven: anders heeft een lesdoel geen oefening meer buiten 'extra'

@@ -22,7 +22,7 @@ MAP = {
 'chemie-pse': ['o3 o8 o9 v5','o1','o2 o4 o10 v1','o2 o4 v1','o2 o4 o5 v1','o6 v3 v4','o7 v2','o3 o8 o9 v5'],
 'chemie-ionvorming': ['o1 o2 o6 o7 v1', 'o1', 'o3 o4 o5 v2 v3', 'o1 o2 o3 o4 o5 o6 v1 v2 v3'],
 'chemie-samenstelling': ['o1 o8 v1','o4 o6 v1','v3','o1 o5 v1','o2 o3 o7 v2','o2 o7','o6 v1'],
-'chemie-bindingen': ['o1 o2 o4 v2 v3','o1 o2 o4 o7 v2 v3','o1 o2 o4 o10 v2 v3','o5','o3 v1','o6','o9'],
+'chemie-bindingen': ['o1 o2 o4 v2 v3','o1 o2 o4 o7 v2 v3','o1 o2 o4 o10 v2 v3','o5','o3 v1','o6','o7 o9 v4','o11 v4','o3'],
 'chemie-reactiewetten': ['o3', 'o1 o2 o4 o10 v2', 'o1 o2 o4 o9 v2', 'o1 o2', 'o5 o6 o7 o8 v1 v3', 'o7'],
 'chemie-energie': ['o1 o2 v2', 'o1 o2 o3 o4 o5 v2', 'o1 o2 v2'],
 # ---- Fysica 3de jaar (3NW)

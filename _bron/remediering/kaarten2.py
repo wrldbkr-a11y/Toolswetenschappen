@@ -178,7 +178,8 @@ V.update({
 'chemie-bindingen': [
  (2, 'Welke binding zit er in NaCl, in H₂O en in koper?', 'NaCl: ionbinding (metaal + niet-metaal). H₂O: atoombinding (niet-metalen). Koper: metaalbinding.'),
  (3, 'Waarom geleidt een koperdraad elektrische stroom? Leg uit met de metaalbinding.', 'In een metaal bewegen vrije elektronen tussen de positieve metaalionen. Die elektronen kunnen de stroom dragen.'),
- ('mc', 'Bij een atoombinding …', ['geven atomen elektronen af', 'delen twee atomen een elektronenpaar', 'trekken ionen elkaar aan', 'bewegen vrije elektronen'], 1, 'Twee niet-metaalatomen delen een gemeenschappelijk elektronenpaar.')],
+ ('mc', 'Bij een atoombinding …', ['geven atomen elektronen af', 'delen twee atomen een elektronenpaar', 'trekken ionen elkaar aan', 'bewegen vrije elektronen'], 1, 'Twee niet-metaalatomen delen een gemeenschappelijk elektronenpaar.'),
+ (3, 'Stel de formule op van magnesium en chloor. Geef ook de systematische naam.', 'Mg²⁺ en Cl⁻, verhouding 1 op 2: MgCl₂. Eerst magnesium, dan di (index 2) en chloride: magnesiumdichloride.')],
 'chemie-reactiewetten': [
  (2, 'Balanceer: Na + Cl₂ → NaCl.', '2 Na + Cl₂ → 2 NaCl.'),
  (3, '12 g magnesium reageert volledig met zuurstofgas. Er ontstaat 20 g magnesiumoxide. Hoeveel zuurstofgas reageerde? Welke wet gebruik je?', 'Wet van behoud van massa (Lavoisier): 20 g − 12 g = 8 g zuurstofgas.'),

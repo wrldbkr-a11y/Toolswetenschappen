@@ -74,7 +74,9 @@ DOELEN = {
     f'de {B("Lewisstructuur")} van een binaire stof opstellen',
     f'met het PSE een stof indelen als {B("ionverbinding")} of {B("covalente verbinding")}',
     f'het {B("rooster")} van een stof herkennen: ionrooster, molecuulrooster, atoomrooster of metaalrooster',
-    f'de {B("chemische formule")} van een binaire stof opstellen']},
+    f'de {B("chemische formule")} van een binaire stof opstellen',
+    f'de {B("systematische naam")} van een binaire stof vormen uit de formule, en omgekeerd',
+    f'uitleggen of een atoombinding {B("polair")} of {B("apolair")} is']},
  'cursus-chemie-reactiewetten': {'lesdoelen': [
     f'in een {B("reactievergelijking")} de {B("reagentia")} en de {B("reactieproducten")} aanduiden',
     f'uitleggen wat de {B("wet van behoud van massa")} zegt',

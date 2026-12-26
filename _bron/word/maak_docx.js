@@ -153,6 +153,7 @@ const kolommen = (rows, nk, tot) => { if (!RUSTIG) return Array.from({ length: n
   const som = lg.reduce((a, b) => a + b, 0); let ws = lg.map((l, k) => Math.max(tot * 0.12, 115 * woord[k] + 420, tot * l / som));
   const f = tot / ws.reduce((a, b) => a + b, 0); ws = ws.map(w => Math.floor(w * f)); ws[nk - 1] += tot - ws.reduce((a, b) => a + b, 0); return ws; };
 
+function inKader(b, ctx) { const o = ctx.inKader; ctx.inKader = true; try { return blokken(b, ctx); } finally { ctx.inKader = o; } }
 function blokken(items, ctx) {
   const out = [];
   const BIJ = ['fig', 'def', 'vb', 'kader', 'verd', 'denk', 'table', 'ul', 'ol', 'vgl', ...(RUSTIG ? ['oef', 'tool'] : [])];
@@ -178,10 +179,13 @@ function blokken(items, ctx) {
         const nk = Math.max(...it.rows.map(r => r.length));
         if (nk > 2 || it.grid) {   // echte tabel met rasterlijnen; eerste rij als kop
           const rand = { style: BorderStyle.SINGLE, size: 4, color: 'B8C2CC' };
-          const ws = kolommen(it.rows, nk, W); if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 200, lineRule: 'exact' }, children: [] }));   // ruimte vóór de tabel, vast aan de kop erboven
+          const TW = ctx.inKader && RUSTIG ? W - 340 : W;   // in een kader: binnen de marges
+          const vast = it.kol ? it.kol.split(' ').map(Number) : null;   // data-kol="36 32 32": vaste breedtes in %
+          const ws = vast ? vast.map(x => Math.floor(TW * x / 100)) : kolommen(it.rows, nk, TW); if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 200, lineRule: 'exact' }, children: [] }));   // ruimte vóór de tabel, vast aan de kop erboven
           
-          out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws,
-            rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, tableHeader: ri === 0, children: ws.map((w, k) => new TableCell({ width: { size: w, type: WidthType.DXA },
+          const cellen = ri => { const sp = (it.span || [])[ri] || [], c = []; let k = 0; it.rows[ri].forEach((_, i) => { const n = Math.min(sp[i] || 1, nk - k); if (n < 1) return; c.push([ws.slice(k, k + n).reduce((a, b) => a + b, 0), i, n]); k += n; }); while (k < nk) { c.push([ws[k], c.length, 1]); k++; } return c; };
+          out.push(new Table({ width: { size: TW, type: WidthType.DXA }, columnWidths: ws,
+            rows: it.rows.map((r, ri) => new TableRow({ cantSplit: true, tableHeader: ri === 0, children: cellen(ri).map(([w, k, sp]) => new TableCell({ width: { size: w, type: WidthType.DXA }, columnSpan: sp > 1 ? sp : undefined,
               borders: { top: rand, bottom: rand, left: rand, right: rand }, shading: ri === 0 ? { type: ShadingType.CLEAR, fill: 'E8EEF4', color: 'auto' } : undefined,
               margins: RUSTIG ? { top: 120, bottom: 120, left: 160, right: 160 } : { top: 30, bottom: 30, left: 70, right: 70 }, children: [new Paragraph({ spacing: RUSTIG ? { after: 0, line: 300 } : undefined, keepNext: ri < it.rows.length - 1 && (it.rows.length <= 8 || ri === 0), children: runs(r[k] || [], Object.assign({ size: RUSTIG ? 18 : 19 }, ri === 0 ? { bold: true, color: NAVY } : {})) })] })) })) }));
           out.push(RUSTIG ? ruimte(10) : ruimte()); break;
@@ -216,20 +220,20 @@ function blokken(items, ctx) {
       case 'vgl': out.push(new Paragraph({ tabStops: [{ type: TabStopType.CENTER, position: W / 2 }, { type: TabStopType.RIGHT, position: W }], spacing: { before: 120, after: 160 },
         children: [new TextRun({ text: '\t', font: SERIF }), ...runs(it.runs, { size: 26 }), new TextRun({ text: '\t' + it.n, font: SERIF, color: DIM })] })); break;
       case 'def': if (RUSTIG) out.push(ruimte(4));
-        out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: it.wet ? '8A2B2B' : NAVY, size: RUSTIG ? 19 : 20 })] }), ...(RUSTIG ? klein(19, () => blokken(it.body, ctx)) : blokken(it.body, ctx))],
+        out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: it.wet ? '8A2B2B' : NAVY, size: RUSTIG ? 19 : 20 })] }), ...(RUSTIG ? klein(19, () => inKader(it.body, ctx)) : inKader(it.body, ctx))],
         RUSTIG ? { fill: 'F7F9FB', rand: it.wet ? '8A2B2B' : NAVY, links: 18, alle: 'D5DDE5' } : { fill: 'FFFFFF', rand: it.wet ? '8A2B2B' : NAVY })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
-      case 'vb': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, size: 20 })] }), ...blokken(it.body, ctx)], { fill: 'F6F5F1', rand: 'B8B3A3', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
+      case 'vb': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, size: 20 })] }), ...inKader(it.body, ctx)], { fill: 'F6F5F1', rand: 'B8B3A3', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
       case 'kader': if (RUSTIG && /^Voorbeeld/i.test(it.kop || '')) {   // voorbeeld: geen kader, alleen een dunne lijn links en een potloodje
           const geen = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
           out.push(ruimte(4));
           out.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ cantSplit: true, children: [new TableCell({ width: { size: W, type: WidthType.DXA }, margins: { top: 40, bottom: 40, left: 200, right: 0 },
             borders: { top: geen, bottom: geen, right: geen, left: { style: BorderStyle.SINGLE, size: 12, color: 'B7C0C8' } },
-            children: [new Paragraph({ spacing: { after: 60 }, children: [...icoon('potlood'), new TextRun({ text: it.kop, bold: true, font: SANS, color: '4F6475', size: 19 })] }), ...blokken(it.body, ctx)] })] })] }));
+            children: [new Paragraph({ spacing: { after: 60 }, children: [...icoon('potlood'), new TextRun({ text: it.kop, bold: true, font: SANS, color: '4F6475', size: 19 })] }), ...inKader(it.body, ctx)] })] })] }));
           out.push(ruimte(10)); break; }
         if (RUSTIG) out.push(new Paragraph({ keepNext: true, spacing: { before: 0, after: 0, line: 80, lineRule: 'exact' }, children: [] }));   // kop + kader samen
-        out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 19 : 20 })] }), ...(RUSTIG ? klein(19, () => blokken(it.body, ctx)) : blokken(it.body, ctx))],
+        out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 19 : 20 })] }), ...(RUSTIG ? klein(19, () => inKader(it.body, ctx)) : inKader(it.body, ctx))],
         RUSTIG ? { fill: 'F7F9FB', rand: NAVY, links: 18, alle: 'D5DDE5' } : { fill: 'EAEFF5' })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
-      case 'verd': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop.toUpperCase(), bold: true, font: SANS, color: '6B5D33', size: 18 })] }), ...blokken(it.body, ctx)], { fill: 'FBF8F0', rand: '8A7F63', stijl: BorderStyle.DASHED, alle: '8A7F63', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
+      case 'verd': out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: it.kop.toUpperCase(), bold: true, font: SANS, color: '6B5D33', size: 18 })] }), ...inKader(it.body, ctx)], { fill: 'FBF8F0', rand: '8A7F63', stijl: BorderStyle.DASHED, alle: '8A7F63', links: 4 })); out.push(RUSTIG ? ruimte(10) : ruimte()); break;
       case 'denk': {
         if (it.test) {   // Test jezelf: het checkmoment voor het lesdoel, eigen label, geen nummer
           ctx.bijlage.push({ soort: 'test', it });
