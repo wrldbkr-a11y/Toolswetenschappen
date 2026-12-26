@@ -24,9 +24,9 @@
 | Lesdoelen: | Ik **beschrijf** de betekenis van een index en ik **interpreteer** chemische formules. Ik **leg** het verschil **uit** tussen een index en een coëfficiënt. Ik **gebruik** de symbolische schrijfwijze of naamgeving van stoffen om de stoffen te classificeren als enkelvoudige of samengestelde stof. |
 | **HOOFDSTUK 2 CHEMISCHE BINDINGEN (p. 106)** |  |
 | **2.1 Ionbinding (p. 107)** | Definities: |
-| Lesdoelen: | Ik **leg uit** hoe een ionbinding tot stand komt. |
+| Lesdoelen: | Ik **leg uit** hoe een ionbinding tot stand komt. Ik **bepaal** het oxidatiegetal met het PSE en ik **stel** de chemische formule van een binaire stof **op**. Ik **vorm** de systematische naam van een binaire stof uit de formule, en omgekeerd. |
 | **2.2 Atoombinding (p. 114)** | Definities: |
-| Lesdoelen: | Ik **leg uit** hoe een atoombinding tot stand komt. |
+| Lesdoelen: | Ik **leg uit** hoe een atoombinding tot stand komt. Ik **stel** de Lewisstructuur van een binaire stof **op**. Ik **leg uit** of een atoombinding polair of apolair is. |
 | **2.3 Metaalbinding (p. 123)** | Definities: |
 | Lesdoelen: | Ik **leg uit** hoe een metaalbinding tot stand komt. Ik **gebruik** het PSE om samengestelde stoffen als ionverbindingen of covalente verbindingen te classificeren. |
 
