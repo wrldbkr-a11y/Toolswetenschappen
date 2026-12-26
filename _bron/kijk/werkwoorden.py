@@ -200,25 +200,25 @@ ONTWERP = {
 VB = '<p><i>De getallen zijn afgeronde voorbeeldwaarden.</i></p>'
 OEF = {
  'chemie-bindingen': [('oefeningen', [
-    oef('ww1', 10, 'Formules opstellen', 'Stel de chemische formule op van de stof uit deze twee elementen. Gebruik je PSE. Noteer eerst de ionen, of hoeveel elektronen elk atoom mist.'
+    oef('ww1', 9, 'Formules opstellen', 'Stel de chemische formule op van de stof uit deze twee elementen. Gebruik je PSE. Noteer eerst de ionen, of hoeveel elektronen elk atoom mist.'
         + vragen('natrium en zuurstof', 'magnesium en chloor', 'calcium en zuurstof', 'kalium en zwavel', 'aluminium en chloor', 'waterstof en stikstof (twee niet-metalen)') + LIJN * 6,
         [('a', 'Na⁺ en O²⁻: 2 natriumionen voor 1 oxide-ion → Na₂O'), ('b', 'Mg²⁺ en Cl⁻: 1 magnesiumion voor 2 chloride-ionen → MgCl₂'), ('c', 'Ca²⁺ en O²⁻: evenveel van elk → CaO'),
          ('d', 'K⁺ en S²⁻: 2 kaliumionen voor 1 sulfide-ion → K₂S'), ('e', 'Al³⁺ en Cl⁻: 1 aluminiumion voor 3 chloride-ionen → AlCl₃'), ('f', 'H mist 1 elektron, N mist er 3: 1 N deelt elektronen met 3 H → NH₃')],
         'De totale lading van een ionverbinding is nul. De aantallen ionen zijn de indexen.', aso='N3'),
-    oef('ww2', 11, 'Tekenen: de metaalbinding in magnesium', 'Je ziet zes magnesiumatomen in een metaalrooster. Magnesium heeft de elektronenconfiguratie 2/8/2.'
+    oef('ww2', 10, 'Tekenen: de metaalbinding in magnesium', 'Je ziet zes magnesiumatomen in een metaalrooster. Magnesium heeft de elektronenconfiguratie 2/8/2.'
         + vragen('Hoeveel elektronen geeft elk atoom af om de edelgasconfiguratie te krijgen?', 'Schrijf in elke cirkel het ion dat ontstaat.', 'Teken alle vrije elektronen als stippen tussen de ionen. Hoeveel zijn dat er?', 'Leg uit wat de ionen samenhoudt.')
         + fig(rooster(False)) + LIJN * 2,
         [('a', '2 elektronen: zo blijft 2/8 over, een volle buitenste schil'), ('b', 'Mg²⁺ in elke cirkel'), ('c', '6 · 2 = 12 vrije elektronen, verspreid over het hele rooster'), ('d', 'De vrije elektronen zijn negatief. Ze bewegen tussen de positieve ionen en trekken die aan: dat is de metaalbinding.')],
         'De elektronen horen niet bij één ion. Daarom kunnen ze bewegen en geleidt het metaal stroom.', fig(rooster(True), klasse='oplfig'), aso='N4')])],
  'spieren': [('oefeningen', [
-    oef('ww1', 9, 'Uitleggen: bewust of onbewust?', 'Illustreer het verschil in aansturing tussen dwarsgestreepte en gladde spieren.'
+    oef('ww1', 8, 'Uitleggen: bewust of onbewust?', 'Illustreer het verschil in aansturing tussen dwarsgestreepte en gladde spieren.'
         + vragen('Geef een voorbeeld van een dwarsgestreepte spier die je vandaag gebruikte. Waar ligt ze? Beschrijf hoe je ze aanstuurt.', 'Geef een voorbeeld van een gladde spier die nu in je lichaam werkt. Waar ligt ze? Beschrijf hoe ze aangestuurd wordt.',
                  'Waarom is het nuttig dat je de gladde spieren niet bewust moet aansturen? Leg uit met je voorbeeld.') + LIJN * 6,
         [('a', 'Bv. de biceps in mijn bovenarm, om mijn boekentas op te tillen. Ik beslis zelf: mijn hersenen sturen de spier bewust aan.'), ('b', 'Bv. de spieren in de wand van mijn darmen. Ze duwen het voedsel verder. Dat gebeurt onbewust: ik kan het niet starten of stoppen met mijn wil.'),
          ('c', 'Bv. de darmen werken dag en nacht, ook als ik slaap. Moest ik er bewust aan denken, dan zou de vertering stoppen als ik iets anders doe.')],
         'Dwarsgestreepte skeletspieren: bewust (ook bij reflexen). Gladde spieren: altijd onbewust.', aso='N1')])],
  'receptoren-organismen': [('oefeningen', [
-    oef('ww1', 6, 'Uitleggen: van prikkel tot reactie', 'Leg in volledige zinnen uit hoe het organisme de prikkel opvangt en wat er daarna gebeurt. Gebruik de woorden <b>prikkel</b> en <b>receptor</b>.'
+    oef('ww1', 5, 'Uitleggen: van prikkel tot reactie', 'Leg in volledige zinnen uit hoe het organisme de prikkel opvangt en wat er daarna gebeurt. Gebruik de woorden <b>prikkel</b> en <b>receptor</b>.'
         + vragen('Een slang vindt een muis in het donker.', 'Een kamerplant groeit scheef naar het raam.', 'Wat is hetzelfde bij de slang en de plant? Wat is het grote verschil?') + LIJN * 6,
         [('a', 'De muis is warmer dan de omgeving. Die warmte is de prikkel. Thermoreceptoren in de putjes van de slang vangen ze op. De slang weet waar de muis zit en bijt.'),
          ('b', 'Het licht van één kant is de prikkel. Fotoreceptoren in de top van de stengel vangen het op. De schaduwkant groeit daarna sneller, dus buigt de stengel naar het licht: fototropie.'),
@@ -243,7 +243,7 @@ OEF = {
          ('c', 'tussen 10 s en 40 s en tussen 50 s en 60 s: de snelheid verandert daar niet, dus is F<sub>r</sub> = 0 N (traagheidswet)'), ('d', 'Nee. Dit is een v(t)-grafiek: horizontaal betekent dat de snelheid gelijk blijft. De tram rijdt 15 m/s. Alleen in een x(t)-grafiek betekent horizontaal stilstand.')],
         'Kijk altijd eerst naar de as: staat er x of v?', aso='N1')])],
  'stroomkring': [('oefeningen', [
-    oef('ww1', 14, 'Analyseren: een weerstand en een lampje', 'In een proef meet je de stroomsterkte door een weerstand A en door een lampje B bij verschillende spanningen.'
+    oef('ww1', 13, 'Analyseren: een weerstand en een lampje', 'In een proef meet je de stroomsterkte door een weerstand A en door een lampje B bij verschillende spanningen.'
         + tabel(['Spanning (V)', '1,5', '3,0', '4,5', '6,0'], [['Stroomsterkte door A (A)', '0,05', '0,10', '0,15', '0,20'], ['Stroomsterkte door B (A)', '0,10', '0,15', '0,18', '0,20']])
         + fig(grafiek((1.5, 7.5, 1), (0.05, 0.25, 2), 'U (V)', 'I (A)', [([(0, 0), (1.5, .05), (3, .10), (4.5, .15), (6, .20)], RO, 'beide', 'A', (4.5, .115)), ([(0, 0), (1.5, .10), (3, .15), (4.5, .18), (6, .20)], BL, 'beide', 'B', (3, .172))]))
         + vragen('Wat gebeurt er met de stroomsterkte door A als de spanning verdubbelt? En door B?', 'Deel bij elke meting de spanning door de stroomsterkte. Wat stel je vast bij A? En bij B?', 'Welk besluit trek je over de wet van Ohm voor A en voor B?',
@@ -252,13 +252,13 @@ OEF = {
          ('c', 'A volgt de wet van Ohm: U en I zijn recht evenredig, de grafiek is een rechte door de oorsprong. B niet: het lampje wordt warmer en zijn weerstand stijgt.'),
          ('d', f'I = {FR("U", "R")} = {FR("9,0 V", "30 Ω")} = 0,30 A. Bij B verandert de weerstand met de spanning, dus ken je de weerstand bij 9,0 V niet.')],
         'Is U gedeeld door I bij elke meting gelijk, dan geldt de wet van Ohm.'),
-    oef('ww2', 15, 'Verklaren: hoe word je beschermd?', 'Schrijf telkens een ketting van oorzaak naar gevolg, met <b>daardoor</b>, <b>dus</b> of <b>omdat</b>.'
+    oef('ww2', 14, 'Verklaren: hoe word je beschermd?', 'Schrijf telkens een ketting van oorzaak naar gevolg, met <b>daardoor</b>, <b>dus</b> of <b>omdat</b>.'
         + vragen('In een wasmachine raakt een stroomdraad de metalen kast. Verklaar hoe de aarding en de verliesstroomschakelaar je beschermen als je de kast aanraakt.', 'In een oude verlengkabel raken twee blanke draden elkaar. Verklaar hoe de automatische zekering een brand voorkomt.') + LIJN * 7,
         [('a', 'De kast komt onder spanning. Door de aarding loopt de stroom van de kast naar de grond, want die weg heeft een veel kleinere weerstand dan je lichaam. Daardoor komt er minder stroom terug dan er vertrekt. De verliesstroomschakelaar merkt dat verschil en onderbreekt de kring. Dus gaat er geen gevaarlijke stroom door je lichaam.'),
          ('b', 'De stroom gaat rechtstreeks van de ene draad naar de andere. Omdat de weerstand bijna nul is, wordt de stroomsterkte heel groot (wet van Ohm). Door het joule-effect worden de draden heel heet. De automatische zekering onderbreekt de kring zodra de stroom te groot is, dus kunnen de draden geen brand veroorzaken.')],
         'Zekering: beschermt tegen een te grote stroom in de leiding. Aarding en verliesstroomschakelaar: beschermen jou.')])],
  'energie-systemen': [('oefeningen', [
-    oef('ww1', 17, 'Analyseren: zon, wind en de pompcentrale', 'De tabel toont voor een zonnige lentedag hoeveel elektrisch vermogen België gebruikt en hoeveel zon en wind leveren, in gigawatt (GW).'
+    oef('ww1', 16, 'Analyseren: zon, wind en de pompcentrale', 'De tabel toont voor een zonnige lentedag hoeveel elektrisch vermogen België gebruikt en hoeveel zon en wind leveren, in gigawatt (GW).'
         + tabel(['Uur', '0', '4', '8', '12', '16', '20'], [['Gebruik', '7', '6', '9', '9', '10', '11'], ['Zon en wind', '3', '3', '5', '12', '8', '3']]) + VB
         + vragen('Op welk uur is er een overschot? Hoe groot is het?', 'Op welk uur is het tekort het grootst? Waardoor komt dat?', 'Wanneer pompt de pompcentrale van Coo water omhoog, en wanneer laat ze het naar beneden stromen? Verklaar met de energieomzettingen.',
                  'Bedenk twee manieren waarop gezinnen of bedrijven kunnen helpen. Geef bij elke manier één voordeel en één nadeel.', 'Trek een besluit: waarom heeft een land met veel zonne- en windenergie nieuwe techniek én ander gedrag nodig?') + LIJN * 7,
@@ -268,7 +268,7 @@ OEF = {
          ('e', 'Zon en wind leveren niet op het moment dat we de energie nodig hebben. Daarom moeten we energie opslaan (techniek) of op een ander moment gebruiken (gedrag).')],
         'De techniek verandert ons gedrag, en onze keuzes sturen welke techniek er komt.')])],
  'lorentzkracht': [('oefeningen', [
-    oef('ww1', 12, 'Analyseren: metingen aan een draad', 'Een draad ligt loodrecht op een homogeen magnetisch veld. Je meet de lorentzkracht op de draad. In reeks 1 is de lengte in het veld 5,0 cm. In reeks 2 is de stroomsterkte 2,0 A.'
+    oef('ww1', 11, 'Analyseren: metingen aan een draad', 'Een draad ligt loodrecht op een homogeen magnetisch veld. Je meet de lorentzkracht op de draad. In reeks 1 is de lengte in het veld 5,0 cm. In reeks 2 is de stroomsterkte 2,0 A.'
         + tabel(['Reeks 1 · stroomsterkte (A)', '1,0', '2,0', '3,0', '4,0'], [['Lorentzkracht (mN)', '4,1', '7,9', '12,1', '16,0']])
         + tabel(['Reeks 2 · lengte (cm)', '2,5', '5,0', '10,0'], [['Lorentzkracht (mN)', '4,0', '7,9', '16,1']])
         + fig(grafiek((1, 5, 1), (4, 20, 0), 'I (A)', f'F (mN)', [([(1, 4.1), (2, 7.9), (3, 12.1), (4, 16.0)], BL, 'punten', '', None)], h=250), 'Reeks 1: de lorentzkracht in functie van de stroomsterkte.')
@@ -399,7 +399,7 @@ def doelen(s, sec, lijst):
 def main():
     pags = {k[0] for k in THEORIE} | {k[0] for k in ONTWERP} | set(OEF) | {k[0] for k in DOELEN}
     for pag in sorted(pags):
-        p = R / f'cursus-{pag}.html'; s0 = p.read_text(encoding='utf-8'); s = schoon(s0)
+        p = R / f'cursus-{pag}.html'; s0 = p.read_text(encoding='utf-8'); s = schoon(re.sub(r'<!--route-->.*?<!--/route-->', '', s0, flags=re.S))   # route.py zet de route daarna terug
         for (g, deel, key), (voor, html) in THEORIE.items():
             if g == pag: s = in_deel(s, deel, key, html, voor)
         for (g, deel, key), html in ONTWERP.items():

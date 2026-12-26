@@ -79,7 +79,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
       const runsVan = (node, fl = {}) => {
         const out = [];
         node.childNodes.forEach(n => {
-          if (n.nodeType === 3) { const t = n.textContent.replace(/[ \t\n\r\f]+/g, ' '); if (t) out.push({ t, ...fl }); return; }
+          if (n.nodeType === 3) { let t = n.textContent.replace(/[ \t\n\r\f]+/g, ' '); if (fl.kl) t = t.replace(/(extra oefening X\d)/g, '$1 (online)'); if (t) out.push({ t, ...fl }); return; }
           if (n.nodeType !== 1) return;
           const tag = n.tagName;
           if (tag === 'BR') { out.push({ br: true }); return; }
@@ -89,6 +89,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
             return; }
           if (n.classList && n.classList.contains('fr')) { const k = n.children; out.push({ frac: { t: trim(runsVan(k[0])), n: trim(runsVan(k[1])) }, ...fl }); return; }
           const f2 = { ...fl };
+          if (n.classList && n.classList.contains('route')) { out.push({ br: true }); f2.kl = true; }   // route per lesdoel: klein, op een eigen regel
           if (tag === 'B' || tag === 'STRONG') f2.b = true;
           if (tag === 'I' || tag === 'EM') f2.i = true;
           if (tag === 'SUB') f2.sub = true;
@@ -140,7 +141,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
         flush();
         return out;
       };
-      const secties = [...document.querySelectorAll('section.blok')].map(s => {
+      const secties = [...document.querySelectorAll('section.blok:not(#extra)')].map(s => {
         const h2 = s.querySelector(':scope > h2'), nr = h2.querySelector('.nr');
         const kids = document.createElement('div');
         [...s.children].filter(c => c !== h2).forEach(c => kids.appendChild(c.cloneNode(true)));
@@ -152,7 +153,9 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
     if (process.env.EDI) {                         // leerkrachtversie: klas / thuis / toets bij elke oefening (uit _bron/kijk/oefenplan.py)
       let PLAN = {}; try { PLAN = JSON.parse(fs.readFileSync('/home/claude/toolswetenschappen/_bron/kijk/oefenplan_pagina.json', 'utf8')); } catch (e) {}
       const kaart = PLAN[naam.replace(/\.html$/, '')] || {};
-      const loop = l => (l || []).forEach(it => { if (it && it.type === 'oef' && kaart[it.nr]) it.plan = kaart[it.nr]; });
+      let LPD = {}; try { LPD = JSON.parse(fs.readFileSync('/home/claude/toolswetenschappen/_bron/kijk/lpd_oefening.json', 'utf8')); } catch (e) {}   // leerplandoel + werkwoord (route.py)
+      const lpd = LPD[naam.replace(/\.html$/, '')] || {};
+      const loop = l => (l || []).forEach(it => { if (it && it.type === 'oef') { if (kaart[it.nr]) it.plan = kaart[it.nr]; if (lpd[it.nr]) it.lpd = lpd[it.nr].join(' · '); } });
       data.secties.forEach(s => loop(s.body));
     }
     alles.push(data);

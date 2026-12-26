@@ -127,7 +127,7 @@ const breuken = rs => {
     else met.push(r); });
   return met; };
 const runs = (rs, extra = {}) => wortels(zonderWees(breuken(rs || []))).map(r => r.wortel ? new OMath({ children: [new MathRadical({ children: [new MathFraction({ numerator: mathKids(r.wortel.t), denominator: mathKids(r.wortel.n) })] })] }) : r.frac ? new OMath({ children: [new MathFraction({ numerator: mathKids(r.frac.t), denominator: mathKids(r.frac.n) })] }) : r.br ? new TextRun({ break: 1 }) :
-  new TextRun({ text: r.t, bold: r.b || extra.bold, italics: r.i || extra.italics, subScript: r.sub, superScript: r.sup, font: extra.font || SERIF, size: extra.size || FS || undefined, color: extra.color }));
+  new TextRun({ text: r.t, bold: r.b || extra.bold, italics: r.i || extra.italics, subScript: r.sub, superScript: r.sup, font: extra.font || SERIF, size: r.kl ? 17 : extra.size || FS || undefined, color: r.kl ? '5B6673' : extra.color }));
 const metBreuk = rs => Array.isArray(rs) && breuken(rs).some(r => r && (r.frac || r.wortel));
 const par = (rs, o = {}) => new Paragraph({ spacing: metBreuk(rs) ? { before: 60, after: 140 } : RUSTIG ? { after: FS ? 80 : 120, line: FS ? 300 : 324 } : { after: 100, line: 312 }, ...o, children: Array.isArray(rs) && (rs[0] instanceof TextRun || rs[0] instanceof OMath) ? rs : runs(rs, o.run || {}) });
 
@@ -167,8 +167,8 @@ function blokken(items, ctx) {
       case 'h3': out.push(new Paragraph({ heading: kopNiv(3), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'h4': out.push(new Paragraph({ heading: kopNiv(4), keepNext: true, children: [new TextRun({ text: it.t })] })); break;
       case 'ul': {
-        const ref = ctx.doelen ? 'vink' : 'bol';
-        it.items.forEach((li, k) => out.push(new Paragraph({ keepLines: true, keepNext: (it.items.length <= 8 && k < it.items.length - 1) || samen, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: RUSTIG ? 60 : 60, line: RUSTIG ? (FS ? 290 : 312) : 300 }, children: runs(li) })));
+        const ref0 = ctx.doelen ? 'vink' : 'bol', check = li => li[0] && /^☐ /.test(li[0].t || '');   // checklist: één vakje, geen bolletje ervoor
+        it.items.forEach((li, k) => { let ref = ref0; if (check(li)) { ref = 'vink'; li = [{ ...li[0], t: li[0].t.slice(2) }, ...li.slice(1)]; } out.push(new Paragraph({ keepLines: true, keepNext: (it.items.length <= 8 && k < it.items.length - 1) || samen, numbering: { reference: ref, level: 0 }, spacing: metBreuk(li) ? { before: 40, after: 100 } : { after: RUSTIG ? 60 : 60, line: RUSTIG ? (FS ? 290 : 312) : 300 }, children: runs(li) })); });
         break; }
       case 'ol': {
         const inst = ++lijstInstantie;
@@ -250,7 +250,7 @@ function blokken(items, ctx) {
       case 'oef': {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 21 : 22 }),
-          ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+          ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'basis · snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
         // rustig: een smalle, niet te hoge tekening op schaal (≤ 8,5 cm breed, ≤ 7 cm hoog) komt rechts naast de tekst, met tekstomloop (geen tabel)
         const fi = it.body.findIndex(b => b.type === 'fig'), ff = fi >= 0 ? ctx.figs[it.body[fi].i] : null;
         const nFig = it.body.filter(b => b.type === 'fig').length, cmE = 360000;
@@ -265,7 +265,7 @@ function blokken(items, ctx) {
                 wrap: { type: TextWrappingType.SQUARE, side: TextWrappingSide.LEFT }, margins: { left: 0.3 * cmE, bottom: 0.2 * cmE } },
               altText: { title: 'figuur', description: 'tekening op schaal', name: 'figuur' } }),
             new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 21 }),
-            ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen' }[it.plan]}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+            ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'basis · snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
           const rest = it.body.filter((b, k) => k !== fi && !(k === fi + 1 && b.type === 'p' && !(b.runs || []).length));
           if (ff.schaal) out.push(schaalPar(ff.schaal, true));
           const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(rest, ctx)); ctx.houdSamen = oud;

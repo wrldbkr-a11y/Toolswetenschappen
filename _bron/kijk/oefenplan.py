@@ -1,6 +1,6 @@
 """Verdeelt de oefeningen van elk hoofdstuk over: in de klas (samen), thuis, toets/examen.
 Regels (aan te passen in REGELS hieronder):
-- toets/examen: meerkeuzevragen, gemengde oefeningen (G, 'Gemengd') en uitdagingen (U, 'Uitdaging');
+- basis: meerkeuzevragen (herkennen); toets/examen: gemengde oefeningen (G, 'Gemengd') en uitdagingen (U, 'Uitdaging');
 - in de klas: per soort (Tekenen, Rekenen, Grafiek, Redeneren, ...) de eerste oefening, bij Tekenen de eerste twee;
 - thuis: hoogstens 3;
 - fysica 3NW, 4NW, 5Wet: in de klas de kern + hoogstens KLAS_EXTRA andere, de rest is extra (wie klaar is, remediëring).
@@ -34,18 +34,20 @@ MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
 # 4 Magnetische verschijnselen + Kracht op een elektrische stroom · 5 Elektromagnetische inductie (kort) · 6 Atoommodel (deel 1) + Verval van kernen + Radioactiviteit.
 KLAS_LAWI = 2   # 5LaWi: per hoofdstuk hoogstens 2 oefeningen in de klas (de eerste kernoefeningen); de rest thuis (hoogstens THUIS_MAX) of extra
 ENKEL5WET = {'lorentzkracht': {'6'},
-             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7', 'U1', 'U2', 'U3', 'U4'},
-             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'K1', 'U2', 'U3'}}
+             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'U1', 'U2', 'U3', 'U4'},
+             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'K1', 'U2'}}
 EXTRA_LAWI = {'radioactiviteit': {'6'}}   # 5LaWi: rustenergie berekenen is daar geen doel; de effecten (11) en de veiligheid (12) wel
 
 # Met de hand vastgelegd (gaat voor op de regels): pagina -> {oefening: 'klas' | 'thuis' | 'extra'}.
 # Druk 4NW (december 2026): LPD 6F vraagt verklaren; rekenen en omvormen blijven (LPD 1F, samenhang wiskunde 'formules omvormen').
 # Daarom elke keer één omvormoefening in de klas of thuis, en niet twee hydraulische berekeningen in de klas.
-VAST = {'druk-vaste-stoffen': {'4': 'thuis', '8': 'extra'},
+VAST = {'druk-vaste-stoffen': {'3': 'thuis', '7': 'extra'},
+        'schakelingen': {'4': 'klas', '5': 'thuis'},      # gemengde schakelingen (1K): iedereen oefent ze (screening december 2026)
+        'weerkaatsing': {'9': 'extra', '10': 'extra'},     # gezichtsveld is uitbreiding: geen huiswerk
         'druk-vloeistoffen': {'3': 'klas', '8': 'thuis', '9': 'extra'},
         # werkwoorden.py (december 2026): deze oefeningen halen het handelingswerkwoord van het leerplandoel, dus iedereen maakt ze
-        'stroomkring': {'14': 'klas', '15': 'klas'}, 'energie-systemen': {'17': 'klas'},
-        'radioactiviteit': {'11': 'klas', '12': 'klas'}, 'lorentzkracht': {'12': 'klas'}, 'atoommodel': {'14': 'klas'}}
+        'stroomkring': {'13': 'klas', '14': 'klas'}, 'energie-systemen': {'16': 'klas'},
+        'radioactiviteit': {'11': 'klas', '12': 'klas'}, 'lorentzkracht': {'11': 'klas'}, 'atoommodel': {'14': 'klas'}}
 
 def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
@@ -59,6 +61,7 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
     toets = [nr for nr, t in lijst if t.startswith('Meerkeuze') or re.match(r'[GU]\d', nr) and not t.startswith('Van pijlen') or t.startswith(('Gemengd', 'Uitdaging'))]
     nodig = set(nodig) | {nr for nr, _ in lijst if nr.startswith('K')}   # ketting-oefeningen: altijd in de klas (verklaren leer je samen)
     rest = [(nr, t) for nr, t in lijst if nr not in toets]
+    mk = {nr for nr, t in lijst if t.startswith('Meerkeuze')}           # meerkeuze = basis (herkennen, snelle zelftest), niet het niveau van de toets
     per = {}
     for nr, t in rest:
         if not t.startswith('Van pijlen') and not nr.startswith('K'): per.setdefault(soort(t), []).append(nr)
@@ -110,9 +113,9 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
         for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
         for nr in extra: kaart[nr] = 'extra'
         for nr in thuis: kaart[nr] = 'thuis'
-        for nr in toets: kaart[nr] = 'toets'
+        for nr in toets: kaart[nr] = 'basis' if nr in mk else 'toets'
     f = lambda l: ', '.join(l)
-    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f(toets) + (f' · extra: {f(extra)}' if extra else '')
+    return ', '.join(f'**{nr}**' if nr in kern else nr for nr in klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f(mk)}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
 KW = {  # titels splitsen als één pagina twee hoofdstukken bevat
  'h3beweging': r'(?i)traagheid|beweg|snelheid|bus|tram|puck|remt|vertrekt|stilstand|parachute|^Sorteren',
  'rekenen': r'(?i)eenhe|beduidend|notatie|omzet|aflez|meet|voorvoegsel|machten|weegschaal',
@@ -160,15 +163,15 @@ def verdeel_lawi(lijst, kaart, nodig=()):
     pool = [n for n in volg if tmp.get(n) in ('kern', 'klas', 'thuis', 'extra') and n not in klas]
     orde = [n for n in pool if n in nodig] + [n for n in pool if n.startswith('K')] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
     thuis = list(dict.fromkeys(orde))[:THUIS_MAX]
-    toets = [n for n in volg if tmp.get(n) == 'toets']
+    toets = [n for n in volg if tmp.get(n) in ('toets', 'basis')]; mk = [n for n in volg if tmp.get(n) == 'basis']
     extra = [n for n in pool if n not in thuis]
     for n in klas: kaart[n] = 'kern'
     for n in thuis: kaart[n] = 'thuis'
     for n in extra: kaart[n] = 'extra'
-    for n in toets: kaart[n] = 'toets'
+    for n in toets: kaart[n] = tmp[n]
     srt = lambda l: [n for n in volg if n in l]
     f = lambda l: ', '.join(srt(l))
-    return f(klas), f(thuis), f(toets) + (f' · extra: {f(extra)}' if extra else '')
+    return f(klas), f(thuis), f([n for n in toets if n not in mk]) + (f' · basis (meerkeuze): {f(mk)}' if mk else '') + (f' · extra: {f(extra)}' if extra else '')
 KAART = {}
 KAART_LAWI, NODIG_LAWI = {}, {}   # 5LaWi: eigen labels (niet weggeschreven) en eigen 'terug naar de klas'
 NODIG = {}   # oefeningen die in de klas moeten blijven: anders heeft een lesdoel geen oefening meer buiten 'extra'
