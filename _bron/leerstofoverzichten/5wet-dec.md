@@ -26,3 +26,16 @@
 | **Thema 2: Elektrodynamica (p 98-105)** |  |
 | **Hoofdstuk 3** | **Elektrische schakelingen in een gemengde schakeling** |
 |  | Lesdoelen: - Ik kan met de **wet van Ohm** rekenen in een gemengde schakeling. - Ik kan de **substitutieweerstand** van een gemengde schakeling berekenen. - Ik kan de spanning, de stroomsterkte en de weerstand van elke weerstand in een gemengde schakeling berekenen. |
+
+**Begrippenlijst**
+
+Van deze kernbegrippen ken je de definitie. Je mag ze in je eigen woorden geven, als de kern juist is. Op het examen moet je ze ook gebruiken om iets uit te leggen. De andere begrippen uit de lesdoelen moet je begrijpen en gebruiken.
+
+| Begrip | Betekenis |
+| --- | --- |
+| de influentie | de verschuiving van vrije elektronen in een geleider door een geladen voorwerp in de buurt |
+| de polarisatie | de verschuiving van elektronen binnen elk molecule van een isolator door een geladen voorwerp in de buurt |
+| de wet van Coulomb | De kracht tussen twee puntladingen is evenredig met elke lading en omgekeerd evenredig met het kwadraat van hun afstand. |
+| de elektrische veldsterkte | de kracht per eenheid van lading in een punt van het veld (E = F/Q), in N/C |
+| de elektrische potentiaal | de potentiële elektrische energie per eenheid van lading, in volt |
+| de spanning | het verschil in potentiaal tussen twee punten, in volt |

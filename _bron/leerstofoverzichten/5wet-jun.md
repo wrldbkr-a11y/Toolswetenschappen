@@ -79,3 +79,17 @@
 | μ<sub>0</sub> | 1,257 · 10<sup>−6</sup> T·m/A |
 | 1 u | 1,660539 · 10<sup>−27</sup> kg |
 | E<sub>0</sub> van 1 u | 931,4938 MeV |
+
+**Begrippenlijst**
+
+Van deze kernbegrippen ken je de definitie. Je mag ze in je eigen woorden geven, als de kern juist is. Op het examen moet je ze ook gebruiken om iets uit te leggen. De andere begrippen uit de lesdoelen moet je begrijpen en gebruiken.
+
+| Begrip | Betekenis |
+| --- | --- |
+| de lorentzkracht | de kracht van een magnetisch veld op een stroomvoerende geleider of op een bewegende lading |
+| de magnetische flux | een maat voor hoeveel magnetisch veld er door een oppervlak gaat (Φ = B · A · cos α) |
+| de inductiewet van Faraday | Als de magnetische flux door een spoel verandert, ontstaat er een inductiespanning. Hoe sneller de flux verandert, hoe groter de spanning. |
+| de wet van Lenz | De inductiestroom werkt de verandering van de flux tegen waardoor hij ontstaat. |
+| het massadefect | het verschil tussen de massa van de losse kerndeeltjes en de massa van de kern: de kern heeft een kleinere massa |
+| de halveringstijd | de tijd waarin de helft van de instabiele kernen vervalt |
+| de activiteit | het aantal kernen dat per seconde vervalt, in becquerel (Bq) |

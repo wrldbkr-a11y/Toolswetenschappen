@@ -30,6 +30,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Correct Nederlands is cruciaal ("Hoeveel elektronen zijn dat", niet "is dat"). Let op verwarrende woorden voor taalzwakke leerlingen.
 - Vaste woorden: grenshoek (niet kritische hoek), middenstof (niet medium), lesonderwerp ≠ lesdoel ("Ik kan …") ≠ leerplandoel (LPD-code).
 - Een begrippenlijst achteraan elk hoofdstuk (Begrip | Betekenis), zonder sterren of niveaus: soms moet je de functie kennen en niet de definitie. Begrippen begrijpen en gebruiken, niet van buiten leren. In Word staan onder de lijst enkele schrijflijnen: de leerling legt een moeilijk begrip uit in eigen woorden, met een voorbeeld (online verborgen).
+- Definities in leerstofoverzichten: alleen kernbegrippen (hoogstens 8 per overzicht; begrippen waarmee leerlingen redeneren of die ze vaak verwarren) staan in het groen en vet in de begrippenlijst. Eigen woorden mogen, als de kern juist is, en op de toets vraag je een definitie altijd samen met een toepassing. De andere begrippen: "Begrijpen en gebruiken".
 - Voorbeelden uit Brussel zijn welkom als ze herkenbaar zijn (Jubelpark, Flageyplein, tram, metro), maar geen geforceerde voorbeelden zonder meerwaarde.
 - Nooit auteursrechtelijk beschermde afbeeldingen. Zelf tekenen; een vrije licentie (bv. Wikimedia) mag, met bronvermelding.
 

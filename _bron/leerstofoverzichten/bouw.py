@@ -117,10 +117,11 @@ def titel_en_inhoud(h):
     return '', h
 
 
-# begrippen die S in het Word-overzicht groen kleurt: de leerling kent de definitie (kleur + vet + ✓, niet alleen kleur)
-GROEN = {'3nw-jun': ['de traagheid', 'de traagheidswet', 'het veld', 'de zwaartekracht', 'het zwaarteveld', 'de zwaarteveldsterkte', 'de massa', 'het gewicht', 'gewichtloos',
-                     'de normaalkracht', 'de statische wrijvingskracht', 'de maximale statische wrijvingskracht', 'de dynamische wrijvingskracht'],
-         '4nw-pasen': ['de wet van behoud van energie', 'de energiedissipatie', 'het rendement', 'de warmte', 'de temperatuur', 'de thermische energie', 'het absolute nulpunt', 'het thermisch evenwicht', 'de merkbare warmte', 'de latente warmte']}
+# kernbegrippen (hoogstens 8 per overzicht): alleen daarvan kent de leerling de definitie (kleur + vet + ✓, niet alleen kleur)
+GROEN = {'3nw-jun': ['de traagheidswet', 'de zwaartekracht', 'de massa', 'het gewicht', 'de normaalkracht', 'het krachtmoment', 'het statisch evenwicht', 'de eenparig rechtlijnige beweging (ERB)'],
+         '4nw-pasen': ['de wet van behoud van energie', 'het rendement', 'de warmte', 'de temperatuur', 'de thermische energie'],
+         '5wet-dec': ['de influentie', 'de polarisatie', 'de wet van Coulomb', 'de elektrische veldsterkte', 'de elektrische potentiaal', 'de spanning'],
+         '5wet-jun': ['de lorentzkracht', 'de magnetische flux', 'de inductiewet van Faraday', 'de wet van Lenz', 'het massadefect', 'de halveringstijd', 'de activiteit']}
 
 
 def groen(oid, h):
