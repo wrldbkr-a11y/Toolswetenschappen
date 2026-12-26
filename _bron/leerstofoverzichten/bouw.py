@@ -118,7 +118,9 @@ def titel_en_inhoud(h):
 
 
 # kernbegrippen (hoogstens 8 per overzicht): alleen daarvan kent de leerling de definitie (kleur + vet + ✓, niet alleen kleur)
-GROEN = {'3nw-jun': ['de traagheidswet', 'de zwaartekracht', 'de massa', 'het gewicht', 'de normaalkracht', 'het krachtmoment', 'het statisch evenwicht', 'de eenparig rechtlijnige beweging (ERB)'],
+GROEN = {'3aso-dec': ['de homeostase', 'de negatieve feedback', 'de receptor', 'de effector', 'de zuivere stof', 'de stofeigenschap', 'het massagetal', 'de valentie-elektronen'],
+         '3aso-jun': ['de ionbinding', 'de atoombinding', 'de wet van behoud van massa', 'het hormoon', 'de massa', 'de zwaartekracht', 'het gewicht', 'de reflex'],
+         '3nw-jun': ['de traagheidswet', 'de zwaartekracht', 'de massa', 'het gewicht', 'de normaalkracht', 'het krachtmoment', 'het statisch evenwicht', 'de eenparig rechtlijnige beweging (ERB)'],
          '4nw-pasen': ['de wet van behoud van energie', 'het rendement', 'de warmte', 'de temperatuur', 'de thermische energie'],
          '5wet-dec': ['de influentie', 'de polarisatie', 'de wet van Coulomb', 'de elektrische veldsterkte', 'de elektrische potentiaal', 'de spanning'],
          '5wet-jun': ['de lorentzkracht', 'de magnetische flux', 'de inductiewet van Faraday', 'de wet van Lenz', 'het massadefect', 'de halveringstijd', 'de activiteit']}

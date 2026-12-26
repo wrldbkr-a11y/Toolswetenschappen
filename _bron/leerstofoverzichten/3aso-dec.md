@@ -66,3 +66,18 @@
 |  | - Ik kan uitleggen in welke volgorde de elementen in het **PSE** staan. - Ik kan in het PSE aanduiden waar de **metalen**, de **niet-metalen** en de **edelgassen** staan. - Ik kan uitleggen wat het **groepsnummer** zegt over het aantal valentie-elektronen. - Ik kan uitleggen wat het **periodenummer** zegt over het aantal schillen. - Ik kan in het PSE aflezen hoeveel schillen en valentie-elektronen een atoom heeft, en omgekeerd. - Ik kan met het PSE voorspellen welke elementen op dezelfde manier reageren. - Ik kan uitleggen wat een hoge of een lage **elektronegativiteit** betekent. - Ik kan verklaren waarom edelgassen (bijna) niet reageren, met het woord **edelgasconfiguratie**. |
 | **Hoofdstuk 4** | **Ionvorming (p. 77)** |
 | Lesdoelen | - Ik kan met het atoommodel verklaren waarom een atoom een **ion** vormt. - Ik kan de notatie en de naam van een ion geven. |
+
+**Kernbegrippen**
+
+Van deze kernbegrippen ken je de definitie. Je mag ze in je eigen woorden geven, als de kern juist is. Op het examen moet je ze ook gebruiken om iets uit te leggen. De andere begrippen uit de lesdoelen moet je begrijpen en gebruiken.
+
+| Begrip | Betekenis |
+| --- | --- |
+| de homeostase | het constant houden van het intern milieu van een organisme |
+| de negatieve feedback | De reactie werkt de verandering tegen: zo keert een waarde terug naar normaal. |
+| de receptor | vangt één soort prikkel op en zet die om in een impuls |
+| de effector | voert de reactie op een prikkel uit: een spier of een klier |
+| de zuivere stof | een stof die uit maar één soort deeltjes bestaat |
+| de stofeigenschap | een eigenschap die bij de stof hoort en niet bij het voorwerp (bv. de kooktemperatuur) |
+| het massagetal | het aantal protonen en neutronen samen in de kern van een atoom |
+| de valentie-elektronen | de elektronen op de buitenste schil van een atoom |
