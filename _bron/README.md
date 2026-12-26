@@ -234,3 +234,5 @@ Benamingen (december 2026): `_bron/kijk/benamingen.py` zet de labels voor de lee
 3. `python3 _bron/chemie_nw/chemie_nw.py bouw <map>`
 
 Chemische bindingen 3ASO (december 2026): `_bron/kijk/bindingen_naam.py` (idempotent) zet de inoefenbladen van S, het oxidatiegetal, polair/apolair en de naamgeving van binaire stoffen in de cursus. Daarna `oefenplan.py`, `route.py`, `planning.py`, `bouw_rem.py`, `benamingen.py`. `werkwoorden.py` en `meerkeuze_rest.py` niet meer op deze pagina draaien. Word: `data-kol="11 12 …"` op een tabel geeft vaste kolombreedtes in %, en samengevoegde cellen (colspan) blijven samengevoegd.
+
+Lesdoelen in leerlingentaal (december 2026, eerst chemie 3ASO): `_bron/kijk/lesdoelen_taal.py` (idempotent) bevat de lesdoelen en de lijst met werkwoorden; daarna `route.py`, `bouw_rem.py`, `benamingen.py`. Deze tekst vervangt die van chemie in `leerplan_3aso_inhoud.py`: dat script niet meer op chemie draaien.

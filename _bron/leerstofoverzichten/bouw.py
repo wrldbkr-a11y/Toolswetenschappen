@@ -136,9 +136,11 @@ def bouw():
         nav.append(f'<div class="groep"><span class="klas">{k}</span>{items}</div>')
     sjabloon = (MAP / 'sjabloon.html').read_text(encoding='utf-8')
     pagina = sjabloon.replace('<!--NAV-->', '\n'.join(nav)).replace('<!--INHOUD-->', '\n'.join(secties))
+    pagina = re.sub(r'<tr>(?=(?:(?!</tr>).)*\bLPD ?\d*[A-Z]?\b)', '<tr class="lpd">', pagina, flags=re.S)   # leerplandoelen: alleen zichtbaar voor de leerkracht (lpd_leerkracht.py)
     (REPO / 'leerstofoverzichten.html').write_text(pagina, encoding='utf-8')
     print('leerstofoverzichten.html:', len(pagina), 'tekens,', len(secties), 'overzichten')
 
 
 if __name__ == '__main__':
     bouw()
+    subprocess.run(['python3', str(REPO / '_bron/kijk/lpd_leerkracht.py')], check=True)

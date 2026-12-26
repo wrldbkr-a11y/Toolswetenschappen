@@ -84,6 +84,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           const tag = n.tagName;
           if (tag === 'BR') { out.push({ br: true }); return; }
           if (['BUTTON', 'SCRIPT', 'OL', 'UL', 'TABLE', 'FIGURE', 'svg'].includes(tag)) return;
+          if (n.classList.contains('ww-hulp')) return;   // werkwoorden: staan in Word één keer vooraan
           if (tag === 'DETAILS') {   // antwoord bij Weet je nog? / Kijk en denk: alleen in de leerkrachtversie
             if (window.MET_EDI) { const a = n.querySelector('p'); if (a) out.push({ t: ' Antwoord: ', b: true, ...fl }, ...runsVan(a, fl)); }
             return; }
@@ -114,7 +115,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
           flush();
           if (n.hidden && !c.contains('redenering')) return;
           if (tag === 'STYLE' || tag === 'SCRIPT') return;
-          if (c.contains('kijk-antw') || c.contains('dyn') || c.contains('online')) return;   // online: alleen op het scherm
+          if (c.contains('ww-hulp') || c.contains('kijk-antw') || c.contains('dyn') || c.contains('online')) return;   // online: alleen op het scherm
           if (c.contains('tip-plakje')) { if (window.MET_EDI) { const r = trim(runsVan(n.querySelector('p'))); out.push({ type: 'p', runs: [{ t: 'Tip voor de aanpak (leerkracht): ', i: true, b: true }, ...r], cls: 'tip' }); } return; }
           if (c.contains('edi')) { if (window.MET_EDI) out.push({ type: 'kader', kop: n.querySelector('.kop').textContent, body: items(n) }); return; }
           if (tag === 'P') { if (n.querySelector('button')) return; const r = trim(runsVan(n)); if (r.length) out.push({ type: 'p', runs: r, cls: n.className }); }

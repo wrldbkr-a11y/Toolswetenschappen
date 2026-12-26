@@ -57,7 +57,7 @@ ROUTE = {
 'chemie-atomen-elementen': '1|TJ|-|6C;2|3|-|6C;2|TJ|-|6C;6|2|U1|6C;4|5|-|3C',
 'chemie-atoombouw': '9|1|U3|6C;1|TJ|-|6C;2|TJ|3|6C;2|TJ|E1|6C;10|TJ|U3|6C;10|TJ|-|6C;5|2|-|6C;6|1|U1|6C;7|6|U2|6C;6|TJ|U1|6C;8|TJ|X1|7C',
 'chemie-pse': 'TJ|1|-|8C;1|TJ|-|9C;4|2|U1|8C;4|2|U1|8C;5|2|G1|8C;6|TJ|U2|9C;7|TJ|-|9C;9|8|-|9C',
-'chemie-ionvorming': '6|1|U2|6C;3|TJ|U3|9C;3|TJ|U3|6C;5|4|U1|6C',
+'chemie-ionvorming': '6|1|U2|6C;3|TJ|U3|9C;3|TJ|U3|6C;4|TJ|U1|6C',
 'chemie-samenstelling': '1|TJ|U2|3C;4|TJ|-|2C;5|TJ|U1|-;5|TJ|-|3C;7|3|-|3C;7|3|-|3C;6|1|U3|3C',
 'chemie-bindingen': '1|TJ|U2|10C;2|TJ|-|10C;10|TJ|X2|10C;5|2|-|10C;3|TJ|U1|10C;6|TJ|-|10C;9|7|X1|11C;11|TJ|X1|13C;3|TJ|-|-',
 'chemie-reactiewetten': '3|TJ|U1|4C;4|TJ|-|4C;U3|4|-|4C;1|TJ|-|4C;7|5|8|4C;6|2|-|4C',

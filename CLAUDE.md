@@ -10,6 +10,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Controle bij elk nieuw hoofdstuk en na elke grote wijziging: een tabel met per leerplandoel het werkwoord, het nummer van de oefening en "gehaald" of "nog niet". Los "nog niet" eerst op. Vermeld in de chat wat niet gehaald is.
 - Beoordeel een cursus alleen op de leerstof van het eigen jaar. Wat in het andere jaar van de graad komt, is geen tekort.
 - STEM-doelen gelden per graad en voor het hele team: per groep minstens één onderzoek, één ontwerp en één analyse van de wisselwerking met de maatschappij. Niet in elk vak alles.
+- Lesdoelen staan in leerlingentaal: "Ik kan" + één werkwoord + één ding, duidelijk en maar op één manier te begrijpen. De leerling ziet eraan wat hij moet maken. Vaktermen blijven en het niveau zakt niet ("opstellen" wordt geen "herkennen"). Moeilijke werkwoorden die op toetsen terugkomen (verklaren, illustreren, aantonen …) blijven en worden uitgelegd: een lijst van hoogstens 8 vooraan in de cursus en een uitklapper onder de lesdoelen (`_bron/kijk/lesdoelen_taal.py`; eerst chemie 3ASO, daarna de rest).
+- Leerlingen zien nergens leerplandoelen (LPD): dat verwart hen. Leerkrachten wel: in de leerkrachtversie en online met `?leerkracht` (`_bron/kijk/lpd_leerkracht.py`). Van een leerstofoverzicht in Word bestaat een versie zonder (leerling) en met leerplandoelen (leerkracht).
 - Een nieuwe oefening vervangt liefst een zwakkere: niet blijven toevoegen. Hoogstens 3 oefeningen thuis per hoofdstuk.
 - Elke oefening leidt naar een leerplandoel. Er zijn drie soorten: een **doeloefening** (de leerling voert het werkwoord zelf uit), een **opstap** (een deelstap ernaartoe) en **herkennen** (meerkeuze, aankruisen, indelen). Herkennen mag, maar beperkt en alleen om basiskennis in te oefenen. Een oefening die geen van de drie is, gaat eruit of wordt herschreven ("Leg telkens uit waarom").
 - De leerling krijgt **geen label** "belangrijk" of "leerplandoel" bij oefeningen: dan maakt hij alleen die. Hij vertrekt van het lesdoel, met een route (zie §11). De leerkracht ziet het leerplandoel en het werkwoord wel, in de leerkrachtversie.
@@ -185,7 +187,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Storende scanfouten en wetenschappelijke notaties verbeteren: geen weggevallen of verschoven tekens (bv. "v · Δt = Δx", niet "v   Δt = Δx"), schaal rekenen als "60 N : 20 N = 3 → 3 cm".
 
 ## 12. De tools
-- Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar, met één knop per paragraaf (geen lange lijst). Het leerplandoel staat klein, voor de leerkracht.
+- Lesdoelen bovenaan, afvinkbaar met een vierkantje, standaard dicht maar duidelijk openklikbaar, met één knop per paragraaf (geen lange lijst). Het leerplandoel is alleen zichtbaar met `?leerkracht`.
 - "Weet je nog?" (3 vragen uit vorige lessen), daarna "Kort opgefrist" (wat je al moet kennen).
 - Oefeningen zijn openklapbaar, met titel en score.
 - Feedback bij typische fouten is specifiek (bv. "nitraat is NO₃, niet NO₄"; "de totale lading moet 0 zijn").

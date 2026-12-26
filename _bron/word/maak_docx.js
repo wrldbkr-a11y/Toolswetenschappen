@@ -355,6 +355,11 @@ if (J) {
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
     ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De basis die je precies kent, de lesdoelen als checklist, wat niet voor de toets is en hoe je studeert.']]));
+  { const wf = require('path').join(__dirname, 'werkwoorden_leerling.json');   // werkwoorden van de lesdoelen: voorlopig alleen chemie 3ASO (december 2026)
+    if (/chemie/i.test(META.titel) && fs.existsSync(wf)) {
+      kids.push(kopZW('Wat moet je doen bij een lesdoel?'));
+      kids.push(tekst('Elk lesdoel begint met “Ik kan …”. Zoek het werkwoord: het zegt wat je moet doen, ook op de toets.'));
+      kids.push(tabelZW([2400, W - 2400], ['Werkwoord', 'Dit doe je'], JSON.parse(fs.readFileSync(wf)))); } }
   kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo ga je aan de slag met deze cursus', { bold: true, size: 26, color: KL })] }));
   kids.push(tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [
     ['Start van een hoofdstuk', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
