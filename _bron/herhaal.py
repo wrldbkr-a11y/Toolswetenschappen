@@ -253,7 +253,7 @@ JS = r'''<script>
   function vraagHTML(q,i,pre){ return '<p class="hh-v">'+q[0]+'</p><div class="hh-o" data-k="'+pre+i+'">'+knoppen(q[1])+'</div><div class="hh-u"></div>'; }
   const blok=document.createElement('section'); blok.className='hh';
   let h='';
-  if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  if(D.vk) h+='<div class="hh-vk"><b>Kort opgefrist: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
   blok.innerHTML=h;
   const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
@@ -261,7 +261,7 @@ JS = r'''<script>
   if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
   else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
   (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
-    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
+    d.innerHTML='<b>Kort opgefrist: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
   if(h&&anker) anker.insertAdjacentElement('afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];

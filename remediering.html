@@ -209,7 +209,7 @@ function kaart(k, modus){
   <section class="stap"><h2><span class="nr">1</span>Zet bij elk doel ✓, ~ of ✗</h2>
     <p>Schrijf op je blad de nummers 1 tot ${k.doelen.length}. Zet bij elk doel: <span class="schaal">✓</span> ik kan dit · <span class="schaal">~</span> een beetje · <span class="schaal">✗</span> nog niet.</p>
     <ol>${k.doelen.map(d => `<li>${d}</li>`).join('')}</ol>
-    <p><b>Woorden:</b> klik hieronder open. Kies de woorden die je nog niet goed kent (hoogstens 5). Schrijf ze op je blad met hun betekenis in je eigen woorden, en maak met elk woord één zin. Je hoeft ze <b>niet van buiten</b> te leren: het gaat erom dat je begrijpt wat ze betekenen. Alleen een definitie uit een <i>Ken dit</i>-kader in je cursus ken je precies.</p>
+    <p><b>Woorden:</b> klik hieronder open. Kies de woorden die je nog niet goed kent (hoogstens 5). Schrijf ze op je blad met hun betekenis in je eigen woorden, en maak met elk woord één zin. Je hoeft ze <b>niet van buiten</b> te leren: het gaat erom dat je begrijpt wat ze betekenen. Alleen een definitie uit een kader <i>De basis</i> in je cursus ken je precies.</p>
     <details class="extra"><summary>Woorden die je nodig hebt (${k.woorden.length})</summary>
       <dl class="woorden">${k.woorden.map(([w, u, zz]) => `<dt>${e(w)}</dt><dd>${e(u)}${zz ? `<br><i>${e(zz)}</i>` : ''}</dd>`).join('')}</dl>
     </details>
@@ -217,7 +217,7 @@ function kaart(k, modus){
 
   <section class="stap"><h2><span class="nr">2</span>Oefen de doelen met ✗ en ~</h2>
     <p>Klik een doel open. Maak de oefeningen <b>zonder in de theorie of de oplossingen te kijken</b>. Kijk daarna na met de oplossingen en verbeter <b>in het groen</b>. Overal een <span class="schaal">✓</span>? Maak dan bij elk doel één oefening.</p>
-    <p>Leg ook de <b>Leefwereld</b>-situaties van dit hoofdstuk uit in je eigen woorden, zonder te kijken. Zo’n vraag kan op de toets komen.</p>
+    <p>Leg ook de <b>voorbeelden</b> uit het dagelijks leven van dit hoofdstuk uit in je eigen woorden, zonder te kijken. Zo’n vraag kan op de toets komen.</p>
     ${perDoelVoor(k)}
     <p class="wat">De oefeningen staan in je cursus op papier. De oplossingen om na te kijken staan online: <a href="${k.cursus}?oplossingen">oplossingen in de online cursus</a>.</p>
   </section>

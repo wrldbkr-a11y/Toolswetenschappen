@@ -159,8 +159,8 @@ td b{font-family:var(--f-display)}
 [data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
 [data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .kader[data-vak] .kop::before{display:inline}
-[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
-.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="ken"]:not(.kader)::before{content:"De basis";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"De basis · ";color:#1F7A4A}
 [data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
 [data-vak][data-label="nee"]::before{content:none!important}
 [data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
@@ -178,7 +178,7 @@ td b{font-family:var(--f-display)}
     <p>Je zenuwstelsel en je hormoonstelsel zorgen ervoor dat je lichaam op het juiste moment juist reageert.</p>
     <p class="lpd">LPD 4B: De leerlingen lichten de overdracht van informatie via impulsgeleiding en impulsoverdracht in zenuwen toe. LPD 7B: De leerlingen leggen aan de hand van een voorbeeld uit hoe de coördinerende rol van het endocriene stelsel bij een reactie op een prikkel bijdraagt tot het functioneren van een dierlijk organisme.</p>
   </header>
-  <div class="tip" data-vak="vk" data-auto><b>Voorkennis: dit moet je al kennen</b><ul style="margin:4px 0 0;padding-left:20px"><li>Prikkel, zintuig (receptor), effector en reactie (thema 3).</li><li>Endocriene klieren en hormonen (thema 3, hoofdstuk 3).</li></ul></div>
+  <div class="tip" data-vak="vk" data-auto><b>Kort opgefrist: dit moet je al kennen</b><ul style="margin:4px 0 0;padding-left:20px"><li>Prikkel, zintuig (receptor), effector en reactie (thema 3).</li><li>Endocriene klieren en hormonen (thema 3, hoofdstuk 3).</li></ul></div>
   <div class="doel"><span class="eyebrow">Lesdoelen thema 4</span><ul><li>Ik kan uitleggen hoe prikkels en reacties <b>gecoördineerd</b> worden door het <b>zenuwstelsel</b> en het <b>hormoonstelsel</b>.</li><li>Ik kan het verschil uitleggen tussen het <b>centrale</b> en het <b>perifere zenuwstelsel</b>.</li><li>Ik kan de grote <b>delen van de hersenen</b> en het <b>ruggenmerg</b> aanduiden en hun taak geven.</li><li>Ik kan de <b>delen van het neuron</b> aanduiden en hun functie geven.</li><li>Ik kan de <b>soorten neuronen</b> herkennen aan hun plaats in de reflexboog.</li><li>Ik kan uitleggen hoe een impuls binnen een neuron geleid wordt (<b>elektrisch</b>).</li><li>Ik kan uitleggen hoe een impuls over een <b>synaps</b> doorgegeven wordt (<b>chemisch</b>).</li><li>Ik kan het verschil uitleggen tussen het <b>animale</b> en het <b>autonome zenuwstelsel</b>.</li><li>Ik kan uitleggen hoe de informatie gaat bij <b>reflexen</b>, via het <b>ruggenmerg</b> of de <b>hersenstam</b>.</li><li>Ik kan uitleggen hoe de informatie gaat bij <b>bewuste bewegingen</b>, via de <b>hersenen</b>.</li><li>Ik kan het verschil uitleggen tussen informatie via het <b>zenuwstelsel</b> en via het <b>hormoonstelsel</b>.</li><li>Ik kan uitleggen hoe de <b>alvleesklier</b> de <b>bloedsuikerspiegel</b> normaal houdt.</li></ul></div>
   <nav class="lesnav" role="tablist" aria-label="Onderdelen"><button class="lestab" role="tab" aria-controls="lesA" aria-selected="true"><span class="nr">1–2</span><span class="t"><b>Bouw van het zenuwstelsel</b><small>CZS, PZS, hersenen</small></span></button><button class="lestab" role="tab" aria-controls="lesB" aria-selected="false"><span class="nr">3</span><span class="t"><b>Impulsen doorgeven</b><small>neuron en synaps</small></span></button><button class="lestab" role="tab" aria-controls="lesC" aria-selected="false"><span class="nr">4</span><span class="t"><b>Reflexen en bewegingen</b><small>animaal, autonoom</small></span></button><button class="lestab" role="tab" aria-controls="lesD" aria-selected="false"><span class="nr">5</span><span class="t"><b>Hormoonstelsel</b><small>bloedsuikerspiegel</small></span></button><button class="lestab" role="tab" aria-controls="lesE" aria-selected="false"><span class="nr">✎</span><span class="t"><b>Oefenen</b><small>alle lesdoelen</small></span></button></nav>
 
@@ -1175,16 +1175,16 @@ body.bord .hh{display:none}
   function vraagHTML(q,i,pre){ return '<p class="hh-v">'+q[0]+'</p><div class="hh-o" data-k="'+pre+i+'">'+knoppen(q[1])+'</div><div class="hh-u"></div>'; }
   const blok=document.createElement('section'); blok.className='hh';
   let h='';
-  if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
+  if(D.vk) h+='<div class="hh-vk"><b>Kort opgefrist: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   blok.innerHTML=h;
   const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
   const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
   if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
   else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
   (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
-    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
-  if(h&&anker) anker.insertAdjacentElement('afterend',blok);
+    d.innerHTML='<b>Kort opgefrist: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
+  if(h&&anker) anker.insertAdjacentElement(vkVak?'beforebegin':'afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];
     [...box.children].forEach(x=>{ if(+x.dataset.j===q[2]) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });

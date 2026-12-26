@@ -22,13 +22,13 @@ const kop = t => [par([run(t, { b: true })], { after: 0 })];
 
 const doc = [];
 doc.push(new Paragraph({ heading: HeadingLevel.TITLE, children: [run(`Breinproof + EDI – ${titel}`, { size: 34, b: true, c: NAVY })] }));
-doc.push(par(`Kort lesoverzicht per hoofdstuk, automatisch gemaakt uit de cursus. De volledige wisbordvragen, het oefenplan en de toetsvraag bij Leefwereld staan per deel in de leerkrachtversie van de cursus.`, { c: DIM, after: 160 }));
+doc.push(par(`Kort lesoverzicht per hoofdstuk, automatisch gemaakt uit de cursus. De volledige wisbordvragen, het oefenplan en de toetsvraag bij het voorbeeld staan per deel in de leerkrachtversie van de cursus.`, { c: DIM, after: 160 }));
 doc.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [run('Hoe de kaders samenvallen', { size: 24, b: true, c: NAVY })] }));
 const K = [['EDI-fase', 'Breinprincipe', 'Leidraad', 'Wat je doet'],
   ['Lesdoel', 'Focus', 'A7 feed up', 'Eén doel per les, in leerlingentaal, zichtbaar op het bord.'],
   ['Voorkennis activeren', 'Voortbouwen', 'A1 voortbouwen op ideeën', 'Conceptcartoon "Wat denk jij?" en "Weet je nog?". Maak preconcepten zichtbaar.'],
-  ['Lesopener', 'Emotie', 'Inleiding: engagement', 'Verrassing of herkenbare situatie uit hun leefwereld (Leefwereld).'],
-  ['Ik doe', 'Zintuiglijk rijk', 'A3 modellen, A6 taal', 'Demo + tekening + hardop denken. Vaktaal expliciet (Ken dit).'],
+  ['Lesopener', 'Emotie', 'Inleiding: engagement', 'Verrassing of herkenbare situatie uit hun leven (Voorbeeld).'],
+  ['Ik doe', 'Zintuiglijk rijk', 'A3 modellen, A6 taal', 'Demo + tekening + hardop denken. Vaktaal expliciet (De basis).'],
   ['Wij doen', 'Creatie (samen)', 'A2 zelfregulatie', 'Stap voor stap samen. Leerlingen verwoorden de stappen met de vakwoorden.'],
   ['Check', 'Focus', 'A7 feedback', 'Iedereen antwoordt op het wisbord. Minder dan ± 80 % juist → opnieuw wij doen.'],
   ['Jij doet', 'Creatie', 'A4 geheugen, A5 practica', 'Zelfstandig, zelfde type als in wij doen. Test jezelf.'],
@@ -40,7 +40,7 @@ doc.push(par('', { after: 120 }));
 doc.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [run('Vaste afspraken', { size: 24, b: true, c: NAVY })] }));
 ['Start elke les met drie retrievalvragen: één van de vorige les, één van een paar weken geleden, één van een vorig hoofdstuk. Antwoord op het wisbord, zonder punten.',
  'Bij elke check antwoorden alle leerlingen tegelijk. Geen handen omhoog.',
- 'Antwoorden in volledige zinnen, met de vakwoorden uit Ken dit en het verband met de formule.',
+ 'Antwoorden in volledige zinnen, met de vakwoorden uit De basis en het verband met de formule.',
  'Koppel aan de menukaart leerstrategieën van de school: Toets jezelf (Test jezelf), Spreiden (Weet je nog?), Leg de redenering uit (de ketting), Schema of tekening (ik doe), Leer uit je fouten (Let op en remediëring).'].forEach(t => doc.push(bullet(t)));
 
 const w2 = [2300, 7338];
@@ -57,7 +57,7 @@ for (const th of D.themas) {
       if (d.check && d.check.vraag) k.push(par([run('Check: ', { b: true }), run(d.check.vraag + ' '), run('→ ' + d.check.antw, { c: '047857' })]));
       if (d.check && d.check.fout) k.push(par([run('Typische fout: ', { b: true }), run(d.check.fout, { c: 'B45309' })]));
       if (d.letop) k.push(par([run('Let op: ', { b: true }), run(d.letop)]));
-      if (d.leefwereld) k.push(par([run('Leefwereld: ', { b: true }), run(d.leefwereld)]));
+      if (d.leefwereld) k.push(par([run('Voorbeeld: ', { b: true }), run(d.leefwereld)]));
       if (!k.length) k.push(par('–'));
       rijen.push([kop(`Deel ${i + 1}`).concat([par(d.titel, { c: DIM, after: 0 })]), k]);
     });

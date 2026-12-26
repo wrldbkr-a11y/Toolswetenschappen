@@ -47,7 +47,7 @@ def hoofdstuk(h):
             li = next((x for x in lis if 'class="fout"' in x), lis[0])
             check = dict(vraag=g(li, 'wb'), antw=g(li, 'antw').lstrip('→ ').strip(), fout=g(li, 'fout').strip('() ').replace('fout:', '').strip())
         lo = re.search(r'<b[^>]*>Let op\.</b>(.*?)</div>', b, re.S)
-        lw = re.search(r'<div class="kop">Leefwereld · (.*?)</div><p><b>(.*?)</b>', b, re.S)
+        lw = re.search(r'<div class="voorbeeld leefwereld"><div class="kop">[^<·]* · (.*?)</div><p><b>(.*?)</b>', b, re.S)
         delen.append(dict(titel=titel, check=check, letop=tx(lo.group(1)) if lo else '',
                           leefwereld=tx(lw.group(1)) if lw else ''))
     oef = sectie(s, f'oefeningen_d{tot}') or (sectie(s, 'oefeningen') if h.get('laatste') or 'oefeningen_d' not in s else '')

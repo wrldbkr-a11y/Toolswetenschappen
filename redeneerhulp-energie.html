@@ -102,7 +102,7 @@ const VRAGEN = [
    {naam:'Bovenaan heeft de bal gravitationele energie.', moet:[/gravitatione|zwaarte-?energie|potenti[eë]le energie|hoogte-?energie|e ?pot/], tip:'Welke energie heeft de bal bovenaan, door zijn hoogte? (hoofdstuk 1)'},
    {naam:'Tijdens de val wordt die omgezet in kinetische energie.', moet:[/kinetisch|bewegingsenergie|e ?kin/], tip:'Wat gebeurt er met die energie als de bal sneller gaat?'},
    {naam:'Bij de botsing wordt een deel thermische energie (en geluid).', moet:[/thermisch|warmte/], tip:'Wat gebeurt er bij de botsing met een deel van de energie? (deel 3, energiedissipatie)'},
-   {naam:'Die energie is niet verdwenen (behoud van energie).', moet:[/behoud|niet (verloren|verdwenen)|gaat niet (verloren|weg)|verdwijnt niet|omgezet|blijft (gelijk|constant)/], tip:'Zeg dat de energie niet verloren gaat. (deel 1, Ken dit)'},
+   {naam:'Die energie is niet verdwenen (behoud van energie).', moet:[/behoud|niet (verloren|verdwenen)|gaat niet (verloren|weg)|verdwijnt niet|omgezet|blijft (gelijk|constant)/], tip:'Zeg dat de energie niet verloren gaat. (deel 1, De basis)'},
    {naam:'Er blijft minder energie over om omhoog te gaan: de bal komt minder hoog.', moet:[/minder (hoog|energie|ver)|lager|niet meer (zo|even) hoog|kleinere hoogte/], tip:'Leg het verband met de hoogte: wat betekent minder energie voor de bal?'}],
   fouten:[VERLIES,
    {re:/zwaartekracht (neemt|haalt|pakt|kost|steelt)/, fb:'De zwaartekracht neemt geen energie weg. Ze zet gravitationele energie om in kinetische energie, en omgekeerd.'},
@@ -113,7 +113,7 @@ const VRAGEN = [
  {titel:'Rendement van 120 %?', vraag:'Een verkoper zegt: "Deze motor heeft een rendement van 120 %." Kan dat? Leg uit.',
   van:'het rendement zou 120 % zijn', tot:'dat kan niet', kracht:true,
   schakels:[
-   {naam:'Het rendement is de nuttige energie gedeeld door de toegevoerde energie.', moet:[/nuttig/, /toegevoerd|toegevoegd|gekregen|krijgt|erin|geleverd/], tip:'Wat zegt het rendement? Noem de nuttige en de toegevoerde energie. (deel 3, Ken dit)'},
+   {naam:'Het rendement is de nuttige energie gedeeld door de toegevoerde energie.', moet:[/nuttig/, /toegevoerd|toegevoegd|gekregen|krijgt|erin|geleverd/], tip:'Wat zegt het rendement? Noem de nuttige en de toegevoerde energie. (deel 3, De basis)'},
    {naam:'Energie ontstaat niet uit het niets: de nuttige energie kan niet groter zijn dan de toegevoerde.', moet:[/uit het niets|ontstaat niet|niet (meer|groter)|nooit (meer|groter)|behoud|niet gemaakt/], tip:'Welke wet zegt dat een toestel geen energie kan bijmaken? (deel 1)'},
    {naam:'Er wordt altijd een deel thermische energie (energiedissipatie).', moet:[/thermisch|warmte|dissipatie|wrijving/], tip:'Gaat alle toegevoerde energie naar nuttige energie?'},
    {naam:'Het rendement is dus altijd kleiner dan 100 %: 120 % kan niet.', moet:[/kleiner dan 100|minder dan 100|onder (de )?100|kan niet|onmogelijk|klopt niet|niet mogelijk/], tip:'Trek een besluit: kan 120 % of niet?'}],
@@ -149,7 +149,7 @@ const VRAGEN = [
   schakels:[
    {naam:'Bovenaan heeft elke bal gravitationele energie: m · g · h.', moet:[/gravitatione|zwaarte-?energie|potenti|e ?pot|m ?[·*x] ?g ?[·*x] ?h|mgh/], tip:'Welke energie heeft een bal bovenaan? Schrijf de formule. (hoofdstuk 1)'},
    {naam:'Onderaan is dat kinetische energie: ½ · m · v².', moet:[/kinetisch|e ?kin|½|1\/2|0,5 ?[·*x]? ?m/], tip:'Welke energie heeft de bal onderaan? Schrijf de formule.'},
-   {naam:'Zonder wrijving wordt alle gravitationele energie kinetische energie: E begin = E eind.', moet:[/behoud|e ?begin ?= ?e ?eind|(helemaal|volledig|alle)[^.]*(kinetisch|e ?kin)|evenveel|gelijk aan|= ?½/], tip:'Zeg dat de energie bovenaan gelijk is aan de energie onderaan. (deel 2, Ken dit)'},
+   {naam:'Zonder wrijving wordt alle gravitationele energie kinetische energie: E begin = E eind.', moet:[/behoud|e ?begin ?= ?e ?eind|(helemaal|volledig|alle)[^.]*(kinetisch|e ?kin)|evenveel|gelijk aan|= ?½/], tip:'Zeg dat de energie bovenaan gelijk is aan de energie onderaan. (deel 2, De basis)'},
    {naam:'De massa staat links en rechts: ze valt weg.', moet:[/massa|\bm\b/, /valt weg|schrap|vallen weg|in beide|aan beide|links en rechts|deel(en)? door|hangt niet af|speelt geen rol|maakt niet uit/], tip:'Wat gebeurt er met de massa in m · g · h = ½ · m · v²? (deel 2, Zo pak je het aan)'},
    {naam:'De snelheid hangt dus alleen af van de hoogte: v = √(2 · g · h).', moet:[/hoogte|√|wortel|2 ?[·*x]? ?g ?[·*x]? ?h/], tip:'Waarvan hangt de snelheid onderaan dan nog af?'}],
   fouten:[{re:/zwa+r\w*[^.]*sneller|sneller[^.]*zwa+r/, fb:'Een zware bal heeft meer gravitationele energie, maar hij heeft ook meer massa om in beweging te brengen. De massa valt weg: zonder wrijving zijn beide even snel.'}],

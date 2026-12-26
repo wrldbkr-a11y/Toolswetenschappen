@@ -547,7 +547,7 @@
     </div>
 
     <div class="panel">
-      <h2><span style="color:#475569">Voorkennis</span> · Samengevat</h2>
+      <h2><span style="color:#475569">Weet je nog?</span> · Samengevat</h2>
       <ul class="points">
         <li><b>Het veld hangt af van de bronmassa en de afstand.</b><br><span class="vec">g</span> in P is er ook zonder proefmassa: g = G · M / r², met M de massa van de Aarde en r de afstand tot haar middelpunt.</li>
         <li><b>De kracht hangt af van de proefmassa.</b><br><span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>. Een grotere massa geeft een grotere kracht, maar g in P blijft hetzelfde.</li>
@@ -583,7 +583,7 @@
     </div>
   </div>
   <div class="panel" style="margin-top:18px">
-    <h2><span style="color:#1F7A4A">Ken dit</span> · Kenmerken van elektrische veldlijnen</h2>
+    <h2><span style="color:#1F7A4A">De basis</span> · Kenmerken van elektrische veldlijnen</h2>
     <ul class="points">
       <li><b>Begin en einde.</b> Veldlijnen vertrekken bij een positieve lading en eindigen bij een negatieve lading (of lopen naar het oneindige).</li>
       <li><b>Nooit snijden.</b> Twee veldlijnen snijden elkaar nooit: in elk punt heeft het veld maar één richting.</li>
@@ -638,7 +638,7 @@
     <p class="canvas-hint" style="text-align:center">Sleep de bal of de lading omhoog of omlaag: ze staan altijd op dezelfde hoogte.</p>
   </div>
   <div class="grid-eq">
-      <div class="vak ken" style="margin-top:0"><span class="kop">Ken dit</span>
+      <div class="vak ken" style="margin-top:0"><span class="kop">De basis</span>
         E<sub>pot,g</sub> = m · g · h &nbsp;↔&nbsp; E<sub>pot,E</sub> = Q · E · d<br>
         h meet je vanaf de grond, d vanaf de <b>negatieve plaat</b>. Daar is E<sub>pot</sub> = 0.<br>
         Het veld doet arbeid: W = −ΔE<sub>pot</sub>. Wat aan E<sub>pot</sub> verdwijnt, komt erbij als E<sub>kin</sub>.
@@ -664,7 +664,7 @@
 
 
   <div class="vakrij" id="vakrij" hidden>
-    <div class="vak ken"><span class="kop">Ken dit</span><span id="vr_ken"></span></div>
+    <div class="vak ken"><span class="kop">De basis</span><span id="vr_ken"></span></div>
     <div class="vak let"><span class="kop">Let op</span><span id="vr_let"></span></div>
   </div>
 
@@ -2678,13 +2678,13 @@ window.mlVeld=veld; window.mlTeken=()=>tekenMl();
 </script>
 
 <script>
-/* ---- hoofdstuk 3: delen, het idee, Ken dit / Let op, oefenen (niet in potentiaal.html) ---- */
+/* ---- hoofdstuk 3: delen, het idee, De basis / Let op, oefenen (niet in potentiaal.html) ---- */
 (function(){
   if((document.body.dataset.hfd||'3')!=='3') return;
   const $=id=>document.getElementById(id);
   const D1='Deel 1 · Het veld in een punt · lesdoel 3.1', D2='Deel 2 · Veldlijnen · lesdoel 3.2', D3='Deel 3 · Geleiders en isolatoren · lesdoel 3.2.3';
   const T={
-    zwaarte:{tab:'Voorkennis: zwaarteveld', deel:'Voorkennis', idee:'Rond de Aarde is er een zwaarteveld <span class="vec">g</span>. Een massa in dat veld voelt de zwaartekracht <span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>. Het elektrisch veld werkt op dezelfde manier, maar met ladingen.'},
+    zwaarte:{tab:'Weet je nog? Zwaarteveld', deel:'Weet je nog?', idee:'Rond de Aarde is er een zwaarteveld <span class="vec">g</span>. Een massa in dat veld voelt de zwaartekracht <span class="vec">F</span><sub>z</sub> = m · <span class="vec">g</span>. Het elektrisch veld werkt op dezelfde manier, maar met ladingen.'},
     coulomb:{tab:'1a Bron- en proeflading', deel:D1, idee:'De bronlading Q<sub>b</sub> maakt in punt P een elektrisch veld <span class="vec">E</span>. Een proeflading Q<sub>p</sub> in P voelt dan de coulombkracht <span class="vec">F</span><sub>c</sub> = Q<sub>p</sub> · <span class="vec">E</span>.',
       ken:'E = F<sub>c</sub> / Q<sub>p</sub>, in N/C. Q<sub>b</sub> positief: <span class="vec">E</span> wijst weg van Q<sub>b</sub>. Q<sub>b</sub> negatief: <span class="vec">E</span> wijst naar Q<sub>b</sub> toe.',
       let:'Verwar <span class="vec">E</span> en <span class="vec">F</span><sub>c</sub> niet. <span class="vec">E</span> bestaat ook zonder proeflading en hangt niet af van Q<sub>p</sub>. Is Q<sub>p</sub> negatief, dan wijst <span class="vec">F</span><sub>c</sub> tegen <span class="vec">E</span> in.'},
@@ -2928,16 +2928,16 @@ body.bord .hh{display:none}
   function vraagHTML(q,i,pre){ return '<p class="hh-v">'+q[0]+'</p><div class="hh-o" data-k="'+pre+i+'">'+knoppen(q[1])+'</div><div class="hh-u"></div>'; }
   const blok=document.createElement('section'); blok.className='hh';
   let h='';
-  if(D.vk) h+='<div class="hh-vk"><b>Voorkennis: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   if(D.wjn&&D.wjn.length) h+='<details class="hh-wjn"><summary><span class="hh-pijl">▶</span>Weet je nog? <span class="hh-hint">'+D.wjn.length+' korte vragen over vorige lessen</span></summary>'+D.wjn.map((q,i)=>vraagHTML(q,i,'w')).join('')+'</details>';
+  if(D.vk) h+='<div class="hh-vk"><b>Kort opgefrist: dit moet je al kennen</b><ul>'+D.vk.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
   blok.innerHTML=h;
   const ld3=document.getElementById('ld3'), vkVak=!D.vk&&document.querySelector('#voorkennis,[data-vak="vk"]');
   const anker=vkVak||document.querySelector('.ldnw-wrap')||(ld3&&ld3.parentElement)||document.querySelector('header');
   if(vkVak) blok.setAttribute('style','max-width:none;margin:0 0 16px;padding:0;display:grid;gap:10px');
   else if(anker&&anker.getAttribute('style')) blok.setAttribute('style',anker.getAttribute('style')+';display:grid;gap:10px');
   (D.vkd||[]).forEach(([id,items])=>{ const sec=document.getElementById(id); if(!sec) return; const d=document.createElement('div'); d.className='hh-vk'; d.style.margin='0 0 12px';
-    d.innerHTML='<b>Voorkennis: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
-  if(h&&anker) anker.insertAdjacentElement('afterend',blok);
+    d.innerHTML='<b>Kort opgefrist: dit moet je al kennen</b><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; const kop=sec.querySelector('.scene-head'); (kop||sec.firstElementChild).insertAdjacentElement('afterend',d); });
+  if(h&&anker) anker.insertAdjacentElement(vkVak?'beforebegin':'afterend',blok);
   blok.addEventListener('click',e=>{ const b=e.target.closest('.hh-o button'); if(!b) return; const box=b.parentNode; if(box.dataset.klaar) return; box.dataset.klaar=1;
     const q=D.wjn[+box.dataset.k.slice(1)], ok=+b.dataset.j===q[2];
     [...box.children].forEach(x=>{ if(+x.dataset.j===q[2]) x.classList.add('goed'); else if(x===b) x.classList.add('fout'); });

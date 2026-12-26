@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vaste soorten vakken in alle tools, zodat leerlingen zien wat leerstof is en wat extra is.
 
-  data-vak="ken"    groen   'Ken dit'    definities, regels, formules (de leerstof)
+  data-vak="ken"    groen   'De basis'    definities, regels, formules (de leerstof)
   data-vak="letop"  oranje  'Let op'     typische fouten en verwarringen
   data-vak="vb"     grijs   'Voorbeeld'  leefwereld, weetjes, toepassingen
   data-vak="vk"     blauw   (eigen titel) voorkennis
@@ -26,8 +26,8 @@ CSS = BEGIN + '''<style>
 [data-vak="vk"]{background:#EEF4FB!important;border:0!important;border-left:4px solid #64748B!important;border-radius:0 10px 10px 0!important}
 [data-vak]:not(.kader)::before,.kader[data-vak] .kop::before{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .kader[data-vak] .kop::before{display:inline}
-[data-vak="ken"]:not(.kader)::before{content:"Ken dit";color:#1F7A4A}
-.kader[data-vak="ken"] .kop::before{content:"Ken dit · ";color:#1F7A4A}
+[data-vak="ken"]:not(.kader)::before{content:"De basis";color:#1F7A4A}
+.kader[data-vak="ken"] .kop::before{content:"De basis · ";color:#1F7A4A}
 [data-vak="letop"]:not(.kader)::before{content:"Let op";color:#B45309}
 [data-vak][data-label="nee"]::before{content:none!important}
 [data-vak="vb"]:not(.kader)::before{content:"Voorbeeld";color:#64748B}
@@ -43,7 +43,7 @@ def _tekst(s, i):
 def soort(t, klas):
     if not t or t.startswith(NIETS) or t.startswith('${'):
         return None
-    if t.startswith('Voorkennis'):
+    if t.startswith(('Voorkennis', 'Kort opgefrist')):
         return 'vk'
     if t.startswith(LETOP):
         return 'letop'

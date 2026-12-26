@@ -237,12 +237,12 @@ function blokken(items, ctx) {
             { fill: 'FFFFFF', rand: '334155', links: 18, alle: 'CBD5E1', marge: { top: 120, bottom: 120, left: 160, right: 160 } })); out.push(ruimte(10)); break; }
         const nr = ++ctx.denk; ctx.bijlage.push({ soort: 'denk', nr, it });
         const hint = META.geenBijlage ? 'Denk eerst zelf na. De redenering staat online in de cursus.' : 'Denk eerst zelf na. De redenering staat in de bijlage achteraan.';
-        if (RUSTIG) { const zacht = 'E3E6EA';   // ingetogen: wit, dunne grijze rand, klein lampje; Ken dit blijft het anker
+        if (RUSTIG) { const zacht = 'E3E6EA';   // ingetogen: wit, dunne grijze rand, klein lampje; De basis blijft het anker
           const lamp = '/home/claude/word/beeld/lamp.png';
           out.push(ruimte(4));
           out.push(doos([new Paragraph({ spacing: { after: 40 }, children: [...(fs.existsSync(lamp) ? [new ImageRun({ type: 'png', data: fs.readFileSync(lamp), transformation: { width: 14, height: 14 }, altText: { title: 'lampje', description: 'denkvraag', name: 'lampje' } }), new TextRun({ text: ' ', size: 17 })] : []),
               new TextRun({ text: `Denkvraag ${nr}`, bold: true, font: SANS, color: '6B7580', size: 17 })] }),
-            klein(19, () => par(it.vraag)), new Paragraph({ children: [new TextRun({ text: hint, italics: true, font: SERIF, size: 17, color: '7A848E' })] })],
+            klein(19, () => par(it.vraag)), ...(it.zin && it.zin.length ? [klein(19, () => par(it.zin))] : []), new Paragraph({ children: [new TextRun({ text: it.kijk ? hint.replace('De redenering staat', 'Het antwoord staat') : hint, italics: true, font: SERIF, size: 17, color: '7A848E' })] })],
             { fill: 'FFFFFF', rand: zacht, links: 4, alle: zacht, marge: { top: 120, bottom: 120, left: 160, right: 160 } })); out.push(ruimte(10)); break; }
         out.push(doos([new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: `DENKVRAAG ${nr}`, bold: true, font: SANS, color: '9A5B00', size: 18 })] }),
           par(it.vraag), new Paragraph({ children: [new TextRun({ text: hint, italics: true, font: SERIF, size: 19, color: DIM })] })],
@@ -250,7 +250,7 @@ function blokken(items, ctx) {
       case 'oef': {
         ctx.bijlage.push({ soort: 'oef', it });
         out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 60 }, children: [new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: RUSTIG ? 21 : 22 }),
-          ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'basis · snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+          ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
         // rustig: een smalle, niet te hoge tekening op schaal (≤ 8,5 cm breed, ≤ 7 cm hoog) komt rechts naast de tekst, met tekstomloop (geen tabel)
         const fi = it.body.findIndex(b => b.type === 'fig'), ff = fi >= 0 ? ctx.figs[it.body[fi].i] : null;
         const nFig = it.body.filter(b => b.type === 'fig').length, cmE = 360000;
@@ -265,7 +265,7 @@ function blokken(items, ctx) {
                 wrap: { type: TextWrappingType.SQUARE, side: TextWrappingSide.LEFT }, margins: { left: 0.3 * cmE, bottom: 0.2 * cmE } },
               altText: { title: 'figuur', description: 'tekening op schaal', name: 'figuur' } }),
             new TextRun({ text: `Oefening ${it.nr} · ${it.titel}`, bold: true, font: SANS, color: NAVY, size: 21 }),
-            ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'basis · snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
+            ...(it.plan ? [new TextRun({ text: `   [${{ kern: 'in de klas · kern', klas: 'in de klas', thuis: 'thuis', extra: 'extra · wie klaar is', toets: 'toets / examen', basis: 'snelle zelftest' }[it.plan]}${it.lpd ? ' · ' + it.lpd : ''}]`, bold: true, font: SANS, color: '7C3AED', size: 18 })] : [])] }));
           const rest = it.body.filter((b, k) => k !== fi && !(k === fi + 1 && b.type === 'p' && !(b.runs || []).length));
           if (ff.schaal) out.push(schaalPar(ff.schaal, true));
           const oud = ctx.houdSamen; ctx.houdSamen = true; out.push(...blokken(rest, ctx)); ctx.houdSamen = oud;
@@ -324,7 +324,7 @@ if (J) {
   kids.push(tekst('Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak. Gebruik ze samen.'));
   kids.push(tabelZW([2000, 3700, W - 5700], ['Onderdeel', 'Wat vind je er?', 'Wanneer gebruik je het?'], [
     ['Deze cursus (papier)', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
-    ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, kijkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
+    ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, denkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
     ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
   kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
   { const qr = require('path').join(__dirname, 'qr_leerplek.png');
@@ -334,31 +334,31 @@ if (J) {
     } }
   kids.push(kopZW('Zo is elk deel opgebouwd'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
-    ['Het idee', 'Eén of twee zinnen: waar gaat dit deel over? Lees ze eerst.'],
-    ['Kijk terug naar de figuur', 'Een vraag bij een figuur, op het einde van het deel. Antwoord in een zin. Gebruik het zinsbegin.'],
-    ['Ken dit', 'De leerstof die je moet kennen: definities, regels en formules.'],
+    
+    
+    ['De basis', 'Definities, regels en formules. De basis ken je precies. Je hebt ze nodig om te kunnen uitleggen, tekenen en rekenen. Dat vraagt de toets ook.'],
     ['Uitgewerkt voorbeeld', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
     ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
-    ['Voorbeeld', 'Een opgave of toepassing, volledig uitgewerkt.'],
-    ['Leefwereld', 'Een situatie uit je eigen leven, als vraag. Denk eerst zelf na. Daaronder staat wat erachter zit. Zo’n vraag kan ook op de toets komen.'],
+    ['Voorbeeld', 'Een toepassing, vaak uit je eigen leven. Begint het voorbeeld met een vraag? Denk dan eerst zelf na. Zo’n vraag kan ook op de toets komen.'],
+    
     ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo vraagt de toets.'],
-    ['Denkvraag', 'Denk eerst zelf na. De redenering vind je online, na de les.']]));
+    ['Denkvraag', 'Denk eerst zelf na, soms met een figuur erbij. Het antwoord vind je online.']]));
   kids.push(kopZW('Aan het einde van elk hoofdstuk'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
     ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'],
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
-    ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De kern die je precies kent, de lesdoelen als checklist en hoe je studeert.']]));
+    ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De basis die je precies kent, de lesdoelen als checklist, wat niet voor de toets is en hoe je studeert.']]));
   kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo ga je aan de slag met deze cursus', { bold: true, size: 26, color: KL })] }));
   kids.push(tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [
     ['Start van een hoofdstuk', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
-    ['In de les', 'Doe mee met de vragen op je wisbordje. Bij een denkvraag of een Leefwereld-vraag denk je eerst zelf na, vóór je verder leest.'],
-    ['Na de les (thuis, ± 20 minuten)', '1. Lees het deel opnieuw. 2. Dek het vak Ken dit af en zeg de leerstof op. 3. Maak Test jezelf zonder te kijken (toets jezelf). 4. Maak de oefeningen die je leerkracht opgeeft, in je schrift. 5. Verbeter ze online als de oplossingen er staan. Schrijf bij een fout waarom het fout was (leer uit je fouten).'],
-    ['Elke week (± 10 minuten)', 'Herhaal een ouder hoofdstuk, een beetje per keer (spreiden): een vraag van “Weet je nog?”, een Leefwereld-vraag of een oefening uit de gemengde reeks (oefen door elkaar).'],
-    ['Voor de toets', 'Vertrek van de lesdoelen (vertrek van doelen) en vink ze af met “Beheers ik het echt?”. Wat nog niet lukt, oefen je in de tool. Leg de Leefwereld-situaties uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft.'],
+    ['In de les', 'Doe mee met de vragen op je wisbordje. Bij een denkvraag of een voorbeeld met een vraag denk je eerst zelf na, vóór je verder leest.'],
+    ['Na de les (thuis, ± 20 minuten)', '1. Lees het deel opnieuw. 2. Dek het vak “De basis” af en zeg ze op. 3. Maak Test jezelf zonder te kijken (toets jezelf). 4. Maak de oefeningen die je leerkracht opgeeft, in je schrift. 5. Verbeter ze online als de oplossingen er staan. Schrijf bij een fout waarom het fout was (leer uit je fouten).'],
+    ['Elke week (± 10 minuten)', 'Herhaal een ouder hoofdstuk, een beetje per keer (spreiden): een vraag van “Weet je nog?”, een denkvraag of een oefening uit de gemengde reeks (oefen door elkaar).'],
+    ['Voor de toets', 'Vertrek van de lesdoelen (vertrek van doelen) en vink ze af met “Beheers ik het echt?”. Wat nog niet lukt, oefen je in de tool. Leg de voorbeelden uit het dagelijks leven uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft.'],
     ['Na de toets', 'Zoek je fouten op en noteer ze in je foutenlogboek. Kies één ding dat je volgende keer anders doet.'],
     ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of een tekening.'],
-    ['Loop je vast?', 'Lees het idee en het uitgewerkt voorbeeld opnieuw. Bekijk het deel in de tool. Stel je vraag in de les: zo leer je.']]));
+    ['Loop je vast?', 'Lees de basis en het uitgewerkt voorbeeld opnieuw. Bekijk het deel in de tool. Stel je vraag in de les: zo leer je.']]));
   kids.push(kopZW('Beheers ik het echt?'));
   kids.push(tekst('Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:'));
   ['Ik kan het zonder te kijken.', 'Ik kan het nog na een week, zonder eerst te herhalen.', 'Ik kan het in een oefening die ik nog niet gezien heb.', 'Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.', 'Ik vind de fout in een fout antwoord.']
@@ -405,7 +405,7 @@ if (J) {
     kids.push(new Paragraph({ spacing: { after: 160 }, children: [new TextRun({ text: T.vraag, italics: true, font: SERIF, size: 34, color: '1D2A36' })] }));
     kids.push(new Paragraph({ spacing: { after: 100, line: 312 }, children: [new TextRun({ text: T.idee, font: SERIF, size: 23 })] }));
     kids.push(new Paragraph({ spacing: { after: 300 }, children: [] }));
-    if (T.kent) kids.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: 'Voorkennis · dit ken je al', bold: true, font: SANS, color: '1E5AA8', size: 20 })] }),
+    if (T.kent) kids.push(doos([new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: 'Dit ken je al', bold: true, font: SANS, color: '1E5AA8', size: 20 })] }),
       new Paragraph({ children: [new TextRun({ text: T.kent.charAt(0).toUpperCase() + T.kent.slice(1) + '.', font: SERIF })] })], { fill: 'EAF2FC', rand: '1E5AA8', alle: 'C9DBF2' }));
     kids.push(new Paragraph({ spacing: { before: 360, after: 160 }, children: [new TextRun({ text: 'In dit thema', font: SANS, bold: true, size: 26, color: KL })] }));
     kids.push(tabel([700, W - 700], T.hfd.map(c => new TableRow({ cantSplit: true, children: [
