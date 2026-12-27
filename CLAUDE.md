@@ -92,6 +92,8 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - 3NW krachten: samenstellen van 3 krachten is uitbreiding; ontbinden met sinus/cosinus alleen als uitdaging. F_z = m · g is in hoofdstuk 2 (krachten) nog niet gekend.
 - 3ASO: de resulterende kracht is gegeven; de leerling tekent de snelheid even later (langer, korter, even lang) en zegt sneller, trager of even snel. 3NW: eerst F_r tekenen, dan de snelheid even later.
 - Traagheid uitleggen in 4 stappen: vóór, verandering, traagheid, gevolg.
+- Traagheid, vaste verwoording per richting (`_bron/kijk/traagheid_woord.py`): 3BW en 3ASO: "je lichaam wil blijven doen wat het deed". 3NW kent het vakwoord: "je lichaam wil zijn bewegingstoestand behouden" (de bewegingstoestand is hoe snel een voorwerp beweegt en in welke richting). In elke richting zegt de leerling altijd wát het lichaam deed: stilstaan, of met dezelfde snelheid rechtdoor bewegen. "Blijven doen wat het deed" alleen is te vaag voor een toets.
+- Een woord dat de leerling in een oefening moet gebruiken, staat ook in De basis en in het uitgewerkte voorbeeld van dat deel.
 - Hefbomen: "uitgeoefende kracht", niet "macht".
 - Arbeid: W = F · Δx.
 - Behoud van energie (4NW): de energiebalans als wipplank. Rekenen vanuit E_begin = E_eind, dan invullen (geen tabel).
