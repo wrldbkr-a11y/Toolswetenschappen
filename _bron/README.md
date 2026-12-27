@@ -233,6 +233,15 @@ Benamingen (december 2026): `_bron/kijk/benamingen.py` zet de labels voor de lee
 2. pas `jaar3.py`, `jaar4.py`, `gemengd.py`, `basis.py` (figuren) of `opmaak.py` aan en draai `python3 controle.py` in die map
 3. `python3 _bron/chemie_nw/chemie_nw.py bouw <map>`
 
+## Natuurwetenschappen 3BW (alleen Word, niet online)
+Volledig jaar voor Bedrijfswetenschappen (II-Nat-d, 2 lesuren per week), 11 hoofdstukken. De bron staat versleuteld in `_bron/bw3/bron.enc`, met de code van de eerste graad (`GRAAD1_WW`).
+1. `python3 _bron/bw3/bw3.py open <map buiten de repo>`
+2. pas het hoofdstuk aan: `krachten_3bw.py` (1), `zwaartekracht_3bw.py` (2), `h03.py` tot `h11.py`; `lib.py` zijn de bouwstenen, `jaar3bw.py` de thema's, de planning en het formularium
+3. zet `/home/claude/word` klaar zoals voor de andere jaarcursussen (ook `beelden.py`, `pse_png.js` en LibreOffice Math) en draai `python3 <map>/jaar3bw.py`
+4. `python3 _bron/bw3/bw3.py bewaar <map>`
+
+De figuren en een deel van de oefeningen komen rechtstreeks uit de cursuspagina's van 3ASO: na een wijziging daar opnieuw bouwen en nakijken. Het script zet tijdelijk `cursus-*-3bw.html` in de repo en ruimt ze zelf op; stopt het halverwege, verwijder ze dan en zet ze nooit online.
+
 Chemische bindingen 3ASO (december 2026): `_bron/kijk/bindingen_naam.py` (idempotent) zet de inoefenbladen van S, het oxidatiegetal, polair/apolair en de naamgeving van binaire stoffen in de cursus. Daarna `oefenplan.py`, `route.py`, `planning.py`, `bouw_rem.py`, `benamingen.py`. `werkwoorden.py` en `meerkeuze_rest.py` niet meer op deze pagina draaien. Word: `data-kol="11 12 …"` op een tabel geeft vaste kolombreedtes in %, en samengevoegde cellen (colspan) blijven samengevoegd.
 
 Lesdoelen in leerlingentaal (december 2026, eerst chemie 3ASO): `_bron/kijk/lesdoelen_taal.py` (idempotent) bevat de lesdoelen en de lijst met werkwoorden; daarna `route.py`, `bouw_rem.py`, `benamingen.py`. Deze tekst vervangt die van chemie in `leerplan_3aso_inhoud.py`: dat script niet meer op chemie draaien.
