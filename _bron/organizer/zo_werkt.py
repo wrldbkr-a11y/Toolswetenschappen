@@ -15,7 +15,7 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
   
  ['<b>De basis</b>', 'Definities, regels en formules. De basis ken je precies. Je hebt ze nodig om te kunnen uitleggen, tekenen en rekenen. Dat vraagt de toets ook.'], ['<b>Uitgewerkt voorbeeld</b>', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
  ['<b>Let op</b>', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'], ['<b>Voorbeeld</b>', 'Een toepassing, vaak uit je eigen leven. Begint het voorbeeld met een vraag? Denk dan eerst zelf na. Zo’n vraag kan ook op de toets komen.'], 
- ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo vraagt de toets.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na, soms met een figuur erbij. Het antwoord vind je online.']])}
+ ['<b>Test jezelf</b>', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo weet je of je de basis kent.'], ['<b>Denkvraag</b>', 'Denk eerst zelf na, soms met een figuur erbij. Het antwoord vind je online.']])}
 <h2>Aan het einde van elk hoofdstuk</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
  ['<b>Oefeningen</b>', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'], ['<b>Van pijlen naar zinnen</b>', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
