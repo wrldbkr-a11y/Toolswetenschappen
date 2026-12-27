@@ -221,6 +221,8 @@ Route per lesdoel en extra oefenen (december 2026): `_bron/kijk/route.py` (idemp
 
 Benamingen (december 2026): `_bron/kijk/benamingen.py` zet de labels voor de leerling om ("Weet je nog?" in plaats van Voorkennis, "De basis" in plaats van Ken dit en De kern, "Denkvraag" ook bij een figuur, "Voorbeeld" in plaats van Leefwereld, geen label "Het idee", geen kenregel onder de lesdoelen). De andere scripts schrijven nog de oude namen: draai dit script dus altijd als allerlaatste, na route.py en na bouw_rem.py. Idempotent. De classes in de HTML (kijk, leefwereld, idee, voorkennis) bleven gelijk. Word: extract.js maakt van `.kijk` een genummerde denkvraag met zinsbegin. `lamp.svg` en `potlood.svg` moeten als PNG in `word/beeld/` staan.
 
+Nieuwe situaties (december 2026): `_bron/kijk/nieuw.py` (idempotent, markers `<!--nieuw-->`, schakelaars `opl_n1` …) plaatst N1, N2 … per pagina uit `nieuw_inhoud_nw.py`, `_wet.py`, `_aso.py`: (sectie, lesdoelen vanaf 1, bekende situatie, vergelijking, N oneven, N even). `oefenplan.py` zet oneven in de klas en ruilt daarvoor een gewone oefening naar extra; `route.py` zet even als laatste stap. Volgorde: nieuw.py → oefenplan.py → route.py → planning.py → benamingen.py (lettertype.py niet opnieuw draaien). Situaties voor toets en proefwerk staan niet in deze repo.
+
 ## Eerste graad (in ontwerp)
 `in-ontwerp.html` wordt gebouwd door `_bron/graad1/graad1.py`. De inhoud zit versleuteld in `_bron/graad1/bron.enc`; de code komt uit de omgevingsvariabele `GRAAD1_WW` (vraag ze aan S, zet ze nooit in de repo).
 1. `python3 _bron/graad1/graad1.py open <map buiten de repo>`

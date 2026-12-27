@@ -354,6 +354,7 @@ if (J) {
     ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'],
     ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
     ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
+    ['Nieuwe situatie (N)', 'Een situatie die je nog niet zag, met een principe dat je wel kent. Zulke vragen komen ook op de toets en het proefwerk.'],
     ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De basis die je precies kent, de lesdoelen als checklist, wat niet voor de toets is en hoe je studeert.']]));
   if (META.werkwoorden && META.werkwoorden.length) {   // werkwoorden van de lesdoelen (lesdoelen_taal.py → werkwoorden_leerling.json)
     kids.push(kopZW('Wat moet je doen bij een lesdoel?'));

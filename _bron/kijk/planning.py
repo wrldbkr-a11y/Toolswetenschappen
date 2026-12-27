@@ -62,16 +62,18 @@ def uit_oefenplan(sec, kaart):
         elif lab in ('kern', 'klas') or nr.startswith('K'): klas.append(nr)
         elif lab == 'thuis': thuis.append(nr)
         elif lab == 'extra': extra.append(nr)
-    return klas, thuis, extra, uitd
+    later = [nr.strip() for _id, nr, _t, _b in OEF.findall(sec) if nr.strip()[0] == 'N' and not int(nr.strip()[1:]) % 2]
+    return klas, thuis, extra, uitd, later
 
 
-def kader(klas, thuis, uitd, extra=()):
+def kader(klas, thuis, uitd, extra=(), later=()):
     r = lambda l: ', '.join(l) if l else '–'
     s = ('<!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div>'
          f'<p><b>In de klas:</b> {r(klas)}. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p>'
          f'<p><b>Thuis:</b> {r(thuis)}. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p>')
     if extra: s += f'<p><b>Extra:</b> {r(extra)}. Voor wie klaar is, om te differentiëren of in de remediëring.</p>'
     if uitd: s += f'<p><b>Uitdagingen</b> ({r(uitd)}): voor wie klaar is in de klas, of als extra thuis.</p>'
+    if later: s += f'<p><b>Later, alleen</b> ({r(later)}): een nieuwe situatie, enkele weken na dit hoofdstuk. Zo zie je of leerlingen het principe herkennen. Niet samen bespreken vóór ze zelf geprobeerd hebben.</p>'
     s += '<p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->'
     return s
 
@@ -83,10 +85,10 @@ def verwerk(pad):
     # elke oefeningensectie (ook oefeningen_dN: oefeningen na een hoofdstuk) krijgt een eigen voorstel; van achter naar voor invoegen
     for m in reversed(list(re.finditer(r'(<section[^>]*id="oefeningen(?:_d\d+)?"[^>]*>\s*<h2>.*?</h2>)(.*?)(?=<section|\Z)', s, re.S))):
         kaart = KAART.get(os.path.basename(pad)[:-5])
-        if kaart: klas, thuis, extra, uitd = uit_oefenplan(m.group(2), kaart)
-        else: (klas, thuis, uitd), extra = voorstel(m.group(2)), []
+        if kaart: klas, thuis, extra, uitd, later = uit_oefenplan(m.group(2), kaart)
+        else: (klas, thuis, uitd), extra = voorstel(m.group(2)), []; later = []
         if not klas and not thuis: continue
-        s = s[:m.end(1)] + kader(klas, thuis, uitd, extra) + s[m.end(1):]
+        s = s[:m.end(1)] + kader(klas, thuis, uitd, extra, later) + s[m.end(1):]
         tot = [tot[0] + len(klas), tot[1] + len(thuis), tot[2] + len(uitd)]
     if not any(tot): return None
     open(pad, 'w', encoding='utf-8').write(s)

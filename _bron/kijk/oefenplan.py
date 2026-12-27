@@ -7,6 +7,7 @@ Regels (aan te passen in REGELS hieronder):
 Uitvoer: _bron/kijk/oefenplan.json met per sleutel (pagina[#sectie][|filter]) de drie lijsten."""
 import re, json, pathlib, html as H
 R = pathlib.Path(__file__).resolve().parents[2]
+NTAG = {'krachten-beweging': ['traagheid', 'beweging'], 'zwaartekracht-wrijving-veer': ['massa en gewicht', 'wrijving', 'veer']}   # nieuwe situaties bij het juiste hoofdstuk (KW)
 def oefeningen(pagina, sectie=None):
     h = (R / f'cursus-{pagina}.html').read_text(encoding='utf-8')
     if sectie:
@@ -16,7 +17,8 @@ def oefeningen(pagina, sectie=None):
         nr = m.group(1).strip()
         titel = H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()
         if re.fullmatch(r'E\d+', nr) and not titel.startswith('Meerkeuze'): continue   # Extra oefenen: vrijblijvend
-        if re.fullmatch(r'[GUEK]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
+        if nr[0] == 'N' and pagina in NTAG: out.append((nr, 'Nieuwe situatie · ' + NTAG[pagina][(int(nr[1:]) - 1) // 2])); continue
+        if re.fullmatch(r'[GUEKN]?\d+', nr): out.append((nr, H.unescape(re.sub(r'<[^>]+>', '', m.group(2))).strip()))
         elif re.fullmatch(r'[WR]\d+', nr):          # waar of niet waar / wat klopt niet (waarfout.py): de tekst erbij, zodat KW het hoofdstuk vindt
             tk = re.search(r'<div class="tekst">(.*?)</div>', h[m.end():m.end() + 4000], re.S)
             out.append((nr, titel + ' · ' + H.unescape(re.sub(r'<[^>]+>', ' ', tk.group(1) if tk else ''))))
@@ -34,8 +36,8 @@ MET_CAP = ('3NW', '4NW', '5Wet', '5LaWi')
 # 4 Magnetische verschijnselen + Kracht op een elektrische stroom · 5 Elektromagnetische inductie (kort) · 6 Atoommodel (deel 1) + Verval van kernen + Radioactiviteit.
 KLAS_LAWI = 2   # 5LaWi: per hoofdstuk hoogstens 2 oefeningen in de klas (de eerste kernoefeningen); de rest thuis (hoogstens THUIS_MAX) of extra
 ENKEL5WET = {'lorentzkracht': {'6'},
-             'inductie': {'1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'U1', 'U2', 'U3', 'U4'},
-             'atoommodel': {'5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'K1', 'U2'}}
+             'inductie': {'N1', 'N2', '1', '2', '3', '5', '6', '9', '10', 'W2', 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'U1', 'U2', 'U3', 'U4'},
+             'atoommodel': {'N1', 'N2', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', 'K1', 'U2'}}
 EXTRA_LAWI = {'radioactiviteit': {'6'}}   # 5LaWi: rustenergie berekenen is daar geen doel; de effecten (11) en de veiligheid (12) wel
 
 # Met de hand vastgelegd (gaat voor op de regels): pagina -> {oefening: 'klas' | 'thuis' | 'extra'}.
@@ -54,7 +56,10 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
     """toets/examen: meerkeuze, gemengd (G) en uitdagingen (U).
     thuis: hoogstens THUIS_MAX, telkens de laatste oefening van een soort (nooit de eerste van een soort).
     in de klas: al de rest, ook 'Van pijlen naar zinnen' (samen redeneren)."""
-    volg = [nr for nr, _ in lijst]
+    volg = [nr for nr, _ in lijst]; _alle, _cap0 = lijst, cap
+    nieuw = [nr for nr, _ in lijst if nr[0] == 'N']                # nieuwe situaties (nieuw.py): oneven samen in de klas, even alleen (voor toets en proefwerk)
+    n_klas = [n for n in nieuw if int(n[1:]) % 2]; lijst = [x for x in lijst if x[0] not in nieuw]
+    if cap and n_klas: cap = max(0, cap - 1)                          # in de plaats van een routineoefening, niet erbovenop
     wr = [nr for nr, _ in lijst if re.fullmatch(r'[WR]\d+', nr)]   # waar of niet waar / wat klopt niet: de eerste W en de R in de klas,
     lijst = [x for x in lijst if x[0] not in wr]                       # de tweede W voor toets en examen (zelfde soort vraag)
     wr_klas = [n for n in wr if n.startswith('W')][:1]                 # W1: kort, in de klas (± 5 min)
@@ -100,7 +105,15 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
         if cap is None: klas += weg
         else:
             klas += [n for n in weg if n in nodig]; extra += [n for n in weg if n not in nodig]
-    klas += wr_klas; toets += [n for n in wr if n not in wr_klas and n not in wr_thuis]
+    if n_klas:                                                    # per nieuwe situatie in de klas gaat één gewone oefening naar extra: geen extra lestijd
+        zonder = {}; verdeel(lijst + [(n, t) for n, t in _alle if n in wr], zonder, _cap0, nodig, None)
+        teveel = len([n for n in klas if n[0] not in 'KW']) + len(n_klas) - len([n for n, l in zonder.items() if l in ('kern', 'klas') and n[0] not in 'KW'])
+        mag = [nr for nr, t in reversed(rest) if nr in klas and nr not in nodig and not t.startswith('Van pijlen') and nr not in (vast or {})]
+        mag = [n for n in mag if n not in kern] + [n for n in mag if n in kern]              # eerst wat geen kernoefening is
+        ruil = mag[:max(0, min(teveel, len([n for n in klas if n[0] not in 'KW']) - 2))]      # minstens 2 gewone oefeningen blijven in de klas
+        kern -= set(ruil)
+        klas = [nr for nr in klas if nr not in ruil]; extra += ruil
+    klas += wr_klas + n_klas; toets += [n for n in nieuw if n not in n_klas]; toets += [n for n in wr if n not in wr_klas and n not in wr_thuis]
     if vast:
         for nr, lab in vast.items():
             if nr not in volg: continue
@@ -108,7 +121,7 @@ def verdeel(lijst, kaart=None, cap=None, nodig=(), vast=None):
                 if nr in l: l.remove(nr)
             kern.discard(nr)
             {'klas': klas, 'thuis': thuis, 'extra': extra}[lab].append(nr)
-        o = lambda l: sorted(l, key=lambda n: (n[0] in 'KW', volg.index(n)))
+        o = lambda l: sorted(l, key=lambda n: (n[0] in 'KWN', volg.index(n)))
         klas, thuis, extra = o(klas), o(thuis), o(extra)
     if kaart is not None:
         for nr in klas: kaart[nr] = 'kern' if nr in kern else 'klas'
@@ -162,7 +175,7 @@ def verdeel_lawi(lijst, kaart, nodig=()):
     kern = [n for n in volg if tmp.get(n) == 'kern' and not n.startswith('K')]
     klas = kern[:KLAS_LAWI]
     pool = [n for n in volg if tmp.get(n) in ('kern', 'klas', 'thuis', 'extra') and n not in klas]
-    orde = [n for n in pool if n in nodig] + [n for n in pool if n.startswith('K')] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
+    orde = [n for n in pool if n in nodig] + [n for n in pool if n[0] in 'KN'] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
     thuis = list(dict.fromkeys(orde))[:THUIS_MAX]
     toets = [n for n in volg if tmp.get(n) in ('toets', 'basis')]; mk = [n for n in volg if tmp.get(n) == 'basis']
     extra = [n for n in pool if n not in thuis]
@@ -217,6 +230,10 @@ if __name__ == '__main__':
     ns2 = {'__file__': str(R / '_bron/kijk/lawi.py')}; exec(open(R / '_bron/kijk/lawi.py', encoding='utf-8').read().split("if __name__")[0], ns2)
     n2 = lesdoelen_check(KAART_LAWI, NODIG_LAWI, 'Fysica 5de jaar', {k: set(v[0]) for k, v in ns2['LAWI'].items()})
     KAART.clear(); KAART_LAWI.clear(); p = plan()
+    for _ in range(6):                                            # het ruilen voor nieuwe situaties mag geen lesdoel zonder oefening laten
+        voor = {k: set(v) for k, v in NODIG.items()}; lesdoelen_check()
+        if voor == NODIG: break
+        KAART.clear(); KAART_LAWI.clear(); p = plan()
     print('5LaWi: lesdoelen die een oefening in de klas terugkregen:', n2)
     print('lesdoelen die een oefening in de klas terugkregen:', n)
     (R / '_bron/kijk/oefenplan_pagina.json').write_text(json.dumps(KAART, ensure_ascii=False, indent=0), encoding='utf-8'); (R / '_bron/kijk/oefenplan.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
