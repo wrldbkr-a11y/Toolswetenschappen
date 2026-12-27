@@ -347,7 +347,7 @@ if (J) {
     ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
     ['Voorbeeld', 'Een toepassing, vaak uit je eigen leven. Begint het voorbeeld met een vraag? Denk dan eerst zelf na. Zo’n vraag kan ook op de toets komen.'],
     
-    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo vraagt de toets.'],
+    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo weet je of je de basis kent.'],
     ['Denkvraag', 'Denk eerst zelf na, soms met een figuur erbij. Het antwoord vind je online.']]));
   kids.push(kopZW('Aan het einde van elk hoofdstuk'));
   kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
