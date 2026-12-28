@@ -30,6 +30,9 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
     const figs = await p.$$('figure.figuur');
     const figInfo = [];
     for (let i = 0; i < figs.length; i++) {
+      // echte foto: het bestand zelf gebruiken (geen schermafdruk)
+      const foto = await figs[i].evaluate(e => { const im = e.classList.contains('foto') && e.querySelector('img'); return im ? { src: im.getAttribute('src'), w: +im.getAttribute('width'), h: +im.getAttribute('height') } : null; });
+      if (foto) { figInfo.push({ f: '/home/claude/toolswetenschappen/' + foto.src, w: foto.w, h: foto.h, foto: true }); continue; }
       const el = (await figs[i].$$('svg')).length > 1 ? (await figs[i].$('div') || figs[i]) : await figs[i].$('svg');
       await el.evaluate(e => { e.style.border = 'none'; e.style.background = '#fff'; });
       // rustig: schaallijntje dicht bij de tekening (links onder wat er getekend staat), niet los in de hoek

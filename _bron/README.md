@@ -256,3 +256,6 @@ Traagheid (december 2026): `_bron/kijk/traagheid_woord.py` (idempotent) zet in 3
 
 ## Druk: verspreid en geconcentreerd
 Na een nieuwe bouw van de drukhoofdstukken: `python3 _bron/kijk/druk_woord.py` (mag opnieuw draaien).
+
+## Echte foto's
+`python3 _bron/kijk/fotos.py` zet de foto's uit `img/foto/` in de cursuspagina's (lijst `F`; maker en licentie in `fotos.json`). Na elke nieuwe bouw van een cursuspagina opnieuw draaien. Ontbreekt een bestand, dan wordt die foto overgeslagen.

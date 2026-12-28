@@ -36,6 +36,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Een begrippenlijst achteraan elk hoofdstuk (Begrip | Betekenis), zonder sterren of niveaus: soms moet je de functie kennen en niet de definitie. Begrippen begrijpen en gebruiken, niet van buiten leren. In Word staan onder de lijst enkele schrijflijnen: de leerling legt een moeilijk begrip uit in eigen woorden, met een voorbeeld (online verborgen).
 - Definities in leerstofoverzichten: alleen kernbegrippen (hoogstens 8 per overzicht; begrippen waarmee leerlingen redeneren of die ze vaak verwarren) staan in het groen en vet in de begrippenlijst. Eigen woorden mogen, als de kern juist is, en op de toets vraag je een definitie altijd samen met een toepassing. De andere begrippen: "Begrijpen en gebruiken".
 - Voorbeelden uit Brussel zijn welkom als ze herkenbaar zijn (Jubelpark, Flageyplein, tram, metro), maar geen geforceerde voorbeelden zonder meerwaarde.
+- Echte foto's (`_bron/kijk/fotos.py`): kent een leerling een voorwerp of toestel in een opgave misschien niet (koelvin, veerunster, sneeuwschoen, insulinepomp), dan staat er een foto bij, tussen de situatie en de vragen. Het voorbeeld uit het leven blijft: de foto maakt het duidelijk. Het bijschrift zegt wat je ziet en verraadt nooit het antwoord. Alleen Wikimedia Commons met een vrije licentie, met maker en licentie. Eén foto per opgave, geen versiering. Tekenoefeningen met krachten blijven zelf getekend.
 - Nooit auteursrechtelijk beschermde afbeeldingen. Zelf tekenen; een vrije licentie (bv. Wikimedia) mag, met bronvermelding.
 
 ## 3. Richtingen en leerplannen
@@ -83,7 +84,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Resulterende kracht: de componenten zijn getekend, de leerling tekent F_r (niet in 3ASO).
 - Tekenoefening met krachten: schaal in cm (1 cm ≙ … N), geen ruitjes, met een schaallijn van 1 cm in elke tekening. In Word staan die tekeningen op ware grootte (afdrukken op 100 %). Een kracht is 1,5 tot 7 cm lang (zo lang als de tekening toelaat, de tekening zelf wordt niet groter). Alleen ronde schalen: 1, 2, 2,5, 3, 4 of 5 keer een macht van 10 (10 N, 25 N, 50 N …), nooit 14 N of 15 N. 3ASO vooral ronde lengtes; 3NW, 4NW en 5Wet ook lengtes als 2,7 cm. Optica-constructies houden hun ruitjes; de tools op het scherm werken met hokjes.
 - Het tekenvlak van een tekening op schaal is niet groter dan nodig: de tekening, de plaats die de oplossing inneemt en 0,75 cm marge (`_bron/kijk/bijsnijden.py`). Geen grondstrook of plafond die het vlak onnodig breed maakt. Het schaallijntje staat links onder de tekening.
-- Krachten en beweging in situaties uit het leven (auto, parachutist): zelf getekend en sober (blok met label), nooit een foto van het internet.
+- Krachten en beweging in situaties uit het leven (auto, parachutist): de tekening waarop leerlingen krachten tekenen is zelf getekend en sober (blok met label), geen foto. Een vrije foto om het voorwerp te tonen mag ernaast.
 - x(t) in 3ASO: rechte stukken met knikken.
 - Wat leerlingen zelf moeten kunnen tekenen, oefenen ze zelf: geef enkel de basis (bv. de weg bij een fata morgana) en genoeg plaats.
 - Warmte: drie kleine horizontale golflijntjes (geen pijl, geen wifi-boogjes).

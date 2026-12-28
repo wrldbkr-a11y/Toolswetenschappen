@@ -206,6 +206,11 @@ function blokken(items, ctx) {
           break; }
         // tekening op schaal: 20 eenheden = 0,5 cm op papier (1 cm = 37,8 px bij 96 dpi)
         if (f.opschaal && f.vbw) { const k = 0.5 * 37.795 / 20; f.w = f.vbw * k; f.h = f.vbh * k; }
+        if (f.foto) {   // foto: 7,5 cm breed, hoogstens 6 cm hoog
+          const cm = 37.795, k = Math.min(7.5 * cm / f.w, 6 * cm / f.h);
+          out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'jpg', data: fs.readFileSync(f.f), transformation: { width: Math.round(f.w * k), height: Math.round(f.h * k) }, altText: { title: 'foto', description: (it.cap || []).map(r => r.t || '').join(''), name: 'foto' } })] }));
+          out.push(new Paragraph({ alignment: AlignmentType.CENTER, keepLines: true, keepNext: samen, spacing: { after: 160, line: 250 }, children: runs(it.cap, { size: 16, color: DIM }) }));
+          break; }
         const maxw = 590; let sch = (f.opschaal && f.vbw) ? 1 : Math.min(1, maxw / f.w);
         if (RUSTIG && !(f.opschaal && f.vbw)) {   // standaard 8–11 cm breed, hoogstens 11 cm hoog; brede detailfiguren tot de volle breedte
           const cm = 37.795, breed = f.w / f.h >= 2.2 && f.w > 11 * cm, doel = breed ? Math.min(f.w, 17 * cm) : Math.min(Math.max(f.w, 8 * cm), 11 * cm);
