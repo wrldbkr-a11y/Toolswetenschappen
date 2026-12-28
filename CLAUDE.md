@@ -108,6 +108,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Zien en beeldvorming: het oog vangt het licht op; de hersenen gaan ervan uit dat licht rechtdoor gaat en volgen het licht in een rechte lijn terug. Zo ontstaat een virtueel beeld (spiegel, schijnbare verhoging). Schrijf "je hersenen volgen het licht terug", niet "je oog volgt" of "je oog verlengt".
 - Optica en spiegels: echte voorwerpen (een potlood met de punt exact in het punt).
 - 4NW: thema's in lesvolgorde: 1 Druk, 2 Energie en vermogen, 3 Warmte en gassen, 4 Elektriciteit.
+- Druk, vaste verwoording (elke richting, `_bron/kijk/druk_woord.py`): zeg altijd waarom de druk groter of kleiner is. "Grotere oppervlakte, dus kleinere druk" is geen volledige uitleg. **Groter oppervlak → de kracht wordt verspreid over een groter oppervlak → op elke cm² werkt een kleiner deel van de kracht → kleinere druk. Kleiner oppervlak → de kracht wordt geconcentreerd op een kleiner oppervlak → op elke cm² werkt een groter deel van de kracht → grotere druk.** De woorden "verspreid" en "geconcentreerd" zijn cruciaal: ze staan in De basis, in elke oplossing en ketting, en op de toets krijgen ze een punt.
 - Verklaren met de ladder: waarneming → deeltjes → druk → krachten → besluit. "Van pijlen naar zinnen" als leerlijn van het 3de tot het 5de jaar. Verklaarpatronen per thema: zie §11 "Verklaren met een ketting" (optica: de lichtweg; krachten: krachten → F_r → versnellen, vertragen of rechtdoor; 4NW: de ladder; 5Wet: wat verandert → welke wet → hoeveel keer → gevolg).
 
 ## 9. Chemie
@@ -244,6 +245,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Schrijf bij de mol niet het vage "deeltjes", maar wat je telt: watermoleculen, ijzeratomen, formule-eenheden NaCl.
 - Per jaar één volledig onderzoek: 3NW temperatuurdaling bij azijn en zuiveringszout, 4NW geleiding en hoeveelheid zout.
 - Nieuwe situaties N1 en N2 per hoofdstuk en de drie stappen, zoals in §11 (`nieuw.py` in de versleutelde bron). Voor N1 wordt één opstap in de klas extra (`ruil`).
+- 4NW heeft in hoofdstuk 5, 6, 7 en 9 een blok "Extra, voor wie klaar is" (`extra_oef.py`): X1 en X2 herhalen, U1 is een uitdaging. Niet verplicht, geen extra leerstof en geen lestijd.
 - Word-versie (december 2026, eerste versie, nog na te lezen door een collega chemie): `Cursus_Chemie_3NW_volledig_jaar.docx` en `Cursus_Chemie_4NW_volledig_jaar.docx`, telkens ook `…_leerkracht.docx` (met de demoproeven, oplossingen, wisbordvragen en een toetsvraag per hoofdstuk). Thema's 3NW: Stoffen en reacties (1–4), Het atoom en het PSE (5–6), Bindingen en stofklassen (7–10). Thema's 4NW: Van molecule naar eigenschap (1–4), Rekenen met stoffen (5–6), Reacties in water en redox (7–9). Bouwen: `python3 jaarchem.py 3` of `4` in de geopende bron. Achteraan in 4NW staat het PSE met de relatieve atoommassa (1 decimaal).
 - Staat achter "In ontwerp" (`in-ontwerp-chemie.html`), met dezelfde code. Bron versleuteld: `_bron/chemie_nw/chemie_nw.py` (open, aanpassen, bouwen). `controle.py` rekent alle reactievergelijkingen en de verwijzingen na.
 

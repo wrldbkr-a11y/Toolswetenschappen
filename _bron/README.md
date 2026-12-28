@@ -253,3 +253,6 @@ Traagheid (december 2026): `_bron/kijk/traagheid_woord.py` (idempotent) zet in 3
 
 ## Codewoord voor de oplossingen (`kijk/codewoord.py`)
 - `python3 _bron/kijk/codewoord.py`: zet het vakje in alle cursuspagina's; draai het na elke nieuwe cursusbouw. `GROEP` verdeelt de oefeningen als hoofdstukken met een eigen codewoord op één pagina staan. Hashes in `kijk/codewoord_hash.json` (PBKDF2, zout `leerplek|sleutel`). De leesbare woorden komen nooit in de repo.
+
+## Druk: verspreid en geconcentreerd
+Na een nieuwe bouw van de drukhoofdstukken: `python3 _bron/kijk/druk_woord.py` (mag opnieuw draaien).
