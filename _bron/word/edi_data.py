@@ -21,6 +21,18 @@ def sectie(s, sid):
     return m.group(1) if m else ''
 
 
+def _r(a, b, *x): return {str(n) for n in range(a, b + 1)} | set(x)
+_KB, _ZW = 'cursus-krachten-beweging', 'cursus-zwaartekracht-wrijving-veer'
+DEEL = {
+    (_KB, 'Krachten'): _r(1, 15, 'W1', 'W2', 'R1', 'U1', 'U2', 'U3'),
+    (_KB, 'Kracht en beweging'): _r(16, 26, 'K1', 'K2', 'K3', 'W3', 'W4', 'R2', 'N1', 'N2', 'N3', 'N4', 'U4'),
+    (_ZW, 'Rekenen in de fysica'): _r(1, 10, 'W1', 'W2', 'R1'),
+    (_ZW, 'Zwaartekracht'): _r(11, 19, 'W3', 'W4', 'R2', 'N1', 'N2'),
+    (_ZW, 'Wrijvingskracht'): _r(20, 26, 'W5', 'W6', 'R3', 'N3', 'N4', 'U1', 'U2'),
+    (_ZW, 'Veerkracht'): _r(27, 36, 'K1', 'K2', 'W7', 'W8', 'R4', 'N5', 'N6', 'U3'),
+}
+
+
 def hoofdstuk(h):
     s = open(R + h['page'] + '.html', encoding='utf-8').read()
     van, tot = h['van'], h['tot']
@@ -52,15 +64,26 @@ def hoofdstuk(h):
                           leefwereld=tx(lw.group(1)) if lw else ''))
     oef = sectie(s, f'oefeningen_d{tot}') or (sectie(s, 'oefeningen') if h.get('laatste') or 'oefeningen_d' not in s else '')
     nrs = re.findall(r'<span class="nr">([^<]+)</span>', oef)
+    nieuw = []                                                    # nieuwe situaties: oneven samen in de klas, even alleen en later
+    for m in re.finditer(r'<span class="nr">(N\d+)</span>(.*?)</div>(.*?)<div class="redenering">', oef, re.S):
+        v = re.search(r'<b>Vergelijk</b>(.*?)</p>', m.group(3), re.S)
+        nieuw.append(dict(nr=m.group(1), titel=re.sub(r'^Nieuwe situatie\s*·\s*', '', tx(m.group(2))), verg=('Vergelijk ' + tx(v.group(1))) if v else ''))
     plan = PLAN.get(h['page'], {})
     soort = {'klas': [], 'thuis': [], 'toets': [], 'extra': [], 'basis': []}
     for n in nrs:
         p = plan.get(n.strip())
         if p: soort['klas' if p in ('kern', 'klas') else p].append(n.strip())
-    return dict(nr=h['nr'], titel=h['titel'], doelen=doelen, cartoon=cartoon, delen=delen, oefenplan=soort)
+    # meerdere hoofdstukken met één oefenreeks: elk hoofdstuk toont alleen zijn eigen oefeningen
+    eigen = DEEL.get((h['page'], h['titel']))
+    if eigen:
+        hier = lambda n: n in eigen
+        nieuw = [x for x in nieuw if hier(x['nr'])]
+        soort = {k: [n for n in v if hier(n)] for k, v in soort.items()}
+    return dict(nr=h['nr'], titel=h['titel'], doelen=doelen, cartoon=cartoon, delen=delen, nieuw=nieuw, oefenplan=soort)
 
 
 if __name__ == '__main__':
+    import os; os.makedirs(WD + 'edi', exist_ok=True)
     for naam, ids in BUNDELS.items():
         uit = []
         for i in ids:

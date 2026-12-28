@@ -29,9 +29,9 @@ const K = [['EDI-fase', 'Breinprincipe', 'Leidraad', 'Wat je doet'],
   ['Voorkennis activeren', 'Voortbouwen', 'A1 voortbouwen op ideeën', 'Conceptcartoon "Wat denk jij?" en "Weet je nog?". Maak preconcepten zichtbaar.'],
   ['Lesopener', 'Emotie', 'Inleiding: engagement', 'Verrassing of herkenbare situatie uit hun leven (Voorbeeld).'],
   ['Ik doe', 'Zintuiglijk rijk', 'A3 modellen, A6 taal', 'Demo + tekening + hardop denken. Vaktaal expliciet (De basis).'],
-  ['Wij doen', 'Creatie (samen)', 'A2 zelfregulatie', 'Stap voor stap samen. Leerlingen verwoorden de stappen met de vakwoorden.'],
+  ['Wij doen', 'Creatie (samen)', 'A2 zelfregulatie', 'Stap voor stap samen. Leerlingen verwoorden de stappen met de vakwoorden. Daarna N1: wat is hetzelfde, wat is anders?'],
   ['Check', 'Focus', 'A7 feedback', 'Iedereen antwoordt op het wisbord. Minder dan ± 80 % juist → opnieuw wij doen.'],
-  ['Jij doet', 'Creatie', 'A4 geheugen, A5 practica', 'Zelfstandig, zelfde type als in wij doen. Test jezelf.'],
+  ['Jij doet', 'Creatie', 'A4 geheugen, A5 practica', 'Zelfstandig: eerst een bekende situatie, enkele weken later een nieuwe (N2). Test jezelf controleert alleen de basis.'],
   ['Terugblik', 'Herhalen', 'A4 ophalen', 'Retrievalvragen, gespreid over het jaar. Terug naar de cartoon.']];
 const kw = [1900, 1700, 2100, 3938];
 doc.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: kw, rows: K.map((r, i) => new TableRow({ cantSplit: true, tableHeader: i === 0,
@@ -40,6 +40,9 @@ doc.push(par('', { after: 120 }));
 doc.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [run('Vaste afspraken', { size: 24, b: true, c: NAVY })] }));
 ['Start elke les met drie retrievalvragen: één van de vorige les, één van een paar weken geleden, één van een vorig hoofdstuk. Antwoord op het wisbord, zonder punten.',
  'Bij elke check antwoorden alle leerlingen tegelijk. Geen handen omhoog.',
+ 'In elke vraag staat het vakwoord, nooit een symbool: "Bereken de veerconstante", niet "Bereken k".',
+ 'Nieuwe situaties: N1 maak je samen, vóór de toets. N2 maken leerlingen alleen, enkele weken later; bespreek ze pas als iedereen het zelf probeerde. Lukt N2 nog niet, dan is het niveau van het proefwerk nog niet bereikt.',
+ 'Toets en proefwerk hebben dezelfde soorten vragen: ± 25 % basis, ± 40 % bekende situatie, ± 35 % nieuwe situatie (op een toets ± 20 %, met een aparte deelscore).',
  'Antwoorden in volledige zinnen, met de vakwoorden uit De basis en het verband met de formule.',
  'Koppel aan de menukaart leerstrategieën van de school: Toets jezelf (Test jezelf), Spreiden (Weet je nog?), Leg de redenering uit (de ketting), Schema of tekening (ik doe), Leer uit je fouten (Let op en remediëring).'].forEach(t => doc.push(bullet(t)));
 
@@ -61,6 +64,8 @@ for (const th of D.themas) {
       if (!k.length) k.push(par('–'));
       rijen.push([kop(`Deel ${i + 1}`).concat([par(d.titel, { c: DIM, after: 0 })]), k]);
     });
+    if ((h.nieuw || []).length) rijen.push([kop('Nieuwe situatie'), h.nieuw.map(n => par([run(`${n.nr} · ${n.titel}. `, { b: true }),
+      run(n.nr.slice(1) % 2 ? `Samen in de klas (wij doen). ${n.verg}` : 'Alleen, enkele weken later (jij doet), zonder cursus.')]))]);
     const p = h.oefenplan, s = (l, x) => x.length ? [run(l, { b: true }), run(x.join(', ') + '   ')] : [];
     if (p.klas.length + p.thuis.length + p.toets.length) rijen.push([kop('Oefenplan'), [par([...s('In de klas: ', p.klas), ...s('Thuis: ', p.thuis), ...s('Toets: ', p.toets), ...s('Extra (wie klaar is): ', p.extra || [])], { after: 0 })]]);
     doc.push(tabel(rijen, w2));
