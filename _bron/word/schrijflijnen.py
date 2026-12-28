@@ -46,11 +46,11 @@ def verwerk(docx):
                 e = next((x for m in (mar, tm) if m is not None for q in z_ for x in [m.find(W + q)] if x is not None), None); b -= getal(e, 'w', 108)
         else:
             m = s.find(W + 'pgMar'); b = getal(s.find(W + 'pgSz'), 'w') - getal(m, 'left') - getal(m, 'right')
-        ind = g(p, 'pPr', 'ind'); np = g(p, 'pPr', 'numPr')
-        if ind is None and np is not None:
+        ind = eigen = g(p, 'pPr', 'ind'); np = g(p, 'pPr', 'numPr')
+        if (ind is None or not any(ind.get(W + q) for q in ('left', 'start'))) and np is not None:
             a = num.get(g(np, 'numId').get(W + 'val')); lv = g(np, 'ilvl').get(W + 'val')
             ind = next((g(l, 'pPr', 'ind') for l in a.findall(W + 'lvl') if l.get(W + 'ilvl') == lv), None)
-        L = getal(ind, 'left', getal(ind, 'start')); R = getal(ind, 'right', getal(ind, 'end')); eerste = 0 if np is not None else getal(ind, 'firstLine') - getal(ind, 'hanging')
+        L = getal(ind, 'left', getal(ind, 'start')); R = getal(eigen, 'right', getal(ind, 'right', getal(ind, 'end'))); eerste = 0 if np is not None else getal(ind, 'firstLine') - getal(ind, 'hanging')
         breedte = (b - L - R) / 20 - 1                 # 1 pt speling: nooit een halve lijn op de volgende regel
         def stijl(t):
             r = next(t.iterancestors(W + 'r')); q = g(r, 'rPr'); return getal(g(q, 'sz'), 'val', dsz * 2) / 2, g(q, 'b') is not None

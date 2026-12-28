@@ -83,7 +83,8 @@ def bijwerken(pad):
     print(f'inhoudstafel ingevuld: {os.path.basename(pad)} · {len(entries)} regels · {ronde + 1} rondes' + (f' · {onbekend} niet gevonden' if onbekend else ''))
 
 if __name__ == '__main__':
-    import schrijflijnen
+    import schrijflijnen, foto_omloop
     for pad in sys.argv[1:]:
+        foto_omloop.verwerk(pad)     # foto's rechts naast de tekst
         schrijflijnen.verwerk(pad)   # puntjes -> volle lijnen van underscores
         bijwerken(pad)
