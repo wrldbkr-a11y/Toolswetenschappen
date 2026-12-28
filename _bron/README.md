@@ -234,6 +234,7 @@ Nieuwe situaties (december 2026): `_bron/kijk/nieuw.py` (idempotent, markers `<!
 1. `python3 _bron/chemie_nw/chemie_nw.py open <map buiten de repo>`
 2. pas `jaar3.py`, `jaar4.py`, `gemengd.py`, `basis.py` (figuren) of `opmaak.py` aan en draai `python3 controle.py` in die map
 3. `python3 _bron/chemie_nw/chemie_nw.py bouw <map>`
+4. Word: `python3 <map>/jaarchem.py 3` en `python3 <map>/jaarchem.py 4` (elk enkele minuten, apart draaien; gebruikt de Word-bouwstap in `_bron/word`)
 
 ## Natuurwetenschappen 3BW (alleen Word, niet online)
 Volledig jaar voor Bedrijfswetenschappen (II-Nat-d, 2 lesuren per week), 11 hoofdstukken. De bron staat versleuteld in `_bron/bw3/bron.enc`, met de code van de eerste graad (`GRAAD1_WW`).

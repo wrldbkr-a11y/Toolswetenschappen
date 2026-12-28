@@ -243,6 +243,7 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Schrijf bij de mol niet het vage "deeltjes", maar wat je telt: watermoleculen, ijzeratomen, formule-eenheden NaCl.
 - Per jaar één volledig onderzoek: 3NW temperatuurdaling bij azijn en zuiveringszout, 4NW geleiding en hoeveelheid zout.
 - Nieuwe situaties N1 en N2 per hoofdstuk en de drie stappen, zoals in §11 (`nieuw.py` in de versleutelde bron). Voor N1 wordt één opstap in de klas extra (`ruil`).
+- Word-versie (december 2026, eerste versie, nog na te lezen door een collega chemie): `Cursus_Chemie_3NW_volledig_jaar.docx` en `Cursus_Chemie_4NW_volledig_jaar.docx`, telkens ook `…_leerkracht.docx` (met de demoproeven, oplossingen, wisbordvragen en een toetsvraag per hoofdstuk). Thema's 3NW: Stoffen en reacties (1–4), Het atoom en het PSE (5–6), Bindingen en stofklassen (7–10). Thema's 4NW: Van molecule naar eigenschap (1–4), Rekenen met stoffen (5–6), Reacties in water en redox (7–9). Bouwen: `python3 jaarchem.py 3` of `4` in de geopende bron. Achteraan in 4NW staat het PSE met de relatieve atoommassa (1 decimaal).
 - Staat achter "In ontwerp" (`in-ontwerp-chemie.html`), met dezelfde code. Bron versleuteld: `_bron/chemie_nw/chemie_nw.py` (open, aanpassen, bouwen). `controle.py` rekent alle reactievergelijkingen en de verwijzingen na.
 
 ## 17. 3BW, 4BW, 3MAW en 4MAW (alleen Word)

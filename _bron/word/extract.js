@@ -14,6 +14,7 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
   for (const naam of PAGINAS) {
     await p.goto('file:///home/claude/toolswetenschappen/' + naam + '.html?leerkracht');
     await p.waitForTimeout(900);
+    await p.evaluate(() => document.querySelectorAll('form.codewoord').forEach(x => x.remove()));   // vakje voor het codewoord: alleen online
     // losse schema's (svg buiten een figuur) worden ook een figuur, anders lekt hun tekst ("+ − R₁ R₂") in Word
     await p.evaluate(() => document.querySelectorAll('section svg').forEach(s => {
       if (s.closest('figure, button, .hfd-ic, details, .titel, a, .knop') || s.parentElement.closest('svg')) return;
