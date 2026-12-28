@@ -8,7 +8,7 @@ Bouwen: python3 <map>/jaar3bw.py  -> Cursus_Natuurwetenschappen_3BW_volledig_jaa
 import os, sys, json, pathlib
 HIER = pathlib.Path(__file__).resolve().parent; REPO = HIER.parents[1]
 sys.path.insert(0, str(HIER.parent/'graad1')); from graad1 import dicht, open_
-BESTANDEN = ['lib.py', 'krachten_3bw.py', 'zwaartekracht_3bw.py'] + [f'h{n:02d}.py' for n in range(3, 12)] + ['jaar3bw.py']
+BESTANDEN = ['lib.py', 'krachten_3bw.py', 'zwaartekracht_3bw.py'] + [f'h{n:02d}.py' for n in range(3, 12)] + ['nieuw3bw.py', 'jaar3bw.py']
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] not in ('open', 'bewaar'): sys.exit(__doc__)
     ww = os.environ.get('GRAAD1_WW') or sys.exit('Zet eerst GRAAD1_WW.')

@@ -4,12 +4,12 @@ Zelfde slot en zelfde code als de eerste graad (_bron/graad1/slot.html, omgeving
 De inhoud staat NIET leesbaar in deze (openbare) repo, maar versleuteld in bron.enc.
   python3 chemie_nw.py open <map>    zet de bronbestanden in <map> (buiten de repo!)
   python3 chemie_nw.py bouw <map>    controleert, bouwt in-ontwerp-chemie.html en vernieuwt bron.enc
-Bronbestanden: basis.py (hulpjes en figuren), jaar3.py, jaar4.py, gemengd.py (inhoud), opmaak.py (stramien), controle.py.
+Bronbestanden: basis.py (hulpjes en figuren), jaar3.py, jaar4.py, gemengd.py (inhoud), nieuw.py (nieuwe situaties), opmaak.py (stramien), controle.py.
 """
 import os, sys, json, pathlib
 HIER = pathlib.Path(__file__).resolve().parent; REPO = HIER.parents[1]
 sys.path.insert(0, str(HIER.parent/'graad1')); from graad1 import dicht, open_, N
-BESTANDEN = ['basis.py', 'jaar3.py', 'jaar4.py', 'gemengd.py', 'opmaak.py', 'controle.py']
+BESTANDEN = ['basis.py', 'jaar3.py', 'jaar4.py', 'gemengd.py', 'nieuw.py', 'opmaak.py', 'controle.py']
 if __name__ == '__main__':
     if len(sys.argv) != 3 or sys.argv[1] not in ('open', 'bouw'): sys.exit(__doc__)
     ww = os.environ.get('GRAAD1_WW') or sys.exit('Zet eerst GRAAD1_WW.')
