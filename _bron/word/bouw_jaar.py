@@ -15,7 +15,7 @@ LABEL = {'fysica-3nw': ('Fysica', '3NW', 'Fysica 3de jaar · Natuurwetenschappen
          'fysica-5wet': ('Fysica', '5Wet', 'Fysica 5de jaar · Wetenschappen'), 'fysica-3aso': ('Fysica', '3ASO', 'Fysica 3de jaar'),
          'biologie-3aso': ('Biologie', '3ASO', 'Biologie 3de jaar'), 'chemie-3aso': ('Chemie', '3ASO', 'Chemie 3de jaar')}
 INTRO = ('Deze cursus hoort bij de tools op Leerplek wetenschappen. Hij bevat alle hoofdstukken van het schooljaar, per thema. '
-         'Oefeningen maak je op papier, in je schrift. De oplossingen vind je online in de cursus, zodra ze in de les besproken zijn.')
+         'Oefeningen maak je op papier, in je schrift. De oplossingen vind je online in de cursus. Ze openen met het codewoord dat je van je leerkracht krijgt.')
 
 
 def delen(pagina):

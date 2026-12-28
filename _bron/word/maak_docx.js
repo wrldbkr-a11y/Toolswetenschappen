@@ -332,7 +332,7 @@ if (J) {
     ['Deze cursus (papier)', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
     ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, denkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
     ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
-  kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.', { size: 20, color: DIM }));
+  kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen staan online. Ze openen met het codewoord dat je van je leerkracht krijgt.', { size: 20, color: DIM }));
   { const qr = require('path').join(__dirname, 'qr_leerplek.png');
     if (fs.existsSync(qr)) {
       kids.push(new Paragraph({ spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(qr), transformation: { width: 110, height: 110 }, altText: { title: 'QR-code', description: 'QR-code naar Leerplek wetenschappen', name: 'qr' } })] }));

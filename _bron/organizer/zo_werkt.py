@@ -9,7 +9,7 @@ inhoud = f'''<p>Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak
  ['<b>De cursus op papier</b>', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
  ['<b>De online cursus</b>', 'Dezelfde leerstof, plus figuren die bewegen, denkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
  ['<b>De tools</b>', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']])}
-<p class="klein">De oplossingen komen online, nadat je leerkracht ze in de les besproken heeft.</p>
+<p class="klein">De oplossingen staan online. Ze openen met het codewoord dat je van je leerkracht krijgt.</p>
 <h2>Zo is elk deel opgebouwd</h2>
 {tabel(['Onderdeel', 'Wat doe je ermee?'], [
   

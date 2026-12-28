@@ -136,7 +136,7 @@ ol.ketting>li.leeg{color:#94a3b8}
 <header class="top">
   <div class="eyebrow">Fysica 5de jaar · Thema 2 Elektrodynamica · Hoofdstuk 3</div>
   <h1>Gemengde schakelingen</h1>
-  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-5wet.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="schakelingen.html">Gemengde schakelingen</a>. Oefeningen maak je op papier. De oplossingen staan online, zodra ze in de les besproken zijn.</p>
+  <p class="intro" style="margin-bottom:4px">🧭 <a href="overzicht-fysica-5wet.html">Overzicht van het jaar</a>: waar past dit hoofdstuk in de cursus?</p><p class="intro">Werk dit hoofdstuk samen met de tool <a href="schakelingen.html">Gemengde schakelingen</a>. Oefeningen maak je op papier. De oplossingen staan online. Ze openen met het codewoord dat je van je leerkracht krijgt.</p>
   <p><button class="knop licht" onclick="window.print()">🖨 Druk de cursus af</button></p>
   <nav class="inhoud" id="inhoud"></nav>
 </header>
@@ -202,7 +202,7 @@ ol.ketting>li.leeg{color:#94a3b8}
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
 <h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 4, 7, 9, 14, W1, N1, K1. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 3, 5, 8, R1. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Extra:</b> 2, 10. Voor wie klaar is, om te differentiëren of in de remediëring.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p><b>Later, alleen</b> (N2): een nieuwe situatie, enkele weken na dit hoofdstuk. Zo zie je of leerlingen het principe herkennen. Niet samen bespreken vóór ze zelf geprobeerd hebben.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
-<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
+<p>Maak deze oefeningen <b>op papier</b>. Gebruik bij rekenoefeningen: gegeven, gevraagd, formule, oplossing, antwoord met eenheid. Tekenoefeningen maak je op de figuur, met een lat en een potlood. De oplossingen openen met het codewoord dat je van je leerkracht krijgt.</p><p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p><div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Wet van Ohm</div>
   <div class="tekst"><ol class="deelvragen" type="a"><li>Over een weerstand van 220 Ω staat 9,0 V. Bereken de stroomsterkte.</li><li>Door een weerstand loopt 25 mA bij 5,0 V. Bereken de weerstand.</li><li>Door een weerstand van 47 Ω loopt 0,20 A. Bereken de spanning.</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
@@ -411,7 +411,44 @@ const VRIJGAVE = {
 
 /* ===================================================================== */
 const LK = new URLSearchParams(location.search).has('leerkracht');
-const open = id => LK || VRIJGAVE[id] === true;
+/*codewoord*/
+const CW = [{"k": "cursus-schakelingen", "h": "21f296608a20296e967e2057d30452e50d4f815a212e4a4f6b7cdc2a0193692c", "ids": []}];
+CW.forEach(g => { g.ok = false; try{ g.ok = localStorage.getItem('codewoord:'+g.k) === g.h; }catch(e){} });
+const cwVan = id => CW.find(g => g.ids.includes(id)) || CW[CW.length-1];
+const cwSlot = id => { const g = cwVan(id); return '<span class="slotje">🔒 De oplossing opent met het <a href="#'+(g.doel||'codewoord')+'">codewoord</a>'+(g.n ? ' van hoofdstuk '+g.n : '')+'.</span>'; };
+const open = id => LK || VRIJGAVE[id] === true || !/^opl_/.test(id) || cwVan(id).ok;
+(function(){
+  const st = document.createElement('style');
+  st.textContent = '.codewoord{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:14px 0;font-size:15px;scroll-margin-top:80px}.codewoord label{font-weight:700;display:block;margin-bottom:6px}.codewoord input{font:inherit;font-size:16px;width:12em;max-width:100%;padding:7px 10px;border:1.5px solid #64748b;border-radius:8px;margin:0 8px 6px 0}.codewoord p{margin:6px 0 0}@media print{.codewoord{display:none}}';
+  document.head.appendChild(st);
+  document.querySelectorAll('section[id^="oefeningen"]').forEach((sec, i) => {
+    const eerste = sec.querySelector('.oef[data-vrij]'); if(!eerste) return;
+    const hier = CW.filter(g => [...sec.querySelectorAll('.oef[data-vrij]')].some(o => cwVan(o.dataset.vrij) === g));
+    const v = document.createElement('form'), dicht = hier.filter(g => !g.ok), los = hier.filter(g => g.ok);
+    v.className = 'codewoord'; v.id = i ? 'codewoord'+(i+1) : 'codewoord'; v.noValidate = true;
+    hier.forEach(g => { if(!g.doel) g.doel = v.id; });
+    const naam = g => g.n ? g.n+' '+g.t : '', wie = dicht.length === 1 && dicht[0].n ? ' van hoofdstuk '+naam(dicht[0]) : dicht.length > 1 ? ' van je hoofdstuk' : '';
+    const klaar = '🔓 '+(hier.length > 1 ? 'Open: '+los.map(naam).join(', ')+'.' : 'De oplossingen zijn open.')+' Maak de oefening eerst zelf. Kijk daarna pas naar de oplossing.';
+    v.innerHTML = LK ? 'Leerlingen zien hier een vakje voor het codewoord. De codewoorden staan in de Excel <b>Codewoorden_oplossingen</b>.'
+      : (los.length ? '<div'+(dicht.length ? ' style="margin-bottom:10px"' : '')+'>'+klaar+'</div>' : '') + (dicht.length ?
+        '<label for="cw-in'+i+'">🔒 Typ het codewoord'+wie+' om de oplossingen te openen</label><input id="cw-in'+i+'" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="knop">Open</button><p role="status">Je krijgt het codewoord van je leerkracht.</p>' : '');
+    eerste.parentNode.insertBefore(v, eerste);
+    v.onsubmit = async e => {
+      e.preventDefault();
+      const w = v.querySelector('input').value.toLowerCase().replace(/\s+/g,''), m = v.querySelector('[role=status]');
+      if(!w){ m.textContent = 'Typ eerst het codewoord.'; return; }
+      const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(w), 'PBKDF2', false, ['deriveBits']);
+      for(const g of CW){
+        const b = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc.encode('leerplek|'+g.k), iterations:200000}, k, 256);
+        if([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('') !== g.h) continue;
+        try{ localStorage.setItem('codewoord:'+g.k, g.h); }catch(e){ m.textContent = 'Het codewoord klopt, maar je browser mag niets bewaren. Open de pagina in een gewoon venster.'; return; }
+        history.replaceState(null, '', location.pathname + location.search + '#' + (g.doel || v.id)); location.reload(); return;
+      }
+      m.textContent = 'Dit codewoord klopt niet. Kijk na: elke letter en de twee cijfers. Is het van dit hoofdstuk?';
+    };
+  });
+})();
+/*/codewoord*/
 if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
 
 // delen open of dicht
@@ -444,7 +481,7 @@ document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
     const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
     b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
     onder.appendChild(b);
-  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+  } else onder.innerHTML=cwSlot(id);
 });
 
 // inhoudstafel
