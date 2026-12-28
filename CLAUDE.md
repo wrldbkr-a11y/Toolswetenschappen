@@ -244,8 +244,10 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 - Nieuwe situaties N1 en N2 per hoofdstuk en de drie stappen, zoals in §11 (`nieuw.py` in de versleutelde bron). Voor N1 wordt één opstap in de klas extra (`ruil`).
 - Staat achter "In ontwerp" (`in-ontwerp-chemie.html`), met dezelfde code. Bron versleuteld: `_bron/chemie_nw/chemie_nw.py` (open, aanpassen, bouwen). `controle.py` rekent alle reactievergelijkingen en de verwijzingen na.
 
-## 17. 3BW, 3MAW en 4MAW (alleen Word)
+## 17. 3BW, 4BW, 3MAW en 4MAW (alleen Word)
 - 3BW (Bedrijfswetenschappen): leerplan II-Nat-d, 2 lesuren per week, 11 hoofdstukken. Bron versleuteld: `_bron/bw3/bw3.py` (open, aanpassen, bewaar).
+- 4BW: leerplan II-Nat-d, 2 lesuren per week (± 50 lesuren), 11 hoofdstukken: druk (LPD 3F) · energie en energiebalans (4F, 5F) · vermogen en rendement (6F) · warmte en temperatuur, met ontwerp (7F, 8F, 3S) · namen en formules van stoffen (9C, 10C) · oplossen en geleiden (11C, 12C) · concentratie en pH, met onderzoek (13C, 14C, 1S) · elektriciteit (9F, 10F, 2S) · micro-organismen (10B) · samenleven in een ecosysteem (11B, 12B, 4S) · hormonen en voortplanting (9B). Namen van stoffen alleen interpreteren, met de tabel erbij. Bron versleuteld: `_bron/bw4/bw4.py`; bouwen gebruikt ook de bronnen van 3BW, MAW en chemie NW.
+- Let op: II-Nat-d (juni 2024) is het leerplan van BW. II-Nat'-d is dat van 3ASO.
 - 3MAW en 4MAW (Maatschappij en welzijn, dubbele finaliteit): leerplan II-Nat-da, 22 leerplandoelen, 3 graaduren. Aanname: 3MAW 2 lesuren per week (± 48 lesuren), 4MAW 1 lesuur per week (± 25 lesuren). Bron versleuteld: `_bron/maw/maw.py`; bouwen gebruikt ook de bron van 3BW.
 - Verdeling 3MAW: stoffen en mengsels (LPD 10, 1, 2) · atoom (14) · formules (11) · krachten en beweging, veilig verkeer (15) · feedback en hormonen (5) · hormonen en voortplanting (9) · energie omzetten (19) · vermogen en rendement (20, 4). Verdeling 4MAW: druk (16) · warmte en temperatuur, met ontwerp (17, 18, 3) · chemische reacties (12, 13) · micro-organismen (6, 7, 8, 4) · elektriciteit (21, 22, 2).
 - Zelfde principes en benamingen als §0, §2 en §11, met korte zinnen en voorbeelden uit zorg, gezin en welzijn. Geen leerstof buiten het eigen leerplan.
