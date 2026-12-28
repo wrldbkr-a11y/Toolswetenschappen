@@ -232,7 +232,7 @@ ul.kunnen li{margin:4px 0;padding-left:1.6em;text-indent:-1.6em}
 </section>
 <section class="blok" id="oefeningen" data-vrij="oefeningen">
 <h2>Oefeningen op papier</h2><!--plan--><div class="edi"><div class="kop">Planningsvoorstel (alleen voor de leerkracht)</div><p><b>In de klas:</b> 1, 2, 3, 4, 5, 12, W1, N1. Een nieuw soort oefening (de eerste teken- en rekenoefeningen), redeneren en taal: daar is feedback nodig.</p><p><b>Thuis:</b> 8, R1, R2. Een soort oefening die al in de klas aan bod kwam, of eenvoudig oefenwerk.</p><p><b>Extra:</b> 6, 7, 13. Voor wie klaar is, om te differentiëren of in de remediëring.</p><p><b>Uitdagingen</b> (U1, U2, U3): voor wie klaar is in de klas, of als extra thuis.</p><p><b>Later, alleen</b> (N2): een nieuwe situatie, enkele weken na dit hoofdstuk. Zo zie je of leerlingen het principe herkennen. Niet samen bespreken vóór ze zelf geprobeerd hebben.</p><p style="font-size:.9em;color:#6b7280">Een voorstel: pas het aan aan het tempo van je klas.</p></div><!--/plan-->
-<p>Maak deze oefeningen <b>op papier</b>. Tekenoefeningen maak je op de afgedrukte figuur of je neemt ze over op ruitjespapier; gebruik een lat, een geodriehoek en een potlood. De oplossingen verschijnen hier nadat we de oefeningen in de les besproken hebben.</p>
+<p>Maak deze oefeningen <b>op papier</b>. Tekenoefeningen maak je op de afgedrukte figuur of je neemt ze over op ruitjespapier; gebruik een lat, een geodriehoek en een potlood. De oplossingen openen met het codewoord dat je van je leerkracht krijgt.</p>
 <p><button class="knop licht" data-print="oef">🖨 Druk de oefeningen af</button></p>
 <div class="oef" data-vrij="opl_1">
   <div class="titel"><span class="nr">1</span>Begrippen</div>
@@ -451,7 +451,31 @@ const VRIJGAVE = {
 
 /* ===================================================================== */
 const LK = new URLSearchParams(location.search).has('leerkracht');
-const open = id => LK || VRIJGAVE[id] === true;
+/*codewoord*/
+const CW = {sleutel:'cursus-snelheid', hash:'b3d137e532b6eef95e7a30d2fec8bbd9e473bb19609ca787e212014aea8a7d90'};
+let cwOk = false; try{ cwOk = localStorage.getItem('codewoord:'+CW.sleutel) === CW.hash; }catch(e){}
+const open = id => LK || VRIJGAVE[id] === true || !/^opl_/.test(id) || cwOk;
+(function(){
+  const sec = document.getElementById('oefeningen'), v = document.createElement('form');
+  v.id = 'codewoord'; v.noValidate = true;
+  v.innerHTML = '<style>#codewoord{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:14px 0;font-size:15px;scroll-margin-top:80px}#codewoord label{font-weight:700;display:block;margin-bottom:6px}#codewoord input{font:inherit;font-size:16px;width:12em;max-width:100%;padding:7px 10px;border:1.5px solid #64748b;border-radius:8px;margin:0 8px 6px 0}#codewoord p{margin:6px 0 0}@media print{#codewoord{display:none}}</style>' +
+    (LK ? 'Leerlingen zien hier een vakje voor het codewoord. De codewoorden staan in de Excel <b>Codewoorden_oplossingen</b>.'
+     : cwOk ? '🔓 De oplossingen zijn open. Maak de oefening eerst zelf. Kijk daarna pas naar de oplossing.'
+     : '<label for="cw-in">🔒 Typ het codewoord om de oplossingen te openen</label><input id="cw-in" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="knop">Open</button><p role="status" id="cw-m">Je krijgt het codewoord van je leerkracht.</p>');
+  sec.insertBefore(v, sec.querySelector('.oef'));
+  v.onsubmit = async e => {
+    e.preventDefault();
+    const w = v.querySelector('input').value.toLowerCase().replace(/\s+/g,''), m = v.querySelector('#cw-m');
+    if(!w){ m.textContent = 'Typ eerst het codewoord.'; return; }
+    const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(w), 'PBKDF2', false, ['deriveBits']);
+    const b = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:enc.encode('leerplek|'+CW.sleutel), iterations:200000}, k, 256);
+    const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+    if(h !== CW.hash){ m.textContent = 'Dit codewoord klopt niet. Kijk na: elke letter en de twee cijfers. Is het van dit hoofdstuk?'; return; }
+    try{ localStorage.setItem('codewoord:'+CW.sleutel, h); }catch(e){ m.textContent = 'Het codewoord klopt, maar je browser mag niets bewaren. Open de pagina in een gewoon venster.'; return; }
+    history.replaceState(null, '', location.pathname + location.search + '#codewoord'); location.reload();
+  };
+})();
+/*/codewoord*/
 if(LK) document.getElementById('banner').innerHTML='<div class="leerkracht-banner">Leerkrachtweergave: alles is zichtbaar, ook wat voor leerlingen nog gesloten is.</div>';
 
 // delen open of dicht
@@ -484,7 +508,7 @@ document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
     const b=document.createElement('button'); b.className='knop licht'; b.textContent='Toon de oplossing';
     b.onclick=()=>{ opl.hidden=!opl.hidden; b.textContent=opl.hidden?'Toon de oplossing':'Verberg de oplossing'; };
     onder.appendChild(b);
-  } else onder.innerHTML='<span class="slotje">🔒 De oplossing verschijnt nadat we de oefening besproken hebben.</span>';
+  } else onder.innerHTML='<span class="slotje">🔒 De oplossing opent met het <a href="#codewoord">codewoord</a>.</span>';
 });
 
 // inhoudstafel

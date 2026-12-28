@@ -249,3 +249,6 @@ Chemische bindingen 3ASO (december 2026): `_bron/kijk/bindingen_naam.py` (idempo
 Lesdoelen in leerlingentaal (december 2026, eerst chemie 3ASO): `_bron/kijk/lesdoelen_taal.py` (idempotent) bevat de lesdoelen en de lijst met werkwoorden; daarna `route.py`, `bouw_rem.py`, `benamingen.py`. Deze tekst vervangt die van chemie in `leerplan_3aso_inhoud.py`: dat script niet meer op chemie draaien.
 
 Traagheid (december 2026): `_bron/kijk/traagheid_woord.py` (idempotent) zet in 3ASO en 3NW één vaste verwoording (zie CLAUDE.md §8). De oudere scripts (cartoon.py, ketting2.py, leefwereld.py, waarfout.py) bevatten nog de vorige zinnen: draai dit script na die scripts, vóór lettertype.py en benamingen.py.
+
+## Codewoord voor de oplossingen (`kijk/codewoord.py`)
+- `python3 _bron/kijk/codewoord.py`: zet het vakje in de pagina's in `PROEF`. Hashes in `kijk/codewoord_hash.json` (PBKDF2, zout `leerplek|sleutel`). De leesbare woorden komen nooit in de repo.
