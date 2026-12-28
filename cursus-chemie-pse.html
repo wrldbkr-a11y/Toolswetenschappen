@@ -404,7 +404,8 @@ const open = id => LK || VRIJGAVE[id] === true || !/^opl_/.test(id) || cwVan(id)
     v.innerHTML = LK ? 'Leerlingen zien hier een vakje voor het codewoord. De codewoorden staan in de Excel <b>Codewoorden_oplossingen</b>.'
       : (los.length ? '<div'+(dicht.length ? ' style="margin-bottom:10px"' : '')+'>'+klaar+'</div>' : '') + (dicht.length ?
         '<label for="cw-in'+i+'">🔒 Typ het codewoord'+wie+' om de oplossingen te openen</label><input id="cw-in'+i+'" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="knop">Open</button><p role="status">Je krijgt het codewoord van je leerkracht.</p>' : '');
-    eerste.parentNode.insertBefore(v, eerste);
+    const kop = eerste.previousElementSibling;
+    eerste.parentNode.insertBefore(v, kop && kop.tagName === 'H3' ? kop : eerste);
     v.onsubmit = async e => {
       e.preventDefault();
       const w = v.querySelector('input').value.toLowerCase().replace(/\s+/g,''), m = v.querySelector('[role=status]');
