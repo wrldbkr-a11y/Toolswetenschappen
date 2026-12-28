@@ -5,6 +5,7 @@
 # Gebruik:  python3 /home/claude/toolswetenschappen/_bron/word/bouw_jaar.py [id ...]     (bv. fysica-3nw)
 import json, os, re, subprocess, sys
 R = '/home/claude/toolswetenschappen/'
+os.environ.setdefault('RUSTIG', '1')   # rustige bladspiegel is de standaard (RUSTIG= om uit te zetten)
 WD = '/home/claude/word/'
 BD = WD + 'beeld/'
 exec(open(R + '_bron/organizer/organizer_inhoud.py', encoding='utf-8').read())
