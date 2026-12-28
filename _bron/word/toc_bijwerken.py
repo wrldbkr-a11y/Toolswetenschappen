@@ -83,5 +83,7 @@ def bijwerken(pad):
     print(f'inhoudstafel ingevuld: {os.path.basename(pad)} · {len(entries)} regels · {ronde + 1} rondes' + (f' · {onbekend} niet gevonden' if onbekend else ''))
 
 if __name__ == '__main__':
+    import schrijflijnen
     for pad in sys.argv[1:]:
+        schrijflijnen.verwerk(pad)   # puntjes -> volle lijnen van underscores
         bijwerken(pad)
