@@ -54,7 +54,7 @@ def verwerk(docx):
         # beginpunt: de eerste zin van de opgave (na de titel), of de alinea vlak ervoor
         a = p.getprevious(); eerst = titel = None
         for _ in range(8):
-            if a is None or a.tag != W + 'p' or groot(a) or g(a, 'pPr', 'pStyle') is not None or a.find('.//w:br[@w:clear]', N) is not None: break
+            if a is None or a.tag != W + 'p' or groot(a) or 'Heading' in (g(a, 'pPr', 'pStyle').get(W + 'val', '') if g(a, 'pPr', 'pStyle') is not None else '') or a.find('.//w:br[@w:clear]', N) is not None: break
             t = tekst(a)
             if t:
                 if re.match(r'Oefening [A-Z]?\d+ ·', t): titel = a; break
@@ -65,8 +65,8 @@ def verwerk(docx):
         tc = next(p.iterancestors(W + 'tc'), None)
         vol = (getal(g(tc, 'tcPr', 'tcW'), 'w') - 320) / 20 if tc is not None else 481.0   # vrije breedte in pt
         b = titel if titel is not None else eerst if eerst is not None else q; som = 0; t0 = b
-        while b is not None and som < 140 and (isfoto(b) or any(b is c for _, c in fotos) or not stop(b, t0)): som += 0 if isfoto(b) or any(b is c for _, c in fotos) else hoog(b, 300); b = b.getnext()
-        mh = 3.4 if len(fotos) > 1 else min(MAXH, max(3.3, som / 28.35 - .5)); H = 0; vb = 4.4      # staande foto: een smaller vak
+        while b is not None and som < 170 and (isfoto(b) or any(b is c for _, c in fotos) or not stop(b, t0)): som += 0 if isfoto(b) or any(b is c for _, c in fotos) else hoog(b, 300); b = b.getnext()
+        mh = 3.4 if len(fotos) > 1 else min(MAXH, max(3.3, som / 28.35 - 1.1)); H = 0; vb = 4.4      # staande foto: een smaller vak
         for f, _ in fotos: e = f.find('.//wp:inline/wp:extent', N); vb = max(vb, min(BR_CM, mh * int(e.get('cx')) / int(e.get('cy'))))
         smal = vol - (vb + TUSSEN) * 28.35
         for f, cap in fotos:
@@ -87,8 +87,8 @@ def verwerk(docx):
         eerst.insert(i, vak(n, fotos, H, vb))
         # wat past ernaast?
         rest = H / PT + 6; b = eerst; laatste = eerst
-        while b is not None and rest > 0:
-            if stop(b, eerst): break
+        while b is not None and rest > -30:
+            if stop(b, eerst) or (rest <= 0 and not BLANCO.search(tekst(b))): break      # een schrijflijn vlak onder de foto ook korter: schatting kan 1 regel afwijken
             t = tekst(b); lijn = BLANCO.search(t); sp = g(b, 'pPr', 'spacing'); np = g(b, 'pPr', 'numPr') is not None
             if lijn:
                 pr = b.find(W + 'pPr')
@@ -102,14 +102,14 @@ def verwerk(docx):
                 nr = max(nr, len(BLANCO.findall(t)))
             else: nr = regels(b, smal - (18 if np else 0), 10)
             rest -= nr * 11.5 * getal(sp, 'line', 324) / 240 + (getal(sp, 'before') + getal(sp, 'after')) / 20; laatste = b; b = b.getnext()
-        if rest > 0 or b is None:
-            laatste.addnext(wis()); x = eerst           # alles naast de foto blijft samen op een pagina
-            while x is not None:
-                pr = x.find(W + 'pPr')
-                if pr is None: pr = etree.Element(W + 'pPr'); x.insert(0, pr)
-                if pr.find(W + 'keepNext') is None: pr.insert(1 if pr.find(W + 'pStyle') is not None else 0, etree.Element(W + 'keepNext'))
-                if x is laatste: break
-                x = x.getnext()
+        if b is None or stop(b, eerst): laatste.addnext(wis())      # midden in een oefening loopt de tekst gewoon door
+        x = eerst           # alles naast de foto blijft samen op een pagina
+        while x is not None:
+            pr = x.find(W + 'pPr')
+            if pr is None: pr = etree.Element(W + 'pPr'); x.insert(0, pr)
+            if pr.find(W + 'keepNext') is None: pr.insert(1 if pr.find(W + 'pStyle') is not None else 0, etree.Element(W + 'keepNext'))
+            if x is laatste: break
+            x = x.getnext()
     if n:
         tmp = docx + '.tmp'
         with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as u:

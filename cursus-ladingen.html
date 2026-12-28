@@ -337,7 +337,7 @@ ol.ketting>li.leeg{color:#94a3b8}
 </div>
 <div class="oef" data-vrij="opl_8">
   <div class="titel"><span class="nr">8</span>Toepassingen</div>
-  <div class="tekst">Leg met de correcte terminologie uit:<ol class="deelvragen" type="a"><li>waarom bij een kopieertoestel de toner alleen op de plaats van de letters terechtkomt;</li><li>waarom de grond onder een onweerswolk positief geladen wordt;</li><li>waarom een bliksemafleider met een dikke geleider met de aarde verbonden is.</li></ol></div>
+  <div class="tekst">Leg met de correcte terminologie uit:<!--foto:bliksemafleider--><figure class="figuur foto"><img src="img/foto/bliksemafleider.jpg" width="460" height="420" alt="Een bliksemafleider op een dak." loading="lazy" style="display:block;margin:10px auto 0;width:auto;height:auto;max-width:min(100%,340px);max-height:260px;border-radius:8px"><figcaption>Een bliksemafleider op een dak. <span style="font-size:.85em">Foto: <a href="https://commons.wikimedia.org/wiki/File:Lightning_rod%2C_Woodland_Plantation_House%2C_LaPlace%2C_Louisiana.jpg" target="_blank" rel="noopener" style="color:inherit">Infrogmation, CC BY-SA 4.0, bijgesneden, Wikimedia Commons</a></span></figcaption></figure><!--/foto--><ol class="deelvragen" type="a"><li>waarom bij een kopieertoestel de toner alleen op de plaats van de letters terechtkomt;</li><li>waarom de grond onder een onweerswolk positief geladen wordt;</li><li>waarom een bliksemafleider met een dikke geleider met de aarde verbonden is.</li></ol></div>
   <div class="onder" style="margin-top:8px"></div>
   <div class="redenering"><ol><li><span class="stap">a</span> Waar licht valt (witte delen) wordt de fotogeleidende laag geleidend en vloeit de positieve lading weg. Alleen de plaatsen van de letters blijven positief en trekken de negatieve toner aan.</li><li><span class="stap">b</span> Influentie: de negatieve onderkant van de wolk stoot elektronen in de grond af.</li><li><span class="stap">c</span> Zo kan de lading via een geleider veilig naar de aarde: aarding.</li></ol><div class="besluit">Gebruik de begrippen: fotogeleidend, influentie, aarding.</div></div>
 </div>
@@ -589,7 +589,7 @@ document.querySelectorAll('.oef[data-vrij]').forEach(o=>{
 // academische nummering: definities, wetten, vergelijkingen, figuren, voorbeelden
 const HFST = '1';
 const tel = {def:0, vgl:0, fig:0, vb:0};
-document.querySelectorAll('.def, .vgl, figure.figuur, .voorbeeld').forEach(el=>{
+document.querySelectorAll('.def, .vgl, figure.figuur:not(.foto), .voorbeeld').forEach(el=>{
   if(el.classList.contains('vgl')){ tel.vgl++; const n=document.createElement('span'); n.className='n'; n.textContent='('+HFST+'.'+tel.vgl+')'; el.appendChild(n); el.id=el.id||('vgl'+tel.vgl); }
   else if(el.classList.contains('def')){ tel.def++; const k=el.querySelector('.kop'); k.textContent=(el.classList.contains('wet')?'Wet ':'Definitie ')+HFST+'.'+tel.def+(k.textContent?' · '+k.textContent.replace(/^Voorbeeld · /,''):''); }
   else if(el.classList.contains('voorbeeld')){ tel.vb++; const k=el.querySelector('.kop'); k.textContent='Voorbeeld '+HFST+'.'+tel.vb+(k.textContent?' · '+k.textContent.replace(/^Voorbeeld · /,''):''); }

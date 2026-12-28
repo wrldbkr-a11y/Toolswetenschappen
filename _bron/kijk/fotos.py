@@ -8,50 +8,50 @@ R = pathlib.Path(__file__).resolve().parents[2]; M = json.loads((pathlib.Path(__
 # pagina (regex) , titel van de oefening of een zin in de HTML ('>>' = na deze tekst) , foto , bijschrift
 F = [
  ('druk-vaste-stoffen', '>>met sneeuwschoenen bijna niet.</p>', 'sneeuwschoen', 'Sneeuwschoenen: je bindt ze onder je gewone schoenen.'),
- ('druk-vaste-stoffen', '>>brede banden van een tractor.</p></div>', 'rupsband', 'Een graafmachine op rupsbanden.'),
+ ('druk-vaste-stoffen', '>>brede banden van een tractor.</p>', 'rupsband', 'Een graafmachine op rupsbanden.'),
  ('druk-vaste-stoffen', 'Spijkerbed', 'spijkerbed', 'Een spijkerbed.'),
  ('druk-vaste-stoffen', 'Nieuwe situatie · Een redding op het ijs', 'ijsladder', 'Een reddingsladder bij een vijver.'),
  ('druk-gassen', 'Bandenmanometer', 'bandenmanometer', 'Een bandenmanometer meet de overdruk in een band.'),
  ('druk-gassen', 'Tekenen: de zuignap', 'zuignap', 'Een zuignap.'),
  ('druk-gassen', 'Tekenen: het deksel van de snelkookpan', 'snelkookpan', 'Een snelkookpan: het deksel sluit helemaal af.'),
- ('druk-gassen', 'Magdeburgse halve bollen', 'magdeburg', 'Magdeburgse halve bollen in een museum.'),
+ ('druk-gassen', 'Magdeburgse halve bollen', 'magdeburg', 'Een van de twee Magdeburgse halve bollen, met de kraan erop.'),
  ('druk-vloeistoffen', 'Garagekrik', 'krik', 'Een hydraulische garagekrik.'),
- ('druk-vloeistoffen', 'Nieuwe situatie · Het infuus', 'infuus', 'Een infuus: de zak hangt aan een stang.'),
+ ('druk-vloeistoffen', 'Nieuwe situatie · Het infuus', 'infuus', 'Een infuus: een slangetje in een ader van de arm.'),
  ('energie-behoud', 'De katapult', 'katapult', 'Een katapult.'),
  ('energie-systemen', 'Tekenen: de energieketen van een fietslamp', 'fietsdynamo', 'Een dynamo tegen het wiel van een fiets.'),
  ('stroomkring', 'Nieuwe situatie · De opgerolde haspel', 'haspel', 'Een verlengsnoer op een haspel.'),
- ('weerkaatsing', 'De dode hoek', 'dodehoek', 'De spiegels van een vrachtwagen.'),
+ ('weerkaatsing', 'De dode hoek', 'dodehoek', 'De spiegels van een vrachtwagen, gezien vanuit de cabine.'),
  ('zien-door-licht', 'Nieuwe situatie · De operatielamp', 'operatielamp', 'Een operatielamp.'),
  ('zien-door-licht', 'Redeneren: verduistering', 'zonsverd', 'Een volledige zonsverduistering.'),
  ('lichtbreking', 'Glasvezel en fata morgana', 'fata', 'Een luchtspiegeling op een warme weg.'),
  ('lichtbreking', 'Glasvezel en fata morgana', 'glasvezel', 'Glasvezels: het licht komt er aan het uiteinde uit.'),
- ('lichtbreking', 'Speervissen', 'speervissen', 'Een speervisser.'),
+ ('lichtbreking', 'Speervissen', 'speervissen', 'Een pop met de uitrusting van een speervisser.'),
  ('lichtbreking', 'Diamant schittert', 'diamant', 'Geslepen diamanten.'),
  ('lenzen', 'Nieuwe situatie · De oude diaprojector', 'dia', 'Een oude diaprojector.'),
  ('krachtmoment', 'Nieuwe situatie · De torenkraan', 'torenkraan', 'Een torenkraan.'),
  ('krachtmoment', 'Ketting: bouw ze zelf', 'koevoet', 'Een koevoet.'),
  ('krachtmoment', 'Hefbomen in het dagelijks leven', 'notenkraker', 'Een notenkraker.'),
  ('zwaartekracht-wrijving-veer', 'Nieuwe situatie · Twee weegtoestellen op Mars', 'veerunster', 'Een veerunster.'),
- ('zwaartekracht-wrijving-veer', 'Tekenen: een hulppakket aan een parachute', 'airdrop', 'Hulppakketten aan een parachute.'),
- ('krachten-3aso', 'Een pakje aan een parachute', 'airdrop', 'Hulppakketten aan een parachute.'),
+ ('zwaartekracht-wrijving-veer', 'Tekenen: een hulppakket aan een parachute', 'airdrop', 'Een pakket aan parachutes.'),
+ ('krachten-3aso', 'Een pakje aan een parachute', 'airdrop', 'Een pakket aan parachutes.'),
  ('krachten-3aso', 'Nieuwe situatie · Een tapijt kloppen', 'mattenklopper', 'Een mattenklopper.'),
  ('ladingen', 'Toepassingen', 'bliksemafleider', 'Een bliksemafleider op een dak.'),
  ('elektrisch-veld', 'Bliksemafleider of boom?', 'bliksemafleider', 'Een bliksemafleider op een dak.'),
- ('elektrisch-veld', 'Kooi van Faraday', 'faraday', 'Een kooi van Faraday in een wetenschapsmuseum.'),
+ ('elektrisch-veld', 'Kooi van Faraday', 'faraday', 'Mensen in een kooi van Faraday, met rechts een vonk.'),
  ('elektrisch-veld', 'Nieuwe situatie · Het zakje rond een computerchip', 'antistatisch', 'Zo een zakje zit rond computeronderdelen.'),
  ('potentiaal', 'Elektronenkanon', 'beeldbuis', 'De beeldbuis uit een oude televisie.'),
  ('magnetisme', 'Een MRI-scanner', 'mri', 'Een MRI-scanner in een ziekenhuis.'),
  ('lorentzkracht', 'Redeneren: noorderlicht', 'noorderlicht', 'Noorderlicht in Noorwegen.'),
- ('lorentzkracht', 'Wat klopt niet in de verklaring?', 'luidspreker', 'De spoel van een luidspreker.'),
+ ('lorentzkracht', 'Wat klopt niet in de verklaring?', 'luidspreker', 'Een luidspreker. In het midden zie je de conus.'),
  ('radioactiviteit', 'Een kerncentrale', 'doel', 'De kerncentrale van Doel.'),
- ('kernverval', 'Zelfde principe, andere verpakking: halveren', 'geiger', 'Een geigerteller meet straling.'),
+ ('kernverval', 'Zelfde principe, andere verpakking: halveringstijd', 'geiger', 'Een geigerteller meet straling.'),
  ('receptoren-organismen', 'Welke prikkel?', 'vleermuis', 'Een vleermuis op jacht.'),
  ('receptoren-organismen', 'Redeneren: de venusvliegenval', 'venus', 'De val van een venusvliegenval. Je ziet de haartjes.'),
- ('receptoren-organismen', 'Nieuwe situatie · De klimplant', 'ranken', 'De ranken van een erwtenplant.'),
+ ('receptoren-organismen', 'Nieuwe situatie · De klimplant', 'ranken', 'Een erwtenplant. De dunne, gekrulde draadjes zijn de ranken.'),
  ('receptoren-organismen', 'Mens en dier vergeleken', 'groefkop', 'De kop van twee slangen. De rode pijlen tonen de groeven.'),
- ('waterhuishouding-planten', 'Waarom? Wortelhaartjes', 'wortelhaar', 'Een kiemplantje met wortelhaartjes.'),
- ('waterhuishouding-planten', 'Huidmondjes: juist of fout?', 'huidmondje', 'Huidmondjes onder de microscoop.'),
- ('coordinatie', '>>verdwijnt meestal na de bevalling.</li></ul></div>', 'insuline', 'Een insulinepomp.'),
+ ('waterhuishouding-planten', 'Waarom? Wortelhaartjes', 'wortelhaar', 'Worteltjes met wortelhaartjes.'),
+ ('waterhuishouding-planten', 'Huidmondjes: juist of fout?', 'huidmondje', 'Een huidmondje onder een elektronenmicroscoop.'),
+ ('coordinatie', '>>verdwijnt meestal na de bevalling.</li></ul>', 'insuline', 'Een insulinepomp.'),
  ('chemie-energie', 'De handwarmer', 'handwarmer', 'Een handwarmer.'),
  ('chemie-energie', 'Handwarmer of koud kompres?', 'coldpack', 'Een koud kompres uit de EHBO-doos.'),
  ('chemie-scheidingstechnieken', 'Nieuwe situatie · Goud zoeken in de rivier', 'goud', 'Goud zoeken met een platte pan.'),
@@ -61,10 +61,10 @@ F = [
  ('chemnw-4', 'Proef: maak je eigen oplossing', 'maatkolf', 'Een maatkolf heeft één maatstreep.'),
  ('chemnw-4', 'Nieuwe situatie · Tramrails lassen', 'thermiet', 'Rails aan elkaar lassen.'),
  ('chemnw-4', 'Een brand die je niet dooft', 'magnesium', 'Brandend magnesium.'),
- ('m4|maw|4maw', 'Nieuwe situatie · De computer wordt heet|De computer wordt heet', 'koelvin', 'Koelvinnen: dunne metalen plaatjes op een computerchip.'),
+ ('m4|maw|4maw', 'Nieuwe situatie · De computer wordt heet|De computer wordt heet', 'koelvin', 'Koelvinnen van koper, voor een computerchip.'),
  ('.', 'Zuignap in de badkamer', 'zuignap', 'Een zuignap.'),
  ('.', 'De rollator op de tram|Nieuwe situatie · De rollator op de tram', 'rollator', 'Een rollator.'),
- ('.', 'De flipperkast|Nieuwe situatie · De flipperkast', 'flipperkast', 'Een flipperkast. Rechts zit de veer die de bal wegschiet.'),
+ ('.', 'De flipperkast|Nieuwe situatie · De flipperkast', 'flipperkast', 'Een flipperkast.'),
 ]
 def maat(p):
     b = p.read_bytes(); i = 2
@@ -75,9 +75,9 @@ def maat(p):
 def html(k, cap):
     w, h = maat(R/f'img/foto/{k}.jpg'); m = M[k]; bron = ', '.join(x for x in (m['aut'], m['lic']) if x)
     return (f'<!--foto:{k}--><figure class="figuur foto"><img src="img/foto/{k}.jpg" width="{w}" height="{h}" alt="{cap}" loading="lazy" style="display:block;margin:10px auto 0;width:auto;height:auto;max-width:min(100%,340px);max-height:260px;border-radius:8px">'
-            f'<figcaption>{cap} <span style="font-size:.85em">Foto: <a href="{m["bron"]}" target="_blank" rel="noopener" style="color:inherit">{bron}, Wikimedia Commons</a></span></figcaption></figure><!--/foto-->')
+            f'<figcaption>{cap} <span style="font-size:.85em">{m.get("soort", "Foto")}: <a href="{m["bron"]}" target="_blank" rel="noopener" style="color:inherit">{bron}, Wikimedia Commons</a></span></figcaption></figure><!--/foto-->')
 def zet(naam, s):
-    s = re.sub(r'<!--foto:[\w-]+-->.*?<!--/foto-->', '', s, flags=re.S); n = 0; mis = []
+    s = re.sub(r'<!--/?foto[^>]*-->|<figure class="figuur foto">.*?</figure>', '', s, flags=re.S); n = 0; mis = []
     for pag, titel, k, cap in F:
         if not re.search(pag, naam) or not (R/f'img/foto/{k}.jpg').exists(): continue
         if titel.startswith('>>'):
@@ -92,6 +92,7 @@ def zet(naam, s):
             a = s.find('<div class="tekst">', m.start()); b = min(x for x in (s.find('<div class="onder"', a), s.find('<div class="redenering"', a)) if x > 0)
             c = [x for x in (s.find(t, a, b) for t in ('<ol class="deelvragen"', '<ol', '<p class="papier"', '<figure', '<table', '<svg')) if x > 0]
             i = min(c) if c else s.rfind('</div>', a, b)
+        v = re.search(r'<!--foto:[\w-]+-->$', s[:i]); i = v.start() if v else i      # tweede foto: niet in de eerste
         s = s[:i] + html(k, cap) + s[i:]; n += 1
     return s, n, mis
 def paginas(L):

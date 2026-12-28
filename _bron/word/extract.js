@@ -14,6 +14,8 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
   for (const naam of PAGINAS) {
     await p.goto('file:///home/claude/toolswetenschappen/' + naam + '.html?leerkracht');
     await p.waitForTimeout(900);
+    await p.evaluate(async () => { const L = [...document.images]; L.forEach(i => { i.loading = 'eager'; }); await Promise.all(L.map(i => i.decode().catch(() => {}))); });   // anders verschuift de pagina tijdens het fotograferen
+    await p.waitForTimeout(200);
     await p.evaluate(() => document.querySelectorAll('form.codewoord').forEach(x => x.remove()));   // vakje voor het codewoord: alleen online
     // losse schema's (svg buiten een figuur) worden ook een figuur, anders lekt hun tekst ("+ − R₁ R₂") in Word
     await p.evaluate(() => document.querySelectorAll('section svg').forEach(s => {
@@ -93,6 +95,8 @@ fs.mkdirSync(UIT + '/fig', { recursive: true });
             if (window.MET_EDI) { const a = n.querySelector('p'); if (a) out.push({ t: ' Antwoord: ', b: true, ...fl }, ...runsVan(a, fl)); }
             return; }
           if (n.classList && n.classList.contains('fr')) { const k = n.children; out.push({ frac: { t: trim(runsVan(k[0])), n: trim(runsVan(k[1])) }, ...fl }); return; }
+          // nuclide: massagetal boven, atoomnummer onder (twee gestapelde spans)
+          if (tag === 'SPAN' && /flex-direction:\s*column/.test(n.getAttribute('style') || '') && n.children.length === 2) { out.push({ t: n.children[0].textContent.trim(), ...fl, sup: true }, { t: n.children[1].textContent.trim(), ...fl, sub: true }); return; }
           const f2 = { ...fl };
           if (n.classList && n.classList.contains('route')) { out.push({ br: true }); f2.kl = true; }   // route per lesdoel: klein, op een eigen regel
           if (tag === 'B' || tag === 'STRONG') f2.b = true;
