@@ -97,7 +97,7 @@ m2a = oef_fig('opl_x', 0, 'Een trekkracht tekenen', 'Ilyas trekt een kar met een
 m2b = oef_fig('opl_x', 0, 'Een kracht naar boven', 'Je tilt een emmer water op met 40 N, recht naar boven. Teken die kracht op de emmer (schaal: 1 hokje ≙ 10 N). ' + TEKEN, sc_emmer(False),
     [('Aangrijpingspunt', 'waar je hand het hengsel vastneemt (de stip)'), ('Richting en zin', 'verticaal, naar boven'), ('Lengte', '40 N : 10 N = 4 hokjes')],
     'Een pijl van 4 hokjes vanuit de stip naar boven.', sc_emmer(True))
-m2c = oef('opl_x', 0, 'Twee krachten aflezen', 'Schaal: 1 hokje ≙ 50 N. Geef van F<sub>1</sub> en F<sub>2</sub> de richting, de zin en de grootte.' + figuur(sc_aflezen(), ''),
+m2c = oef('opl_x', 0, 'Twee krachten aflezen', 'Schaal: 1 hokje ≙ 50 N. Geef van de krachten F<sub>1</sub> en F<sub>2</sub> de richting, de zin en de grootte.' + figuur(sc_aflezen(), ''),
     [('F<sub>1</sub>', 'horizontaal, naar rechts, 6 hokjes · 50 N = 300 N'), ('F<sub>2</sub>', 'verticaal, naar boven, 3 hokjes · 50 N = 150 N')],
     'F<sub>1</sub> = 300 N naar rechts · F<sub>2</sub> = 150 N naar boven')
 m2d = oef('opl_x', 0, 'Zelf een schaal kiezen', 'Je wil een kracht van 600 N tekenen. De pijl moet 3 tot 6 hokjes lang zijn. a) Kies een schaal. b) Hoeveel hokjes wordt de pijl? c) Waarom is 1 hokje ≙ 10 N geen goede keuze?',
@@ -114,10 +114,10 @@ m3a = oef_fig('opl_x', 0, 'Snelheidsvectoren van een auto', 'Een auto vertrekt a
 m3b = oef_fig('opl_x', 0, 'Drie krachten op een bootje', 'Twee kinderen trekken een bootje met een touw naar rechts: F<sub>1</sub> = 30 N en F<sub>2</sub> = 20 N. De wind duwt naar links: F<sub>3</sub> = 10 N (schaal: 1 hokje ≙ 5 N). Bereken de resulterende kracht en teken F<sub>r</sub> boven het bootje. Wat gebeurt er met het bootje?', sc_boot(False),
     [('Naar rechts', '30 N + 20 N = 50 N'), ('Resultaat', 'F<sub>r</sub> = 50 N − 10 N = 40 N, naar rechts'), ('Tekening', '40 N : 5 N = 8 hokjes naar rechts'), ('Beweging', 'F<sub>r</sub> wijst naar rechts: het bootje vertrekt of gaat sneller naar rechts')],
     'F<sub>r</sub> = 40 N naar rechts.', sc_boot(True))
-m3c = oef_fig('opl_x', 0, 'Even groot, tegengesteld', 'Twee kinderen trekken met even grote krachten aan een kar: F<sub>1</sub> = 40 N naar rechts, F<sub>2</sub> = 40 N naar links (1 hokje ≙ 5 N). a) Hoe groot is de resulterende kracht? b) De kar stond stil. Wat gebeurt er? c) De kar reed al naar rechts. Wat gebeurt er nu?', sc_twee(8, 8, False),
+m3c = oef_fig('opl_x', 0, 'Even groot, tegengesteld', 'Twee kinderen trekken met even grote krachten aan een kar: 40 N naar rechts en 40 N naar links (1 hokje ≙ 5 N). a) Hoe groot is de resulterende kracht? b) De kar stond stil. Wat gebeurt er? c) De kar reed al naar rechts. Wat gebeurt er nu?', sc_twee(8, 8, False),
     [('a', 'F<sub>r</sub> = 40 N − 40 N = 0 N: je tekent geen pijl'), ('b', 'de kar blijft stilstaan'), ('c', 'de kar rijdt even snel rechtdoor verder (ERB): traagheid')],
     'F<sub>r</sub> = 0 N: de bewegingstoestand verandert niet.', sc_twee(8, 8, False))
-m3d = oef_fig('opl_x', 0, 'Een pakje aan een parachute', 'Een pakje hangt aan een parachute. Het zakt met een constante snelheid. De zwaartekracht op het pakje is 20 N (1 hokje ≙ 5 N). a) Hoe groot is de resulterende kracht? b) Hoe groot is dan de kracht van de touwen op het pakje (F<sub>t</sub>)? c) Teken F<sub>z</sub> en F<sub>t</sub> op het pakje.', sc_para(False),
+m3d = oef_fig('opl_x', 0, 'Een pakje aan een parachute', 'Een pakje hangt aan een parachute. Het zakt met een constante snelheid. De zwaartekracht op het pakje is 20 N (1 hokje ≙ 5 N). a) Hoe groot is de resulterende kracht? b) Hoe groot is dan de kracht van de touwen op het pakje? c) Teken F<sub>z</sub> en F<sub>t</sub> op het pakje.', sc_para(False),
     [('a', 'constante snelheid in een rechte lijn: F<sub>r</sub> = 0 N (traagheidswet)'), ('b', 'F<sub>t</sub> = F<sub>z</sub> = 20 N, naar boven'), ('c', 'F<sub>z</sub>: 4 hokjes vanuit het midden naar beneden · F<sub>t</sub>: 4 hokjes vanuit de bovenkant naar boven')],
     'Constante snelheid: de krachten heffen elkaar op.', sc_para(True))
 m3e = oef('opl_x', 0, 'Wat gebeurt er met de beweging?', 'Vul aan met: sneller, trager, een bocht of niets verandert.<ol class="deelvragen" type="a"><li>Een bal rolt naar rechts. F<sub>r</sub> wijst naar links.</li><li>Een step rijdt rechtdoor. F<sub>r</sub> = 0 N.</li><li>Een raket stijgt op. F<sub>r</sub> wijst naar boven.</li><li>Een fietser rijdt naar het noorden. F<sub>r</sub> wijst naar het oosten.</li><li>Een slee glijdt van een helling. F<sub>r</sub> wijst mee naar beneden langs de helling.</li></ol>',
@@ -127,11 +127,11 @@ m3f = oef('opl_x', 0, 'Klopt de redenering?', 'Yasmina zegt: "Een ijshockeypuck 
     'Voor een constante snelheid is geen kracht nodig.')
 
 # ---------- hoofdstuk 4 ----------
-m4a = oef_fig('opl_x', 0, 'Een bloempot op de vensterbank', 'Een bloempot van 1,2 kg staat op een vensterbank (g ≈ 10 N/kg). Bereken de zwaartekracht en teken F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 3 N). ' + TEKEN, sc_pot(False),
+m4a = oef_fig('opl_x', 0, 'Een bloempot op de vensterbank', 'Een bloempot van 1,2 kg staat op een vensterbank (zwaarteveldsterkte: 10 N/kg). Bereken de zwaartekracht en teken F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 3 N). ' + TEKEN, sc_pot(False),
     [('Grootte', 'F<sub>z</sub> = 1,2 kg · 10 N/kg = 12 N = F<sub>N</sub> = F<sub>G</sub> → 12 : 3 = 4 hokjes'), ('F<sub>z</sub>', 'op de pot, vanuit het midden, naar beneden'),
      ('F<sub>N</sub>', 'op de pot, vanuit het contactvlak, naar boven'), ('F<sub>G</sub>', 'op de vensterbank, vanuit het contactvlak, naar beneden')],
     'Drie pijlen van 4 hokjes, dicht bij elkaar.', sc_pot(True))
-m4b = oef_fig('opl_x', 0, 'Een tas aan een haak', 'Een boodschappentas van 4,0 kg hangt aan een haak (g ≈ 10 N/kg). Teken F<sub>z</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 10 N). Op welk voorwerp werkt elke kracht?', sc_tas(False),
+m4b = oef_fig('opl_x', 0, 'Een tas aan een haak', 'Een boodschappentas van 4,0 kg hangt aan een haak (zwaarteveldsterkte: 10 N/kg). Teken F<sub>z</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 10 N). Op welk voorwerp werkt elke kracht?', sc_tas(False),
     [('Grootte', 'F<sub>z</sub> = F<sub>G</sub> = 4,0 kg · 10 N/kg = 40 N → 4 hokjes'), ('F<sub>z</sub>', 'werkt op de tas, vanuit het midden, naar beneden'), ('F<sub>G</sub>', 'werkt op de haak, vanuit het ophangpunt, naar beneden')],
     'F<sub>z</sub> op de tas, F<sub>G</sub> op de haak.', sc_tas(True))
 m4c = oef('opl_x', 0, 'Op andere planeten', 'Een robot heeft een massa van 60 kg. Bereken de zwaartekracht op de robot op aarde (9,81 N/kg), op Mars (3,71 N/kg) en op Jupiter (24,8 N/kg). Waar is de massa het grootst?',
@@ -152,7 +152,7 @@ m3g = oef('opl_x', 0, 'Traagheid in vier stappen', 'Leg uit in vier stappen: vó
     'Traagheid is geen kracht: je wil gewoon je snelheid behouden.')
 
 f_vbew_oef = _ns['f_vbew_oef']
-m3h = oef_fig('opl_x', 0, 'Tekenen: de snelheid even later', 'Elk blok beweegt al. De snelheid v (paars) en de resulterende kracht F<sub>r</sub> (zwart) zijn getekend. Teken de snelheid v even later in het stippelblok: langer, even lang of korter? Schrijf erbij: sneller, trager of even snel.', f_vbew_oef(False),
+m3h = oef_fig('opl_x', 0, 'Tekenen: de snelheid even later', 'Elk blok beweegt al. De snelheid (paars) en de resulterende kracht F<sub>r</sub> (zwart) zijn getekend. Teken de snelheid even later in het stippelblok: langer, even lang of korter? Schrijf erbij: sneller, trager of even snel.', f_vbew_oef(False),
   [('a', 'F<sub>r</sub> wijst mee met v → v langer (bv. 6 hokjes naar rechts) → sneller'), ('b', 'F<sub>r</sub> wijst tegen v in → v korter (bv. 2 hokjes), nog altijd naar rechts → trager'), ('c', 'F<sub>r</sub> = 0 N → v even lang: 3 hokjes naar links → even snel')],
   'Vergelijk de zin van F<sub>r</sub> met de zin van v.', f_vbew_oef(True))
 m3i = oef('opl_x', 0, 'Het beweegt al: wat nu?', 'Wordt de snelheidsvector langer, korter of blijft hij even lang? Gaat het voorwerp sneller, trager of even snel?<ol class="deelvragen" type="a"><li>Een bus rijdt 50 km/h. De resulterende kracht is 0 N.</li><li>Een schaatser glijdt naar rechts. De resulterende kracht wijst naar links.</li><li>Een kar rolt naar links. De resulterende kracht wijst naar links.</li><li>Een bal rolt naar rechts. De resulterende kracht wijst naar links.</li><li>Amir zegt over d): "De resulterende kracht wijst naar links, dus de bal rolt nu naar links." Klopt dat? Leg uit.</li></ol>',

@@ -288,7 +288,7 @@ C['krachten'] = dict(delen=[
      ('Horizontaal', 'die component trekt de koffer vooruit.'),
      ('Verticaal', 'die component tilt de koffer een beetje op, en helpt niet vooruit.')]),
    [('Waarom moet je bij ontbinden de richtingen van de componenten kennen?', 'Een kracht kan je op veel manieren ontbinden. Pas als je weet in welke richtingen, is er één oplossing.'),
-    ('Wat is het verband tussen F en zijn componenten in de tekening?', 'F is de diagonaal van het parallellogram dat de componenten vormen.')],
+    ('Wat is het verband tussen de kracht en haar componenten in de tekening?', 'F is de diagonaal van het parallellogram dat de componenten vormen.')],
    ([('Hoe stel je twee krachten samen?', 'met het parallellogram')],
     [('Is een component groter dan F?', 'nee, kleiner (of gelijk)', 'ja'), ('Welke lijn is F in het parallellogram?', 'de diagonaal')],
     [('Ontbinden is het omgekeerde van …', 'samenstellen')]),

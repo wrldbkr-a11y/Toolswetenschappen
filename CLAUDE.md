@@ -26,7 +26,11 @@ Ze gelden voor elk vak, elke richting en elk jaar. Technische bouwstappen: zie `
 ## 2. Doelpubliek en taal
 - Alles in het Nederlands. Meertalige leerlingen in Brussel, vaak zwak in het Nederlands.
 - Korte zinnen, gewone woorden. Voorbeelden uit hun leefwereld (Brussel, school, sport, keuken).
-- In een vraag staat de volledige naam van een grootheid, geen symbool ("Bereken de veerconstante", niet "Bereken k"). In uitleg, formules en oplossingen mogen symbolen.
+- **LET OP! In elke vraag staat het correcte vakwoord, nooit een symbool!** Dat geldt voor alle vakken (fysica, chemie, biologie), alle richtingen en alles wat de leerling moet beantwoorden: oefeningen, uitdagingen, Test jezelf, Weet je nog, denkvragen, wisbordvragen, tools, toetsen, proefwerken en remediëring! Schrijf "Bereken het verschil in elektronegatieve waarde" (niet "Bereken ΔEN"), "Bereken de veerconstante" (niet "Bereken k"), "natrium (atoomnummer 11)" (niet "Z = 11"), "een lens met een brandpuntsafstand van 4,0 cm" (niet "f = 4,0 cm"), "zwaarteveldsterkte: 10 N/kg" (niet "g ≈ 10 N/kg").
+  - Het vakwoord is precies het woord uit De basis van dat hoofdstuk (bv. magnetische inductie, statische wrijvingscoëfficiënt, molaire concentratie). Staat het daar nog niet, voeg het toe.
+  - Wel toegelaten: eenheden, chemische formules en symbolen van elementen, de naam van een grafiek (x(t)-grafiek), namen van punten (punt P, F en 2F bij een lens) en een label uit de tekening, altijd mét het vakwoord ervoor (weerstand R₂, lading Q₁, kracht F₁).
+  - In uitleg, formules, kettingen en oplossingen mogen symbolen.
+  - Controle na elke wijziging: `_bron/kijk/vakwoorden_check.py`.
 - Correct Nederlands is cruciaal ("Hoeveel elektronen zijn dat", niet "is dat"). Let op verwarrende woorden voor taalzwakke leerlingen.
 - Vaste woorden: grenshoek (niet kritische hoek), middenstof (niet medium), lesonderwerp ≠ lesdoel ("Ik kan …") ≠ leerplandoel (LPD-code).
 - Een begrippenlijst achteraan elk hoofdstuk (Begrip | Betekenis), zonder sterren of niveaus: soms moet je de functie kennen en niet de definitie. Begrippen begrijpen en gebruiken, niet van buiten leren. In Word staan onder de lijst enkele schrijflijnen: de leerling legt een moeilijk begrip uit in eigen woorden, met een voorbeeld (online verborgen).

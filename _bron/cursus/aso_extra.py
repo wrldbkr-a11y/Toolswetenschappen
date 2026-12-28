@@ -49,7 +49,7 @@ h4b = voor_tool(h4b,
         ('Invullen', 'm = 194 N / 1,62 N/kg = 120 kg'), ('Controle', 'een volwassene met een zwaar pak: 120 kg is aannemelijk')]))
 
 h4c = voor_tool(h4c,
-    vb('Drie krachten tekenen', 'Een boek van 1,0 kg ligt op een tafel (g ≈ 10 N/kg). Teken F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 2,5 N).',
+    vb('Drie krachten tekenen', 'Een boek van 1,0 kg ligt op een tafel (zwaarteveldsterkte: 10 N/kg). Teken F<sub>z</sub>, F<sub>N</sub> en F<sub>G</sub> (schaal: 1 hokje ≙ 2,5 N).',
        [('Grootte', 'F<sub>z</sub> = 1,0 kg · 10 N/kg = 10 N; F<sub>N</sub> = F<sub>G</sub> = 10 N → 10 : 2,5 = 4 hokjes'),
         ('F<sub>z</sub>', 'op het boek, vanuit het zwaartepunt, naar beneden'), ('F<sub>N</sub>', 'op het boek, vanuit het contactvlak, naar boven'),
         ('F<sub>G</sub>', 'op de tafel, vanuit het contactvlak, naar beneden')], figuur(sc_boek(True), 'De drie pijlen staan dicht bij elkaar, elk in het juiste aangrijpingspunt.'))
@@ -67,7 +67,7 @@ n3 = oef('opl_x', 0, 'Wat doet de resulterende kracht?', 'Wat gebeurt er met de 
     [('a', 'sneller'), ('b', 'trager'), ('c', 'de richting verandert: een bocht'), ('d', 'blijft even snel rechtdoor glijden (ERB)')], 'Mee: sneller · tegen: trager · loodrecht: bocht · nul: niets verandert.')
 n3b = oef_fig('opl_x', 0, 'Twee krachten op een kar', 'Twee kinderen trekken aan een kar: F<sub>1</sub> = 30 N naar rechts en F<sub>2</sub> = 50 N naar links (schaal: 1 hokje ≙ 5 N). Teken F<sub>r</sub> boven de kar. Wat gebeurt er als de kar stilstond?', sc_twee(6, 10, False),
     [('Grootte', 'F<sub>r</sub> = 50 N − 30 N = 20 N'), ('Zin', 'naar links, de zin van de grootste kracht'), ('Tekening', '20 N : 5 N = 4 hokjes naar links')], 'F<sub>r</sub> = 20 N naar links: de kar vertrekt naar links.', sc_twee(6, 10, True))
-g1 = oef('opl_x', 0, 'Gemengd · Een appel aan een veer', 'Een appel van 200 g hangt stil aan een veer met k = 40 N/m (g ≈ 10 N/kg). a) Bereken de zwaartekracht. b) Hoe groot is de veerkracht? c) Bereken de uitrekking in cm.',
+g1 = oef('opl_x', 0, 'Gemengd · Een appel aan een veer', 'Een appel van 200 g hangt stil aan een veer met k = 40 N/m (zwaarteveldsterkte: 10 N/kg). a) Bereken de zwaartekracht. b) Hoe groot is de veerkracht? c) Bereken de uitrekking in cm.',
     [('a', 'F<sub>z</sub> = 0,200 kg · 10 N/kg = 2,0 N'), ('b', 'de appel hangt stil: F<sub>v</sub> = F<sub>z</sub> = 2,0 N'), ('c', 'Δl = 2,0 N / 40 N/m = 0,050 m = 5,0 cm')], 'Δl = 5,0 cm')
 g2 = oef('opl_x', 0, 'Gemengd · Een rugzak op de maan', 'Een rugzak heeft een massa van 7500 g. a) Zet om naar kg. b) Bereken de zwaartekracht op de maan (g = 1,62 N/kg). c) Is de massa op de maan kleiner, gelijk of groter?',
     [('a', '7500 g = 7,500 kg'), ('b', 'F<sub>z</sub> = 7,500 kg · 1,62 N/kg = 12,2 N'), ('c', 'gelijk: massa hangt niet af van de plaats')], 'F<sub>z</sub> = 12,2 N; m blijft 7,500 kg')

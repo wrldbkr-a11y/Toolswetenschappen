@@ -94,7 +94,7 @@ WJN = {
                 ('Wanneer ontstaat er een inductiespanning?', 'Als de magnetische flux verandert.'),
                 ('Wat is het verschil tussen een motor en een generator?', 'Een motor zet elektrische energie om in beweging, een generator beweging in elektrische energie.')],
  'kernverval': [('Wat zit er in een atoomkern?', 'Protonen en neutronen.'),
-                ('Wat stelt het atoomnummer Z voor?', 'Het aantal protonen.'),
+                ('Wat stelt het atoomnummer voor?', 'Het aantal protonen.'),
                 ('Waarom zendt een atoom licht uit?', 'Een elektron valt naar een lager energieniveau en geeft een foton af.')],
  'radioactiviteit': [('Wat gebeurt er bij α-verval?', 'De kern verliest 2 protonen en 2 neutronen: A daalt met 4, Z met 2.'),
                      ('Wat is de halveringstijd?', 'De tijd waarin de helft van de instabiele kernen vervalt.'),
@@ -171,13 +171,13 @@ GEM = {
    [('a', 'de bal is ondoorschijnend: hij houdt het licht van de lamp tegen'), ('b', 'het beeld ligt even ver achter de spiegel: 1,5 m')], 'Schaduw: licht wordt tegengehouden. Spiegel: beeld even ver achter de spiegel.'),
   ('Breking of weerkaatsing?', 'Zeg telkens of het om breking, weerkaatsing of totale weerkaatsing gaat. a) Je ziet jezelf in een etalage. b) Een rietje lijkt geknikt in een glas water. c) Licht blijft in een glasvezel. d) Een vergrootglas maakt letters groter.',
    [('a', 'weerkaatsing'), ('b', 'breking'), ('c', 'totale weerkaatsing'), ('d', 'breking in een bolle lens')], 'Let op het woord: weerkaatsen = terugkaatsen, breken = van richting veranderen bij een overgang.'),
-  ('Lens en oog', 'Een voorwerp staat 12 cm voor een bolle lens met f = 4,0 cm. a) Ligt het voorwerp voorbij 2F? b) Geef de kenmerken van het beeld. c) Waar ligt het beeld: tussen F\' en 2F\', in 2F\' of voorbij 2F\'?',
+  ('Lens en oog', 'Een voorwerp staat 12 cm voor een bolle lens met een brandpuntsafstand van 4,0 cm. a) Ligt het voorwerp voorbij 2F? b) Geef de kenmerken van het beeld. c) Waar ligt het beeld: tussen F\' en 2F\', in 2F\' of voorbij 2F\'?',
    [('a', '2F ligt op 8,0 cm: 12 cm is verder, dus voorbij 2F'), ('b', 'omgekeerd, verkleind, reëel'), ('c', "tussen F' en 2F'")], "Voorwerp voorbij 2F: beeld tussen F' en 2F', omgekeerd, verkleind, reëel.")],
  # thema krachten (3NW) → op de pagina krachtmoment
  'krachtmoment': [
   ('Een kist op een helling', 'Een kist van 12 kg staat stil op een plank. a) Bereken de zwaartekracht. b) Welke kracht houdt de kist tegen? Is ze statisch of dynamisch? c) Waar teken je het gewicht van de kist?',
    [('a', 'F<sub>z</sub> = m · g = 12 kg · 9,81 N/kg = 117,7 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 117,7 N ≈ 1,2 · 10² N'), ('b', 'de statische wrijvingskracht: de kist beweegt niet'), ('c', 'op de plank, in het contactvlak: het gewicht werkt op de steun')], 'F<sub>z</sub> = 1,2 · 10² N; statische wrijving; gewicht op de plank.'),
-  ('Veer en traagheid', 'Een blokje van 0,20 kg hangt stil aan een veer met k = 40 N/m. a) Bereken de uitrekking. b) Je trekt de veer plots opzij. Waarom blijft het blokje even achter?',
+  ('Veer en traagheid', 'Een blokje van 0,20 kg hangt stil aan een veer met een veerconstante van 40 N/m. a) Bereken de uitrekking. b) Je trekt de veer plots opzij. Waarom blijft het blokje even achter?',
    [('a', 'F<sub>v</sub> = F<sub>z</sub> = 0,20 kg · 9,81 N/kg = 1,96 N → Δl = F<sub>v</sub> / k = 1,96 N / 40 N/m = 0,049 m'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,049 m'), ('b', 'traagheid: het blokje wil zijn bewegingstoestand (rust) behouden')], 'Δl = 0,049 m = 4,9 cm.'),
   ('Moment en wrijving', 'Je duwt met 60 N op een deur, 0,80 m van de scharnieren, loodrecht op de deur. a) Bereken het krachtmoment. b) Je duwt even hard, maar dichter bij de scharnieren. Wat gebeurt er met het moment?',
    [('a', 'M = F · r = 60 N · 0,80 m = 48 N · m'), ('b', 'de krachtarm wordt kleiner: het moment wordt kleiner')], 'M = 48 N · m; dichter bij het scharnier = kleiner moment.')],
@@ -223,7 +223,7 @@ GEM = {
    [('a', 'F = 8,99 · 10⁹ N·m²/C² · 3,0 · 10⁻⁹ C · 3,0 · 10⁻⁹ C / (0,10 m)² = 8,091 · 10⁻⁶ N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 8,1 · 10⁻⁶ N'), ('b', 'aantrekken: tegengestelde ladingen'), ('c', 'vlak bij de ladingen: daar liggen de veldlijnen het dichtst')], 'F = 8,1 · 10⁻⁶ N, aantrekkend.')],
  # schakelingen (5Wet) gemengd met elektrostatica
  'schakelingen': [
-  ('Schakeling en energie', 'Een bron van 12 V voedt R₁ = 4,0 Ω in serie met twee weerstanden van 8,0 Ω parallel. a) Bereken de substitutieweerstand. b) Bereken de totale stroomsterkte. c) Hoeveel lading gaat er in 10 s door de bron?',
+  ('Schakeling en energie', 'Een bron van 12 V staat op een weerstand van 4,0 Ω in serie met twee parallelle weerstanden van 8,0 Ω. a) Bereken de substitutieweerstand. b) Bereken de totale stroomsterkte. c) Hoeveel lading gaat er in 10 s door de bron?',
    [('a', 'parallel: 8,0 Ω / 2 = 4,0 Ω; R<sub>s</sub> = 4,0 Ω + 4,0 Ω = 8,0 Ω'), ('b', 'I = U / R<sub>s</sub> = 12 V / 8,0 Ω = 1,5 A'), ('c', 'Q = I · Δt = 1,5 A · 10 s = 15 C')], 'R<sub>s</sub> = 8,0 Ω; I = 1,5 A; Q = 15 C.')],
  # thema elektromagnetisme (5Wet) → inductie
  'inductie': [
@@ -233,7 +233,7 @@ GEM = {
    [('a', 'lorentzkracht: elektrische energie wordt beweging'), ('b', 'inductie: beweging wordt elektrische energie'), ('c', 'inductie: wervelstromen remmen de magneet af (Lenz)')], 'Motor: stroom → beweging. Generator: beweging → stroom.')],
  # thema kernfysica (5Wet) → radioactiviteit
  'radioactiviteit': [
-  ('Verval en halveringstijd', 'Een bron bevat 8,0 · 10⁶ kernen jood-131 (T<sub>½</sub> = 8 dagen). a) Hoeveel kernen zijn er na 24 dagen nog? b) Jood-131 is een β⁻-straler. Wat gebeurt er met Z en A?',
+  ('Verval en halveringstijd', 'Een bron bevat 8,0 · 10⁶ kernen jood-131 (halveringstijd: 8 dagen). a) Hoeveel kernen zijn er na 24 dagen nog? b) Jood-131 is een β⁻-straler. Wat gebeurt er met het atoomnummer en het massagetal?',
    [('a', '24 dagen = 3 halveringstijden: 8,0 · 10⁶ · ⅛ = 1,0 · 10⁶ kernen'), ('b', 'Z stijgt met 1, A blijft gelijk')], '1,0 · 10⁶ kernen; β⁻: Z + 1.'),
   ('Energie en dosis', 'Een weefsel van 0,50 kg neemt 1,0 · 10⁻³ J op van γ-straling (w<sub>R</sub> = 1). a) Bereken de geabsorbeerde dosis. b) Bereken de equivalente dosis.',
    [('a', 'D = E / m = 1,0 · 10⁻³ J / 0,50 kg = 2,0 · 10⁻³ Gy = 2,0 mGy'), ('b', 'H = w<sub>R</sub> · D = 1 · 2,0 mGy = 2,0 mSv')], 'D = 2,0 mGy; H = 2,0 mSv.')],

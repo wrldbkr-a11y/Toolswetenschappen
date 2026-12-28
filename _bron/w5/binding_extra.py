@@ -19,7 +19,7 @@ VB = ('<!--vb-fe56--><p><b>Uitgewerkt voorbeeld · Bindingsenergie per nucleon v
       'Krijg je de massa van het <b>atoom</b>, trek dan eerst de elektronen af. Vergeet je dat, dan is je massadefect te klein.</div><!--/vb-fe56-->')
 
 OEF = ('<div class="oef" data-vrij="opl_8" id="oef-binding-u">\n  <div class="titel"><span class="nr">8</span>Rekenen: bindingsenergie per nucleon</div>\n'
-       '  <div class="tekst">Gebruik m<sub>p</sub> = 1,007276 u, m<sub>n</sub> = 1,008665 u, m<sub>e</sub> = 0,000549 u en 1 u · c² = 931,4938 MeV. '
+       '  <div class="tekst">Gebruik: massa van een proton 1,007276 u, van een neutron 1,008665 u en van een elektron 0,000549 u. Een massa van 1 u komt overeen met een rustenergie van 931,4938 MeV. '
        'De tabel geeft de atoommassa van uranium-235 (235,043930 u) en van helium-4 (4,002602 u).'
        '<ol class="deelvragen" type="a"><li>Bereken voor elke kern het aantal protonen en neutronen.</li><li>Bereken de massa van elke kern.</li>'
        '<li>Bereken het massadefect.</li><li>Bereken de bindingsenergie in MeV.</li><li>Bereken de bindingsenergie per nucleon.</li>'

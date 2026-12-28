@@ -47,7 +47,7 @@ EXTRA = {
    'Veldsterkte constant, potentiaal en potentiële energie lineair: dat is het kenmerk van een homogeen veld.')],
  'cursus-elektrisch-veld': [
   ('veldgrafiek', 'De grafiek van de veldsterkte',
-   'Een puntlading <i>Q</i> = +4,0 nC staat in lucht (<i>k</i> = 9,0 · 10<sup>9</sup> N·m²/C²).' + deelvragen(
+   'Een puntlading van +4,0 nC staat in lucht (constante van Coulomb: 9,0 · 10<sup>9</sup> N·m²/C²).' + deelvragen(
      'Bereken de elektrische veldsterkte op 2,0 cm en op 4,0 cm van de lading.',
      'Hoeveel keer kleiner is de veldsterkte op dubbele afstand? Waarom?',
      'Schets de grafiek van de veldsterkte in functie van de afstand. Je hoeft geen punten uit te zetten: de vorm is genoeg.',
@@ -90,7 +90,7 @@ EXTRA = {
    'Spanning zegt hoeveel energie één coulomb lading krijgt (of afgeeft): 1 V = 1 J/C.')],
  'cursus-gaswetten': [
   ('molair', 'Molair volume en een echt gas',
-   'Normomstandigheden: 0 °C en 1013 hPa. Gebruik <i>R</i> = 8,31 J/(mol·K).' + deelvragen(
+   'Normomstandigheden: 0 °C en 1013 hPa. Gebruik voor de gasconstante 8,31 J/(mol·K).' + deelvragen(
      'Bereken het volume van 1,00 mol ideaal gas bij normomstandigheden. Geef je antwoord in liter.',
      'Hoeveel mol gas zit er in een ballon van 5,0 L bij normomstandigheden?',
      'Waterdamp gedraagt zich bij 100 °C en lage druk bijna als een ideaal gas, maar niet meer als je hem sterk samendrukt. Waarom niet?'),

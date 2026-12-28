@@ -129,7 +129,7 @@ OEF = KOP + oef('E1', 'Extra: krachten samenstellen',
                 'Teken telkens de resulterende kracht met de parallellogrammethode. Bepaal de grootte met de schaal (1 cm ≙ 10 N).',
                 E1, 's', 'Alle krachten vanuit hetzelfde aangrijpingspunt. De resulterende kracht is de diagonaal van het parallellogram.') + \
       oef('E2', 'Extra: een kracht ontbinden',
-          'Ontbind de kracht F volgens de stippellijnen. Bepaal de grootte van de twee componenten met de schaal (1 cm ≙ 10 N).',
+          'Ontbind de kracht volgens de stippellijnen. Bepaal de grootte van de twee componenten met de schaal (1 cm ≙ 10 N).',
           E2, 'o', 'Teken door de top van F lijnen evenwijdig met de stippellijnen. De componenten beginnen in het aangrijpingspunt.')
 
 f = R / 'cursus-krachten-beweging.html'; s = f.read_text(encoding='utf-8')

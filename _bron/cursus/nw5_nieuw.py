@@ -193,17 +193,17 @@ T['ladingen'] = [
     ('b', 'Aangetrokken: de + kant zonder partner ligt dichter bij de staaf dan de 2 weggeduwde elektronen. De aantrekking is groter dan de afstoting.')],
    'Influentie: de elektronen verschuiven naar de verre kant; de bol wordt aangetrokken.', f_influentie(True))]
 T['coulomb'] = [
- oef_fig('opl_x', 0, 'Tekenen: twee ladingen', 'Q₁ = +2,0 μC en Q₂ = +4,0 μC liggen 30 cm uit elkaar.<ol class="deelvragen" type="a"><li>Bereken de coulombkracht.</li><li>Teken de kracht op elke lading. Schaal: 1 hokje ≙ 0,20 N.</li></ol>', lijnQ(False),
+ oef_fig('opl_x', 0, 'Tekenen: twee ladingen', 'Lading Q₁ (+2,0 μC) en lading Q₂ (+4,0 μC) liggen 30 cm uit elkaar.<ol class="deelvragen" type="a"><li>Bereken de coulombkracht.</li><li>Teken de kracht op elke lading. Schaal: 1 hokje ≙ 0,20 N.</li></ol>', lijnQ(False),
    [('a', 'F = k · |Q₁| · |Q₂| / r² = 8,99 · 10⁹ N·m²/C² · 2,0 · 10⁻⁶ C · 4,0 · 10⁻⁶ C / (0,30 m)² = 0,7991 N'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 0,7991 N ≈ 0,80 N'), ('b', 'gelijke ladingen stoten af: op Q₁ 4 hokjes naar links, op Q₂ 4 hokjes naar rechts, elk vanuit de lading')],
    'Twee even lange pijlen van 4 hokjes, weg van elkaar.', lijnQ(True)),
- oef_fig('opl_x', 0, 'Tekenen: de resulterende kracht', 'Op Q₃ werken twee coulombkrachten (getekend). Schaal: 1 hokje ≙ 0,10 N.<ol class="deelvragen" type="a"><li>Lees de grootte van beide krachten af.</li><li>Teken de resulterende kracht met de parallellogrammethode.</li><li>Bereken de grootte van de resulterende kracht.</li></ol>', driehoekQ(False),
+ oef_fig('opl_x', 0, 'Tekenen: de resulterende kracht', 'Op lading Q₃ werken twee coulombkrachten (getekend). Schaal: 1 hokje ≙ 0,10 N.<ol class="deelvragen" type="a"><li>Lees de grootte van beide krachten af.</li><li>Teken de resulterende kracht met de parallellogrammethode.</li><li>Bereken de grootte van de resulterende kracht.</li></ol>', driehoekQ(False),
    [('a', 'F₁₃ = 4 hokjes = 0,40 N · F₂₃ = 3 hokjes = 0,30 N'), ('b', 'Vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit Q₃ is F<sub>r</sub>.'), ('c', 'F<sub>r</sub> = √(0,40² + 0,30²) = 0,50 N (5 hokjes)')],
    'F<sub>r</sub> = 0,50 N, schuin naar linksboven.', driehoekQ(True))]
 T['veld'] = [
  oef_fig('opl_x', 0, 'Lezen: een veldlijnenbeeld', 'Het veldlijnenbeeld hoort bij twee ladingen A en B.<ol class="deelvragen" type="a"><li>Welk teken heeft A? En B? Hoe zie je dat?</li><li>Welke lading is het grootst? Hoe zie je dat?</li><li>Is het veld sterker in P of in S? Leg uit.</li></ol>', f_lijnenbeeld(False),
    [('a', 'de veldlijnen vertrekken uit A: A is positief · ze komen aan in B: B is negatief'), ('b', 'uit A vertrekken 16 lijnen, in B komen er maar 8 aan: A is twee keer zo groot'), ('c', 'in P liggen de veldlijnen dichter bij elkaar dan in S: het veld is sterker in P')],
    'A is positief en het grootst; het veld is het sterkst waar de lijnen het dichtst liggen.', f_lijnenbeeld(True)),
- oef('opl_x', 0, 'Een onbekende lading', 'Q₁ = +3,0 nC en een onbekende lading Q₂ liggen 9,0 cm van elkaar. Punt P ligt tussen beide, op 3,0 cm van Q₁. Het resulterende veld in P is 1,5 · 10⁴ N/C en wijst naar Q₁.<ol class="deelvragen" type="a"><li>Noteer de gegevens in de figuur en maak een vectoranalyse in P. Leid af welk teken Q₂ heeft.</li><li>Bereken de grootte van Q₂.</li></ol>', [
+ oef('opl_x', 0, 'Een onbekende lading', 'Lading Q₁ (+3,0 nC) en een onbekende lading Q₂ liggen 9,0 cm van elkaar. Punt P ligt tussen beide, op 3,0 cm van lading Q₁. Het resulterende veld in punt P is 1,5 · 10⁴ N/C en wijst naar lading Q₁.<ol class="deelvragen" type="a"><li>Noteer de gegevens in de figuur en maak een vectoranalyse in punt P. Leid af welk teken de onbekende lading heeft.</li><li>Bereken de grootte van de onbekende lading.</li></ol>', [
    ('a · E₁', 'E₁ wijst weg van Q₁, dus naar Q₂. Het resulterende veld wijst naar Q₁: tegengesteld aan E₁.'),
    ('a · besluit', 'E₂ moet naar Q₁ wijzen en groter zijn dan E₁. Een veld dat weg van Q₂ wijst, hoort bij een positieve lading: Q₂ is positief.'),
    ('b · E₁', 'E₁ = k · |Q₁| / r₁² = 8,99 · 10⁹ N·m²/C² · 3,0 · 10⁻⁹ C / (0,030 m)² = 2,997 · 10⁴ N/C'),
@@ -211,7 +211,7 @@ T['veld'] = [
    ('b · Q₂', '|Q₂| = E₂ · r₂² / k = 4,497 · 10⁴ N/C · (0,060 m)² / 8,99 · 10⁹ N·m²/C² = 1,80 · 10⁻⁸ C'),
    ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,80 · 10⁻⁸ C ≈ 1,8 · 10⁻⁸ C')],
    'Q₂ = +18 nC: het resulterende veld wijst van Q₂ weg, dus E₂ is groter dan E₁.'),
- oef('opl_x', 0, 'Waar is het veld nul?', 'Werk met de ladder: zone, verhouding of gelijkstellen, wortel, oplossen, controle.<ol class="deelvragen" type="a"><li>Q₁ = +2,0 nC ligt in x = 0 en Q₂ = +8,0 nC in x = 15 cm. Waar tussen de ladingen is het elektrisch veld nul?</li><li>Q₁ = −4,0 nC ligt in x = 0 en Q₂ = +1,0 nC in x = 10 cm. Waar op de x-as is het elektrisch veld nul?</li></ol>',
+ oef('opl_x', 0, 'Waar is het veld nul?', 'Werk met de ladder: zone, verhouding of gelijkstellen, wortel, oplossen, controle.<ol class="deelvragen" type="a"><li>Lading Q₁ (+2,0 nC) ligt op 0 cm en lading Q₂ (+8,0 nC) op 15 cm. Waar tussen de ladingen is het elektrisch veld nul?</li><li>Lading Q₁ (−4,0 nC) ligt op 0 cm en lading Q₂ (+1,0 nC) op 10 cm. Waar op de x-as is het elektrisch veld nul?</li></ol>',
    [('a · zone', 'gelijke tekens: tussen de ladingen, dichter bij de kleinste lading Q₁.'), ('a · oplossen', 'k · 2,0 / x² = k · 8,0 / (0,15 − x)²; wortel: 1/x = 2/(0,15 − x), dus 0,15 − x = 2x en x = 0,050 m.'),
     ('b · zone', 'tegengestelde tekens: buiten de ladingen, aan de kant van de kleinste lading Q₂, dus rechts van x = 10 cm.'), ('b · oplossen', 'k · 4,0 / x² = k · 1,0 / (x − 0,10)²; wortel: 2/x = 1/(x − 0,10), dus 2x − 0,20 = x en x = 0,20 m.'),
     ('Controle', 'a: 5 cm van Q₁ en 10 cm van Q₂ (verhouding 1 : 2, want 8,0 / 2,0 = 4 = 2²). b: 20 cm van Q₁ en 10 cm van Q₂ (verhouding 2 : 1, want 4,0 / 1,0 = 4).')],
@@ -223,7 +223,7 @@ T['veld'] = [
    [('a', 'P₁: E = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,10 m)² = 3,6 · 10³ N/C · P₂: E = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,15 m)² = 1,6 · 10³ N/C'),
     ('b', 'P₁: 9 hokjes naar rechts · P₂: 4 hokjes naar beneden. Beide weg van de positieve lading, vanuit het punt.')],
    'Het veld wijst weg van de positieve lading en wordt snel kleiner met de afstand.', f_radiaal(True)),
- oef_fig('opl_x', 0, 'Tekenen: het veld van twee ladingen', 'In P zijn de velden van Q₁ en Q₂ al getekend. Schaal: 1 hokje ≙ 3,0 · 10² N/C.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte van Q₁ en van Q₂ in P. Klopt de lengte van de pijlen?</li><li>Teken het resulterende veld in P.</li><li>Bereken de grootte van het resulterende veld.</li></ol>', f_twee_E(False),
+ oef_fig('opl_x', 0, 'Tekenen: het veld van twee ladingen', 'In punt P zijn de velden van lading Q₁ en lading Q₂ al getekend. Schaal: 1 hokje ≙ 3,0 · 10² N/C.<ol class="deelvragen" type="a"><li>Bereken de veldsterkte van lading Q₁ en van lading Q₂ in punt P. Klopt de lengte van de pijlen?</li><li>Teken het resulterende veld in P.</li><li>Bereken de grootte van het resulterende veld.</li></ol>', f_twee_E(False),
    [('a · Q₁', 'E₁ = 8,99 · 10⁹ N·m²/C² · 12 · 10⁻⁹ C / (0,30 m)² = 1,2 · 10³ N/C: 4 hokjes, weg van Q₁'), ('a · Q₂', 'E₂ = 8,99 · 10⁹ N·m²/C² · 4,0 · 10⁻⁹ C / (0,20 m)² = 9,0 · 10² N/C: 3 hokjes, naar Q₂ toe'),
     ('b', 'vul het parallellogram aan met twee stippellijnen; de diagonaal vanuit P is E<sub>r</sub>'), ('c', 'de velden staan loodrecht op elkaar: E<sub>r</sub> = √((1,2 · 10³ N/C)² + (9,0 · 10² N/C)²) = 1500 N/C (5 hokjes)'), ('Afronden', 'het gegeven met de minste beduidende cijfers heeft er 2: 1,5 · 10³ N/C')],
    'E<sub>r</sub> = 1,5 · 10³ N/C, schuin naar rechtsonder.', f_twee_E(True))]
@@ -259,10 +259,10 @@ for i, (bron, k, hfst, bestand, eyebrow, titel, intro) in enumerate(PAG):
 ns = laad('schakel_cursus.py', '\nmaak(')
 bestand, eyebrow, titel, intro, doelen, voork, delen, oefs, samenv, toolref = ns['_maak']
 schema, S_, P_, R_ = ns['schema'], ns['S'], ns['P'], ns['R']
-T5 = [oef_opl('Tekenen: een schakelschema', 'Teken het schakelschema: een bron van 12 V, eerst een paralleldeel van R₁ en R₂, daarna R₃ in serie. Duid aan waar je een ampèremeter zet om alleen de stroom door R₂ te meten, en waar een voltmeter de spanning over R₃ meet.',
+T5 = [oef_opl('Tekenen: een schakelschema', 'Teken het schakelschema: een bron van 12 V, eerst de weerstanden R₁ en R₂ parallel, daarna weerstand R₃ in serie. Duid aan waar je een ampèremeter zet om alleen de stroomsterkte door weerstand R₂ te meten, en waar een voltmeter de spanning over weerstand R₃ meet.',
               [('Schema', 'na de bron twee takken naast elkaar met R₁ en R₂; die komen weer samen; daarna R₃, terug naar de bron.'), ('Ampèremeter', 'in serie in de tak van R₂: alleen daar loopt de stroom door R₂.'),
                ('Voltmeter', 'parallel over R₃: de twee aansluitingen links en rechts van R₃.')], 'Ampèremeter in serie, voltmeter parallel.', schema(S_(P_(R_('R1'), R_('R2')), R_('R3')), '12 V')),
-      oef_opl('Tekenen: twee takken met elk twee weerstanden', 'Teken het schakelschema van (R₁ + R₂) // (R₃ + R₄) op 6,0 V. Neem R₁ = R₂ = 10 Ω en R₃ = R₄ = 5,0 Ω, en bereken de substitutieweerstand en de totale stroom.',
+      oef_opl('Tekenen: twee takken met elk twee weerstanden', 'Een bron van 6,0 V heeft twee takken. In de eerste tak staan de weerstanden R₁ en R₂ in serie (elk 10 Ω), in de tweede tak de weerstanden R₃ en R₄ in serie (elk 5,0 Ω). Teken het schakelschema en bereken de substitutieweerstand en de totale stroomsterkte.',
               [('Schema', 'twee takken parallel; in de eerste tak R₁ en R₂ na elkaar, in de tweede R₃ en R₄ na elkaar.'), ('Takken', 'R<sub>12</sub> = 20 Ω · R<sub>34</sub> = 10 Ω'),
                ('R<sub>s</sub>', '20 · 10 / 30 = 6,7 Ω'), ('I', '6,0 / 6,7 = 0,90 A')], 'R<sub>s</sub> = 6,7 Ω en I = 0,90 A.', schema(P_(S_(R_('R1', '10 Ω'), R_('R2', '10 Ω')), S_(R_('R3', '5 Ω'), R_('R4', '5 Ω'))), '6 V'))]
 oefs = oefintro('') + hernummer(oefs + ''.join(T5)) + tool(*toolref)

@@ -107,7 +107,7 @@ TWEE2 = [(0, 0, 10, 1.0, R, 'A'), (0, 0, 4, 2.0, B, 'B')]   # oefening: anders d
 
 DRAAIBOEK = edi([
  ('Start', '<ol>'
-   + wisbord('200 g hangt aan een touw. F<sub>z</sub>? (g ≈ 10 N/kg)', '2,0 N', '2000 N')
+   + wisbord('200 g hangt aan een touw. F<sub>z</sub>? (zwaarteveldsterkte: 10 N/kg)', '2,0 N', '2000 N')
    + wisbord('8,0 cm in meter?', '0,080 m', '0,8 m') + '</ol>'),
  ('Tijdens de uitleg', '<ol>'
    + wisbord('Veer P: k = 200 N/m, veer Q: k = 25 N/m. Welke is het stijfst?', 'P')
@@ -122,7 +122,7 @@ DRAAIBOEK = edi([
 
 h5 = (DRAAIBOEK
  + '<p>Hang je een massa aan een veer, dan rekt de veer uit. De veer trekt terug omhoog: dat is de <b>veerkracht F<sub>v</sub></b>. Hangt de massa stil, dan is F<sub>v</sub> even groot als F<sub>z</sub>.</p>'
- + '<p>Amina hing telkens meer massa aan dezelfde veer en mat de uitrekking Δl (g ≈ 10 N/kg):</p>' + tab_meet
+ + '<p>Amina hing telkens meer massa aan dezelfde veer en mat de uitrekking Δl (zwaarteveldsterkte: 10 N/kg):</p>' + tab_meet
  + figuur(grafiek([(2, .5), (4, 1), (6, 1.5), (8, 2)], [(0, 0, 10, 2.5, B, '')]), 'De punten liggen op een rechte door de oorsprong: dubbel zoveel kracht geeft dubbel zoveel uitrekking.')
  + '<p>F<sub>v</sub> / Δl is bij elke meting hetzelfde getal. Dat vaste getal is de <b>veerconstante k</b> van die veer.</p>'
  + KEN

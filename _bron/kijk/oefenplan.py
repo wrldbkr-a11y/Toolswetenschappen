@@ -169,13 +169,14 @@ BRON['5LaWi'] = {k: v for k, v in BRON['5Wet'].items() if k != 'T4 H1'}
 BRON['5LaWi']['T4 H2'] = [('atoommodel',), ('kernverval',)]
 def verdeel_lawi(lijst, kaart, nodig=()):
     """5LaWi: 1 lesuur per week. Klas: de eerste KLAS_LAWI kernoefeningen. Thuis: hoogstens THUIS_MAX, eerst wat een lesdoel nodig heeft,
-    dan de ketting-oefening, dan wat 5Wet thuis maakt. Toets/examen zoals 5Wet. De rest is extra."""
+    dan de ketting-oefening, de tweede kernoefening en wat 5Wet thuis maakt. Toets/examen zoals 5Wet. De rest is extra."""
     tmp = {}; verdeel(lijst, tmp, 0)
     volg = [nr for nr, _ in lijst]
     kern = [n for n in volg if tmp.get(n) == 'kern' and not n.startswith('K')]
-    klas = kern[:KLAS_LAWI]
+    n1 = [n for n in volg if n[0] == 'N' and int(n[1:]) % 2][:1]              # de nieuwe situatie N1 altijd samen in de klas
+    klas = kern[:KLAS_LAWI - len(n1)] + n1
     pool = [n for n in volg if tmp.get(n) in ('kern', 'klas', 'thuis', 'extra') and n not in klas]
-    orde = [n for n in pool if n in nodig] + [n for n in pool if n[0] in 'KN'] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
+    orde = [n for n in pool if n in nodig] + [n for n in pool if n[0] == 'K'] + [n for n in kern[:KLAS_LAWI] if n in pool] + [n for n in pool if tmp.get(n) == 'thuis'] + pool
     thuis = list(dict.fromkeys(orde))[:THUIS_MAX]
     toets = [n for n in volg if tmp.get(n) in ('toets', 'basis')]; mk = [n for n in volg if tmp.get(n) == 'basis']
     extra = [n for n in pool if n not in thuis]

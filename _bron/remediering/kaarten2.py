@@ -35,7 +35,7 @@ K += [
   ('elektriciteit.html#e8', 'Elektriciteit · schakelingen'), [1, 3, 4, 5], ('elektriciteit.html#oef', 'Oefenen in de tool')),
  # ---------------- Fysica 5de jaar
  ('magnetisme', 'Fysica 5de jaar', 'Magnetisme', 'cursus-magnetisme.html', 'schema',
-  'Teken het veld rond een staafmagneet en rond een spoel met stroom. Duid N en Z aan en de zin van de veldlijnen. Schrijf erbij hoe je met je rechterhand de noordpool van de spoel vindt.',
+  'Teken het veld rond een staafmagneet en rond een spoel met stroom. Duid de noordpool en de zuidpool aan en de zin van de veldlijnen. Schrijf erbij hoe je met je rechterhand de noordpool van de spoel vindt.',
   ('elektromagnetisme.html#m2', 'Elektromagnetisme · veldlijnen'), [1, 3, 5, 6], ('elektromagnetisme.html#oef', 'Oefenen in de tool')),
  ('lorentzkracht', 'Fysica 5de jaar', 'Lorentzkracht', 'cursus-lorentzkracht.html', 'redenering',
   'Leg uit hoe een elektromotor draait. Gebruik de woorden magnetisch veld, stroom, lorentzkracht en rechterhandregel. Leg ook uit wat er verandert als je de stroom omkeert.',
@@ -47,7 +47,7 @@ K += [
   'Schrijf met je cursus dicht: de deeltjes in de kern, wat A en Z betekenen, en hoe een atoom licht uitzendt. Kijk na en verbeter in het groen.',
   ('kernfysica.html#a1', 'Kernfysica · het atoom'), [3, 4, 6, 7], ('kernfysica.html#oef', 'Oefenen in de tool')),
  ('kernverval', 'Fysica 5de jaar', 'Kernverval', 'cursus-kernverval.html', 'schema',
-  'Maak een tabel van α-, β⁻- en γ-verval: wat komt eruit, wat gebeurt er met A en Z, hoe diep dringt het door. Schrijf bij elke soort één vervalvergelijking.',
+  'Maak een tabel van α-, β⁻- en γ-verval: wat komt eruit, wat gebeurt er met het massagetal en het atoomnummer, hoe diep dringt het door. Schrijf bij elke soort één vervalvergelijking.',
   ('kernfysica.html#v1', 'Kernfysica · verval'), [2, 3, 4, 1], ('kernfysica.html#oef', 'Oefenen in de tool')),
  ('radioactiviteit', 'Fysica 5de jaar', 'Toepassingen van radioactiviteit', 'cursus-radioactiviteit.html', 'redenering',
   'Leg het verschil uit tussen bestraling en besmetting, met een voorbeeld van elk. Leg daarna uit hoe je met koolstof-14 de ouderdom van een bot bepaalt.',
@@ -157,7 +157,7 @@ V.update({
  ('mc', 'In welke eenheid druk je de equivalente dosis uit?', ['gray (Gy)', 'sievert (Sv)', 'becquerel (Bq)', 'joule (J)'], 1, 'De equivalente dosis houdt rekening met de soort straling: in sievert.')],
 'krachten-3aso': [
  (2, 'Teken in gedachten een kracht van 80 N met de schaal 1 cm ≙ 20 N. Hoe lang is de pijl?', '80 N : 20 N = 4 → 4 cm.'),
- (3, 'Een fles van 1,5 kg staat op een tafel. Geef de drie krachten: wie oefent ze uit, op wat, en hoe groot (g ≈ 10 N/kg)?', 'F_z: door de aarde op de fles, 15 N. F_N: door de tafel op de fles, 15 N omhoog. F_G: door de fles op de tafel, 15 N omlaag.'),
+ (3, 'Een fles van 1,5 kg staat op een tafel. Geef de drie krachten: wie oefent ze uit, op wat, en hoe groot (zwaarteveldsterkte: 10 N/kg)?', 'F_z: door de aarde op de fles, 15 N. F_N: door de tafel op de fles, 15 N omhoog. F_G: door de fles op de tafel, 15 N omlaag.'),
  ('mc', 'Je knijpt in een stressbal. Welk effect heeft de kracht?', ['statisch', 'dynamisch', 'allebei', 'geen'], 0, 'De vorm verandert: statisch effect.')],
 'traagheid-3aso': [
  (2, 'Waarom draag je een gordel in de auto? Gebruik het woord traagheid.', 'Remt de auto, dan wil je lichaam door traagheid even snel verder. De gordel houdt je tegen.'),

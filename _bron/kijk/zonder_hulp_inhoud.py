@@ -72,7 +72,7 @@ _zwaarteveld = (ol('Wat is het verschil tussen het zwaarteveld en de zwaartekrac
                   'b. Ja. De maan heeft ook een zwaarteveld. De zwaartekracht is er wel kleiner, omdat de zwaarteveldsterkte er kleiner is.'))
 ZH['krachten-3aso.html'] = [
     ('4.1', *_zwaarteveld),
-    ('4.2', ol('Een rugzak heeft een massa van 6,0 kg. Bereken de zwaartekracht op de rugzak op aarde (g = 9,81 N/kg).',
+    ('4.2', ol('Een rugzak heeft een massa van 6,0 kg. Bereken de zwaartekracht op de rugzak op aarde (zwaarteveldsterkte: 9,81 N/kg).',
                'Noem de vier kenmerken van die zwaartekracht als vector.',
                'Op de maan is de zwaartekracht op een astronaut 130 N, g = 1,62 N/kg. Bereken de massa van de astronaut.',
                'Hoe verandert de zwaartekracht als de massa twee keer zo groot wordt?'),
@@ -150,7 +150,7 @@ ZH['krachten.html'] = [
                'Noem de vier kenmerken van de zwaartekracht op een appel.'),
      _zwaarteveld[1] + p('c. Aangrijpingspunt: het zwaartepunt van de appel. Richting: verticaal. Zin: naar beneden (naar het middelpunt van de aarde). Grootte: m · g.')),
     ('3.2', ol('Wat zegt de zwaarteveldsterkte op aarde (9,81 N/kg)?',
-               'Bereken de zwaartekracht op een astronaut van 60 kg op Mars (g = 3,7 N/kg).',
+               'Bereken de zwaartekracht op een astronaut van 60 kg op Mars (zwaarteveldsterkte: 3,7 N/kg).',
                'Op een planeet is de zwaartekracht op een steen van 2,0 kg 50 N. Bereken de zwaarteveldsterkte.',
                'Schets de grafiek van de zwaartekracht in functie van de massa. Welk verband zie je?'),
      p('a. Op aarde ondervindt elke kilogram een zwaartekracht van 9,81 N.',
@@ -291,7 +291,7 @@ ZH['druk.html'] = [
      p('a. Luchtdruk: een barometer. Gasdruk in een band: een manometer.',
        'b. Fietsband: overdruk (de druk is groter dan de luchtdruk). Rietje: onderdruk.',
        'c. 1013 hPa = 1,013 · 10⁵ Pa.')),
-    ('3.1', ol('Bereken de hydrostatische druk op 5,0 m diepte in een zwembad (ρ = 1,00 · 10³ kg/m³).',
+    ('3.1', ol('Bereken de hydrostatische druk op 5,0 m diepte in een zwembad (massadichtheid: 1,00 · 10³ kg/m³).',
                'Van welke factoren hangt de hydrostatische druk af? Hangt ze af van de vorm van het bad?',
                'Op welke diepte is de hydrostatische druk in water 1,0 · 10⁵ Pa?'),
      p('a. p<sub>h</sub> = ρ · g · h = 1,00 · 10³ kg/m³ · 9,81 N/kg · 5,0 m = 4,9 · 10⁴ Pa.',
@@ -309,7 +309,7 @@ ZH['druk.html'] = [
      p('a. V = 0,50 dm³ = 5,0 · 10⁻⁴ m³. F<sub>A</sub> = ρ<sub>vl</sub> · g · V = 1,00 · 10³ kg/m³ · 9,81 N/kg · 5,0 · 10⁻⁴ m³ = 4,9 N.',
        'b. Aangrijpingspunt: het zwaartepunt van het ondergedompelde deel. Richting: verticaal. Zin: naar boven. Grootte: het gewicht van de verplaatste vloeistof (4,9 N).',
        'c. F<sub>z</sub> &gt; F<sub>A</sub>: zinken. F<sub>z</sub> = F<sub>A</sub>: zweven. F<sub>z</sub> &lt; F<sub>A</sub>: stijgen tot het voorwerp drijft.')),
-    ('4.2', ol('Een heliumballon heeft een volume van 0,010 m³. Bereken de archimedeskracht in lucht (ρ = 1,29 kg/m³).',
+    ('4.2', ol('Een heliumballon heeft een volume van 0,010 m³. Bereken de archimedeskracht in lucht (massadichtheid: 1,29 kg/m³).',
                'Wanneer stijgt de ballon op?'),
      p('a. F<sub>A</sub> = ρ<sub>lucht</sub> · g · V = 1,29 kg/m³ · 9,81 N/kg · 0,010 m³ = 0,13 N.',
        'b. Als de archimedeskracht groter is dan de zwaartekracht op de ballon (met het helium).')),
@@ -390,7 +390,7 @@ ZH['energie-vermogen.html'] = [
        'b. Δt = 180 s. E = P · Δt = 2000 W · 180 s = 3,6 · 10⁵ J.',
        f'c. Δt = {fr("E","P")} = {fr("1,0 · 10⁵ J","2000 W")} = 50 s.')),
     ('3.1', ol('Wat zegt de wet van behoud van energie?',
-               'Een bal van 0,50 kg valt van 5,0 m hoogte. Bereken de snelheid net voor hij de grond raakt (geen luchtweerstand). Start vanuit E<sub>begin</sub> = E<sub>eind</sub>.'),
+               'Een bal van 0,50 kg valt van 5,0 m hoogte. Bereken de snelheid net voor hij de grond raakt (geen luchtweerstand). Start vanuit de wet van behoud van energie.'),
      p('a. In een geïsoleerd systeem blijft de totale energie gelijk: energie wordt alleen omgezet.',
        f'b. E<sub>begin</sub> = E<sub>eind</sub> → m · g · h = {fr("m · v²","2")} → v = √(2 · g · h) = √(2 · 9,81 N/kg · 5,0 m) = 9,9 m/s.')),
     ('3.2', ol('Een lamp zet 100 J elektrische energie om in 20 J licht. Bereken het rendement en de energiedissipatie.',
@@ -418,7 +418,7 @@ ZH['warmte-gassen.html'] = [
     ('1.4', ol('Je mengt 0,20 kg water van 80 °C met 0,30 kg water van 20 °C. Bereken de eindtemperatuur (geen verlies).'),
      p('Q<sub>af</sub> = Q<sub>op</sub> → c · 0,20 kg · (80 °C − T) = c · 0,30 kg · (T − 20 °C) → 16 − 0,20 · T = 0,30 · T − 6 → T = 44 °C.')),
     ('5.2', ol('Wat is het verschil tussen merkbare en latente warmte? Teken de grafiek van de temperatuur in functie van de tijd als ijs smelt en het water daarna opwarmt.',
-               'Bereken de warmte om 0,10 kg ijs van 0 °C te smelten (L<sub>s</sub> = 334 kJ/kg).',
+               'Bereken de warmte om 0,10 kg ijs van 0 °C te smelten (specifieke smeltwarmte: 334 kJ/kg).',
                'Noem de zes faseovergangen.'),
      p('a. Merkbare warmte doet de temperatuur stijgen. Latente warmte zorgt voor een faseovergang bij constante temperatuur (horizontaal stuk in de grafiek bij 0 °C, daarna stijgt de lijn).',
        'b. Q = m · L<sub>s</sub> = 0,10 kg · 334 · 10³ J/kg = 3,3 · 10⁴ J.',
@@ -459,7 +459,7 @@ ZH['elektrisch-veld.html'] = [
 
 # ---------------- potentiaal 5Wet ----------------
 ZH['potentiaal.html'] = [
-    ('4.1', ol('Vergelijk E<sub>pot,g</sub> = m · g · h met E<sub>pot,E</sub> = Q · E · d. Welke grootheden komen overeen?',
+    ('4.1', ol('Vergelijk de formule van de gravitationele potentiële energie met die van de elektrische potentiële energie. Welke grootheden komen overeen?',
                'Een lading van +2,0 μC zit 4,0 cm van de negatieve plaat in een homogeen veld van 5,0 · 10³ N/C. Bereken de potentiële elektrische energie.'),
      p('a. m ↔ Q, g ↔ E, h ↔ d. De nulreferentie is de grond ↔ de negatieve plaat.',
        'b. E<sub>pot,E</sub> = Q · E · d = 2,0 · 10⁻⁶ C · 5,0 · 10³ N/C · 0,040 m = 4,0 · 10⁻⁴ J.')),
@@ -470,7 +470,7 @@ ZH['potentiaal.html'] = [
      p('a. De potentiële energie per lading (de energie van een lading van +1 C in dat punt).',
        'b. V = E · d = 5,0 · 10³ N/C · 0,040 m = 2,0 · 10² V.')),
     ('4.3', ol('Wat is spanning (potentiaalverschil)?',
-               'Een elektron versnelt door een spanning van 100 V. Hoeveel kinetische energie wint het, in eV en in J?'),
+               'Een elektron versnelt door een spanning van 100 V. Hoeveel kinetische energie wint het, in elektronvolt en in joule?'),
      p('a. Het verschil in potentiaal tussen twee punten: U = ΔV.',
        'b. 100 eV = 100 · 1,60 · 10⁻¹⁹ J = 1,60 · 10⁻¹⁷ J.')),
 ]
@@ -511,7 +511,7 @@ ZH['elektromagnetisme.html'] = [
 
 # ---------------- kernfysica 5Wet ----------------
 ZH['kernfysica.html'] = [
-    ('1.1', ol('Hoeveel protonen, neutronen en nucleonen heeft U-238 (Z = 92)?',
+    ('1.1', ol('Hoeveel protonen, neutronen en nucleonen heeft U-238 (atoomnummer 92)?',
                'Zet 5,0 MeV om naar joule (1 eV = 1,60 · 10⁻¹⁹ J).'),
      p('a. 92 protonen, 238 − 92 = 146 neutronen, 238 nucleonen.',
        'b. 5,0 · 10⁶ · 1,60 · 10⁻¹⁹ J = 8,0 · 10⁻¹³ J.')),
@@ -530,7 +530,7 @@ ZH['kernfysica.html'] = [
     ('2.3', ol('Wat is α-straling, β-straling en γ-straling? Welke lading heeft elk?'),
      p('α: heliumkernen (+2). β⁻: elektronen (−1), β⁺: positronen (+1). γ: elektromagnetische straling (geen lading).')),
     ('2.4', ol('U-238 vervalt achtereenvolgens door α, β⁻ en β⁻. Schrijf de vervalreeks.'),
-     p('U-238 (Z = 92) → α → Th-234 (Z = 90) → β⁻ → Pa-234 (Z = 91) → β⁻ → U-234 (Z = 92).')),
+     p('U-238 (atoomnummer 92) → α → Th-234 (Z = 90) → β⁻ → Pa-234 (Z = 91) → β⁻ → U-234 (Z = 92).')),
     ('2.5', ol('Je hebt 80 g jood-131 (halveringstijd 8 dagen). Hoeveel blijft er na 24 dagen? Schets de grafiek.'),
      p('24 dagen = 3 halveringstijden: 80 g → 40 g → 20 g → 10 g. Een dalende curve die elke 8 dagen halveert.')),
     ('2.6', ol('Rangschik α, β en γ van meest naar minst ioniserend en van meest naar minst doordringend. Waarom is ioniserende straling gevaarlijk?'),
@@ -571,7 +571,7 @@ ZH['chemie-atoommodellen.html'] = [('', ol('Zet de atoommodellen in de juiste vo
                                     p('a. Dalton (een massief bolletje), Thomson (positieve bol met elektronen erin, het rozijnenbrood), Rutherford (een kleine positieve kern, veel lege ruimte), Bohr (elektronen op vaste schillen).',
                                       'b. Het model verandert als nieuwe experimenten iets tonen wat het oude model niet kan verklaren.'))]
 ZH['chemie-atoombouw.html'] = [('', ol('Uit welke deeltjes bestaat een atoom? Waar zitten ze?',
-                                       'Teken het schillenmodel van natrium (Z = 11, A = 23) en noteer de elektronenconfiguratie.',
+                                       'Teken het schillenmodel van natrium (atoomnummer 11, massagetal 23) en noteer de elektronenconfiguratie.',
                                        'Wat zijn valentie-elektronen? Hoeveel heeft natrium er?'),
                                 p('a. Protonen en neutronen in de kern, elektronen in de elektronenmantel.',
                                   'b. Kern: 11 p en 12 n. K-schil 2, L-schil 8, M-schil 1. Notatie 2/8/1.',

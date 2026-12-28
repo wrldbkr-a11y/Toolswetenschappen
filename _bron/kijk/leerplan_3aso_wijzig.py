@@ -469,7 +469,7 @@ NIEUW_OEF = {
         'Elke stap gebruikt een ander verschil in stofeigenschap.', lijnen=8))],
  'cursus-chemie-atoombouw': [
     ('N1', '4', oef('N1', 'Elektron-stipmodel',
-        'Teken het elektron-stipmodel van koolstof (Z = 6), magnesium (Z = 12), fosfor (Z = 15) en argon (Z = 18). '
+        'Teken het elektron-stipmodel van koolstof (atoomnummer 6), magnesium (atoomnummer 12), fosfor (atoomnummer 15) en argon (atoomnummer 18). '
         'Schrijf eerst de elektronenconfiguratie.',
         [('C', '2/4 → 4 stippen: boven, rechts, onder, links'), ('Mg', '2/8/2 → 2 stippen: boven, rechts'),
          ('P', '2/8/5 → 5 stippen: een paar boven, één rechts, onder en links'), ('Ar', '2/8/8 → 8 stippen: vier paren')],

@@ -75,7 +75,7 @@ d1 = f'''{kader('Wet van Ohm', '<p>Bij een ohmse weerstand (bij constante temper
 <p>Voorbeeld: over een weerstand van 100 Ω staat 6 V. Dan is I = 6 V / 100 Ω = 0,06 A = 60 mA. Verdubbel je de spanning, dan verdubbelt de stroom.</p>
 <p>In een U(I)-grafiek is een ohmse weerstand een rechte door de oorsprong. Hoe steiler de rechte, hoe groter R.</p>
 {tool(TOOL + '#ohm', 'Experimenteer met de wet van Ohm')}
-{denk('denk_1', 'Een lamp van een fietslicht werkt op 6 V en er loopt 0,30 A door. Hoe groot is haar weerstand? Wat gebeurt er met de stroom als de batterij nog maar 3 V geeft (R blijft gelijk)?', [
+{denk('denk_1', 'Een lamp van een fietslicht werkt op 6 V en er loopt 0,30 A door. Hoe groot is haar weerstand? Wat gebeurt er met de stroom als de batterij nog maar 3 V geeft (de weerstand blijft gelijk)?', [
   ('Weerstand', 'R = U / I = 6 V / 0,30 A = 20 Ω'), ('Halve spanning', 'I = U / R = 3 V / 20 Ω = 0,15 A: de stroom halveert.')], 'R = 20 Ω; bij de halve spanning loopt de halve stroom.')}'''
 
 d2 = f'''{figuur(f_serie, 'Serieschakeling: de weerstanden staan na elkaar.')}
@@ -105,7 +105,7 @@ d3 = f'''<p>In een <b>gemengde schakeling</b> staan sommige weerstanden in serie
   ['5. stromen in de takken', 'I₂ = 6 V / 6 Ω = 1,0 A; I₃ = 6 V / 12 Ω = 0,5 A'],
   ['6. controle', 'I₂ + I₃ = 1,5 A = I ✓ · U₁ + U<sub>23</sub> = 12 V ✓']])}
 {tool(TOOL + '#gemengd', 'Los gemengde schakelingen stap voor stap op in de tool')}
-{denk('denk_3', 'In de schakeling hierboven brandt R₃ door (de tak is onderbroken). Wordt de stroom door R₁ groter of kleiner? Redeneer zonder te rekenen, en controleer daarna.', [
+{denk('denk_3', 'In de schakeling hierboven brandt weerstand R₃ door (de tak is onderbroken). Wordt de stroomsterkte door weerstand R₁ groter of kleiner? Redeneer zonder te rekenen, en controleer daarna.', [
   ('Redeneren', 'Er is één tak minder: het paralleldeel wordt alleen R₂ = 6 Ω, groter dan 4 Ω. R<sub>s</sub> wordt groter, dus de totale stroom kleiner.'),
   ('Controle', 'R<sub>s</sub> = 4 Ω + 6 Ω = 10 Ω; I = 12 V / 10 Ω = 1,2 A, kleiner dan 1,5 A.')], 'De stroom door R₁ wordt kleiner.')}'''
 

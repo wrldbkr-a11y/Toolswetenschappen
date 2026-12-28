@@ -25,7 +25,7 @@ WF = {
     ('Als de afstand 3 keer kleiner wordt, wordt de kracht 3 keer groter.', False, 'Omgekeerd met het kwadraat: 3² = 9 keer groter.')],
    'Meerdere ladingen: elke kracht apart, dan vectorieel optellen.'),
  F('Twee gelijke ballonnen hangen aan een draad. Ballon A heeft een dubbel zo grote lading als ballon B.', 'Yasmine',
-   ['De ballonnen hebben lading met hetzelfde teken, dus ze stoten elkaar af.', 'De coulombkracht hangt af van Q₁ · Q₂ en r².', 'Omdat A meer lading heeft, werkt er op B een grotere kracht dan op A.', 'Daardoor hangt B schuiner dan A.'],
+   ['De ballonnen hebben lading met hetzelfde teken, dus ze stoten elkaar af.', 'De coulombkracht is recht evenredig met het product van de ladingen en omgekeerd evenredig met het kwadraat van de afstand.', 'Omdat A meer lading heeft, werkt er op B een grotere kracht dan op A.', 'Daardoor hangt B schuiner dan A.'],
    2, 'De kracht op A en de kracht op B zijn even groot (actie-reactie): het product Q₁ · Q₂ is voor beide hetzelfde.', 'De kracht op A en op B is even groot.', 'Bij gelijke massa hangen ze dus even schuin.')])],
 
 'elektrisch-veld': [('oefeningen', [

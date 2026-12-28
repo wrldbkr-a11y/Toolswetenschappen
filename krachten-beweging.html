@@ -322,7 +322,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 24px 40px;color:var(--text-di
   </section>
 
   <section class="scene" id="s5" data-nr="3.2" data-title="Overzicht" data-cat="fr">
-    <div class="scene-head"><span class="num">3.2</span><h3>Overzicht: wat doet F<sub>r</sub> met de beweging?</h3></div>
+    <div class="scene-head"><span class="num">3.2</span><h3>Overzicht: wat doet de resulterende kracht met de beweging?</h3></div>
     <p class="scene-sub">Kijk altijd eerst naar de <strong>resulterende kracht</strong>, en vergelijk ze met de richting van de beweging.</p>
     <div class="cards" id="s5-cards"></div>
   </section>
@@ -1091,7 +1091,7 @@ const R='#dc2626', V='#d97706', B='#2563eb', G='#059669';
     const {F1,F2,Fr,beweging}=opg;
     const frTxt = Fr===0?'F<sub>r</sub> = 0 N':`F<sub>r</sub> = ${Math.abs(Fr)} N naar ${Fr>0?'rechts':'links'}`;
     // vraag 1: resulterende kracht
-    const q1=document.createElement('div'); q1.className='vraag'; q1.innerHTML='1. Hoe groot is de resulterende kracht F<sub>r</sub>, en in welke zin?';
+    const q1=document.createElement('div'); q1.className='vraag'; q1.innerHTML='1. Hoe groot is de resulterende kracht, en in welke zin?';
     box.appendChild(q1);
     const juist1 = Fr===0?'0':(Fr>0?'r':'l');
     const fout = new Set([Math.abs(Fr), F1+F2]);

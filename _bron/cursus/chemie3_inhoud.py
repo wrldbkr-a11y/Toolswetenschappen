@@ -254,7 +254,7 @@ C['bouw'] = dict(delen=[
     [('Protonen', 'Z = 11, want het atoomnummer is het aantal protonen.'),
      ('Elektronen', '11, want een neutraal atoom heeft evenveel elektronen als protonen.'),
      ('Neutronen', 'A − Z = 23 − 11 = 12, want het massagetal telt protonen en neutronen samen.')]),
-   [('Waarom bepaalt Z welk element het is?', 'Elk element heeft een eigen aantal protonen. Verandert het aantal protonen, dan is het een ander element.'),
+   [('Waarom bepaalt het atoomnummer welk element het is?', 'Elk element heeft een eigen aantal protonen. Verandert het aantal protonen, dan is het een ander element.'),
     ('Kalium heeft atoomnummer 19 en massagetal 39. Hoeveel protonen, neutronen en elektronen heeft een kaliumatoom?', '19 protonen, 19 elektronen en 39 − 19 = 20 neutronen.')],
    ([('Waar vind je het atoomnummer?', 'in het PSE')],
     [('A = 35, Z = 17: hoeveel neutronen?', '18', '52'), ('Waar staat A in de notatie?', 'links boven', 'links onder')],

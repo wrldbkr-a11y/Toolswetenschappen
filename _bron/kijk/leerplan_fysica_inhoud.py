@@ -371,7 +371,7 @@ NIEUW_OEF = {
     ('13', '12', oef('13', 'Redeneren: waarom hoogspanning?',
         'Een windmolen levert 3,0 MW aan het net. Vergelijk transport op 10 kV en op 150 kV.'
         '<ol class="deelvragen" type="a"><li>Bereken de stroomsterkte in de leiding in beide gevallen.</li>'
-        '<li>Hoeveel keer kleiner is het joule-effect in de leiding bij 150 kV? Leg uit met P = R · I².</li></ol>',
+        '<li>Hoeveel keer kleiner is het joule-effect in de leiding bij 150 kV? Leg uit met de formule van het joule-effect.</li></ol>',
         [('a', 'I = ' + FR('P', 'U') + ': ' + FR('3,0 · 10⁶ W', '10 · 10³ V') + ' = 300 A; ' + FR('3,0 · 10⁶ W', '150 · 10³ V') + ' = 20 A'),
          ('b', 'de stroom is 15 keer kleiner, het joule-effect 15² = 225 keer kleiner')],
         'Hoge spanning, kleine stroom, weinig verlies.', lijnen=4))],

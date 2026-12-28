@@ -242,7 +242,7 @@ P3 = [
 ('zwaartekracht-wrijving-veer krachten-3aso', '55 kg · 9,81 N/kg = <b>540 N</b>', '55 kg · 9,81 N/kg = 539,55 N ≈ <b>5,4 · 10² N</b>'),
 ('zwaartekracht-wrijving-veer', '200 N &lt; 236 N: de kast blijft staan. Hij moet harder duwen dan 236 N.', '200 N &lt; 2,4 · 10² N: de kast blijft staan. Hij moet harder duwen dan 2,4 · 10² N.'),
 ('zwaartekracht-wrijving-veer', '200 N < 236 N: de kast blijft staan. Hij moet harder duwen dan 236 N.', '200 N < 2,4 · 10² N: de kast blijft staan. Hij moet harder duwen dan 2,4 · 10² N.'),
-('zwaartekracht-wrijving-veer', 'Je laptop (2,0 kg) ligt op je knieën.', 'Je laptop (2,0 kg) ligt op je knieën (g ≈ 10 N/kg).'),
+('zwaartekracht-wrijving-veer', 'Je laptop (2,0 kg) ligt op je knieën.', 'Je laptop (2,0 kg) ligt op je knieën (zwaarteveldsterkte: 10 N/kg).'),
 ('zwaartekracht-wrijving-veer krachten-3aso', 'Bij een getal als 1200 weet je het niet.', 'Bij een getal als 1200 weet je het niet. Bij een meting tellen de nullen wel mee tot de kleinste stap van het toestel: 250 g op een keukenweegschaal (stap 1 g) heeft 3 BC.'),
 # T2 ABS, T3 proef
 ('zwaartekracht-wrijving-veer', 'Waarom remt een auto met ABS korter?', 'Waarom kan je met ABS blijven sturen, en waarom is de remweg op asfalt meestal korter?'),

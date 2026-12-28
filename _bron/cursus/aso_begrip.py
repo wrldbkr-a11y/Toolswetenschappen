@@ -115,12 +115,12 @@ u1 = oef('opl_x', 0, 'Uitdaging · Een veer op planeet X', 'Een rover van 900 kg
      ('k van de veer', 'op aarde: F<sub>v</sub> = 0,500 kg · 9,81 N/kg = 4,9 N; k = 4,9 N / 0,040 m = 123 N/m'),
      ('Op X', 'F<sub>v</sub> = 0,500 kg · 3,7 N/kg = 1,8 N; Δl = 1,8 N / 123 N/m = 0,015 m'),
      ('Controle', 'g is op X ongeveer 2,7 keer kleiner, dus Δl ook: 4,0 cm : 2,7 ≈ 1,5 cm. Logisch.')], 'Δl ≈ 1,5 cm')
-u2 = oef('opl_x', 0, 'Uitdaging · Te zware koffer?', 'Op de luchthaven mag een koffer een massa van maximaal 23 kg hebben. Fatima hangt haar koffer aan een bagageweger met een veer (k = 2500 N/m). De veer rekt 9,6 cm uit (g ≈ 10 N/kg). Mag de koffer mee? Zo niet, hoeveel kilogram moet eruit?'
+u2 = oef('opl_x', 0, 'Uitdaging · Te zware koffer?', 'Op de luchthaven mag een koffer een massa van maximaal 23 kg hebben. Fatima hangt haar koffer aan een bagageweger met een veer (k = 2500 N/m). De veer rekt 9,6 cm uit (zwaarteveldsterkte: 10 N/kg). Mag de koffer mee? Zo niet, hoeveel kilogram moet eruit?'
     + aanpak('hoofdstuk 5 en 4. Let op de eenheden.'),
     [('Analyse', 'gevraagd: de massa. Uit Δl en k haal je F<sub>v</sub>; de koffer hangt stil, dus F<sub>v</sub> = F<sub>z</sub>.'),
      ('Veerkracht', 'Δl = 9,6 cm = 0,096 m; F<sub>v</sub> = 2500 N/m · 0,096 m = 240 N'), ('Massa', 'm = F<sub>z</sub> / g = 240 N / 10 N/kg = 24 kg'),
      ('Besluit', '24 kg is meer dan 23 kg')], 'De koffer is 1 kg te zwaar.')
-u3 = oef_fig('opl_x', 0, 'Uitdaging · Duwen op een boek', 'Een boek van 1,0 kg ligt op een tafel. Je duwt met je hand verticaal naar beneden op het boek met 10 N (g ≈ 10 N/kg). Teken alle krachten op het boek (schaal: 1 hokje ≙ 2,5 N). Hoe groot is de normaalkracht nu?'
+u3 = oef_fig('opl_x', 0, 'Uitdaging · Duwen op een boek', 'Een boek van 1,0 kg ligt op een tafel. Je duwt met je hand verticaal naar beneden op het boek met 10 N (zwaarteveldsterkte: 10 N/kg). Teken alle krachten op het boek (schaal: 1 hokje ≙ 2,5 N). Hoe groot is de normaalkracht nu?'
     + aanpak('het boek blijft liggen.'), sc_boekhand(False),
     [('Analyse', 'op het boek werken drie krachten: F<sub>z</sub> (aarde), F<sub>hand</sub> (je hand) en F<sub>N</sub> (tafel).'),
      ('Rust', 'het boek blijft liggen → F<sub>r</sub> = 0: naar boven = naar beneden'), ('Normaalkracht', 'F<sub>N</sub> = F<sub>z</sub> + F<sub>hand</sub> = 10 N + 10 N = 20 N'),
