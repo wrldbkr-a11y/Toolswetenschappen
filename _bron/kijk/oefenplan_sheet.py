@@ -4,14 +4,14 @@ import openpyxl, json, re, sys
 plan=json.load(open('/home/claude/toolswetenschappen/_bron/kijk/oefenplan.json'))
 fn=sys.argv[1]
 wb=openpyxl.load_workbook(fn)
-TABS={'3NW fysica':('3NW','N'),'4NW fysica':('4NW','M'),'5Wet fysica':('5Wet','M'),'3ASO1 natuurwetenschappen':('3ASO1','O'),'5LaWi fysica':('5LaWi','M')}
-col=lambda c,i: chr(ord(c)+i)
+TABS={'3NW fysica':'3NW','4NW fysica':'4NW','5Wet fysica':'5Wet','3ASO1 natuurwetenschappen':'3ASO1','5LaWi fysica':'5LaWi'}
 out={}
 for ws in wb.worksheets:
     if ws.title not in TABS: continue
-    klas,c0=TABS[ws.title]
+    klas=TABS[ws.title]
     h=[r for r in range(1,8) if ws.cell(r,1).value=='Maand'][0]
     hdr=[c.value for c in ws[h]]; ci=hdr.index('Thema / hoofdstuk')+1; si=hdr.index('Soort')+1
+    c0=openpyxl.utils.get_column_letter(hdr.index('In de klas (samen)')+1)  # op de kop, niet op een vaste letter
     last={}
     for r in range(h+1,ws.max_row+1):
         if ws.cell(r,si).value!='Les': continue
