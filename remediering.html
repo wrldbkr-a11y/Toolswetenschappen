@@ -110,7 +110,7 @@ const f = t => e(t).replace(/([A-Za-zρ])_([A-Za-z]+)/g, '$1<sub>$2</sub>');
 const open_ = v => { const id = 'a' + (++vnr); return `<div class="vraag"><span class="dok${v.dok === 3 ? ' d3' : ''}">DOK ${v.dok}</span>${f(v.v)}
   <div><button class="knop licht" data-toon="${id}">Toon het antwoord</button></div><div class="antw" id="${id}" hidden>${f(v.a)}</div></div>`; };
 const mc_ = v => `<div class="vraag" data-j="${v.j}"><span class="dok d3">DOK 3</span>${f(v.v)}
-  <div class="opts">${v.o.map((o, i) => `<button data-i="${i}">${'ABCD'[i]}. ${f(o)}</button>`).join('')}</div><div class="fb" data-u="${f(v.u).replace(/"/g, '&quot;')}" hidden></div></div>`;
+  <div class="opts">${v.o.map((o, i) => `<button data-i="${i}">${'ABCDE'[i]}. ${f(o)}</button>`).join('')}</div><div class="fb" data-u="${f(v.u).replace(/"/g, '&quot;')}" hidden></div></div>`;
 /* per lesdoel: oefeningen en vragen (voor de toets) */
 const vraag_ = v => v.t === 'mc' ? mc_(v) : open_(v);
 const perDoelVoor = k => `<div class="pd">${k.doelen.map((d, i) => { const x = k.pd[i]; const n = x.oef.length + x.vr.length;
