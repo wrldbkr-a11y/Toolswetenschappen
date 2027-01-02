@@ -1,4 +1,4 @@
-"""Gebruik: python3 inleiding_kort.py bron.docx doel.docx, daarna toc_bijwerken.py. Nodig na elke bouw van chemie 3NW/4NW, 3BW en 4BW (eigen bouwcode in de versleutelde bron).
+"""Gebruik: python3 inleiding_kort.py bron.docx doel.docx, daarna toc_bijwerken.py. Nodig na elke bouw van chemie 3NW/4NW, 3BW, 4BW, 3MAW en 4MAW (eigen bouwcode in de versleutelde bron).
 Vervangt in de bestaande Word-cursussen de lange uitleg vooraan door één bladzijde en zet 'Voor en na de toets' achteraan."""
 import sys,zipfile,copy,os
 from lxml import etree
