@@ -112,6 +112,8 @@ Leerlingen krijgen een ingevulde naslag; wisbordvragen per deel (`aso_wisbord.py
 - Een tab rechtstreeks openen: `potentiaal.html#energie`, `#homogeen`, `#analogie`.
 - Knop "Bordweergave": volledig scherm zonder titel en lesdoelen. In het tabblad Homogeen veld staan het veld en de grafieken van E, V en E_p onder elkaar, met dezelfde x-as, en alles past op één scherm.
 
+Balk "Cursus" of "Tool" bovenaan elke pagina: `python3 _bron/kijk/soort.py` (na `terug.py`; idempotent; meldt foute links en tools die ontbreken).
+
 ## Leerstofoverzichten (`leerstofoverzichten.html`)
 - Bronnen: `_bron/leerstofoverzichten/*.md` (één bestand per klas en examen, tekst uit de Word-overzichten). `bouw.py` maakt er één pagina van met knoppen per klas en examen; `sjabloon.html` is de opmaak.
 - Bouwen: `python3 _bron/leerstofoverzichten/bouw.py`.

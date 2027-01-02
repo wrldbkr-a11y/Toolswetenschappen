@@ -19,7 +19,7 @@ ol.ketting{list-style:none;padding:0;margin:10px 0 14px;max-width:600px}
 ol.ketting>li{border:1px solid #cbd5e1;border-radius:8px;padding:6px 12px;background:#fff;margin:0}
 ol.ketting>li+li{margin-top:24px;position:relative}
 ol.ketting>li+li::before{content:"↓ daardoor";position:absolute;top:-21px;left:16px;font-size:.84em;color:#64748b}
-ol.ketting>li.leeg{color:#94a3b8}
+ol.ketting>li.leeg{color:#94a3b8;overflow:hidden}
 @media print{ol.ketting>li{break-inside:avoid}}
 </style>'''
 if 'id="ketting"' not in s:

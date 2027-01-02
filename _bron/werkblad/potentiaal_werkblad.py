@@ -273,7 +273,7 @@ def bouw():
 <style>{CSS}</style></head><body>
 <div class="leerkracht">Leerkrachtversie: oplossingen zichtbaar</div>
 <main>
-<a class="terug" href="index.html">← Alle tools</a>
+<a class="terug" href="index.html">← Startpagina</a>
 <h1>Werkblad · Arbeid, energie en potentiaal</h1>
 <p class="sub">5Wet · Thema 1 · Hoofdstuk 4 Potentiaal · Homogeen elektrisch veld</p>
 <div class="balk"><a class="knop" href="potentiaal.html">Naar de tool</a><button class="knop" onclick="window.print()">Afdrukken</button></div>

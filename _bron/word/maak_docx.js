@@ -16,7 +16,7 @@ const toolNaam = href => { const h = (href || '').split('/').pop(); if (TOOLNAAM
 const D = JSON.parse(fs.readFileSync('/home/claude/word/data/cursus.json'));
 const UIT = process.argv[2] || '/home/claude/word/Cursus_Elektrostatica_5Wet.docx';
 const META = Object.assign({ boven: 'FYSICA 5DE JAAR · THEMA 1', titel: 'Elektrostatica', sub: 'Ladingen · Krachten tussen ladingen · Elektrisch veld · Potentiaal', maker: 'Fysica 5de jaar',
-  intro: 'Deze cursus hoort bij de tools op Leerplek wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
+  intro: 'Werk dit hoofdstuk samen met de tools op Leerplek wetenschappen. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier, in je schrift. De redeneringen bij de denkvragen en de oplossingen van de oefeningen staan in de bijlage achteraan.' },
   process.argv[3] ? JSON.parse(process.argv[3]) : {});
 // Leesbaar voor alle leerlingen: een duidelijke schreefloze letter die op elke computer staat.
 const SERIF = 'Arial', SANS = 'Arial';

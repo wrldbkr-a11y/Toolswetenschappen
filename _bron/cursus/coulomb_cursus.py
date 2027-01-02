@@ -159,6 +159,6 @@ vrij = [('deel21', True, '2.1 Krachten tussen twee ladingen'), ('deel22', False,
 cvr = [['Wat zegt de wet van Coulomb? Formule en eenheden?', 30], ['Richting en zin van de coulombkracht?', 24], ['Hoe vorm je de formule om naar Q of r?', 24],
        ['Wat gebeurt er met F als Q of r verandert?', 26], ['Hoe bepaal je de kracht van meerdere ladingen op één lijn?', 30], ['En als ze niet op één lijn liggen?', 30]]
 bouw('cursus-coulomb.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 2', 'Krachten tussen ladingen',
-     'Deze cursus hoort bij de tool <a href="krachten-op-ladingen.html">Krachten op ladingen</a>. Oefeningen maak je op papier.',
+     'Werk dit hoofdstuk samen met de tool <a href="krachten-op-ladingen.html">Krachten op ladingen</a>. Oefeningen maak je op papier.',
      blokken, vrij, cvr)
 print('ok')

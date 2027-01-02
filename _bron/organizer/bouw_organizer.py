@@ -81,7 +81,7 @@ def pagina(o):
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head>
 <body style="--c:{o['kleur']}"><main>
-<a class="terug" href="index.html">‹ Alle tools</a>
+<a class="terug" href="index.html">‹ Startpagina</a>
 <div class="eyebrow">{E(o['vak'])} · {E(o['jaar'])} · {E(o['richting'])}</div>
 <h1>Overzicht van het jaar</h1>
 <div class="grote"><b>De grote vraag</b><span>{E(o['vraag'])}</span></div>

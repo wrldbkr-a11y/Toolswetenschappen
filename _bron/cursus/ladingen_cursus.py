@@ -366,6 +366,6 @@ cvr = [['Wat is de elementaire lading? Waar komt ze voor?', 22], ['Wanneer is ee
        ['Verschil tussen geleider en isolator?', 22], ['Wat is aarding? Bij + en bij −?', 26], ['Hoe laad je door wrijving, contact en influentie?', 36],
        ['Wat is polarisatie? Tekening.', 28], ['Hoe ontstaat bliksem?', 24], ['Hoe werken een kopieertoestel en een swifferdoekje?', 34]]
 bouw('cursus-ladingen.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 1', 'Ladingen',
-     'Deze cursus hoort bij de tool <a href="ladingen.html">Elektrische ladingen</a>. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier.',
+     'Werk dit hoofdstuk samen met de tool <a href="ladingen.html">Elektrische ladingen</a>. De nummering van definities, vergelijkingen en figuren loopt per hoofdstuk. Oefeningen maak je op papier.',
      blokken, vrij, cvr)
 print('ok')

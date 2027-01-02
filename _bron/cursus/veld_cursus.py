@@ -262,6 +262,6 @@ vrij = [('deel31', True, '3.1 Grootte van het elektrisch veld'), ('deel32', Fals
 cvr = [['Wat is de elektrische veldsterkte? Formule, eenheid, zin?', 30], ['Verband tussen de zin van F en van E?', 22], ['Formule radiaal veld? Waarvan hangt E af, waarvan niet?', 30],
        ['Wat is een homogeen veld?', 20], ['Kenmerken van veldlijnen?', 32], ['Veld rond een geleidende bol? Grafiek?', 28], ['Wat is een kooi van Faraday? Voorbeelden?', 30]]
 bouw('cursus-elektrisch-veld.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 3', 'Elektrisch veld',
-     'Deze cursus hoort bij de tool <a href="elektrisch-veld.html">Elektrisch veld</a>. Oefeningen maak je op papier.',
+     'Werk dit hoofdstuk samen met de tool <a href="elektrisch-veld.html">Elektrisch veld</a>. Oefeningen maak je op papier.',
      blokken, vrij, cvr)
 print('ok')

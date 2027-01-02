@@ -162,6 +162,6 @@ vrij = [('deel41', True, '4.1 Potentiële elektrische energie'), ('deel42', Fals
 cvr = [['Analogie tussen m·g·h en Q·E·d?', 28], ['Verband tussen arbeid en potentiële energie?', 22], ['E_pot van een positieve en een negatieve lading?', 26],
        ['Wat is potentiaal? Formule in een homogeen veld?', 26], ['Grafieken van E, V en E_pot?', 32], ['Wat is een equipotentiaaloppervlak?', 20], ['Wat is spanning? Verband met E_kin?', 30], ['Wat is een elektronvolt?', 16]]
 bouw('cursus-potentiaal.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 4', 'Potentiaal',
-     'Deze cursus hoort bij de tool <a href="potentiaal.html">Potentiaal</a>. Oefeningen maak je op papier.',
+     'Werk dit hoofdstuk samen met de tool <a href="potentiaal.html">Potentiaal</a>. Oefeningen maak je op papier.',
      blokken, vrij, cvr)
 print('ok')

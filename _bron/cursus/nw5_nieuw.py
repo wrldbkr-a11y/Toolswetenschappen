@@ -238,13 +238,13 @@ T['potentiaal'] = [
 
 # ------------------------------------------------------------------ elektrostatica (H1-H4)
 PAG = [('ladingen_cursus.py', 'ladingen', 1, 'cursus-ladingen.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 1', 'Ladingen',
-        'Deze cursus hoort bij de tool <a href="ladingen.html">Ladingen</a>. Oefeningen maak je op papier.'),
+        'Werk dit hoofdstuk samen met de tool <a href="ladingen.html">Ladingen</a>. Oefeningen maak je op papier.'),
        ('coulomb_cursus.py', 'coulomb', 2, 'cursus-coulomb.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 2', 'Krachten tussen ladingen',
-        'Deze cursus hoort bij de tool <a href="krachten-op-ladingen.html">Krachten op ladingen</a>. Oefeningen maak je op papier.'),
+        'Werk dit hoofdstuk samen met de tool <a href="krachten-op-ladingen.html">Krachten op ladingen</a>. Oefeningen maak je op papier.'),
        ('veld_cursus.py', 'veld', 3, 'cursus-elektrisch-veld.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 3', 'Elektrisch veld',
-        'Deze cursus hoort bij de tool <a href="elektrisch-veld.html">Elektrisch veld</a>. Oefeningen maak je op papier.'),
+        'Werk dit hoofdstuk samen met de tool <a href="elektrisch-veld.html">Elektrisch veld</a>. Oefeningen maak je op papier.'),
        ('potentiaal_cursus.py', 'potentiaal', 4, 'cursus-potentiaal.html', 'Fysica 5de jaar · Thema 1 Elektrostatica · Hoofdstuk 4', 'Potentiaal',
-        'Deze cursus hoort bij de tool <a href="potentiaal.html">Potentiaal</a>. Oefeningen maak je op papier.')]
+        'Werk dit hoofdstuk samen met de tool <a href="potentiaal.html">Potentiaal</a>. Oefeningen maak je op papier.')]
 BM.FOOTER = 'Cursus fysica 5de jaar — gemaakt voor klasgebruik, bij de tools op Leerplek wetenschappen.'
 for i, (bron, k, hfst, bestand, eyebrow, titel, intro) in enumerate(PAG):
     ns = laad(bron)

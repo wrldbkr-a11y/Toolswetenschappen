@@ -21,7 +21,7 @@ def pagina(bestand, titel, eyebrow, intro, lpd, voorkennis, doelen, tabs, body, 
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html#andere" style="align-self:flex-start;font-weight:700;color:var(--accent);text-decoration:none">← Alle tools</a>
+  <a href="index.html#andere" style="align-self:flex-start;font-weight:700;color:var(--accent);text-decoration:none">← Startpagina</a>
   <header class="hero">
     <span class="eyebrow">{eyebrow}</span>
     <h1>{titel}</h1>

@@ -39,6 +39,6 @@ html = f'''<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name
 <style>body{{margin:0;background:#eef2f6;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:#1d2a36;line-height:1.5}}main{{max-width:52rem;margin:0 auto;padding:2rem 1.25rem 4rem}}
 h1{{margin:.4rem 0 1rem}}h2{{margin:2rem 0 .6rem;color:#2f6fb0}}table{{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}}th,td{{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid #e2e8f0}}
 th{{background:#e7ebf0}}.vink{{list-style:none;padding:0}}.vink li::before{{content:'☐  '}}.vink li{{margin:.3rem 0}}.klein{{color:#64748b;font-size:.92rem}}.terug{{color:#64748b;text-decoration:none}}@media print{{.terug{{display:none}}body{{background:#fff}}}}</style></head>
-<body><main><a class="terug" href="index.html">‹ Alle tools</a><h1>Zo werkt deze cursus</h1>{inhoud}</main></body></html>'''
+<body><main><a class="terug" href="index.html">‹ Startpagina</a><h1>Zo werkt deze cursus</h1>{inhoud}</main></body></html>'''
 open(R + 'zo-werkt-de-cursus.html', 'w', encoding='utf-8').write(html)
 print('zo-werkt-de-cursus.html gemaakt')
