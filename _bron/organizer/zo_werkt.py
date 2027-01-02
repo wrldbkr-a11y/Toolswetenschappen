@@ -1,5 +1,5 @@
 """Maakt zo-werkt-de-cursus.html: korte uitleg voor leerlingen (drie onderdelen, vier stappen).
-Dezelfde vier stappen staan bovenaan index.html. De uitgebreide uitleg staat alleen in de Word-jaarcursussen
+Dezelfde vier stappen staan bovenaan index.html. De Word-jaarcursussen hebben dezelfde stappen vooraan op één bladzijde
 (maak_docx.js, blok 'Zo werkt deze cursus'). Hou deze pagina kort: hoogstens één scherm."""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -23,11 +23,12 @@ ol{{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:.6rem}}o
 <body><main><a class="terug" href="index.html">← Leerplek wetenschappen</a><h1>Zo studeer je met de cursus</h1>
 <p>Je moet niet alle tools doen. De cursus zegt wat je moet kennen en kunnen. Een tool helpt je als iets nog niet lukt.</p>
 <h2>In vier stappen</h2><ol>{stappen}</ol>
+<p><b>Elke week, 10 minuten:</b> kies een ouder hoofdstuk. Maak één Test jezelf opnieuw, zonder te kijken.</p>
 <h2>Wat gebruik je wanneer?</h2><table><thead><tr><th>Onderdeel</th><th>Waarvoor?</th><th>Wanneer?</th></tr></thead><tbody>{rijen}</tbody></table></main></body></html>'''
 open(os.path.join(ROOT, 'zo-werkt-de-cursus.html'), 'w', encoding='utf-8').write(html)
 blok = ('<!--studeer--><nav class="studeer" aria-label="Zo studeer je"><b>Zo studeer je</b><ol>'
  '<li><b>Leer</b> op papier</li><li><b>Oefen</b> op papier</li><li><b>Kijk na</b> in de cursus online</li><li><b>Lukt het niet?</b> Oefen in de tool</li>'
- '</ol><a href="zo-werkt-de-cursus.html">Meer uitleg</a></nav><!--/studeer-->')
+ '</ol><span><b>Elke week:</b> maak één Test jezelf uit een ouder hoofdstuk opnieuw</span><a href="zo-werkt-de-cursus.html">Meer uitleg</a></nav><!--/studeer-->')
 import re
 f = os.path.join(ROOT, 'index.html'); s = open(f, encoding='utf-8').read()
 s = re.sub(r'\s*<!--studeer-->.*?<!--/studeer-->', '', s, flags=re.S)
