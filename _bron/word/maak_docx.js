@@ -332,54 +332,25 @@ if (J) {
       children: [new Paragraph({ children: i === 0 ? [T2(c, { bold: true, size: 20 })] : [new TextRun({ text: c, font: SERIF, size: 20 })] })] })) }))] });
   kids.push(new Paragraph({ children: [new PageBreak()] }));
   kids.push(new Paragraph({ spacing: { after: 120 }, children: [T2('Zo werkt deze cursus', { bold: true, size: 40, color: '1D2A36' })] }));
-  kids.push(tekst('Je leert met drie onderdelen. Elk onderdeel heeft een eigen taak. Gebruik ze samen.'));
-  kids.push(tabelZW([2000, 3700, W - 5700], ['Onderdeel', 'Wat vind je er?', 'Wanneer gebruik je het?'], [
-    ['Deze cursus (papier)', 'Alle leerstof, uitgewerkte voorbeelden en oefeningen. Dit is je naslagwerk.', 'In de les en thuis: lezen, markeren, oefeningen maken in je schrift.'],
-    ['De online cursus', 'Dezelfde leerstof, plus figuren die bewegen, denkvragen met het antwoord en de oplossingen van de oefeningen.', 'Na de les: je antwoorden verbeteren en figuren uitproberen (eerst voorspellen, dan proberen, dan verklaren).'],
-    ['De tools', 'Oefenen met meteen feedback. Je krijgt telkens nieuwe opgaven.', 'Tijdens het jaar en voor de toets: oefenen tot het lukt.']]));
-  kids.push(tekst('Je vindt de online cursus en de tools op Leerplek wetenschappen. De oplossingen staan online. Ze openen met het codewoord dat je van je leerkracht krijgt.', { size: 20, color: DIM }));
+  // één bladzijde: vier stappen, wat wanneer, wat betekent wat (zelfde tekst als zo_werkt.py online); de rest staat achteraan bij "Voor en na de toets"
+  kids.push(tekst('Je leert en oefent op papier. Daarna kijk je online na. Lukt iets nog niet? Dan oefen je extra met een tool.', { size: 20 }));
+  kids.push(kopZW('Zo studeer je: vier stappen'));
+  kids.push(tabelZW([2400, W - 2400], ['Stap', 'Wat doe je?'], [["1. Leer", "Lees het deel op papier. Dek De basis af en zeg ze op."], ["2. Oefen", "Maak Test jezelf en de opgegeven oefeningen op papier. Kijk nog niet naar de oplossing."], ["3. Kijk na", "Open de oplossing online, met het codewoord van je leerkracht. Was het fout? Schrijf op waarom."], ["4. Lukt het nog niet?", "Oefen dat lesdoel in de tool. Probeer de oefening een paar dagen later opnieuw op papier. Zit je vast? Stel je vraag in de les."]]));
+  kids.push(kopZW('Wat gebruik je wanneer?'));
+  kids.push(tabelZW([2000, 3700, W - 5700], ['Onderdeel', 'Waarvoor?', 'Wanneer?'], [["Cursus op papier", "Leren en oefeningen maken", "Altijd. Hier begin je."], ["Cursus online", "Oplossingen nakijken en figuren zien bewegen", "Nadat je op papier geoefend hebt."], ["Tools", "Extra oefenen met meteen feedback", "Als een lesdoel nog niet lukt, of als je leerkracht het vraagt."]]));
   { const qr = require('path').join(__dirname, 'qr_leerplek.png');
-    if (fs.existsSync(qr)) {
-      kids.push(new Paragraph({ spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(qr), transformation: { width: 110, height: 110 }, altText: { title: 'QR-code', description: 'QR-code naar Leerplek wetenschappen', name: 'qr' } })] }));
-      kids.push(tekst('Scan de code of ga naar wrldbkr-a11y.github.io/Toolswetenschappen. Zie je in de cursus \u25B6 Oefen in de tool …? Kies op Leerplek wetenschappen je richting en je jaar. Klik dan op de tool met die naam. De online cursus heeft dezelfde leerstof als deze papieren cursus: niets meer, niets minder.', { size: 20 }));
-    } }
-  kids.push(kopZW('Zo is elk deel opgebouwd'));
-  kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
-    
-    
-    ['De basis', 'Definities, regels en formules. De basis ken je precies. Je hebt ze nodig om te kunnen uitleggen, tekenen en rekenen. Dat vraagt de toets ook.'],
-    ['Uitgewerkt voorbeeld', 'Een opgave die volledig is opgelost. Bij elke stap staat waarom.'],
-    ['Let op', 'Een fout die veel leerlingen maken. Zo maak jij ze niet.'],
-    ['Voorbeeld', 'Een toepassing, vaak uit je eigen leven. Begint het voorbeeld met een vraag? Denk dan eerst zelf na. Zo’n vraag kan ook op de toets komen.'],
-    
-    ['Test jezelf', 'Twee vragen. Antwoord zonder in de tekst te kijken. Zo weet je of je de basis kent.'],
-    ['Denkvraag', 'Denk eerst zelf na, soms met een figuur erbij. Het antwoord vind je online.']]));
-  kids.push(kopZW('Aan het einde van elk hoofdstuk'));
-  kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat doe je ermee?'], [
-    ['Oefeningen', 'Maak ze in je schrift. Bij tekenoefeningen werk je op schaal in cm, met een schaallijn van 1 cm.'],
-    ['Van pijlen naar zinnen', 'Schrijf een redenering als een goede zin, met omdat, daardoor of zodat.'],
-    ['Uitdagingen', 'Moeilijkere opgaven die leerstof combineren. Een tip staat online, achter een klapje: probeer eerst zelf.'],
-    ['Nieuwe situatie (N)', 'Een situatie die je nog niet zag, met een principe dat je wel kent. Zulke vragen komen ook op de toets en het proefwerk.'],
-    ['Begrippenlijst', 'De begrippen van het hoofdstuk: begrijpen en gebruiken, niet van buiten leren.'], ['Wat moet je kennen en kunnen?', 'De basis die je precies kent, de lesdoelen als checklist, wat niet voor de toets is en hoe je studeert.']]));
-  if (META.werkwoorden && META.werkwoorden.length) {   // werkwoorden van de lesdoelen (lesdoelen_taal.py → werkwoorden_leerling.json)
-    kids.push(kopZW('Wat moet je doen bij een lesdoel?'));
-    kids.push(tekst('Elk lesdoel begint met “Ik kan …”. Zoek het werkwoord: het zegt wat je moet doen, ook op de toets.'));
-    kids.push(tabelZW([2400, W - 2400], ['Werkwoord', 'Dit doe je'], META.werkwoorden)); }
-  kids.push(new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 120 }, children: [T2('Zo ga je aan de slag met deze cursus', { bold: true, size: 26, color: KL })] }));
-  kids.push(tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [
-    ['Start van een hoofdstuk', 'Lees de vraag bij de cartoon. Schrijf eerst je eigen idee op: “Ik denk dat …, omdat …”. Kies pas daarna een mening. Fout zijn mag: zo leer je.'],
-    ['In de les', 'Doe mee met de vragen op je wisbordje. Bij een denkvraag of een voorbeeld met een vraag denk je eerst zelf na, vóór je verder leest.'],
-    ['Na de les (thuis, ± 20 minuten)', '1. Lees het deel opnieuw. 2. Dek het vak “De basis” af en zeg ze op. 3. Maak Test jezelf zonder te kijken (toets jezelf). 4. Maak de oefeningen die je leerkracht opgeeft, in je schrift. 5. Verbeter ze online als de oplossingen er staan. Schrijf bij een fout waarom het fout was (leer uit je fouten).'],
-    ['Elke week (± 10 minuten)', 'Herhaal een ouder hoofdstuk, een beetje per keer (spreiden): een vraag van “Weet je nog?”, een denkvraag of een oefening uit de gemengde reeks (oefen door elkaar).'],
-    ['Voor de toets', 'Vertrek van de lesdoelen (vertrek van doelen) en vink ze af met “Beheers ik het echt?”. Wat nog niet lukt, oefen je in de tool. Leg de voorbeelden uit het dagelijks leven uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft.'],
-    ['Na de toets', 'Zoek je fouten op en noteer ze in je foutenlogboek. Kies één ding dat je volgende keer anders doet.'],
-    ['Altijd', 'Leg een redenering uit in je eigen woorden, hardop of op papier (leg de redenering uit). Maak een schema of een tekening.'],
-    ['Loop je vast?', 'Lees de basis en het uitgewerkt voorbeeld opnieuw. Bekijk het deel in de tool. Stel je vraag in de les: zo leer je.']]));
-  kids.push(kopZW('Beheers ik het echt?'));
-  kids.push(tekst('Test jezelf juist? Dat is een goed begin, maar nog geen bewijs. Je beheerst een lesdoel pas als je alle vijf kan aanvinken:'));
-  ['Ik kan het zonder te kijken.', 'Ik kan het nog na een week, zonder eerst te herhalen.', 'Ik kan het in een oefening die ik nog niet gezien heb.', 'Ik kan het uitleggen aan iemand anders, met de juiste vaktaal en het waarom.', 'Ik vind de fout in een fout antwoord.']
-    .forEach((x, k) => kids.push(RUSTIG ? new Paragraph({ keepNext: k < 4, numbering: { reference: 'vink', level: 0 }, spacing: { after: 60, line: 312 }, children: [new TextRun({ text: x, font: SERIF, size: 20 })] }) : new Paragraph({ keepNext: k < 4, spacing: { after: 60 }, indent: { left: 360 }, children: [T2('☐  ', { size: 22 }), new TextRun({ text: x, font: SERIF, size: 22 })] })));
-  kids.push(tekst('Twijfel je bij een vakje? Dan weet je wat je nog moet oefenen.', { size: 20, color: DIM }));
+    if (fs.existsSync(qr)) kids.push(new Paragraph({ spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'png', data: fs.readFileSync(qr), transformation: { width: 84, height: 84 }, altText: { title: 'QR-code', description: 'QR-code naar Leerplek wetenschappen', name: 'qr' } })] })); }
+  kids.push(tekst('Scan de code of ga naar wrldbkr-a11y.github.io/Toolswetenschappen. Kies je richting en je jaar. Je moet niet alle tools doen: de cursus zegt wat je moet kennen en kunnen.', { size: 20 }));
+  kids.push(kopZW('Wat betekent wat in deze cursus?'));
+  kids.push(tabelZW([2400, W - 2400], ['Onderdeel', 'Wat is het?'], [["Lesdoelen", "Wat vraagt elk werkwoord? Zie achteraan: “Voor en na de toets”."], ["De basis", "Dit ken je precies, ook op de toets."], ["Uitgewerkt voorbeeld", "Een opgeloste opgave. Bij elke stap staat waarom."], ["Let op", "Een fout die veel leerlingen maken."], ["Test jezelf", "Korte vragen. Antwoord zonder in de tekst te kijken."], ["Denkvraag", "Denk eerst zelf na. Het antwoord staat online."], ["Uitdagingen", "Moeilijkere oefeningen. Probeer eerst zelf. Een tip staat online."], ["Nieuwe situatie (N)", "Een situatie die je nog niet zag. Zo’n vraag komt ook op de toets."], ["Begrippenlijst", "Deze begrippen moet je begrijpen en gebruiken, niet van buiten leren."], ["Wat moet je kennen en kunnen?", "De checklist voor je toets."]]));
+  // achteraan, vóór het foutenlogboek
+  var VOORNA = [
+    new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun('Voor en na de toets')] }),
+    tabelZW([2400, W - 2400], ['Wanneer?', 'Wat doe je?'], [["Voor de toets", "Neem “Wat moet je kennen en kunnen?” van elk hoofdstuk. Vink af wat je kan zonder te kijken. Wat nog niet lukt, oefen je in de tool. Leg de voorbeelden uit in je eigen woorden: zo’n vraag kan op de toets komen. Maak de remediëring als je leerkracht ze geeft."], ["Na de toets", "Zoek je fouten op. Vul je foutenlogboek in (op de volgende bladzijden). Kies één ding dat je volgende keer anders doet."]]),
+    ...(META.werkwoorden && META.werkwoorden.length ? [   // werkwoorden van de lesdoelen (lesdoelen_taal.py → werkwoorden_leerling.json)
+      kopZW('Wat moet je doen bij een lesdoel?'),
+      tekst('Elk lesdoel begint met “Ik kan …”. Zoek het werkwoord: het zegt wat je moet doen, ook op de toets.'),
+      tabelZW([2400, W - 2400], ['Werkwoord', 'Dit doe je'], META.werkwoorden)] : [])];
 } else {
 // titelpagina
 kids.push(new Paragraph({ spacing: { before: 2400, after: 120 }, children: [new TextRun({ text: META.boven, font: SANS, bold: true, color: NAVY, size: 22 })] }));
@@ -521,6 +492,7 @@ if (META.jaar && !process.env.EDI) {
     children: [new Paragraph({ children: [new TextRun({ text: t, font: SANS, size: kop ? 17 : 19, bold: !!kop })] })] });
   const ws = [1000, 2300, 450, 450, 450, 450, 1426, 2500];
   const kopRij = ['Datum', 'Vak en hoofdstuk', 'A', 'B', 'C', 'D', 'Code die het vaakst terugkomt', 'Mijn actie voor de volgende toets'];
+  if (typeof VOORNA !== 'undefined') kids.push(...VOORNA);
   // één foutenlogboek per examen, telkens over twee bladzijden
   ['december', 'juni'].forEach(EX => {
   kids.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun(`Mijn foutenlogboek · examen ${EX}`)] }));
