@@ -46,7 +46,9 @@ CSS = ('<style>.soortbalk{display:flex;flex-wrap:wrap;align-items:center;gap:4px
  'background:#fff;border-bottom:1px solid #cbd5de;font-size:15px;line-height:1.4;color:#1d2a36;text-align:left}'
  '.soortbalk a{color:#1f5f8b;font-weight:600;text-decoration:none}.soortbalk a:hover{text-decoration:underline}'
  '.soortbalk b{padding:1px 10px;border-radius:5px;border:2px solid #1d2a36}.soortbalk.cursus b{background:#1d2a36;color:#fff}'
- '.soortbalk .naar{display:flex;flex-wrap:wrap;gap:2px 12px}@media print{.soortbalk{display:none!important}}</style>')
+ '.soortbalk .naar{display:flex;flex-wrap:wrap;gap:2px 12px}@media print{.soortbalk{display:none!important}}'
+ # smal scherm: lange breuken schuiven in hun eigen vak, koppen en tabs lopen door op een volgende regel
+ '@media screen and (max-width:600px){h1{overflow-wrap:anywhere;hyphens:auto}#cursus{overflow-x:clip}.fr{max-width:100%;overflow-x:auto}.blok h2,nav.tabs{flex-wrap:wrap}.paar{min-width:0;overflow-wrap:anywhere}.paar>*{min-width:0}}</style>')
 OUD = re.compile(r'(?:<!--terug-->)?<a class="terug-leerplek"[^>]*>[^<]*</a>(?:<style>@media print\{\.terug-leerplek\{display:none!important\}\}</style>)?')
 def balk(s, soort, links):
     s = re.sub(r'<!--soort-->.*?<!--/soort-->', '', s, flags=re.S)
