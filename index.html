@@ -105,6 +105,13 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
   main{max-width:90rem}
   #lijst{display:flex; flex-wrap:wrap; gap:0 1.5rem; align-items:flex-start}
   #lijst>section{flex:1 1 100%; margin-top:1.5rem; min-width:0}
+  /* vier stappen bovenaan (_bron/organizer/zo_werkt.py) */
+  .studeer{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;margin:1rem 0 .5rem;padding:.7rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+  .studeer ol{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0;padding:0}
+  .studeer li{counter-increment:s;display:flex;gap:.35rem;align-items:center}
+  .studeer li::before{content:counter(s);flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;display:grid;place-items:center}
+  .studeer a{color:#1f5f8b;font-weight:700}
+
   /* drie delen: cursus, tools, studeren */
   .deel{--c:var(--ink)}
   #lijst>.deel{margin-top:2rem}
@@ -132,6 +139,7 @@ footer{margin-top:3rem; color:var(--muted); font-size:.9rem; max-width:40rem}
   <header>
     <h1>Leerplek wetenschappen</h1>
   </header>
+  <!--studeer--><nav class="studeer" aria-label="Zo studeer je"><b>Zo studeer je</b><ol><li><b>Leer</b> op papier</li><li><b>Oefen</b> op papier</li><li><b>Kijk na</b> in de cursus online</li><li><b>Lukt het niet?</b> Oefen in de tool</li></ol><a href="zo-werkt-de-cursus.html">Meer uitleg</a></nav><!--/studeer-->
   <div class="richtingen" role="tablist" aria-label="Soort richting" id="richtingen"></div>
   <div id="lijst"></div>
   <footer>
